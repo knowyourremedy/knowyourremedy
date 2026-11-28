@@ -346,32 +346,7 @@ const ANTISEPTIC_ALTS: CleanAlternative[] = [
 
 export const BATCH13_KIDS_FIRST_AID: RatingRecord[] = [
   // ── Clean — shared adult jars ────────────────────────────
-  {
-    id: AQUAPHOR_HEAL,
-    productName: 'Aquaphor Healing Ointment',
-    brand: 'Aquaphor',
-    category: FIRST_AID,
-    barcode: '072140019457',
-    formulaId: AQUAPHOR_HEAL,
-    audience: KIDS,
-    minAge: 0,
-    form: 'ointment',
-    recordStatus: UNVERIFIED,
-    productType: 'OTC',
-    activeIngredients: [{ name: 'Petrolatum', strength: '41%' }],
-    inactiveIngredients: [
-      ungraded(SET_AQ_HEAL, 'Mineral oil'),
-      ungraded(SET_AQ_HEAL, 'Ceresin'),
-      ungraded(SET_AQ_HEAL, 'Lanolin alcohol'),
-      ungraded(SET_AQ_HEAL, 'Panthenol'),
-      cleared(SET_AQ_HEAL, 'Glycerin'),
-      ungraded(SET_AQ_HEAL, 'Bisabolol'),
-    ],
-    verdict: 'clean',
-
-    retailers: ['CVS', 'Walgreens', 'Walmart', 'Target', 'Grocery'],
-    sourcesGeneral: [`DailyMed setid ${SET_AQ_HEAL} (draft, not verified)`],
-  },
+  
   {
     id: DESITIN_MP,
     productName: 'Desitin Multi-Purpose Healing Ointment',
@@ -400,33 +375,7 @@ export const BATCH13_KIDS_FIRST_AID: RatingRecord[] = [
     retailers: ['CVS', 'Walgreens', 'Walmart', 'Target', 'Grocery'],
     sourcesGeneral: [`DailyMed setid ${SET_DES_MP} (draft, not verified)`],
   },
-  {
-    id: CALAMINE_PLAIN,
-    productName: 'Calamine Lotion',
-    brand: 'Family Dollar',
-    category: FIRST_AID,
-    barcode: '032251925559',
-    formulaId: CALAMINE_PLAIN,
-    audience: KIDS,
-    minAge: 2,
-    form: 'lotion',
-    recordStatus: UNVERIFIED,
-    productType: 'OTC',
-    activeIngredients: [
-      { name: 'Calamine', strength: '8%' },
-      { name: 'Zinc oxide', strength: '8%' },
-    ],
-    inactiveIngredients: [
-      ungraded(SET_CALAMINE, 'Bentonite magma'),
-      ungraded(SET_CALAMINE, 'Calcium hydroxide'),
-      cleared(SET_CALAMINE, 'Glycerin'),
-      cleared(SET_CALAMINE, 'Purified water'),
-    ],
-    verdict: 'clean',
-
-    retailers: ['Family Dollar', 'Grocery'],
-    sourcesGeneral: [`DailyMed setid ${SET_CALAMINE} (draft, not verified)`],
-  },
+  
   {
     id: NEOSPORIN_ORIG,
     productName: 'Neosporin Original Ointment',
@@ -461,99 +410,10 @@ export const BATCH13_KIDS_FIRST_AID: RatingRecord[] = [
     retailers: ['CVS', 'Walgreens', 'Walmart', 'Target', 'Grocery'],
     sourcesGeneral: [`DailyMed setid ${SET_NEO_ORIG} (draft, not verified)`],
   },
-  {
-    id: NEOSPORIN_PAIN_OINT,
-    productName: 'Neosporin Plus Pain Relief Ointment',
-    brand: 'Neosporin',
-    category: FIRST_AID,
-    barcode: '300810746885',
-    formulaId: NEOSPORIN_PAIN_OINT,
-    audience: KIDS,
-    minAge: 2,
-    form: 'ointment',
-    recordStatus: UNVERIFIED,
-    productType: 'OTC',
-    activeIngredients: [
-      { name: 'Bacitracin zinc', strength: '500 units / g' },
-      { name: 'Neomycin sulfate', strength: '3.5mg / g' },
-      { name: 'Polymyxin B sulfate', strength: '10,000 units / g' },
-      { name: 'Pramoxine HCl', strength: '10mg / g' },
-    ],
-    inactiveIngredients: [cleared(SET_NEO_PAIN_OINT, 'Petrolatum')],
-    verdict: 'clean',
-
-    retailers: ['CVS', 'Walgreens', 'Walmart', 'Target', 'Grocery'],
-    sourcesGeneral: [
-      `DailyMed setid ${SET_NEO_PAIN_OINT} (draft, not verified)`,
-    ],
-  },
-  {
-    id: POLYSPORIN,
-    productName: 'Polysporin First Aid Antibiotic Ointment',
-    brand: 'Polysporin',
-    category: FIRST_AID,
-    barcode: '312547238137',
-    formulaId: POLYSPORIN,
-    audience: KIDS,
-    minAge: 2,
-    form: 'ointment',
-    recordStatus: UNVERIFIED,
-    productType: 'OTC',
-    activeIngredients: [
-      { name: 'Bacitracin zinc', strength: '500 units / g' },
-      { name: 'Polymyxin B sulfate', strength: '10,000 units / g' },
-    ],
-    inactiveIngredients: [cleared(SET_POLY, 'Petrolatum')],
-    verdict: 'clean',
-
-    retailers: ['CVS', 'Walgreens', 'Walmart', 'Target'],
-    sourcesGeneral: [`DailyMed setid ${SET_POLY} (draft, not verified)`],
-  },
-  {
-    id: EQUATE_BACITRACIN,
-    productName: 'Equate Bacitracin Ointment',
-    brand: 'Equate',
-    category: FIRST_AID,
-    barcode: '194346256778',
-    formulaId: EQUATE_BACITRACIN,
-    audience: KIDS,
-    minAge: 2,
-    form: 'ointment',
-    recordStatus: UNVERIFIED,
-    productType: 'OTC',
-    activeIngredients: [
-      { name: 'Bacitracin zinc', strength: '500 units / g' },
-    ],
-    inactiveIngredients: [cleared(SET_EQ_BAC, 'White petrolatum')],
-    verdict: 'clean',
-
-    retailers: ['Walmart'],
-    sourcesGeneral: [`DailyMed setid ${SET_EQ_BAC} (draft, not verified)`],
-  },
-  {
-    id: EQUATE_TRIPLE_PAIN,
-    productName: 'Equate First Aid Antibiotic Plus Pain Relief Ointment',
-    brand: 'Equate',
-    category: FIRST_AID,
-    barcode: '681131082433',
-    formulaId: EQUATE_TRIPLE_PAIN,
-    audience: KIDS,
-    minAge: 2,
-    form: 'ointment',
-    recordStatus: UNVERIFIED,
-    productType: 'OTC',
-    activeIngredients: [
-      { name: 'Bacitracin', strength: '500 units / g' },
-      { name: 'Neomycin sulfate', strength: '3.5mg / g' },
-      { name: 'Polymyxin B sulfate', strength: '10,000 units / g' },
-      { name: 'Pramoxine HCl', strength: '10mg / g' },
-    ],
-    inactiveIngredients: [cleared(SET_EQ_TRIPLE, 'Petrolatum')],
-    verdict: 'clean',
-
-    retailers: ['Walmart'],
-    sourcesGeneral: [`DailyMed setid ${SET_EQ_TRIPLE} (draft, not verified)`],
-  },
+  
+  
+  
+  
   {
     id: EQUATE_OIL_BLEND,
     productName: 'Equate Antibiotic Plus Pain, Itch, Scar Relief',
@@ -589,63 +449,9 @@ export const BATCH13_KIDS_FIRST_AID: RatingRecord[] = [
     retailers: ['Walmart'],
     sourcesGeneral: [`DailyMed setid ${SET_EQ_OIL} (draft, not verified)`],
   },
-  {
-    id: CORTIZONE_WR,
-    productName: 'Cortizone-10 Water Resistant',
-    brand: 'Cortizone-10',
-    category: FIRST_AID,
-    barcode: '041167033968',
-    formulaId: CORTIZONE_WR,
-    audience: KIDS,
-    minAge: 2,
-    form: 'ointment',
-    recordStatus: UNVERIFIED,
-    productType: 'OTC',
-    activeIngredients: [{ name: 'Hydrocortisone', strength: '1%' }],
-    inactiveIngredients: [cleared(SET_C10_WR, 'Petrolatum')],
-    verdict: 'clean',
-
-    retailers: ['CVS', 'Walgreens', 'Walmart', 'Target', 'Grocery'],
-    sourcesGeneral: [`DailyMed setid ${SET_C10_WR} (draft, not verified)`],
-  },
-  {
-    id: H2O2,
-    productName: 'Equate Hydrogen Peroxide 3%',
-    brand: 'Equate',
-    category: FIRST_AID,
-    barcode: '681131175838',
-    formulaId: H2O2,
-    audience: KIDS,
-    minAge: 2,
-    form: 'liquid',
-    recordStatus: UNVERIFIED,
-    productType: 'OTC',
-    activeIngredients: [{ name: 'Hydrogen peroxide', strength: '3%' }],
-    inactiveIngredients: [cleared(SET_H2O2, 'Purified water')],
-    verdict: 'clean',
-
-    retailers: ['Walmart'],
-    sourcesGeneral: [`DailyMed setid ${SET_H2O2} (draft, not verified)`],
-  },
-  {
-    id: IPA_PLAIN,
-    productName: 'Walgreens 70% Isopropyl Alcohol',
-    brand: 'Walgreens',
-    category: FIRST_AID,
-    barcode: '311917053844',
-    formulaId: IPA_PLAIN,
-    audience: KIDS,
-    minAge: 2,
-    form: 'liquid',
-    recordStatus: UNVERIFIED,
-    productType: 'OTC',
-    activeIngredients: [{ name: 'Isopropyl alcohol', strength: '70%' }],
-    inactiveIngredients: [cleared(SET_IPA_PLAIN, 'Water')],
-    verdict: 'clean',
-
-    retailers: ['Walgreens'],
-    sourcesGeneral: [`DailyMed setid ${SET_IPA_PLAIN} (draft, not verified)`],
-  },
+  
+  
+  
   {
     id: CALENDULA_CREAM,
     productName: 'Boiron Calendula Cream',
@@ -680,34 +486,7 @@ export const BATCH13_KIDS_FIRST_AID: RatingRecord[] = [
       CARLSTON,
     ],
   },
-  {
-    id: CALENDULA_OINT,
-    productName: 'Boiron Calendula Ointment',
-    brand: 'Boiron',
-    category: FIRST_AID,
-    barcode: '306962052508',
-    formulaId: CALENDULA_OINT,
-    audience: KIDS,
-    minAge: 1,
-    form: 'ointment',
-    recordStatus: UNVERIFIED,
-    ...homeopathicFields(),
-    activeIngredients: [
-      { name: 'Calendula officinalis', strength: '1X HPUS 4%' },
-    ],
-    inactiveIngredients: [
-      ungraded(SET_CAL_OINT, 'White petrolatum USP'),
-      ungraded(SET_CAL_OINT, 'Alcohol'),
-      cleared(SET_CAL_OINT, 'Purified water'),
-    ],
-    verdict: 'clean',
-
-    retailers: ['CVS', 'Walgreens', 'Whole Foods', 'Sprouts'],
-    sourcesGeneral: [
-      `DailyMed setid ${SET_CAL_OINT} (draft, not verified)`,
-      CARLSTON,
-    ],
-  },
+  
 
   // ── Clean — new kids / baby formulaIds ───────────────────
   {

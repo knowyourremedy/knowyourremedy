@@ -164,33 +164,8 @@ export const BATCH145_KYR6B_CLARITIN_HELD_UPC: RatingRecord[] = [
     note: GRAPE_NOTE,
     source: `${GRAPE_SRC} Package NDC 11523-4328-1 is 10 chewable tablets in 1 blister in 1 carton. The front image prints 10 CHEWABLE TABLETS.`,
   }),
-  expand({
-    id: 'claritin-b145-chew-grape-30',
-    productName: "Children's Claritin Chewable Tablets, Grape (30ct)",
-    formulaId: GRAPE,
-    audience: 'kids',
-    minAge: 2,
-    form: 'chewable tablet',
-    actives: LORA5,
-    flags: grapeFlags(),
-    verdict: 'avoid',
-    note: GRAPE_NOTE,
-    source: `${GRAPE_SRC} Package NDC 11523-4328-3 is 3 blisters of 10 in 1 carton.`,
-  }),
-        expand({
-    id: 'claritin-b145-adult-liquid-80ml',
-    productName: 'Claritin Allergy Liquid (80 mL)',
-    formulaId: LIQUID,
-    audience: 'adult',
-    minAge: 2,
-    form: 'liquid',
-    actives: SYRUP_ACTIVE,
-    flags: liquidFlags(),
-    verdict: 'caution',
-    honestNote: '',
-    note: LIQUID_NOTE,
-    source: `${LIQUID_SRC} Package NDC 11523-0101-2 is 80 mL in 1 bottle in 1 carton. Marketing status active. No size-specific carton image.`,
-  }),
+  
+        
   expand({
     id: 'claritin-b145-adult-liquid-240ml',
     productName: 'Claritin Allergy Liquid (240 mL)',
@@ -208,8 +183,8 @@ export const BATCH145_KYR6B_CLARITIN_HELD_UPC: RatingRecord[] = [
 ];
 
 const ROWS = BATCH145_KYR6B_CLARITIN_HELD_UPC;
-if (ROWS.length !== 4) throw new Error(`batch145 row count ${ROWS.length}`);
-if (new Set(ROWS.map((r) => r.id)).size !== 4) throw new Error('batch145 duplicate id');
+if (ROWS.length !== 2) throw new Error(`batch145 row count ${ROWS.length}`);
+if (new Set(ROWS.map((r) => r.id)).size !== 2) throw new Error('batch145 duplicate id');
 if (ROWS.some((r) => r.barcode)) throw new Error('batch145 unexpected upc');
 if (ROWS.some((r) => r.formulaId === 'claritin-chewable-aspartame-dye' || r.formulaId === 'claritin-allergy-liquid')) {
   throw new Error('batch145 reused founder formula');

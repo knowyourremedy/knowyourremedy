@@ -391,68 +391,8 @@ export const BATCH11_KIDS_DIGESTIVE: RatingRecord[] = [
       CARLSTON,
     ],
   },
-  {
-    id: NAUSEACALM,
-    productName: 'Boiron NauseaCalm',
-    brand: 'Boiron',
-    category: DIGESTIVE,
-    barcode: '306969245422',
-    formulaId: NAUSEACALM,
-    audience: KIDS,
-    minAge: 2,
-    form: 'pellets',
-    recordStatus: UNVERIFIED,
-    ...homeopathicFields(),
-    activeIngredients: [
-      { name: 'Tabacum', strength: '4C HPUS' },
-      { name: 'Petroleum', strength: '4C HPUS' },
-      { name: 'Ipecacuanha', strength: '4C HPUS' },
-      { name: 'Nux vomica', strength: '4C HPUS' },
-      { name: 'Cocculus indicus', strength: '4C HPUS' },
-    ],
-    inactiveIngredients: [
-      cleared(SET_NAUSEACALM, 'Lactose'),
-      cleared(SET_NAUSEACALM, 'Sucrose'),
-    ],
-    verdict: 'clean',
-
-    retailers: ['CVS', 'Walgreens', 'Whole Foods', 'Sprouts'],
-    sourcesGeneral: [
-      `DailyMed setid ${SET_NAUSEACALM} (draft, not verified)`,
-      CARLSTON,
-    ],
-  },
-  {
-    id: MOTIONCALM,
-    productName: 'Boiron MotionCalm',
-    brand: 'Boiron',
-    category: DIGESTIVE,
-    barcode: '306969235423',
-    formulaId: MOTIONCALM,
-    audience: KIDS,
-    minAge: 2,
-    form: 'pellets',
-    recordStatus: UNVERIFIED,
-    ...homeopathicFields(),
-    activeIngredients: [
-      { name: 'Ipecacuanha', strength: '4C HPUS' },
-      { name: 'Cocculus indicus', strength: '4C HPUS' },
-      { name: 'Nux vomica', strength: '4C HPUS' },
-      { name: 'Tabacum', strength: '4C HPUS' },
-      { name: 'Petroleum', strength: '4C HPUS' },
-    ],
-    inactiveIngredients: [
-      cleared(SET_MOTIONCALM, 'Lactose'),
-      cleared(SET_MOTIONCALM, 'Sucrose'),
-    ],
-    verdict: 'clean',
-
-    retailers: ['CVS', 'Walgreens', 'Whole Foods', 'Sprouts'],
-    sourcesGeneral: [
-      `DailyMed setid ${SET_MOTIONCALM} (draft, not verified)`,
-      CARLSTON,
-    ],
-  },
+  
+  
   {
     id: PEDIALYTE_UNFL,
     productName: 'Pedialyte Classic Unflavored',

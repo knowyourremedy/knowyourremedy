@@ -1,67 +1,8 @@
 // DRAFT / not verified / batch 147 KYR5-d Claritin US OTC ladder 3.
-// Barcode-only override. Copies selected batch136 and batch144 rows and
-// sets barcode. Does not mutate those arrays. previewCatalog places this
-// array before batch136 and before batch146 so uniqueById (first wins)
-// keeps these barcodes. batch136 self-checks run on batch136's own array.
-// batch144 still throws if any of its own rows has a barcode. Throws if
-// any attached id is already in batch146. batch70–146 were not edited.
-// No new products, grades, panels, formulas, names, or oil-info.
+// t422u: these barcode copies are the surviving rows. Each honestNote is
+// the kept copy's note, character for character. The batch136 and batch144
+// sources for these ids were removed.
 
 import type { RatingRecord } from '../ratingRecord';
-import { BATCH136_KYR6B_CLARITIN_FIRST_SLICE } from './batch136-kyr6b-claritin-first-slice';
-import { BATCH144_KYR6B_CLARITIN_US_OTC } from './batch144-kyr6b-claritin-us-otc';
-import { BATCH146_KYR5D_CLARITIN_UPC_OVERRIDE } from './batch146-kyr5d-claritin-upc-override';
 
-const ATTACH: { id: string; barcode: string }[] = [
-  { id: 'claritin-b144-chew-cool-mint-56', barcode: '041100580993' },
-  { id: 'claritin-b136-d24-ec-5', barcode: '041100080493' },
-  { id: 'claritin-b144-tablets-starch-80', barcode: '041100810830' },
-];
-
-function upcOk(code: string): boolean {
-  if (!/^\d{12}$/.test(code)) return false;
-  let sum = 0;
-  for (let i = 0; i < 11; i++) sum += Number(code[i]) * (i % 2 === 0 ? 3 : 1);
-  return (10 - (sum % 10)) % 10 === Number(code[11]);
-}
-
-function selectSource(id: string): RatingRecord {
-  if (BATCH146_KYR5D_CLARITIN_UPC_OVERRIDE.some((record) => record.id === id)) {
-    throw new Error(`batch147 id ${id} is already in batch146`);
-  }
-  const hits = [...BATCH136_KYR6B_CLARITIN_FIRST_SLICE, ...BATCH144_KYR6B_CLARITIN_US_OTC].filter(
-    (record) => record.id === id,
-  );
-  if (hits.length === 0) throw new Error(`batch147 id not found in batch136/144: ${id}`);
-  if (hits.length !== 1) throw new Error(`batch147 id ${id} found ${hits.length} times in batch136/144`);
-  if (hits[0].barcode) throw new Error(`batch147 source ${id} already has a barcode`);
-  return hits[0];
-}
-
-const seenIds = new Set<string>();
-const seenCodes = new Set<string>();
-
-export const BATCH147_KYR5D_CLARITIN_UPC_OVERRIDE_3: RatingRecord[] = ATTACH.map(({ id, barcode }) => {
-  if (seenIds.has(id)) throw new Error(`batch147 duplicate id ${id}`);
-  seenIds.add(id);
-  if (!upcOk(barcode)) throw new Error(`batch147 barcode failed UPC-A check on ${id}: ${barcode}`);
-  if (seenCodes.has(barcode)) throw new Error(`batch147 duplicate barcode ${barcode}`);
-  seenCodes.add(barcode);
-  const record = selectSource(id);
-  const copy: RatingRecord = { ...record, barcode };
-  delete copy.honestNote;
-  return copy;
-});
-
-if (BATCH147_KYR5D_CLARITIN_UPC_OVERRIDE_3.length !== ATTACH.length) {
-  throw new Error(`batch147 attach count ${BATCH147_KYR5D_CLARITIN_UPC_OVERRIDE_3.length}`);
-}
-
-for (const row of BATCH147_KYR5D_CLARITIN_UPC_OVERRIDE_3) {
-  const source = selectSource(row.id);
-  if (source === row) throw new Error(`batch147 did not copy ${row.id}`);
-  if (source.barcode) throw new Error(`batch147 mutated source ${row.id}`);
-  if (row.barcode !== ATTACH.find((item) => item.id === row.id)?.barcode) {
-    throw new Error(`batch147 barcode drift on ${row.id}`);
-  }
-}
+export const BATCH147_KYR5D_CLARITIN_UPC_OVERRIDE_3: RatingRecord[] = JSON.parse("[{\"id\":\"claritin-b136-d24-ec-5\",\"productName\":\"Claritin-D 24 Hour (5ct)\",\"brand\":\"Claritin\",\"category\":\"Allergies\",\"barcode\":\"041100080493\",\"formulaId\":\"claritin-b136-d24-ethylcellulose\",\"audience\":\"adult\",\"minAge\":12,\"form\":\"ER tablet\",\"recordStatus\":\"unverified\",\"productType\":\"OTC\",\"activeIngredients\":[{\"name\":\"Loratadine\",\"strength\":\"10mg\"},{\"name\":\"Pseudoephedrine sulfate\",\"strength\":\"240mg\"}],\"inactiveIngredients\":[{\"name\":\"Titanium dioxide\",\"riskLevel\":\"high\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 High (titanium dioxide). Avoid.\"},{\"name\":\"Polyethylene glycol\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Limited (PEGs / polyethylene glycol — founder lock t138u Oct 20, 2026; §4 prior-lock re-eval; supersedes prior Moderate-risk label).\"},{\"name\":\"Pharmaceutical ink\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Caution (pharmaceutical ink).\"},{\"name\":\"Silicon dioxide\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Caution (silicon dioxide, 0-point nanoparticle cap).\"},{\"name\":\"Sucrose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Cleared (sucrose / Sucrose). Founder override Oct 17, 2026 t118u; was Limited.\"},{\"name\":\"Carnauba wax\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Cleared (Carnauba wax — founder lock t133u Oct 20, 2026; §4 prior-lock re-eval; supersedes L1002 Sept 25 Caution).\"},{\"name\":\"Dibasic calcium phosphate dihydrate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Cleared.\"},{\"name\":\"Ethylcellulose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Cleared.\"},{\"name\":\"Hydroxypropyl cellulose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Cleared.\"},{\"name\":\"Hypromellose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Cleared.\"},{\"name\":\"Magnesium stearate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Cleared.\"},{\"name\":\"Povidone\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c; Methodology §5 Cleared.\"}],\"verdict\":\"avoid\",\"retailers\":[\"CVS\",\"Walgreens\",\"Walmart\",\"Pharmacy\"],\"cleanAlternatives\":[{\"productId\":\"claritin-allergy-tablets-plain\",\"rankReason\":\"Independently Clean plain loratadine tablets already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"equate-loratadine-tablets-plain\",\"rankReason\":\"Independently Clean store-brand plain loratadine already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"boiron-allergycalm-meltaways\",\"rankReason\":\"Independently Clean homeopathic meltaway already on main. Form labeled, not a hard filter (§6).\"}],\"sourcesGeneral\":[\"DailyMed setid f046a807-ab8c-0620-e053-2a95a90a9d3c prints \\\"5 EXTENDED RELEASE TABLETS\\\" on NDC 11523-4332-1 (5 tablets in one blister, one carton). Inactives: carnauba wax, dibasic calcium phosphate dihydrate, ethylcellulose, hydroxypropyl cellulose, hypromellose, magnesium stearate, pharmaceutical ink, polyethylene glycol, povidone, silicon dioxide, sucrose, titanium dioxide. UPC left empty: no opened US retailer PDP printed a 12-digit Product UPC for this 5ct. A directionsforme.org digit string matched the 12-hour barcode already on MAIN and was not used (draft, not verified).\"],\"honestNote\":\"FOUNDER-LOCK DRAFT: Avoid. Driver is titanium dioxide. This ethylcellulose panel does not share the plain tablet formula or the 12-hour formula. Ages 12+.\"},{\"id\":\"claritin-b144-chew-cool-mint-56\",\"productName\":\"Claritin Chewable Tablets, Cool Mint (56ct)\",\"brand\":\"Claritin\",\"category\":\"Allergies\",\"formulaId\":\"claritin-b136-chew-cool-mint\",\"audience\":\"adult\",\"minAge\":6,\"form\":\"chewable tablet\",\"recordStatus\":\"unverified\",\"productType\":\"OTC\",\"activeIngredients\":[{\"name\":\"Loratadine\",\"strength\":\"10 mg\"}],\"inactiveIngredients\":[{\"name\":\"Aspartame\",\"riskLevel\":\"high\",\"source\":\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6; Methodology §5 High (aspartame). Avoid.\"},{\"name\":\"FD&C Blue No. 1 aluminum lake\",\"riskLevel\":\"high\",\"source\":\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6; Methodology §5 High (FD&C / D&C dyes, including lake forms). Avoid.\"},{\"name\":\"Menthol\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6; Methodology §5 Limited (flavor / flavors). Menthol on an inactive line maps here.\"},{\"name\":\"Mannitol\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6; Methodology §5 Limited (mannitol).\"},{\"name\":\"Silicon dioxide\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6; Methodology §5 Caution (silicon dioxide, 0-point nanoparticle cap).\"},{\"name\":\"Anhydrous citric acid\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6; Methodology §5 Cleared.\"},{\"name\":\"Magnesium stearate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6; Methodology §5 Cleared.\"},{\"name\":\"Microcrystalline cellulose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6; Methodology §5 Cleared.\"},{\"name\":\"Sodium starch glycolate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6; Methodology §5 Cleared.\"},{\"name\":\"Stearic acid\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6; Methodology §5 Cleared.\"}],\"verdict\":\"avoid\",\"retailers\":[\"CVS\",\"Walgreens\",\"Walmart\",\"Target\",\"Grocery\"],\"cleanAlternatives\":[{\"productId\":\"claritin-allergy-tablets-plain\",\"rankReason\":\"Independently Clean plain loratadine tablets already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"equate-loratadine-tablets-plain\",\"rankReason\":\"Independently Clean store-brand plain loratadine already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"boiron-allergycalm-meltaways\",\"rankReason\":\"Independently Clean homeopathic meltaway already on main. Form labeled, not a hard filter (§6).\"}],\"sourcesGeneral\":[\"DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6, same cool-mint inactive line. Package NDC 11523-4364-4 is 7 blisters of 8 in 1 carton. UPC left empty.\"],\"barcode\":\"041100580993\",\"honestNote\":\"FOUNDER-LOCK DRAFT: Avoid. Drivers are aspartame and FD&C Blue No. 1 aluminum lake. Menthol on the inactive line is the flavor row. Same inactive line as claritin-b136-chew-cool-mint. The 8-count was not rewritten. Ages 6+.\"},{\"id\":\"claritin-b144-tablets-starch-80\",\"productName\":\"Claritin 24-Hour Allergy Tablets (80ct)\",\"brand\":\"Claritin\",\"category\":\"Allergies\",\"formulaId\":\"claritin-allergy-tablets-plain\",\"audience\":\"adult\",\"minAge\":6,\"form\":\"tablet\",\"recordStatus\":\"unverified\",\"productType\":\"OTC\",\"activeIngredients\":[{\"name\":\"Loratadine\",\"strength\":\"10 mg\"}],\"inactiveIngredients\":[{\"name\":\"Corn starch\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid ac32d6f9-f553-4d5c-ad36-575af5ea56de; Methodology §5 Cleared.\"},{\"name\":\"Lactose monohydrate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid ac32d6f9-f553-4d5c-ad36-575af5ea56de; Methodology §5 Cleared.\"},{\"name\":\"Magnesium stearate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid ac32d6f9-f553-4d5c-ad36-575af5ea56de; Methodology §5 Cleared.\"}],\"verdict\":\"clean\",\"retailers\":[\"CVS\",\"Walgreens\",\"Walmart\",\"Target\",\"Grocery\"],\"sourcesGeneral\":[\"DailyMed setid 660ac9df-f1b1-4c89-94dd-9fae0a013f3c and setid ac32d6f9-f553-4d5c-ad36-575af5ea56de. Inactive ingredients: corn starch, lactose monohydrate, magnesium stearate. UPC left empty. Carton images already decoded for counts on MAIN were not copied. Package NDC 11523-6655-9 is 80 tablets in 1 bottle in 1 carton.\"],\"barcode\":\"041100810830\",\"honestNote\":\"FOUNDER-LOCK DRAFT: Clean. Corn starch, lactose monohydrate, and magnesium stearate are Cleared. Same inactive line as claritin-allergy-tablets-plain. The starch counts already on MAIN were not rewritten. Ages 6+.\"}]") as RatingRecord[];

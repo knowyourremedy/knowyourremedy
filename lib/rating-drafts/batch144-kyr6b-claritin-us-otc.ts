@@ -284,59 +284,10 @@ export const BATCH144_KYR6B_CLARITIN_US_OTC: RatingRecord[] = [
     note: STARCH_NOTE,
     source: `${STARCH_SRC} Package NDC 11523-7160-3 is 2 blisters of 10 in 1 carton.`,
   }),
-      expand({
-    id: 'claritin-b144-tablets-starch-40',
-    productName: 'Claritin 24-Hour Allergy Tablets (40ct)',
-    formulaId: PLAIN,
-    audience: 'adult',
-    minAge: 6,
-    form: 'tablet',
-    actives: LORA,
-    flags: starchFlags(STARCH_SET),
-    verdict: 'clean',
-    note: STARCH_NOTE,
-    source: `${STARCH_SRC} Package NDC 11523-7237-7 is 4 blisters of 10 in 1 carton. Package NDC 11523-4359-1 is 40 tablets in 1 bottle in 1 carton. Same starch line, one 40-count row. The MCC 40-count bottle is a separate row.`,
-  }),
-      expand({
-    id: 'claritin-b144-tablets-starch-80',
-    productName: 'Claritin 24-Hour Allergy Tablets (80ct)',
-    formulaId: PLAIN,
-    audience: 'adult',
-    minAge: 6,
-    form: 'tablet',
-    actives: LORA,
-    flags: starchFlags(STARCH_70_SET),
-    verdict: 'clean',
-    note: STARCH_NOTE,
-    source: `${STARCH_SRC} Package NDC 11523-6655-9 is 80 tablets in 1 bottle in 1 carton.`,
-  }),
-    expand({
-    id: 'claritin-b144-tablets-starch-90',
-    productName: 'Claritin 24-Hour Allergy Tablets (90ct)',
-    formulaId: PLAIN,
-    audience: 'adult',
-    minAge: 6,
-    form: 'tablet',
-    actives: LORA,
-    flags: starchFlags(STARCH_SET),
-    verdict: 'clean',
-    note: STARCH_NOTE,
-    source: `${STARCH_SRC} Package NDC 11523-7237-9 is 90 tablets in 1 bottle in 1 carton. Package NDC 11523-7237-5 is the same 90-count bottle.`,
-  }),
-                expand({
-    id: 'claritin-b144-liquigels-40',
-    productName: 'Claritin Liqui-Gels (40ct)',
-    formulaId: GEL,
-    audience: 'adult',
-    minAge: 6,
-    form: 'liquid-filled capsule',
-    actives: LORA,
-    flags: gelFlags(),
-    verdict: 'avoid',
-    note: GEL_NOTE,
-    source:
-      'DailyMed setid 8e14b61f-faf6-43a8-a080-75f64514217a, same liqui-gel inactive line. Package NDC 11523-7200-8 is 4 blisters of 10 in 1 carton, marketing status active. UPC left empty.',
-  }),
+      
+      
+    
+                
       expand({
     id: 'claritin-b144-reditabs-10',
     productName: 'Claritin RediTabs (10ct)',
@@ -351,87 +302,21 @@ export const BATCH144_KYR6B_CLARITIN_US_OTC: RatingRecord[] = [
     source:
       'DailyMed setid b681ea25-d00b-4c8a-8054-cc6f983ce337. Active loratadine 10 mg. Inactive ingredients: anhydrous citric acid, gelatin, mannitol, mint flavor. Package NDC 11523-7157-2 is 10 orally disintegrating tablets in 1 blister in 1 carton. UPC left empty. The 5 mg codes on claritin-reditabs were not copied.',
   }),
-        expand({
-    id: 'claritin-b144-reditabs-60',
-    productName: 'Claritin RediTabs (60ct)',
-    formulaId: REDITAB,
-    audience: 'adult',
-    minAge: 6,
-    form: 'orally disintegrating tablet',
-    actives: LORA,
-    flags: rediFlags(),
-    verdict: 'caution',
-    note: REDI_NOTE,
-    source:
-      'DailyMed setid b681ea25-d00b-4c8a-8054-cc6f983ce337, same RediTabs inactive line. Package NDC 11523-4329-2 is 6 blisters of 10 in 1 carton. This is one carton, not the twin pack NDC 11523-4329-1. UPC left empty.',
-  }),
-  expand({
-    id: 'claritin-b144-reditabs-70',
-    productName: 'Claritin RediTabs (70ct)',
-    formulaId: REDITAB,
-    audience: 'adult',
-    minAge: 6,
-    form: 'orally disintegrating tablet',
-    actives: LORA,
-    flags: rediFlags(),
-    verdict: 'caution',
-    note: REDI_NOTE,
-    source:
-      'DailyMed setid b681ea25-d00b-4c8a-8054-cc6f983ce337, same RediTabs inactive line. Package NDC 11523-7157-9 is 7 blisters of 10 in 1 carton. UPC left empty.',
-  }),
-        expand({
-    id: 'claritin-b144-chew-cool-mint-24',
-    productName: 'Claritin Chewable Tablets, Cool Mint (24ct)',
-    formulaId: MINT,
-    audience: 'adult',
-    minAge: 6,
-    form: 'chewable tablet',
-    actives: LORA,
-    flags: mintFlags(),
-    verdict: 'avoid',
-    note: MINT_NOTE,
-    source:
-      'DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6, same cool-mint inactive line. Package NDC 11523-4364-1 is 3 blisters of 8 in 1 carton. UPC left empty.',
-  }),
-  expand({
-    id: 'claritin-b144-chew-cool-mint-56',
-    productName: 'Claritin Chewable Tablets, Cool Mint (56ct)',
-    formulaId: MINT,
-    audience: 'adult',
-    minAge: 6,
-    form: 'chewable tablet',
-    actives: LORA,
-    flags: mintFlags(),
-    verdict: 'avoid',
-    note: MINT_NOTE,
-    source:
-      'DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6, same cool-mint inactive line. Package NDC 11523-4364-4 is 7 blisters of 8 in 1 carton. UPC left empty.',
-  }),
-        expand({
-    id: 'claritin-b144-kids-syrup-5oz',
-    productName: "Children's Claritin Allergy Syrup, Grape (5 fl oz)",
-    formulaId: KIDS_LIQUID,
-    audience: 'kids',
-    minAge: 2,
-    form: 'liquid',
-    actives: SYRUP_ACTIVE,
-    flags: kidsLiquidFlags(),
-    verdict: 'caution',
-    honestNote: '',
-    note: SYRUP_NOTE,
-    source:
-      'DailyMed setid 170061e9-e529-4ff0-e054-00144ff8d46c, same grape syrup inactive line. Package NDC 11523-4360-3 is 150 mL in 1 bottle in 1 carton. UPC left empty.',
-  }),
+        
+  
+        
+  
+        
   ];
 
 const ROWS = BATCH144_KYR6B_CLARITIN_US_OTC;
-if (ROWS.length !== 16) throw new Error(`batch144 row count ${ROWS.length}`);
-if (new Set(ROWS.map((r) => r.id)).size !== 16) throw new Error('batch144 duplicate id');
+if (ROWS.length !== 7) throw new Error(`batch144 row count ${ROWS.length}`);
+if (new Set(ROWS.map((r) => r.id)).size !== 7) throw new Error('batch144 duplicate id');
 if (ROWS.some((r) => r.barcode)) throw new Error('batch144 unexpected upc');
 const clean = ROWS.filter((r) => r.verdict === 'clean');
 const caution = ROWS.filter((r) => r.verdict === 'caution');
 const avoid = ROWS.filter((r) => r.verdict === 'avoid');
-if (clean.length !== 9 || caution.length !== 4 || avoid.length !== 3) {
+if (clean.length !== 6 || caution.length !== 1 || avoid.length !== 0) {
   throw new Error(`batch144 verdicts ${clean.length}/${caution.length}/${avoid.length}`);
 }
 if (clean.some((r) => r.formulaId !== MCC && r.formulaId !== PLAIN)) throw new Error('batch144 clean formula');
