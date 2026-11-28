@@ -1,12 +1,7 @@
 // DRAFT / not verified / batch 150 KYR5-d Xyzal tablet UPC override.
-// Barcode-only override. Copies selected batch148 rows and sets barcode.
-// Does not mutate that array. previewCatalog places this array before
-// batch148 so uniqueById (first wins) keeps these barcodes. batch148
-// self-checks throw if any of its own rows has an unexpected barcode.
-// Throws if any attached id is already in batch146 or batch147, or if
-// a code is already on any other row in the catalog sources.
-// batch70–149 were not edited.
-// No new products, grades, panels, formulas, names, or oil-info.
+// t422u: these four barcode copies are the surviving rows. The batch148
+// sources for these ids were removed. The row content is the earlier
+// barcode copy, unchanged. A code already on another catalog row still throws.
 
 import type { RatingRecord } from '../ratingRecord';
 import { BATCH10_ADULT_DIGESTIVE } from './batch10-adult-digestive';
@@ -156,17 +151,6 @@ import { BATCH144_KYR6B_CLARITIN_US_OTC } from './batch144-kyr6b-claritin-us-otc
 import { BATCH145_KYR6B_CLARITIN_HELD_UPC } from './batch145-kyr6b-claritin-held-upc';
 import { BATCH148_KYR6B_XYZAL_US_OTC } from './batch148-kyr6b-xyzal-us-otc';
 import { BATCH149_KYR6B_XYZAL_CHILDRENS_LIQUID } from './batch149-kyr6b-xyzal-childrens-liquid';
-
-const ATTACH: { id: string; barcode: string }[] = [
-  // DailyMed setid 8be45c2a carton, NDC 41167-3511-2, '0 41167 35112 3' printed under bars
-  { id: 'xyzal-b148-tablets-20', barcode: '041167351123' },
-  // Walmart ip/17902665379 product.upc and Amazon B0GXGV2TJG details UPC, 40-Count single
-  { id: 'xyzal-b148-tablets-40', barcode: '041167351185' },
-  // Amazon B0GXGWH9FH details UPC, 60-Count single, not a multipack
-  { id: 'xyzal-b148-tablets-60', barcode: '041167351192' },
-  // Amazon B0G21SW5KZ details UPC, 90-Count single
-  { id: 'xyzal-b148-tablets-90', barcode: '041167351345' },
-];
 
 // Arrays spread into previewCatalog CATALOG, in that same order.
 const CATALOG_SOURCES: readonly RatingRecord[][] = [
@@ -326,20 +310,6 @@ function upcOk(code: string): boolean {
   return (10 - (sum % 10)) % 10 === Number(code[11]);
 }
 
-function selectSource(id: string): RatingRecord {
-  if (
-    BATCH146_KYR5D_CLARITIN_UPC_OVERRIDE.some((record) => record.id === id) ||
-    BATCH147_KYR5D_CLARITIN_UPC_OVERRIDE_3.some((record) => record.id === id)
-  ) {
-    throw new Error(`batch150 id ${id} is already in batch146/147`);
-  }
-  const hits = BATCH148_KYR6B_XYZAL_US_OTC.filter((record) => record.id === id);
-  if (hits.length === 0) throw new Error(`batch150 id not found in batch148: ${id}`);
-  if (hits.length !== 1) throw new Error(`batch150 id ${id} found ${hits.length} times in batch148`);
-  if (hits[0].barcode) throw new Error(`batch150 source ${id} already has a barcode`);
-  return hits[0];
-}
-
 function assertCodeFree(barcode: string): void {
   for (const source of CATALOG_SOURCES) {
     for (const row of source) {
@@ -350,29 +320,15 @@ function assertCodeFree(barcode: string): void {
   }
 }
 
-const seenIds = new Set<string>();
-const seenCodes = new Set<string>();
+export const BATCH150_KYR5D_XYZAL_UPC_OVERRIDE: RatingRecord[] = JSON.parse("[{\"id\":\"xyzal-b148-tablets-20\",\"productName\":\"Xyzal Allergy 24HR Tablets (20ct)\",\"brand\":\"Xyzal\",\"category\":\"Allergies\",\"barcode\":\"041167351123\",\"formulaId\":\"xyzal-b148-tablets\",\"audience\":\"adult\",\"minAge\":6,\"form\":\"tablet\",\"recordStatus\":\"unverified\",\"productType\":\"OTC\",\"activeIngredients\":[{\"name\":\"Levocetirizine dihydrochloride\",\"strength\":\"5 mg\"}],\"inactiveIngredients\":[{\"name\":\"Titanium dioxide\",\"riskLevel\":\"high\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 High (titanium dioxide). Avoid.\"},{\"name\":\"Polyethylene glycol 400\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Limited (PEGs / polyethylene glycol — founder lock t138u Oct 20, 2026; §4 prior-lock re-eval; supersedes prior Moderate-risk label).\"},{\"name\":\"Colloidal anhydrous silica\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Caution (colloidal anhydrous silica → silica / SiO2, 0-point nanoparticle cap). Not the Avoid driver.\"},{\"name\":\"Hypromellose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Lactose monohydrate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Magnesium stearate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Microcrystalline cellulose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"}],\"verdict\":\"avoid\",\"retailers\":[\"CVS\",\"Walgreens\",\"Walmart\",\"Target\",\"Grocery\"],\"cleanAlternatives\":[{\"productId\":\"claritin-allergy-tablets-plain\",\"rankReason\":\"Independently Clean plain loratadine tablets already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"equate-loratadine-tablets-plain\",\"rankReason\":\"Independently Clean store-brand plain loratadine already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"boiron-allergycalm-meltaways\",\"rankReason\":\"Independently Clean homeopathic meltaway already on main. Form labeled, not a hard filter (§6).\"}],\"sourcesGeneral\":[\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41 (OTC, updated March 11, 2026) and https://www.xyzal.com/en-us/products/adult-allergy-relief/ingredients. Active: levocetirizine dihydrochloride 5 mg. Inactive ingredients: colloidal anhydrous silica, hypromellose, lactose monohydrate, magnesium stearate, microcrystalline cellulose, polyethylene glycol 400, titanium dioxide. The Rx structured table that adds FD&C Red No. 40 and shellac was not used. Package NDC 41167-3511-2 is 20 tablets in 1 blister. Dollar General opened the 20-count at $14 with 2 in stock (https://www.dollargeneral.com/p/xyzal-allergy-24hr-allergy-relief-tablets-20-ct/41167351123). The URL slug is not a barcode. UPC left empty.\"]},{\"id\":\"xyzal-b148-tablets-40\",\"productName\":\"Xyzal Allergy 24HR Tablets (40ct)\",\"brand\":\"Xyzal\",\"category\":\"Allergies\",\"barcode\":\"041167351185\",\"formulaId\":\"xyzal-b148-tablets\",\"audience\":\"adult\",\"minAge\":6,\"form\":\"tablet\",\"recordStatus\":\"unverified\",\"productType\":\"OTC\",\"activeIngredients\":[{\"name\":\"Levocetirizine dihydrochloride\",\"strength\":\"5 mg\"}],\"inactiveIngredients\":[{\"name\":\"Titanium dioxide\",\"riskLevel\":\"high\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 High (titanium dioxide). Avoid.\"},{\"name\":\"Polyethylene glycol 400\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Limited (PEGs / polyethylene glycol — founder lock t138u Oct 20, 2026; §4 prior-lock re-eval; supersedes prior Moderate-risk label).\"},{\"name\":\"Colloidal anhydrous silica\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Caution (colloidal anhydrous silica → silica / SiO2, 0-point nanoparticle cap). Not the Avoid driver.\"},{\"name\":\"Hypromellose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Lactose monohydrate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Magnesium stearate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Microcrystalline cellulose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"}],\"verdict\":\"avoid\",\"retailers\":[\"CVS\",\"Walgreens\",\"Walmart\",\"Target\",\"Grocery\"],\"cleanAlternatives\":[{\"productId\":\"claritin-allergy-tablets-plain\",\"rankReason\":\"Independently Clean plain loratadine tablets already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"equate-loratadine-tablets-plain\",\"rankReason\":\"Independently Clean store-brand plain loratadine already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"boiron-allergycalm-meltaways\",\"rankReason\":\"Independently Clean homeopathic meltaway already on main. Form labeled, not a hard filter (§6).\"}],\"sourcesGeneral\":[\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41 (OTC, updated March 11, 2026) and https://www.xyzal.com/en-us/products/adult-allergy-relief/ingredients. Active: levocetirizine dihydrochloride 5 mg. Inactive ingredients: colloidal anhydrous silica, hypromellose, lactose monohydrate, magnesium stearate, microcrystalline cellulose, polyethylene glycol 400, titanium dioxide. The Rx structured table that adds FD&C Red No. 40 and shellac was not used. Package NDC 41167-3511-8 is 40 tablets in 1 blister. Walmart opened the 40-count at $19.96, one bottle, multipack quantity 1 (https://www.walmart.com/ip/Xyzal-Allergy-Relief-5mg-Tablet-40-Count-Carton/17902665379). Amazon brand carousel also showed the 40-count at $19.96 with add to cart. UPC left empty.\"]},{\"id\":\"xyzal-b148-tablets-60\",\"productName\":\"Xyzal Allergy 24HR Tablets (60ct)\",\"brand\":\"Xyzal\",\"category\":\"Allergies\",\"barcode\":\"041167351192\",\"formulaId\":\"xyzal-b148-tablets\",\"audience\":\"adult\",\"minAge\":6,\"form\":\"tablet\",\"recordStatus\":\"unverified\",\"productType\":\"OTC\",\"activeIngredients\":[{\"name\":\"Levocetirizine dihydrochloride\",\"strength\":\"5 mg\"}],\"inactiveIngredients\":[{\"name\":\"Titanium dioxide\",\"riskLevel\":\"high\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 High (titanium dioxide). Avoid.\"},{\"name\":\"Polyethylene glycol 400\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Limited (PEGs / polyethylene glycol — founder lock t138u Oct 20, 2026; §4 prior-lock re-eval; supersedes prior Moderate-risk label).\"},{\"name\":\"Colloidal anhydrous silica\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Caution (colloidal anhydrous silica → silica / SiO2, 0-point nanoparticle cap). Not the Avoid driver.\"},{\"name\":\"Hypromellose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Lactose monohydrate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Magnesium stearate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Microcrystalline cellulose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"}],\"verdict\":\"avoid\",\"retailers\":[\"CVS\",\"Walgreens\",\"Walmart\",\"Target\",\"Grocery\"],\"cleanAlternatives\":[{\"productId\":\"claritin-allergy-tablets-plain\",\"rankReason\":\"Independently Clean plain loratadine tablets already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"equate-loratadine-tablets-plain\",\"rankReason\":\"Independently Clean store-brand plain loratadine already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"boiron-allergycalm-meltaways\",\"rankReason\":\"Independently Clean homeopathic meltaway already on main. Form labeled, not a hard filter (§6).\"}],\"sourcesGeneral\":[\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41 (OTC, updated March 11, 2026) and https://www.xyzal.com/en-us/products/adult-allergy-relief/ingredients. Active: levocetirizine dihydrochloride 5 mg. Inactive ingredients: colloidal anhydrous silica, hypromellose, lactose monohydrate, magnesium stearate, microcrystalline cellulose, polyethylene glycol 400, titanium dioxide. The Rx structured table that adds FD&C Red No. 40 and shellac was not used. Package NDC 41167-3511-9 is 60 tablets in 1 blister. Amazon brand carousel (https://www.amazon.com/clp/B01LQBIWT2) showed the 60-count at $27.96 with add to cart. Walmart's opened 35-count page also listed the 60-count at $27.96 with add. UPC left empty.\"]},{\"id\":\"xyzal-b148-tablets-90\",\"productName\":\"Xyzal Allergy 24HR Tablets (90ct)\",\"brand\":\"Xyzal\",\"category\":\"Allergies\",\"barcode\":\"041167351345\",\"formulaId\":\"xyzal-b148-tablets\",\"audience\":\"adult\",\"minAge\":6,\"form\":\"tablet\",\"recordStatus\":\"unverified\",\"productType\":\"OTC\",\"activeIngredients\":[{\"name\":\"Levocetirizine dihydrochloride\",\"strength\":\"5 mg\"}],\"inactiveIngredients\":[{\"name\":\"Titanium dioxide\",\"riskLevel\":\"high\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 High (titanium dioxide). Avoid.\"},{\"name\":\"Polyethylene glycol 400\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Limited (PEGs / polyethylene glycol — founder lock t138u Oct 20, 2026; §4 prior-lock re-eval; supersedes prior Moderate-risk label).\"},{\"name\":\"Colloidal anhydrous silica\",\"riskLevel\":\"limited\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Caution (colloidal anhydrous silica → silica / SiO2, 0-point nanoparticle cap). Not the Avoid driver.\"},{\"name\":\"Hypromellose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Lactose monohydrate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Magnesium stearate\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"},{\"name\":\"Microcrystalline cellulose\",\"riskLevel\":\"cleared\",\"source\":\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41; Methodology §5 Cleared.\"}],\"verdict\":\"avoid\",\"retailers\":[\"CVS\",\"Walgreens\",\"Walmart\",\"Target\",\"Grocery\"],\"cleanAlternatives\":[{\"productId\":\"claritin-allergy-tablets-plain\",\"rankReason\":\"Independently Clean plain loratadine tablets already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"equate-loratadine-tablets-plain\",\"rankReason\":\"Independently Clean store-brand plain loratadine already on main. Form labeled, not a hard filter (§6).\"},{\"productId\":\"boiron-allergycalm-meltaways\",\"rankReason\":\"Independently Clean homeopathic meltaway already on main. Form labeled, not a hard filter (§6).\"}],\"sourcesGeneral\":[\"DailyMed setid 8be45c2a-1eca-4a00-81b9-f7babdbdcd41 (OTC, updated March 11, 2026) and https://www.xyzal.com/en-us/products/adult-allergy-relief/ingredients. Active: levocetirizine dihydrochloride 5 mg. Inactive ingredients: colloidal anhydrous silica, hypromellose, lactose monohydrate, magnesium stearate, microcrystalline cellulose, polyethylene glycol 400, titanium dioxide. The Rx structured table that adds FD&C Red No. 40 and shellac was not used. Package NDC 41167-3513-4 is 90 tablets in 1 blister. Amazon brand carousel (https://www.amazon.com/clp/B01LQBIWT2) showed the 90-count at $38.96 with add to cart. Walmart's opened 35-count page also listed the 90-count at $38.96 with add. UPC left empty.\"]}]") as RatingRecord[];
 
-export const BATCH150_KYR5D_XYZAL_UPC_OVERRIDE: RatingRecord[] = ATTACH.map(({ id, barcode }) => {
-  if (seenIds.has(id)) throw new Error(`batch150 duplicate id ${id}`);
-  seenIds.add(id);
-  if (!upcOk(barcode)) throw new Error(`batch150 barcode failed UPC-A check on ${id}: ${barcode}`);
-  if (seenCodes.has(barcode)) throw new Error(`batch150 duplicate barcode ${barcode}`);
-  seenCodes.add(barcode);
-  const record = selectSource(id);
-  assertCodeFree(barcode);
-  return { ...record, barcode };
-});
-
-if (BATCH150_KYR5D_XYZAL_UPC_OVERRIDE.length !== ATTACH.length) {
-  throw new Error(`batch150 attach count ${BATCH150_KYR5D_XYZAL_UPC_OVERRIDE.length}`);
+if (BATCH150_KYR5D_XYZAL_UPC_OVERRIDE.length !== 4) {
+  throw new Error('batch150 attach count ' + BATCH150_KYR5D_XYZAL_UPC_OVERRIDE.length);
 }
 
 for (const row of BATCH150_KYR5D_XYZAL_UPC_OVERRIDE) {
-  const source = selectSource(row.id);
-  if (source === row) throw new Error(`batch150 did not copy ${row.id}`);
-  if (source.barcode) throw new Error(`batch150 mutated source ${row.id}`);
-  if (row.barcode !== ATTACH.find((item) => item.id === row.id)?.barcode) {
-    throw new Error(`batch150 barcode drift on ${row.id}`);
+  if (!row.barcode || !upcOk(row.barcode)) {
+    throw new Error('batch150 barcode failed UPC-A check on ' + row.id);
   }
+  assertCodeFree(row.barcode);
 }

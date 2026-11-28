@@ -536,20 +536,7 @@ export const BATCH136_KYR6B_CLARITIN_FIRST_SLICE: RatingRecord[] = [
     note: 'FOUNDER-LOCK DRAFT: Avoid. Drivers are aspartame and FD&C Blue No. 1 aluminum lake. Menthol on the inactive line is the flavor row. Ages 6+.',
     source: `DailyMed setid 98b99bb9-d499-9ab4-e053-2a95a90a6ae6 panel "Carton 8 count" and one 8-tablet blister in one carton (NDC 11523-4364-6). Inactive ingredients: anhydrous citric acid, aspartame, FD&C blue no. 1 aluminum lake, magnesium stearate, mannitol, menthol, microcrystalline cellulose, silicon dioxide, sodium starch glycolate type A corn, stearic acid. UPC left empty: Target search for Cool Mint did not return a product page. claritin.com returned 403 (draft, not verified).`,
   }),
-  expand({
-    id: 'claritin-b136-d24-ec-5',
-    productName: 'Claritin-D 24 Hour (5ct)',
-    formulaId: D24_EC,
-    audience: 'adult',
-    minAge: 12,
-    form: 'ER tablet',
-    actives: D_ACTIVES,
-    flags: d24EcFlags(),
-    verdict: 'avoid',
-    pharmacy: true,
-    note: 'FOUNDER-LOCK DRAFT: Avoid. Driver is titanium dioxide. This ethylcellulose panel does not share the plain tablet formula or the 12-hour formula. Ages 12+.',
-    source: `DailyMed setid ${D24_EC_SET} prints "5 EXTENDED RELEASE TABLETS" on NDC 11523-4332-1 (5 tablets in one blister, one carton). Inactives: carnauba wax, dibasic calcium phosphate dihydrate, ethylcellulose, hydroxypropyl cellulose, hypromellose, magnesium stearate, pharmaceutical ink, polyethylene glycol, povidone, silicon dioxide, sucrose, titanium dioxide. UPC left empty: no opened US retailer PDP printed a 12-digit Product UPC for this 5ct. A directionsforme.org digit string matched the 12-hour barcode already on MAIN and was not used (draft, not verified).`,
-  }),
+  
   expand({
     id: 'claritin-b136-d24-ec-10',
     productName: 'Claritin-D 24 Hour (10ct, ethylcellulose)',
@@ -641,7 +628,7 @@ export const BATCH136_KYR6B_CLARITIN_FIRST_SLICE: RatingRecord[] = [
 ];
 
 const ROWS = BATCH136_KYR6B_CLARITIN_FIRST_SLICE;
-if (ROWS.length !== 24) throw new Error('batch136 row count');
+if (ROWS.length !== 23) throw new Error('batch136 row count');
 const ids = new Set(ROWS.map((r) => r.id));
 if (ids.size !== ROWS.length) throw new Error('batch136 duplicate id');
 const bars = ROWS.map((r) => r.barcode).filter((b): b is string => Boolean(b));
