@@ -87,6 +87,12 @@ export type RatingRecord = {
   cleanAlternatives?: CleanAlternative[];
 
   sourcesGeneral?: string[]; // any additional citations not tied to a specific ingredient
+
+  // Inactive monetization infrastructure (§10). Null / false / zero at launch. Not launch UI.
+  global_partner_url?: string;
+  is_sponsored?: boolean;
+  sponsor_id?: string;
+  click_tracker_count?: number;
 };
 
 // Draft rating batches (not wired into Clean Picks UI): lib/rating-drafts/
