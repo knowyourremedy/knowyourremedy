@@ -3,7 +3,7 @@
 **Status:** v1.6 working draft
 **Scope:** OTC medicines, vitamins, supplements (protein powder in scope but dormant — see PROJECT_NOTES §2)
 **Pending:** attorney review (public "Avoid" labeling + the documented basis behind each high-risk flag)
-**Where ratings are stored (Nov 28, 2026):** Graded rows still live in `lib/rating-drafts/` and the lighter Clean Picks arrays in `lib/clean-picks/*Picks.ts`. The record shape is `lib/ratingRecord.ts`. The table migration is `supabase/migrations/20261128215955_create_rating_records.sql` (`public.rating_records`). It has not been applied to the live database, and no catalog data has been imported.
+**Where ratings are stored (Nov 28, 2026):** Ratings now live in Supabase table `public.rating_records` (project `pmmvwbddolpcisjqvpcp`, migration version `20261128222414`). The record shape is `lib/ratingRecord.ts`. The TypeScript copies remain in `lib/rating-drafts/`. The lighter Clean Picks arrays in `lib/clean-picks/*Picks.ts` were not imported.
 
 ## Standing rules (t310u, Nov 17, 2026)
 
