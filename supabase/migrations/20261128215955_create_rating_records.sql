@@ -3,6 +3,129 @@
 -- created_at and updated_at are table metadata, not RatingRecord fields.
 -- Not applied to a live database by this file. No seed and no inserts.
 -- medicine_cabinet and the submission/review queue are not created here.
+--
+-- Array-element checks live in immutable SQL functions. Postgres rejects a
+-- subquery written directly inside a CHECK constraint.
+
+create or replace function public.rating_records_valid_active_ingredients(value jsonb)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when pg_catalog.jsonb_typeof(value) = 'array' then not exists (
+      select 1
+      from pg_catalog.jsonb_array_elements(value) as item
+      where pg_catalog.jsonb_typeof(item) <> 'object'
+        or pg_catalog.jsonb_typeof(item -> 'name') <> 'string'
+        or (
+          item ? 'strength'
+          and pg_catalog.jsonb_typeof(item -> 'strength') <> 'string'
+        )
+    )
+    else false
+  end;
+$$;
+
+create or replace function public.rating_records_valid_inactive_ingredients(value jsonb)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when pg_catalog.jsonb_typeof(value) = 'array' then not exists (
+      select 1
+      from pg_catalog.jsonb_array_elements(value) as item
+      where pg_catalog.jsonb_typeof(item) <> 'object'
+        or pg_catalog.jsonb_typeof(item -> 'name') <> 'string'
+        or item ->> 'riskLevel' not in ('cleared', 'limited', 'moderate', 'high')
+        or (
+          item ? 'source'
+          and pg_catalog.jsonb_typeof(item -> 'source') <> 'string'
+        )
+        or (
+          item ? 'why'
+          and pg_catalog.jsonb_typeof(item -> 'why') <> 'string'
+        )
+        or (
+          item ? 'stackCountExempt'
+          and pg_catalog.jsonb_typeof(item -> 'stackCountExempt') <> 'boolean'
+        )
+    )
+    else false
+  end;
+$$;
+
+create or replace function public.rating_records_valid_retailers(value jsonb)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when pg_catalog.jsonb_typeof(value) = 'array' then not exists (
+      select 1
+      from pg_catalog.jsonb_array_elements(value) as item
+      where pg_catalog.jsonb_typeof(item) <> 'string'
+    )
+    else false
+  end;
+$$;
+
+create or replace function public.rating_records_valid_user_photos(value jsonb)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when pg_catalog.jsonb_typeof(value) = 'array' then not exists (
+      select 1
+      from pg_catalog.jsonb_array_elements(value) as item
+      where pg_catalog.jsonb_typeof(item) <> 'object'
+        or pg_catalog.jsonb_typeof(item -> 'url') <> 'string'
+        or item ->> 'source' not in ('catalog', 'user')
+        or pg_catalog.jsonb_typeof(item -> 'verifiedSku') <> 'boolean'
+    )
+    else false
+  end;
+$$;
+
+create or replace function public.rating_records_valid_clean_alternatives(value jsonb)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when pg_catalog.jsonb_typeof(value) = 'array' then not exists (
+      select 1
+      from pg_catalog.jsonb_array_elements(value) as item
+      where pg_catalog.jsonb_typeof(item) <> 'object'
+        or pg_catalog.jsonb_typeof(item -> 'productId') <> 'string'
+        or pg_catalog.jsonb_typeof(item -> 'rankReason') <> 'string'
+    )
+    else false
+  end;
+$$;
+
+create or replace function public.rating_records_valid_sources_general(value jsonb)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $$
+  select case
+    when pg_catalog.jsonb_typeof(value) = 'array' then not exists (
+      select 1
+      from pg_catalog.jsonb_array_elements(value) as item
+      where pg_catalog.jsonb_typeof(item) <> 'string'
+    )
+    else false
+  end;
+$$;
 
 create table public.rating_records (
   id text primary key,
@@ -50,39 +173,10 @@ create table public.rating_records (
     verdict in ('clean', 'caution', 'avoid')
   ),
   constraint rating_records_active_ingredients_check check (
-    jsonb_typeof("activeIngredients") = 'array'
-    and not exists (
-      select 1
-      from jsonb_array_elements("activeIngredients") as item
-      where jsonb_typeof(item) <> 'object'
-        or jsonb_typeof(item -> 'name') <> 'string'
-        or (
-          item ? 'strength'
-          and jsonb_typeof(item -> 'strength') <> 'string'
-        )
-    )
+    public.rating_records_valid_active_ingredients("activeIngredients")
   ),
   constraint rating_records_inactive_ingredients_check check (
-    jsonb_typeof("inactiveIngredients") = 'array'
-    and not exists (
-      select 1
-      from jsonb_array_elements("inactiveIngredients") as item
-      where jsonb_typeof(item) <> 'object'
-        or jsonb_typeof(item -> 'name') <> 'string'
-        or item ->> 'riskLevel' not in ('cleared', 'limited', 'moderate', 'high')
-        or (
-          item ? 'source'
-          and jsonb_typeof(item -> 'source') <> 'string'
-        )
-        or (
-          item ? 'why'
-          and jsonb_typeof(item -> 'why') <> 'string'
-        )
-        or (
-          item ? 'stackCountExempt'
-          and jsonb_typeof(item -> 'stackCountExempt') <> 'boolean'
-        )
-    )
+    public.rating_records_valid_inactive_ingredients("inactiveIngredients")
   ),
   constraint rating_records_active_safety_flag_check check (
     "activeSafetyFlag" is null
@@ -94,12 +188,7 @@ create table public.rating_records (
     )
   ),
   constraint rating_records_retailers_check check (
-    jsonb_typeof(retailers) = 'array'
-    and not exists (
-      select 1
-      from jsonb_array_elements(retailers) as item
-      where jsonb_typeof(item) <> 'string'
-    )
+    public.rating_records_valid_retailers(retailers)
   ),
   constraint rating_records_product_image_check check (
     "productImage" is null
@@ -112,41 +201,15 @@ create table public.rating_records (
   ),
   constraint rating_records_user_photos_check check (
     "userPhotos" is null
-    or (
-      jsonb_typeof("userPhotos") = 'array'
-      and not exists (
-        select 1
-        from jsonb_array_elements("userPhotos") as item
-        where jsonb_typeof(item) <> 'object'
-          or jsonb_typeof(item -> 'url') <> 'string'
-          or item ->> 'source' not in ('catalog', 'user')
-          or jsonb_typeof(item -> 'verifiedSku') <> 'boolean'
-      )
-    )
+    or public.rating_records_valid_user_photos("userPhotos")
   ),
   constraint rating_records_clean_alternatives_check check (
     "cleanAlternatives" is null
-    or (
-      jsonb_typeof("cleanAlternatives") = 'array'
-      and not exists (
-        select 1
-        from jsonb_array_elements("cleanAlternatives") as item
-        where jsonb_typeof(item) <> 'object'
-          or jsonb_typeof(item -> 'productId') <> 'string'
-          or jsonb_typeof(item -> 'rankReason') <> 'string'
-      )
-    )
+    or public.rating_records_valid_clean_alternatives("cleanAlternatives")
   ),
   constraint rating_records_sources_general_check check (
     "sourcesGeneral" is null
-    or (
-      jsonb_typeof("sourcesGeneral") = 'array'
-      and not exists (
-        select 1
-        from jsonb_array_elements("sourcesGeneral") as item
-        where jsonb_typeof(item) <> 'string'
-      )
-    )
+    or public.rating_records_valid_sources_general("sourcesGeneral")
   )
 );
 
