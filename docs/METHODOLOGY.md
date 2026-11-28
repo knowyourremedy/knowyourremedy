@@ -3,7 +3,7 @@
 **Status:** v1.6 working draft
 **Scope:** OTC medicines, vitamins, supplements (protein powder in scope but dormant — see PROJECT_NOTES §2)
 **Pending:** attorney review (public "Avoid" labeling + the documented basis behind each high-risk flag)
-**Where ratings are stored (Nov 28, 2026):** Ratings now live in Supabase table `public.rating_records` (project `pmmvwbddolpcisjqvpcp`, migration version `20261128222414`). The record shape is `lib/ratingRecord.ts`. The TypeScript copies remain in `lib/rating-drafts/`. The lighter Clean Picks arrays in `lib/clean-picks/*Picks.ts` were not imported.
+**Where ratings are stored (Nov 28, 2026):** Ratings now live in Supabase table `public.rating_records` (project `pmmvwbddolpcisjqvpcp`, migration version `20261128222414`). The record shape is `lib/ratingRecord.ts`. The TypeScript copies remain in `lib/rating-drafts/`. The lighter Clean Picks arrays in `lib/clean-picks/*Picks.ts` were not imported. t421u compared the 50 duplicate ids. 0 later copies were identical, so 0 were removed, and all 50 later copies are held. `supabase/migrations/20261128224000_rating_records_public_read.sql` adds SELECT-only policy `rating_records_public_read` for `anon` and `authenticated`. Live apply of that policy follows the merge.
 
 ## Standing rules (t310u, Nov 17, 2026)
 
