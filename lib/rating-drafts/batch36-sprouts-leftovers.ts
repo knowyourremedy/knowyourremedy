@@ -594,7 +594,7 @@ function alcoholRow(a: AlcoholDraft): RatingRecord {
         ),
       ]
     : [...ALTS.herb];
-  return row({
+  const record = row({
     id: a.id,
     productName: a.productName,
     category: a.category,
@@ -614,6 +614,21 @@ function alcoholRow(a: AlcoholDraft): RatingRecord {
     cite,
     alts: capAlts,
   });
+  if (a.id === 'sprouts-detox-drops') {
+    return {
+      ...record,
+      honestNote:
+        'Caution. Driver is grain alcohol as the extract vehicle (Limited, not Avoid). 46–56% by volume is that vehicle’s strength, not a new token. Deionized water is Cleared. Same row as sprouts-detox-drops. 1 fl oz. Rev 150702. Draft, not verified.',
+    };
+  }
+  if (a.id === 'sprouts-parasite-cleanse-liquid') {
+    return {
+      ...record,
+      honestNote:
+        'Caution. Driver is grain alcohol as the extract vehicle (Limited, not Avoid). 46–56% by volume is that vehicle’s strength, not a new token. Deionized water is Cleared. Same row as sprouts-parasite-cleanse-liquid. 1 fl oz. Rev 160404. Draft, not verified.',
+    };
+  }
+  return record;
 }
 
 function silicaFlags(cite: string, extraCleared: string[] = []): IngredientFlag[] {
