@@ -11,7 +11,6 @@ type Profile = {
   is_guardian: boolean | null
   terms_agreed_at: string | null
   privacy_agreed_at: string | null
-  is_founding_member: boolean | null
   subscription_tier: 'free' | 'premium' | null
   selected_tier_at_signup: 'free' | 'premium' | null
   subscription_started_at: string | null
@@ -42,6 +41,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
   const [loading, setLoading] = useState(true)
   const [showAddProfile, setShowAddProfile] = useState(false)
   const [showVerifyBanner, setShowVerifyBanner] = useState(!emailVerified)
+  const [cancelPrompt, setCancelPrompt] = useState(false)
 
   useEffect(() => {
     const loadData = async () => {
@@ -143,11 +143,42 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
 
         <div className="mb-8 p-5 bg-[#f4f1ea] border border-[#d9d4c5] rounded-xl">
           <p className="text-sm text-[#1a1a1a] leading-relaxed">
-            $10/year with a 7-day free trial.
+            Today’s price is $10/year. Lock it in for as long as you remain subscribed.
           </p>
           <p className="text-sm text-[#3a3a3a] leading-relaxed mt-2">
             The trial is active until billing is wired.
           </p>
+          {cancelPrompt ? (
+            <div className="mt-4">
+              <p className="text-sm text-[#1a1a1a] leading-relaxed">
+                Canceling ends your locked-in price. If you come back later, you’ll pay whatever the price is then.
+              </p>
+              <div className="flex gap-2 mt-3">
+                <button
+                  type="button"
+                  onClick={() => setCancelPrompt(false)}
+                  className="text-xs px-4 py-2 bg-[#2d4a3e] text-white rounded-md font-medium"
+                >
+                  Confirm
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCancelPrompt(false)}
+                  className="text-xs px-4 py-2 bg-white border border-[#d4d1c5] text-[#3a3a3a] rounded-md font-medium"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setCancelPrompt(true)}
+              className="mt-4 text-xs px-4 py-2 bg-white border border-[#d4d1c5] text-[#3a3a3a] rounded-md font-medium"
+            >
+              Cancel subscription
+            </button>
+          )}
         </div>
 
         {/* Family profiles section */}

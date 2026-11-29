@@ -69,7 +69,6 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
           terms_version: 1,
           privacy_agreed_at: now,
           privacy_version: 1,
-          is_founding_member: true,
           subscription_tier: null,
           selected_tier_at_signup: null,
         }
@@ -192,7 +191,7 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
             </div>
 
             {mode === 'signup' && (
-              <p className="text-sm text-[#1a1a1a] mb-6">$10/year with a 7-day free trial.</p>
+              <p className="text-sm text-[#1a1a1a] mb-6">Today’s price is $10/year. Lock it in for as long as you remain subscribed.</p>
             )}
 
             {/* Error message */}

@@ -80,7 +80,7 @@ export default function TermsPage() {
         Free accounts include one family profile, basic dose tracking, and access to all remedy pages, the dosage calculator, the interaction checker, and pregnancy safety indicators.
       </p>
       <p>
-        Premium subscriptions are billed at <strong>$10 per year</strong>. Users who subscribe during the founding member period are grandfathered into the $10/year rate for the lifetime of their continuous subscription, regardless of future price changes.
+        Premium subscriptions are billed at <strong>$10 per year</strong>. Anyone who signs up locks in the current subscription price ($10/year) for as long as they stay subscribed. If they cancel and later sign up again, they pay whatever the price is at that new signup.
       </p>
       <p>
         You may cancel your premium subscription at any time. Cancellations take effect at the end of the current billing period. We do not provide refunds for partial billing periods.

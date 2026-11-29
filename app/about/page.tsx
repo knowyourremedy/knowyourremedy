@@ -260,7 +260,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Founding Member CTA Section */}
       <section style={{
         backgroundColor: '#2d4a3e',
         padding: '4rem 2rem',
@@ -268,39 +267,15 @@ export default function Home() {
         margin: '0'
       }}>
         <div style={{ maxWidth: '600px', margin: '0 auto' }}>
-          <div style={{
-            display: 'inline-block',
-            backgroundColor: 'rgba(255,255,255,0.12)',
-            color: '#c8e6c0',
-            padding: '0.35rem 0.9rem',
-            borderRadius: '50px',
-            fontSize: '0.75rem',
-            fontWeight: '600',
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            marginBottom: '1.25rem',
-            fontFamily: 'var(--font-inter), sans-serif'
-          }}>
-            Founding Members
-          </div>
           <h2 style={{
             fontFamily: 'var(--font-playfair), Georgia, serif',
             fontSize: 'clamp(1.5rem, 3vw, 2rem)',
             fontWeight: '700',
             color: '#ffffff',
-            marginBottom: '1rem'
-          }}>
-            Lock in $10/year — for life
-          </h2>
-          <p style={{
-            fontFamily: 'var(--font-inter), sans-serif',
-            color: '#b8d4c0',
-            fontSize: '1rem',
-            lineHeight: '1.7',
             marginBottom: '2rem'
           }}>
-            The barcode scanner is on the way — point it at any product and instantly know if it&apos;s clean, caution, or avoid. Join now as a founding member and keep today&apos;s price for life, even as it rises for everyone after. Free to browse everything today; no charge until the scanner launches.
-          </p>
+            Today’s price is $10/year. Lock it in for as long as you remain subscribed.
+          </h2>
           <a href="/account" style={{
             display: 'inline-block',
             backgroundColor: '#fff',
@@ -312,7 +287,7 @@ export default function Home() {
             fontFamily: 'var(--font-inter), sans-serif',
             textDecoration: 'none',
           }}>
-            Claim your founding spot
+            Create Account
           </a>
         </div>
       </section>

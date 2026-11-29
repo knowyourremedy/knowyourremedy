@@ -118,7 +118,7 @@ export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
                 lineHeight: '1.6',
                 marginBottom: '1.25rem',
               }}>
-                🎉 Sign up now and lock in <strong>$10/year forever</strong> — founding member pricing, guaranteed for life.
+                Today’s price is $10/year. Lock it in for as long as you remain subscribed.
               </div>
             )}
 

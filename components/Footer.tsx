@@ -120,7 +120,7 @@ export default function Footer() {
               lineHeight: '1.6',
               marginBottom: '1rem'
             }}>
-              Barcode scanner, saved family profiles, offline access. $10/year founding member price.
+              Barcode scanner, saved family profiles, offline access. Today’s price is $10/year. Lock it in for as long as you remain subscribed.
             </p>
             <div style={{
               display: 'inline-block',
