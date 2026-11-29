@@ -2,39 +2,34 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { createClient } from '@supabase/supabase-js';
-import {
-  VERDICT_COLORS,
-  VERDICT_LABELS,
-  VERDICT_TYPE_COLORS,
-} from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { fetchRatingByBarcode, fetchRatingById } from '@/lib/ratings/supabaseRatings';
-import { presentRatingRecord, useRatingCatalog } from '@/lib/ratings/useRatingCatalog';
+import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import { isParkedBrowseRecord } from '@/lib/scan-preview/parkedBrowseIds';
 import {
   getPreviewCabinetServerSnapshot,
   getPreviewCabinetSnapshot,
   getPreviewViewedServerSnapshot,
   getPreviewViewedSnapshot,
-  PREVIEW_SWITCHER,
-  PREVIEW_SWITCHER_IDS,
   subscribePreviewCabinet,
   subscribePreviewViewed,
   togglePreviewCabinetId,
 } from '@/lib/scan-preview/previewClient';
+import { useSearchIndex } from '@/lib/search/useSearchIndex';
 import CabinetScreen from './CabinetScreen';
+import HistoryScreen from './HistoryScreen';
 import HomeScreen from './HomeScreen';
 import PostScanProductScreen from './PostScanProductScreen';
-import ScanDummyControl from './ScanDummyControl';
+import ScanCamera from './ScanCamera';
 import SearchScreen, { EMPTY_SEARCH_STATE, type SearchViewState } from './SearchScreen';
 import { ScanMissScreen } from './ScanMissScreen';
 import PhotoSubmitScreen from './PhotoSubmitScreen';
 
 const BRAND_GREEN = '#2d4a3e';
 const CANVAS = '#faf7f2';
-const SCANNER_TOAST = 'Scanner coming soon.';
+const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in your browser settings and try again.';
 
-type ChromeTab = 'home' | 'scan' | 'search' | 'cabinet';
+type ChromeTab = 'home' | 'history' | 'search' | 'cabinet';
 
 type Props = {
   initialId?: string;
@@ -67,14 +62,11 @@ function TabIcon({ tab }: { tab: ChromeTab }) {
       </svg>
     );
   }
-  if (tab === 'scan') {
+  if (tab === 'history') {
     return (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M5 8.5V6.2A1.2 1.2 0 0 1 6.2 5H8.5" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M15.5 5H17.8A1.2 1.2 0 0 1 19 6.2V8.5" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M19 15.5v2.3A1.2 1.2 0 0 1 17.8 19H15.5" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M8.5 19H6.2A1.2 1.2 0 0 1 5 17.8V15.5" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M4.5 12h15" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+        <circle cx="12" cy="12" r="7.2" stroke={stroke} strokeWidth="1.6" />
+        <path d="M12 8.2V12l2.6 1.8" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
@@ -94,77 +86,6 @@ function TabIcon({ tab }: { tab: ChromeTab }) {
       <circle cx="9.8" cy="14.2" r="0.75" fill={stroke} />
       <circle cx="14.2" cy="14.2" r="0.75" fill={stroke} />
     </svg>
-  );
-}
-
-function ScanTab({
-  onScan,
-  code,
-  onCode,
-  onCheck,
-}: {
-  onScan: () => void;
-  code: string;
-  onCode: (value: string) => void;
-  onCheck: () => void;
-}) {
-  return (
-    <div style={{
-      background: CANVAS,
-      minHeight: '100%',
-      padding: '1.35rem 1.15rem 1.5rem',
-      fontFamily: 'var(--font-inter), sans-serif',
-    }}>
-      <div style={{
-        fontFamily: 'var(--font-playfair), Georgia, serif',
-        fontSize: '1.45rem',
-        fontWeight: 700,
-        color: '#1a2e27',
-        marginBottom: '1.1rem',
-        letterSpacing: '-0.02em',
-      }}>
-        Scan
-      </div>
-      <ScanDummyControl onScan={onScan} />
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          onCheck();
-        }}
-        style={{ marginTop: '0.9rem', display: 'flex', gap: 8 }}
-      >
-        <input
-          value={code}
-          onChange={(event) => onCode(event.target.value)}
-          inputMode="numeric"
-          aria-label="Barcode"
-          placeholder="Enter a barcode"
-          style={{
-            flex: 1,
-            border: '1px solid #e5dfd4',
-            borderRadius: 12,
-            padding: '0.7rem 0.8rem',
-            fontSize: '0.92rem',
-            fontFamily: 'inherit',
-          }}
-        />
-        <button
-          type="submit"
-          style={{
-            background: BRAND_GREEN,
-            color: '#fff',
-            border: 'none',
-            borderRadius: 12,
-            padding: '0.7rem 0.85rem',
-            fontWeight: 700,
-            fontFamily: 'inherit',
-            cursor: 'pointer',
-          }}
-        >
-          Check
-        </button>
-      </form>
-    </div>
   );
 }
 
@@ -202,8 +123,8 @@ export default function ScanPreviewApp({
   initialBarcode,
   initialMaster = false,
 }: Props) {
-  const catalog = useRatingCatalog();
-  const [selectedId, setSelectedId] = useState(initialId ?? PREVIEW_SWITCHER[0].id);
+  const catalog = useSearchIndex();
+  const [selectedId, setSelectedId] = useState(initialId ?? '');
   const [tab, setTab] = useState<ChromeTab>('home');
   const [productOpen, setProductOpen] = useState(Boolean(initialId || initialBarcode));
   const [toast, setToast] = useState<string | null>(null);
@@ -212,8 +133,10 @@ export default function ScanPreviewApp({
   const [extra, setExtra] = useState<ReadonlyMap<string, RatingRecord>>(() => new Map());
   const [isMasterUser, setIsMasterUser] = useState(initialMaster);
   const [missCode, setMissCode] = useState<string | null>(null);
-  const [upcDraft, setUpcDraft] = useState('');
   const [photoOpen, setPhotoOpen] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const [cameraError, setCameraError] = useState<string | null>(null);
+  const [productMissing, setProductMissing] = useState(false);
   const cabinetJson = useSyncExternalStore(
     subscribePreviewCabinet,
     getPreviewCabinetSnapshot,
@@ -237,18 +160,21 @@ export default function ScanPreviewApp({
     });
   }
 
-  function findRecord(id: string): RatingRecord | undefined {
-    return catalog.byId.get(id) ?? extra.get(id);
+  function findListed(id: string): RatingRecord | undefined {
+    return extra.get(id) ?? catalog.byId.get(id);
   }
 
-  const record = findRecord(selectedId);
-  const inSwitcher = record ? PREVIEW_SWITCHER_IDS.includes(record.id) : true;
+  function findRecord(id: string): RatingRecord | undefined {
+    return findListed(id);
+  }
+
+  const fullRecord = selectedId ? extra.get(selectedId) : undefined;
   const cabinetRecords = useMemo(
-    () => recordsForIds(cabinetIds, (id) => catalog.byId.get(id) ?? extra.get(id)),
+    () => recordsForIds(cabinetIds, (id) => extra.get(id) ?? catalog.byId.get(id)),
     [cabinetIds, catalog.byId, extra],
   );
   const viewedRecords = useMemo(
-    () => recordsForIds(viewedIds, (id) => catalog.byId.get(id) ?? extra.get(id)),
+    () => recordsForIds(viewedIds, (id) => extra.get(id) ?? catalog.byId.get(id)),
     [catalog.byId, extra, viewedIds],
   );
 
@@ -299,34 +225,61 @@ export default function ScanPreviewApp({
     console.info('scan miss', { upc: code, at: new Date().toISOString() });
     setMissCode(code);
     setProductOpen(false);
-    setTab('scan');
+    setCameraOpen(false);
+    setTab('home');
   }
 
-  function checkUpc() {
-    const code = upcDraft.trim();
-    if (!/^\d{8,14}$/.test(code)) {
-      setToast('Enter 8 to 14 digits.');
-      return;
-    }
-    fetchRatingByBarcode(code).then((result) => {
-      if (!result.ok) {
-        setToast(result.error);
+  function barcodeCandidates(code: string): string[] {
+    const digits = code.replace(/\D/g, '');
+    const candidates = [digits];
+    if (digits.length === 13 && digits.startsWith('0')) candidates.push(digits.slice(1));
+    if (digits.length === 12) candidates.push(`0${digits}`);
+    return candidates.filter((candidate, index) => /^\d{8,14}$/.test(candidate) && candidates.indexOf(candidate) === index);
+  }
+
+  function lookupBarcode(code: string) {
+    const candidates = barcodeCandidates(code);
+    if (candidates.length === 0) return;
+    const tryNext = (index: number) => {
+      const candidate = candidates[index];
+      if (!candidate) {
+        noteMiss(candidates[0]);
         return;
       }
-      if (!result.record) {
-        noteMiss(code);
-        return;
-      }
-      setMissCode(null);
-      remember(result.record);
-      selectProduct(result.record.id);
-    });
+      fetchRatingByBarcode(candidate).then((result) => {
+        if (!result.ok) {
+          setCameraError(result.error);
+          setCameraOpen(false);
+          setTab('home');
+          return;
+        }
+        if (!result.record) {
+          tryNext(index + 1);
+          return;
+        }
+        setMissCode(null);
+        setCameraError(null);
+        remember(result.record);
+        selectProduct(result.record.id);
+      });
+    };
+    tryNext(0);
+  }
+
+  function openCamera() {
+    setCameraError(null);
+    setToast(null);
+    setPhotoOpen(false);
+    setProductOpen(false);
+    setMissCode(null);
+    setCameraOpen(true);
   }
 
   function openPhotos() {
     setPhotoOpen(true);
     setProductOpen(false);
-    setTab('scan');
+    setCameraOpen(false);
+    setTab('home');
   }
 
   function patchSearch(patch: Partial<SearchViewState>) {
@@ -336,22 +289,28 @@ export default function ScanPreviewApp({
   function selectProduct(id: string) {
     setSelectedId(id);
     setProductOpen(true);
+    setProductMissing(false);
+    setCameraOpen(false);
     replacePreviewId(id);
-    if (findRecord(id)) return;
+    if (extra.has(id)) return;
     fetchRatingById(id).then((result) => {
-      if (!result.ok || !result.record) return;
+      if (!result.ok || !result.record) {
+        setProductMissing(true);
+        return;
+      }
       remember(result.record);
     });
-  }
-
-  function showScannerToast() {
-    setToast(SCANNER_TOAST);
   }
 
   function goTab(next: ChromeTab) {
     setTab(next);
     setProductOpen(false);
+    setCameraOpen(false);
     setToast(null);
+    if (next === 'home') {
+      setMissCode(null);
+      setPhotoOpen(false);
+    }
     if (next === 'cabinet') setCabinetLandKey((value) => value + 1);
   }
 
@@ -404,59 +363,6 @@ export default function ScanPreviewApp({
         display: 'flex',
         flexDirection: 'column',
       }}>
-        <div style={{ marginBottom: '0.5rem', flexShrink: 0 }}>
-          <div style={{
-            fontSize: '0.66rem',
-            fontWeight: 700,
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
-            color: '#7a8a78',
-            marginBottom: 6,
-          }}>
-            Draft preview · {record?.recordStatus ?? (catalog.status === 'error' ? 'unavailable' : 'loading')}
-          </div>
-          <div style={{
-            display: 'flex',
-            gap: 6,
-          }}>
-            {PREVIEW_SWITCHER.map((item) => {
-              const active = record?.id === item.id;
-              const color = VERDICT_COLORS[item.verdict];
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => selectProduct(item.id)}
-                  style={{
-                    flex: 1,
-                    background: active ? color : '#fff',
-                    color: active ? VERDICT_TYPE_COLORS[item.verdict] : color,
-                    border: `1px solid ${color}`,
-                    borderRadius: 999,
-                    padding: '0.4rem 0.3rem',
-                    fontSize: '0.76rem',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                  }}
-                >
-                  {VERDICT_LABELS[item.verdict]}
-                </button>
-              );
-            })}
-          </div>
-          {!inSwitcher && (
-            <div style={{ fontSize: '0.78rem', color: '#5a635e', marginTop: 8, lineHeight: 1.45 }}>
-              Viewing a cleaner match from this shelf. Tap a verdict above to return to the three draft previews.
-            </div>
-          )}
-          {catalog.status === 'error' && (
-            <div style={{ fontSize: '0.78rem', color: '#5a635e', marginTop: 8, lineHeight: 1.45 }}>
-              {catalog.error ?? 'Ratings are unavailable.'}
-            </div>
-          )}
-        </div>
-
         <div style={{
           background: CANVAS,
           border: '1px solid #e8e0d0',
@@ -477,31 +383,45 @@ export default function ScanPreviewApp({
             flexDirection: !productOpen && tab === 'search' ? 'column' : undefined,
             position: 'relative',
           }}>
-            {productOpen && record && (
+            {cameraOpen && (
+              <ScanCamera
+                onCode={(code) => {
+                  setCameraOpen(false);
+                  lookupBarcode(code);
+                }}
+                onClose={() => setCameraOpen(false)}
+                onError={(message) => {
+                  setCameraOpen(false);
+                  setCameraError(message || CAMERA_ERROR);
+                  setTab('home');
+                }}
+              />
+            )}
+            {productOpen && fullRecord && !cameraOpen && (
               <PostScanProductScreen
-                key={record.id}
-                record={record}
+                key={fullRecord.id}
+                record={fullRecord}
                 catalog={catalog.records}
                 findRecord={findRecord}
                 onOpenProduct={selectProduct}
                 onBack={() => setProductOpen(false)}
-                saved={cabinetIds.includes(record.id)}
+                saved={cabinetIds.includes(fullRecord.id)}
                 onToggleSaved={handleToggleSaved}
                 onToast={setToast}
               />
             )}
-            {productOpen && !record && (
+            {productOpen && !fullRecord && !cameraOpen && (
               <div style={{ padding: '1.25rem 1.1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
-                {catalog.status === 'error'
-                  ? catalog.error ?? 'Ratings are unavailable.'
-                  : catalog.status === 'loading'
-                    ? 'Loading ratings…'
-                    : 'This product is not in the catalog.'}
+                {productMissing
+                  ? 'This product is not in the catalog.'
+                  : catalog.status === 'error'
+                    ? catalog.error ?? 'Ratings are unavailable.'
+                    : 'Loading ratings…'}
               </div>
             )}
             <div
               style={{
-                display: productOpen ? 'none' : tab === 'search' ? 'flex' : undefined,
+                display: productOpen || cameraOpen ? 'none' : tab === 'search' ? 'flex' : undefined,
                 flex: tab === 'search' ? 1 : undefined,
                 minHeight: tab === 'search' ? 0 : undefined,
                 height: tab === 'search' ? '100%' : undefined,
@@ -509,37 +429,6 @@ export default function ScanPreviewApp({
               }}
             >
             {tab === 'home' ? (
-              <HomeScreen
-                viewed={viewedRecords}
-                onScan={showScannerToast}
-                onOpenProduct={selectProduct}
-              />
-            ) : tab === 'search' ? (
-              <div style={{ flex: 1, minHeight: 0, height: '100%', display: 'flex', flexDirection: 'column' }}>
-                <SearchScreen
-                  records={catalog.records}
-                  categories={catalog.categories}
-                  status={catalog.status}
-                  error={catalog.error}
-                  state={searchState}
-                  onStateChange={patchSearch}
-                  onOpenProduct={selectProduct}
-                  missCode={missCode}
-                  isMaster={isMasterUser}
-                  onAddPhotos={openPhotos}
-                />
-              </div>
-            ) : tab === 'cabinet' ? (
-              <CabinetScreen
-                key={cabinetLandKey}
-                saved={cabinetRecords}
-                onOpenProduct={selectProduct}
-                onUnsave={(id) => {
-                  handleToggleSaved(id);
-                  setToast('Removed.');
-                }}
-              />
-            ) : (
               photoOpen && missCode ? (
                 <PhotoSubmitScreen
                   upc={missCode}
@@ -556,16 +445,71 @@ export default function ScanPreviewApp({
                   onAddPhotos={openPhotos}
                 />
               ) : (
-                <ScanTab
-                  onScan={showScannerToast}
-                  code={upcDraft}
-                  onCode={setUpcDraft}
-                  onCheck={checkUpc}
-                />
+                <HomeScreen onScan={openCamera} cameraError={cameraError} />
               )
+            ) : tab === 'history' ? (
+              <HistoryScreen viewed={viewedRecords} onOpenProduct={selectProduct} />
+            ) : tab === 'search' ? (
+              <div style={{ flex: 1, minHeight: 0, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                <SearchScreen
+                  records={catalog.records}
+                  categories={catalog.categories}
+                  status={catalog.status}
+                  error={catalog.error}
+                  state={searchState}
+                  onStateChange={patchSearch}
+                  onOpenProduct={selectProduct}
+                  missCode={missCode}
+                  isMaster={isMasterUser}
+                  onAddPhotos={openPhotos}
+                />
+              </div>
+            ) : (
+              <CabinetScreen
+                key={cabinetLandKey}
+                saved={cabinetRecords}
+                onOpenProduct={selectProduct}
+                onUnsave={(id) => {
+                  handleToggleSaved(id);
+                  setToast('Removed.');
+                }}
+              />
             )}
             </div>
           </div>
+
+          {(tab === 'history' || tab === 'cabinet') && !productOpen && !cameraOpen && !photoOpen && (
+            <button
+              type="button"
+              aria-label="Tap to scan"
+              onClick={openCamera}
+              style={{
+                position: 'absolute',
+                right: 16,
+                bottom: 72,
+                zIndex: 4,
+                width: 56,
+                height: 56,
+                borderRadius: '50%',
+                border: 'none',
+                background: BRAND_GREEN,
+                color: '#fff',
+                boxShadow: '0 8px 20px rgba(26, 46, 39, 0.22)',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 8.5V6.2A1.2 1.2 0 0 1 6.2 5H8.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <path d="M15.5 5H17.8A1.2 1.2 0 0 1 19 6.2V8.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <path d="M19 15.5v2.3A1.2 1.2 0 0 1 17.8 19H15.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <path d="M8.5 19H6.2A1.2 1.2 0 0 1 5 17.8V15.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <path d="M4.5 12h15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+            </button>
+          )}
 
           {toast && (
             <div
@@ -603,7 +547,7 @@ export default function ScanPreviewApp({
           >
             {([
               ['home', 'Home'],
-              ['scan', 'Scan'],
+              ['history', 'History'],
               ['search', 'Search'],
               ['cabinet', 'Cabinet'],
             ] as const).map(([key, label]) => {
