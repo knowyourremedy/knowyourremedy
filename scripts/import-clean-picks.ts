@@ -3,10 +3,10 @@
  *
  *   npx tsx scripts/import-clean-picks.ts --emit-sql <dir>
  *
- * Id is the slug of the product name. The four slugs that already exist
- * on rating_records are stored in rating_record_id. Every other
- * rating_record_id is null. why is copied verbatim. verdict is copied
- * only when the pick sets one. Nothing else is invented.
+ * Id is the slug of the product name. rating_record_id is set only for
+ * the links below. The t430u links point at a different rating id.
+ * Every other rating_record_id is null. why is copied verbatim. verdict
+ * is copied only when the pick sets one. Nothing else is invented.
  */
 
 import fs from 'fs';
@@ -15,12 +15,15 @@ import { ALLERGY_PICKS } from '../lib/clean-picks/allergyPicks';
 import { COLD_FLU_PICKS } from '../lib/clean-picks/coldFluPicks';
 import { PAIN_FEVER_PICKS, type Pick } from '../lib/clean-picks/painFeverPicks';
 
-const LINKED = new Set([
-  'boiron-arnica-30c-pellets',
-  'umcka-cold-relief-syrup',
-  'badger-aromatic-chest-rub',
-  'genexa-allergy-care',
-]);
+const RATING_LINKS: Record<string, string> = {
+  'boiron-arnica-30c-pellets': 'boiron-arnica-30c-pellets',
+  'umcka-cold-relief-syrup': 'umcka-cold-relief-syrup',
+  'badger-aromatic-chest-rub': 'badger-aromatic-chest-rub',
+  'genexa-allergy-care': 'genexa-allergy-care',
+  'boiron-oscillococcinum': 'oscillococcinum',
+  'boiron-allergycalm': 'boiron-allergycalm-meltaways',
+  'sambucol-black-elderberry-original-syrup': 'sambucol-original-syrup',
+};
 
 const VERDICTS = new Set(['clean', 'caution', 'avoid']);
 
@@ -83,7 +86,7 @@ function rowsFromPicks(): Row[] {
         rank: index + 1,
         why: pick.why,
         verdict,
-        rating_record_id: LINKED.has(id) ? id : null,
+        rating_record_id: RATING_LINKS[id] ?? null,
       });
     });
   }
@@ -110,10 +113,19 @@ function insertSql(rows: Row[]): string {
 function main() {
   const rows = rowsFromPicks();
   if (rows.length !== 24) throw new Error(`Expected 24 picks, found ${rows.length}`);
-  const linked = rows.filter((row) => row.rating_record_id !== null).map((row) => row.id);
+  const linked = rows.filter((row) => row.rating_record_id !== null);
   const unlinked = rows.filter((row) => row.rating_record_id === null).map((row) => row.id);
-  if (linked.length !== 4) throw new Error(`Expected 4 links, found ${linked.join(', ')}`);
-  process.stdout.write(`rows ${rows.length}\nlinked ${linked.join(', ')}\nunlinked ${unlinked.join(', ')}\n`);
+  if (linked.length !== 7) {
+    throw new Error(`Expected 7 links, found ${linked.map((row) => row.id).join(', ')}`);
+  }
+  for (const [id, ratingId] of Object.entries(RATING_LINKS)) {
+    const row = rows.find((item) => item.id === id);
+    if (!row || row.rating_record_id !== ratingId) {
+      throw new Error(`Missing link ${id} -> ${ratingId}`);
+    }
+  }
+  const linkText = linked.map((row) => `${row.id} -> ${row.rating_record_id}`).join(', ');
+  process.stdout.write(`rows ${rows.length}\nlinked ${linkText}\nunlinked ${unlinked.join(', ')}\n`);
   const flag = process.argv.indexOf('--emit-sql');
   if (flag === -1) return;
   const dir = process.argv[flag + 1];
