@@ -24650,3 +24650,54 @@ assertBrandMark(
     throw new Error('flush-free niacin 60 and 240 must keep separate cartons');
   }
 }
+
+{
+  // Vitamins night run 2026-11-29 3:00 AM PT batch 1.
+  // Twenty cartons. Sibling counts, strengths, and forms do not share a file.
+  const batch300a: [string, string, string][] = [
+    ['springvalley-b273-mag-glycinate-powder-30', 'Spring Valley', 'springvalley-b273-mag-glycinate-powder-30.jpg'],
+    ['springvalley-b273-zinc-gummy-22-60', 'Spring Valley', 'springvalley-b273-zinc-gummy-22-60.jpg'],
+    ['springvalley-b273-iron-gummy-18-60', 'Spring Valley', 'springvalley-b273-iron-gummy-18-60.jpg'],
+    ['springvalley-b273-iron-65-100', 'Spring Valley', 'springvalley-b273-iron-65-100.jpg'],
+    ['springvalley-b273-mag-gummy-kids-30', 'Spring Valley', 'springvalley-b273-mag-gummy-kids-30.jpg'],
+    ['springvalley-b273-kids-calcium-d3-60', 'Spring Valley', 'springvalley-b273-kids-calcium-d3-60.jpg'],
+    ['springvalley-b273-kids-multi-gummy-120', 'Spring Valley', 'springvalley-b273-kids-multi-gummy-120.jpg'],
+    ['springvalley-b273-kids-multi-gummy-60', 'Spring Valley', 'springvalley-b273-kids-multi-gummy-60.jpg'],
+    ['springvalley-b273-krill-500-120', 'Spring Valley', 'springvalley-b273-krill-500-120.jpg'],
+    ['springvalley-b274-carnitine-500-30', 'Spring Valley', 'springvalley-b274-carnitine-500-30.jpg'],
+    ['springvalley-b274-arginine-1000-100', 'Spring Valley', 'springvalley-b274-arginine-1000-100.jpg'],
+    ['springvalley-b274-arginine-1000-50', 'Spring Valley', 'springvalley-b274-arginine-1000-50.jpg'],
+    ['springvalley-b274-glutamine-500-100', 'Spring Valley', 'springvalley-b274-glutamine-500-100.jpg'],
+    ['springvalley-b274-theanine-100-100', 'Spring Valley', 'springvalley-b274-theanine-100-100.jpg'],
+    ['springvalley-b274-lutein-20-30', 'Spring Valley', 'springvalley-b274-lutein-20-30.jpg'],
+    ['springvalley-b274-lutein-20-90', 'Spring Valley', 'springvalley-b274-lutein-20-90.jpg'],
+    ['springvalley-b274-mag-glycinate-gummy-100-60', 'Spring Valley', 'springvalley-b274-mag-glycinate-gummy-100-60.jpg'],
+    ['springvalley-b274-mag-ashwagandha-theanine-60', 'Spring Valley', 'springvalley-b274-mag-ashwagandha-theanine-60.jpg'],
+    ['springvalley-b274-magnesium-250-100', 'Spring Valley', 'springvalley-b274-magnesium-250-100.jpg'],
+    ['springvalley-b274-magnesium-400-250', 'Spring Valley', 'springvalley-b274-magnesium-400-250.jpg'],
+  ];
+  const seen300a = new Set<string>();
+  for (const [id, brand, file] of batch300a) {
+    if (seen300a.has(file)) throw new Error(`duplicate night-photo carton ${file}`);
+    seen300a.add(file);
+    assertExactCarton(id, brand, file);
+  }
+  const apart300a: string[][] = [
+    ['springvalley-b273-kids-multi-gummy-60', 'springvalley-b273-kids-multi-gummy-120', 'springvalley-b273-kids-calcium-d3-60'],
+    ['springvalley-b274-arginine-1000-50', 'springvalley-b274-arginine-1000-100'],
+    ['springvalley-b274-lutein-20-30', 'springvalley-b274-lutein-20-90'],
+    ['springvalley-b274-magnesium-250-100', 'springvalley-b274-magnesium-400-250'],
+    ['springvalley-b273-mag-glycinate-powder-30', 'springvalley-b273-mag-gummy-kids-30', 'springvalley-b274-mag-glycinate-gummy-100-60'],
+    ['springvalley-b273-iron-gummy-18-60', 'springvalley-b273-iron-65-100', 'springvalley-b234-iron-65-200'],
+  ];
+  for (const group of apart300a) {
+    const urls = group.map((id) => {
+      const image = previewOverlayImage({ id, formulaId: id, brand: 'Spring Valley' });
+      if (!image?.verifiedSku) throw new Error(`${id} must keep its own carton`);
+      return image.url;
+    });
+    if (new Set(urls).size !== group.length) {
+      throw new Error(`Vitamins siblings must not share a photo: ${group.join(', ')}`);
+    }
+  }
+}
