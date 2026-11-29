@@ -22,7 +22,7 @@ export default function Nav() {
     }
   }, [])
 
-  if (pathname === '/scan-preview' || pathname.startsWith('/scan-preview/')) {
+  if (pathname === '/' || pathname === '/scan-preview' || pathname.startsWith('/scan-preview/')) {
     return <style>{'body { padding-bottom: 0 !important; }'}</style>
   }
 
