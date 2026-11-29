@@ -102,60 +102,6 @@ export const BATCH140_KYR6B_SPROUTS_HELD_BOTTLES: RatingRecord[] = [
       `${PANEL} UPC 646670121401. Other ingredients: grain alcohol, purified water. Organic garlic bulb extract 988 mg. Rev 250315.`,
     ],
   },
-  {
-    id: 'sprouts-parasite-cleanse-liquid',
-    productName: 'Sprouts Parasite Cleanse Liquid',
-    brand: 'Sprouts',
-    category: DIGESTIVE,
-    barcode: '646670631405',
-    formulaId: 'sprouts-parasite-cleanse-liquid',
-    audience: ADULT,
-    minAge: 18,
-    form: 'liquid tincture',
-    recordStatus: UNVERIFIED,
-    productType: SUPPLEMENT,
-    activeIngredients: [
-      { name: 'Parasite cleanse herbal extract blend', strength: 'label serving' },
-    ],
-    inactiveIngredients: [
-      flag('Grain alcohol (46–56% by volume)', 'moderate', METH.grain),
-      flag('Deionized water', 'cleared', METH.water),
-    ],
-    verdict: 'caution',
-    honestNote:
-      'Caution. Driver is grain alcohol as the extract vehicle (Limited, not Avoid). 46–56% by volume is that vehicle’s strength, not a new token. Deionized water is Cleared. Same row as sprouts-parasite-cleanse-liquid. 1 fl oz. Rev 160404. Draft, not verified.',
-    retailers: [...RETAILERS],
-    cleanAlternatives: [CLEAN_LIQUID, CLEAN_CAP],
-    sourcesGeneral: [
-      `${PANEL} UPC 646670631405 already on this row. Other ingredients: grain alcohol 46–56% by volume, deionized water. Rev 160404.`,
-    ],
-  },
-  {
-    id: 'sprouts-detox-drops',
-    productName: 'Sprouts Detox Drops',
-    brand: 'Sprouts',
-    category: DIGESTIVE,
-    barcode: '646670116513',
-    formulaId: 'sprouts-detox-drops',
-    audience: ADULT,
-    minAge: 18,
-    form: 'liquid tincture',
-    recordStatus: UNVERIFIED,
-    productType: SUPPLEMENT,
-    activeIngredients: [{ name: 'Detox herbal extract blend', strength: 'label serving' }],
-    inactiveIngredients: [
-      flag('Grain alcohol (46–56% by volume)', 'moderate', METH.grain),
-      flag('Deionized water', 'cleared', METH.water),
-    ],
-    verdict: 'caution',
-    honestNote:
-      'Caution. Driver is grain alcohol as the extract vehicle (Limited, not Avoid). 46–56% by volume is that vehicle’s strength, not a new token. Deionized water is Cleared. Same row as sprouts-detox-drops. 1 fl oz. Rev 150702. Draft, not verified.',
-    retailers: [...RETAILERS],
-    cleanAlternatives: [CLEAN_LIQUID, CLEAN_CAP],
-    sourcesGeneral: [
-      `${PANEL} UPC 646670116513 already on this row. Other ingredients: grain alcohol 46–56% by volume, deionized water. Rev 150702.`,
-    ],
-  },
 ];
 
 function upcCheck(upc: string): boolean {
@@ -166,12 +112,12 @@ function upcCheck(upc: string): boolean {
 }
 
 const ROWS = BATCH140_KYR6B_SPROUTS_HELD_BOTTLES;
-if (ROWS.length !== 4) throw new Error('batch140 row count');
-if (new Set(ROWS.map((r) => r.id)).size !== 4) throw new Error('batch140 duplicate id');
+if (ROWS.length !== 2) throw new Error('batch140 row count');
+if (new Set(ROWS.map((r) => r.id)).size !== 2) throw new Error('batch140 duplicate id');
 if (ROWS.some((r) => !r.barcode || !upcCheck(r.barcode))) throw new Error('batch140 bad upc');
 const clean = ROWS.filter((r) => r.verdict === 'clean');
 const caution = ROWS.filter((r) => r.verdict === 'caution');
-if (clean.length !== 1 || caution.length !== 3) throw new Error('batch140 verdict tally');
+if (clean.length !== 1 || caution.length !== 1) throw new Error('batch140 verdict tally');
 if (clean.some((r) => r.inactiveIngredients.some((i) => i.riskLevel !== 'cleared'))) {
   throw new Error('batch140 clean has a flag');
 }
@@ -181,13 +127,8 @@ if (caution.some((r) => r.inactiveIngredients.some((i) => i.riskLevel === 'high'
 if (caution.some((r) => !r.inactiveIngredients.some((i) => i.name.toLowerCase().includes('grain alcohol') && (i.riskLevel === 'limited' || i.riskLevel === 'moderate')))) {
   throw new Error('batch140 missing grain alcohol driver');
 }
-const parasite = ROWS.find((r) => r.id === 'sprouts-parasite-cleanse-liquid');
-const detox = ROWS.find((r) => r.id === 'sprouts-detox-drops');
-if (!parasite || parasite.barcode !== '646670631405' || parasite.formulaId !== parasite.id) {
-  throw new Error('batch140 parasite reuse');
-}
-if (!detox || detox.barcode !== '646670116513' || detox.formulaId !== detox.id) {
-  throw new Error('batch140 detox reuse');
+if (ROWS.some((r) => r.id === 'sprouts-parasite-cleanse-liquid' || r.id === 'sprouts-detox-drops')) {
+  throw new Error('batch140 kept duplicate must stay deleted');
 }
 if (ROWS.some((r) => r.id.startsWith('sprouts-b140-') && (r.barcode === '646670631405' || r.barcode === '646670116513'))) {
   throw new Error('batch140 second row for an existing code');
