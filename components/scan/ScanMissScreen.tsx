@@ -88,12 +88,12 @@ const disabledButton: CSSProperties = {
 
 export function ScanMissScreen({
   isMaster,
-  onSearchCatalog,
-  onAddPhotos,
+  onSearchByName,
+  onInstantGrade,
 }: {
   isMaster: boolean;
-  onSearchCatalog: () => void;
-  onAddPhotos: () => void;
+  onSearchByName: () => void;
+  onInstantGrade: () => void;
 }) {
   return (
     <div style={screen}>
@@ -101,11 +101,13 @@ export function ScanMissScreen({
       <h2 style={headline}>{MISS_HEADLINE}</h2>
       <p style={hook}>{MISS_HOOK}</p>
       <p style={helper}>{MISS_HELPER}</p>
-      <button type="button" onClick={onSearchCatalog} style={primaryButton}>
-        Search catalog
+      <button type="button" onClick={onSearchByName} style={searchByName}>
+        <span>This product might already be in our catalog under a different barcode.</span>
+        <span>Tap to search by name.</span>
       </button>
-      <button type="button" onClick={onAddPhotos} style={secondaryButton}>
-        Add photos of this bottle for an instant grade
+      <button type="button" onClick={onInstantGrade} style={instantButton}>
+        <span>Not in our database yet</span>
+        <span>Tap for an instant grade</span>
       </button>
       {isMaster ? <MasterExtras /> : null}
     </div>
@@ -186,24 +188,46 @@ const helper: CSSProperties = {
   lineHeight: 1.45,
 };
 
-const primaryButton: CSSProperties = {
+const searchByName: CSSProperties = {
+  width: '100%',
+  margin: '0 0 0.75rem',
+  padding: 0,
+  background: 'none',
+  border: 'none',
+  color: GREEN,
+  fontWeight: 700,
+  fontSize: '0.95rem',
+  lineHeight: 1.45,
+  fontFamily: 'inherit',
+  textAlign: 'left',
+  cursor: 'pointer',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 2,
+};
+
+const instantButton: CSSProperties = {
   width: '100%',
   background: GREEN,
   color: '#fff',
   border: `1px solid ${GREEN}`,
-  borderRadius: 999,
+  borderRadius: 16,
   padding: '0.75rem 0.9rem',
   fontSize: '0.9rem',
   fontWeight: 700,
   fontFamily: 'inherit',
   cursor: 'pointer',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: 2,
+  lineHeight: 1.3,
 };
 
-const secondaryButton: CSSProperties = {
+const primaryButton: CSSProperties = {
   width: '100%',
-  marginTop: 8,
-  background: 'transparent',
-  color: GREEN,
+  background: GREEN,
+  color: '#fff',
   border: `1px solid ${GREEN}`,
   borderRadius: 999,
   padding: '0.75rem 0.9rem',
