@@ -2,14 +2,17 @@
  * §11 verify gate for a photo submission. Fail closed.
  * The UPC check is the same GS1 weighting already used for 12-digit codes
  * in the rating drafts (rightmost data digit times 3).
- * There is no single existing function that maps an arbitrary printed
- * inactive line to a locked methodology grade, so an OI line is not treated
- * as known. A new or unknown line cannot go live.
+ * Inactive lines match only through the existing exact-set lock checks.
  */
+
+import type { IngredientFlag } from '@/lib/ratingRecord';
+import { exactLockedInactive } from '@/lib/scan/exactLockedInactive';
 
 export type ReviewGateInput = {
   upc: string;
+  brand: string;
   productName: string;
+  category: string;
   form: string;
   packCount: string;
   inactiveLines: string[];
@@ -23,6 +26,7 @@ export type ReviewGateInput = {
 export type ReviewGate = {
   pass: boolean;
   reasons: string[];
+  inactiveIngredients: IngredientFlag[];
 };
 
 const IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
@@ -53,17 +57,22 @@ function photoOk(bytes: number, type: string, label: string, reasons: string[]) 
 
 export function reviewGate(input: ReviewGateInput): ReviewGate {
   const reasons: string[] = [];
+  const inactiveIngredients: IngredientFlag[] = [];
   if (!upcCheckDigitOk(input.upc)) reasons.push('UPC check digit is not valid');
+  if (!input.brand.trim()) reasons.push('Brand is missing');
   if (!input.productName.trim()) reasons.push('Front name is missing');
+  if (!input.category.trim()) reasons.push('Category is missing');
   if (!input.form.trim()) reasons.push('Form is missing');
   if (!input.packCount.trim()) reasons.push('Count is missing');
   photoOk(input.frontBytes, input.frontType, 'Front', reasons);
   photoOk(input.factsBytes, input.factsType, 'Facts', reasons);
   if (input.inactiveLines.length === 0) reasons.push('No inactive lines were confirmed');
   for (const line of input.inactiveLines) {
-    reasons.push(`Inactive line is not a proven locked token, so it cannot go live: ${line}`);
+    const match = exactLockedInactive(line);
+    if (match.matched) inactiveIngredients.push(match.flag);
+    else if (match.conflict) reasons.push(`Inactive line matches more than one lock grade: ${line}`);
+    else reasons.push(`Inactive line is not an exact locked token: ${line}`);
   }
   if (input.verifiedConflict) reasons.push('Barcode conflicts with a verified row');
-  reasons.push('Brand, category, active ingredients, and retailers have no source on this submission, so a rating row would invent them');
-  return { pass: false, reasons };
+  return { pass: reasons.length === 0, reasons, inactiveIngredients };
 }

@@ -1,6 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 import { isMaster } from '@/lib/auth/master';
 import { reviewGate } from '@/lib/scan/reviewGate';
+import {
+  computeVerdictFromInactiveIngredients,
+  replaceLimitedStackHonestNote,
+} from '@/lib/scan-preview/verdictFromFlags';
 
 const PENDING_COPY = 'This grade is from these photos and is pending verification.';
 
@@ -31,6 +35,14 @@ async function signedInEmail(request: Request): Promise<string | null> {
 function linesOf(value: FormDataEntryValue | null): string[] {
   if (typeof value !== 'string') return [];
   return value.split(/\r?\n/).map((line) => line.trim()).filter((line) => line.length > 0);
+}
+
+function activesOf(value: FormDataEntryValue | null): { name: string; strength?: string }[] {
+  return linesOf(value).map((line) => {
+    const parts = line.split(/\s+\|\s+/);
+    if (parts.length >= 2 && parts[0] && parts[1]) return { name: parts[0], strength: parts[1] };
+    return { name: line };
+  });
 }
 
 async function verifiedConflict(
@@ -68,10 +80,13 @@ export async function POST(request: Request) {
 
   const form = await request.formData();
   const upc = String(form.get('upc') ?? '').trim();
+  const brand = String(form.get('brand') ?? '').trim();
   const productName = String(form.get('productName') ?? '').trim();
+  const category = String(form.get('category') ?? '').trim();
   const formName = String(form.get('form') ?? '').trim();
   const packCount = String(form.get('packCount') ?? '').trim();
   const inactiveLines = linesOf(form.get('inactiveLines'));
+  const actives = activesOf(form.get('actives'));
   const intent = String(form.get('intent') ?? '');
   const front = form.get('front');
   const facts = form.get('facts');
@@ -82,7 +97,9 @@ export async function POST(request: Request) {
   const conflict = await verifiedConflict(admin, upc);
   const gate = reviewGate({
     upc,
+    brand,
     productName,
+    category,
     form: formName,
     packCount,
     inactiveLines,
@@ -115,7 +132,47 @@ export async function POST(request: Request) {
   }
 
   const forceInbox = !master || intent === 'inbox';
-  const destination = !forceInbox && gate.pass ? 'published' : 'inbox';
+  let destination: 'inbox' | 'published' = 'inbox';
+  let verdict: string | null = null;
+  if (!forceInbox && gate.pass) {
+    const ratingId = `photo-${upc}`;
+    const existing = await admin.from('rating_records').select('id, recordStatus').eq('id', ratingId).maybeSingle();
+    if (existing.error) {
+      gate.reasons.push('Could not check the existing rating row, so nothing was published');
+      gate.pass = false;
+    } else if (existing.data) {
+      gate.reasons.push('A rating row with this id already exists, so it was not overwritten');
+      gate.pass = false;
+    } else {
+      const rollup = computeVerdictFromInactiveIngredients(gate.inactiveIngredients);
+      const honestNote = rollup.cause === 'limited_stack'
+        ? replaceLimitedStackHonestNote(undefined, rollup.limitedStackTokens ?? [])
+        : null;
+      const published = await admin.from('rating_records').insert({
+        id: ratingId,
+        productName,
+        brand,
+        category,
+        barcode: upc,
+        form: formName,
+        recordStatus: 'provisional-pending-review',
+        activeIngredients: actives,
+        inactiveIngredients: gate.inactiveIngredients,
+        verdict: rollup.verdict,
+        honestNote,
+        retailers: [],
+        sourcesGeneral: ['Photo submission. This grade is from these photos and is pending verification.'],
+      });
+      if (published.error) {
+        console.error('provisional rating insert failed', published.error.message);
+        gate.reasons.push('The provisional row was not written');
+        gate.pass = false;
+      } else {
+        destination = 'published';
+        verdict = rollup.verdict;
+      }
+    }
+  }
   const { error } = await admin.from('review_inbox').insert({
     id,
     upc,
@@ -127,7 +184,15 @@ export async function POST(request: Request) {
     facts_photo_path: factsPath,
     submitted_by: userId,
     status: destination,
-    gate: { pass: gate.pass, reasons: gate.reasons, master },
+    gate: {
+      pass: gate.pass,
+      reasons: gate.reasons,
+      master,
+      brand: brand || null,
+      category: category || null,
+      actives,
+      verdict,
+    },
   });
   if (error) {
     console.error('review inbox insert failed', error.message);
@@ -140,5 +205,6 @@ export async function POST(request: Request) {
     master,
     reasons: master ? gate.reasons : [],
     pendingCopy: destination === 'published' ? PENDING_COPY : null,
+    verdict,
   });
 }
