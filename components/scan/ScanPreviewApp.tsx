@@ -18,9 +18,9 @@ import {
 import { useSearchIndex } from '@/lib/search/useSearchIndex';
 import CabinetScreen from './CabinetScreen';
 import HistoryScreen from './HistoryScreen';
-import HomeScreen from './HomeScreen';
 import PostScanProductScreen from './PostScanProductScreen';
 import ScanCamera from './ScanCamera';
+import ScannerStage from './ScannerStage';
 import SearchScreen, { EMPTY_SEARCH_STATE, type SearchViewState } from './SearchScreen';
 import { ScanMissScreen } from './ScanMissScreen';
 import PhotoSubmitScreen from './PhotoSubmitScreen';
@@ -379,22 +379,29 @@ export default function ScanPreviewApp({
             flex: 1,
             overflow: !productOpen && tab === 'search' ? 'hidden' : 'auto',
             minHeight: 0,
-            display: !productOpen && tab === 'search' ? 'flex' : undefined,
-            flexDirection: !productOpen && tab === 'search' ? 'column' : undefined,
+            display: 'flex',
+            flexDirection: 'column',
             position: 'relative',
           }}>
             {cameraOpen && (
-              <ScanCamera
-                onCode={(code) => {
-                  setCameraOpen(false);
-                  lookupBarcode(code);
-                }}
+              <ScannerStage
+                mode="camera"
+                onScan={openCamera}
                 onClose={() => setCameraOpen(false)}
-                onError={(message) => {
-                  setCameraOpen(false);
-                  setCameraError(message || CAMERA_ERROR);
-                  setTab('home');
-                }}
+                cameraError={cameraError}
+                camera={(
+                  <ScanCamera
+                    onCode={(code) => {
+                      setCameraOpen(false);
+                      lookupBarcode(code);
+                    }}
+                    onError={(message) => {
+                      setCameraOpen(false);
+                      setCameraError(message || CAMERA_ERROR);
+                      setTab('home');
+                    }}
+                  />
+                )}
               />
             )}
             {productOpen && fullRecord && !cameraOpen && (
@@ -421,11 +428,11 @@ export default function ScanPreviewApp({
             )}
             <div
               style={{
-                display: productOpen || cameraOpen ? 'none' : tab === 'search' ? 'flex' : undefined,
-                flex: tab === 'search' ? 1 : undefined,
-                minHeight: tab === 'search' ? 0 : undefined,
-                height: tab === 'search' ? '100%' : undefined,
-                flexDirection: tab === 'search' ? 'column' : undefined,
+                display: productOpen || cameraOpen ? 'none' : 'flex',
+                flex: 1,
+                minHeight: 0,
+                height: '100%',
+                flexDirection: 'column',
               }}
             >
             {tab === 'home' ? (
@@ -445,7 +452,12 @@ export default function ScanPreviewApp({
                   onAddPhotos={openPhotos}
                 />
               ) : (
-                <HomeScreen onScan={openCamera} cameraError={cameraError} />
+                <ScannerStage
+                  mode="rest"
+                  onScan={openCamera}
+                  onClose={() => setCameraOpen(false)}
+                  cameraError={cameraError}
+                />
               )
             ) : tab === 'history' ? (
               <HistoryScreen viewed={viewedRecords} onOpenProduct={selectProduct} />
