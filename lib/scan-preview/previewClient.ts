@@ -2790,6 +2790,18 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'springvalley-b272-d-mannose-120': brandMark('springvalley-mark.png'),
   // D3 5,000 IU plus K2, 120 softgels. No matching 120-count K2 face.
   'springvalley-b272-d3-k2-5000-120': brandMark('springvalley-mark.png'),
+  // Vitamins night run 2026-11-29 1:45 AM PT batch 2.
+  // Tried each SKU. No matching count on a 3D face. Same wordmark.
+  // Per-id only so unattempted Spring Valley rows stay letters.
+  // Organic flaxseed oil 1,400 mg, 90 softgels. Retrieved faces were
+  // 1,200 mg / 200 and 1,000 mg / 100. Do not glue either.
+  'springvalley-b273-flax-1400-90': brandMark('springvalley-mark.png'),
+  // Organic flaxseed oil 1,200 mg, 200 softgels. The 200-count face
+  // does not print Organic. Do not glue the non-organic bottle.
+  'springvalley-b273-flax-1200-200': brandMark('springvalley-mark.png'),
+  // Glucosamine plus turmeric and black pepper, 60 tablets. Retrieved
+  // faces were turmeric 550 mg and triple-strength glucosamine. Do not glue.
+  'springvalley-b273-glucosamine-turmeric-60': brandMark('springvalley-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -18792,6 +18804,42 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'springvalley-b272-coq10-gummy-100': catalogShot('springvalley-b272-coq10-gummy-100.jpg'),
   // Fish oil omega-3 500 mg, 60 softgels. The bottle prints 60. Not the 180.
   'springvalley-b272-fish-oil-500-60': catalogShot('springvalley-b272-fish-oil-500-60.jpg'),
+  // Vitamins night run 2026-11-29 1:45 AM PT batch 2.
+  // Exact fronts. Sibling counts, strengths, and flavors do not share a file.
+  // Fish oil omega-3 500 mg, 180 softgels. The bottle prints 180. Not the 60.
+  'springvalley-b272-fish-oil-500-180': catalogShot('springvalley-b272-fish-oil-500-180.jpg'),
+  // DHEA 50 mg, 50 tablets. The bottle prints 50.
+  'springvalley-b272-dhea-50': catalogShot('springvalley-b272-dhea-50.jpg'),
+  // Magnesium 250 mg gummies, 60. The bottle prints 60. Not the 120.
+  'springvalley-b272-magnesium-gummy-60': catalogShot('springvalley-b272-magnesium-gummy-60.jpg'),
+  // Magnesium citrate 250 mg gummies, 120. The bottle prints 120. Not the 60.
+  'springvalley-b272-magnesium-gummy-120': catalogShot('springvalley-b272-magnesium-gummy-120.jpg'),
+  // Vitamin B12 liquid 5,000 mcg, 59 doses, 2 fl oz. The box prints 59 doses.
+  'springvalley-b272-b12-liquid-5000': catalogShot('springvalley-b272-b12-liquid-5000.jpg'),
+  // Vitamin B12 3,000 mcg gummies, 100. The bottle prints 100.
+  'springvalley-b272-b12-gummy-3000-100': catalogShot('springvalley-b272-b12-gummy-3000-100.jpg'),
+  // Vitamin C 500 mg gummies, 120. The bottle prints 120.
+  'springvalley-b272-c-gummy-500-120': catalogShot('springvalley-b272-c-gummy-500-120.jpg'),
+  // Vitamin D3 5,000 IU, 100 softgels. The bottle prints 100. Not the 250. Not the gummies.
+  'springvalley-b272-d3-5000-100': catalogShot('springvalley-b272-d3-5000-100.jpg'),
+  // Vitamin D3 5,000 IU gummies, 60. The bottle prints 60. Not the softgels.
+  'springvalley-b272-d3-gummy-5000-60': catalogShot('springvalley-b272-d3-gummy-5000-60.jpg'),
+  // Vitamin D3 5,000 IU fast-dissolve, strawberry, 90 tablets. The bottle prints 90.
+  'springvalley-b272-d3-fastdissolve-5000-90': catalogShot('springvalley-b272-d3-fastdissolve-5000-90.jpg'),
+  // Vitamin B12 5,000 mcg fast-dissolve, mixed berry, 45 tablets. The bottle prints 45.
+  'springvalley-b272-b12-fastdissolve-5000-45': catalogShot('springvalley-b272-b12-fastdissolve-5000-45.jpg'),
+  // Fish oil 1,000 mg, 60 softgels. The bottle prints 60. Not the 500 mg. Not the 300-count.
+  'springvalley-b273-fish-oil-1000-60': catalogShot('springvalley-b273-fish-oil-1000-60.jpg'),
+  // Flush-free niacin 500 mg, 240 capsules. The bottle prints 240. Not the 60.
+  'springvalley-b273-niacin-flushfree-240': catalogShot('springvalley-b273-niacin-flushfree-240.jpg'),
+  // GABA 750 mg, 100 capsules. The bottle prints 100.
+  'springvalley-b273-gaba-750-100': catalogShot('springvalley-b273-gaba-750-100.jpg'),
+  // Iron gummies 9 mg, mixed berries, 60. The bottle prints 60. Not the 18 mg.
+  'springvalley-b273-iron-gummy-9-60': catalogShot('springvalley-b273-iron-gummy-9-60.jpg'),
+  // Glucosamine sulfate 1,000 mg, 200 tablets. The bottle prints 200.
+  'springvalley-b273-glucosamine-sulfate-1000-200': catalogShot('springvalley-b273-glucosamine-sulfate-1000-200.jpg'),
+  // Hair, Skin & Nails, 240 caplets. The bottle prints 240.
+  'springvalley-b273-hair-skin-nails-240': catalogShot('springvalley-b273-hair-skin-nails-240.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →

@@ -24531,3 +24531,122 @@ assertBrandMark(
     throw new Error('Biotin fast-dissolve 60 and 1,000 mcg softgels must stay apart');
   }
 }
+
+{
+  // Vitamins night run 2026-11-29 1:45 AM PT batch 2.
+  // Seventeen cartons and three marks. Sibling counts do not share a file.
+  const batch145b: [string, string, string][] = [
+    ['springvalley-b272-fish-oil-500-180', 'Spring Valley', 'springvalley-b272-fish-oil-500-180.jpg'],
+    ['springvalley-b272-dhea-50', 'Spring Valley', 'springvalley-b272-dhea-50.jpg'],
+    ['springvalley-b272-magnesium-gummy-60', 'Spring Valley', 'springvalley-b272-magnesium-gummy-60.jpg'],
+    ['springvalley-b272-magnesium-gummy-120', 'Spring Valley', 'springvalley-b272-magnesium-gummy-120.jpg'],
+    ['springvalley-b272-b12-liquid-5000', 'Spring Valley', 'springvalley-b272-b12-liquid-5000.jpg'],
+    ['springvalley-b272-b12-gummy-3000-100', 'Spring Valley', 'springvalley-b272-b12-gummy-3000-100.jpg'],
+    ['springvalley-b272-c-gummy-500-120', 'Spring Valley', 'springvalley-b272-c-gummy-500-120.jpg'],
+    ['springvalley-b272-d3-5000-100', 'Spring Valley', 'springvalley-b272-d3-5000-100.jpg'],
+    ['springvalley-b272-d3-gummy-5000-60', 'Spring Valley', 'springvalley-b272-d3-gummy-5000-60.jpg'],
+    ['springvalley-b272-d3-fastdissolve-5000-90', 'Spring Valley', 'springvalley-b272-d3-fastdissolve-5000-90.jpg'],
+    ['springvalley-b272-b12-fastdissolve-5000-45', 'Spring Valley', 'springvalley-b272-b12-fastdissolve-5000-45.jpg'],
+    ['springvalley-b273-fish-oil-1000-60', 'Spring Valley', 'springvalley-b273-fish-oil-1000-60.jpg'],
+    ['springvalley-b273-niacin-flushfree-240', 'Spring Valley', 'springvalley-b273-niacin-flushfree-240.jpg'],
+    ['springvalley-b273-gaba-750-100', 'Spring Valley', 'springvalley-b273-gaba-750-100.jpg'],
+    ['springvalley-b273-iron-gummy-9-60', 'Spring Valley', 'springvalley-b273-iron-gummy-9-60.jpg'],
+    ['springvalley-b273-glucosamine-sulfate-1000-200', 'Spring Valley', 'springvalley-b273-glucosamine-sulfate-1000-200.jpg'],
+    ['springvalley-b273-hair-skin-nails-240', 'Spring Valley', 'springvalley-b273-hair-skin-nails-240.jpg'],
+  ];
+  const seen145b = new Set<string>();
+  for (const [id, brand, file] of batch145b) {
+    if (seen145b.has(file)) throw new Error(`duplicate night-photo carton ${file}`);
+    seen145b.add(file);
+    assertExactCarton(id, brand, file);
+  }
+  for (const id of [
+    'springvalley-b273-flax-1400-90',
+    'springvalley-b273-flax-1200-200',
+    'springvalley-b273-glucosamine-turmeric-60',
+  ]) {
+    assertBrandMark(id, 'Spring Valley', 'springvalley-mark.png');
+  }
+  const fish60 = previewOverlayImage({
+    id: 'springvalley-b272-fish-oil-500-60',
+    formulaId: 'springvalley-b272-fish-oil-500-60',
+    brand: 'Spring Valley',
+  });
+  const fish180 = previewOverlayImage({
+    id: 'springvalley-b272-fish-oil-500-180',
+    formulaId: 'springvalley-b272-fish-oil-500-180',
+    brand: 'Spring Valley',
+  });
+  const fish1000 = previewOverlayImage({
+    id: 'springvalley-b273-fish-oil-1000-60',
+    formulaId: 'springvalley-b273-fish-oil-1000-60',
+    brand: 'Spring Valley',
+  });
+  const fish300 = previewOverlayImage({
+    id: 'springvalley-b242-fish-oil-1000-300',
+    formulaId: 'springvalley-b242-fish-oil-1000-300',
+    brand: 'Spring Valley',
+  });
+  if (
+    !fish60?.verifiedSku
+    || !fish180?.verifiedSku
+    || !fish1000?.verifiedSku
+    || new Set([fish60.url, fish180.url, fish1000.url, fish300?.url].filter(Boolean)).size !== 4
+  ) {
+    throw new Error('fish oil 500 mg 60, 500 mg 180, 1000 mg 60, and 1000 mg 300 must stay apart');
+  }
+  const mag60 = previewOverlayImage({
+    id: 'springvalley-b272-magnesium-gummy-60',
+    formulaId: 'springvalley-b272-magnesium-gummy-60',
+    brand: 'Spring Valley',
+  });
+  const mag120 = previewOverlayImage({
+    id: 'springvalley-b272-magnesium-gummy-120',
+    formulaId: 'springvalley-b272-magnesium-gummy-120',
+    brand: 'Spring Valley',
+  });
+  if (!mag60?.verifiedSku || !mag120?.verifiedSku || mag60.url === mag120.url) {
+    throw new Error('magnesium gummies 60 and 120 must keep separate cartons');
+  }
+  const d3Soft = previewOverlayImage({
+    id: 'springvalley-b272-d3-5000-100',
+    formulaId: 'springvalley-b272-d3-5000-100',
+    brand: 'Spring Valley',
+  });
+  const d3Gum = previewOverlayImage({
+    id: 'springvalley-b272-d3-gummy-5000-60',
+    formulaId: 'springvalley-b272-d3-gummy-5000-60',
+    brand: 'Spring Valley',
+  });
+  const d3Fast = previewOverlayImage({
+    id: 'springvalley-b272-d3-fastdissolve-5000-90',
+    formulaId: 'springvalley-b272-d3-fastdissolve-5000-90',
+    brand: 'Spring Valley',
+  });
+  const d3_250 = previewOverlayImage({
+    id: 'springvalley-b236-d3-5000iu-250',
+    formulaId: 'springvalley-b236-d3-5000iu-250',
+    brand: 'Spring Valley',
+  });
+  if (
+    !d3Soft?.verifiedSku
+    || !d3Gum?.verifiedSku
+    || !d3Fast?.verifiedSku
+    || new Set([d3Soft.url, d3Gum.url, d3Fast.url, d3_250?.url].filter(Boolean)).size !== 4
+  ) {
+    throw new Error('D3 100 softgels, 60 gummies, 90 fast-dissolve, and 250 softgels must stay apart');
+  }
+  const niacin60 = previewOverlayImage({
+    id: 'springvalley-b234-flush-free-niacin-60',
+    formulaId: 'springvalley-b234-flush-free-niacin-60',
+    brand: 'Spring Valley',
+  });
+  const niacin240 = previewOverlayImage({
+    id: 'springvalley-b273-niacin-flushfree-240',
+    formulaId: 'springvalley-b273-niacin-flushfree-240',
+    brand: 'Spring Valley',
+  });
+  if (!niacin60?.verifiedSku || !niacin240?.verifiedSku || niacin60.url === niacin240.url) {
+    throw new Error('flush-free niacin 60 and 240 must keep separate cartons');
+  }
+}
