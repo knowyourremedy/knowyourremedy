@@ -154,43 +154,7 @@ const SLEEP_ALTS: CleanAlternative[] = [
 
 export const BATCH7_ADULT_SLEEP: RatingRecord[] = [
   // ── Clean ────────────────────────────────────────────────
-  {
-    id: CALMS_FORTE,
-    productName: "Hyland's Calms Forte Tablets",
-    brand: "Hyland's",
-    category: SLEEP,
-    barcode: '354973325722',
-    formulaId: CALMS_FORTE,
-    audience: ADULT,
-    minAge: 12,
-    form: 'tablet',
-    recordStatus: UNVERIFIED,
-    ...homeopathicFields(),
-    activeIngredients: [
-      { name: 'Avena sativa', strength: '4X HPUS' },
-      { name: 'Calcarea phosphorica', strength: '3X HPUS' },
-      { name: 'Chamomilla', strength: '4X HPUS' },
-      { name: 'Ferrum phosphoricum', strength: '3X HPUS' },
-      { name: 'Humulus lupulus', strength: '4X HPUS' },
-      { name: 'Kali phosphoricum', strength: '3X HPUS' },
-      { name: 'Magnesia phosphorica', strength: '3X HPUS' },
-      { name: 'Natrum phosphoricum', strength: '3X HPUS' },
-      { name: 'Passiflora', strength: '4X HPUS' },
-    ],
-    inactiveIngredients: [
-      cleared('63ce9942-a299-4d9b-b63b-35b297472dc9', 'Lactose'),
-      cleared('63ce9942-a299-4d9b-b63b-35b297472dc9', 'Magnesium stearate'),
-      cleared('63ce9942-a299-4d9b-b63b-35b297472dc9', 'Microcrystalline cellulose'),
-      cleared('63ce9942-a299-4d9b-b63b-35b297472dc9', 'Starch (corn and tapioca)'),
-    ],
-    verdict: 'clean',
-
-    retailers: ['CVS', 'Walgreens', 'Whole Foods', 'Sprouts'],
-    sourcesGeneral: [
-      'DailyMed setid 63ce9942-a299-4d9b-b63b-35b297472dc9 (draft, not verified)',
-      CARLSTON,
-    ],
-  },
+  
 
   // ── Caution ──────────────────────────────────────────────
   {

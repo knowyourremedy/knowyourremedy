@@ -815,6 +815,7 @@ export const BATCH8_KIDS_SLEEP: RatingRecord[] = [
       cleared(SET_BENADRYL_DYEFREE, 'Purified water'),
     ],
     verdict: 'avoid',
+    honestNote: 'Avoid: three or more Limited tokens triggered the stacking rule (t137u): Flavors, Sodium benzoate, Sorbitol.',
 
     retailers: ['CVS', 'Walgreens', 'Walmart', 'Target', 'Grocery'],
     cleanAlternatives: AGE6_ALTS,

@@ -224,6 +224,7 @@ export const BATCH9_IMMUNE_SUPPORT: RatingRecord[] = [
     productName: 'Boiron Oscillococcinum',
     brand: 'Boiron',
     category: IMMUNE,
+    barcode: '306969998342 306969998519 306962878245',
     formulaId: OSCILLO_FORMULA,
     audience: ADULT,
     minAge: 2,
