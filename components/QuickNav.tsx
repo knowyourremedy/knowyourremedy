@@ -17,7 +17,9 @@ const links: NavLink[] = [
 export default function QuickNav() {
   const pathname = usePathname()
   const hideOnScanPreview =
-    pathname === '/scan-preview' || pathname.startsWith('/scan-preview/')
+    pathname === '/'
+    || pathname === '/scan-preview'
+    || pathname.startsWith('/scan-preview/')
 
   useEffect(() => {
     if (!hideOnScanPreview) return

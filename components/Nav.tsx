@@ -103,7 +103,7 @@ export default function Nav() {
           </a>
         )}
 
-        <a href="/app" style={{
+        <a href="/" style={{
           backgroundColor: '#2d4a3e',
           color: '#fff',
           padding: '0.5rem 1.25rem',
@@ -194,7 +194,7 @@ export default function Nav() {
             </a>
           )}
 
-          <a href="/app" style={{
+          <a href="/" style={{
             backgroundColor: '#2d4a3e',
             color: '#fff',
             padding: '0.75rem 1.25rem',
