@@ -24873,3 +24873,83 @@ assertBrandMark(
     }
   }
 }
+
+{
+  // Vitamins night run 2026-11-29 6:45 AM PT batch 1.
+  // Nineteen cartons and one brand mark. Sibling counts and flavors do not share a file.
+  const batch645a: [string, string, string][] = [
+    ['lemme-b284-multi-60', 'Lemme', 'lemme-b284-multi-60.jpg'],
+    ['lemme-b284-greens-60', 'Lemme', 'lemme-b284-greens-60.jpg'],
+    ['lemme-b284-glow-60', 'Lemme', 'lemme-b284-glow-60.jpg'],
+    ['hyalogic-b286-ha-collagen-builder-30', 'Hyalogic', 'hyalogic-b286-ha-collagen-builder-30.jpg'],
+    ['bioptimizers-b287-mushroom-choc-30', 'BiOptimizers', 'bioptimizers-b287-mushroom-choc-30.jpg'],
+    ['bioptimizers-b287-mushroom-caramel-30', 'BiOptimizers', 'bioptimizers-b287-mushroom-caramel-30.jpg'],
+    ['hyalogic-b287-ha-gummy-30', 'Hyalogic', 'hyalogic-b287-ha-gummy-30.jpg'],
+    ['hyalogic-b287-ha-gummy-60', 'Hyalogic', 'hyalogic-b287-ha-gummy-60.jpg'],
+    ['bioptimizers-b288-mag-breakthrough-60', 'BiOptimizers', 'bioptimizers-b288-mag-breakthrough-60.jpg'],
+    ['ridgecrest-b289-blood-sugar-120', 'RidgeCrest Herbals', 'ridgecrest-b289-blood-sugar-120.jpg'],
+    ['ridgecrest-b289-blood-pressure-120', 'RidgeCrest Herbals', 'ridgecrest-b289-blood-pressure-120.jpg'],
+    ['ridgecrest-b289-kidneyaid-60', 'RidgeCrest Herbals', 'ridgecrest-b289-kidneyaid-60.jpg'],
+    ['bioptimizers-b289-berberine-60', 'BiOptimizers', 'bioptimizers-b289-berberine-60.jpg'],
+    ['bioptimizers-b290-zinc-breakthrough-60', 'BiOptimizers', 'bioptimizers-b290-zinc-breakthrough-60.jpg'],
+    ['herbs-b290-menopautonic-liquid-2', 'Herbs Etc.', 'herbs-b290-menopautonic-liquid-2.jpg'],
+    ['hyalogic-b290-synthovial-seven', 'Hyalogic', 'hyalogic-b290-synthovial-seven.jpg'],
+    ['hyalogic-b290-collagen-peptides', 'Hyalogic', 'hyalogic-b290-collagen-peptides.jpg'],
+    ['quantum-b290-migshield-60', 'Quantum Health', 'quantum-b290-migshield-60.jpg'],
+    ['hyalogic-b291-hylamints-60', 'Hyalogic', 'hyalogic-b291-hylamints-60.jpg'],
+  ];
+  const seen645a = new Set<string>();
+  for (const [id, brand, file] of batch645a) {
+    if (seen645a.has(file)) throw new Error(`duplicate night-photo carton ${file}`);
+    seen645a.add(file);
+    assertExactCarton(id, brand, file);
+  }
+  assertBrandMark('bioptimizers-b291-zinc-breakthrough-30', 'BiOptimizers', 'bioptimizers-mark.png');
+  const apart645a: string[][] = [
+    ['lemme-b284-multi-60', 'lemme-b284-greens-60', 'lemme-b284-glow-60'],
+    ['bioptimizers-b287-mushroom-choc-30', 'bioptimizers-b287-mushroom-caramel-30'],
+    ['hyalogic-b287-ha-gummy-30', 'hyalogic-b287-ha-gummy-60'],
+    ['ridgecrest-b289-blood-sugar-120', 'ridgecrest-b289-blood-pressure-120', 'ridgecrest-b289-kidneyaid-60'],
+    ['hyalogic-b286-ha-collagen-builder-30', 'hyalogic-b282-ha-lozenge-60', 'hyalogic-b291-hylamints-60'],
+    ['hyalogic-b290-synthovial-seven', 'hyalogic-b290-collagen-peptides'],
+  ];
+  for (const group of apart645a) {
+    const urls = group.map((id) => {
+      const image = previewOverlayImage({ id, formulaId: id, brand: 'Lemme' });
+      if (!image?.verifiedSku) throw new Error(`${id} must keep its own carton`);
+      return image.url;
+    });
+    if (new Set(urls).size !== group.length) {
+      throw new Error(`Vitamins siblings must not share a photo: ${group.join(', ')}`);
+    }
+  }
+  const zinc60 = previewOverlayImage({
+    id: 'bioptimizers-b290-zinc-breakthrough-60',
+    formulaId: 'bioptimizers-b290-zinc-breakthrough-60',
+    brand: 'BiOptimizers',
+  });
+  const zinc30 = previewOverlayImage({
+    id: 'bioptimizers-b291-zinc-breakthrough-30',
+    formulaId: 'bioptimizers-b291-zinc-breakthrough-30',
+    brand: 'BiOptimizers',
+  });
+  if (!zinc60?.verifiedSku || zinc30?.verifiedSku || zinc30?.url === zinc60?.url) {
+    throw new Error('zinc 30 must stay on the BiOptimizers mark, not the 60-count bottle');
+  }
+  const mag30held = previewOverlayImage({
+    id: 'bioptimizers-b299-mag-breakthrough-30',
+    formulaId: 'bioptimizers-b288-mag-breakthrough-60',
+    brand: 'BiOptimizers',
+  });
+  const sugarHeld = previewOverlayImage({
+    id: 'bioptimizers-b294-blood-sugar-v1-60',
+    formulaId: 'bioptimizers-b289-berberine-60',
+    brand: 'BiOptimizers',
+  });
+  if (!mag30held?.url.startsWith('data:') || mag30held.verifiedSku) {
+    throw new Error('magnesium 30 must stay a letter until its own front');
+  }
+  if (!sugarHeld?.url.startsWith('data:') || sugarHeld.verifiedSku) {
+    throw new Error('blood sugar v1 must stay a letter until its own front');
+  }
+}

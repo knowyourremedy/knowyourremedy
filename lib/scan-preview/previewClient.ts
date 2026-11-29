@@ -2802,6 +2802,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Glucosamine plus turmeric and black pepper, 60 tablets. Retrieved
   // faces were turmeric 550 mg and triple-strength glucosamine. Do not glue.
   'springvalley-b273-glucosamine-turmeric-60': brandMark('springvalley-mark.png'),
+  // Vitamins night run 2026-11-29 6:45 AM PT batch 1.
+  // Zinc Breakthrough, 30 capsules. The brand gallery bottle prints 60.
+  // No 30-count front. Do not glue the 60. Official wordmark from
+  // bioptimizers.com. Per-id only so other BiOptimizers rows stay letters.
+  // Not a text tile. Not a letter.
+  'bioptimizers-b291-zinc-breakthrough-30': brandMark('bioptimizers-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -19094,6 +19100,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'lemme-b284-creatine-blue-60': catalogShot('lemme-b284-creatine-blue-60.jpg'),
   // Lemme Creatine gummies, sour strawberry, 60. The bottle prints 60 and strawberry.
   'lemme-b284-creatine-strawberry-60': catalogShot('lemme-b284-creatine-strawberry-60.jpg'),
+  // Vitamins night run 2026-11-29 6:45 AM PT batch 1.
+  // Exact fronts. Sibling counts, strengths, and flavors do not share a file.
+  // Multi gummies, 60. The bottle prints 60. Not the 2-pack or the 3-pack.
+  'lemme-b284-multi-60': catalogShot('lemme-b284-multi-60.jpg'),
+  // Greens gummies, 60. The bottle prints 60. Not the 3-pack or the 6-pack.
+  'lemme-b284-greens-60': catalogShot('lemme-b284-greens-60.jpg'),
+  // Glow gummies, 60. The bottle prints 60. Not the 2-pack or the 3-pack.
+  'lemme-b284-glow-60': catalogShot('lemme-b284-glow-60.jpg'),
+  // HA Collagen Builder lozenges, 30. The bottle prints 30 chewable lozenges.
+  'hyalogic-b286-ha-collagen-builder-30': catalogShot('hyalogic-b286-ha-collagen-builder-30.jpg'),
+  // Mushroom Breakthrough, chocolicious, 30 servings. The tub prints 30 servings and 19.7 oz. Not the 6-tub bundle. Not salted caramel.
+  'bioptimizers-b287-mushroom-choc-30': catalogShot('bioptimizers-b287-mushroom-choc-30.jpg'),
+  // Mushroom Breakthrough, salted caramel, 30 servings. The tub prints 30 servings and 20.2 oz. Not chocolicious.
+  'bioptimizers-b287-mushroom-caramel-30': catalogShot('bioptimizers-b287-mushroom-caramel-30.jpg'),
+  // HA gummies, 30. The bottle prints 30. Not the 60.
+  'hyalogic-b287-ha-gummy-30': catalogShot('hyalogic-b287-ha-gummy-30.jpg'),
+  // HA gummies, 60. The bottle prints 60. Not the 30.
+  'hyalogic-b287-ha-gummy-60': catalogShot('hyalogic-b287-ha-gummy-60.jpg'),
+  // Magnesium Breakthrough capsules, 60. The bottle prints 60 capsules. Not the 30.
+  'bioptimizers-b288-mag-breakthrough-60': catalogShot('bioptimizers-b288-mag-breakthrough-60.jpg'),
+  // Blood Sugar Balance, 120 capsules. The bottle prints 120 caps.
+  'ridgecrest-b289-blood-sugar-120': catalogShot('ridgecrest-b289-blood-sugar-120.jpg'),
+  // Blood Pressure Formula, 120 capsules. The bottle prints 120 caps. Not the 60.
+  'ridgecrest-b289-blood-pressure-120': catalogShot('ridgecrest-b289-blood-pressure-120.jpg'),
+  // KidneyAid, 60 capsules. The bottle prints 60 caps.
+  'ridgecrest-b289-kidneyaid-60': catalogShot('ridgecrest-b289-kidneyaid-60.jpg'),
+  // Berberine Breakthrough, 60 capsules. The bottle prints 60 capsules. Not Blood Sugar Breakthrough.
+  'bioptimizers-b289-berberine-60': catalogShot('bioptimizers-b289-berberine-60.jpg'),
+  // Zinc Breakthrough, 60 capsules. The bottle prints 60 capsules. Not the 30.
+  'bioptimizers-b290-zinc-breakthrough-60': catalogShot('bioptimizers-b290-zinc-breakthrough-60.jpg'),
+  // Menopautonic classic liquid, 2 fl oz. The bottle prints 2 fluid ounces. Not the softgels.
+  'herbs-b290-menopautonic-liquid-2': catalogShot('herbs-b290-menopautonic-liquid-2.jpg'),
+  // Synthovial Seven joint liquid, 1 oz. The bottle prints 30 ml (1 oz).
+  'hyalogic-b290-synthovial-seven': catalogShot('hyalogic-b290-synthovial-seven.jpg'),
+  // Collagen peptides powder, 6.4 oz. The tub prints 6.4 oz.
+  'hyalogic-b290-collagen-peptides': catalogShot('hyalogic-b290-collagen-peptides.jpg'),
+  // MigShield tablets, 60. The bottle prints 60 tablets.
+  'quantum-b290-migshield-60': catalogShot('quantum-b290-migshield-60.jpg'),
+  // HylaMints, 60 lozenges. The bottle prints 60.
+  'hyalogic-b291-hylamints-60': catalogShot('hyalogic-b291-hylamints-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
@@ -20271,6 +20317,11 @@ const PREVIEW_NO_FORMULA_IMAGE = new Set([
   'miralax-b178-unflavored-20pkt',
   'miralax-b178-orange-7',
   'miralax-b178-orange-14',
+  // Vitamins night run 2026-11-29 6:45 AM PT batch 1.
+  // Same formula id as a photographed sibling. Different count or name.
+  // Stay letters until those rows get their own fronts.
+  'bioptimizers-b294-blood-sugar-v1-60',
+  'bioptimizers-b299-mag-breakthrough-30',
   // Digestive night run 2026-10-24 4:15 AM PT batch 1.
   // Shared-formula counts. Do not inherit a sibling face.
   'metamucil-b256-real-sugar-orange-114',
