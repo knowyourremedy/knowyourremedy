@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ScanPreviewApp from '@/components/scan/ScanPreviewApp';
+import ScannerAuthGate from '@/components/scan/ScannerAuthGate';
 import { isMaster } from '@/lib/auth/master';
 
 export const metadata: Metadata = {
@@ -21,10 +22,12 @@ export default async function HomePage({
     : Array.isArray(barcodeRaw) ? barcodeRaw[0] : undefined;
 
   return (
-    <ScanPreviewApp
-      initialId={initialId}
-      initialBarcode={initialBarcode}
-      initialMaster={isMaster(null)}
-    />
+    <ScannerAuthGate>
+      <ScanPreviewApp
+        initialId={initialId}
+        initialBarcode={initialBarcode}
+        initialMaster={isMaster(null)}
+      />
+    </ScannerAuthGate>
   );
 }

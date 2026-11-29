@@ -29,7 +29,7 @@ const isFoundingMemberPeriodActive = (): boolean => {
 type Mode = 'signup' | 'login'
 type Tier = 'free' | 'premium'
 
-export default function AuthForm() {
+export default function AuthForm({ showBackLink = true }: { showBackLink?: boolean } = {}) {
   const [mode, setMode] = useState<Mode>('signup')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -170,13 +170,14 @@ export default function AuthForm() {
     <main className="min-h-screen bg-[#fafaf7]">
       <div className="max-w-md mx-auto px-6 py-12 sm:py-20">
 
-        {/* Back link */}
-        <Link
-          href="/"
-          className="inline-flex items-center text-sm text-[#2d4a3e] hover:text-[#1f3329] mb-10 transition-colors"
-        >
-          ← Back to KnowYourRemedy
-        </Link>
+        {showBackLink ? (
+          <Link
+            href="/"
+            className="inline-flex items-center text-sm text-[#2d4a3e] hover:text-[#1f3329] mb-10 transition-colors"
+          >
+            ← Back to KnowYourRemedy
+          </Link>
+        ) : null}
 
         {/* Card */}
         <div className="bg-white rounded-xl border border-[#e5e3dc] shadow-sm overflow-hidden">
