@@ -33,6 +33,16 @@ const nextConfig: NextConfig = {
         destination: '/clean-picks/:slug',
         permanent: true,
       },
+      {
+        source: '/app',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/scan',
+        destination: '/',
+        permanent: false,
+      },
     ];
   },
 };

@@ -118,7 +118,9 @@ function ScanTab({ onScan }: { onScan: () => void }) {
 
 function replacePreviewId(id: string) {
   if (typeof window === 'undefined') return;
-  const url = `/scan-preview?id=${encodeURIComponent(id)}`;
+  const params = new URLSearchParams(window.location.search);
+  params.set('id', id);
+  const url = `${window.location.pathname}?${params.toString()}`;
   window.history.replaceState(window.history.state, '', url);
 }
 
