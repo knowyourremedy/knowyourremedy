@@ -69,6 +69,20 @@ export default function ScannerStage({
           {mode === 'camera' ? (
             <>
               {camera}
+              <div style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                top: 12,
+                textAlign: 'center',
+                color: '#fff',
+                fontWeight: 700,
+                fontSize: '0.95rem',
+                textShadow: '0 1px 2px rgba(0,0,0,0.65)',
+                pointerEvents: 'none',
+              }}>
+                Hover over the barcode.
+              </div>
               <img
                 src="/kyr-home-corners.png"
                 alt=""
@@ -140,7 +154,7 @@ export default function ScannerStage({
               cursor: 'pointer',
             }}
           >
-            Tap to scan
+            Tap here to start scanning.
           </div>
         )}
         {cameraError && mode !== 'camera' ? (

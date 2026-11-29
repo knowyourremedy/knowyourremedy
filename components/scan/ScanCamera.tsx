@@ -1,7 +1,18 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BrowserMultiFormatReader } from '@zxing/browser';
+
+async function preferContinuousFocus(stream: MediaStream) {
+  const track = stream.getVideoTracks()[0];
+  if (!track) return;
+  const focus = { focusMode: 'continuous' } as MediaTrackConstraintSet;
+  try {
+    await track.applyConstraints({ advanced: [focus] });
+  } catch (err) {
+    console.error('continuous focus was not applied', err instanceof Error ? err.message : 'unknown');
+  }
+}
 
 export default function ScanCamera({
   onCode,
@@ -13,6 +24,7 @@ export default function ScanCamera({
   const videoRef = useRef<HTMLVideoElement>(null);
   const onCodeRef = useRef(onCode);
   const onErrorRef = useRef(onError);
+  const [ready, setReady] = useState(false);
   onCodeRef.current = onCode;
   onErrorRef.current = onError;
 
@@ -36,6 +48,8 @@ export default function ScanCamera({
       },
     ).then((controls) => {
       stopCamera = () => controls.stop();
+      const stream = video.srcObject;
+      if (stream instanceof MediaStream) void preferContinuousFocus(stream);
       if (stopped) controls.stop();
     }).catch((err) => {
       if (stopped) return;
@@ -50,19 +64,36 @@ export default function ScanCamera({
   }, []);
 
   return (
-    <video
-      ref={videoRef}
-      muted
-      playsInline
-      autoPlay
-      style={{
-        position: 'absolute',
-        inset: 0,
-        width: '100%',
-        height: '100%',
-        objectFit: 'cover',
-        background: '#111',
-      }}
-    />
+    <>
+      <video
+        ref={videoRef}
+        muted
+        playsInline
+        autoPlay
+        onLoadedData={() => setReady(true)}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          background: '#111',
+        }}
+      />
+      {ready ? null : (
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          color: '#fff',
+          fontWeight: 700,
+          background: 'rgba(0,0,0,0.35)',
+        }}>
+          Loading…
+        </div>
+      )}
+    </>
   );
 }

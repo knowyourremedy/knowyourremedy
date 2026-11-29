@@ -144,6 +144,7 @@ export default function ScanPreviewApp({
   const [photoOpen, setPhotoOpen] = useState(false);
   const [instantOpen, setInstantOpen] = useState(false);
   const [cameraOpen, setCameraOpen] = useState(false);
+  const [lookupBusy, setLookupBusy] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [productMissing, setProductMissing] = useState(false);
   const cabinetJson = useSyncExternalStore(
@@ -252,6 +253,7 @@ export default function ScanPreviewApp({
     setProductOpen(false);
     setCameraOpen(false);
     setInstantOpen(false);
+    setLookupBusy(false);
     setTab('home');
   }
 
@@ -266,6 +268,7 @@ export default function ScanPreviewApp({
   function lookupBarcode(code: string) {
     const candidates = barcodeCandidates(code);
     if (candidates.length === 0) return;
+    setLookupBusy(true);
     const tryNext = (index: number) => {
       const candidate = candidates[index];
       if (!candidate) {
@@ -274,6 +277,7 @@ export default function ScanPreviewApp({
       }
       fetchRatingByBarcode(candidate).then((result) => {
         if (!result.ok) {
+          setLookupBusy(false);
           setCameraError(result.error);
           setCameraOpen(false);
           setTab('home');
@@ -283,6 +287,7 @@ export default function ScanPreviewApp({
           tryNext(index + 1);
           return;
         }
+        setLookupBusy(false);
         setMissCode(null);
         setCameraError(null);
         remember(result.record);
@@ -454,6 +459,11 @@ export default function ScanPreviewApp({
                 onToast={setToast}
               />
             )}
+            {lookupBusy && !cameraOpen && !productOpen && (
+              <div style={{ padding: '1.25rem 1.1rem', fontSize: '0.95rem', fontWeight: 700, color: '#2d4a3e' }}>
+                Loading…
+              </div>
+            )}
             {productOpen && !fullRecord && !cameraOpen && (
               <div style={{ padding: '1.25rem 1.1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
                 {productMissing
@@ -465,7 +475,7 @@ export default function ScanPreviewApp({
             )}
             <div
               style={{
-                display: productOpen || cameraOpen ? 'none' : 'flex',
+                display: productOpen || cameraOpen || lookupBusy ? 'none' : 'flex',
                 flex: 1,
                 minHeight: 0,
                 height: '100%',
@@ -480,7 +490,11 @@ export default function ScanPreviewApp({
                   onClose={() => setPhotoOpen(false)}
                 />
               ) : instantOpen && missCode ? (
-                <InstantGradeFlow upc={missCode} onClose={() => setInstantOpen(false)} />
+                <InstantGradeFlow
+                  upc={missCode}
+                  catalog={catalog.records}
+                  onClose={() => setInstantOpen(false)}
+                />
               ) : missCode ? (
                 <ScanMissScreen
                   isMaster={isMasterUser}
