@@ -24821,3 +24821,55 @@ assertBrandMark(
     }
   }
 }
+
+{
+  // Vitamins night run 2026-11-29 5:30 AM PT batch 2.
+  // Twenty cartons. Sibling counts, strengths, and flavors do not share a file.
+  const batch530b: [string, string, string][] = [
+    ['hyalogic-b282-hsn-liquid', 'Hyalogic', 'hyalogic-b282-hsn-liquid.jpg'],
+    ['hyalogic-b282-skin-liquid', 'Hyalogic', 'hyalogic-b282-skin-liquid.jpg'],
+    ['goodday-b282-energy-8', 'Good Day Chocolate', 'goodday-b282-energy-8.jpg'],
+    ['goodday-b282-energy-50', 'Good Day Chocolate', 'goodday-b282-energy-50.jpg'],
+    ['goodday-b282-kids-multi-8', 'Good Day Chocolate', 'goodday-b282-kids-multi-8.jpg'],
+    ['goodday-b282-kids-multi-50', 'Good Day Chocolate', 'goodday-b282-kids-multi-50.jpg'],
+    ['goodday-b282-kids-multi-80', 'Good Day Chocolate', 'goodday-b282-kids-multi-80.jpg'],
+    ['herbs-b283-chloroxygen-alcohol-free-1oz', 'Herbs Etc.', 'herbs-b283-chloroxygen-alcohol-free-1oz.jpg'],
+    ['herbs-b283-chloroxygen-alcohol-free-2oz', 'Herbs Etc.', 'herbs-b283-chloroxygen-alcohol-free-2oz.jpg'],
+    ['herbs-b283-chloroxygen-chlorophyll-concentrate-lemonade-drops-1oz', 'Herbs Etc.', 'herbs-b283-chloroxygen-chlorophyll-concentrate-lemonade-drops-1oz.jpg'],
+    ['herbs-b283-chloroxygen-chlorophyll-concentrate-lemonade-powder-10ct', 'Herbs Etc.', 'herbs-b283-chloroxygen-chlorophyll-concentrate-lemonade-powder-10ct.jpg'],
+    ['herbs-b283-chloroxygen-softgels-60ct', 'Herbs Etc.', 'herbs-b283-chloroxygen-softgels-60ct.jpg'],
+    ['herbs-b283-chloroxygen-softgels-120ct', 'Herbs Etc.', 'herbs-b283-chloroxygen-softgels-120ct.jpg'],
+    ['lemme-b284-focus-50', 'Lemme', 'lemme-b284-focus-50.jpg'],
+    ['lemme-b284-grow-chew-30', 'Lemme', 'lemme-b284-grow-chew-30.jpg'],
+    ['lemme-b284-nad-60', 'Lemme', 'lemme-b284-nad-60.jpg'],
+    ['lemme-b284-skin-21', 'Lemme', 'lemme-b284-skin-21.jpg'],
+    ['lemme-b284-creatine-apple-60', 'Lemme', 'lemme-b284-creatine-apple-60.jpg'],
+    ['lemme-b284-creatine-blue-60', 'Lemme', 'lemme-b284-creatine-blue-60.jpg'],
+    ['lemme-b284-creatine-strawberry-60', 'Lemme', 'lemme-b284-creatine-strawberry-60.jpg'],
+  ];
+  const seen530b = new Set<string>();
+  for (const [id, brand, file] of batch530b) {
+    if (seen530b.has(file)) throw new Error(`duplicate night-photo carton ${file}`);
+    seen530b.add(file);
+    assertExactCarton(id, brand, file);
+  }
+  const apart530b: string[][] = [
+    ['hyalogic-b282-hsn-liquid', 'hyalogic-b282-skin-liquid', 'hyalogic-b282-joint-liquid'],
+    ['goodday-b282-energy-8', 'goodday-b282-energy-50'],
+    ['goodday-b282-kids-multi-8', 'goodday-b282-kids-multi-50', 'goodday-b282-kids-multi-80'],
+    ['herbs-b283-chloroxygen-alcohol-free-1oz', 'herbs-b283-chloroxygen-alcohol-free-2oz', 'herbs-b283-chloroxygen-chlorophyll-concentrate-lemonade-drops-1oz'],
+    ['herbs-b283-chloroxygen-softgels-60ct', 'herbs-b283-chloroxygen-softgels-120ct'],
+    ['lemme-b282-grow-60', 'lemme-b284-grow-chew-30'],
+    ['lemme-b284-creatine-apple-60', 'lemme-b284-creatine-blue-60', 'lemme-b284-creatine-strawberry-60'],
+  ];
+  for (const group of apart530b) {
+    const urls = group.map((id) => {
+      const image = previewOverlayImage({ id, formulaId: id, brand: 'Lemme' });
+      if (!image?.verifiedSku) throw new Error(`${id} must keep its own carton`);
+      return image.url;
+    });
+    if (new Set(urls).size !== group.length) {
+      throw new Error(`Vitamins siblings must not share a photo: ${group.join(', ')}`);
+    }
+  }
+}
