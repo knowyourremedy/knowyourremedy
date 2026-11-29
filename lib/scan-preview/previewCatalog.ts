@@ -21342,7 +21342,7 @@ export function applyOverlayIngredientLocks(
   return r;
 }
 
-function withPreviewHonestNote(record: RatingRecord): RatingRecord {
+export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
   if (record.id.startsWith('emerald-labs-b455-')) {
     return applyT315uRow(record);
   }
@@ -33945,10 +33945,10 @@ export function matchesSearchCategory(
   return record.category === category;
 }
 
-export function loadedPreviewCategories(): string[] {
+export function categoriesFromRecords(records: readonly RatingRecord[]): string[] {
   const names = new Set<string>();
   let hasPrenatal = false;
-  for (const record of BROWSE_CATALOG) {
+  for (const record of records) {
     if (isPrenatalDraft(record)) hasPrenatal = true;
     const raw = record.category?.trim();
     if (!raw) continue;
@@ -33970,6 +33970,10 @@ export function loadedPreviewCategories(): string[] {
   }
   if (hasPrenatal) names.add(SEARCH_PRENATAL_LABEL);
   return [...names].sort((a, b) => a.localeCompare(b));
+}
+
+export function loadedPreviewCategories(): string[] {
+  return categoriesFromRecords(BROWSE_CATALOG);
 }
 
 export function getPreviewRecord(id: string | undefined): RatingRecord {
@@ -34107,14 +34111,15 @@ function ageMatches(scanned: RatingRecord, alt: RatingRecord): boolean {
   return alt.minAge <= scanned.minAge;
 }
 
-export function matchCleanAlternatives(
+export function matchCleanAlternativesFrom(
   scanned: RatingRecord,
+  find: (id: string) => RatingRecord | undefined,
 ): MatchedCleanAlternative[] {
   const refs = scanned.cleanAlternatives ?? [];
   const matched: MatchedCleanAlternative[] = [];
 
   for (const ref of refs) {
-    const alt = findDraftRecord(ref.productId);
+    const alt = find(ref.productId);
     if (!alt) continue;
     if (isParkedBrowseRecord(alt)) continue;
     // Independently Clean only. Do not invent a Clean. Do not pad with Usable.
@@ -34141,6 +34146,12 @@ export function matchCleanAlternatives(
       return a.index - b.index;
     })
     .map(({ item }) => item);
+}
+
+export function matchCleanAlternatives(
+  scanned: RatingRecord,
+): MatchedCleanAlternative[] {
+  return matchCleanAlternativesFrom(scanned, findDraftRecord);
 }
 
 export const NO_CLEANER_MATCH_COPY = 'No cleaner match on this shelf yet';

@@ -12,8 +12,7 @@ import {
   ingredientWhy,
   PENDING_DAILYMED_REVIEW,
   loadPreviewCabinetIds,
-  loadedPreviewDrafts,
-  matchCleanAlternatives,
+  matchCleanAlternativesFrom,
   NO_CLEANER_MATCH_COPY,
   previewOverlayImage,
   rememberPreviewViewedId,
@@ -33,6 +32,8 @@ const PHOTO_REVIEW_TOAST = 'Photo review coming soon.';
 
 type Props = {
   record: RatingRecord;
+  catalog: RatingRecord[];
+  findRecord: (id: string) => RatingRecord | undefined;
   onOpenProduct?: (id: string) => void;
   onBack?: () => void;
   saved?: boolean;
@@ -721,13 +722,18 @@ function InactiveIngredientsLabel() {
 
 function AlternativesBlock({
   record,
+  findRecord,
   onOpenProduct,
 }: {
   record: RatingRecord;
+  findRecord: (id: string) => RatingRecord | undefined;
   onOpenProduct?: (id: string) => void;
 }) {
   const [showAll, setShowAll] = useState(false);
-  const matches = useMemo(() => matchCleanAlternatives(record), [record]);
+  const matches = useMemo(
+    () => matchCleanAlternativesFrom(record, findRecord),
+    [findRecord, record],
+  );
   const count = matches.length;
   const header = count === 1 ? '1 clean alternative' : `${count} clean alternatives`;
 
@@ -799,6 +805,8 @@ function AlternativesBlock({
 
 export default function PostScanProductScreen({
   record,
+  catalog,
+  findRecord,
   onOpenProduct,
   onBack,
   saved: savedProp,
@@ -812,8 +820,8 @@ export default function PostScanProductScreen({
 
   const inactives = useMemo(() => sortedInactives(record), [record]);
   const sizePacks = useMemo(
-    () => packsOnSearchTile(loadedPreviewDrafts(), record.id),
-    [record.id],
+    () => packsOnSearchTile(catalog, record.id),
+    [catalog, record.id],
   );
   const label = VERDICT_LABELS[record.verdict];
   const color = VERDICT_COLORS[record.verdict];
@@ -990,7 +998,7 @@ export default function PostScanProductScreen({
           ))}
 
           {record.verdict !== 'clean' && (
-            <AlternativesBlock record={record} onOpenProduct={onOpenProduct} />
+            <AlternativesBlock record={record} findRecord={findRecord} onOpenProduct={onOpenProduct} />
           )}
         </div>
       </div>

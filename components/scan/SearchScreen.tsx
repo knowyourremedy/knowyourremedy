@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import {
   VERDICT_COLORS,
@@ -8,9 +8,9 @@ import {
   VERDICT_TYPE_COLORS,
 } from '@/lib/clean-picks/verdictLabels';
 import type { ProductImage, RatingRecord } from '@/lib/ratingRecord';
+import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
+import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import {
-  loadedPreviewCategories,
-  loadedPreviewDrafts,
   matchesSearchCategory,
   previewOverlayImage,
 } from '@/lib/scan-preview/previewCatalog';
@@ -37,15 +37,25 @@ export const EMPTY_SEARCH_STATE: SearchViewState = {
 };
 
 type Props = {
+  records: RatingRecord[];
+  categories: string[];
+  status: 'loading' | 'ready' | 'error';
+  error: string | null;
   onOpenProduct: (id: string) => void;
   state: SearchViewState;
   onStateChange: (patch: Partial<SearchViewState>) => void;
 };
 
+function barcodeTokens(barcode: string | undefined): string[] {
+  if (!barcode) return [];
+  return barcode.split(/\s+/).map((token) => token.trim()).filter(Boolean);
+}
+
 function matchesQuery(record: RatingRecord, query: string): boolean {
   if (!query) return true;
   const haystack = `${record.productName} ${record.brand}`.toLowerCase();
-  return haystack.includes(query);
+  if (haystack.includes(query)) return true;
+  return /^\d{8,14}$/.test(query) && barcodeTokens(record.barcode).includes(query);
 }
 
 function rowImage(record: RatingRecord): ProductImage | undefined {
@@ -103,14 +113,46 @@ function SearchThumb({
   );
 }
 
-export default function SearchScreen({ onOpenProduct, state, onStateChange }: Props) {
+export default function SearchScreen({
+  records,
+  categories,
+  status,
+  error,
+  onOpenProduct,
+  state,
+  onStateChange,
+}: Props) {
   const { query, selectedCategory, selectedVerdicts, listScrollTop } = state;
   const chipRowRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const drafts = useMemo(() => loadedPreviewDrafts(), []);
-  const tiles = useMemo(() => collapseSearchTiles(drafts), [drafts]);
-  const categories = useMemo(() => loadedPreviewCategories(), []);
+  const [barcodeHit, setBarcodeHit] = useState<RatingRecord | null>(null);
   const normalized = query.trim().toLowerCase();
+  const barcodeQuery = /^\d{8,14}$/.test(query.trim()) ? query.trim() : '';
+
+  useEffect(() => {
+    if (!barcodeQuery) {
+      setBarcodeHit(null);
+      return;
+    }
+    let cancelled = false;
+    fetchRatingByBarcode(barcodeQuery).then((result) => {
+      if (cancelled) return;
+      if (!result.ok) {
+        setBarcodeHit(null);
+        return;
+      }
+      setBarcodeHit(result.record ? presentRatingRecord(result.record) : null);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [barcodeQuery]);
+
+  const drafts = useMemo(() => {
+    if (!barcodeHit || records.some((record) => record.id === barcodeHit.id)) return records;
+    return [...records, barcodeHit];
+  }, [barcodeHit, records]);
+  const tiles = useMemo(() => collapseSearchTiles(drafts), [drafts]);
   const categoryOn = selectedCategory != null;
   const typeOnly = !categoryOn && normalized.length > 0;
   const showTiles = !categoryOn && normalized.length === 0;
@@ -160,11 +202,15 @@ export default function SearchScreen({ onOpenProduct, state, onStateChange }: Pr
     typeOnly && results && results.length > TYPE_ONLY_VISIBLE_CAP,
   );
 
-  const emptyMessage = results && results.length === 0
-    ? categoryOn && !normalized && selectedVerdicts.length === 0
-      ? 'No products in this category yet.'
-      : 'No matches.'
-    : null;
+  const emptyMessage = status === 'error'
+    ? error ?? 'Ratings are unavailable.'
+    : status === 'loading'
+      ? 'Loading ratings…'
+      : results && results.length === 0
+        ? categoryOn && !normalized && selectedVerdicts.length === 0
+          ? 'No products in this category yet.'
+          : 'No matches.'
+        : null;
 
   useEffect(() => {
     if (showTiles || typeOnly || !selectedCategory) return;
@@ -208,8 +254,8 @@ export default function SearchScreen({ onOpenProduct, state, onStateChange }: Pr
         type="search"
         value={query}
         onChange={(event) => onStateChange({ query: event.target.value, listScrollTop: 0 })}
-        placeholder="Product or brand"
-        aria-label="Product or brand"
+        placeholder="Product, brand, or barcode"
+        aria-label="Product, brand, or barcode"
         style={{
           display: 'block',
           width: '100%',
@@ -226,7 +272,11 @@ export default function SearchScreen({ onOpenProduct, state, onStateChange }: Pr
         }}
       />
 
-      {showTiles ? (
+      {status !== 'ready' ? (
+        <div style={{ marginTop: '1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
+          {status === 'error' ? error ?? 'Ratings are unavailable.' : 'Loading ratings…'}
+        </div>
+      ) : showTiles ? (
         <div
           aria-label="Use category"
           style={{
