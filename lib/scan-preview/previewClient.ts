@@ -18840,6 +18840,49 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'springvalley-b273-glucosamine-sulfate-1000-200': catalogShot('springvalley-b273-glucosamine-sulfate-1000-200.jpg'),
   // Hair, Skin & Nails, 240 caplets. The bottle prints 240.
   'springvalley-b273-hair-skin-nails-240': catalogShot('springvalley-b273-hair-skin-nails-240.jpg'),
+  // Vitamins night run 2026-11-29 3:00 AM PT batch 1.
+  // Exact fronts. Sibling counts, strengths, and forms do not share a file.
+  // High Absorption Magnesium Glycinate powder, 250 mg, 3.4 oz, 30 servings.
+  // The tub prints 250 mg and 3.4 oz. Not a capsule and not a gummy.
+  'springvalley-b273-mag-glycinate-powder-30': catalogShot('springvalley-b273-mag-glycinate-powder-30.jpg'),
+  // Zinc gummies, grapefruit, 22 mg, 60. The bottle prints 60. Not a 3-pack.
+  'springvalley-b273-zinc-gummy-22-60': catalogShot('springvalley-b273-zinc-gummy-22-60.jpg'),
+  // Iron adult gummies, blackberry lemon, 18 mg, 60. The bottle prints 60. Not the 9 mg.
+  'springvalley-b273-iron-gummy-18-60': catalogShot('springvalley-b273-iron-gummy-18-60.jpg'),
+  // Iron 65 mg tablets, 100. The bottle prints 100. Not the 200.
+  'springvalley-b273-iron-65-100': catalogShot('springvalley-b273-iron-65-100.jpg'),
+  // Kid's magnesium glycinate gummies, 50 mg, 30. The bottle prints 30. Not an adult bottle.
+  'springvalley-b273-mag-gummy-kids-30': catalogShot('springvalley-b273-mag-gummy-kids-30.jpg'),
+  // Kids calcium plus D3 gummies, 60. The bottle prints 60. Not a kids multi.
+  'springvalley-b273-kids-calcium-d3-60': catalogShot('springvalley-b273-kids-calcium-d3-60.jpg'),
+  // Kids multivitamin gummies, 120. The bottle prints 120. Not the 60.
+  'springvalley-b273-kids-multi-gummy-120': catalogShot('springvalley-b273-kids-multi-gummy-120.jpg'),
+  // Kids multivitamin gummies, 60. The bottle prints 60. Not the 120.
+  'springvalley-b273-kids-multi-gummy-60': catalogShot('springvalley-b273-kids-multi-gummy-60.jpg'),
+  // Krill oil 500 mg, 120 softgels. The bottle prints 120.
+  'springvalley-b273-krill-500-120': catalogShot('springvalley-b273-krill-500-120.jpg'),
+  // L-Carnitine 500 mg, 30 tablets. The bottle prints 30.
+  'springvalley-b274-carnitine-500-30': catalogShot('springvalley-b274-carnitine-500-30.jpg'),
+  // L-Arginine 1,000 mg per serving, 100 capsules. The bottle prints 100. Not the 50.
+  'springvalley-b274-arginine-1000-100': catalogShot('springvalley-b274-arginine-1000-100.jpg'),
+  // L-Arginine 1,000 mg per serving, 50 capsules. The bottle prints 50. Not the 100.
+  'springvalley-b274-arginine-1000-50': catalogShot('springvalley-b274-arginine-1000-50.jpg'),
+  // L-Glutamine 500 mg, 100 tablets. The bottle prints 100.
+  'springvalley-b274-glutamine-500-100': catalogShot('springvalley-b274-glutamine-500-100.jpg'),
+  // L-Theanine 100 mg, 100 capsules. The bottle prints 100.
+  'springvalley-b274-theanine-100-100': catalogShot('springvalley-b274-theanine-100-100.jpg'),
+  // Lutein with zeaxanthin 20 mg, 30 softgels. The bottle prints 30. Not the 90.
+  'springvalley-b274-lutein-20-30': catalogShot('springvalley-b274-lutein-20-30.jpg'),
+  // Lutein with zeaxanthin 20 mg, 90 softgels. The bottle prints 90. Not the 30.
+  'springvalley-b274-lutein-20-90': catalogShot('springvalley-b274-lutein-20-90.jpg'),
+  // Magnesium glycinate gummies, 100 mg, 60. The bottle prints 60. Not the powder.
+  'springvalley-b274-mag-glycinate-gummy-100-60': catalogShot('springvalley-b274-mag-glycinate-gummy-100-60.jpg'),
+  // Magnesium, ashwagandha, and L-theanine, 60 tablets. The bottle prints 60.
+  'springvalley-b274-mag-ashwagandha-theanine-60': catalogShot('springvalley-b274-mag-ashwagandha-theanine-60.jpg'),
+  // Magnesium oxide 250 mg, 100 tablets. The bottle prints 100. Not the 400 mg.
+  'springvalley-b274-magnesium-250-100': catalogShot('springvalley-b274-magnesium-250-100.jpg'),
+  // Magnesium oxide 400 mg, 250 tablets. The bottle prints 250. Not the 250 mg.
+  'springvalley-b274-magnesium-400-250': catalogShot('springvalley-b274-magnesium-400-250.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
