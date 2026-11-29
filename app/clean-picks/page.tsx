@@ -1,9 +1,7 @@
 'use client';
 
 import CategoryTile from '@/components/clean-picks/CategoryTile';
-import { PAIN_FEVER_PICKS } from '@/lib/clean-picks/painFeverPicks';
-import { COLD_FLU_PICKS } from '@/lib/clean-picks/coldFluPicks';
-import { ALLERGY_PICKS } from '@/lib/clean-picks/allergyPicks';
+import { useCleanPicks } from '@/lib/clean-picks/useCleanPicks';
 
 // ─── Category metadata ─────────────────────────────────────
 const CATEGORIES = [
@@ -44,18 +42,19 @@ const CATEGORIES = [
   },
 ];
 
-// ─── Pick counts per category ─────────────────────────────
-// As each new category goes live, add its count here AND flip
-// the category's `live: false` to `live: true` in CATEGORIES above.
-const PICK_COUNTS: Record<string, number> = {
-    'pain-fever': PAIN_FEVER_PICKS.length,
-    'cold-flu': COLD_FLU_PICKS.length,
-    'allergies': ALLERGY_PICKS.length,
-    'sleep': 0,
-    'first-aid': 0,
-  };
+const CATEGORY_NAMES: Record<string, string> = {
+  'pain-fever': 'Pain & Fever',
+  'cold-flu': 'Cold & Flu',
+  allergies: 'Allergies',
+};
 
 export default function CleanPicksPage() {
+  const { status, error, rows } = useCleanPicks();
+  const countFor = (key: string) => {
+    const name = CATEGORY_NAMES[key];
+    if (!name) return 0;
+    return rows.filter((row) => row.category === name).length;
+  };
   return (
     <main style={{
       maxWidth: '900px',
@@ -129,7 +128,7 @@ export default function CleanPicksPage() {
           <CategoryTile
             key={cat.key}
             category={cat}
-            count={PICK_COUNTS[cat.key]}
+            count={status === 'ready' ? countFor(cat.key) : 0}
           />
         ))}
       </div>
@@ -145,7 +144,12 @@ export default function CleanPicksPage() {
         lineHeight: 1.6,
         marginBottom: '2rem',
       }}>
-        <strong style={{ color: '#2d4a3e' }}>3 of 5 categories live.</strong> Pain & Fever ({PAIN_FEVER_PICKS.length} picks), Cold & Flu ({COLD_FLU_PICKS.length} picks), and Allergies ({ALLERGY_PICKS.length} picks) are live. Sleep and First Aid coming next — sign up below to be notified.
+        <strong style={{ color: '#2d4a3e' }}>3 of 5 categories live.</strong>{' '}
+        {status === 'error'
+          ? error ?? 'Clean Picks are unavailable.'
+          : status === 'loading'
+            ? 'Loading Clean Picks…'
+            : `Pain & Fever (${countFor('pain-fever')} picks), Cold & Flu (${countFor('cold-flu')} picks), and Allergies (${countFor('allergies')} picks) are live. Sleep and First Aid coming next — sign up below to be notified.`}
       </div>
 
       {/* Email signup */}
