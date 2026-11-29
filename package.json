@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
+    "prebuild": "tsx scripts/build-search-index.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.105.4",
+    "@zxing/browser": "^0.2.1",
     "next": "16.2.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -25,6 +27,7 @@
     "playwright": "^1.49.1",
     "tailwindcss": "^4",
     "ts-morph": "^28.0.0",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

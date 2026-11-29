@@ -652,7 +652,7 @@ function SizesRow({ packs }: { packs: RatingRecord[] }) {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        aria-label={`${count} sizes, same inactives`}
+        aria-label="Same formula in all counts"
         style={{
           display: 'inline-flex',
           alignItems: 'center',
@@ -673,7 +673,7 @@ function SizesRow({ packs }: { packs: RatingRecord[] }) {
           color: '#3a433e',
           lineHeight: 1.2,
         }}>
-          {count} sizes · same inactives
+          Same formula in all counts
         </span>
         <Chevron open={open} size={12} />
       </button>

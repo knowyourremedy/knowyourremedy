@@ -1,69 +1,63 @@
 'use client';
 
-import type { RatingRecord } from '@/lib/ratingRecord';
-import MemoryProductRow from './MemoryProductRow';
-import ScanDummyControl from './ScanDummyControl';
-
 const CANVAS = '#faf7f2';
 
 export default function HomeScreen({
-  viewed,
   onScan,
-  onOpenProduct,
+  cameraError,
 }: {
-  viewed: RatingRecord[];
   onScan: () => void;
-  onOpenProduct: (id: string) => void;
+  cameraError: string | null;
 }) {
   return (
-    <div style={{
-      background: CANVAS,
-      minHeight: '100%',
-      padding: '1.2rem 1.1rem 1.5rem',
-      fontFamily: 'var(--font-inter), sans-serif',
-    }}>
+    <button
+      type="button"
+      onClick={onScan}
+      aria-label="Tap to scan"
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: '100%',
+        minHeight: '100%',
+        background: CANVAS,
+        border: 'none',
+        padding: '2rem 1.2rem 5rem',
+        cursor: 'pointer',
+        fontFamily: 'var(--font-inter), sans-serif',
+      }}
+    >
       <h1 style={{
         fontFamily: 'var(--font-playfair), Georgia, serif',
         fontSize: '1.7rem',
         fontWeight: 700,
         color: '#1a2e27',
-        margin: '0 0 1rem',
+        margin: 0,
         letterSpacing: '-0.02em',
       }}>
         Know Your Remedy
       </h1>
-
-      <ScanDummyControl onScan={onScan} />
-
       <div style={{
-        marginTop: '1.35rem',
-        fontSize: '0.82rem',
-        fontWeight: 700,
-        color: '#1a2e27',
-        letterSpacing: '-0.01em',
+        marginTop: '0.85rem',
+        fontSize: '1.05rem',
+        fontWeight: 600,
+        color: '#2d4a3e',
       }}>
-        Previously viewed
+        Tap to scan
       </div>
-
-      {viewed.length === 0 ? (
-        <div style={{
-          fontSize: '0.92rem',
+      {cameraError ? (
+        <p style={{
+          margin: '1rem 0 0',
+          maxWidth: 280,
+          fontSize: '0.88rem',
+          lineHeight: 1.45,
           color: '#5a635e',
-          marginTop: '0.65rem',
+          fontWeight: 500,
         }}>
-          Nothing viewed yet.
-        </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: '0.7rem' }}>
-          {viewed.map((record) => (
-            <MemoryProductRow
-              key={record.id}
-              record={record}
-              onOpen={() => onOpenProduct(record.id)}
-            />
-          ))}
-        </div>
-      )}
-    </div>
+          {cameraError}
+        </p>
+      ) : null}
+    </button>
   );
 }
