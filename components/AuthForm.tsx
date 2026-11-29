@@ -4,30 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 
-// =====================================================
-// FOUNDING MEMBER CONFIG
-// Set FOUNDING_MEMBER_DEADLINE to null to hide the date.
-// When the founding member period ends, change this to null
-// and the offer card will automatically swap to standard pricing.
-// =====================================================
-const FOUNDING_MEMBER_DEADLINE: Date | null = new Date('2027-06-30T23:59:59')
-
-const formatDeadline = (date: Date | null): string | null => {
-  if (!date) return null
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  })
-}
-
-const isFoundingMemberPeriodActive = (): boolean => {
-  if (!FOUNDING_MEMBER_DEADLINE) return false
-  return new Date() < FOUNDING_MEMBER_DEADLINE
-}
-
 type Mode = 'signup' | 'login'
-type Tier = 'free' | 'premium'
 
 export default function AuthForm({ showBackLink = true }: { showBackLink?: boolean } = {}) {
   const [mode, setMode] = useState<Mode>('signup')
@@ -39,7 +16,6 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
-  const [selectedTier, setSelectedTier] = useState<Tier | null>(null)
 
   const calculateAge = (dob: string): number => {
     if (!dob) return 0
@@ -64,7 +40,6 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
     dateOfBirth !== '' &&
     (isMinor ? isGuardian : true) &&
     agreedToTerms &&
-    selectedTier !== null &&
     !loading
 
   const canSubmitLogin = isValidEmail && password.length > 0 && !loading
@@ -96,11 +71,10 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
           privacy_version: 1,
           is_founding_member: true,
           subscription_tier: 'free',
-          selected_tier_at_signup: selectedTier,
+          selected_tier_at_signup: null,
         }
         console.log('🟢 Signup payload:', updatePayload)
         console.log('🟢 User ID:', data.user.id)
-        console.log('🟢 selectedTier value at write time:', selectedTier)
         console.log('🟢 dateOfBirth value at write time:', dateOfBirth)
 
        // Use upsert to handle race condition with the auto-create trigger.
@@ -125,17 +99,12 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
         }
       }
 
-      const successText = selectedTier === 'premium'
-        ? "Account created. Check your email to confirm, then we'll walk you through upgrading to Premium."
-        : "Account created. Check your email for a confirmation link to finish signing in."
-
-      setSuccessMessage(successText)
+      setSuccessMessage('Account created. Check your email for a confirmation link to finish signing in.')
       setEmail('')
       setPassword('')
       setDateOfBirth('')
       setIsGuardian(false)
       setAgreedToTerms(false)
-      setSelectedTier(null)
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.'
       setError(message)
@@ -222,120 +191,8 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
               </p>
             </div>
 
-            {/* Tier comparison — only on signup */}
             {mode === 'signup' && (
-              <div className="mb-6">
-
-                {/* Header */}
-                <div className="text-center mb-3">
-                  <p className="text-[11px] text-[#6b6b6b] uppercase tracking-wide font-medium">
-                    Pick where to start
-                  </p>
-                  <p className="text-xs text-[#6b6b6b] mt-0.5">
-                    You can upgrade or downgrade anytime
-                  </p>
-                </div>
-
-                {/* Founding member headline banner */}
-                {isFoundingMemberPeriodActive() && (
-                  <div className="mb-3 px-4 py-2.5 bg-[#2d4a3e] rounded-md text-center">
-                    <p className="text-sm font-semibold text-white">
-                      🌿 Founding Member — Lock in $10/year for life
-                    </p>
-                  </div>
-                )}
-
-                {/* Two-column grid */}
-                <div className="grid grid-cols-2 gap-2">
-
-                  {/* Free column — clickable */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedTier('free')}
-                    className={`text-left rounded-md p-3.5 transition-all ${
-                      selectedTier === 'free'
-                        ? 'bg-white border-2 border-[#2d4a3e] shadow-sm'
-                        : 'bg-white border border-[#d9d4c5] hover:border-[#2d4a3e] hover:shadow-sm'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <p className="text-[10px] text-[#6b6b6b] uppercase tracking-wide font-medium">
-                        Free Forever
-                      </p>
-                      {selectedTier === 'free' && (
-                        <span className="text-[#2d4a3e] text-sm font-bold">✓</span>
-                      )}
-                    </div>
-                    <p className="text-lg font-medium text-[#1a1a1a] mb-3">
-                      $0
-                    </p>
-                    <ul className="space-y-1.5 text-xs text-[#2a2a2a]">
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">✓</span><span>All 31 remedy pages</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">✓</span><span>Dosage calculator</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">✓</span><span>Interaction checker</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">✓</span><span>Pregnancy indicators</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">✓</span><span>Personal profile</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">✓</span><span>Basic dose tracking</span></li>
-                    </ul>
-                  </button>
-
-                  {/* Premium column — clickable */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedTier('premium')}
-                    className={`text-left rounded-md p-3.5 transition-all ${
-                      selectedTier === 'premium'
-                        ? 'bg-[#f4f1ea] border-2 border-[#2d4a3e] shadow-sm'
-                        : isFoundingMemberPeriodActive()
-                          ? 'bg-[#f4f1ea] border-2 border-[#2d4a3e] hover:shadow-sm'
-                          : 'bg-[#f4f1ea] border border-[#d9d4c5] hover:border-[#2d4a3e] hover:shadow-sm'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <p className="text-[10px] text-[#2d4a3e] uppercase tracking-wide font-medium">
-                        Premium
-                      </p>
-                      {selectedTier === 'premium' && (
-                        <span className="text-[#2d4a3e] text-sm font-bold">✓</span>
-                      )}
-                    </div>
-                    <p className="text-lg font-medium text-[#1a1a1a] mb-3">
-                      $10<span className="text-xs text-[#6b6b6b] font-normal">/year{isFoundingMemberPeriodActive() ? ' for life' : ''}</span>
-                    </p>
-                    <ul className="space-y-1.5 text-xs text-[#2a2a2a]">
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">✓</span><span>Everything in Free</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">+</span><span>Family profiles</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">+</span><span>Dose reminders & alerts</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">+</span><span>Medicine cabinet tracker</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">+</span><span>Medication journal</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">+</span><span>Refill reminders</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">+</span><span>Caregiver sharing</span></li>
-                      <li className="flex items-start gap-1.5"><span className="text-[#2d4a3e] mt-0.5">+</span><span>Early app access</span></li>
-                    </ul>
-                  </button>
-
-                </div>
-
-                {/* Selection hint */}
-                {selectedTier === null && (
-                  <p className="text-[11px] text-[#8b8b8b] text-center mt-2">
-                    ↑ Click one to choose where to start
-                  </p>
-                )}
-
-                {/* Founding member footnote */}
-                {isFoundingMemberPeriodActive() && (
-                  <p className="text-xs text-[#5c5c5c] text-center mt-3 leading-relaxed">
-                    If we ever raise our price, <strong className="font-semibold text-[#2d4a3e]">founding members keep their original rate forever</strong>.
-                    {formatDeadline(FOUNDING_MEMBER_DEADLINE) && (
-                      <span className="block text-[11px] text-[#8b8b8b] mt-1">
-                        Available through {formatDeadline(FOUNDING_MEMBER_DEADLINE)}.
-                      </span>
-                    )}
-                  </p>
-                )}
-
-              </div>
+              <p className="text-sm text-[#1a1a1a] mb-6">$10/year with a 7-day free trial.</p>
             )}
 
             {/* Error message */}
