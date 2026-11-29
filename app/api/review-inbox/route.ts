@@ -1,0 +1,144 @@
+import { createClient } from '@supabase/supabase-js';
+import { isMaster } from '@/lib/auth/master';
+import { reviewGate } from '@/lib/scan/reviewGate';
+
+const PENDING_COPY = 'This grade is from these photos and is pending verification.';
+
+function adminClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return null;
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+async function signedInEmail(request: Request): Promise<string | null> {
+  const header = request.headers.get('authorization') ?? '';
+  const token = header.toLowerCase().startsWith('bearer ') ? header.slice(7).trim() : '';
+  if (!token) return null;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anon) return null;
+  const client = createClient(url, anon, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const { data, error } = await client.auth.getUser(token);
+  if (error || !data.user?.id || !data.user.email) return null;
+  return `${data.user.id}\n${data.user.email}`;
+}
+
+function linesOf(value: FormDataEntryValue | null): string[] {
+  if (typeof value !== 'string') return [];
+  return value.split(/\r?\n/).map((line) => line.trim()).filter((line) => line.length > 0);
+}
+
+async function verifiedConflict(
+  admin: NonNullable<ReturnType<typeof adminClient>>,
+  upc: string,
+): Promise<boolean | null> {
+  const { data, error } = await admin
+    .from('rating_records')
+    .select('id, barcode, recordStatus')
+    .ilike('barcode', `%${upc}%`)
+    .limit(20);
+  if (error) return null;
+  return (data ?? []).some((row) => {
+    const barcode = typeof row.barcode === 'string' ? row.barcode : '';
+    const tokens = barcode.split(/\s+/);
+    return tokens.includes(upc) && row.recordStatus === 'verified';
+  });
+}
+
+export async function POST(request: Request) {
+  const identity = await signedInEmail(request);
+  if (!identity) {
+    return Response.json({ ok: false, error: 'Sign in to save a preview.' }, { status: 401 });
+  }
+  const [userId, email] = identity.split('\n');
+  const master = isMaster(email);
+  const admin = adminClient();
+  if (!admin) {
+    return Response.json({
+      ok: false,
+      disabled: true,
+      error: 'Saving is unavailable until SUPABASE_SERVICE_ROLE_KEY is set. Nothing was written.',
+    });
+  }
+
+  const form = await request.formData();
+  const upc = String(form.get('upc') ?? '').trim();
+  const productName = String(form.get('productName') ?? '').trim();
+  const formName = String(form.get('form') ?? '').trim();
+  const packCount = String(form.get('packCount') ?? '').trim();
+  const inactiveLines = linesOf(form.get('inactiveLines'));
+  const intent = String(form.get('intent') ?? '');
+  const front = form.get('front');
+  const facts = form.get('facts');
+  if (!(front instanceof File) || !(facts instanceof File)) {
+    return Response.json({ ok: false, error: 'Both photos are required.' }, { status: 400 });
+  }
+
+  const conflict = await verifiedConflict(admin, upc);
+  const gate = reviewGate({
+    upc,
+    productName,
+    form: formName,
+    packCount,
+    inactiveLines,
+    frontBytes: front.size,
+    factsBytes: facts.size,
+    frontType: front.type,
+    factsType: facts.type,
+    verifiedConflict: conflict === true,
+  });
+  if (conflict === null) gate.reasons.push('Verified-row check failed, so nothing can go live');
+
+  const id = crypto.randomUUID();
+  const frontPath = `${userId}/${id}/front`;
+  const factsPath = `${userId}/${id}/facts`;
+  const frontUpload = await admin.storage.from('review-inbox').upload(frontPath, Buffer.from(await front.arrayBuffer()), {
+    contentType: front.type || 'application/octet-stream',
+    upsert: false,
+  });
+  if (frontUpload.error) {
+    console.error('review inbox front upload failed', frontUpload.error.message);
+    return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
+  }
+  const factsUpload = await admin.storage.from('review-inbox').upload(factsPath, Buffer.from(await facts.arrayBuffer()), {
+    contentType: facts.type || 'application/octet-stream',
+    upsert: false,
+  });
+  if (factsUpload.error) {
+    console.error('review inbox facts upload failed', factsUpload.error.message);
+    return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
+  }
+
+  const forceInbox = !master || intent === 'inbox';
+  const destination = !forceInbox && gate.pass ? 'published' : 'inbox';
+  const { error } = await admin.from('review_inbox').insert({
+    id,
+    upc,
+    product_name: productName || null,
+    form: formName || null,
+    pack_count: packCount || null,
+    inactive_lines: inactiveLines,
+    front_photo_path: frontPath,
+    facts_photo_path: factsPath,
+    submitted_by: userId,
+    status: destination,
+    gate: { pass: gate.pass, reasons: gate.reasons, master },
+  });
+  if (error) {
+    console.error('review inbox insert failed', error.message);
+    return Response.json({ ok: false, error: 'The preview could not be saved.' }, { status: 500 });
+  }
+
+  return Response.json({
+    ok: true,
+    destination,
+    master,
+    reasons: master ? gate.reasons : [],
+    pendingCopy: destination === 'published' ? PENDING_COPY : null,
+  });
+}

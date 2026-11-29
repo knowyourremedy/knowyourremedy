@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { createClient } from '@supabase/supabase-js';
 import {
   VERDICT_COLORS,
   VERDICT_LABELS,
@@ -26,6 +27,8 @@ import HomeScreen from './HomeScreen';
 import PostScanProductScreen from './PostScanProductScreen';
 import ScanDummyControl from './ScanDummyControl';
 import SearchScreen, { EMPTY_SEARCH_STATE, type SearchViewState } from './SearchScreen';
+import { ScanMissScreen } from './ScanMissScreen';
+import PhotoSubmitScreen from './PhotoSubmitScreen';
 
 const BRAND_GREEN = '#2d4a3e';
 const CANVAS = '#faf7f2';
@@ -36,6 +39,7 @@ type ChromeTab = 'home' | 'scan' | 'search' | 'cabinet';
 type Props = {
   initialId?: string;
   initialBarcode?: string;
+  initialMaster?: boolean;
 };
 
 function recordsForIds(
@@ -93,7 +97,17 @@ function TabIcon({ tab }: { tab: ChromeTab }) {
   );
 }
 
-function ScanTab({ onScan }: { onScan: () => void }) {
+function ScanTab({
+  onScan,
+  code,
+  onCode,
+  onCheck,
+}: {
+  onScan: () => void;
+  code: string;
+  onCode: (value: string) => void;
+  onCheck: () => void;
+}) {
   return (
     <div style={{
       background: CANVAS,
@@ -112,6 +126,44 @@ function ScanTab({ onScan }: { onScan: () => void }) {
         Scan
       </div>
       <ScanDummyControl onScan={onScan} />
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          onCheck();
+        }}
+        style={{ marginTop: '0.9rem', display: 'flex', gap: 8 }}
+      >
+        <input
+          value={code}
+          onChange={(event) => onCode(event.target.value)}
+          inputMode="numeric"
+          aria-label="Barcode"
+          placeholder="Enter a barcode"
+          style={{
+            flex: 1,
+            border: '1px solid #e5dfd4',
+            borderRadius: 12,
+            padding: '0.7rem 0.8rem',
+            fontSize: '0.92rem',
+            fontFamily: 'inherit',
+          }}
+        />
+        <button
+          type="submit"
+          style={{
+            background: BRAND_GREEN,
+            color: '#fff',
+            border: 'none',
+            borderRadius: 12,
+            padding: '0.7rem 0.85rem',
+            fontWeight: 700,
+            fontFamily: 'inherit',
+            cursor: 'pointer',
+          }}
+        >
+          Check
+        </button>
+      </form>
     </div>
   );
 }
@@ -124,7 +176,32 @@ function replacePreviewId(id: string) {
   window.history.replaceState(window.history.state, '', url);
 }
 
-export default function ScanPreviewApp({ initialId, initialBarcode }: Props) {
+async function readMasterFlag(): Promise<boolean> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return false;
+  try {
+    const client = createClient(url, key);
+    const { data } = await client.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) return false;
+    const response = await fetch('/api/master', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) return false;
+    const body = await response.json() as { master?: unknown };
+    return body.master === true;
+  } catch (err) {
+    console.error('master check failed', err instanceof Error ? err.message : 'unknown');
+    return false;
+  }
+}
+
+export default function ScanPreviewApp({
+  initialId,
+  initialBarcode,
+  initialMaster = false,
+}: Props) {
   const catalog = useRatingCatalog();
   const [selectedId, setSelectedId] = useState(initialId ?? PREVIEW_SWITCHER[0].id);
   const [tab, setTab] = useState<ChromeTab>('home');
@@ -133,6 +210,10 @@ export default function ScanPreviewApp({ initialId, initialBarcode }: Props) {
   const [searchState, setSearchState] = useState<SearchViewState>(EMPTY_SEARCH_STATE);
   const [cabinetLandKey, setCabinetLandKey] = useState(0);
   const [extra, setExtra] = useState<ReadonlyMap<string, RatingRecord>>(() => new Map());
+  const [isMasterUser, setIsMasterUser] = useState(initialMaster);
+  const [missCode, setMissCode] = useState<string | null>(null);
+  const [upcDraft, setUpcDraft] = useState('');
+  const [photoOpen, setPhotoOpen] = useState(false);
   const cabinetJson = useSyncExternalStore(
     subscribePreviewCabinet,
     getPreviewCabinetSnapshot,
@@ -190,7 +271,10 @@ export default function ScanPreviewApp({ initialId, initialBarcode }: Props) {
     fetchRatingByBarcode(code).then((result) => {
       if (cancelled) return;
       if (!result.ok) return;
-      if (!result.record) return;
+      if (!result.record) {
+        noteMiss(code);
+        return;
+      }
       remember(result.record);
       setSelectedId(result.record.id);
       setProductOpen(true);
@@ -200,6 +284,50 @@ export default function ScanPreviewApp({ initialId, initialBarcode }: Props) {
       cancelled = true;
     };
   }, [initialBarcode]);
+
+  useEffect(() => {
+    let cancelled = false;
+    readMasterFlag().then((master) => {
+      if (!cancelled) setIsMasterUser(master);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  function noteMiss(code: string) {
+    console.info('scan miss', { upc: code, at: new Date().toISOString() });
+    setMissCode(code);
+    setProductOpen(false);
+    setTab('scan');
+  }
+
+  function checkUpc() {
+    const code = upcDraft.trim();
+    if (!/^\d{8,14}$/.test(code)) {
+      setToast('Enter 8 to 14 digits.');
+      return;
+    }
+    fetchRatingByBarcode(code).then((result) => {
+      if (!result.ok) {
+        setToast(result.error);
+        return;
+      }
+      if (!result.record) {
+        noteMiss(code);
+        return;
+      }
+      setMissCode(null);
+      remember(result.record);
+      selectProduct(result.record.id);
+    });
+  }
+
+  function openPhotos() {
+    setPhotoOpen(true);
+    setProductOpen(false);
+    setTab('scan');
+  }
 
   function patchSearch(patch: Partial<SearchViewState>) {
     setSearchState((current) => ({ ...current, ...patch }));
@@ -365,6 +493,9 @@ export default function ScanPreviewApp({ initialId, initialBarcode }: Props) {
                   state={searchState}
                   onStateChange={patchSearch}
                   onOpenProduct={selectProduct}
+                  missCode={missCode}
+                  isMaster={isMasterUser}
+                  onAddPhotos={openPhotos}
                 />
               </div>
             ) : tab === 'cabinet' ? (
@@ -378,7 +509,29 @@ export default function ScanPreviewApp({ initialId, initialBarcode }: Props) {
                 }}
               />
             ) : (
-              <ScanTab onScan={showScannerToast} />
+              photoOpen && missCode ? (
+                <PhotoSubmitScreen
+                  upc={missCode}
+                  isMaster={isMasterUser}
+                  onClose={() => setPhotoOpen(false)}
+                />
+              ) : missCode ? (
+                <ScanMissScreen
+                  isMaster={isMasterUser}
+                  onSearchCatalog={() => {
+                    setPhotoOpen(false);
+                    setTab('search');
+                  }}
+                  onAddPhotos={openPhotos}
+                />
+              ) : (
+                <ScanTab
+                  onScan={showScannerToast}
+                  code={upcDraft}
+                  onCode={setUpcDraft}
+                  onCheck={checkUpc}
+                />
+              )
             )}
             </div>
           </div>
