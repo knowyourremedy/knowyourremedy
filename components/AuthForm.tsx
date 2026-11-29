@@ -191,7 +191,7 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
             </div>
 
             {mode === 'signup' && (
-              <p className="text-sm text-[#1a1a1a] mb-6">Today’s price is $10/year. Lock it in for as long as you remain subscribed.</p>
+              <p className="text-base font-semibold text-[#1a1a1a] mb-6 px-4 py-3 bg-[#f4f1ea] border-2 border-[#2d4a3e] rounded-md leading-snug">Today’s price is $10/year. Lock it in for as long as you remain subscribed.</p>
             )}
 
             {/* Error message */}

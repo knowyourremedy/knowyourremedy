@@ -8,7 +8,9 @@ import {
   VERDICT_TYPE_COLORS,
   type Verdict,
 } from '@/lib/clean-picks/verdictLabels';
+import type { RatingRecord } from '@/lib/ratingRecord';
 import { instantGradeFromLines } from '@/lib/scan/instantGrade';
+import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
 import {
   getSavedScansServerSnapshot,
   getSavedScansSnapshot,
@@ -28,6 +30,13 @@ const REVIEW_LINE = 'Instant grade is for this scan only. It will not be added t
 const CANT_GRADE = "We can't grade this one yet — too many unrecognized ingredients. We've saved the photos so the team can review.";
 const FOUND_LINE = 'You can find this in Previously scanned. It will not be added to the public catalog.';
 const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in your browser settings and try again.';
+const PHOTO_PROMPT = 'Tap to take the picture.';
+
+const STEP_LABEL: Record<'front' | 'ingredients' | 'facts', string> = {
+  front: '1 of 3',
+  ingredients: '2 of 3',
+  facts: '3 of 3',
+};
 
 type Step = 'front' | 'ingredients' | 'facts' | 'review' | 'result';
 
@@ -53,15 +62,35 @@ function dataUrlToFile(dataUrl: string, name: string): File {
   return new File([bytes], name, { type });
 }
 
-async function readInactiveLines(photos: Photos, headers: HeadersInit): Promise<string[] | null> {
+async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIdentity & { inactiveLines: string[] } | null> {
   const body = new FormData();
   body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
   body.set('facts', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
   const response = await fetch('/api/read-label', { method: 'POST', headers, body });
   if (!response.ok) return null;
-  const payload = await response.json() as { ok?: boolean; read?: { inactiveLines?: string[] } | null };
+  const payload = await response.json() as {
+    ok?: boolean;
+    read?: { inactiveLines?: string[]; productName?: string; category?: string; actives?: string[] } | null;
+  };
   if (!payload.ok || !payload.read) return null;
-  return Array.isArray(payload.read.inactiveLines) ? payload.read.inactiveLines : null;
+  const read = payload.read;
+  return {
+    productName: typeof read.productName === 'string' ? read.productName : '',
+    category: typeof read.category === 'string' ? read.category : '',
+    actives: Array.isArray(read.actives) ? read.actives.filter((line) => typeof line === 'string') : [],
+    inactiveLines: Array.isArray(read.inactiveLines) ? read.inactiveLines.filter((line) => typeof line === 'string') : [],
+  };
+}
+
+async function preferContinuousFocus(stream: MediaStream) {
+  const track = stream.getVideoTracks()[0];
+  if (!track) return;
+  const focus = { focusMode: 'continuous' } as MediaTrackConstraintSet;
+  try {
+    await track.applyConstraints({ advanced: [focus] });
+  } catch (err) {
+    console.error('continuous focus was not applied', err instanceof Error ? err.message : 'unknown');
+  }
 }
 
 async function savePrivateInbox(photos: Photos, upc: string, verdict: Verdict | null, lines: string[] | null, headers: HeadersInit) {
@@ -80,16 +109,20 @@ async function savePrivateInbox(photos: Photos, upc: string, verdict: Verdict | 
 
 export default function InstantGradeFlow({
   upc,
+  catalog,
   onClose,
 }: {
   upc: string;
+  catalog: RatingRecord[];
   onClose: () => void;
 }) {
   const [step, setStep] = useState<Step>('front');
   const [photos, setPhotos] = useState<Photos | null>(null);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [identity, setIdentity] = useState<LabelIdentity | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [capturedNote, setCapturedNote] = useState(false);
   const savedJson = useSyncExternalStore(subscribeSavedScans, getSavedScansSnapshot, getSavedScansServerSnapshot);
   const saved = savedId != null && (JSON.parse(savedJson) as string[]).includes(savedId);
 
@@ -97,12 +130,15 @@ export default function InstantGradeFlow({
     setBusy(true);
     let graded: Verdict | null = null;
     let lines: string[] | null = null;
+    let readIdentity: LabelIdentity | null = null;
     const headers = await authHeader().catch(() => null);
     try {
       if (headers) {
-        lines = await readInactiveLines(next, headers);
-        if (lines) {
-          const result = instantGradeFromLines(lines);
+        const read = await readLabel(next, headers);
+        if (read) {
+          lines = read.inactiveLines;
+          readIdentity = { productName: read.productName, category: read.category, actives: read.actives };
+          const result = instantGradeFromLines(read.inactiveLines);
           graded = result.graded ? result.verdict : null;
         }
       }
@@ -127,19 +163,26 @@ export default function InstantGradeFlow({
       }
     }
     setSavedId(id);
+    setIdentity(readIdentity);
     setVerdict(graded);
     setBusy(false);
     setStep('result');
   }
 
+  const similar = !verdict && identity ? similarCleanOrUsable(catalog, identity) : [];
+
   return (
     <div style={shell}>
       {step === 'front' || step === 'ingredients' || step === 'facts' ? (
         <CaptureStep
+          key={step}
+          stepLabel={STEP_LABEL[step]}
+          capturedNote={capturedNote}
           direction={step === 'front' ? FRONT_DIRECTION : step === 'ingredients' ? INGREDIENTS_DIRECTION : FACTS_DIRECTION}
           allowSkip={step === 'facts'}
           onBack={onClose}
           onShot={(shot) => {
+            setCapturedNote(true);
             if (step === 'front') {
               setPhotos({ front: shot, ingredients: '', facts: null });
               setStep('ingredients');
@@ -167,6 +210,7 @@ export default function InstantGradeFlow({
           <PhotoFrame src={photos.ingredients} label="Other ingredients" />
           {photos.facts ? <PhotoFrame src={photos.facts} label="Supplement Facts" /> : null}
           <p style={reviewLine}>{REVIEW_LINE}</p>
+          {busy ? <p style={reviewLine}>Loading…</p> : null}
           <button
             type="button"
             disabled={busy}
@@ -180,19 +224,43 @@ export default function InstantGradeFlow({
       {step === 'result' ? (
         <div style={scroll}>
           <button type="button" onClick={onClose} style={textButton}>Back</button>
-          <p style={upcLine}>{upc}</p>
-          {verdict ? <GradeBadge verdict={verdict} /> : <p style={cant}>{CANT_GRADE}</p>}
-          <p style={reviewLine}>{FOUND_LINE}</p>
-          {savedId ? (
-            <button
-              type="button"
-              aria-label={saved ? 'Remove from cabinet' : 'Save to cabinet'}
-              onClick={() => toggleSavedScanId(savedId)}
-              style={starButton}
-            >
-              <StarIcon filled={saved} />
-            </button>
-          ) : null}
+          <div style={resultCard}>
+            <p style={upcLine}>{upc}</p>
+            {verdict ? <GradeBadge verdict={verdict} /> : <p style={cant}>{CANT_GRADE}</p>}
+            <p style={reviewLine}>{FOUND_LINE}</p>
+            {savedId ? (
+              <button
+                type="button"
+                aria-label={saved ? 'Remove from cabinet' : 'Save to cabinet'}
+                onClick={() => toggleSavedScanId(savedId)}
+                style={starButton}
+              >
+                <StarIcon filled={saved} />
+              </button>
+            ) : null}
+            {similar.length > 0 ? (
+              <div style={{ marginTop: '1rem' }}>
+                {similar.map((record) => (
+                  <div key={record.id} style={similarRow}>
+                    <div style={{ fontWeight: 700, color: '#1a2e27' }}>{record.productName}</div>
+                    <div style={{ fontSize: '0.8rem', color: '#5a635e', marginTop: 2 }}>{record.brand}</div>
+                    <div style={{
+                      display: 'inline-block',
+                      marginTop: 6,
+                      color: VERDICT_TYPE_COLORS[record.verdict],
+                      background: VERDICT_COLORS[record.verdict],
+                      borderRadius: 999,
+                      padding: '0.15rem 0.55rem',
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                    }}>
+                      {VERDICT_LABELS[record.verdict]}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
         </div>
       ) : null}
     </div>
@@ -200,12 +268,16 @@ export default function InstantGradeFlow({
 }
 
 function CaptureStep({
+  stepLabel,
+  capturedNote,
   direction,
   allowSkip,
   onBack,
   onShot,
   onSkip,
 }: {
+  stepLabel: string;
+  capturedNote: boolean;
   direction: string;
   allowSkip: boolean;
   onBack: () => void;
@@ -231,6 +303,7 @@ function CaptureStep({
       }
       stream = next;
       video.srcObject = next;
+      void preferContinuousFocus(next);
       void video.play().catch(() => undefined);
     }).catch((err) => {
       if (cancelled) return;
@@ -259,6 +332,8 @@ function CaptureStep({
   return (
     <div style={capture}>
       <button type="button" onClick={onBack} style={textButton}>Back</button>
+      <p style={stepStyle}>{stepLabel}</p>
+      {capturedNote ? <p style={capturedStyle}>Photo captured.</p> : null}
       <p style={directionStyle}>{direction}</p>
       <div style={cameraBox}>
         <video
@@ -266,11 +341,14 @@ function CaptureStep({
           muted
           playsInline
           autoPlay
-          onLoadedMetadata={() => setReady(true)}
+          onLoadedData={() => setReady(true)}
           style={videoStyle}
         />
+        {ready ? null : (
+          <div style={cameraLoading}>Loading…</div>
+        )}
         <button type="button" disabled={!ready} onClick={takePhoto} style={shutter}>
-          Take photo
+          {PHOTO_PROMPT}
         </button>
       </div>
       {allowSkip ? (
@@ -347,6 +425,47 @@ const scroll: CSSProperties = {
   minHeight: 0,
   overflow: 'auto',
   padding: '0.85rem 0.9rem 1rem',
+};
+
+const resultCard: CSSProperties = {
+  marginTop: '0.8rem',
+  background: '#fff',
+  border: '1px solid #e5dfd4',
+  borderRadius: 16,
+  padding: '1.1rem 1rem 1.2rem',
+  boxShadow: '0 8px 20px rgba(45, 74, 62, 0.06)',
+};
+
+const similarRow: CSSProperties = {
+  marginTop: 10,
+  paddingTop: 10,
+  borderTop: '1px solid #eee8dc',
+};
+
+const stepStyle: CSSProperties = {
+  margin: '0.45rem 0 0',
+  color: GREEN,
+  fontSize: '0.78rem',
+  fontWeight: 700,
+  letterSpacing: '0.04em',
+};
+
+const capturedStyle: CSSProperties = {
+  margin: '0.25rem 0 0',
+  color: '#1a2e27',
+  fontSize: '0.84rem',
+  fontWeight: 700,
+};
+
+const cameraLoading: CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  color: '#fff',
+  fontWeight: 700,
+  background: 'rgba(0,0,0,0.35)',
 };
 
 const directionStyle: CSSProperties = {

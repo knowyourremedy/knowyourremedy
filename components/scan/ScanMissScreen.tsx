@@ -79,7 +79,7 @@ export function ScanMissScreen({
     <div style={screen}>
       <button type="button" onClick={onSearchByName} style={searchByName}>
         <span>This product might already be in our catalog under a different barcode.</span>
-        <span>Tap to search by name.</span>
+        <span style={{ textDecoration: 'underline', fontSize: '1.05rem' }}>Tap to search by name.</span>
       </button>
       <button type="button" onClick={onInstantGrade} style={instantButton}>
         <span>Not in our database yet</span>
@@ -137,7 +137,9 @@ const screen: CSSProperties = {
   fontFamily: 'var(--font-inter), sans-serif',
   display: 'flex',
   flexDirection: 'column',
-  alignItems: 'flex-start',
+  alignItems: 'stretch',
+  justifyContent: 'center',
+  boxSizing: 'border-box',
 };
 
 const headline: CSSProperties = {
@@ -167,9 +169,10 @@ const helper: CSSProperties = {
 const searchByName: CSSProperties = {
   width: '100%',
   margin: '0 0 0.75rem',
-  padding: 0,
-  background: 'none',
-  border: 'none',
+  padding: '0.9rem 1rem',
+  background: '#fff',
+  border: `2px solid ${GREEN}`,
+  borderRadius: 16,
   color: GREEN,
   fontWeight: 700,
   fontSize: '0.95rem',
@@ -179,7 +182,8 @@ const searchByName: CSSProperties = {
   cursor: 'pointer',
   display: 'flex',
   flexDirection: 'column',
-  gap: 2,
+  gap: 6,
+  boxShadow: '0 6px 16px rgba(45, 74, 62, 0.08)',
 };
 
 const instantButton: CSSProperties = {
