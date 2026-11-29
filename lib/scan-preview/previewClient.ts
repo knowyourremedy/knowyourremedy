@@ -18926,6 +18926,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'springvalley-b275-fish-oil-1000-120': catalogShot('springvalley-b275-fish-oil-1000-120.jpg'),
   // Proactive Support fish oil 1,000 mg, 180 softgels. The bottle prints 180. Not the 120.
   'springvalley-b275-fish-oil-1000-180': catalogShot('springvalley-b275-fish-oil-1000-180.jpg'),
+  // Vitamins night run 2026-11-29 4:15 AM PT batch 1.
+  // Exact fronts. Sibling counts, strengths, and flavors do not share a file.
+  // Proactive Support fish oil mini 1,000 mg, 120 mini softgels. The bottle prints 120 mini. Not the regular softgel.
+  'springvalley-b275-fish-oil-mini-1000-120': catalogShot('springvalley-b275-fish-oil-mini-1000-120.jpg'),
+  // Rapid-release calcium 600 mg, 120 softgels. The bottle prints 120. Not the 100 or the 250.
+  'springvalley-b275-calcium-600-120': catalogShot('springvalley-b275-calcium-600-120.jpg'),
+  // Rapid-release CoQ10 300 mg, 60 softgels. The bottle prints 60. Not the 400 mg.
+  'springvalley-b275-coq10-300-60': catalogShot('springvalley-b275-coq10-300-60.jpg'),
+  // Rapid-release CoQ10 400 mg, 30 softgels. The bottle prints 30. Not the 300 mg.
+  'springvalley-b275-coq10-400-30': catalogShot('springvalley-b275-coq10-400-30.jpg'),
+  // Rapid-release magnesium citrate 100 mg, 100 capsules. The bottle prints 100.
+  'springvalley-b275-mag-citrate-100-100': catalogShot('springvalley-b275-mag-citrate-100-100.jpg'),
+  // Red yeast rice 600 mg, 120 capsules. The bottle prints 120. Not the 60.
+  'springvalley-b275-red-yeast-600-120': catalogShot('springvalley-b275-red-yeast-600-120.jpg'),
+  // Red yeast rice 600 mg, 60 capsules. The bottle prints 60. Not the 120.
+  'springvalley-b275-red-yeast-600-60': catalogShot('springvalley-b275-red-yeast-600-60.jpg'),
+  // Selenium 200 mcg, 100 tablets. The bottle prints 100.
+  'springvalley-b276-selenium-200-100': catalogShot('springvalley-b276-selenium-200-100.jpg'),
+  // Shilajit 50% fulvic acid 500 mg, 60 vegetarian capsules. The bottle prints 60.
+  'springvalley-b276-shilajit-500-60': catalogShot('springvalley-b276-shilajit-500-60.jpg'),
+  // Slow-release iron 45 mg, 30 tablets. The bottle prints 30. The facts print 45 mg.
+  'springvalley-b276-iron-45-30': catalogShot('springvalley-b276-iron-45-30.jpg'),
+  // Sublingual B12 500 mcg, cherry, 200 microlozenges. The bottle prints 200. Not a quick-dissolve tablet.
+  'springvalley-b276-b12-micro-500-200': catalogShot('springvalley-b276-b12-micro-500-200.jpg'),
+  // Triple omega, fish flax and borage, 120 softgels. The bottle prints 120. Not fish oil alone.
+  'springvalley-b276-triple-omega-120': catalogShot('springvalley-b276-triple-omega-120.jpg'),
+  // Ultra strength B12 5,000 mcg, raspberry, 60 vegetarian gummies. The bottle prints 60. Not the 500 mcg gummies.
+  'springvalley-b276-b12-gummy-5000-60': catalogShot('springvalley-b276-b12-gummy-5000-60.jpg'),
+  // Ultra strength vitamin C 1,000 mg, orange, 60 vegetarian gummies. The bottle prints 60. Not the capsules.
+  'springvalley-b276-c-gummy-1000-60': catalogShot('springvalley-b276-c-gummy-1000-60.jpg'),
+  // Ultra strength vitamin C 2,000 mg, 120 vegetarian capsules. The bottle prints 120. Not the gummies.
+  'springvalley-b276-c-2000-120': catalogShot('springvalley-b276-c-2000-120.jpg'),
+  // Vitamin A 2,400 mcg, 250 softgels. The bottle prints 250.
+  'springvalley-b276-vitamin-a-2400-250': catalogShot('springvalley-b276-vitamin-a-2400-250.jpg'),
+  // B12 quick-dissolve 2,500 mcg, cherry, 60 tablets. The bottle prints 60. Not the 120.
+  'springvalley-b276-b12-2500-60': catalogShot('springvalley-b276-b12-2500-60.jpg'),
+  // B12 timed-release 1,000 mcg, 60 tablets. The bottle prints 60. Not the quick-dissolve.
+  'springvalley-b276-b12-1000-60': catalogShot('springvalley-b276-b12-1000-60.jpg'),
+  // B12 gummies 500 mcg, raspberry, 100 vegetarian gummies. The bottle prints 100. Not the 5,000 mcg.
+  'springvalley-b276-b12-gummy-500-100': catalogShot('springvalley-b276-b12-gummy-500-100.jpg'),
+  // B12 quick-dissolve 2,500 mcg, cherry, 120 tablets. The bottle prints 120. Not the 60.
+  'springvalley-b276-b12-2500-120': catalogShot('springvalley-b276-b12-2500-120.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
