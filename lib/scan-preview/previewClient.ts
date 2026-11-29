@@ -19010,6 +19010,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'springvalley-b277-chromium-gummy-60': catalogShot('springvalley-b277-chromium-gummy-60.jpg'),
   // Women's 50+ multivitamin, 150 tablets. The bottle prints 150. Not the regular women's multi.
   'springvalley-b277-womens-50-multi-150': catalogShot('springvalley-b277-womens-50-multi-150.jpg'),
+  // Vitamins night run 2026-11-29 5:30 AM PT batch 1.
+  // Exact fronts. Sibling counts, strengths, and flavors do not share a file.
+  // Women's multivitamin, 150 tablets. The bottle prints 150. Not the 50+.
+  'springvalley-b277-womens-multi-150': catalogShot('springvalley-b277-womens-multi-150.jpg'),
+  // Zero Sugar collagen peptides 2,500 mg, 60 gummies. The bottle prints 60.
+  'springvalley-b277-collagen-gummy-60': catalogShot('springvalley-b277-collagen-gummy-60.jpg'),
+  // Zero Sugar kids multi, 180 gummies. The bottle prints 180. Not the 60 or the 120.
+  'springvalley-b277-kids-multi-gummy-180': catalogShot('springvalley-b277-kids-multi-gummy-180.jpg'),
+  // Zero Sugar men's multi, 150 gummies. The bottle prints 150. Not the women's gummies.
+  'springvalley-b277-mens-multi-gummy-150': catalogShot('springvalley-b277-mens-multi-gummy-150.jpg'),
+  // Zero Sugar multivitamin, 120 vegetarian gummies. The bottle prints 120.
+  'springvalley-b277-zero-sugar-multi-120': catalogShot('springvalley-b277-zero-sugar-multi-120.jpg'),
+  // Zero Sugar vitamin C 250 mg, orange, 120 gummies. The bottle prints 120.
+  'springvalley-b277-c-gummy-250-120': catalogShot('springvalley-b277-c-gummy-250-120.jpg'),
+  // Zero Sugar vitamin D 50 mcg (2,000 IU), 120 gummies. The bottle prints 120.
+  'springvalley-b277-d-gummy-2000-120': catalogShot('springvalley-b277-d-gummy-2000-120.jpg'),
+  // Zero Sugar women's multi, 150 gummies. The bottle prints 150. Not the 150-tablet women's multi.
+  'springvalley-b277-womens-multi-gummy-150': catalogShot('springvalley-b277-womens-multi-gummy-150.jpg'),
+  // Zinc 50 mg plus vitamin D, 150 capsules. The bottle prints 150. Not the gummies.
+  'springvalley-b277-zinc-d-50-150': catalogShot('springvalley-b277-zinc-d-50-150.jpg'),
+  // Zinc 30 mg, 60 gummies. The bottle prints 60. Not the 50 mg capsules.
+  'springvalley-b277-zinc-gummy-30-60': catalogShot('springvalley-b277-zinc-gummy-30-60.jpg'),
+  // SAMe 400 mg, 40 enteric-coated caplets. The box prints 40. Not another count.
+  'springvalley-b278-same-400-40': catalogShot('springvalley-b278-same-400-40.jpg'),
+  // Extra strength B12 5,000 mcg, cherry, fast dissolve, 300 tablets. The bottle prints 300.
+  'springvalley-b279-b12-cherry-5000-300': catalogShot('springvalley-b279-b12-cherry-5000-300.jpg'),
+  // Extra strength D3 125 mcg (5,000 IU), 400 softgels. The bottle prints 400. Not the gummies.
+  'springvalley-b279-d3-5000-400': catalogShot('springvalley-b279-d3-5000-400.jpg'),
+  // Optimize HA, 30 delayed-release capsules. The bottle prints 30.
+  'hyalogic-b280-optimize-ha-30': catalogShot('hyalogic-b280-optimize-ha-30.jpg'),
+  // Zinc 22 mg, 100 capsules. The bottle prints 100.
+  'quantum-b280-zinc-22-100': catalogShot('quantum-b280-zinc-22-100.jpg'),
+  // Magnesium Breakthrough Advanced 10, 60 capsules. The bottle prints 60. Not the original Magnesium Breakthrough.
+  'bioptimizers-b281-mag-advanced-10': catalogShot('bioptimizers-b281-mag-advanced-10.jpg'),
+  // Resveratrol Plus, 30 capsules. The bottle prints 30.
+  'hyalogic-b282-resveratrol-30': catalogShot('hyalogic-b282-resveratrol-30.jpg'),
+  // HA chewable lozenge, 60. The bottle prints 60. Not the liquid.
+  'hyalogic-b282-ha-lozenge-60': catalogShot('hyalogic-b282-ha-lozenge-60.jpg'),
+  // Lemme Grow capsules, 60. The bottle prints 60. Not the soft chews.
+  'lemme-b282-grow-60': catalogShot('lemme-b282-grow-60.jpg'),
+  // Advanced liquid for joint support, 12 fl oz. The bottle says Joint Support. Not hair, skin, and nails.
+  'hyalogic-b282-joint-liquid': catalogShot('hyalogic-b282-joint-liquid.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
