@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
-import { groupRecordsByDisplayCategory } from '@/lib/scan-preview/previewClient';
+import { groupRecordsByDisplayCategory, toggleSavedScanId, type PreviouslyScannedItem } from '@/lib/scan-preview/previewClient';
+import { ScannedCard } from './HistoryScreen';
 import MemoryProductRow from './MemoryProductRow';
 
 const BRAND_GREEN = '#2d4a3e';
@@ -106,10 +107,12 @@ function CabinetDoors() {
 
 export default function CabinetScreen({
   saved,
+  savedScans,
   onOpenProduct,
   onUnsave,
 }: {
   saved: RatingRecord[];
+  savedScans: PreviouslyScannedItem[];
   onOpenProduct: (id: string) => void;
   onUnsave: (id: string) => void;
 }) {
@@ -130,7 +133,7 @@ export default function CabinetScreen({
       padding: '1.2rem 1.1rem 5.5rem',
       fontFamily: 'var(--font-inter), sans-serif',
     }}>
-      {saved.length === 0 ? (
+      {saved.length === 0 && savedScans.length === 0 ? (
         <div style={{
           fontSize: '0.92rem',
           color: '#5a635e',
@@ -140,6 +143,20 @@ export default function CabinetScreen({
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          {savedScans.length > 0 ? (
+            <section>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {savedScans.map((item) => (
+                  <ScannedCard
+                    key={item.id}
+                    item={item}
+                    saved
+                    onToggle={() => toggleSavedScanId(item.id)}
+                  />
+                ))}
+              </div>
+            </section>
+          ) : null}
           {groups.map((group) => (
             <section key={group.category ?? 'uncategorized'}>
               {group.category && (
