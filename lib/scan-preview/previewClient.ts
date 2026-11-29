@@ -19052,6 +19052,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'lemme-b282-grow-60': catalogShot('lemme-b282-grow-60.jpg'),
   // Advanced liquid for joint support, 12 fl oz. The bottle says Joint Support. Not hair, skin, and nails.
   'hyalogic-b282-joint-liquid': catalogShot('hyalogic-b282-joint-liquid.jpg'),
+  // Vitamins night run 2026-11-29 5:30 AM PT batch 2.
+  // Exact fronts. Sibling counts, strengths, and flavors do not share a file.
+  // Hair, skin, and nails liquid, 12 fl oz. The bottle says Hair, Skin & Nails. Not joint support.
+  'hyalogic-b282-hsn-liquid': catalogShot('hyalogic-b282-hsn-liquid.jpg'),
+  // Skin and beauty liquid, 12 fl oz. The bottle says Skin & Beauty. Not hair, skin, and nails.
+  'hyalogic-b282-skin-liquid': catalogShot('hyalogic-b282-skin-liquid.jpg'),
+  // Adult Energy, 8 pieces. The box prints 8. Not the 50-piece jar.
+  'goodday-b282-energy-8': catalogShot('goodday-b282-energy-8.jpg'),
+  // Adult Energy, 50 pieces. The jar prints 50. Not the 8-piece box.
+  'goodday-b282-energy-50': catalogShot('goodday-b282-energy-50.jpg'),
+  // Kids multivitamin, 8 pieces. The box prints 8. Not the 50 or the 80.
+  'goodday-b282-kids-multi-8': catalogShot('goodday-b282-kids-multi-8.jpg'),
+  // Kids multivitamin, 50 pieces. The jar prints 50. Not the 8 or the 80.
+  'goodday-b282-kids-multi-50': catalogShot('goodday-b282-kids-multi-50.jpg'),
+  // Kids multivitamin, 80 pieces. The jar prints 80. Not the 50.
+  'goodday-b282-kids-multi-80': catalogShot('goodday-b282-kids-multi-80.jpg'),
+  // ChlorOxygen alcohol-free drops, 1 fl oz. The bottle prints 1 fl oz. Not the 2 oz.
+  'herbs-b283-chloroxygen-alcohol-free-1oz': catalogShot('herbs-b283-chloroxygen-alcohol-free-1oz.jpg'),
+  // ChlorOxygen alcohol-free drops, 2 fl oz. The bottle prints 2 fl oz and alcohol free. Not the 1 oz.
+  'herbs-b283-chloroxygen-alcohol-free-2oz': catalogShot('herbs-b283-chloroxygen-alcohol-free-2oz.jpg'),
+  // ChlorOxygen lemonade drops, 1 fl oz. The bottle says Lemonade Drops. Not the alcohol-free original.
+  'herbs-b283-chloroxygen-chlorophyll-concentrate-lemonade-drops-1oz': catalogShot('herbs-b283-chloroxygen-chlorophyll-concentrate-lemonade-drops-1oz.jpg'),
+  // ChlorOxygen lemonade powder, 10 sticks. The box prints 10 sticks. Not the drops.
+  'herbs-b283-chloroxygen-chlorophyll-concentrate-lemonade-powder-10ct': catalogShot('herbs-b283-chloroxygen-chlorophyll-concentrate-lemonade-powder-10ct.jpg'),
+  // ChlorOxygen softgels, 60. The bottle prints 60. Not the 120.
+  'herbs-b283-chloroxygen-softgels-60ct': catalogShot('herbs-b283-chloroxygen-softgels-60ct.jpg'),
+  // ChlorOxygen softgels, 120. The bottle prints 120. Not the 60.
+  'herbs-b283-chloroxygen-softgels-120ct': catalogShot('herbs-b283-chloroxygen-softgels-120ct.jpg'),
+  // Lemme Focus gummies, 50. The bottle prints 50.
+  'lemme-b284-focus-50': catalogShot('lemme-b284-focus-50.jpg'),
+  // Lemme Grow soft chews, 30. The jar prints 30. Not the 60-capsule bottle.
+  'lemme-b284-grow-chew-30': catalogShot('lemme-b284-grow-chew-30.jpg'),
+  // Lemme NAD+ capsules, 60. The bottle prints 60.
+  'lemme-b284-nad-60': catalogShot('lemme-b284-nad-60.jpg'),
+  // Lemme Skin gummy rings, 21. The jar prints 21.
+  'lemme-b284-skin-21': catalogShot('lemme-b284-skin-21.jpg'),
+  // Lemme Creatine gummies, sour apple, 60. The bottle prints 60 and sour apple. Not blue raspberry or strawberry.
+  'lemme-b284-creatine-apple-60': catalogShot('lemme-b284-creatine-apple-60.jpg'),
+  // Lemme Creatine gummies, blue raspberry, 60. The bottle prints 60 and blue raspberry.
+  'lemme-b284-creatine-blue-60': catalogShot('lemme-b284-creatine-blue-60.jpg'),
+  // Lemme Creatine gummies, sour strawberry, 60. The bottle prints 60 and strawberry.
+  'lemme-b284-creatine-strawberry-60': catalogShot('lemme-b284-creatine-strawberry-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
