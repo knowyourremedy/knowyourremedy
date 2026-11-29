@@ -20827,6 +20827,92 @@ export function rememberPreviewViewedId(id: string): string[] {
   emitViewedChange();
   return next;
 }
+
+/** Instant-grade results. Separate from Previously viewed. Not a catalog id. */
+export const PREVIOUSLY_SCANNED_KEY = 'kyr-previously-scanned';
+export const PREVIOUSLY_SCANNED_CAP = 12;
+
+export type PreviouslyScannedItem = {
+  id: string;
+  upc: string;
+  at: string;
+  verdict: Verdict | null;
+  front: string;
+  ingredients: string;
+  facts: string | null;
+};
+
+type ScannedListener = () => void;
+const scannedListeners = new Set<ScannedListener>();
+
+function emitScannedChange() {
+  scannedListeners.forEach((listener) => listener());
+}
+
+function isScannedItem(value: unknown): value is PreviouslyScannedItem {
+  if (!value || typeof value !== 'object') return false;
+  const item = value as PreviouslyScannedItem;
+  return typeof item.id === 'string'
+    && typeof item.upc === 'string'
+    && typeof item.at === 'string'
+    && (item.verdict === null || item.verdict === 'clean' || item.verdict === 'caution' || item.verdict === 'avoid')
+    && typeof item.front === 'string'
+    && typeof item.ingredients === 'string'
+    && (item.facts === null || typeof item.facts === 'string');
+}
+
+export function loadPreviouslyScanned(): PreviouslyScannedItem[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(PREVIOUSLY_SCANNED_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? parsed.filter(isScannedItem) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function getPreviouslyScannedSnapshot(): string {
+  return JSON.stringify(loadPreviouslyScanned());
+}
+
+export function getPreviouslyScannedServerSnapshot(): string {
+  return '[]';
+}
+
+export function subscribePreviouslyScanned(listener: ScannedListener): () => void {
+  scannedListeners.add(listener);
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', listener);
+  }
+  return () => {
+    scannedListeners.delete(listener);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('storage', listener);
+    }
+  };
+}
+
+export function rememberPreviouslyScanned(item: PreviouslyScannedItem): PreviouslyScannedItem[] {
+  const next = [item, ...loadPreviouslyScanned().filter((existing) => existing.id !== item.id)]
+    .slice(0, PREVIOUSLY_SCANNED_CAP);
+  if (typeof window === 'undefined') return next;
+  const attempts = [next, next.map((entry, index) => (
+    index === 0 ? entry : { ...entry, front: '', ingredients: '', facts: null }
+  ))];
+  for (const attempt of attempts) {
+    try {
+      window.localStorage.setItem(PREVIOUSLY_SCANNED_KEY, JSON.stringify(attempt));
+      emitScannedChange();
+      return attempt;
+    } catch {
+      // Quota. The next attempt drops older photos.
+    }
+  }
+  emitScannedChange();
+  return next;
+}
 function ageMatches(scanned: RatingRecord, alt: RatingRecord): boolean {
   if (scanned.minAge == null || alt.minAge == null) return true;
   // Required: never recommend a higher minimum-age swap.

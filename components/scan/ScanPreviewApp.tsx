@@ -11,9 +11,13 @@ import {
   getPreviewCabinetSnapshot,
   getPreviewViewedServerSnapshot,
   getPreviewViewedSnapshot,
+  getPreviouslyScannedServerSnapshot,
+  getPreviouslyScannedSnapshot,
   subscribePreviewCabinet,
   subscribePreviewViewed,
+  subscribePreviouslyScanned,
   togglePreviewCabinetId,
+  type PreviouslyScannedItem,
 } from '@/lib/scan-preview/previewClient';
 import { useSearchIndex } from '@/lib/search/useSearchIndex';
 import CabinetScreen from './CabinetScreen';
@@ -24,6 +28,7 @@ import ScannerStage from './ScannerStage';
 import SearchScreen, { EMPTY_SEARCH_STATE, type SearchViewState } from './SearchScreen';
 import { ScanMissScreen } from './ScanMissScreen';
 import PhotoSubmitScreen from './PhotoSubmitScreen';
+import InstantGradeFlow from './InstantGradeFlow';
 
 const BRAND_GREEN = '#2d4a3e';
 const CANVAS = '#faf7f2';
@@ -134,6 +139,7 @@ export default function ScanPreviewApp({
   const [isMasterUser, setIsMasterUser] = useState(initialMaster);
   const [missCode, setMissCode] = useState<string | null>(null);
   const [photoOpen, setPhotoOpen] = useState(false);
+  const [instantOpen, setInstantOpen] = useState(false);
   const [cameraOpen, setCameraOpen] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [productMissing, setProductMissing] = useState(false);
@@ -149,6 +155,12 @@ export default function ScanPreviewApp({
   );
   const cabinetIds = useMemo(() => JSON.parse(cabinetJson) as string[], [cabinetJson]);
   const viewedIds = useMemo(() => JSON.parse(viewedJson) as string[], [viewedJson]);
+  const scannedJson = useSyncExternalStore(
+    subscribePreviouslyScanned,
+    getPreviouslyScannedSnapshot,
+    getPreviouslyScannedServerSnapshot,
+  );
+  const scanned = useMemo(() => JSON.parse(scannedJson) as PreviouslyScannedItem[], [scannedJson]);
 
   function remember(record: RatingRecord) {
     const shown = presentRatingRecord(record);
@@ -226,6 +238,7 @@ export default function ScanPreviewApp({
     setMissCode(code);
     setProductOpen(false);
     setCameraOpen(false);
+    setInstantOpen(false);
     setTab('home');
   }
 
@@ -270,15 +283,25 @@ export default function ScanPreviewApp({
     setCameraError(null);
     setToast(null);
     setPhotoOpen(false);
+    setInstantOpen(false);
     setProductOpen(false);
     setMissCode(null);
     setCameraOpen(true);
   }
 
   function openPhotos() {
+    setInstantOpen(false);
     setPhotoOpen(true);
     setProductOpen(false);
     setCameraOpen(false);
+    setTab('home');
+  }
+
+  function openInstantGrade() {
+    setPhotoOpen(false);
+    setProductOpen(false);
+    setCameraOpen(false);
+    setInstantOpen(true);
     setTab('home');
   }
 
@@ -310,6 +333,7 @@ export default function ScanPreviewApp({
     if (next === 'home') {
       setMissCode(null);
       setPhotoOpen(false);
+      setInstantOpen(false);
     }
     if (next === 'cabinet') setCabinetLandKey((value) => value + 1);
   }
@@ -442,14 +466,17 @@ export default function ScanPreviewApp({
                   isMaster={isMasterUser}
                   onClose={() => setPhotoOpen(false)}
                 />
+              ) : instantOpen && missCode ? (
+                <InstantGradeFlow upc={missCode} onClose={() => setInstantOpen(false)} />
               ) : missCode ? (
                 <ScanMissScreen
                   isMaster={isMasterUser}
-                  onSearchCatalog={() => {
+                  onSearchByName={() => {
                     setPhotoOpen(false);
+                    setInstantOpen(false);
                     setTab('search');
                   }}
-                  onAddPhotos={openPhotos}
+                  onInstantGrade={openInstantGrade}
                 />
               ) : (
                 <ScannerStage
@@ -460,7 +487,7 @@ export default function ScanPreviewApp({
                 />
               )
             ) : tab === 'history' ? (
-              <HistoryScreen viewed={viewedRecords} onOpenProduct={selectProduct} />
+              <HistoryScreen viewed={viewedRecords} scanned={scanned} onOpenProduct={selectProduct} />
             ) : tab === 'search' ? (
               <div style={{ flex: 1, minHeight: 0, height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <SearchScreen
@@ -490,7 +517,7 @@ export default function ScanPreviewApp({
             </div>
           </div>
 
-          {(tab === 'history' || tab === 'cabinet') && !productOpen && !cameraOpen && !photoOpen && (
+          {(tab === 'history' || tab === 'cabinet') && !productOpen && !cameraOpen && !photoOpen && !instantOpen && (
             <button
               type="button"
               aria-label="Tap to scan"
