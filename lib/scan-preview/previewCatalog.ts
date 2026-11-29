@@ -24762,7 +24762,62 @@ assertBrandMark(
     formulaId: 'springvalley-b275-fish-oil-1000-120',
     brand: 'Spring Valley',
   });
-  if (!mini?.url.startsWith('data:image/svg+xml') || mini.verifiedSku || mini.url === regular120?.url) {
-    throw new Error('fish oil mini 120 stays a letter until its own carton is attempted');
+  if (
+    !mini?.verifiedSku
+    || !mini.url.endsWith('/springvalley-b275-fish-oil-mini-1000-120.jpg')
+    || mini.url === regular120?.url
+  ) {
+    throw new Error('fish oil mini 120 must keep its own carton');
+  }
+}
+
+{
+  // Vitamins night run 2026-11-29 5:30 AM PT batch 1.
+  // Twenty cartons. Sibling counts, strengths, and forms do not share a file.
+  const batch530a: [string, string, string][] = [
+    ['springvalley-b277-womens-multi-150', 'Spring Valley', 'springvalley-b277-womens-multi-150.jpg'],
+    ['springvalley-b277-collagen-gummy-60', 'Spring Valley', 'springvalley-b277-collagen-gummy-60.jpg'],
+    ['springvalley-b277-kids-multi-gummy-180', 'Spring Valley', 'springvalley-b277-kids-multi-gummy-180.jpg'],
+    ['springvalley-b277-mens-multi-gummy-150', 'Spring Valley', 'springvalley-b277-mens-multi-gummy-150.jpg'],
+    ['springvalley-b277-zero-sugar-multi-120', 'Spring Valley', 'springvalley-b277-zero-sugar-multi-120.jpg'],
+    ['springvalley-b277-c-gummy-250-120', 'Spring Valley', 'springvalley-b277-c-gummy-250-120.jpg'],
+    ['springvalley-b277-d-gummy-2000-120', 'Spring Valley', 'springvalley-b277-d-gummy-2000-120.jpg'],
+    ['springvalley-b277-zinc-d-50-150', 'Spring Valley', 'springvalley-b277-zinc-d-50-150.jpg'],
+    ['springvalley-b277-zinc-gummy-30-60', 'Spring Valley', 'springvalley-b277-zinc-gummy-30-60.jpg'],
+    ['springvalley-b278-same-400-40', 'Spring Valley', 'springvalley-b278-same-400-40.jpg'],
+    ['springvalley-b279-b12-cherry-5000-300', 'Spring Valley', 'springvalley-b279-b12-cherry-5000-300.jpg'],
+    ['springvalley-b279-d3-5000-400', 'Spring Valley', 'springvalley-b279-d3-5000-400.jpg'],
+    ['hyalogic-b280-optimize-ha-30', 'Hyalogic', 'hyalogic-b280-optimize-ha-30.jpg'],
+    ['quantum-b280-zinc-22-100', 'Quantum Health', 'quantum-b280-zinc-22-100.jpg'],
+    ['bioptimizers-b281-mag-advanced-10', 'BiOptimizers', 'bioptimizers-b281-mag-advanced-10.jpg'],
+    ['hyalogic-b282-resveratrol-30', 'Hyalogic', 'hyalogic-b282-resveratrol-30.jpg'],
+    ['hyalogic-b282-ha-lozenge-60', 'Hyalogic', 'hyalogic-b282-ha-lozenge-60.jpg'],
+    ['lemme-b282-grow-60', 'Lemme', 'lemme-b282-grow-60.jpg'],
+    ['hyalogic-b282-joint-liquid', 'Hyalogic', 'hyalogic-b282-joint-liquid.jpg'],
+    ['springvalley-b277-womens-multi-gummy-150', 'Spring Valley', 'springvalley-b277-womens-multi-gummy-150.jpg'],
+  ];
+  const seen530a = new Set<string>();
+  for (const [id, brand, file] of batch530a) {
+    if (seen530a.has(file)) throw new Error(`duplicate night-photo carton ${file}`);
+    seen530a.add(file);
+    assertExactCarton(id, brand, file);
+  }
+  const apart530a: string[][] = [
+    ['springvalley-b277-womens-multi-150', 'springvalley-b277-womens-50-multi-150'],
+    ['springvalley-b277-zinc-d-50-150', 'springvalley-b277-zinc-gummy-30-60'],
+    ['springvalley-b277-kids-multi-gummy-180', 'springvalley-b273-kids-multi-gummy-60', 'springvalley-b273-kids-multi-gummy-120'],
+    ['springvalley-b277-mens-multi-gummy-150', 'springvalley-b277-zero-sugar-multi-120', 'springvalley-b277-womens-multi-gummy-150'],
+    ['springvalley-b279-d3-5000-400', 'springvalley-b277-d-gummy-2000-120'],
+    ['lemme-b282-grow-60', 'hyalogic-b282-joint-liquid', 'hyalogic-b282-ha-lozenge-60'],
+  ];
+  for (const group of apart530a) {
+    const urls = group.map((id) => {
+      const image = previewOverlayImage({ id, formulaId: id, brand: 'Spring Valley' });
+      if (!image?.verifiedSku) throw new Error(`${id} must keep its own carton`);
+      return image.url;
+    });
+    if (new Set(urls).size !== group.length) {
+      throw new Error(`Vitamins siblings must not share a photo: ${group.join(', ')}`);
+    }
   }
 }
