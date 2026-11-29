@@ -24701,3 +24701,68 @@ assertBrandMark(
     }
   }
 }
+
+{
+  // Vitamins night run 2026-11-29 3:00 AM PT batch 2.
+  // Twenty cartons. Sibling counts, strengths, and flavors do not share a file.
+  const batch300b: [string, string, string][] = [
+    ['springvalley-b274-mag-glycinate-200-120', 'Spring Valley', 'springvalley-b274-mag-glycinate-200-120.jpg'],
+    ['springvalley-b274-magnesium-gummy-165-60', 'Spring Valley', 'springvalley-b274-magnesium-gummy-165-60.jpg'],
+    ['springvalley-b274-mag-sleep-200-60', 'Spring Valley', 'springvalley-b274-mag-sleep-200-60.jpg'],
+    ['springvalley-b274-omega3-algal-2000-60', 'Spring Valley', 'springvalley-b274-omega3-algal-2000-60.jpg'],
+    ['springvalley-b274-omega3-fish-2000-120', 'Spring Valley', 'springvalley-b274-omega3-fish-2000-120.jpg'],
+    ['springvalley-b274-mens-50-multi-150', 'Spring Valley', 'springvalley-b274-mens-50-multi-150.jpg'],
+    ['springvalley-b274-mens-multi-150', 'Spring Valley', 'springvalley-b274-mens-multi-150.jpg'],
+    ['springvalley-b274-mens-testosterone-30', 'Spring Valley', 'springvalley-b274-mens-testosterone-30.jpg'],
+    ['springvalley-b274-multi-omega3-gummy-60', 'Spring Valley', 'springvalley-b274-multi-omega3-gummy-60.jpg'],
+    ['springvalley-b274-multi-gummy-120', 'Spring Valley', 'springvalley-b274-multi-gummy-120.jpg'],
+    ['springvalley-b274-multi-gummy-240', 'Spring Valley', 'springvalley-b274-multi-gummy-240.jpg'],
+    ['springvalley-b275-multi-gummy-60', 'Spring Valley', 'springvalley-b275-multi-gummy-60.jpg'],
+    ['springvalley-b275-omega3-fish-2000-180', 'Spring Valley', 'springvalley-b275-omega3-fish-2000-180.jpg'],
+    ['springvalley-b275-omega3-gummy-500-60', 'Spring Valley', 'springvalley-b275-omega3-gummy-500-60.jpg'],
+    ['springvalley-b275-biotin-gummy-5000-150', 'Spring Valley', 'springvalley-b275-biotin-gummy-5000-150.jpg'],
+    ['springvalley-b275-biotin-gummy-10000-90', 'Spring Valley', 'springvalley-b275-biotin-gummy-10000-90.jpg'],
+    ['springvalley-b275-potassium-99-500', 'Spring Valley', 'springvalley-b275-potassium-99-500.jpg'],
+    ['springvalley-b275-potassium-99-250', 'Spring Valley', 'springvalley-b275-potassium-99-250.jpg'],
+    ['springvalley-b275-fish-oil-1000-120', 'Spring Valley', 'springvalley-b275-fish-oil-1000-120.jpg'],
+    ['springvalley-b275-fish-oil-1000-180', 'Spring Valley', 'springvalley-b275-fish-oil-1000-180.jpg'],
+  ];
+  const seen300b = new Set<string>();
+  for (const [id, brand, file] of batch300b) {
+    if (seen300b.has(file)) throw new Error(`duplicate night-photo carton ${file}`);
+    seen300b.add(file);
+    assertExactCarton(id, brand, file);
+  }
+  const apart300b: string[][] = [
+    ['springvalley-b274-mens-50-multi-150', 'springvalley-b274-mens-multi-150'],
+    ['springvalley-b274-multi-gummy-120', 'springvalley-b274-multi-gummy-240', 'springvalley-b275-multi-gummy-60', 'springvalley-b274-multi-omega3-gummy-60'],
+    ['springvalley-b274-omega3-algal-2000-60', 'springvalley-b274-omega3-fish-2000-120', 'springvalley-b275-omega3-fish-2000-180', 'springvalley-b275-omega3-gummy-500-60'],
+    ['springvalley-b275-biotin-gummy-5000-150', 'springvalley-b275-biotin-gummy-10000-90'],
+    ['springvalley-b275-potassium-99-250', 'springvalley-b275-potassium-99-500', 'springvalley-b237-potassium-99-100'],
+    ['springvalley-b275-fish-oil-1000-120', 'springvalley-b275-fish-oil-1000-180', 'springvalley-b273-fish-oil-1000-60', 'springvalley-b242-fish-oil-1000-300'],
+    ['springvalley-b274-mag-glycinate-200-120', 'springvalley-b273-mag-glycinate-powder-30', 'springvalley-b274-mag-glycinate-gummy-100-60', 'springvalley-b274-mag-sleep-200-60', 'springvalley-b274-magnesium-gummy-165-60'],
+  ];
+  for (const group of apart300b) {
+    const urls = group.map((id) => {
+      const image = previewOverlayImage({ id, formulaId: id, brand: 'Spring Valley' });
+      if (!image?.verifiedSku) throw new Error(`${id} must keep its own carton`);
+      return image.url;
+    });
+    if (new Set(urls).size !== group.length) {
+      throw new Error(`Vitamins siblings must not share a photo: ${group.join(', ')}`);
+    }
+  }
+  const mini = previewOverlayImage({
+    id: 'springvalley-b275-fish-oil-mini-1000-120',
+    formulaId: 'springvalley-b275-fish-oil-mini-1000-120',
+    brand: 'Spring Valley',
+  });
+  const regular120 = previewOverlayImage({
+    id: 'springvalley-b275-fish-oil-1000-120',
+    formulaId: 'springvalley-b275-fish-oil-1000-120',
+    brand: 'Spring Valley',
+  });
+  if (!mini?.url.startsWith('data:image/svg+xml') || mini.verifiedSku || mini.url === regular120?.url) {
+    throw new Error('fish oil mini 120 stays a letter until its own carton is attempted');
+  }
+}

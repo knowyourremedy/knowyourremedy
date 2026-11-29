@@ -18883,6 +18883,49 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'springvalley-b274-magnesium-250-100': catalogShot('springvalley-b274-magnesium-250-100.jpg'),
   // Magnesium oxide 400 mg, 250 tablets. The bottle prints 250. Not the 250 mg.
   'springvalley-b274-magnesium-400-250': catalogShot('springvalley-b274-magnesium-400-250.jpg'),
+  // Vitamins night run 2026-11-29 3:00 AM PT batch 2.
+  // Exact fronts. Sibling counts, strengths, and flavors do not share a file.
+  // Magnesium glycinate capsules, 200 mg, 120. The bottle prints 120. Not the powder.
+  'springvalley-b274-mag-glycinate-200-120': catalogShot('springvalley-b274-mag-glycinate-200-120.jpg'),
+  // Magnesium citrate gummies, orange, 165 mg, 60. The bottle prints 60. Not glycinate.
+  'springvalley-b274-magnesium-gummy-165-60': catalogShot('springvalley-b274-magnesium-gummy-165-60.jpg'),
+  // Magnesium sleep support, buffered glycinate and oxide, 200 mg, 60 capsules.
+  // The bottle prints 60. Not the plain glycinate capsules.
+  'springvalley-b274-mag-sleep-200-60': catalogShot('springvalley-b274-mag-sleep-200-60.jpg'),
+  // Maximum Care omega-3 from algal oil, 2,000 mg, 60 softgels. The bottle prints 60. Not fish oil.
+  'springvalley-b274-omega3-algal-2000-60': catalogShot('springvalley-b274-omega3-algal-2000-60.jpg'),
+  // Maximum Care omega-3 from fish oil, 2,000 mg, 120 softgels. The bottle prints 120. Not the 180.
+  'springvalley-b274-omega3-fish-2000-120': catalogShot('springvalley-b274-omega3-fish-2000-120.jpg'),
+  // Men's 50+ multivitamin, 150 tablets. The bottle prints 150. Not the regular men's multi.
+  'springvalley-b274-mens-50-multi-150': catalogShot('springvalley-b274-mens-50-multi-150.jpg'),
+  // Men's multivitamin with turmeric, 150 tablets. The bottle prints 150. Not the 50+.
+  'springvalley-b274-mens-multi-150': catalogShot('springvalley-b274-mens-multi-150.jpg'),
+  // Men's Ultimate Sexual Health and Testosterone, 30 tablets. The bottle prints 30.
+  'springvalley-b274-mens-testosterone-30': catalogShot('springvalley-b274-mens-testosterone-30.jpg'),
+  // Multivitamin plus omega-3 gummies, 60. The bottle prints 60. Not the plain multi gummies.
+  'springvalley-b274-multi-omega3-gummy-60': catalogShot('springvalley-b274-multi-omega3-gummy-60.jpg'),
+  // Adult multivitamin vegetarian gummies, 120. The bottle prints 120. Not the 60 or the 240.
+  'springvalley-b274-multi-gummy-120': catalogShot('springvalley-b274-multi-gummy-120.jpg'),
+  // Adult multivitamin vegetarian gummies, 240. The bottle prints 240. Not the 120.
+  'springvalley-b274-multi-gummy-240': catalogShot('springvalley-b274-multi-gummy-240.jpg'),
+  // Adult multivitamin vegetarian gummies, 60. The bottle prints 60. Not the 120.
+  'springvalley-b275-multi-gummy-60': catalogShot('springvalley-b275-multi-gummy-60.jpg'),
+  // Omega-3 fish oil 2,000 mg, 180 softgels. The bottle prints 180. Not the Maximum Care 120.
+  'springvalley-b275-omega3-fish-2000-180': catalogShot('springvalley-b275-omega3-fish-2000-180.jpg'),
+  // Omega-3 algal oil gummies, orange, 500 mg, 60. The bottle prints 60. Not a softgel.
+  'springvalley-b275-omega3-gummy-500-60': catalogShot('springvalley-b275-omega3-gummy-500-60.jpg'),
+  // Organic biotin gummies, blueberry, 5,000 mcg, 150. The bottle prints 150. Not the cherry.
+  'springvalley-b275-biotin-gummy-5000-150': catalogShot('springvalley-b275-biotin-gummy-5000-150.jpg'),
+  // Organic biotin gummies, cherry, 10,000 mcg, 90. The bottle prints 90. Not the blueberry.
+  'springvalley-b275-biotin-gummy-10000-90': catalogShot('springvalley-b275-biotin-gummy-10000-90.jpg'),
+  // Potassium 99 mg, 500 caplets. The bottle prints 500. Not the 250.
+  'springvalley-b275-potassium-99-500': catalogShot('springvalley-b275-potassium-99-500.jpg'),
+  // Potassium 99 mg, 250 caplets. The bottle prints 250. Not the 500.
+  'springvalley-b275-potassium-99-250': catalogShot('springvalley-b275-potassium-99-250.jpg'),
+  // Proactive Support fish oil 1,000 mg, 120 softgels. The bottle prints 120. Not the mini.
+  'springvalley-b275-fish-oil-1000-120': catalogShot('springvalley-b275-fish-oil-1000-120.jpg'),
+  // Proactive Support fish oil 1,000 mg, 180 softgels. The bottle prints 180. Not the 120.
+  'springvalley-b275-fish-oil-1000-180': catalogShot('springvalley-b275-fish-oil-1000-180.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
