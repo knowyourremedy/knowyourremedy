@@ -18968,6 +18968,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'springvalley-b276-b12-gummy-500-100': catalogShot('springvalley-b276-b12-gummy-500-100.jpg'),
   // B12 quick-dissolve 2,500 mcg, cherry, 120 tablets. The bottle prints 120. Not the 60.
   'springvalley-b276-b12-2500-120': catalogShot('springvalley-b276-b12-2500-120.jpg'),
+  // Vitamins night run 2026-11-29 4:15 AM PT batch 2.
+  // Exact fronts. Sibling counts, strengths, and flavors do not share a file.
+  // B12 500 mcg, 100 tablets. The bottle prints 100. Not the timed-release or the gummies.
+  'springvalley-b276-b12-500-100': catalogShot('springvalley-b276-b12-500-100.jpg'),
+  // Vitamin C 500 mg, orange, fast dissolve, 120 tablets. The bottle prints 120. Not the chewable.
+  'springvalley-b276-c-fastdissolve-500-120': catalogShot('springvalley-b276-c-fastdissolve-500-120.jpg'),
+  // Vitamin C 500 mg, orange, chewable, 60 tablets. The bottle prints 60. Not the tropical.
+  'springvalley-b276-c-chew-orange-60': catalogShot('springvalley-b276-c-chew-orange-60.jpg'),
+  // Vitamin C 500 mg, tropical fruit, chewable, 200 tablets. The bottle prints 200. Not the orange 60.
+  'springvalley-b276-c-chew-tropical-200': catalogShot('springvalley-b276-c-chew-tropical-200.jpg'),
+  // Vitamin C gummies 250 mg, orange, 150. The bottle prints 150. Not the 60-count ultra gummies.
+  'springvalley-b276-c-gummy-250-150': catalogShot('springvalley-b276-c-gummy-250-150.jpg'),
+  // Vitamin C with rose hips 1,000 mg, 500 tablets. The bottle prints 500. Not the 500 mg.
+  'springvalley-b276-c-rosehips-1000-500': catalogShot('springvalley-b276-c-rosehips-1000-500.jpg'),
+  // Vitamin C with rose hips 500 mg, 100 tablets. The bottle prints 100. Not the 250.
+  'springvalley-b277-c-rosehips-500-100': catalogShot('springvalley-b277-c-rosehips-500-100.jpg'),
+  // Vitamin C with rose hips 500 mg, 250 tablets. The bottle prints 250. Not the 100.
+  'springvalley-b277-c-rosehips-500-250': catalogShot('springvalley-b277-c-rosehips-500-250.jpg'),
+  // Vitamin D3 50 mcg (2,000 IU), 80 gummies. The bottle prints 80. Not the 160.
+  'springvalley-b277-d3-gummy-2000-80': catalogShot('springvalley-b277-d3-gummy-2000-80.jpg'),
+  // Vitamin D3 50 mcg (2,000 IU), 160 gummies. The bottle prints 160. Not the 80.
+  'springvalley-b277-d3-gummy-2000-160': catalogShot('springvalley-b277-d3-gummy-2000-160.jpg'),
+  // Vitamin D3 25 mcg (1,000 IU), 200 softgels. The bottle prints 200. Not the 10,000 IU.
+  'springvalley-b277-d3-1000-200': catalogShot('springvalley-b277-d3-1000-200.jpg'),
+  // Vitamin D3 250 mcg (10,000 IU), 200 softgels. The bottle prints 200. Not the 1,000 IU.
+  'springvalley-b277-d3-10000-200': catalogShot('springvalley-b277-d3-10000-200.jpg'),
+  // Vitamin D3 10 mcg (400 IU), 200 softgels. The bottle prints 200. Not the 1,000 IU.
+  'springvalley-b277-d3-400-200': catalogShot('springvalley-b277-d3-400-200.jpg'),
+  // Vitamin E 180 mg (400 IU), 100 softgels. The bottle prints 100. Not the 200.
+  'springvalley-b277-e-180-100': catalogShot('springvalley-b277-e-180-100.jpg'),
+  // Vitamin E 180 mg (400 IU), 200 softgels. The bottle prints 200. Not the 100.
+  'springvalley-b277-e-180-200': catalogShot('springvalley-b277-e-180-200.jpg'),
+  // Vitamin K2 plus D3, mixed berry, 60 gummies. The bottle prints 60. Not the capsules.
+  'springvalley-b277-k2-d3-gummy-60': catalogShot('springvalley-b277-k2-d3-gummy-60.jpg'),
+  // Vitamin K2 100 mcg, 60 softgels. The bottle prints 60. Not the K2 plus D3 capsules.
+  'springvalley-b277-k2-100-60': catalogShot('springvalley-b277-k2-100-60.jpg'),
+  // Vitamin K2 90 mcg plus D3 125 mcg, 90 vegetarian capsules. The bottle prints 90.
+  'springvalley-b277-k2-d3-90': catalogShot('springvalley-b277-k2-d3-90.jpg'),
+  // Chromium picolinate 400 mcg with apple cider vinegar, 60 gummies. The bottle prints 60.
+  'springvalley-b277-chromium-gummy-60': catalogShot('springvalley-b277-chromium-gummy-60.jpg'),
+  // Women's 50+ multivitamin, 150 tablets. The bottle prints 150. Not the regular women's multi.
+  'springvalley-b277-womens-50-multi-150': catalogShot('springvalley-b277-womens-50-multi-150.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
