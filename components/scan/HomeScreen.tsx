@@ -13,7 +13,6 @@ export default function HomeScreen({
     <button
       type="button"
       onClick={onScan}
-      aria-label="Tap to scan"
       style={{
         display: 'flex',
         flexDirection: 'column',
@@ -28,16 +27,13 @@ export default function HomeScreen({
         fontFamily: 'var(--font-inter), sans-serif',
       }}
     >
-      <h1 style={{
-        fontFamily: 'var(--font-playfair), Georgia, serif',
-        fontSize: '1.7rem',
-        fontWeight: 700,
-        color: '#1a2e27',
-        margin: 0,
-        letterSpacing: '-0.02em',
-      }}>
-        Know Your Remedy
-      </h1>
+      <img
+        src="/kyr-home-logo.png"
+        alt="Know Your Remedy"
+        width={260}
+        height={264}
+        style={{ width: 'min(68vw, 260px)', height: 'auto' }}
+      />
       <div style={{
         marginTop: '0.85rem',
         fontSize: '1.05rem',
