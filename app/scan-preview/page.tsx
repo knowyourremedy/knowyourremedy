@@ -14,6 +14,10 @@ export default async function ScanPreviewPage({
   const params = await searchParams;
   const raw = params.id;
   const initialId = typeof raw === 'string' ? raw : Array.isArray(raw) ? raw[0] : undefined;
+  const barcodeRaw = params.barcode;
+  const initialBarcode = typeof barcodeRaw === 'string'
+    ? barcodeRaw
+    : Array.isArray(barcodeRaw) ? barcodeRaw[0] : undefined;
 
-  return <ScanPreviewApp initialId={initialId} />;
+  return <ScanPreviewApp initialId={initialId} initialBarcode={initialBarcode} />;
 }

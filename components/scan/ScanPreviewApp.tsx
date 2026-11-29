@@ -6,15 +6,17 @@ import {
   VERDICT_LABELS,
   VERDICT_TYPE_COLORS,
 } from '@/lib/clean-picks/verdictLabels';
+import type { RatingRecord } from '@/lib/ratingRecord';
+import { fetchRatingByBarcode, fetchRatingById } from '@/lib/ratings/supabaseRatings';
+import { presentRatingRecord, useRatingCatalog } from '@/lib/ratings/useRatingCatalog';
+import { isParkedBrowseRecord } from '@/lib/scan-preview/parkedBrowseIds';
 import {
   getPreviewCabinetServerSnapshot,
   getPreviewCabinetSnapshot,
-  getPreviewRecord,
   getPreviewViewedServerSnapshot,
   getPreviewViewedSnapshot,
   PREVIEW_SWITCHER,
   PREVIEW_SWITCHER_IDS,
-  recordsForCabinet,
   subscribePreviewCabinet,
   subscribePreviewViewed,
   togglePreviewCabinetId,
@@ -33,7 +35,23 @@ type ChromeTab = 'home' | 'scan' | 'search' | 'cabinet';
 
 type Props = {
   initialId?: string;
+  initialBarcode?: string;
 };
+
+function recordsForIds(
+  ids: string[],
+  find: (id: string) => RatingRecord | undefined,
+): RatingRecord[] {
+  const seen = new Set<string>();
+  const records: RatingRecord[] = [];
+  for (const id of ids) {
+    const record = find(id);
+    if (!record || seen.has(record.id) || isParkedBrowseRecord(record)) continue;
+    seen.add(record.id);
+    records.push(record);
+  }
+  return records;
+}
 
 function TabIcon({ tab }: { tab: ChromeTab }) {
   const stroke = 'currentColor';
@@ -104,13 +122,15 @@ function replacePreviewId(id: string) {
   window.history.replaceState(window.history.state, '', url);
 }
 
-export default function ScanPreviewApp({ initialId }: Props) {
+export default function ScanPreviewApp({ initialId, initialBarcode }: Props) {
+  const catalog = useRatingCatalog();
   const [selectedId, setSelectedId] = useState(initialId ?? PREVIEW_SWITCHER[0].id);
   const [tab, setTab] = useState<ChromeTab>('home');
-  const [productOpen, setProductOpen] = useState(Boolean(initialId));
+  const [productOpen, setProductOpen] = useState(Boolean(initialId || initialBarcode));
   const [toast, setToast] = useState<string | null>(null);
   const [searchState, setSearchState] = useState<SearchViewState>(EMPTY_SEARCH_STATE);
   const [cabinetLandKey, setCabinetLandKey] = useState(0);
+  const [extra, setExtra] = useState<ReadonlyMap<string, RatingRecord>>(() => new Map());
   const cabinetJson = useSyncExternalStore(
     subscribePreviewCabinet,
     getPreviewCabinetSnapshot,
@@ -123,10 +143,61 @@ export default function ScanPreviewApp({ initialId }: Props) {
   );
   const cabinetIds = useMemo(() => JSON.parse(cabinetJson) as string[], [cabinetJson]);
   const viewedIds = useMemo(() => JSON.parse(viewedJson) as string[], [viewedJson]);
-  const record = useMemo(() => getPreviewRecord(selectedId), [selectedId]);
-  const inSwitcher = PREVIEW_SWITCHER_IDS.includes(record.id);
-  const cabinetRecords = useMemo(() => recordsForCabinet(cabinetIds), [cabinetIds]);
-  const viewedRecords = useMemo(() => recordsForCabinet(viewedIds), [viewedIds]);
+
+  function remember(record: RatingRecord) {
+    const shown = presentRatingRecord(record);
+    setExtra((current) => {
+      const next = new Map(current);
+      next.set(shown.id, shown);
+      if (shown.formulaId && !next.has(shown.formulaId)) next.set(shown.formulaId, shown);
+      return next;
+    });
+  }
+
+  function findRecord(id: string): RatingRecord | undefined {
+    return catalog.byId.get(id) ?? extra.get(id);
+  }
+
+  const record = findRecord(selectedId);
+  const inSwitcher = record ? PREVIEW_SWITCHER_IDS.includes(record.id) : true;
+  const cabinetRecords = useMemo(
+    () => recordsForIds(cabinetIds, (id) => catalog.byId.get(id) ?? extra.get(id)),
+    [cabinetIds, catalog.byId, extra],
+  );
+  const viewedRecords = useMemo(
+    () => recordsForIds(viewedIds, (id) => catalog.byId.get(id) ?? extra.get(id)),
+    [catalog.byId, extra, viewedIds],
+  );
+
+  useEffect(() => {
+    if (!initialId) return;
+    let cancelled = false;
+    fetchRatingById(initialId).then((result) => {
+      if (cancelled || !result.ok || !result.record) return;
+      remember(result.record);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialId]);
+
+  useEffect(() => {
+    const code = initialBarcode?.trim();
+    if (!code) return;
+    let cancelled = false;
+    fetchRatingByBarcode(code).then((result) => {
+      if (cancelled) return;
+      if (!result.ok) return;
+      if (!result.record) return;
+      remember(result.record);
+      setSelectedId(result.record.id);
+      setProductOpen(true);
+      replacePreviewId(result.record.id);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialBarcode]);
 
   function patchSearch(patch: Partial<SearchViewState>) {
     setSearchState((current) => ({ ...current, ...patch }));
@@ -136,6 +207,11 @@ export default function ScanPreviewApp({ initialId }: Props) {
     setSelectedId(id);
     setProductOpen(true);
     replacePreviewId(id);
+    if (findRecord(id)) return;
+    fetchRatingById(id).then((result) => {
+      if (!result.ok || !result.record) return;
+      remember(result.record);
+    });
   }
 
   function showScannerToast() {
@@ -176,14 +252,14 @@ export default function ScanPreviewApp({ initialId }: Props) {
             color: '#7a8a78',
             marginBottom: 6,
           }}>
-            Draft preview · {record.recordStatus ?? 'unverified'}
+            Draft preview · {record?.recordStatus ?? (catalog.status === 'error' ? 'unavailable' : 'loading')}
           </div>
           <div style={{
             display: 'flex',
             gap: 6,
           }}>
             {PREVIEW_SWITCHER.map((item) => {
-              const active = record.id === item.id;
+              const active = record?.id === item.id;
               const color = VERDICT_COLORS[item.verdict];
               return (
                 <button
@@ -213,6 +289,11 @@ export default function ScanPreviewApp({ initialId }: Props) {
               Viewing a cleaner match from this shelf. Tap a verdict above to return to the three draft previews.
             </div>
           )}
+          {catalog.status === 'error' && (
+            <div style={{ fontSize: '0.78rem', color: '#5a635e', marginTop: 8, lineHeight: 1.45 }}>
+              {catalog.error ?? 'Ratings are unavailable.'}
+            </div>
+          )}
         </div>
 
         <div style={{
@@ -235,16 +316,27 @@ export default function ScanPreviewApp({ initialId }: Props) {
             flexDirection: !productOpen && tab === 'search' ? 'column' : undefined,
             position: 'relative',
           }}>
-            {productOpen && (
+            {productOpen && record && (
               <PostScanProductScreen
                 key={record.id}
                 record={record}
+                catalog={catalog.records}
+                findRecord={findRecord}
                 onOpenProduct={selectProduct}
                 onBack={() => setProductOpen(false)}
                 saved={cabinetIds.includes(record.id)}
                 onToggleSaved={handleToggleSaved}
                 onToast={setToast}
               />
+            )}
+            {productOpen && !record && (
+              <div style={{ padding: '1.25rem 1.1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
+                {catalog.status === 'error'
+                  ? catalog.error ?? 'Ratings are unavailable.'
+                  : catalog.status === 'loading'
+                    ? 'Loading ratings…'
+                    : 'This product is not in the catalog.'}
+              </div>
             )}
             <div
               style={{
@@ -264,6 +356,10 @@ export default function ScanPreviewApp({ initialId }: Props) {
             ) : tab === 'search' ? (
               <div style={{ flex: 1, minHeight: 0, height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <SearchScreen
+                  records={catalog.records}
+                  categories={catalog.categories}
+                  status={catalog.status}
+                  error={catalog.error}
                   state={searchState}
                   onStateChange={patchSearch}
                   onOpenProduct={selectProduct}
