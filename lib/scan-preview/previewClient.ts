@@ -19140,6 +19140,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'quantum-b290-migshield-60': catalogShot('quantum-b290-migshield-60.jpg'),
   // HylaMints, 60 lozenges. The bottle prints 60.
   'hyalogic-b291-hylamints-60': catalogShot('hyalogic-b291-hylamints-60.jpg'),
+  // Vitamins night run 2026-11-29 6:45 AM PT batch 2.
+  // Exact fronts. Sibling counts, forms, and flavors do not share a file.
+  // Thrive Lemonade stick packets, 30. The box prints 30 stick packets. Not the tub. Not the 12-count variety.
+  'bioptimizers-b293-electrolyte-thrive-packets-30': catalogShot('bioptimizers-b293-electrolyte-thrive-packets-30.jpg'),
+  // Thrive Lemonade tub, 30 servings. The tub prints 30 servings. Not the stick box.
+  'bioptimizers-b293-electrolyte-thrive-tub-30': catalogShot('bioptimizers-b293-electrolyte-thrive-tub-30.jpg'),
+  // Balanced Berry stick packets, 30. The box prints 30 stick packets and Balanced Berry. Not the tub.
+  'bioptimizers-b293-electrolyte-berry-packets-30': catalogShot('bioptimizers-b293-electrolyte-berry-packets-30.jpg'),
+  // Balanced Berry tub, 30 servings. The tub prints Balanced Berry. Not the stick box.
+  'bioptimizers-b293-electrolyte-berry-tub-30': catalogShot('bioptimizers-b293-electrolyte-berry-tub-30.jpg'),
+  // Tropical Bliss stick packets, 30. The box prints 30 stick packets and Tropical Bliss. Not the tub.
+  'bioptimizers-b293-electrolyte-tropical-packets-30': catalogShot('bioptimizers-b293-electrolyte-tropical-packets-30.jpg'),
+  // Tropical Bliss tub, 30 servings. The tub prints Tropical Bliss. Not the stick box.
+  'bioptimizers-b293-electrolyte-tropical-tub-30': catalogShot('bioptimizers-b293-electrolyte-tropical-tub-30.jpg'),
+  // Variety pack, 12 stick packets. The box prints 12 stick packets. Not a 30-count flavor box.
+  'bioptimizers-b293-electrolyte-variety-12': catalogShot('bioptimizers-b293-electrolyte-variety-12.jpg'),
+  // ChlorOxygen mint alcohol-free drops, 1 fl oz. The bottle prints 1 fluid ounce and Mint Drops. Not the 2 oz.
+  'herbs-b293-chloroxygen-mint-1': catalogShot('herbs-b293-chloroxygen-mint-1.jpg'),
+  // ChlorOxygen mint alcohol-free drops, 2 fl oz. The bottle prints 2 fluid ounces and Mint Drops. Not the 1 oz.
+  'herbs-b293-chloroxygen-mint-2': catalogShot('herbs-b293-chloroxygen-mint-2.jpg'),
+  // Blood Sugar Breakthrough version 1, 60 capsules. The bottle prints Blood Sugar Breakthrough, 60 caps, version 1.0. Not Berberine Breakthrough.
+  'bioptimizers-b294-blood-sugar-v1-60': catalogShot('bioptimizers-b294-blood-sugar-v1-60.jpg'),
+  // Magnesium Breakthrough drink, unflavored, 30 servings. The tub prints Unflavored and 30 servings. Not a flavored tub.
+  'bioptimizers-b296-mag-drink-unflavored-30': catalogShot('bioptimizers-b296-mag-drink-unflavored-30.jpg'),
+  // Magnesium Breakthrough drink, raspberry lemonade, 30 servings. The tub prints Raspberry Lemonade. Not the other flavors.
+  'bioptimizers-b297-mag-drink-raspberry-30': catalogShot('bioptimizers-b297-mag-drink-raspberry-30.jpg'),
+  // Magnesium Breakthrough drink, tart cherry, 30 servings. The tub prints Tart Cherry. Not the other flavors.
+  'bioptimizers-b297-mag-drink-cherry-30': catalogShot('bioptimizers-b297-mag-drink-cherry-30.jpg'),
+  // Magnesium Breakthrough drink, fruit punch, 30 servings. The tub prints Fruit Punch. Not the other flavors.
+  'bioptimizers-b297-mag-drink-punch-30': catalogShot('bioptimizers-b297-mag-drink-punch-30.jpg'),
+  // Magnesium Breakthrough capsules, 30. The bottle prints 30 veggie caps. Not the 60.
+  'bioptimizers-b299-mag-breakthrough-30': catalogShot('bioptimizers-b299-mag-breakthrough-30.jpg'),
+  // Energy and Focus gum, peppermint, 54 pieces. The box prints peppermint and 54 total pieces. Not the 90-piece pack.
+  'neuro-b301-energy-focus-gum-peppermint-54': catalogShot('neuro-b301-energy-focus-gum-peppermint-54.jpg'),
+  // Focus capsules, 60. The jar prints 60 capsules.
+  'beam-b301-focus-capsules-60': catalogShot('beam-b301-focus-capsules-60.jpg'),
+  // Mood chews, berry, 20. The tin prints Berry and 20 pieces. Not citrus.
+  'pym-b301-mood-chews-berry-20': catalogShot('pym-b301-mood-chews-berry-20.jpg'),
+  // Adrenal-T, 1-month bottle. The bottle prints Adrenal-T and 60 veg capsules. Not the 3-month or 6-month multipack.
+  'lifeseasons-b301-adrenal-t-adrenal-support': catalogShot('lifeseasons-b301-adrenal-t-adrenal-support.jpg'),
+  // Anxie-T Plus, 1-month bottle. The bottle prints Anxie-T Plus and 60 veg capsules. Not plain Anxie-T.
+  'lifeseasons-b301-anxie-t-plus': catalogShot('lifeseasons-b301-anxie-t-plus.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
@@ -20317,11 +20359,6 @@ const PREVIEW_NO_FORMULA_IMAGE = new Set([
   'miralax-b178-unflavored-20pkt',
   'miralax-b178-orange-7',
   'miralax-b178-orange-14',
-  // Vitamins night run 2026-11-29 6:45 AM PT batch 1.
-  // Same formula id as a photographed sibling. Different count or name.
-  // Stay letters until those rows get their own fronts.
-  'bioptimizers-b294-blood-sugar-v1-60',
-  'bioptimizers-b299-mag-breakthrough-30',
   // Digestive night run 2026-10-24 4:15 AM PT batch 1.
   // Shared-formula counts. Do not inherit a sibling face.
   'metamucil-b256-real-sugar-orange-114',

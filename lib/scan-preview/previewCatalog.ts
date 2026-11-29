@@ -24936,20 +24936,59 @@ assertBrandMark(
   if (!zinc60?.verifiedSku || zinc30?.verifiedSku || zinc30?.url === zinc60?.url) {
     throw new Error('zinc 30 must stay on the BiOptimizers mark, not the 60-count bottle');
   }
-  const mag30held = previewOverlayImage({
-    id: 'bioptimizers-b299-mag-breakthrough-30',
-    formulaId: 'bioptimizers-b288-mag-breakthrough-60',
-    brand: 'BiOptimizers',
-  });
-  const sugarHeld = previewOverlayImage({
-    id: 'bioptimizers-b294-blood-sugar-v1-60',
-    formulaId: 'bioptimizers-b289-berberine-60',
-    brand: 'BiOptimizers',
-  });
-  if (!mag30held?.url.startsWith('data:') || mag30held.verifiedSku) {
-    throw new Error('magnesium 30 must stay a letter until its own front');
+}
+
+{
+  // Vitamins night run 2026-11-29 6:45 AM PT batch 2.
+  // Twenty cartons. Sibling counts, forms, and flavors do not share a file.
+  const batch645b: [string, string, string][] = [
+    ['bioptimizers-b293-electrolyte-thrive-packets-30', 'BiOptimizers', 'bioptimizers-b293-electrolyte-thrive-packets-30.jpg'],
+    ['bioptimizers-b293-electrolyte-thrive-tub-30', 'BiOptimizers', 'bioptimizers-b293-electrolyte-thrive-tub-30.jpg'],
+    ['bioptimizers-b293-electrolyte-berry-packets-30', 'BiOptimizers', 'bioptimizers-b293-electrolyte-berry-packets-30.jpg'],
+    ['bioptimizers-b293-electrolyte-berry-tub-30', 'BiOptimizers', 'bioptimizers-b293-electrolyte-berry-tub-30.jpg'],
+    ['bioptimizers-b293-electrolyte-tropical-packets-30', 'BiOptimizers', 'bioptimizers-b293-electrolyte-tropical-packets-30.jpg'],
+    ['bioptimizers-b293-electrolyte-tropical-tub-30', 'BiOptimizers', 'bioptimizers-b293-electrolyte-tropical-tub-30.jpg'],
+    ['bioptimizers-b293-electrolyte-variety-12', 'BiOptimizers', 'bioptimizers-b293-electrolyte-variety-12.jpg'],
+    ['herbs-b293-chloroxygen-mint-1', 'Herbs Etc.', 'herbs-b293-chloroxygen-mint-1.jpg'],
+    ['herbs-b293-chloroxygen-mint-2', 'Herbs Etc.', 'herbs-b293-chloroxygen-mint-2.jpg'],
+    ['bioptimizers-b294-blood-sugar-v1-60', 'BiOptimizers', 'bioptimizers-b294-blood-sugar-v1-60.jpg'],
+    ['bioptimizers-b296-mag-drink-unflavored-30', 'BiOptimizers', 'bioptimizers-b296-mag-drink-unflavored-30.jpg'],
+    ['bioptimizers-b297-mag-drink-raspberry-30', 'BiOptimizers', 'bioptimizers-b297-mag-drink-raspberry-30.jpg'],
+    ['bioptimizers-b297-mag-drink-cherry-30', 'BiOptimizers', 'bioptimizers-b297-mag-drink-cherry-30.jpg'],
+    ['bioptimizers-b297-mag-drink-punch-30', 'BiOptimizers', 'bioptimizers-b297-mag-drink-punch-30.jpg'],
+    ['bioptimizers-b299-mag-breakthrough-30', 'BiOptimizers', 'bioptimizers-b299-mag-breakthrough-30.jpg'],
+    ['neuro-b301-energy-focus-gum-peppermint-54', 'Neuro', 'neuro-b301-energy-focus-gum-peppermint-54.jpg'],
+    ['beam-b301-focus-capsules-60', 'Beam', 'beam-b301-focus-capsules-60.jpg'],
+    ['pym-b301-mood-chews-berry-20', 'Prepare Your Mind', 'pym-b301-mood-chews-berry-20.jpg'],
+    ['lifeseasons-b301-adrenal-t-adrenal-support', 'LifeSeasons', 'lifeseasons-b301-adrenal-t-adrenal-support.jpg'],
+    ['lifeseasons-b301-anxie-t-plus', 'LifeSeasons', 'lifeseasons-b301-anxie-t-plus.jpg'],
+  ];
+  const seen645b = new Set<string>();
+  for (const [id, brand, file] of batch645b) {
+    if (seen645b.has(file)) throw new Error(`duplicate night-photo carton ${file}`);
+    seen645b.add(file);
+    assertExactCarton(id, brand, file);
   }
-  if (!sugarHeld?.url.startsWith('data:') || sugarHeld.verifiedSku) {
-    throw new Error('blood sugar v1 must stay a letter until its own front');
+  const apart645b: string[][] = [
+    ['bioptimizers-b293-electrolyte-thrive-packets-30', 'bioptimizers-b293-electrolyte-thrive-tub-30', 'bioptimizers-b293-electrolyte-variety-12'],
+    ['bioptimizers-b293-electrolyte-berry-packets-30', 'bioptimizers-b293-electrolyte-berry-tub-30'],
+    ['bioptimizers-b293-electrolyte-tropical-packets-30', 'bioptimizers-b293-electrolyte-tropical-tub-30'],
+    ['bioptimizers-b293-electrolyte-thrive-packets-30', 'bioptimizers-b293-electrolyte-berry-packets-30', 'bioptimizers-b293-electrolyte-tropical-packets-30'],
+    ['bioptimizers-b293-electrolyte-thrive-tub-30', 'bioptimizers-b293-electrolyte-berry-tub-30', 'bioptimizers-b293-electrolyte-tropical-tub-30'],
+    ['herbs-b293-chloroxygen-mint-1', 'herbs-b293-chloroxygen-mint-2', 'herbs-b283-chloroxygen-alcohol-free-1oz'],
+    ['bioptimizers-b294-blood-sugar-v1-60', 'bioptimizers-b289-berberine-60'],
+    ['bioptimizers-b296-mag-drink-unflavored-30', 'bioptimizers-b297-mag-drink-raspberry-30', 'bioptimizers-b297-mag-drink-cherry-30', 'bioptimizers-b297-mag-drink-punch-30'],
+    ['bioptimizers-b299-mag-breakthrough-30', 'bioptimizers-b288-mag-breakthrough-60'],
+    ['lifeseasons-b301-adrenal-t-adrenal-support', 'lifeseasons-b301-anxie-t-plus'],
+  ];
+  for (const group of apart645b) {
+    const urls = group.map((id) => {
+      const image = previewOverlayImage({ id, formulaId: id, brand: 'BiOptimizers' });
+      if (!image?.verifiedSku) throw new Error(`${id} must keep its own carton`);
+      return image.url;
+    });
+    if (new Set(urls).size !== group.length) {
+      throw new Error(`Vitamins siblings must not share a photo: ${group.join(', ')}`);
+    }
   }
 }
