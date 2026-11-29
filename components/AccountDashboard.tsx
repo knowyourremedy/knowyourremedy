@@ -78,15 +78,9 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
     }
   }
 
-  const isPremium = profile?.subscription_tier === 'premium'
-  const wantedPremium = profile?.selected_tier_at_signup === 'premium' && !isPremium
-  const isFoundingMember = profile?.is_founding_member === true
   const memberSince = profile?.created_at
     ? new Date(profile.created_at).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
     : ''
-
-  const FREE_TIER_PROFILE_LIMIT = 1
-  const hasReachedProfileLimit = !isPremium && familyProfiles.length >= FREE_TIER_PROFILE_LIMIT
 
   if (loading) {
     return (
@@ -115,11 +109,6 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
           </h1>
           <p className="text-sm text-[#6b6b6b]">
             {userEmail} · Member since {memberSince}
-            {isFoundingMember && (
-              <span className="ml-2 inline-block px-2 py-0.5 text-[10px] bg-[#2d4a3e] text-white rounded-md uppercase tracking-wide font-medium">
-                Founding Member
-              </span>
-            )}
           </p>
         </div>
 
@@ -152,79 +141,26 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
           </div>
         )}
 
-        {/* Premium status card */}
-        {isPremium ? (
-          <div className="mb-8 p-5 bg-[#2d4a3e] rounded-xl text-white">
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-lg">🌿</span>
-              <p className="text-sm font-semibold uppercase tracking-wide">
-                Premium Member
-              </p>
-              {isFoundingMember && (
-                <span className="px-2 py-0.5 text-[10px] bg-white text-[#2d4a3e] rounded-md uppercase tracking-wide font-semibold">
-                  Founding
-                </span>
-              )}
-            </div>
-            <p className="text-sm text-[#e5e3dc] leading-relaxed">
-              Thanks for supporting KnowYourRemedy. All premium features are unlocked below.
-            </p>
-          </div>
-        ) : wantedPremium ? (
-          <div className="mb-8 p-5 bg-[#f4f1ea] border-2 border-[#2d4a3e] rounded-xl">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-lg">🌿</span>
-              <p className="text-sm font-semibold uppercase tracking-wide text-[#2d4a3e]">
-                Finish your Premium upgrade
-              </p>
-            </div>
-            <p className="text-sm text-[#3a3a3a] leading-relaxed mb-3">
-              You chose Premium at signup. Payments aren&apos;t live yet — we&apos;ll email you the moment they are so you can lock in <strong className="text-[#2d4a3e]">$10/year for life</strong> as a founding member.
-            </p>
-            <button
-              disabled
-              className="text-xs px-4 py-2 bg-[#c0bdb1] text-white rounded-md cursor-not-allowed font-medium"
-            >
-              Upgrade — Coming Soon
-            </button>
-          </div>
-        ) : (
-          <div className="mb-8 p-5 bg-[#f4f1ea] border border-[#d9d4c5] rounded-xl">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-lg">🌿</span>
-              <p className="text-sm font-semibold uppercase tracking-wide text-[#2d4a3e]">
-                Upgrade to Premium
-              </p>
-            </div>
-            <p className="text-sm text-[#3a3a3a] leading-relaxed mb-3">
-              Unlock the barcode scanner, unlimited family profiles, and more for <strong className="text-[#2d4a3e]">$10/year</strong> — locked for life as a founding member.
-            </p>
-            <button
-              disabled
-              className="text-xs px-4 py-2 bg-[#c0bdb1] text-white rounded-md cursor-not-allowed font-medium"
-            >
-              Upgrade — Coming Soon
-            </button>
-          </div>
-        )}
+        <div className="mb-8 p-5 bg-[#f4f1ea] border border-[#d9d4c5] rounded-xl">
+          <p className="text-sm text-[#1a1a1a] leading-relaxed">
+            $10/year with a 7-day free trial.
+          </p>
+          <p className="text-sm text-[#3a3a3a] leading-relaxed mt-2">
+            The trial is active until billing is wired.
+          </p>
+        </div>
 
         {/* Family profiles section */}
         <section className="mb-10">
           <div className="flex items-baseline justify-between mb-4">
             <div>
               <h2 className="text-xl font-serif text-[#1a1a1a]">
-                {isPremium ? 'Family Profiles' : 'Your Profile'}
+                Family Profiles
               </h2>
-              <p className="text-xs text-[#6b6b6b] mt-0.5">
-                {isPremium
-                  ? `${familyProfiles.length} of unlimited profiles`
-                  : `${familyProfiles.length} of ${FREE_TIER_PROFILE_LIMIT} on free tier`}
-              </p>
             </div>
             <button
               onClick={() => setShowAddProfile(true)}
-              disabled={hasReachedProfileLimit}
-              className="text-xs px-3 py-2 bg-[#2d4a3e] text-white rounded-md hover:bg-[#1f3329] disabled:bg-[#c0bdb1] disabled:cursor-not-allowed transition-colors font-medium"
+              className="text-xs px-3 py-2 bg-[#2d4a3e] text-white rounded-md hover:bg-[#1f3329] transition-colors font-medium"
             >
               + Add Profile
             </button>
@@ -258,11 +194,6 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
             </div>
           )}
 
-          {hasReachedProfileLimit && (
-            <p className="text-xs text-[#8b8b8b] text-center mt-3">
-              You&apos;ve reached the free tier limit. <button className="text-[#2d4a3e] underline">Upgrade to Premium</button> for unlimited profiles.
-            </p>
-          )}
         </section>
 
         {/* Account settings */}
