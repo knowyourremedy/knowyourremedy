@@ -1,6 +1,6 @@
 import type { RatingRecord, RiskLevel } from '../ratingRecord';
 import { plainIngredientWhy } from './plainLanguage';
-import { applyOverlayIngredientLocks } from './previewCatalog';
+import { applyOverlayIngredientLocks } from './previewClient';
 import { verdictFromFlagsStrict } from './verdictFromFlags';
 import { applyCautionCapLocks } from './cautionCapLocks';
 import { applyT138uIngredientLocks } from './t138uLocks';

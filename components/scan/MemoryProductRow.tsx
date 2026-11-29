@@ -5,7 +5,7 @@ import {
   VERDICT_LABELS,
 } from '@/lib/clean-picks/verdictLabels';
 import type { ProductImage, RatingRecord } from '@/lib/ratingRecord';
-import { previewOverlayImage } from '@/lib/scan-preview/previewCatalog';
+import { previewOverlayImage } from '@/lib/scan-preview/previewClient';
 
 const BRAND_GREEN = '#2d4a3e';
 const HAIRLINE = '#ece7de';

@@ -20,7 +20,7 @@ import {
   togglePreviewCabinetId,
   type IngredientWhy,
   type MatchedCleanAlternative,
-} from '@/lib/scan-preview/previewCatalog';
+} from '@/lib/scan-preview/previewClient';
 import { packSizeLine, packsOnSearchTile } from '@/lib/scan-preview/searchTileCollapse';
 
 const BRAND_GREEN = '#2d4a3e';

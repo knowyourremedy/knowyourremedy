@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
-import { groupRecordsByDisplayCategory } from '@/lib/scan-preview/previewCatalog';
+import { groupRecordsByDisplayCategory } from '@/lib/scan-preview/previewClient';
 import MemoryProductRow from './MemoryProductRow';
 
 const BRAND_GREEN = '#2d4a3e';
