@@ -3,15 +3,11 @@
 import { useEffect, useRef } from 'react';
 import { BrowserMultiFormatReader } from '@zxing/browser';
 
-const GREEN = '#2d4a3e';
-
 export default function ScanCamera({
   onCode,
-  onClose,
   onError,
 }: {
   onCode: (code: string) => void;
-  onClose: () => void;
   onError: (message: string) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -54,40 +50,19 @@ export default function ScanCamera({
   }, []);
 
   return (
-    <div style={{
-      background: '#111',
-      minHeight: '100%',
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      position: 'relative',
-    }}>
-      <video
-        ref={videoRef}
-        muted
-        playsInline
-        autoPlay
-        style={{ width: '100%', flex: 1, objectFit: 'cover', background: '#111' }}
-      />
-      <button
-        type="button"
-        onClick={onClose}
-        style={{
-          position: 'absolute',
-          top: 12,
-          left: 12,
-          background: '#fff',
-          color: GREEN,
-          border: 'none',
-          borderRadius: 999,
-          padding: '0.45rem 0.8rem',
-          fontWeight: 700,
-          fontFamily: 'inherit',
-          cursor: 'pointer',
-        }}
-      >
-        Close
-      </button>
-    </div>
+    <video
+      ref={videoRef}
+      muted
+      playsInline
+      autoPlay
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        background: '#111',
+      }}
+    />
   );
 }
