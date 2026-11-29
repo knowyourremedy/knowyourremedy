@@ -205,44 +205,7 @@ export const BATCH3_ADULT_COUGH_COLD: RatingRecord[] = [
       CARLSTON,
     ],
   },
-  {
-    id: 'oscillococcinum',
-    productName: 'Boiron Oscillococcinum',
-    brand: 'Boiron',
-    category: COLD_FLU,
-    barcode: '306969998342 306969998519 306962878245',
-    formulaId: 'boiron-oscillococcinum-200ck',
-    audience: ADULT,
-    minAge: 12,
-    form: 'meltaway pellets',
-    recordStatus: UNVERIFIED,
-    ...homeopathicFields(),
-    activeIngredients: [
-      {
-        name: 'Anas barbariae hepatis et cordis extractum',
-        strength: '200CK HPUS',
-      },
-    ],
-    inactiveIngredients: [
-      flag(
-        'Lactose',
-        'cleared',
-        dailymed('209c4ec1-e06c-5679-e063-6394a90a793a', METH.cleared),
-      ),
-      flag(
-        'Sucrose',
-        'cleared',
-        dailymed('209c4ec1-e06c-5679-e063-6394a90a793a', METH.cleared),
-      ),
-    ],
-    verdict: 'clean',
-
-    retailers: ['CVS', 'Walgreens', 'Walmart', 'Whole Foods'],
-    sourcesGeneral: [
-      'DailyMed setid 209c4ec1-e06c-5679-e063-6394a90a793a (draft, not verified)',
-      CARLSTON,
-    ],
-  },
+  
   {
     id: 'badger-aromatic-chest-rub',
     barcode: '634084135794 634084242010',
@@ -520,55 +483,7 @@ export const BATCH3_ADULT_COUGH_COLD: RatingRecord[] = [
       CARLSTON,
     ],
   },
-  {
-    id: 'sambucol-original-syrup',
-    productName: 'Sambucol Black Elderberry Original Syrup',
-    brand: 'Sambucol',
-    category: COLD_FLU,
-    barcode: '896116001112',
-    formulaId: 'sambucol-original-syrup',
-    audience: ADULT,
-    minAge: 12,
-    form: 'syrup',
-    recordStatus: UNVERIFIED,
-    productType: 'Supplement',
-    productSubtype: HERBAL,
-    activeIngredients: [
-      {
-        name: 'Black elderberry extract',
-        strength: '16,720mg per max serving (label)',
-      },
-    ],
-    inactiveIngredients: [
-      flag(
-        'Potassium sorbate',
-        'limited',
-        `Sambucol / Clean Picks label; ${METH.sorbate}`,
-      ),
-      flag(
-        'Glucose syrup',
-        'cleared',
-        `Sambucol / Clean Picks label; ${METH.cleared}`,
-      ),
-      flag(
-        'Purified water',
-        'cleared',
-        `Sambucol / Clean Picks label; ${METH.cleared}`,
-      ),
-      flag(
-        'Citric acid',
-        'cleared',
-        `Sambucol / Clean Picks label; ${METH.cleared}`,
-      ),
-    ],
-    verdict: 'caution',
-
-    retailers: ['CVS', 'Walgreens', 'Walmart', 'Whole Foods', 'Sprouts'],
-    cleanAlternatives: COLD_ORAL_ALTS,
-    sourcesGeneral: [
-      'Clean Picks coldFluPicks.ts + Sambucol Original Syrup label (draft, not verified; no DailyMed SPL)',
-    ],
-  },
+  
   {
     id: 'chestal-adult-honey',
     productName: 'Boiron Chestal Honey Cough Syrup (Adult)',

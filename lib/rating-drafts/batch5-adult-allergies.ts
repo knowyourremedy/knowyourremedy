@@ -373,39 +373,7 @@ function mintOdtRecord(opts: {
 
 export const BATCH5_ADULT_ALLERGIES: RatingRecord[] = [
   // ── Clean ────────────────────────────────────────────────
-  {
-    id: ALLERGYCALM,
-    productName: 'Boiron AllergyCalm Meltaway Tablets',
-    brand: 'Boiron',
-    category: ALLERGIES,
-    barcode: '306969307045',
-    formulaId: ALLERGYCALM,
-    audience: ADULT,
-    minAge: 6,
-    form: 'meltaway tablet',
-    recordStatus: UNVERIFIED,
-    ...homeopathicFields(),
-    activeIngredients: [
-      { name: 'Allium cepa', strength: '5C HPUS' },
-      { name: 'Ambrosia artemisiaefolia', strength: '5C HPUS' },
-      { name: 'Euphrasia officinalis', strength: '5C HPUS' },
-      { name: 'Histaminum hydrochloricum', strength: '9C HPUS' },
-      { name: 'Sabadilla', strength: '5C HPUS' },
-      { name: 'Solidago virgaurea', strength: '5C HPUS' },
-    ],
-    inactiveIngredients: [
-      cleared('d9a509d9-15c8-20bb-e053-2a95a90a3edd', 'Croscarmellose sodium'),
-      cleared('d9a509d9-15c8-20bb-e053-2a95a90a3edd', 'Lactose'),
-      cleared('d9a509d9-15c8-20bb-e053-2a95a90a3edd', 'Magnesium stearate'),
-    ],
-    verdict: 'clean',
-
-    retailers: ['CVS', 'Walgreens', 'Whole Foods', 'Sprouts'],
-    sourcesGeneral: [
-      'DailyMed setid d9a509d9-15c8-20bb-e053-2a95a90a3edd (draft, not verified)',
-      CARLSTON,
-    ],
-  },
+  
   {
     id: XLEAR_CLEAN,
     productName: 'Xlear Saline Nasal Spray with Xylitol',

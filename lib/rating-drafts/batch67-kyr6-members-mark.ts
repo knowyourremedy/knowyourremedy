@@ -183,24 +183,7 @@ export const BATCH67_CATCHUP_BARCODES: Record<string, string> = {
 
 export const BATCH67_KYR6_MEMBERS_MARK: RatingRecord[] = [
   // ── Clean ────────────────────────────────────────────────
-  row({
-    id: D3_50_ID,
-    productName: "Member's Mark Vitamin D3 Softgels, 50 mcg (2000 IU)",
-    brand: "Member's Mark",
-    category: VITAMINS,
-    formulaId: D3_FORMULA,
-    audience: ADULT,
-    minAge: 18,
-    form: 'softgel',
-    productType: VITAMIN,
-    activeIngredients: [
-      { name: 'Vitamin D3 (cholecalciferol)', strength: '50mcg (2000 IU)' },
-    ],
-    inactiveIngredients: d3Inactives(),
-    verdict: 'clean',
-
-    sourcesGeneral: [`${CITE.d3} — ${UNVERIFIED_NOTE}`],
-  }),
+  
   row({
     id: D3_125_ID,
     productName: "Member's Mark Vitamin D3 Softgels, 125 mcg (5000 IU)",
@@ -303,7 +286,7 @@ export const BATCH67_SKIPPED: { sku: string; reason: string }[] = [
 ];
 
 const _ROWS = BATCH67_KYR6_MEMBERS_MARK;
-if (_ROWS.length !== 3) throw new Error('batch67 tally drift: expected 3 rows');
+if (_ROWS.length !== 2) throw new Error('batch67 tally drift: expected 2 rows');
 if (_ROWS.some((r) => r.recordStatus !== UNVERIFIED)) {
   throw new Error('batch67 recordStatus must stay unverified');
 }
@@ -331,8 +314,8 @@ if (_ROWS.some((r) => FORBIDDEN_IDS.includes(r.id))) {
 }
 
 const d3Rows = _ROWS.filter((r) => r.formulaId === D3_FORMULA);
-if (d3Rows.length !== 2) {
-  throw new Error('batch67 D3 must be two potencies on one formulaId');
+if (d3Rows.length !== 1) {
+  throw new Error('batch67 D3 50 mcg moved to the later store-panel row');
 }
 if (d3Rows.some((r) => r.verdict !== 'clean')) {
   throw new Error('MM D3 safflower fill must stay Clean (NOT gummy High)');
