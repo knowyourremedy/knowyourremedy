@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ScanPreviewApp from '@/components/scan/ScanPreviewApp';
+import { isMaster } from '@/lib/auth/master';
 
 export const metadata: Metadata = {
   title: 'Scan preview — KnowYourRemedy',
@@ -19,5 +20,11 @@ export default async function ScanPreviewPage({
     ? barcodeRaw
     : Array.isArray(barcodeRaw) ? barcodeRaw[0] : undefined;
 
-  return <ScanPreviewApp initialId={initialId} initialBarcode={initialBarcode} />;
+  return (
+    <ScanPreviewApp
+      initialId={initialId}
+      initialBarcode={initialBarcode}
+      initialMaster={isMaster(null)}
+    />
+  );
 }

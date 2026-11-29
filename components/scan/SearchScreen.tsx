@@ -15,6 +15,7 @@ import {
   previewOverlayImage,
 } from '@/lib/scan-preview/previewCatalog';
 import { collapseSearchTiles, searchTileTitle } from '@/lib/scan-preview/searchTileCollapse';
+import { SavedScanChip, SearchEmptyMiss } from './ScanMissScreen';
 
 const BRAND_GREEN = '#2d4a3e';
 const CANVAS = '#faf7f2';
@@ -44,6 +45,9 @@ type Props = {
   onOpenProduct: (id: string) => void;
   state: SearchViewState;
   onStateChange: (patch: Partial<SearchViewState>) => void;
+  missCode?: string | null;
+  isMaster?: boolean;
+  onAddPhotos?: () => void;
 };
 
 function barcodeTokens(barcode: string | undefined): string[] {
@@ -121,6 +125,9 @@ export default function SearchScreen({
   onOpenProduct,
   state,
   onStateChange,
+  missCode = null,
+  isMaster = false,
+  onAddPhotos,
 }: Props) {
   const { query, selectedCategory, selectedVerdicts, listScrollTop } = state;
   const chipRowRef = useRef<HTMLDivElement>(null);
@@ -202,15 +209,20 @@ export default function SearchScreen({
     typeOnly && results && results.length > TYPE_ONLY_VISIBLE_CAP,
   );
 
-  const emptyMessage = status === 'error'
-    ? error ?? 'Ratings are unavailable.'
-    : status === 'loading'
-      ? 'Loading ratings…'
-      : results && results.length === 0
-        ? categoryOn && !normalized && selectedVerdicts.length === 0
-          ? 'No products in this category yet.'
-          : 'No matches.'
-        : null;
+  const missEmpty = Boolean(
+    missCode && status === 'ready' && normalized && results && results.length === 0,
+  );
+  const emptyMessage = missEmpty
+    ? null
+    : status === 'error'
+      ? error ?? 'Ratings are unavailable.'
+      : status === 'loading'
+        ? 'Loading ratings…'
+        : results && results.length === 0
+          ? categoryOn && !normalized && selectedVerdicts.length === 0
+            ? 'No products in this category yet.'
+            : 'No matches.'
+          : null;
 
   useEffect(() => {
     if (showTiles || typeOnly || !selectedCategory) return;
@@ -267,10 +279,11 @@ export default function SearchScreen({
           fontSize: '0.92rem',
           color: '#1a2e27',
           fontFamily: 'inherit',
-          outline: 'none',
-          flexShrink: 0,
-        }}
-      />
+        outline: 'none',
+        flexShrink: 0,
+      }}
+    />
+      {missCode ? <SavedScanChip /> : null}
 
       {status !== 'ready' ? (
         <div style={{ marginTop: '1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
@@ -480,6 +493,10 @@ export default function SearchScreen({
               Keep typing to narrow.
             </p>
           )}
+
+          {missEmpty && onAddPhotos ? (
+            <SearchEmptyMiss isMaster={isMaster} onAddPhotos={onAddPhotos} />
+          ) : null}
 
           {emptyMessage && (
             <p style={{
