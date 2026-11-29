@@ -6,32 +6,12 @@ const GREEN = '#2d4a3e';
 const BLACK = '#111111';
 const GRAY = '#8a918c';
 
-const MISS_HEADLINE = 'This barcode isn’t registered yet.';
-const MISS_HOOK = 'Search the name on the bottle — the product may already be in the catalog.';
-const MISS_HELPER = 'We’ll keep this code so you don’t have to scan again.';
 const SEARCH_HEADLINE = 'No match in the catalog.';
 const SEARCH_HOOK = 'Add photos of this bottle for an instant grade.';
 const SEARCH_HELPER = 'Grade is from your label photos and pending verification. Not a verified catalog listing yet.';
 const PHOTO_TOAST = 'Photo review coming soon.';
 
 export { PHOTO_TOAST };
-
-function BarcodeSlash() {
-  return (
-    <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
-      <g fill={BLACK}>
-        <rect x="10" y="16" width="4" height="40" />
-        <rect x="18" y="16" width="2" height="40" />
-        <rect x="24" y="16" width="6" height="40" />
-        <rect x="34" y="16" width="2" height="40" />
-        <rect x="40" y="16" width="4" height="40" />
-        <rect x="48" y="16" width="2" height="40" />
-        <rect x="54" y="16" width="6" height="40" />
-      </g>
-      <path d="M14 54 L58 18" stroke={BLACK} strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 function Magnifier() {
   return (
@@ -97,10 +77,6 @@ export function ScanMissScreen({
 }) {
   return (
     <div style={screen}>
-      <BarcodeSlash />
-      <h2 style={headline}>{MISS_HEADLINE}</h2>
-      <p style={hook}>{MISS_HOOK}</p>
-      <p style={helper}>{MISS_HELPER}</p>
       <button type="button" onClick={onSearchByName} style={searchByName}>
         <span>This product might already be in our catalog under a different barcode.</span>
         <span>Tap to search by name.</span>

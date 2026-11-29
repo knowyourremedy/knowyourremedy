@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { createClient } from '@supabase/supabase-js';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
 import {
   VERDICT_COLORS,
   VERDICT_LABELS,
@@ -10,7 +9,14 @@ import {
   type Verdict,
 } from '@/lib/clean-picks/verdictLabels';
 import { instantGradeFromLines } from '@/lib/scan/instantGrade';
-import { rememberPreviouslyScanned } from '@/lib/scan-preview/previewClient';
+import {
+  getSavedScansServerSnapshot,
+  getSavedScansSnapshot,
+  rememberPreviouslyScanned,
+  subscribeSavedScans,
+  toggleSavedScanId,
+} from '@/lib/scan-preview/previewClient';
+import { supabase } from '@/lib/supabase';
 
 const GREEN = '#2d4a3e';
 const CANVAS = '#faf7f2';
@@ -20,6 +26,7 @@ const INGREDIENTS_DIRECTION = 'Take a clear photo of the other ingredients or in
 const FACTS_DIRECTION = 'Add a photo of the Supplement Facts panel? (optional)';
 const REVIEW_LINE = 'Instant grade is for this scan only. It will not be added to the public catalog.';
 const CANT_GRADE = "We can't grade this one yet — too many unrecognized ingredients. We've saved the photos so the team can review.";
+const FOUND_LINE = 'You can find this in Previously scanned. It will not be added to the public catalog.';
 const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in your browser settings and try again.';
 
 type Step = 'front' | 'ingredients' | 'facts' | 'review' | 'result';
@@ -31,11 +38,7 @@ type Photos = {
 };
 
 async function authHeader(): Promise<HeadersInit | null> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
-  const client = createClient(url, key);
-  const { data } = await client.auth.getSession();
+  const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) return null;
   return { Authorization: `Bearer ${token}` };
@@ -50,9 +53,7 @@ function dataUrlToFile(dataUrl: string, name: string): File {
   return new File([bytes], name, { type });
 }
 
-async function readInactiveLines(photos: Photos): Promise<string[] | null> {
-  const headers = await authHeader();
-  if (!headers) return null;
+async function readInactiveLines(photos: Photos, headers: HeadersInit): Promise<string[] | null> {
   const body = new FormData();
   body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
   body.set('facts', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
@@ -61,6 +62,20 @@ async function readInactiveLines(photos: Photos): Promise<string[] | null> {
   const payload = await response.json() as { ok?: boolean; read?: { inactiveLines?: string[] } | null };
   if (!payload.ok || !payload.read) return null;
   return Array.isArray(payload.read.inactiveLines) ? payload.read.inactiveLines : null;
+}
+
+async function savePrivateInbox(photos: Photos, upc: string, verdict: Verdict | null, lines: string[] | null, headers: HeadersInit) {
+  const body = new FormData();
+  body.set('upc', upc);
+  body.set('verdict', verdict ?? '');
+  body.set('inactiveLines', (lines ?? []).join('\n'));
+  body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
+  body.set('ingredients', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
+  if (photos.facts) body.set('facts', dataUrlToFile(photos.facts, 'facts.jpg'));
+  const response = await fetch('/api/instant-grade', { method: 'POST', headers, body });
+  if (!response.ok) {
+    console.error('instant grade inbox was not written', response.status);
+  }
 }
 
 export default function InstantGradeFlow({
@@ -73,22 +88,30 @@ export default function InstantGradeFlow({
   const [step, setStep] = useState<Step>('front');
   const [photos, setPhotos] = useState<Photos | null>(null);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const savedJson = useSyncExternalStore(subscribeSavedScans, getSavedScansSnapshot, getSavedScansServerSnapshot);
+  const saved = savedId != null && (JSON.parse(savedJson) as string[]).includes(savedId);
 
   async function submit(next: Photos) {
     setBusy(true);
     let graded: Verdict | null = null;
+    let lines: string[] | null = null;
+    const headers = await authHeader().catch(() => null);
     try {
-      const lines = await readInactiveLines(next);
-      if (lines) {
-        const result = instantGradeFromLines(lines);
-        graded = result.graded ? result.verdict : null;
+      if (headers) {
+        lines = await readInactiveLines(next, headers);
+        if (lines) {
+          const result = instantGradeFromLines(lines);
+          graded = result.graded ? result.verdict : null;
+        }
       }
     } catch (err) {
       console.error('instant grade read failed', err instanceof Error ? err.message : 'unknown');
     }
+    const id = `${upc}-${Date.now()}`;
     rememberPreviouslyScanned({
-      id: `${upc}-${Date.now()}`,
+      id,
       upc,
       at: new Date().toISOString(),
       verdict: graded,
@@ -96,6 +119,14 @@ export default function InstantGradeFlow({
       ingredients: next.ingredients,
       facts: next.facts,
     });
+    if (headers) {
+      try {
+        await savePrivateInbox(next, upc, graded, lines, headers);
+      } catch (err) {
+        console.error('instant grade inbox failed', err instanceof Error ? err.message : 'unknown');
+      }
+    }
+    setSavedId(id);
     setVerdict(graded);
     setBusy(false);
     setStep('result');
@@ -151,6 +182,17 @@ export default function InstantGradeFlow({
           <button type="button" onClick={onClose} style={textButton}>Back</button>
           <p style={upcLine}>{upc}</p>
           {verdict ? <GradeBadge verdict={verdict} /> : <p style={cant}>{CANT_GRADE}</p>}
+          <p style={reviewLine}>{FOUND_LINE}</p>
+          {savedId ? (
+            <button
+              type="button"
+              aria-label={saved ? 'Remove from cabinet' : 'Save to cabinet'}
+              onClick={() => toggleSavedScanId(savedId)}
+              style={starButton}
+            >
+              <StarIcon filled={saved} />
+            </button>
+          ) : null}
         </div>
       ) : null}
     </div>
@@ -249,6 +291,20 @@ function PhotoFrame({ src, label }: { src: string; label: string }) {
   );
 }
 
+function StarIcon({ filled }: { filled: boolean }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
+        fill={filled ? GREEN : 'none'}
+        stroke={GREEN}
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function GradeBadge({ verdict }: { verdict: Verdict }) {
   const subline = VERDICT_SUBLINES[verdict];
   return (
@@ -343,6 +399,16 @@ const skip: CSSProperties = {
   fontSize: '0.95rem',
   cursor: 'pointer',
   alignSelf: 'center',
+};
+
+const starButton: CSSProperties = {
+  marginTop: 12,
+  width: 40,
+  height: 40,
+  background: 'none',
+  border: 'none',
+  padding: 0,
+  cursor: 'pointer',
 };
 
 const textButton: CSSProperties = {

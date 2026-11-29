@@ -21356,6 +21356,62 @@ export function rememberPreviouslyScanned(item: PreviouslyScannedItem): Previous
   emitScannedChange();
   return next;
 }
+
+/** Cabinet stars for Previously scanned items. Not catalog ids. */
+export const SAVED_SCANS_KEY = 'kyr-previously-scanned-cabinet';
+
+type SavedScanListener = () => void;
+const savedScanListeners = new Set<SavedScanListener>();
+
+function emitSavedScanChange() {
+  savedScanListeners.forEach((listener) => listener());
+}
+
+export function loadSavedScanIds(): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(SAVED_SCANS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function getSavedScansSnapshot(): string {
+  return JSON.stringify(loadSavedScanIds());
+}
+
+export function getSavedScansServerSnapshot(): string {
+  return '[]';
+}
+
+export function subscribeSavedScans(listener: SavedScanListener): () => void {
+  savedScanListeners.add(listener);
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', listener);
+  }
+  return () => {
+    savedScanListeners.delete(listener);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('storage', listener);
+    }
+  };
+}
+
+export function toggleSavedScanId(id: string): { ids: string[]; saved: boolean } {
+  const current = new Set(loadSavedScanIds());
+  const saved = !current.has(id);
+  if (saved) current.add(id);
+  else current.delete(id);
+  const ids = [...current];
+  if (typeof window !== 'undefined') {
+    window.localStorage.setItem(SAVED_SCANS_KEY, JSON.stringify(ids));
+  }
+  emitSavedScanChange();
+  return { ids, saved };
+}
 function ageMatches(scanned: RatingRecord, alt: RatingRecord): boolean {
   if (scanned.minAge == null || alt.minAge == null) return true;
   // Required: never recommend a higher minimum-age swap.

@@ -13,9 +13,12 @@ import {
   getPreviewViewedSnapshot,
   getPreviouslyScannedServerSnapshot,
   getPreviouslyScannedSnapshot,
+  getSavedScansServerSnapshot,
+  getSavedScansSnapshot,
   subscribePreviewCabinet,
   subscribePreviewViewed,
   subscribePreviouslyScanned,
+  subscribeSavedScans,
   togglePreviewCabinetId,
   type PreviouslyScannedItem,
 } from '@/lib/scan-preview/previewClient';
@@ -161,6 +164,16 @@ export default function ScanPreviewApp({
     getPreviouslyScannedServerSnapshot,
   );
   const scanned = useMemo(() => JSON.parse(scannedJson) as PreviouslyScannedItem[], [scannedJson]);
+  const savedScanJson = useSyncExternalStore(
+    subscribeSavedScans,
+    getSavedScansSnapshot,
+    getSavedScansServerSnapshot,
+  );
+  const savedScanIds = useMemo(() => JSON.parse(savedScanJson) as string[], [savedScanJson]);
+  const savedScans = useMemo(
+    () => scanned.filter((item) => savedScanIds.includes(item.id)),
+    [savedScanIds, scanned],
+  );
 
   function remember(record: RatingRecord) {
     const shown = presentRatingRecord(record);
@@ -487,7 +500,12 @@ export default function ScanPreviewApp({
                 />
               )
             ) : tab === 'history' ? (
-              <HistoryScreen viewed={viewedRecords} scanned={scanned} onOpenProduct={selectProduct} />
+              <HistoryScreen
+                viewed={viewedRecords}
+                scanned={scanned}
+                savedScanIds={savedScanIds}
+                onOpenProduct={selectProduct}
+              />
             ) : tab === 'search' ? (
               <div style={{ flex: 1, minHeight: 0, height: '100%', display: 'flex', flexDirection: 'column' }}>
                 <SearchScreen
@@ -507,6 +525,7 @@ export default function ScanPreviewApp({
               <CabinetScreen
                 key={cabinetLandKey}
                 saved={cabinetRecords}
+                savedScans={savedScans}
                 onOpenProduct={selectProduct}
                 onUnsave={(id) => {
                   handleToggleSaved(id);
