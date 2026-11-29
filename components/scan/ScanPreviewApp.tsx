@@ -21,7 +21,7 @@ import {
   subscribePreviewCabinet,
   subscribePreviewViewed,
   togglePreviewCabinetId,
-} from '@/lib/scan-preview/previewCatalog';
+} from '@/lib/scan-preview/previewClient';
 import CabinetScreen from './CabinetScreen';
 import HomeScreen from './HomeScreen';
 import PostScanProductScreen from './PostScanProductScreen';
@@ -360,6 +360,22 @@ export default function ScanPreviewApp({
   }
 
   useEffect(() => {
+    const nav = document.querySelector('body > nav');
+    if (!nav) {
+      document.documentElement.style.setProperty('--kyr-nav-h', '0px');
+      return;
+    }
+    const apply = () => {
+      const height = Math.ceil(nav.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--kyr-nav-h', `${height}px`);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!toast) return;
     const timer = window.setTimeout(() => setToast(null), 1800);
     return () => window.clearTimeout(timer);
@@ -368,12 +384,27 @@ export default function ScanPreviewApp({
   return (
     <main style={{
       background: CANVAS,
-      minHeight: '100dvh',
-      padding: '0.65rem 0.5rem 0.75rem',
+      height: 'calc(100dvh - var(--kyr-nav-h, 5.5rem))',
+      maxHeight: 'calc(100dvh - var(--kyr-nav-h, 5.5rem))',
+      boxSizing: 'border-box',
+      display: 'flex',
+      flexDirection: 'column',
+      padding: '0.65rem 0.5rem 0',
+      paddingBottom: 'max(0.35rem, env(safe-area-inset-bottom))',
+      overflow: 'hidden',
       fontFamily: 'var(--font-inter), sans-serif',
     }}>
-      <div style={{ maxWidth: 390, margin: '0 auto' }}>
-        <div style={{ marginBottom: '0.5rem' }}>
+      <style>{'body { padding-bottom: 0 !important; }'}</style>
+      <div style={{
+        maxWidth: 390,
+        margin: '0 auto',
+        width: '100%',
+        flex: 1,
+        minHeight: 0,
+        display: 'flex',
+        flexDirection: 'column',
+      }}>
+        <div style={{ marginBottom: '0.5rem', flexShrink: 0 }}>
           <div style={{
             fontSize: '0.66rem',
             fontWeight: 700,
@@ -432,8 +463,8 @@ export default function ScanPreviewApp({
           borderRadius: 16,
           overflow: 'hidden',
           boxShadow: '0 8px 24px rgba(45, 74, 62, 0.06)',
-          height: 760,
-          maxHeight: 'calc(100dvh - 5.75rem)',
+          flex: 1,
+          minHeight: 0,
           display: 'flex',
           flexDirection: 'column',
           position: 'relative',

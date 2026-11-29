@@ -6,7 +6,7 @@ import { isParkedBrowseRecord } from '@/lib/scan-preview/parkedBrowseIds';
 import {
   categoriesFromRecords,
   withPreviewHonestNote,
-} from '@/lib/scan-preview/previewCatalog';
+} from '@/lib/scan-preview/previewClient';
 import { fetchAllRatingRecords } from '@/lib/ratings/supabaseRatings';
 
 export type RatingCatalogStatus = 'loading' | 'ready' | 'error';

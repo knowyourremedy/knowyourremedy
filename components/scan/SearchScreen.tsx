@@ -13,7 +13,7 @@ import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import {
   matchesSearchCategory,
   previewOverlayImage,
-} from '@/lib/scan-preview/previewCatalog';
+} from '@/lib/scan-preview/previewClient';
 import { collapseSearchTiles, searchTileTitle } from '@/lib/scan-preview/searchTileCollapse';
 import { SavedScanChip, SearchEmptyMiss } from './ScanMissScreen';
 
