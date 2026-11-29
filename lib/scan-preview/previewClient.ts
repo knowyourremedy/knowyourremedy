@@ -2768,6 +2768,28 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // box and a 2-pack GTIN. No distinct 60-count face. Official wordmark.
   // Not the 30-count carton.
   'culturelle-b265-womens-wellness-60': brandMark('culturelle-mark.png'),
+  // Vitamins night run 2026-11-29 1:45 AM PT batch 1.
+  // Tried each SKU. No matching count on a 3D face. Official Spring Valley
+  // wordmark from the bottle banner. Per-id only so other Spring Valley
+  // rows stay letters.
+  // Adult 50+ 365 tablets. Retrieved faces were a 60-capsule multi and a
+  // Men's 50+ 150. Do not glue either.
+  'springvalley-b270-adult-50-plus-365': brandMark('springvalley-mark.png'),
+  // Adult multi 365 tablets. Same 60-capsule multi. Not the 50+.
+  'springvalley-b270-adult-multi-365': brandMark('springvalley-mark.png'),
+  // Blood Fortifier with Iron, 60 tablets. Retrieved faces were Iron 65 mg
+  // 100 and 200. Do not glue those.
+  'springvalley-b271-blood-fortifier-60': brandMark('springvalley-mark.png'),
+  // Calcium plus D 600 mg, 500 tablets. Retrieved faces were 100 and 250.
+  // Do not glue the 100 or the 250.
+  'springvalley-b271-calcium-d3-600-500': brandMark('springvalley-mark.png'),
+  // Collagen peptides, 20 servings. The retrieved tub prints 9 oz (255 g),
+  // not 20 servings. Do not glue it.
+  'springvalley-b272-collagen-peptides-20': brandMark('springvalley-mark.png'),
+  // D-Mannose 1,500 mg, 120 capsules. Retrieved faces were 500 mg or other brands.
+  'springvalley-b272-d-mannose-120': brandMark('springvalley-mark.png'),
+  // D3 5,000 IU plus K2, 120 softgels. No matching 120-count K2 face.
+  'springvalley-b272-d3-k2-5000-120': brandMark('springvalley-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -18739,6 +18761,37 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'beano-b268-to-go-12': catalogShot('beano-b268-to-go-12.jpg'),
   // Meltaways, strawberry, 15. UPC 042037106928. The front prints 15. Not the tablets.
   'beano-b268-meltaways-15': catalogShot('beano-b268-meltaways-15.jpg'),
+  // Vitamins night run 2026-11-29 1:45 AM PT batch 1.
+  // Exact fronts. Sibling counts, strengths, and flavors do not share a file.
+  // Wholesome Bone Support, 90 capsules. UPC 850063728119. The bottle prints 90.
+  // Not the refill pouch.
+  'we-heart-wholesome-bone-support-90': catalogShot('we-heart-wholesome-bone-support-90.jpg'),
+  // 4-Function Brain Support, 60 softgels. UPC 681131000550. The box prints 60.
+  'springvalley-b270-brain-support-60': catalogShot('springvalley-b270-brain-support-60.jpg'),
+  // Alpha Lipoic Acid 200 mg, 100 capsules. The bottle prints 100.
+  'springvalley-b271-ala-200-100': catalogShot('springvalley-b271-ala-200-100.jpg'),
+  // Apple Cider Vinegar 450 mg, 250 capsules. The bottle prints 250. Not the 100.
+  'springvalley-b271-acv-450-250': catalogShot('springvalley-b271-acv-450-250.jpg'),
+  // Biotin 10,000 mcg fast-dissolve, 60 tablets, strawberry. The bottle prints 60.
+  // Not the 1,000 mcg softgels.
+  'springvalley-b271-biotin-10000-fast-60': catalogShot('springvalley-b271-biotin-10000-fast-60.jpg'),
+  // Biotin 1,000 mcg, 150 softgels. The bottle prints 150. Not the fast-dissolve.
+  'springvalley-b271-biotin-1000-150': catalogShot('springvalley-b271-biotin-1000-150.jpg'),
+  // Brain Omega-3 from algal oil, 250 mg DHA, 60 gummies. The bottle prints 60.
+  'springvalley-b271-brain-omega3-gummy-60': catalogShot('springvalley-b271-brain-omega3-gummy-60.jpg'),
+  // Calcium 600 mg, 100 coated tablets. The bottle prints 100. Not plus vitamin D.
+  'springvalley-b271-calcium-600-100': catalogShot('springvalley-b271-calcium-600-100.jpg'),
+  // Calcium 600 mg plus vitamin D 20 mcg, 100 coated tablets. Not the plain calcium.
+  // Not the 500.
+  'springvalley-b271-calcium-d3-600-100': catalogShot('springvalley-b271-calcium-d3-600-100.jpg'),
+  // Extra virgin coconut oil 1,000 mg, 90 softgels. The bottle prints 90.
+  'springvalley-b271-coconut-oil-1000-90': catalogShot('springvalley-b271-coconut-oil-1000-90.jpg'),
+  // CoQ10 200 mg gummies, 60. The bottle prints 60. Not the 100.
+  'springvalley-b272-coq10-gummy-60': catalogShot('springvalley-b272-coq10-gummy-60.jpg'),
+  // CoQ10 200 mg gummies, 100. The bottle prints 100. Not the 60.
+  'springvalley-b272-coq10-gummy-100': catalogShot('springvalley-b272-coq10-gummy-100.jpg'),
+  // Fish oil omega-3 500 mg, 60 softgels. The bottle prints 60. Not the 180.
+  'springvalley-b272-fish-oil-500-60': catalogShot('springvalley-b272-fish-oil-500-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
