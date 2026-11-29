@@ -70,7 +70,7 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
           privacy_agreed_at: now,
           privacy_version: 1,
           is_founding_member: true,
-          subscription_tier: 'free',
+          subscription_tier: null,
           selected_tier_at_signup: null,
         }
         console.log('🟢 Signup payload:', updatePayload)
@@ -184,11 +184,11 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
               <h1 className="text-2xl font-serif text-[#1a1a1a] mb-2">
                 {mode === 'signup' ? 'Create your account' : 'Welcome back'}
               </h1>
-              <p className="text-sm text-[#6b6b6b]">
-                {mode === 'signup'
-                  ? 'Track your family\'s health and unlock premium features.'
-                  : 'Log in to your KnowYourRemedy account.'}
-              </p>
+              {mode === 'login' ? (
+                <p className="text-sm text-[#6b6b6b]">
+                  Log in to your KnowYourRemedy account.
+                </p>
+              ) : null}
             </div>
 
             {mode === 'signup' && (
