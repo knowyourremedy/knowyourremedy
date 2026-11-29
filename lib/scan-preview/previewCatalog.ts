@@ -24436,3 +24436,98 @@ assertBrandMark(
     throw new Error('Beano To Go 12 and Meltaways 15 must keep their own cartons');
   }
 }
+
+{
+  // Vitamins night run 2026-11-29 1:45 AM PT batch 1.
+  // Thirteen cartons and seven marks. Sibling counts do not share a file.
+  const batch145a: [string, string, string][] = [
+    ['we-heart-wholesome-bone-support-90', 'We Heart Nutrition', 'we-heart-wholesome-bone-support-90.jpg'],
+    ['springvalley-b270-brain-support-60', 'Spring Valley', 'springvalley-b270-brain-support-60.jpg'],
+    ['springvalley-b271-ala-200-100', 'Spring Valley', 'springvalley-b271-ala-200-100.jpg'],
+    ['springvalley-b271-acv-450-250', 'Spring Valley', 'springvalley-b271-acv-450-250.jpg'],
+    ['springvalley-b271-biotin-10000-fast-60', 'Spring Valley', 'springvalley-b271-biotin-10000-fast-60.jpg'],
+    ['springvalley-b271-biotin-1000-150', 'Spring Valley', 'springvalley-b271-biotin-1000-150.jpg'],
+    ['springvalley-b271-brain-omega3-gummy-60', 'Spring Valley', 'springvalley-b271-brain-omega3-gummy-60.jpg'],
+    ['springvalley-b271-calcium-600-100', 'Spring Valley', 'springvalley-b271-calcium-600-100.jpg'],
+    ['springvalley-b271-calcium-d3-600-100', 'Spring Valley', 'springvalley-b271-calcium-d3-600-100.jpg'],
+    ['springvalley-b271-coconut-oil-1000-90', 'Spring Valley', 'springvalley-b271-coconut-oil-1000-90.jpg'],
+    ['springvalley-b272-coq10-gummy-60', 'Spring Valley', 'springvalley-b272-coq10-gummy-60.jpg'],
+    ['springvalley-b272-coq10-gummy-100', 'Spring Valley', 'springvalley-b272-coq10-gummy-100.jpg'],
+    ['springvalley-b272-fish-oil-500-60', 'Spring Valley', 'springvalley-b272-fish-oil-500-60.jpg'],
+  ];
+  const seen145a = new Set<string>();
+  for (const [id, brand, file] of batch145a) {
+    if (seen145a.has(file)) throw new Error(`duplicate night-photo carton ${file}`);
+    seen145a.add(file);
+    assertExactCarton(id, brand, file);
+  }
+  const marks145a = [
+    'springvalley-b270-adult-50-plus-365',
+    'springvalley-b270-adult-multi-365',
+    'springvalley-b271-blood-fortifier-60',
+    'springvalley-b271-calcium-d3-600-500',
+    'springvalley-b272-collagen-peptides-20',
+    'springvalley-b272-d-mannose-120',
+    'springvalley-b272-d3-k2-5000-120',
+  ];
+  for (const id of marks145a) {
+    assertBrandMark(id, 'Spring Valley', 'springvalley-mark.png');
+  }
+  const plainCal = previewOverlayImage({
+    id: 'springvalley-b271-calcium-600-100',
+    formulaId: 'springvalley-b271-calcium-600-100',
+    brand: 'Spring Valley',
+  });
+  const calD100 = previewOverlayImage({
+    id: 'springvalley-b271-calcium-d3-600-100',
+    formulaId: 'springvalley-b271-calcium-d3-600-100',
+    brand: 'Spring Valley',
+  });
+  const calD500 = previewOverlayImage({
+    id: 'springvalley-b271-calcium-d3-600-500',
+    formulaId: 'springvalley-b271-calcium-d3-600-500',
+    brand: 'Spring Valley',
+  });
+  if (!plainCal?.verifiedSku || !calD100?.verifiedSku || plainCal.url === calD100.url || calD500?.verifiedSku || calD500?.url === calD100.url) {
+    throw new Error('plain calcium 100, plus-D 100, and plus-D 500 must stay apart');
+  }
+  const acv100 = previewOverlayImage({
+    id: 'springvalley-b237-acv-450-100',
+    formulaId: 'springvalley-b237-acv-450-100',
+    brand: 'Spring Valley',
+  });
+  const acv250 = previewOverlayImage({
+    id: 'springvalley-b271-acv-450-250',
+    formulaId: 'springvalley-b271-acv-450-250',
+    brand: 'Spring Valley',
+  });
+  if (!acv100?.verifiedSku || !acv250?.verifiedSku || acv100.url === acv250.url) {
+    throw new Error('Apple cider vinegar 100 and 250 must keep separate cartons');
+  }
+  const coq60 = previewOverlayImage({
+    id: 'springvalley-b272-coq10-gummy-60',
+    formulaId: 'springvalley-b272-coq10-gummy-60',
+    brand: 'Spring Valley',
+  });
+  const coq100 = previewOverlayImage({
+    id: 'springvalley-b272-coq10-gummy-100',
+    formulaId: 'springvalley-b272-coq10-gummy-100',
+    brand: 'Spring Valley',
+  });
+  if (!coq60?.verifiedSku || !coq100?.verifiedSku || coq60.url === coq100.url) {
+    throw new Error('CoQ10 gummies 60 and 100 must keep separate cartons');
+  }
+  const bioFast = previewOverlayImage({
+    id: 'springvalley-b271-biotin-10000-fast-60',
+    formulaId: 'springvalley-b271-biotin-10000-fast-60',
+    brand: 'Spring Valley',
+  });
+  const bioSoft = previewOverlayImage({
+    id: 'springvalley-b271-biotin-1000-150',
+    formulaId: 'springvalley-b271-biotin-1000-150',
+    brand: 'Spring Valley',
+  });
+  if (!bioFast?.verifiedSku || !bioSoft?.verifiedSku || bioFast.url === bioSoft.url) {
+    throw new Error('Biotin fast-dissolve 60 and 1,000 mcg softgels must stay apart');
+  }
+}
