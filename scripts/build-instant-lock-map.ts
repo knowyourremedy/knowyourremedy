@@ -204,7 +204,7 @@ function isFlavorKey(key: string): boolean {
 }
 
 function isActiveWhy(why: string): boolean {
-  return /included as a source of|included for its /i.test(why);
+  return /included as a source of|included for its |added for its plant compounds/i.test(why);
 }
 
 function isFormWhy(why: string): boolean {
@@ -258,12 +258,75 @@ function parseSharedLists(file: string, text: string, round: number | null, at: 
       addListed(file, round, at, pair[1].replace(/\\'/g, "'"), tier, constText(text, pair[2]), 'shared');
     }
     if (!body.includes('[')) {
-      const why = label === 'BLANKET_NAMES' ? constText(text, 'BLANKET') : 'It is included for its plant or nutrient compounds.';
-      for (const name of body.matchAll(/'([^']+)'/g)) {
-        addListed(file, round, at, name[1], tier, why, 'shared');
+      const filled = loopFill(text, label);
+      const why = filled?.why
+        ?? (label === 'BLANKET_NAMES' ? constText(text, 'BLANKET') : 'It is included for its plant or nutrient compounds.');
+      const usedTier = filled?.tier ?? tier;
+      for (const name of body.matchAll(/'((?:\\'|[^'])*)'/g)) {
+        const printed = name[1].replace(/\\'/g, "'");
+        if (file === 't295uLocks.ts' && label === 'PLANT') {
+          add(primary, norm(printed), {
+            tier: usedTier,
+            round,
+            at,
+            source: `lock:${file}:plant`,
+            scope: 'active',
+          });
+          continue;
+        }
+        addListed(file, round, at, printed, usedTier, why, filled ? 'loop' : 'shared');
       }
     }
   }
+  if (file === 't398uLocks.ts') {
+    for (const [printed, whyName] of [
+      ['Organic Cassava Syrup', 'CASSAVA'],
+      ['Organic Coconut Glycerin', 'GLYCERIN'],
+      ['Organic Coconut Nectar', 'NECTAR'],
+    ] as const) {
+      addListed(file, round, at, printed, 'limited', constText(text, whyName), 'organic');
+    }
+  }
+  const loops = /for\s*\(\s*const\s+\w+\s+of\s+([A-Z][A-Z0-9_]*)\s*\)\s*[A-Za-z0-9_.]*\.set\(\s*(?:t240uNorm\(\s*\w+\s*\)|\w+)\s*,\s*\{[^{}]{0,220}?grade:\s*'(cleared|limited|moderate|high)'[^{}]{0,180}?why:\s*([^}\n]+)/g;
+  for (const loop of text.matchAll(loops)) {
+    const filled = loopFill(text, loop[1]);
+    if (!filled) continue;
+    const array = new RegExp(`const ${loop[1]}(?:\\s*:\\s*Array<[^>]+>)?\\s*=\\s*\\[([\\s\\S]*?)\\n\\](?:\\s*as\\s+const)?;`).exec(text);
+    if (!array || array[1].includes('[')) continue;
+    for (const name of array[1].matchAll(/'((?:\\'|[^'])*)'/g)) {
+      const printed = name[1].replace(/\\'/g, "'");
+      if (file === 't295uLocks.ts' && loop[1] === 'PLANT') {
+        add(primary, norm(printed), {
+          tier: filled.tier,
+          round,
+          at,
+          source: `lock:${file}:plant`,
+          scope: 'active',
+        });
+        continue;
+      }
+      addListed(file, round, at, printed, filled.tier, filled.why, 'loop');
+    }
+  }
+}
+
+function functionWhy(text: string, name: string): string {
+  const match = new RegExp(`function ${name}\\([^)]*\\)\\s*(?::\\s*[^{]+)?\\{([\\s\\S]*?)\\n\\}`).exec(text);
+  if (!match) return '';
+  const template = /return\s+`([^`]*)`/.exec(match[1]) ?? /return\s+'((?:\\'|[^'])*)'/.exec(match[1]);
+  return (template?.[1] ?? '').replace(/\\'/g, "'");
+}
+
+function loopFill(text: string, label: string): { tier: Tier; why: string } | undefined {
+  const match = new RegExp(
+    `for\\s*\\(\\s*const\\s+\\w+\\s+of\\s+${label}\\s*\\)\\s*[A-Za-z0-9_.]*\\.set\\(\\s*(?:t240uNorm\\(\\s*\\w+\\s*\\)|\\w+)\\s*,\\s*\\{[^{}]{0,220}?grade:\\s*'(cleared|limited|moderate|high)'[^{}]{0,180}?why:\\s*([^}\\n]+)`,
+  ).exec(text);
+  if (!match) return undefined;
+  const expr = match[2].trim().replace(/,$/, '');
+  const call = /^([A-Za-z_][A-Za-z0-9_]*)\(/.exec(expr);
+  const ident = /^([A-Za-z_][A-Za-z0-9_]*)$/.exec(expr);
+  const why = call ? functionWhy(text, call[1]) : ident ? constText(text, ident[1]) : '';
+  return { tier: match[1] as Tier, why };
 }
 
 function parseSingleChecks(file: string, text: string, round: number | null, at: number) {
