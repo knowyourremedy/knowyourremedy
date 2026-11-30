@@ -133,7 +133,7 @@ export const BATCH196_KYR6C_NB_FORTY: RatingRecord[] = [
     form: 'tablet',
     recordStatus: UNVERIFIED,
     productType: SUPPLEMENT,
-    barcode: '074312589119',
+    barcode: '074312589119 074312679063',
     activeIngredients: [{ name: 'Vitamin B-12 - 75 Tablets', strength: 'per tablet (see brand panel)' }],
     inactiveIngredients: [
       flag('https://naturesbounty.com/products/quick-dissolve-b-12-2500-mcg-75-quick-dissolve-tablets', 'Mannitol', 'limited', METH.mannitol),

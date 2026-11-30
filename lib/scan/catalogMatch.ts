@@ -5,6 +5,7 @@ export type LabelMatchIdentity = {
   brand: string;
   productName: string;
   form: string;
+  actives?: string[];
 };
 
 const UNIT = new Set([
@@ -12,10 +13,34 @@ const UNIT = new Set([
   'pack', 'packs', 'bottle', 'bottles', 'value', 'ea', 'each',
 ]);
 
+const GENERIC = new Set([
+  'vitamin', 'vitamins', 'supplement', 'dietary', 'the', 'and', 'with', 'for', 'of',
+]);
+
+const MODIFIER = new Set([
+  'quick', 'dissolve', 'dissolving', 'coated', 'coating', 'film', 'extended',
+  'release', 'oral', 'fast', 'rapid', 'sugar', 'free', 'natural', 'flavor', 'flavored',
+]);
+
+const FORM_WORD = new Set([
+  'tablet', 'capsule', 'softgel', 'gummy', 'lozenge', 'powder', 'liquid', 'caplet',
+  'cream', 'spray', 'patch', 'pellet', 'gelcap', 'gel', 'chewable', 'chew',
+]);
+
+const COBALAMIN = [
+  'methylcobalamin',
+  'cyanocobalamin',
+  'adenosylcobalamin',
+  'hydroxocobalamin',
+] as const;
+
+const NUMBER_RE = /\d{1,3}(?:,\d{3})+|\d+/g;
+
 function norm(value: string): string {
   return value
     .toLowerCase()
     .replace(/&/g, ' and ')
+    .replace(/µ/g, 'u')
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -31,55 +56,158 @@ function singularForm(form: string): string {
   return parts.join(' ');
 }
 
-function pluralForm(form: string): string {
-  const parts = form.split(' ');
-  const last = parts[parts.length - 1] ?? '';
-  let plural = last;
-  if (last.endsWith('y') && last.length > 3) plural = `${last.slice(0, -1)}ies`;
-  else if (last && !last.endsWith('s')) plural = `${last}s`;
-  parts[parts.length - 1] = plural;
-  return parts.join(' ');
-}
-
 function stripPhrase(text: string, phrase: string): string {
   if (!phrase) return text;
   const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return text.replace(new RegExp(`(^| )${escaped}(?= |$)`, 'g'), ' ');
+  return text.replace(new RegExp(`(^| )${escaped}(?= |$)`, 'g'), ' ').replace(/\s+/g, ' ').trim();
 }
 
-function nameKey(productName: string, brand: string, form: string): string {
-  let text = stripPhrase(norm(productName), norm(brand));
-  const formKey = singularForm(form);
-  if (formKey) {
-    text = stripPhrase(text, formKey);
-    text = stripPhrase(text, pluralForm(formKey));
+function numbersIn(text: string): number[] {
+  return [...text.matchAll(NUMBER_RE)].map((match) => Number(match[0].replace(/,/g, '')));
+}
+
+function strengthNumbers(text: string): number[] {
+  const found: number[] = [];
+  const spaced = /\b(\d{1,3}(?:,\d{3})+|\d+)\s*(mcg|mg|iu|ug|g)\b/gi;
+  const stuck = /\b(\d{1,3}(?:,\d{3})+|\d+)(mcg|mg|iu|ug)\b/gi;
+  for (const re of [spaced, stuck]) {
+    for (const match of text.matchAll(re)) found.push(Number(match[1].replace(/,/g, '')));
   }
-  const tokens = text.split(' ').filter((token) => token && !/^\d+$/.test(token) && !UNIT.has(token));
-  if (!tokens.some((token) => /[a-z]/.test(token) && token.length >= 3)) return '';
-  return tokens.join(' ');
+  return found;
+}
+
+/** Base dose form. Quick-dissolve and coated still count as tablet. */
+export function baseForm(form: string): string {
+  const n = singularForm(form);
+  if (!n) return '';
+  if (n.includes('liquid gel')) return 'liquid gel';
+  if (n.includes('softgel')) return 'softgel';
+  if (n.includes('gelcap')) return 'gelcap';
+  for (const word of ['tablet', 'capsule', 'caplet', 'gummy', 'lozenge', 'powder', 'liquid', 'cream', 'spray', 'patch', 'pellet', 'chewable']) {
+    if (n.split(' ').includes(word)) return word;
+  }
+  return n;
+}
+
+function formsAgree(labelForm: string, storedForm: string): boolean {
+  if (!labelForm.trim() || !storedForm.trim()) return true;
+  return baseForm(labelForm) === baseForm(storedForm);
+}
+
+function coreTokens(text: string, brand: string): string[] {
+  let n = stripPhrase(norm(text), norm(brand));
+  n = n.replace(/\b(\d{1,3}(?:,\d{3})+|\d+)\s*(mcg|mg|iu|ug|g)\b/g, ' ');
+  n = n.replace(/\b(\d{1,3}(?:,\d{3})+|\d+)(mcg|mg|iu|ug)\b/g, ' ');
+  n = n.replace(/\b(\d{1,3}(?:,\d{3})+|\d+)\s*(tablets?|capsules?|caplets?|softgels?|gummies|gummy|lozenges?|counts?|ct|packs?|bottles?|chews?|servings?)\b/g, ' ');
+  const raw = n.split(' ').filter(Boolean);
+  const merged: string[] = [];
+  for (let i = 0; i < raw.length; i += 1) {
+    const next = raw[i + 1];
+    if (raw[i].length === 1 && next && /^\d+$/.test(next)) {
+      merged.push(`${raw[i]}${next}`);
+      i += 1;
+      continue;
+    }
+    merged.push(raw[i]);
+  }
+  return merged.filter((token) => (
+    token.length >= 2
+    && !GENERIC.has(token)
+    && !MODIFIER.has(token)
+    && !FORM_WORD.has(token)
+    && !UNIT.has(token)
+    && !/^\d+$/.test(token)
+  ));
+}
+
+function cobalamins(text: string): Set<string> {
+  const n = norm(text);
+  const found = new Set<string>();
+  for (const name of COBALAMIN) {
+    if (n.includes(name)) found.add(name);
+  }
+  const tokens = new Set(n.split(' '));
+  if (tokens.has('methyl')) found.add('methylcobalamin');
+  if (tokens.has('cyano')) found.add('cyanocobalamin');
+  return found;
+}
+
+function recordBlob(record: RatingRecord): string {
+  const actives = record.activeIngredients ?? [];
+  return [
+    record.productName,
+    record.id,
+    record.formulaId ?? '',
+    ...actives.map((active) => `${active.name} ${active.strength ?? ''}`),
+  ].join(' ');
+}
+
+function clearStrengths(record: RatingRecord): number[] {
+  const actives = record.activeIngredients ?? [];
+  const named = [
+    record.productName,
+    ...actives.map((active) => `${active.name} ${active.strength ?? ''}`),
+  ].join(' ');
+  const fromUnits = strengthNumbers(named);
+  const fromId = numbersIn(`${record.id} ${record.formulaId ?? ''}`).filter((value) => value >= 1000);
+  return [...new Set([...fromUnits, ...fromId])];
+}
+
+function labelStrengths(identity: LabelMatchIdentity): number[] {
+  return [...new Set(strengthNumbers([identity.productName, ...(identity.actives ?? [])].join(' ')))];
+}
+
+function activeFormsConflict(labelText: string, record: RatingRecord): boolean {
+  const actives = record.activeIngredients ?? [];
+  const stored = cobalamins([
+    record.productName,
+    record.id,
+    record.formulaId ?? '',
+    ...actives.map((active) => active.name),
+  ].join(' '));
+  const labeled = cobalamins(labelText);
+  if (labeled.size === 0 || stored.size === 0) return false;
+  for (const name of labeled) {
+    if (stored.has(name)) return false;
+  }
+  return true;
 }
 
 /**
  * One real catalog row, or one pack of a single formula.
- * Brand, product-name key, and form must all match. A missing field, zero rows,
- * or more than one formula is not a match. This is not the comparable-list matcher.
- * Parked browse rows are not candidates. A barcode hit can still open a parked row.
+ * Brand is required. A shorter stored name can match a longer label.
+ * A missing label form does not reject a row. Different base forms do not match.
+ * Parked browse rows are not candidates. This is not the comparable-list matcher.
  */
 export function confidentCatalogMatch(
   records: RatingRecord[],
   identity: LabelMatchIdentity,
 ): RatingRecord | null {
   const brand = norm(identity.brand);
-  const form = singularForm(identity.form);
-  const key = nameKey(identity.productName, identity.brand, identity.form);
-  if (!brand || !form || !key) return null;
+  if (!brand) return null;
+  const labelText = [identity.productName, ...(identity.actives ?? [])].join(' ');
+  const labelCore = new Set(coreTokens(labelText, identity.brand));
+  const doses = labelStrengths(identity);
+  if (labelCore.size === 0 && doses.length === 0) return null;
 
   const candidates = records.filter((record) => {
     if (isParkedBrowseRecord(record)) return false;
-    if (!record.brand || !record.productName || !record.form) return false;
+    if (!record.brand || !record.productName) return false;
     if (norm(record.brand) !== brand) return false;
-    if (singularForm(record.form) !== form) return false;
-    return nameKey(record.productName, record.brand, record.form) === key;
+    if (!formsAgree(identity.form, record.form ?? '')) return false;
+    const storedCore = coreTokens(
+      [record.productName, ...(record.activeIngredients ?? []).map((active) => active.name)].join(' '),
+      record.brand,
+    );
+    if (storedCore.length === 0) return false;
+    if (!storedCore.every((token) => labelCore.has(token))) return false;
+    if (activeFormsConflict(labelText, record)) return false;
+    if (doses.length > 0) {
+      const seen = new Set(numbersIn(recordBlob(record)));
+      if (!doses.every((dose) => seen.has(dose))) return false;
+      if (clearStrengths(record).some((dose) => !doses.includes(dose))) return false;
+    }
+    return true;
   });
   if (candidates.length === 0) return null;
   if (candidates.length === 1) return candidates[0];

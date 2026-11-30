@@ -86,14 +86,14 @@ export async function POST(request: Request) {
         messages: [
           {
             role: 'system',
-            content: 'Read medicine or supplement label photos. Return JSON only. Leave a field empty when it is not visible. Do not guess.',
+            content: 'Read medicine or supplement label photos. Return JSON only. Leave a field empty when it is not visible. Do not guess. Copy each inactive line exactly as printed. Do not substitute a similar-looking ingredient. Crospovidone and croscarmellose are different. Do not swap povidone with crospovidone, croscarmellose with cellulose, or stearic acid with a stearate.',
           },
           {
             role: 'user',
             content: [
               {
                 type: 'text',
-                text: 'The first image is the front. The second is the facts or other-ingredients panel. Return JSON with brand, productName, form, count, category, actives (array of strings), and inactiveLines (array of strings, one printed inactive line each).',
+                text: 'The first image is the front. The second is the facts or other-ingredients panel. Return JSON with brand, productName, form, count, category, actives (array of strings), and inactiveLines (array of strings, one printed inactive line each). Copy each inactive line exactly as printed. Do not substitute a similar-looking ingredient. Crospovidone and croscarmellose are different. Do not swap povidone with crospovidone, croscarmellose with cellulose, or stearic acid with a stearate.',
               },
               { type: 'image_url', image_url: { url: await dataUrl(front) } },
               { type: 'image_url', image_url: { url: await dataUrl(facts) } },
