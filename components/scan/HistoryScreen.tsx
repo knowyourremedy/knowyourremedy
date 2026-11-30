@@ -11,12 +11,11 @@ import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
 import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import { buildHistoryList, historyResult, type ResultFilter } from '@/lib/scan/historyList';
 import { toggleSavedScanId, type PreviouslyScannedItem, type ViewedEntry } from '@/lib/scan-preview/previewClient';
-import { InstantGradeResult } from './InstantGradeFlow';
+import { InstantGradeResult, ungradedCardText } from './InstantGradeFlow';
 import MemoryProductRow from './MemoryProductRow';
 
 const CANVAS = '#faf7f2';
 const GREEN = '#2d4a3e';
-const CANT_GRADE = "We can't grade this one yet — too many unrecognized ingredients. We've saved the photos so the team can review.";
 export const HISTORY_CANT_GRADE = "Can't grade";
 
 const FILTERS: { id: ResultFilter; label: string }[] = [
@@ -220,7 +219,7 @@ export function ScannedCard({
             color: '#1a2e27',
             whiteSpace: shortCantGrade ? 'nowrap' : 'normal',
           }}>
-            {shortCantGrade ? HISTORY_CANT_GRADE : CANT_GRADE}
+            {shortCantGrade ? HISTORY_CANT_GRADE : ungradedCardText(item.blocked)}
           </p>
         )}
       </div>

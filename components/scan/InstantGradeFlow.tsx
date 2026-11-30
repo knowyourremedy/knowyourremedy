@@ -10,7 +10,7 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { confidentCatalogMatch } from '@/lib/scan/catalogMatch';
-import { instantGradeFromLines } from '@/lib/scan/instantGrade';
+import { instantGradeFromLines, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence } from '@/lib/scan/instantGrade';
 import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
 import {
   getSavedScansServerSnapshot,
@@ -28,7 +28,6 @@ const FRONT_DIRECTION = 'Take a clear photo of the front of the bottle or box so
 const INGREDIENTS_DIRECTION = 'Take a clear photo of the other ingredients or inactive ingredients panel.';
 const FACTS_DIRECTION = 'Add a photo of the Supplement Facts panel? (optional)';
 const REVIEW_LINE = 'Instant grade is for this scan only. It will not be added to the public catalog.';
-const CANT_GRADE = "We can't grade this one yet — too many unrecognized ingredients. We've saved the photos so the team can review.";
 const FOUND_LINE = 'You can find this in Previously scanned. It will not be added to the public catalog.';
 const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in your browser settings and try again.';
 const PHOTO_PROMPT = 'Tap to take the picture.';
@@ -67,6 +66,7 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
   brand: string;
   form: string;
   inactiveLines: string[];
+  unclear: string[];
 } | null> {
   const body = new FormData();
   body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
@@ -77,6 +77,7 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
     ok?: boolean;
     read?: {
       inactiveLines?: string[];
+      unclear?: string[];
       productName?: string;
       category?: string;
       actives?: string[];
@@ -93,6 +94,7 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
     category: typeof read.category === 'string' ? read.category : '',
     actives: Array.isArray(read.actives) ? read.actives.filter((line) => typeof line === 'string') : [],
     inactiveLines: Array.isArray(read.inactiveLines) ? read.inactiveLines.filter((line) => typeof line === 'string') : [],
+    unclear: Array.isArray(read.unclear) ? read.unclear.filter((line) => typeof line === 'string') : [],
   };
 }
 
@@ -154,6 +156,8 @@ export default function InstantGradeFlow({
   const [photos, setPhotos] = useState<Photos | null>(null);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [blocked, setBlocked] = useState<string[]>([]);
+  const [readFailures, setReadFailures] = useState<string[]>([]);
+  const [unknown, setUnknown] = useState<string[]>([]);
   const [identity, setIdentity] = useState<LabelIdentity | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -195,9 +199,11 @@ export default function InstantGradeFlow({
           }
           lines = read.inactiveLines;
           readIdentity = { productName: read.productName, category: read.category, actives: read.actives };
-          const result = instantGradeFromLines(read.inactiveLines);
-          if (result.graded) graded = result.verdict;
-          else blockedLines = result.blocked;
+          const result = instantGradeFromLines(read.inactiveLines, read.unclear);
+          if (result.graded && result.verdict) graded = result.verdict;
+          else blockedLines = read.inactiveLines;
+          setReadFailures(result.readFailures);
+          setUnknown(result.unknown);
         }
       }
     } catch (err) {
@@ -289,12 +295,15 @@ export default function InstantGradeFlow({
           upc={upc}
           verdict={verdict}
           blocked={blocked}
+          readFailures={readFailures}
+          unknown={unknown}
           identity={identity}
           photos={photos}
           catalog={catalog}
           saved={saved}
           onToggleSaved={savedId ? () => toggleSavedScanId(savedId) : undefined}
           onBack={onClose}
+          onRetake={() => setStep('ingredients')}
           onOpenProduct={onOpenProduct}
         />
       ) : null}
@@ -302,28 +311,83 @@ export default function InstantGradeFlow({
   );
 }
 
+export function ungradedCardText(blocked: string[] | undefined): string {
+  if (!blocked || blocked.length === 0) return SAVED_PHOTOS_LINE;
+  const result = instantGradeFromLines(blocked);
+  if (result.readFailures.length > 0) return result.readFailures.map(readFailureSentence).join(' ');
+  if (result.unknown.length > 0) {
+    return `${result.unknown.map(unknownSentence).join(' ')} ${SAVED_PHOTOS_LINE}`;
+  }
+  return SAVED_PHOTOS_LINE;
+}
+
+function UngradedCopy({
+  blocked,
+  readFailures,
+  unknown,
+  onRetake,
+}: {
+  blocked: string[];
+  readFailures?: string[];
+  unknown?: string[];
+  onRetake?: () => void;
+}) {
+  const computed = readFailures && unknown
+    ? null
+    : instantGradeFromLines(blocked);
+  const failures = readFailures ?? computed?.readFailures ?? [];
+  const unknowns = unknown ?? computed?.unknown ?? [];
+  const retake = failures.length > 0;
+  if (!retake && unknowns.length === 0) {
+    return <p style={cant}>{SAVED_PHOTOS_LINE}</p>;
+  }
+  return (
+    <>
+      {retake ? failures.map((token) => (
+        <button
+          key={token}
+          type="button"
+          onClick={onRetake}
+          style={{ ...cant, display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: 0, cursor: onRetake ? 'pointer' : 'default' }}
+        >
+          {readFailureSentence(token)}
+        </button>
+      )) : unknowns.map((token) => (
+        <p key={token} style={cant}>{unknownSentence(token)}</p>
+      ))}
+      {retake ? null : <p style={cant}>{SAVED_PHOTOS_LINE}</p>}
+    </>
+  );
+}
+
 export function InstantGradeResult({
   upc,
   verdict,
   blocked,
+  readFailures,
+  unknown,
   identity,
   photos,
   catalog,
   saved,
   onToggleSaved,
   onBack,
+  onRetake,
   onOpenProduct,
   showPhotos = false,
 }: {
   upc: string;
   verdict: Verdict | null;
   blocked: string[];
+  readFailures?: string[];
+  unknown?: string[];
   identity: LabelIdentity | null;
   photos: Photos | null;
   catalog: RatingRecord[];
   saved: boolean;
   onToggleSaved?: () => void;
   onBack: () => void;
+  onRetake?: () => void;
   onOpenProduct: (id: string) => void;
   showPhotos?: boolean;
 }) {
@@ -334,16 +398,12 @@ export function InstantGradeResult({
       <div style={resultCard}>
         <p style={upcLine}>{upc}</p>
         {verdict ? <GradeBadge verdict={verdict} /> : (
-          <>
-            <p style={cant}>{CANT_GRADE}</p>
-            {blocked.length > 0 ? (
-              <ul style={blockedList}>
-                {blocked.map((line, index) => (
-                  <li key={`${index}-${line}`}>{line}</li>
-                ))}
-              </ul>
-            ) : null}
-          </>
+          <UngradedCopy
+            blocked={blocked}
+            readFailures={readFailures}
+            unknown={unknown}
+            onRetake={onRetake}
+          />
         )}
         <p style={reviewLine}>{FOUND_LINE}</p>
         {onToggleSaved ? (
