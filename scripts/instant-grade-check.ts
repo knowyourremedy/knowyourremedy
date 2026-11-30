@@ -53,6 +53,15 @@ expectGrade('lychee flavor', 'clean', 'cleared');
 expectGrade('residual alcohol from extraction', 'caution', 'limited');
 expectGrade('ethyl alcohol USP', 'clean', 'cleared');
 expectGrade('soy lecithin and/or sunflower lecithin', 'caution', 'moderate');
+expectGrade('Marine gelatin capsule', 'clean', 'cleared');
+expectGrade('beet root juice (color)', 'clean', 'cleared');
+expectGrade('fruit & vegetable juice (color)', 'clean', 'cleared');
+expectGrade('Non-GMO Vegan Capsule', 'clean', 'cleared');
+expectGrade('Non-GMO Vegetarian capsule', 'clean', 'cleared');
+expectGrade('Organic Vegetarian Capsule', 'clean', 'cleared');
+expectGrade('Organic Cassava Syrup', 'caution', 'limited');
+expectGrade('Organic Coconut Glycerin', 'caution', 'limited');
+expectGrade('Organic Coconut Nectar', 'caution', 'limited');
 if (INSTANT_LOCKS['creatine monohydrate'] || INSTANT_LOCKS['soybean oil'] || INSTANT_LOCKS['sunflower oil']) {
   throw new Error('an active or single-form oil was added to inactive grading');
 }
