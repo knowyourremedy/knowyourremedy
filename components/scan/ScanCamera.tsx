@@ -64,11 +64,91 @@ export default function ScanCamera({
   }
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    const video: HTMLVideoElement = videoEl;
     const reader = new BrowserMultiFormatReader();
     let stopped = false;
     let stopCamera: (() => void) | undefined;
+    let focused = false;
+    let pollsArmed = false;
+    let rafId = 0;
+    const timers: number[] = [];
+
+    function clearPolls() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+      for (const id of timers) window.clearTimeout(id);
+      timers.length = 0;
+      pollsArmed = false;
+    }
+
+    function liveTrack(): MediaStreamTrack | null {
+      const stream = video.srcObject;
+      if (!(stream instanceof MediaStream)) return null;
+      return stream.getVideoTracks()[0] ?? null;
+    }
+
+    function maybeFocus() {
+      if (focused || stopped) return;
+      const stream = video.srcObject;
+      if (!(stream instanceof MediaStream)) return;
+      focused = true;
+      void preferContinuousFocus(stream);
+    }
+
+    function bindTrack(fromEvent: boolean) {
+      if (stopped) return;
+      maybeFocus();
+      const track = liveTrack();
+      if (!track) {
+        if (fromEvent) armPolls();
+        return;
+      }
+      if (trackRef.current !== track) {
+        trackRef.current = track;
+        track.onunmute = () => bindTrack(true);
+      }
+      const caps = track.getCapabilities?.() as (MediaTrackCapabilities & { torch?: boolean }) | undefined;
+      const empty = !caps || Object.keys(caps).length === 0;
+      if (caps?.torch === true) {
+        setTorchAvailable(true);
+        clearPolls();
+        return;
+      }
+      if (!empty) {
+        setTorchAvailable(false);
+        setTorchOn(false);
+        clearPolls();
+        return;
+      }
+      if (fromEvent) armPolls();
+    }
+
+    function armPolls() {
+      if (pollsArmed || stopped) return;
+      pollsArmed = true;
+      let pending = 6;
+      const step = () => {
+        if (stopped) return;
+        bindTrack(false);
+        pending -= 1;
+        if (pending > 0 || stopped) return;
+        const track = liveTrack();
+        const caps = track?.getCapabilities?.() as (MediaTrackCapabilities & { torch?: boolean }) | undefined;
+        const empty = !track || !caps || Object.keys(caps).length === 0;
+        if (empty) pollsArmed = false;
+      };
+      rafId = requestAnimationFrame(step);
+      for (const ms of [60, 150, 300, 600, 1200]) {
+        timers.push(window.setTimeout(step, ms));
+      }
+    }
+
+    const onMedia = () => bindTrack(true);
+    video.addEventListener('loadedmetadata', onMedia);
+    video.addEventListener('loadeddata', onMedia);
+    video.addEventListener('playing', onMedia);
 
     reader.decodeFromConstraints(
       { video: { facingMode: { ideal: 'environment' } }, audio: false },
@@ -83,13 +163,7 @@ export default function ScanCamera({
       },
     ).then((controls) => {
       stopCamera = () => controls.stop();
-      const stream = video.srcObject;
-      if (stream instanceof MediaStream) {
-        void preferContinuousFocus(stream);
-        const track = stream.getVideoTracks()[0] ?? null;
-        trackRef.current = track;
-        if (!stopped) setTorchAvailable(track ? torchIsSupported(track) : false);
-      }
+      if (!stopped) bindTrack(true);
       if (stopped) controls.stop();
     }).catch((err) => {
       if (stopped) return;
@@ -99,6 +173,11 @@ export default function ScanCamera({
 
     return () => {
       stopped = true;
+      video.removeEventListener('loadedmetadata', onMedia);
+      video.removeEventListener('loadeddata', onMedia);
+      video.removeEventListener('playing', onMedia);
+      if (trackRef.current) trackRef.current.onunmute = null;
+      clearPolls();
       trackRef.current = null;
       stopCamera?.();
     };

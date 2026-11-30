@@ -60,7 +60,9 @@ export default function ScannerStage({
         <div
           data-scanner-frame
           style={{
-            width: 'min(100cqw, calc((100cqh - 2.6rem) * 534 / 541))',
+            width: mode === 'camera'
+              ? 'min(100cqw, calc((100cqh - 4.4rem) * 534 / 541))'
+              : 'min(100cqw, calc((100cqh - 2.6rem) * 534 / 541))',
             aspectRatio: '534 / 541',
             position: 'relative',
             flexShrink: 0,
@@ -69,30 +71,6 @@ export default function ScannerStage({
           {mode === 'camera' ? (
             <>
               {camera}
-              <div style={{
-                position: 'absolute',
-                left: 12,
-                right: 108,
-                top: 12,
-                zIndex: 2,
-                display: 'flex',
-                justifyContent: 'center',
-                pointerEvents: 'none',
-              }}>
-                <div style={{
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: '0.95rem',
-                  lineHeight: 1.25,
-                  textAlign: 'center',
-                  textShadow: '0 1px 2px rgba(0,0,0,0.65)',
-                  background: 'rgba(0,0,0,0.72)',
-                  borderRadius: 999,
-                  padding: '0.35rem 0.75rem',
-                }}>
-                  Hover over the barcode.
-                </div>
-              </div>
               <img
                 src="/kyr-home-corners.png"
                 alt=""
@@ -139,22 +117,35 @@ export default function ScannerStage({
         width: '100%',
       }}>
         {mode === 'camera' ? (
-          <button
-            type="button"
-            onClick={onClose}
-            style={{
-              background: 'none',
-              border: 'none',
+          <>
+            <p style={{
+              margin: '0 0 0.35rem',
               color: GREEN,
               fontWeight: 700,
-              fontSize: '1.05rem',
-              fontFamily: 'inherit',
-              cursor: 'pointer',
-              padding: 0,
-            }}
-          >
-            Close
-          </button>
+              fontSize: '1.1rem',
+              lineHeight: 1.25,
+              textAlign: 'center',
+              pointerEvents: 'none',
+            }}>
+              Hover over the barcode.
+            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              style={{
+                background: 'none',
+                border: 'none',
+                color: GREEN,
+                fontWeight: 700,
+                fontSize: '1.05rem',
+                fontFamily: 'inherit',
+                cursor: 'pointer',
+                padding: 0,
+              }}
+            >
+              Close
+            </button>
+          </>
         ) : (
           <button
             type="button"

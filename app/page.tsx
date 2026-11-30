@@ -14,8 +14,6 @@ export default async function HomePage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const params = await searchParams;
-  const raw = params.id;
-  const initialId = typeof raw === 'string' ? raw : Array.isArray(raw) ? raw[0] : undefined;
   const barcodeRaw = params.barcode;
   const initialBarcode = typeof barcodeRaw === 'string'
     ? barcodeRaw
@@ -24,7 +22,6 @@ export default async function HomePage({
   return (
     <ScannerAuthGate>
       <ScanPreviewApp
-        initialId={initialId}
         initialBarcode={initialBarcode}
         initialMaster={isMaster(null)}
       />
