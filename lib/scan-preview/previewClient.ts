@@ -2823,6 +2823,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'beam-b324-biotic-apple-30': brandMark('beam-mark.png'),
   'beam-b324-biotic-mb-30': brandMark('beam-mark.png'),
   'beam-b325-biotic-lemonade-15': brandMark('beam-mark.png'),
+  // Vitamins night run 2026-11-30 6:45 AM PT batch 1.
+  // Codonopsis alcohol-free 1 oz. naturesanswer.com/products/codonopsis-alcohol-free-1oz
+  // redirects to the home page. Search does not list this SKU. No matching
+  // carton. Official wordmark from naturesanswer.com. Per-id only so other
+  // Nature's Answer rows stay letters. Not a text tile. Not a letter.
+  'naturesanswer-b326-codonopsis-alcohol-free-1oz': brandMark('naturesanswer-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -19594,6 +19600,44 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b326-echinacea-and-goldenseal-root-capsules': catalogShot('naturesanswer-b326-echinacea-and-goldenseal-root-capsules.jpg'),
   // Echinacea and astragalus capsules. The bottle prints 1,425 mg and 90 vegetarian capsules. Not the goldenseal combo.
   'naturesanswer-b326-echinacea-with-astragalus': catalogShot('naturesanswer-b326-echinacea-with-astragalus.jpg'),
+  // Echinacea herb capsules. The bottle prints 1,200 mg and 90 vegetarian capsules. Not the liquid and not the goldenseal combo.
+  'naturesanswer-b326-echinacea-herb-90-veggie-capsules': catalogShot('naturesanswer-b326-echinacea-herb-90-veggie-capsules.jpg'),
+  // Echinacea and goldenseal alcohol-free liquid. The dropper prints Alcohol-Free and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-echinacea-goldenseal-extract': catalogShot('naturesanswer-b326-echinacea-goldenseal-extract.jpg'),
+  // Echinacea root alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 2 fl oz. Not the goldenseal combo and not the capsules.
+  'naturesanswer-b326-echinacea-alcohol-free': catalogShot('naturesanswer-b326-echinacea-alcohol-free.jpg'),
+  // Dong quai alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-dong-quai-root': catalogShot('naturesanswer-b326-dong-quai-root.jpg'),
+  // Dong quai capsules. The bottle prints 500 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-dong-quai-root-90-v-caps-certified-authentic': catalogShot('naturesanswer-b326-dong-quai-root-90-v-caps-certified-authentic.jpg'),
+  // Devil's claw alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-devils-claw': catalogShot('naturesanswer-b326-devils-claw.jpg'),
+  // Dandelion alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-dandelion-root-alcohol-free-1oz': catalogShot('naturesanswer-b326-dandelion-root-alcohol-free-1oz.jpg'),
+  // Dandelion capsules. The bottle prints 1,260 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-dandelion-root-90-v-caps-certified-authentic': catalogShot('naturesanswer-b326-dandelion-root-90-v-caps-certified-authentic.jpg'),
+  // Damiana alcohol-free liquid. The dropper prints 2,500 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-damiana-leaf': catalogShot('naturesanswer-b326-damiana-leaf.jpg'),
+  // Damiana capsules. The bottle prints 800 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-damiana-leaves-90-veggie-capsules': catalogShot('naturesanswer-b326-damiana-leaves-90-veggie-capsules.jpg'),
+  // Cranberry capsules. The bottle prints 800 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-cranberry-veggie-capsules-90': catalogShot('naturesanswer-b326-cranberry-veggie-capsules-90.jpg'),
+  // Cranberry alcohol-free liquid. The dropper prints 10,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-cranberry-extract': catalogShot('naturesanswer-b326-cranberry-extract.jpg'),
+  // Cornsilk alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-cornsilk-alcohol-free-1oz': catalogShot('naturesanswer-b326-cornsilk-alcohol-free-1oz.jpg'),
+  // Cleavers alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-cleavers-herb': catalogShot('naturesanswer-b326-cleavers-herb.jpg'),
+  // Chickweed alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-chickweed-alcohol-free-1oz': catalogShot('naturesanswer-b326-chickweed-alcohol-free-1oz.jpg'),
+  // Charcoal capsules. The bottle prints 560 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-charcoal-activated-90-vegetarian-capsules': catalogShot('naturesanswer-b326-charcoal-activated-90-vegetarian-capsules.jpg'),
+  // Chamomile alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-chamomile-flower-alcohol-free': catalogShot('naturesanswer-b326-chamomile-flower-alcohol-free.jpg'),
+  // Cayenne capsules. The bottle prints 40,000 SHU/g and 90 vegetarian capsules.
+  'naturesanswer-b326-cayenne-pepper-fruit-90-v-caps': catalogShot('naturesanswer-b326-cayenne-pepper-fruit-90-v-caps.jpg'),
+  // Cat's claw alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 2 fl oz. Not the capsules.
+  'naturesanswer-b326-cats-claw-inner-bark-alcohol-free': catalogShot('naturesanswer-b326-cats-claw-inner-bark-alcohol-free.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
