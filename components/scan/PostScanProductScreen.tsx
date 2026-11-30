@@ -705,12 +705,14 @@ function InactiveColorGroup({
   label,
   color,
   ingredients,
+  defaultOpen = false,
 }: {
   label: string;
   color: string;
   ingredients: ReturnType<typeof sortedInactives>;
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   if (ingredients.length === 0) return null;
   return (
     <div style={{ borderBottom: `1px solid ${HAIRLINE}` }}>
@@ -960,9 +962,20 @@ export default function PostScanProductScreen({
   const color = VERDICT_COLORS[record.verdict];
   const typeColor = VERDICT_TYPE_COLORS[record.verdict];
   const subline = VERDICT_SUBLINES[record.verdict];
+  const [gradeFlash, setGradeFlash] = useState<'on' | 'out' | 'off'>('on');
 
   useEffect(() => {
     rememberPreviewViewedId(record.id);
+  }, [record.id]);
+
+  useEffect(() => {
+    setGradeFlash('on');
+    const hide = window.setTimeout(() => setGradeFlash('out'), 1000);
+    const done = window.setTimeout(() => setGradeFlash('off'), 1180);
+    return () => {
+      window.clearTimeout(hide);
+      window.clearTimeout(done);
+    };
   }, [record.id]);
 
   useEffect(() => {
@@ -991,6 +1004,11 @@ export default function PostScanProductScreen({
     showToast(next ? 'Saved to your cabinet.' : 'Removed.');
   }
 
+  const highInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'high');
+  const limitedInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'limited' || ingredient.riskLevel === 'moderate');
+  const clearedInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'cleared');
+  const onlyCleared = highInactives.length === 0 && limitedInactives.length === 0 && clearedInactives.length > 0;
+
   return (
     <div style={{
       background: CANVAS,
@@ -998,6 +1016,30 @@ export default function PostScanProductScreen({
       position: 'relative',
       fontFamily: 'var(--font-inter), sans-serif',
     }}>
+      {gradeFlash !== 'off' ? (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 40,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: color,
+            color: '#fff',
+            fontSize: '2.5rem',
+            fontWeight: 800,
+            letterSpacing: '-0.03em',
+            lineHeight: 1,
+            textAlign: 'center',
+            padding: '1rem',
+            opacity: gradeFlash === 'out' ? 0 : 1,
+            transition: 'opacity 180ms ease',
+          }}
+        >
+          {label}
+        </div>
+      ) : null}
       <div style={{
         display: 'grid',
         gridTemplateColumns: '44px 1fr 44px',
@@ -1123,17 +1165,18 @@ export default function PostScanProductScreen({
           <InactiveColorGroup
             label="high risk"
             color={riskDotColor('high')}
-            ingredients={inactives.filter((ingredient) => ingredient.riskLevel === 'high')}
+            ingredients={highInactives}
           />
           <InactiveColorGroup
             label="limited"
             color={riskDotColor('limited')}
-            ingredients={inactives.filter((ingredient) => ingredient.riskLevel === 'limited' || ingredient.riskLevel === 'moderate')}
+            ingredients={limitedInactives}
           />
           <InactiveColorGroup
             label="cleared"
             color={riskDotColor('cleared')}
-            ingredients={inactives.filter((ingredient) => ingredient.riskLevel === 'cleared')}
+            ingredients={clearedInactives}
+            defaultOpen={onlyCleared}
           />
 
           {(record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (

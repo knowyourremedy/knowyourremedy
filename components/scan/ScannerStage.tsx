@@ -61,7 +61,7 @@ export default function ScannerStage({
           data-scanner-frame
           style={{
             width: mode === 'camera'
-              ? 'min(100cqw, calc((100cqh - 4.4rem) * 534 / 541))'
+              ? 'min(100cqw, calc((100cqh - 5.6rem) * 534 / 541))'
               : 'min(100cqw, calc((100cqh - 2.6rem) * 534 / 541))',
             aspectRatio: '534 / 541',
             position: 'relative',
@@ -119,15 +119,15 @@ export default function ScannerStage({
         {mode === 'camera' ? (
           <>
             <p style={{
-              margin: '0 0 0.35rem',
+              margin: '0 0 1.15rem',
               color: GREEN,
               fontWeight: 700,
-              fontSize: '1.1rem',
+              fontSize: '1.25rem',
               lineHeight: 1.25,
               textAlign: 'center',
               pointerEvents: 'none',
             }}>
-              Hover over the barcode.
+              {'"Hover over the barcode."'}
             </p>
             <button
               type="button"
