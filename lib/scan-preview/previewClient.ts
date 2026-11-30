@@ -2829,6 +2829,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // carton. Official wordmark from naturesanswer.com. Per-id only so other
   // Nature's Answer rows stay letters. Not a text tile. Not a letter.
   'naturesanswer-b326-codonopsis-alcohol-free-1oz': brandMark('naturesanswer-mark.png'),
+  // Vitamins night run 2026-11-30 6:45 AM PT batch 2.
+  // Brainstorm 2, 90 capsules. naturesanswer.com/products/brainstorm-2-90-v-caps
+  // redirects to the home page. US search does not list this SKU. The live
+  // Brainstorm face is a 1 oz liquid, not these capsules. Do not glue it.
+  // Official wordmark already on disk. Per-id only. Not a text tile. Not a letter.
+  'naturesanswer-b326-brainstorm-2-90-v-caps': brandMark('naturesanswer-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -19638,6 +19644,44 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b326-cayenne-pepper-fruit-90-v-caps': catalogShot('naturesanswer-b326-cayenne-pepper-fruit-90-v-caps.jpg'),
   // Cat's claw alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 2 fl oz. Not the capsules.
   'naturesanswer-b326-cats-claw-inner-bark-alcohol-free': catalogShot('naturesanswer-b326-cats-claw-inner-bark-alcohol-free.jpg'),
+  // Cat's claw capsules. The bottle prints 1,350 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-cats-claw': catalogShot('naturesanswer-b326-cats-claw.jpg'),
+  // Cascara sagrada capsules. The bottle prints 850 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-cascara-sagrada-bark-90-v-caps': catalogShot('naturesanswer-b326-cascara-sagrada-bark-90-v-caps.jpg'),
+  // Butcher's broom capsules. The bottle prints 1,000 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-butchers-broom': catalogShot('naturesanswer-b326-butchers-broom.jpg'),
+  // Burdock alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-burdock-root-alcohol-free-1oz': catalogShot('naturesanswer-b326-burdock-root-alcohol-free-1oz.jpg'),
+  // Burdock capsules. The bottle prints 500 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-burdock-root-90-v-caps-certified-authentic': catalogShot('naturesanswer-b326-burdock-root-90-v-caps-certified-authentic.jpg'),
+  // Bupleurum alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-bupleurum-alcohol-free-1oz': catalogShot('naturesanswer-b326-bupleurum-alcohol-free-1oz.jpg'),
+  // Bubble-B-Gone kids alcohol-free liquid. The dropper prints Alcohol-Free and Net 1 fl oz.
+  'naturesanswer-b326-bubble-b-gone-1oz': catalogShot('naturesanswer-b326-bubble-b-gone-1oz.jpg'),
+  // Brocco-Glutathione capsules. The bottle prints 500 mg per capsule and 60 vegetarian capsules.
+  'naturesanswer-b326-brocco-glutathione-capsules-60ct': catalogShot('naturesanswer-b326-brocco-glutathione-capsules-60ct.jpg'),
+  // Blue cohosh alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-blue-cohosh-root': catalogShot('naturesanswer-b326-blue-cohosh-root.jpg'),
+  // Bladdex capsules. The bottle prints 1,000 mg blend and 90 vegetarian capsules.
+  'naturesanswer-b326-bladdex-90-v-caps-certified-authentic': catalogShot('naturesanswer-b326-bladdex-90-v-caps-certified-authentic.jpg'),
+  // Black walnut hull alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the wormwood combo.
+  'naturesanswer-b326-black-walnut-hulls-alcohol-free-1oz': catalogShot('naturesanswer-b326-black-walnut-hulls-alcohol-free-1oz.jpg'),
+  // Black walnut and wormwood capsules. The bottle prints 1,500 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-black-walnut-complex-90-v-caps-certified-authentic': catalogShot('naturesanswer-b326-black-walnut-complex-90-v-caps-certified-authentic.jpg'),
+  // Black walnut and wormwood alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-cb-black-walnut-wormwood-1oz': catalogShot('naturesanswer-b326-cb-black-walnut-wormwood-1oz.jpg'),
+  // Black cohosh capsules. The bottle prints 50 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-black-cohosh-root-90-v-caps': catalogShot('naturesanswer-b326-black-cohosh-root-90-v-caps.jpg'),
+  // Bitters and ginger alcohol-free liquid. The dropper prints 1,000 mg blend, Alcohol-Free, and Net 2 fl oz.
+  'naturesanswer-b326-bitters-with-ginger-alcohol-free-2oz': catalogShot('naturesanswer-b326-bitters-with-ginger-alcohol-free-2oz.jpg'),
+  // Bilberry Vision Complex capsules. The bottle prints Includes Lutein and 60 vegetarian capsules. Not the plain bilberry 90.
+  'naturesanswer-b326-bilberry-extract-vision-complex-60-v-caps': catalogShot('naturesanswer-b326-bilberry-extract-vision-complex-60-v-caps.jpg'),
+  // Bilberry capsules. The bottle prints 205 mg and 90 vegetarian capsules. Not the Vision Complex.
+  'naturesanswer-b326-bilberry-standard-90-v-caps': catalogShot('naturesanswer-b326-bilberry-standard-90-v-caps.jpg'),
+  // Bacopa capsules. The bottle prints 500 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-bacopa-extract': catalogShot('naturesanswer-b326-bacopa-extract.jpg'),
+  // Astragalus alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-astragalus-root-1oz-alcohol-free': catalogShot('naturesanswer-b326-astragalus-root-1oz-alcohol-free.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
