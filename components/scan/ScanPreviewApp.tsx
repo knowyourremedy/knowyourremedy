@@ -42,7 +42,6 @@ const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in you
 type ChromeTab = 'home' | 'history' | 'search' | 'cabinet';
 
 type Props = {
-  initialId?: string;
   initialBarcode?: string;
   initialMaster?: boolean;
 };
@@ -99,11 +98,13 @@ function TabIcon({ tab }: { tab: ChromeTab }) {
   );
 }
 
-function replacePreviewId(id: string) {
+function stripPreviewId() {
   if (typeof window === 'undefined') return;
   const params = new URLSearchParams(window.location.search);
-  params.set('id', id);
-  const url = `${window.location.pathname}?${params.toString()}`;
+  if (!params.has('id')) return;
+  params.delete('id');
+  const query = params.toString();
+  const url = query ? `${window.location.pathname}?${query}` : window.location.pathname;
   window.history.replaceState(window.history.state, '', url);
 }
 
@@ -129,14 +130,13 @@ async function readMasterFlag(): Promise<boolean> {
 }
 
 export default function ScanPreviewApp({
-  initialId,
   initialBarcode,
   initialMaster = false,
 }: Props) {
   const catalog = useSearchIndex();
-  const [selectedId, setSelectedId] = useState(initialId ?? '');
+  const [selectedId, setSelectedId] = useState('');
   const [tab, setTab] = useState<ChromeTab>('home');
-  const [productOpen, setProductOpen] = useState(Boolean(initialId || initialBarcode));
+  const [productOpen, setProductOpen] = useState(Boolean(initialBarcode));
   const [toast, setToast] = useState<string | null>(null);
   const [searchState, setSearchState] = useState<SearchViewState>(EMPTY_SEARCH_STATE);
   const [cabinetLandKey, setCabinetLandKey] = useState(0);
@@ -202,16 +202,8 @@ export default function ScanPreviewApp({
     [cabinetIds, catalog.byId, extra],
   );
   useEffect(() => {
-    if (!initialId) return;
-    let cancelled = false;
-    fetchRatingById(initialId).then((result) => {
-      if (cancelled || !result.ok || !result.record) return;
-      remember(result.record);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [initialId]);
+    stripPreviewId();
+  }, []);
 
   useEffect(() => {
     const code = initialBarcode?.trim();
@@ -227,7 +219,6 @@ export default function ScanPreviewApp({
       remember(result.record);
       setSelectedId(result.record.id);
       setProductOpen(true);
-      replacePreviewId(result.record.id);
     });
     return () => {
       cancelled = true;
@@ -246,6 +237,7 @@ export default function ScanPreviewApp({
 
   function noteMiss(code: string) {
     console.info('scan miss', { upc: code, at: new Date().toISOString() });
+    stripPreviewId();
     setMissCode(code);
     setProductOpen(false);
     setCameraOpen(false);
@@ -287,6 +279,7 @@ export default function ScanPreviewApp({
   }
 
   function openCamera() {
+    stripPreviewId();
     setCameraError(null);
     setToast(null);
     setPhotoOpen(false);
@@ -297,6 +290,7 @@ export default function ScanPreviewApp({
   }
 
   function openPhotos() {
+    stripPreviewId();
     setInstantOpen(false);
     setPhotoOpen(true);
     setProductOpen(false);
@@ -305,6 +299,7 @@ export default function ScanPreviewApp({
   }
 
   function openInstantGrade() {
+    stripPreviewId();
     setPhotoOpen(false);
     setProductOpen(false);
     setCameraOpen(false);
@@ -329,7 +324,6 @@ export default function ScanPreviewApp({
     setProductOpen(true);
     setProductMissing(false);
     setCameraOpen(false);
-    replacePreviewId(id);
     if (extra.has(id)) return;
     fetchRatingById(id).then((result) => {
       if (!result.ok || !result.record) {
@@ -341,6 +335,7 @@ export default function ScanPreviewApp({
   }
 
   function goTab(next: ChromeTab) {
+    stripPreviewId();
     setTab(next);
     setProductOpen(false);
     setCameraOpen(false);
@@ -451,7 +446,10 @@ export default function ScanPreviewApp({
                 findRecord={findRecord}
                 onOpenProduct={selectProduct}
                 onRemember={remember}
-                onBack={() => setProductOpen(false)}
+                onBack={() => {
+                  stripPreviewId();
+                  setProductOpen(false);
+                }}
                 saved={cabinetIds.includes(fullRecord.id)}
                 onToggleSaved={handleToggleSaved}
                 onToast={setToast}
