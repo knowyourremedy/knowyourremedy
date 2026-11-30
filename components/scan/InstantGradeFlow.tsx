@@ -9,6 +9,7 @@ import {
   type Verdict,
 } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
+import { confidentCatalogMatch } from '@/lib/scan/catalogMatch';
 import { instantGradeFromLines } from '@/lib/scan/instantGrade';
 import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
 import {
@@ -62,7 +63,11 @@ function dataUrlToFile(dataUrl: string, name: string): File {
   return new File([bytes], name, { type });
 }
 
-async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIdentity & { inactiveLines: string[] } | null> {
+async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIdentity & {
+  brand: string;
+  form: string;
+  inactiveLines: string[];
+} | null> {
   const body = new FormData();
   body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
   body.set('facts', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
@@ -70,12 +75,21 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
   if (!response.ok) return null;
   const payload = await response.json() as {
     ok?: boolean;
-    read?: { inactiveLines?: string[]; productName?: string; category?: string; actives?: string[] } | null;
+    read?: {
+      inactiveLines?: string[];
+      productName?: string;
+      category?: string;
+      actives?: string[];
+      brand?: string;
+      form?: string;
+    } | null;
   };
   if (!payload.ok || !payload.read) return null;
   const read = payload.read;
   return {
+    brand: typeof read.brand === 'string' ? read.brand : '',
     productName: typeof read.productName === 'string' ? read.productName : '',
+    form: typeof read.form === 'string' ? read.form : '',
     category: typeof read.category === 'string' ? read.category : '',
     actives: Array.isArray(read.actives) ? read.actives.filter((line) => typeof line === 'string') : [],
     inactiveLines: Array.isArray(read.inactiveLines) ? read.inactiveLines.filter((line) => typeof line === 'string') : [],
@@ -128,15 +142,18 @@ export default function InstantGradeFlow({
   catalog,
   onClose,
   onOpenProduct,
+  onCatalogMatch,
 }: {
   upc: string;
   catalog: RatingRecord[];
   onClose: () => void;
   onOpenProduct: (id: string) => void;
+  onCatalogMatch: (id: string) => void;
 }) {
   const [step, setStep] = useState<Step>('front');
   const [photos, setPhotos] = useState<Photos | null>(null);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const [blocked, setBlocked] = useState<string[]>([]);
   const [identity, setIdentity] = useState<LabelIdentity | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -148,6 +165,7 @@ export default function InstantGradeFlow({
   async function submit(next: Photos) {
     setBusy(true);
     let graded: Verdict | null = null;
+    let blockedLines: string[] = [];
     let lines: string[] | null = null;
     let readIdentity: LabelIdentity | null = null;
     const headers = await authHeader().catch(() => null);
@@ -155,10 +173,30 @@ export default function InstantGradeFlow({
       if (headers) {
         const read = await readLabel(next, headers);
         if (read) {
+          const match = confidentCatalogMatch(catalog, {
+            brand: read.brand,
+            productName: read.productName,
+            form: read.form,
+          });
+          if (match) {
+            rememberPreviouslyScanned({
+              id: `${upc}-${Date.now()}`,
+              upc,
+              at: new Date().toISOString(),
+              verdict: match.verdict,
+              front: next.front,
+              ingredients: next.ingredients,
+              facts: next.facts,
+            });
+            setBusy(false);
+            onCatalogMatch(match.id);
+            return;
+          }
           lines = read.inactiveLines;
           readIdentity = { productName: read.productName, category: read.category, actives: read.actives };
           const result = instantGradeFromLines(read.inactiveLines);
-          graded = result.graded ? result.verdict : null;
+          if (result.graded) graded = result.verdict;
+          else blockedLines = result.blocked;
         }
       }
     } catch (err) {
@@ -183,6 +221,7 @@ export default function InstantGradeFlow({
     }
     setSavedId(id);
     setIdentity(readIdentity);
+    setBlocked(graded ? [] : blockedLines);
     setVerdict(graded);
     setBusy(false);
     setStep('result');
@@ -247,7 +286,18 @@ export default function InstantGradeFlow({
           <button type="button" onClick={onClose} style={textButton}>Back</button>
           <div style={resultCard}>
             <p style={upcLine}>{upc}</p>
-            {verdict ? <GradeBadge verdict={verdict} /> : <p style={cant}>{CANT_GRADE}</p>}
+            {verdict ? <GradeBadge verdict={verdict} /> : (
+              <>
+                <p style={cant}>{CANT_GRADE}</p>
+                {blocked.length > 0 ? (
+                  <ul style={blockedList}>
+                    {blocked.map((line, index) => (
+                      <li key={`${index}-${line}`}>{line}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            )}
             <p style={reviewLine}>{FOUND_LINE}</p>
             {savedId ? (
               <button
@@ -691,6 +741,14 @@ const cant: CSSProperties = {
   margin: '0.8rem 0 0',
   color: '#1a2e27',
   fontSize: '0.95rem',
+  lineHeight: 1.45,
+};
+
+const blockedList: CSSProperties = {
+  margin: '0.65rem 0 0',
+  paddingLeft: '1.15rem',
+  color: '#1a2e27',
+  fontSize: '0.92rem',
   lineHeight: 1.45,
 };
 

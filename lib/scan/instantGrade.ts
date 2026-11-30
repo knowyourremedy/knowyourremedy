@@ -17,25 +17,24 @@ import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdic
 
 export type InstantGradeResult =
   | { graded: true; verdict: Verdict }
-  | { graded: false };
+  | { graded: false; blocked: string[] };
 
 export function instantGradeFromLines(lines: string[]): InstantGradeResult {
   const locked: IngredientFlag[] = [];
-  let unlocked = 0;
+  const blocked: string[] = [];
   let any = false;
   for (const line of lines) {
-    const trimmed = line.trim();
-    if (!trimmed) continue;
+    if (typeof line !== 'string' || !line.trim()) continue;
     any = true;
-    const match = exactLockedInactive(trimmed);
+    const match = exactLockedInactive(line.trim());
     if (match.matched) locked.push(match.flag);
-    else unlocked += 1;
+    else blocked.push(line);
   }
-  if (!any) return { graded: false };
+  if (!any) return { graded: false, blocked: [] };
 
   const hasAvoid = locked.some((flag) => flag.riskLevel === 'high');
   if (hasAvoid) return { graded: true, verdict: 'avoid' };
-  if (unlocked > 0) return { graded: false };
+  if (blocked.length > 0) return { graded: false, blocked };
 
   return {
     graded: true,

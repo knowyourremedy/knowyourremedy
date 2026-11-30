@@ -323,6 +323,14 @@ export default function ScanPreviewApp({
     setTab('home');
   }
 
+  function openCatalogMatch(id: string) {
+    setInstantOpen(false);
+    setPhotoOpen(false);
+    setMissCode(null);
+    setCameraOpen(false);
+    selectProduct(id);
+  }
+
   function patchSearch(patch: Partial<SearchViewState>) {
     setSearchState((current) => ({ ...current, ...patch }));
   }
@@ -497,6 +505,7 @@ export default function ScanPreviewApp({
                   onOpenProduct={(id) => {
                     selectProduct(id);
                   }}
+                  onCatalogMatch={openCatalogMatch}
                 />
               ) : missCode ? (
                 <ScanMissScreen
