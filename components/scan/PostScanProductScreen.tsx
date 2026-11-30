@@ -701,6 +701,75 @@ function SizesRow({ packs }: { packs: RatingRecord[] }) {
   );
 }
 
+function InactiveColorGroup({
+  label,
+  color,
+  ingredients,
+}: {
+  label: string;
+  color: string;
+  ingredients: ReturnType<typeof sortedInactives>;
+}) {
+  const [open, setOpen] = useState(false);
+  if (ingredients.length === 0) return null;
+  return (
+    <div style={{ borderBottom: `1px solid ${HAIRLINE}` }}>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
+          width: '100%',
+          textAlign: 'left',
+          background: 'none',
+          border: 'none',
+          padding: '0.72rem 0',
+          cursor: 'pointer',
+          fontFamily: 'inherit',
+        }}
+      >
+        <span style={{
+          width: 8,
+          height: 8,
+          borderRadius: '50%',
+          background: color,
+          flexShrink: 0,
+        }} />
+        <span style={{
+          fontWeight: 700,
+          fontSize: '0.9rem',
+          color: '#1a2e27',
+          lineHeight: 1.25,
+        }}>
+          {label}
+        </span>
+        <span style={{
+          fontSize: '0.84rem',
+          fontWeight: 700,
+          color: '#5a635e',
+        }}>
+          {ingredients.length}
+        </span>
+        <span style={{ marginLeft: 'auto' }}>
+          <Chevron open={open} />
+        </span>
+      </button>
+      {open ? ingredients.map((ingredient, index) => (
+        <IngredientRow
+          key={`${ingredient.name}-${index}`}
+          name={ingredient.name}
+          riskLevel={ingredient.riskLevel}
+          typeLine={restingTypeLine(ingredient)}
+          why={ingredientWhy(ingredient)}
+        />
+      )) : null}
+    </div>
+  );
+}
+
 function InactiveIngredientsLabel() {
   return (
     <div style={{ margin: '0.85rem 0 0.15rem' }}>
@@ -1049,17 +1118,23 @@ export default function PostScanProductScreen({
           <HonestNote key={record.id} note={record.honestNote} />
         )}
 
-        <div>
+        <div key={`inactives-${record.id}`}>
           <InactiveIngredientsLabel />
-          {inactives.map((ingredient, index) => (
-            <IngredientRow
-              key={`${ingredient.name}-${index}`}
-              name={ingredient.name}
-              riskLevel={ingredient.riskLevel}
-              typeLine={restingTypeLine(ingredient)}
-              why={ingredientWhy(ingredient)}
-            />
-          ))}
+          <InactiveColorGroup
+            label="high risk"
+            color={riskDotColor('high')}
+            ingredients={inactives.filter((ingredient) => ingredient.riskLevel === 'high')}
+          />
+          <InactiveColorGroup
+            label="limited"
+            color={riskDotColor('limited')}
+            ingredients={inactives.filter((ingredient) => ingredient.riskLevel === 'limited' || ingredient.riskLevel === 'moderate')}
+          />
+          <InactiveColorGroup
+            label="cleared"
+            color={riskDotColor('cleared')}
+            ingredients={inactives.filter((ingredient) => ingredient.riskLevel === 'cleared')}
+          />
 
           {(record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
             <AlternativesBlock
