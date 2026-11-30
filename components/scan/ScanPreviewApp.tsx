@@ -495,7 +495,6 @@ export default function ScanPreviewApp({
                   catalog={catalog.records}
                   onClose={() => setInstantOpen(false)}
                   onOpenProduct={(id) => {
-                    setInstantOpen(false);
                     selectProduct(id);
                   }}
                 />
