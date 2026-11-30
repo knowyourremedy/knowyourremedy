@@ -163,19 +163,21 @@ export default function ScannerStage({
               aria-label="Tap here to start scanning."
               style={{
                 marginTop: '0.65rem',
-                width: 'min(100%, 280px)',
+                width: 102,
+                height: 102,
+                flexShrink: 0,
                 background: GREEN,
                 color: '#fff',
                 border: 'none',
-                borderRadius: 999,
-                padding: '0.75rem 0.9rem',
+                borderRadius: '50%',
+                padding: 0,
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
               }}
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 5v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                 <path d="M6.5 12.5L12 18l5.5-5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
