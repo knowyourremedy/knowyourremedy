@@ -19514,6 +19514,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b326-mullein-leaf-extract-alcohol-free': catalogShot('naturesanswer-b326-mullein-leaf-extract-alcohol-free.jpg'),
   // Mullein capsules. The bottle prints 500 mg and 90 vegetarian capsules. Not the liquid.
   'naturesanswer-b326-mullein-leaf-90-veggie-capsules': catalogShot('naturesanswer-b326-mullein-leaf-90-veggie-capsules.jpg'),
+  // Muira puama capsules. The bottle prints 500 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-muira-puama-bark-90-veggie-capsules': catalogShot('naturesanswer-b326-muira-puama-bark-90-veggie-capsules.jpg'),
+  // Marshmallow root alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-marshmallow-root-alcohol-free-1-oz': catalogShot('naturesanswer-b326-marshmallow-root-alcohol-free-1-oz.jpg'),
+  // Bio-Pro Maitake alcohol-free liquid. The dropper prints 15 mg proteoglucan, Alcohol-Free, and Net 2 fl oz.
+  'naturesanswer-b326-bio-pro-maitake-2-oz': catalogShot('naturesanswer-b326-bio-pro-maitake-2-oz.jpg'),
+  // Lomatium root alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-lomatium-root-alcohol-free-1-oz': catalogShot('naturesanswer-b326-lomatium-root-alcohol-free-1-oz.jpg'),
+  // Liver Tone alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-liver-tone-alcohol-free-1-oz': catalogShot('naturesanswer-b326-liver-tone-alcohol-free-1-oz.jpg'),
+  // Liver Support alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-liver-support-alcohol-free-1-oz': catalogShot('naturesanswer-b326-liver-support-alcohol-free-1-oz.jpg'),
+  // Liver Support capsules. The bottle prints 1,500 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-liver-support-90-veggie-capsules': catalogShot('naturesanswer-b326-liver-support-90-veggie-capsules.jpg'),
+  // Licorice capsules. The bottle prints 450 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-licorice-root-90-veggie-capsules': catalogShot('naturesanswer-b326-licorice-root-90-veggie-capsules.jpg'),
+  // Kelp thallus capsules. The bottle prints 100 vegetarian capsules.
+  'naturesanswer-b326-kelp-thallus-100-veggie-capsules': catalogShot('naturesanswer-b326-kelp-thallus-100-veggie-capsules.jpg'),
+  // Valerian alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz. Not the 2 oz and not the capsules.
+  'naturesanswer-b326-valerian-root-alcohol-free': catalogShot('naturesanswer-b326-valerian-root-alcohol-free.jpg'),
+  // Kava-6 capsules. The bottle prints 100 mg kavalactones and 90 vegetarian capsules.
+  'naturesanswer-b326-kava-6-90-veggie-capsules': catalogShot('naturesanswer-b326-kava-6-90-veggie-capsules.jpg'),
+  // Immune Boost alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-immune-boost-alcohol-free-1-oz': catalogShot('naturesanswer-b326-immune-boost-alcohol-free-1-oz.jpg'),
+  // Hyssop alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-hyssop-herb-alcohol-free-1-oz': catalogShot('naturesanswer-b326-hyssop-herb-alcohol-free-1-oz.jpg'),
+  // Horsetail alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-horsetail-herb-alcohol-free-1-oz': catalogShot('naturesanswer-b326-horsetail-herb-alcohol-free-1-oz.jpg'),
+  // Horsetail grass capsules. The bottle prints 450 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-horsetail-grass-90-veggie-capsules': catalogShot('naturesanswer-b326-horsetail-grass-90-veggie-capsules.jpg'),
+  // Horse chestnut capsules. The bottle prints 250 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-horse-chestnut-seed-90-standardized-veggie-capsules': catalogShot('naturesanswer-b326-horse-chestnut-seed-90-standardized-veggie-capsules.jpg'),
+  // Hawthorn berry alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-hawthorn-berries-alcohol-free-1-oz': catalogShot('naturesanswer-b326-hawthorn-berries-alcohol-free-1-oz.jpg'),
+  // Hawthorn berry capsules. The bottle prints 1,500 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-hawthorn-berry-1500-mg-90-veggie-capsules': catalogShot('naturesanswer-b326-hawthorn-berry-1500-mg-90-veggie-capsules.jpg'),
+  // Gymnema leaf alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-gymnema-leaf-alcohol-free-1-oz': catalogShot('naturesanswer-b326-gymnema-leaf-alcohol-free-1-oz.jpg'),
+  // Super Green Tea alcohol-free liquid. The dropper prints 100 mg and Net 2 fl oz. Not the 1 oz green tea.
+  'naturesanswer-b326-super-green-tea-alcohol-free-2-oz': catalogShot('naturesanswer-b326-super-green-tea-alcohol-free-2-oz.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
