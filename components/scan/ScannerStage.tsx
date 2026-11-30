@@ -145,17 +145,42 @@ export default function ScannerStage({
             Close
           </button>
         ) : (
-          <div
-            onClick={onScan}
-            style={{
-              fontSize: '1.05rem',
-              fontWeight: 600,
-              color: GREEN,
-              cursor: 'pointer',
-            }}
-          >
-            Tap here to start scanning.
-          </div>
+          <>
+            <div
+              onClick={onScan}
+              style={{
+                fontSize: '1.05rem',
+                fontWeight: 600,
+                color: GREEN,
+                cursor: 'pointer',
+              }}
+            >
+              Tap here to start scanning.
+            </div>
+            <button
+              type="button"
+              onClick={onScan}
+              aria-label="Tap here to start scanning."
+              style={{
+                marginTop: '0.65rem',
+                width: 'min(100%, 280px)',
+                background: GREEN,
+                color: '#fff',
+                border: 'none',
+                borderRadius: 999,
+                padding: '0.75rem 0.9rem',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <path d="M6.5 12.5L12 18l5.5-5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </>
         )}
         {cameraError && mode !== 'camera' ? (
           <p style={{
