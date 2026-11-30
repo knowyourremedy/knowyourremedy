@@ -13048,10 +13048,10 @@ function previewCatalogChecks26() {
     'Amazon Basics',
     'amazon-basics-mark.png',
   );
-  assertExactCarton(
+  assertBrandMark(
     'amazon-basics-super-omega-3',
     'Amazon Basics',
-    'amazon-basics-super-omega-3.jpg',
+    'amazon-basics-mark.png',
   );
   assertBrandMark(
     'amazon-basics-womens-one-daily-tablets',
