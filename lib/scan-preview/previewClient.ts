@@ -19354,6 +19354,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'beam-b325-kids-strawberrymilk-20': catalogShot('beam-b325-kids-strawberrymilk-20.jpg'),
   // Astragalus root standardized veggie capsules. The bottle prints 500 mg, 60 vegetarian capsules. Not the alcohol-free liquid.
   'naturesanswer-b326-astragalus-root': catalogShot('naturesanswer-b326-astragalus-root.jpg'),
+  // Maitake mushroom alcohol-free extract. The dropper prints Alcohol Free, 1,000 mg, and Net 1 fl oz. Not a capsule.
+  'naturesanswer-b326-maitake-mushroom-alcohol-free-extract': catalogShot('naturesanswer-b326-maitake-mushroom-alcohol-free-extract.jpg'),
+  // Vitamin D3 and K2 capsules. The bottle prints D3 4,000 IU, K2 180 mcg, and 60 vegetarian capsules.
+  'naturesanswer-b326-vitamin-d3-k2-capsules': catalogShot('naturesanswer-b326-vitamin-d3-k2-capsules.jpg'),
+  // BerberineMAX veggie capsules. The bottle prints 930 mg of blend and 60 vegetarian capsules.
+  'naturesanswer-b326-berberinemax-veggie-capsules': catalogShot('naturesanswer-b326-berberinemax-veggie-capsules.jpg'),
+  // Reishi mushroom alcohol-free liquid. The dropper prints Alcohol Free, 1,000 mg, and Net 1 fl oz. Not the capsule.
+  'naturesanswer-b326-reishi-mushroom-af-1oz': catalogShot('naturesanswer-b326-reishi-mushroom-af-1oz.jpg'),
+  // Black cohosh 40 mg alcohol-free liquid. The dropper prints 40 mg and Net 1 fl oz. Not the 1,000 mg bottle.
+  'naturesanswer-b326-black-cohosh-af-1oz-40mg': catalogShot('naturesanswer-b326-black-cohosh-af-1oz-40mg.jpg'),
+  // Shilajit veggie capsules. The bottle prints 500 mg and 60 vegetarian capsules.
+  'naturesanswer-b326-shilajit-caps-60': catalogShot('naturesanswer-b326-shilajit-caps-60.jpg'),
+  // DreamMAX with Maizinol. The bottle prints Natural Sleep Support Spray, Melatonin Free, and Net 2 fl oz.
+  'naturesanswer-b326-dreammax-with-maizinol': catalogShot('naturesanswer-b326-dreammax-with-maizinol.jpg'),
+  // High absorption magnesium glycinate. The bottle prints 360 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-magnesium-glycinate-90-veggie-capsules': catalogShot('naturesanswer-b326-magnesium-glycinate-90-veggie-capsules.jpg'),
+  // Holy basil alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz. Not a capsule.
+  'naturesanswer-b326-holy-basil-liquid-extract-1-oz-af': catalogShot('naturesanswer-b326-holy-basil-liquid-extract-1-oz-af.jpg'),
+  // Chaga mushroom alcohol-free liquid. The dropper prints Alcohol Free, 1,000 mg, and Net 1 fl oz.
+  'naturesanswer-b326-chaga-liquid-extract-1oz-af': catalogShot('naturesanswer-b326-chaga-liquid-extract-1oz-af.jpg'),
+  // Lion's mane alcohol-free liquid. The dropper prints Alcohol Free, 1,000 mg, and Net 1 fl oz. Not a capsule.
+  'naturesanswer-b326-lions-mane-liquid-extract-1oz-af': catalogShot('naturesanswer-b326-lions-mane-liquid-extract-1oz-af.jpg'),
+  // Turkey tail alcohol-free liquid. The dropper prints Alcohol Free, 1,000 mg, and Net 1 fl oz.
+  'naturesanswer-b326-turkey-tail-liquid-extract-1oz-af': catalogShot('naturesanswer-b326-turkey-tail-liquid-extract-1oz-af.jpg'),
+  // Cordyceps alcohol-free liquid. The dropper prints Alcohol Free, 1,000 mg, and Net 1 fl oz.
+  'naturesanswer-b326-cordyceps-liquid-extract-1oz-af': catalogShot('naturesanswer-b326-cordyceps-liquid-extract-1oz-af.jpg'),
+  // Men's 100 multivitamin. The bottle prints Men's 100 and 60 vegetarian capsules. Not the women's bottle.
+  'naturesanswer-b326-mens-100-multivitamin-60-capsules': catalogShot('naturesanswer-b326-mens-100-multivitamin-60-capsules.jpg'),
+  // Women's 100 multivitamin. The bottle prints Women's 100 and 60 vegetarian capsules. Not the men's bottle.
+  'naturesanswer-b326-womens-100-multi-vitamin-60-capsules': catalogShot('naturesanswer-b326-womens-100-multi-vitamin-60-capsules.jpg'),
+  // Graviola soursop alcohol-free liquid. The dropper prints Net 1 fl oz and Alcohol-Free. Not the 2 oz bottle on the same page.
+  'naturesanswer-b326-graviola-soursop-liquid-extract-1oz-af': catalogShot('naturesanswer-b326-graviola-soursop-liquid-extract-1oz-af.jpg'),
+  // Mullein-X children's throat spray. The bottle prints Kids Throat Spray and 2 fl oz. Not an ear spray.
+  'naturesanswer-b326-mullein-x-kids-throat-spray-2-oz': catalogShot('naturesanswer-b326-mullein-x-kids-throat-spray-2-oz.jpg'),
+  // Black cohosh 1,000 mg alcohol-free liquid. The dropper prints 1,000 mg and Net 1 fl oz. Not the 40 mg bottle.
+  'naturesanswer-b326-black-cohosh-liquid-extract-1oz-alcohol-free': catalogShot('naturesanswer-b326-black-cohosh-liquid-extract-1oz-alcohol-free.jpg'),
+  // Yerba mate alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-yerba-mate-liquid-extract-1oz': catalogShot('naturesanswer-b326-yerba-mate-liquid-extract-1oz.jpg'),
+  // Maca root alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz. Not a capsule.
+  'naturesanswer-b326-maca-root-liquid-extract-1oz-alcohol-free': catalogShot('naturesanswer-b326-maca-root-liquid-extract-1oz-alcohol-free.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
