@@ -1771,6 +1771,9 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Women's and Men's One Daily tablets. No barcode on the row.
   'amazon-basics-womens-one-daily-tablets': brandMark('amazon-basics-mark.png'),
   'amazon-basics-mens-one-daily-tablets': brandMark('amazon-basics-mark.png'),
+  // Super Omega-3. The stored file is a Supplement Facts panel, not a bottle.
+  // Live row has no productImage and no userPhotos. Use the brand mark.
+  'amazon-basics-super-omega-3': brandMark('amazon-basics-mark.png'),
   // Vitamins night run 2026-10-03 4:15 AM PT batch 1.
   // Tried each SKU. Official mark. Not a letter. Not a text tile.
   // Men's Multi gummies. No barcode on the row. Live jars are
@@ -9184,7 +9187,8 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
     'amazon-elements-collagen-complex.jpg',
   ),
   // Super Omega-3, 90 softgels, lemon. Barcode 842379150678.
-  'amazon-basics-super-omega-3': catalogShot('amazon-basics-super-omega-3.jpg'),
+  // The file amazon-basics-super-omega-3.jpg is a Supplement Facts panel.
+  // It is not a product photo. The brand mark is in PREVIEW_ID_BRAND_MARK.
   // B12 5000 mcg lozenges, 65 count. Barcode 842379103674.
   'amazon-elements-b12-5000-lozenges': catalogShot(
     'amazon-elements-b12-5000-lozenges.jpg',
@@ -20386,18 +20390,43 @@ const PREVIEW_NO_FORMULA_IMAGE = new Set([
   'phillips-b262-colon-health-60',
 ]);
 
-export function previewOverlayImage(
-  record: Pick<RatingRecord, 'id' | 'formulaId' | 'brand'>,
+// A Supplement Facts panel, label crop, or other in-between file is not a product photo.
+const NOT_A_PRODUCT_PHOTO = new Set([
+  '/scan-preview/amazon-basics-super-omega-3.jpg',
+]);
+
+function isActualProductPhoto(image: ProductImage | null | undefined): image is ProductImage {
+  if (!image?.url) return false;
+  if (NOT_A_PRODUCT_PHOTO.has(image.url)) return false;
+  if (image.url.startsWith('data:')) return false;
+  if (/-mark\.(png|jpe?g|webp)$/i.test(image.url)) return false;
+  return image.verifiedSku === true;
+}
+
+function storedProductPhoto(
+  record: { productImage?: ProductImage | null; userPhotos?: ProductImage[] | null },
 ): ProductImage | undefined {
+  if (isActualProductPhoto(record.productImage)) return record.productImage;
+  return record.userPhotos?.find(isActualProductPhoto);
+}
+
+export function previewOverlayImage(
+  record: Pick<RatingRecord, 'id' | 'formulaId' | 'brand'> & {
+    productImage?: ProductImage | null;
+    userPhotos?: ProductImage[] | null;
+  },
+): ProductImage | undefined {
+  const stored = storedProductPhoto(record);
+  if (stored) return stored;
   const fromId = PREVIEW_IMAGE_OVERLAY[record.id];
-  if (fromId) return fromId;
+  if (isActualProductPhoto(fromId)) return fromId;
   if (
     record.formulaId
     && record.formulaId !== record.id
     && !PREVIEW_NO_FORMULA_IMAGE.has(record.id)
   ) {
     const fromFormula = PREVIEW_IMAGE_OVERLAY[record.formulaId];
-    if (fromFormula) return fromFormula;
+    if (isActualProductPhoto(fromFormula)) return fromFormula;
   }
   const idText = PREVIEW_ID_BRAND_TEXT[record.id];
   if (idText) return brandTextTile(idText);
