@@ -1,43 +1,206 @@
 /**
  * Instant-grade rule for one scan. Does not write a catalog row.
- * Locked tokens come only from the existing exact-set checks.
  *
- * "Not clean" here is the existing Avoid label (verdict `avoid`).
- * It is not a new grade and it is not Usable.
- * A fully locked panel with no Avoid token uses the existing rollup.
- * Unlocked tokens block every grade except a locked Avoid token
- * (`riskLevel` high). Three Limited tokens still roll up to Avoid
- * only when every token on the panel is locked.
+ * Locked tokens come from the catalog lock map (all rounds that landed
+ * on a single tier), not only the October exact-set list.
+ * A locked High token is Avoid even when other lines fail.
+ * A read failure asks for a retake. A clean unknown blocks the grade.
+ * "Not clean" is the existing Avoid label (verdict `avoid`).
  */
 
 import type { IngredientFlag } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
-import { exactLockedInactive } from '@/lib/scan/exactLockedInactive';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
+import { INSTANT_LOCKS } from '@/lib/scan/instantLockMap';
 
-export type InstantGradeResult =
-  | { graded: true; verdict: Verdict }
-  | { graded: false; blocked: string[] };
+export type InstantGradeResult = {
+  graded: boolean;
+  verdict: Verdict | null;
+  blocked: string[];
+  readFailures: string[];
+  unknown: string[];
+  retake: boolean;
+};
 
-export function instantGradeFromLines(lines: string[]): InstantGradeResult {
-  const locked: IngredientFlag[] = [];
-  const blocked: string[] = [];
-  let any = false;
-  for (const line of lines) {
-    if (typeof line !== 'string' || !line.trim()) continue;
-    any = true;
-    const match = exactLockedInactive(line.trim());
-    if (match.matched) locked.push(match.flag);
-    else blocked.push(line);
+const LOCK_KEYS = Object.keys(INSTANT_LOCKS);
+
+export function normalizeIngredient(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/[*†‡•§]+/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isFootnote(line: string): boolean {
+  const text = normalizeIngredient(line);
+  if (!text) return true;
+  if (/^may contain\b/.test(text)) return true;
+  if (/contains one or more of the following/.test(text)) return true;
+  if (/^one or more of these ingredients$/.test(text)) return true;
+  return false;
+}
+
+function splitFootnote(line: string): string[] {
+  const parts = line.split(/\s*(?:[*†‡]+\s*)?(?=may contain\b|contains one or more of the following\b)/i);
+  return parts.map((part) => part.replace(/^[*†‡•§\s]+|[*†‡•§\s]+$/g, '').trim()).filter(Boolean);
+}
+
+function levenshtein(left: string, right: string): number {
+  if (Math.abs(left.length - right.length) > 2) return 3;
+  const row = Array.from({ length: right.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= left.length; i += 1) {
+    let previous = row[0];
+    row[0] = i;
+    for (let j = 1; j <= right.length; j += 1) {
+      const current = row[j];
+      const cost = left[i - 1] === right[j - 1] ? 0 : 1;
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + cost);
+      previous = current;
+    }
   }
-  if (!any) return { graded: false, blocked: [] };
+  return row[right.length];
+}
 
-  const hasAvoid = locked.some((flag) => flag.riskLevel === 'high');
-  if (hasAvoid) return { graded: true, verdict: 'avoid' };
-  if (blocked.length > 0) return { graded: false, blocked };
+function closeLocks(key: string): string[] {
+  if (key.length < 5) return [];
+  const hits: string[] = [];
+  for (const lock of LOCK_KEYS) {
+    if (Math.abs(lock.length - key.length) > 2) continue;
+    if (levenshtein(key, lock) <= 1) hits.push(lock);
+    if (hits.length > 2) return hits;
+  }
+  return hits;
+}
 
+function fragmentOfLock(key: string): boolean {
+  const words = key.split(' ');
+  if (words.length === 0 || key.length < 4) return false;
+  for (const lock of LOCK_KEYS) {
+    if (lock === key) continue;
+    const lockWords = lock.split(' ');
+    if (lockWords.length <= words.length) continue;
+    const joined = ` ${lock} `;
+    if (joined.includes(` ${key} `)) return true;
+  }
+  return false;
+}
+
+function looksUnreadable(key: string, raw: string): boolean {
+  if (key.length < 4) return true;
+  if (/\d/.test(key) && /[a-z]/.test(key) && key.length < 8) return true;
+  if (/[*†‡]/.test(raw) && key.split(' ').length < 2) return true;
+  if (/^(following|ingredients|these|more|contain|contains|may)$/.test(key)) return true;
+  return false;
+}
+
+type Classified =
+  | { kind: 'locked'; flag: IngredientFlag }
+  | { kind: 'read-failure'; text: string }
+  | { kind: 'unknown'; text: string };
+
+function classify(raw: string, unclear: boolean): Classified {
+  const key = normalizeIngredient(raw);
+  if (!key || isFootnote(raw)) return { kind: 'unknown', text: '' };
+  const exact = INSTANT_LOCKS[key];
+  if (exact && !unclear) {
+    return {
+      kind: 'locked',
+      flag: {
+        name: raw.trim(),
+        riskLevel: exact,
+        source: exact === 'limited'
+          ? 'Methodology §5 Limited (instant grade lock map)'
+          : 'Methodology exact token (instant grade lock map)',
+        ...(exact === 'cleared' || exact === 'moderate' ? { stackCountExempt: true } : {}),
+      },
+    };
+  }
+  if (unclear || looksUnreadable(key, raw) || fragmentOfLock(key)) {
+    return { kind: 'read-failure', text: raw.trim() };
+  }
+  const close = closeLocks(key);
+  if (close.length === 1 && !unclear) {
+    const tier = INSTANT_LOCKS[close[0]];
+    return {
+      kind: 'locked',
+      flag: {
+        name: raw.trim(),
+        riskLevel: tier,
+        source: 'Methodology exact token (instant grade close match)',
+        ...(tier === 'cleared' || tier === 'moderate' ? { stackCountExempt: true } : {}),
+      },
+    };
+  }
+  if (close.length >= 2) return { kind: 'read-failure', text: raw.trim() };
+  return { kind: 'unknown', text: raw.trim() };
+}
+
+function explodeList(line: string): string[] {
+  if (line.includes('(') || (line.match(/,/g) ?? []).length < 2) return [line];
+  return line.split(',').map((part) => part.trim()).filter(Boolean);
+}
+
+function prepare(lines: string[]): string[] {
+  const split = lines.flatMap(explodeList).flatMap(splitFootnote).filter((line) => !isFootnote(line));
+  const joined: string[] = [];
+  for (let index = 0; index < split.length; index += 1) {
+    const current = split[index];
+    const next = split[index + 1];
+    if (next) {
+      const combo = normalizeIngredient(`${current} ${next}`);
+      if (INSTANT_LOCKS[combo]) {
+        joined.push(`${current} ${next}`);
+        index += 1;
+        continue;
+      }
+    }
+    joined.push(current);
+  }
+  return joined;
+}
+
+export function instantGradeFromLines(lines: string[], unclear: string[] = []): InstantGradeResult {
+  const prepared = prepare(lines);
+  const locked: IngredientFlag[] = [];
+  const readFailures: string[] = [];
+  const unknown: string[] = [];
+  for (const line of prepared) {
+    const result = classify(line, false);
+    if (result.kind === 'locked') locked.push(result.flag);
+    else if (result.kind === 'read-failure') readFailures.push(result.text);
+    else if (result.text) unknown.push(result.text);
+  }
+  for (const line of unclear) {
+    if (typeof line === 'string' && line.trim()) readFailures.push(line.trim());
+  }
+  const blocked = [...readFailures, ...unknown];
+  if (locked.some((flag) => flag.riskLevel === 'high')) {
+    return { graded: true, verdict: 'avoid', blocked, readFailures, unknown, retake: false };
+  }
+  if (readFailures.length > 0) {
+    return { graded: false, verdict: null, blocked, readFailures, unknown, retake: true };
+  }
+  if (unknown.length > 0 || locked.length === 0) {
+    return { graded: false, verdict: null, blocked, readFailures, unknown, retake: false };
+  }
   return {
     graded: true,
     verdict: computeVerdictFromInactiveIngredients(locked).verdict,
+    blocked: [],
+    readFailures: [],
+    unknown: [],
+    retake: false,
   };
 }
+
+export function readFailureSentence(token: string): string {
+  return `We couldn’t make out ${token} — it looks blurry or incomplete. Tap to retake the photo.`;
+}
+
+export function unknownSentence(token: string): string {
+  return `This ingredient isn’t in our database yet: ${token}.`;
+}
+
+export const SAVED_PHOTOS_LINE = 'We’ve saved the photos so the team can review.';
