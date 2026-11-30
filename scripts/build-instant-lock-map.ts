@@ -17,6 +17,10 @@ type Scope = 'inactive' | 'active' | 'form';
 type Hit = { tier: Tier; round: number | null; at: number; source: string; scope: Scope };
 
 const dateTable = JSON.parse(readFileSync('scripts/instant-lock-dates.json', 'utf8')) as Record<string, number>;
+const previousLockText = existsSync('lib/scan/instantLockMap.ts')
+  ? readFileSync('lib/scan/instantLockMap.ts', 'utf8').split('export const INSTANT_UNMATCHED')[0]
+  : '';
+const previousLocks = new Set([...previousLockText.matchAll(/^  "([^"]+)":/gm)].map((match) => match[1]));
 
 function fileDate(file: string): number {
   return dateTable[`lib/scan-preview/${file}`] ?? dateTable[file] ?? 0;
@@ -186,6 +190,110 @@ const helperGrade = /\[(?:'([^']+)'|"([^"]+)")\s*,\s*(cleared|limited|moderate|c
 const setGrade = /\.set\(\s*(?:'([^']+)'|"([^"]+)")\s*,\s*\{[^{}]{0,240}?grade:\s*'(cleared|limited|moderate|high)'/g;
 const loopGrade = /for\s*\(\s*const\s+\w+\s+of\s*\[([\s\S]*?)\]\s*\)\s*\{[\s\S]{0,220}?grade:\s*'(cleared|limited|moderate|high)'/g;
 
+const listTier: Record<string, Tier> = {
+  CLEARED: 'cleared',
+  LIMITED: 'limited',
+  CAUTION: 'moderate',
+  MODERATE: 'moderate',
+  HIGH: 'high',
+  AVOID: 'high',
+};
+
+function isFlavorKey(key: string): boolean {
+  return key === 'flavor' || key === 'flavors' || key === 'natural flavor' || key === 'natural flavors' || /\bflavor\b/.test(key);
+}
+
+function isActiveWhy(why: string): boolean {
+  return /included as a source of|included for its /i.test(why);
+}
+
+function isFormWhy(why: string): boolean {
+  return /as a fill(?!er)|when it is the base|only a fill(?!er)|only when the form|softgel fill|chewable or gummy/i.test(why);
+}
+
+function constText(text: string, name: string): string {
+  const match = new RegExp(`const ${name} =\\s*(?:'((?:\\\\'|[^'])*)'|"((?:\\\\"|[^"])*)"|\`([^\`]*)\`)`).exec(text);
+  return (match?.[1] ?? match?.[2] ?? match?.[3] ?? '').replace(/\\'/g, "'").replace(/\\"/g, '"');
+}
+
+function listScope(why: string): Scope {
+  if (isFormWhy(why)) return 'form';
+  if (isActiveWhy(why)) return 'active';
+  return 'inactive';
+}
+
+function addListed(
+  file: string,
+  round: number | null,
+  at: number,
+  name: string,
+  tier: Tier,
+  why: string,
+  kind: string,
+) {
+  const key = norm(name);
+  if (!key || key.startsWith('named ') || key.includes('placeholder')) return;
+  if (isFlavorKey(key) && primary.has(key)) return;
+  add(primary, key, {
+    tier,
+    round,
+    at,
+    source: `lock:${file}:${kind}`,
+    scope: listScope(why),
+  });
+}
+
+function parseSharedLists(file: string, text: string, round: number | null, at: number) {
+  const arrays = /const\s+([A-Z][A-Z0-9_]*)\s*(?::\s*Array<[^>\n]+>)?\s*=\s*\[([\s\S]*?)\n\](?:\s*as\s+const)?;/g;
+  for (const match of text.matchAll(arrays)) {
+    const label = match[1];
+    const body = match[2];
+    const namedTier = listTier[label];
+    const loopTier = /grade:\s*'(cleared|limited|moderate|high)'/.exec(text.slice((match.index ?? 0) + match[0].length, (match.index ?? 0) + match[0].length + 2500));
+    const tier = namedTier ?? (label === 'LOCKS' || label === 'NAMES' || label === 'MUSHROOMS' || label === 'BLANKET_NAMES'
+      ? (loopTier?.[1] as Tier | undefined)
+      : undefined);
+    if (!tier) continue;
+    for (const pair of body.matchAll(/\[\s*'((?:\\'|[^'])*)'\s*,\s*([A-Za-z_][A-Za-z0-9_]*)\s*[\],]/g)) {
+      addListed(file, round, at, pair[1].replace(/\\'/g, "'"), tier, constText(text, pair[2]), 'shared');
+    }
+    if (!body.includes('[')) {
+      const why = label === 'BLANKET_NAMES' ? constText(text, 'BLANKET') : 'It is included for its plant or nutrient compounds.';
+      for (const name of body.matchAll(/'([^']+)'/g)) {
+        addListed(file, round, at, name[1], tier, why, 'shared');
+      }
+    }
+  }
+}
+
+function parseSingleChecks(file: string, text: string, round: number | null, at: number) {
+  const early = /if\s*\(\s*t240uNorm\(name\)\s*!==\s*'([^']+)'\s*\)\s*return undefined;\s*return\s*\{\s*grade:\s*'(cleared|limited|moderate|high)'[\s\S]{0,220}?why:\s*([A-Za-z_][A-Za-z0-9_]*)/g;
+  for (const match of text.matchAll(early)) {
+    addListed(file, round, at, match[1], match[2] as Tier, constText(text, match[3]), 'single');
+  }
+  const direct = /if\s*\(\s*key\s*===\s*'([^']+)'\s*\)\s*return\s*\{\s*grade:\s*'(cleared|limited|moderate|high)'[\s\S]{0,180}?why:\s*([A-Za-z_][A-Za-z0-9_]*)/g;
+  for (const match of text.matchAll(direct)) {
+    addListed(file, round, at, match[1], match[2] as Tier, constText(text, match[3]), 'single');
+  }
+  const blocked = /if\s*\(\s*key\s*===\s*'([^']+)'\s*\)\s*\{([\s\S]{0,360}?)\}/g;
+  for (const match of text.matchAll(blocked)) {
+    const grade = /return\s*\{\s*grade:\s*'(cleared|limited|moderate|high)'/.exec(match[2]);
+    const whyName = /why:\s*([A-Za-z_][A-Za-z0-9_]*)/.exec(match[2]);
+    if (!grade) continue;
+    const why = whyName ? constText(text, whyName[1]) : '';
+    const formGated = /gummy|softgel|chew|liquid|\boil\b|base|capsule/.test(match[2]);
+    const key = norm(match[1]);
+    if (isFlavorKey(key) && primary.has(key)) continue;
+    add(primary, key, {
+      tier: grade[1] as Tier,
+      round,
+      at,
+      source: `lock:${file}:single`,
+      scope: formGated || isFormWhy(why) ? 'form' : listScope(why),
+    });
+  }
+}
+
 for (const file of readdirSync(lockDir)) {
   if (!/^t\d+.*\.ts$/.test(file) && file !== 'limitedStackEligibility.ts') continue;
   const text = readFileSync(join(lockDir, file), 'utf8');
@@ -226,6 +334,8 @@ for (const file of readdirSync(lockDir)) {
       });
     }
   }
+  parseSharedLists(file, text, fileRound, at);
+  parseSingleChecks(file, text, fileRound, at);
 }
 
 function statedTier(title: string, why: string, section: Tier): Tier {
@@ -403,6 +513,7 @@ for (let index = conflicts.length - 1; index >= 0; index -= 1) {
   if (conflicts[index].token === 'caramel color') conflicts.splice(index, 1);
 }
 
+const newlyAdded = [...locks.keys()].filter((key) => !previousLocks.has(key)).sort();
 const catalogOnly: string[] = [];
 for (const [key, counts] of catalogGrades) {
   if (locks.has(key) || conflicts.some((item) => item.token === key)) continue;
@@ -486,6 +597,7 @@ console.log(JSON.stringify({
   caramelBefore,
   dateChanges,
   dateDrift,
+  newlyAdded,
   activeExcluded: [...new Set(activeExcluded.map((item) => item.token))].sort(),
   formExcluded: [...new Set(formExcluded.map((item) => item.token))].sort(),
   conflicts: lockConflicts,
