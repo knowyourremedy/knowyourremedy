@@ -19474,6 +19474,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b326-schisandra-berry': catalogShot('naturesanswer-b326-schisandra-berry.jpg'),
   // Sambucus Immune liquid. The bottle prints 12,000 mg and Net 4 fl oz. Not the 8 oz.
   'naturesanswer-b326-sambucus-immune-support': catalogShot('naturesanswer-b326-sambucus-immune-support.jpg'),
+  // Sambucus Original liquid. The bottle prints 12,000 mg and Net 4 fl oz. Not the 8 oz or the 16 oz.
+  'naturesanswer-b326-sambucus-original': catalogShot('naturesanswer-b326-sambucus-original.jpg'),
+  // Sambucus throat spray. The bottle prints 523 mg and Net 2 fl oz. Not the liquid bottles.
+  'naturesanswer-b326-sambucus-extract-spray-2-oz': catalogShot('naturesanswer-b326-sambucus-extract-spray-2-oz.jpg'),
+  // Sage leaf alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-sage-leaf-alcohol-free-1-oz': catalogShot('naturesanswer-b326-sage-leaf-alcohol-free-1-oz.jpg'),
+  // Rhodiola capsules. The bottle prints 100 mg and 60 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-rhodiola-root-60-standardized-veggie-capsules': catalogShot('naturesanswer-b326-rhodiola-root-60-standardized-veggie-capsules.jpg'),
+  // Rhodiola alcohol-free liquid. The dropper prints 3 mg rosavins and 1 mg salidrosides, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-rhodiola-root-alcohol-free-1-oz': catalogShot('naturesanswer-b326-rhodiola-root-alcohol-free-1-oz.jpg'),
+  // Reishi capsules. The bottle prints 500 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-reishi-mushroom-90-veggie-capsules': catalogShot('naturesanswer-b326-reishi-mushroom-90-veggie-capsules.jpg'),
+  // Red yeast rice capsules. The bottle prints 600 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-red-yeast-rice-90-veggie-capsules': catalogShot('naturesanswer-b326-red-yeast-rice-90-veggie-capsules.jpg'),
+  // Red raspberry capsules. The bottle prints 950 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-red-raspberry-leaves-90-veggie-capsules': catalogShot('naturesanswer-b326-red-raspberry-leaves-90-veggie-capsules.jpg'),
+  // Red clover capsules. The bottle prints 900 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-red-clover-tops-90-veggie-capsules': catalogShot('naturesanswer-b326-red-clover-tops-90-veggie-capsules.jpg'),
+  // Red clover alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-red-clover-tops-alcohol-free-1-oz': catalogShot('naturesanswer-b326-red-clover-tops-alcohol-free-1-oz.jpg'),
+  // Raspberry alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-raspberry-1oz': catalogShot('naturesanswer-b326-raspberry-1oz.jpg'),
+  // Pau d'arco alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-pau-darco': catalogShot('naturesanswer-b326-pau-darco.jpg'),
+  // Pau d'arco capsules. The bottle prints 1,000 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-pau-darco-inner-bark-90-veggie-capsules': catalogShot('naturesanswer-b326-pau-darco-inner-bark-90-veggie-capsules.jpg'),
+  // Passionflower capsules. The bottle prints 500 mg and 60 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-passionflower-capsules': catalogShot('naturesanswer-b326-passionflower-capsules.jpg'),
+  // Passionflower alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-passionflower-1oz': catalogShot('naturesanswer-b326-passionflower-1oz.jpg'),
+  // Olive leaf capsules. The bottle prints 187 mg and 60 vegetarian capsules.
+  'naturesanswer-b326-oleopein-olive-leaf-60-standardized-veggie-caps': catalogShot('naturesanswer-b326-oleopein-olive-leaf-60-standardized-veggie-caps.jpg'),
+  // Nettle alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-nettle-leaf-alcohol-free': catalogShot('naturesanswer-b326-nettle-leaf-alcohol-free.jpg'),
+  // Nettle capsules. The bottle prints 600 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-nettle-leaf-90-veggie-capsules': catalogShot('naturesanswer-b326-nettle-leaf-90-veggie-capsules.jpg'),
+  // Mullein alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the 4 oz and not the capsules.
+  'naturesanswer-b326-mullein-leaf-extract-alcohol-free': catalogShot('naturesanswer-b326-mullein-leaf-extract-alcohol-free.jpg'),
+  // Mullein capsules. The bottle prints 500 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-mullein-leaf-90-veggie-capsules': catalogShot('naturesanswer-b326-mullein-leaf-90-veggie-capsules.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
