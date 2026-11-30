@@ -334,7 +334,7 @@ export const BATCH39_TYLENOL_ADVIL_ALEVE_HOLES: RatingRecord[] = [
     productName: 'Aleve Liquid Gels',
     brand: 'Aleve',
     category: PAIN_FEVER,
-    barcode: '025866591967 025866591943 025866591936 025866591950',
+    barcode: '025866591967 025866591943 025866591936 025866591950 025866592988',
     formulaId: ID.aleveLiquidGels,
     audience: ADULT,
     minAge: 12,
