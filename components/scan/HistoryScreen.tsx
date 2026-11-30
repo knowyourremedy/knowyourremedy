@@ -11,6 +11,7 @@ import MemoryProductRow from './MemoryProductRow';
 
 const CANVAS = '#faf7f2';
 const CANT_GRADE = "We can't grade this one yet — too many unrecognized ingredients. We've saved the photos so the team can review.";
+const HISTORY_CANT_GRADE = "Can't grade";
 
 export default function HistoryScreen({
   viewed,
@@ -76,6 +77,7 @@ export default function HistoryScreen({
                 key={item.id}
                 item={item}
                 saved={savedScanIds.includes(item.id)}
+                shortCantGrade
                 onToggle={() => toggleSavedScanId(item.id)}
               />
             ))}
@@ -90,10 +92,12 @@ export function ScannedCard({
   item,
   saved,
   onToggle,
+  shortCantGrade = false,
 }: {
   item: PreviouslyScannedItem;
   saved: boolean;
   onToggle: () => void;
+  shortCantGrade?: boolean;
 }) {
   return (
     <article style={{
@@ -124,8 +128,14 @@ export function ScannedCard({
             {VERDICT_LABELS[item.verdict]}
           </div>
         ) : (
-          <p style={{ margin: '0.35rem 0 0', fontSize: '0.82rem', lineHeight: 1.4, color: '#1a2e27' }}>
-            {CANT_GRADE}
+          <p style={{
+            margin: '0.35rem 0 0',
+            fontSize: '0.82rem',
+            lineHeight: 1.4,
+            color: '#1a2e27',
+            whiteSpace: shortCantGrade ? 'nowrap' : 'normal',
+          }}>
+            {shortCantGrade ? HISTORY_CANT_GRADE : CANT_GRADE}
           </p>
         )}
       </div>
