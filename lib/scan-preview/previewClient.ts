@@ -19434,6 +19434,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b326-marine-based-cal-mag-liquid-500-250-16-oz': catalogShot('naturesanswer-b326-marine-based-cal-mag-liquid-500-250-16-oz.jpg'),
   // Marine based calcium magnesium capsules. The bottle prints 250/125 mg and 120 vegetarian capsules. Not the 16 oz liquid.
   'naturesanswer-b326-marine-based-cal-mag': catalogShot('naturesanswer-b326-marine-based-cal-mag.jpg'),
+  // Yohimbe alcohol-free liquid. The dropper prints 600 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-yohimbe-bark-1-alcohol-free-1-oz': catalogShot('naturesanswer-b326-yohimbe-bark-1-alcohol-free-1-oz.jpg'),
+  // Yarrow alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-yarrow-flowers-alcohol-free-1-oz': catalogShot('naturesanswer-b326-yarrow-flowers-alcohol-free-1-oz.jpg'),
+  // Wild yam capsules. The bottle prints 220 mg and 60 vegetarian capsules.
+  'naturesanswer-b326-wild-yam-root-standardized-60-veggie-caps': catalogShot('naturesanswer-b326-wild-yam-root-standardized-60-veggie-caps.jpg'),
+  // White willow with feverfew capsules. The bottle prints 500 mg and 60 vegetarian capsules. Not the willow-only bottle.
+  'naturesanswer-b326-white-willow-with-feverfew-60-standardized-veggie-capsu': catalogShot('naturesanswer-b326-white-willow-with-feverfew-60-standardized-veggie-capsu.jpg'),
+  // White willow capsules. The bottle prints 450 mg and 60 vegetarian capsules. Not the feverfew combo and not the liquid.
+  'naturesanswer-b326-white-willow-bark-60-standardized-capsules': catalogShot('naturesanswer-b326-white-willow-bark-60-standardized-capsules.jpg'),
+  // White willow alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-white-willow-bark-extract-alcohol-free-1-oz': catalogShot('naturesanswer-b326-white-willow-bark-extract-alcohol-free-1-oz.jpg'),
+  // Chasteberry vitex alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the 90-capsule bottle.
+  'naturesanswer-b326-vitex-berry-alcohol-free-1-oz': catalogShot('naturesanswer-b326-vitex-berry-alcohol-free-1-oz.jpg'),
+  // Vitex capsules. The bottle prints 40 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-vitex-agnus-castus-90-veggie-capsules': catalogShot('naturesanswer-b326-vitex-agnus-castus-90-veggie-capsules.jpg'),
+  // Valerian root capsules. The bottle prints 1,500 mg and 90 vegetarian capsules. Not the 180-count.
+  'naturesanswer-b326-valerian-capsules': catalogShot('naturesanswer-b326-valerian-capsules.jpg'),
+  // Turmeric-3 capsules. The bottle prints 12,800 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-turmeric-3-90-veggie-capsules': catalogShot('naturesanswer-b326-turmeric-3-90-veggie-capsules.jpg'),
+  // Suma alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-suma-root-extract-alcohol-free-1-oz': catalogShot('naturesanswer-b326-suma-root-extract-alcohol-free-1-oz.jpg'),
+  // St. John's wort alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-st-johns-wort-alcohol-free-1-oz': catalogShot('naturesanswer-b326-st-johns-wort-alcohol-free-1-oz.jpg'),
+  // Spirulina capsules. The bottle prints 800 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-spirulina-400-mg-90-veggie-capsules': catalogShot('naturesanswer-b326-spirulina-400-mg-90-veggie-capsules.jpg'),
+  // Slumber herbal blend alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-slumber-1-oz': catalogShot('naturesanswer-b326-slumber-1-oz.jpg'),
+  // Slippery elm capsules. The bottle prints 1,050 mg and 90 vegetarian capsules. Not the 2 oz liquid.
+  'naturesanswer-b326-slippery-elm-bark-90-veggie-capsules': catalogShot('naturesanswer-b326-slippery-elm-bark-90-veggie-capsules.jpg'),
+  // Skullcap alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-skullcap-herb-alcohol-free-1-oz': catalogShot('naturesanswer-b326-skullcap-herb-alcohol-free-1-oz.jpg'),
+  // Shiitake alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-shiitake-alcohol-free-1-oz': catalogShot('naturesanswer-b326-shiitake-alcohol-free-1-oz.jpg'),
+  // Senna capsules. The bottle prints 450 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-senna-leaf-90-veggie-capsules': catalogShot('naturesanswer-b326-senna-leaf-90-veggie-capsules.jpg'),
+  // Schisandra alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-schisandra-berry': catalogShot('naturesanswer-b326-schisandra-berry.jpg'),
+  // Sambucus Immune liquid. The bottle prints 12,000 mg and Net 4 fl oz. Not the 8 oz.
+  'naturesanswer-b326-sambucus-immune-support': catalogShot('naturesanswer-b326-sambucus-immune-support.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
