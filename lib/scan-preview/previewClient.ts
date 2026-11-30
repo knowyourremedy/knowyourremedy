@@ -19271,6 +19271,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'lifeseasons-b303-biotin-quick-melts-100': catalogShot('lifeseasons-b303-biotin-quick-melts-100.jpg'),
   // Methyl folate quick melts, lemon, 60. The bottle prints 1,760 mcg DFE, lemon flavored, and 60 quick melts. Not the D3 melts.
   'lifeseasons-b303-methyl-folate-quick-melts-60': catalogShot('lifeseasons-b303-methyl-folate-quick-melts-60.jpg'),
+  // Vitamins night run 2026-11-30 1:45 AM PT batch 1.
+  // Exact fronts. Sibling flavors, strengths, and counts do not share a file.
+  // Vitamin D3 quick melts, lemon, 100. The bottle prints 25 mcg (1,000 IU), lemon flavored, and 100 quick melts. Not the B12 or K2 bottle.
+  'lifeseasons-b303-vitamin-d3-quick-melts-100': catalogShot('lifeseasons-b303-vitamin-d3-quick-melts-100.jpg'),
+  // Methylcobalamin B12 quick melts, berry, 60. The bottle prints 10,000 mcg, berry flavored, and 60 quick melts. Not the K2 bottle.
+  'lifeseasons-b303-b12-quick-melts-60': catalogShot('lifeseasons-b303-b12-quick-melts-60.jpg'),
+  // MK-7 vitamin K2 quick melts, berry, 60. The bottle prints 100 mcg, berry flavored, and 60 quick melts. Not the B12 bottle.
+  'lifeseasons-b303-k2-quick-melts-60': catalogShot('lifeseasons-b303-k2-quick-melts-60.jpg'),
+  // Anxie-T gummies, 90. The bottle prints Stress Support and 90 gummies. Not the capsule bottle.
+  'lifeseasons-b303-anxie-t-gummies-90': catalogShot('lifeseasons-b303-anxie-t-gummies-90.jpg'),
+  // Pros-T softgels, 60. The bottle prints Prostate Support and 60 softgels.
+  'lifeseasons-b303-pros-t-60': catalogShot('lifeseasons-b303-pros-t-60.jpg'),
+  // Mood Magnesium stick packs, 10. The box prints Yuzu Citrus and 10 servings. Not the jar.
+  'pym-b303-mood-magnesium-sticks-10': catalogShot('pym-b303-mood-magnesium-sticks-10.jpg'),
+  // Creatine monohydrate, unflavored, 30 servings. The pouch prints Unflavored and 30 servings.
+  'bestie-b310-creatine-30': catalogShot('bestie-b310-creatine-30.jpg'),
+  // Mood Chews, citrus, 20. The tin prints Citrus and 20 pieces. Not the berry tin.
+  'pym-b315-mood-chews-citrus-20': catalogShot('pym-b315-mood-chews-citrus-20.jpg'),
+  // Creatine, unflavored, 5 sticks. The pouch prints Unflavored. Not the 100-serving tub.
+  'beam-b316-creatine-unflavored-5': catalogShot('beam-b316-creatine-unflavored-5.jpg'),
+  // Creatine, unflavored, 100 servings. The tub prints Unflavored and 100 servings. Not the 5-stick pouch or the 30-serving tub.
+  'beam-b316-creatine-unflavored-100': catalogShot('beam-b316-creatine-unflavored-100.jpg'),
+  // Collagen, unflavored, 5 sticks. The sticks print Unflavored Collagen. Not the 30-serving tub.
+  'beam-b316-collagen-unflavored-5': catalogShot('beam-b316-collagen-unflavored-5.jpg'),
+  // Kids chocolate superpowder, 5 sticks. The pouch prints Chocolate Flavor and 5 single-serving sticks. Not the 20-serving pouch.
+  'beam-b316-kids-chocolate-5': catalogShot('beam-b316-kids-chocolate-5.jpg'),
+  // Pre-workout travel sticks, 20. The pouch prints Blue Raspberry Flavored and 20 servings. Not the jar.
+  'beam-b318-preworkout-sticks-20': catalogShot('beam-b318-preworkout-sticks-20.jpg'),
+  // Glow, peach mango, 30 sticks. The pouch prints Peach Mango Flavored and 30 single-serving sticks. Not watermelon, raspberry, or blue raspberry.
+  'beam-b321-glow-peach-30': catalogShot('beam-b321-glow-peach-30.jpg'),
+  // Glow, watermelon, 30 sticks. The pouch prints Watermelon Flavored and 30 single-serving sticks. Not peach mango.
+  'beam-b322-glow-watermelon-30': catalogShot('beam-b322-glow-watermelon-30.jpg'),
+  // Glow, raspberry, 30 sticks. The pouch prints Raspberry Flavored and 30 single-serving sticks. Not blue raspberry.
+  'beam-b322-glow-raspberry-30': catalogShot('beam-b322-glow-raspberry-30.jpg'),
+  // Glow, blue raspberry, 30 sticks. The pouch prints Blue Raspberry Flavored and 30 single-serving sticks. Not raspberry.
+  'beam-b322-glow-blueraspberry-30': catalogShot('beam-b322-glow-blueraspberry-30.jpg'),
+  // Collagen, unflavored, 30 servings. The tub prints Unflavored and 30 servings. Not the 5-stick pack.
+  'beam-b322-collagen-unflavored-30': catalogShot('beam-b322-collagen-unflavored-30.jpg'),
+  // Greens, strawberry kiwi, 5 sticks. The pouch prints Strawberry Kiwi Flavor and 5 single-serving sticks. Not the 15-stick pouch.
+  'beam-b323-greens-strawberrykiwi-5': catalogShot('beam-b323-greens-strawberrykiwi-5.jpg'),
+  // Greens, strawberry kiwi, 15 sticks. The pouch prints Strawberry Kiwi Flavored and 15 single-serving sticks. Not the 5-stick pouch.
+  'beam-b323-greens-strawberrykiwi-15': catalogShot('beam-b323-greens-strawberrykiwi-15.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
