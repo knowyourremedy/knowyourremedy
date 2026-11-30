@@ -19554,6 +19554,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b326-gymnema-leaf-alcohol-free-1-oz': catalogShot('naturesanswer-b326-gymnema-leaf-alcohol-free-1-oz.jpg'),
   // Super Green Tea alcohol-free liquid. The dropper prints 100 mg and Net 2 fl oz. Not the 1 oz green tea.
   'naturesanswer-b326-super-green-tea-alcohol-free-2-oz': catalogShot('naturesanswer-b326-super-green-tea-alcohol-free-2-oz.jpg'),
+  // Green tea alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the Super Green Tea 2 oz.
+  'naturesanswer-b326-af-green-tea-1oz': catalogShot('naturesanswer-b326-af-green-tea-1oz.jpg'),
+  // Grape seed capsules. The bottle prints 150 mg and 60 vegetarian capsules.
+  'naturesanswer-b326-grape-seed-60-standardized-veggie-capsules': catalogShot('naturesanswer-b326-grape-seed-60-standardized-veggie-capsules.jpg'),
+  // Gotu kola capsules. The bottle prints 950 mg and 90 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-gotu-kola-herb-90-veggie-capsules': catalogShot('naturesanswer-b326-gotu-kola-herb-90-veggie-capsules.jpg'),
+  // Gotu kola alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-gotu-kola-herb-alcohol-free-1oz': catalogShot('naturesanswer-b326-gotu-kola-herb-alcohol-free-1oz.jpg'),
+  // Goldenseal alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-goldenseal-root-1oz-alcohol-free': catalogShot('naturesanswer-b326-goldenseal-root-1oz-alcohol-free.jpg'),
+  // Goldenseal capsules. The bottle prints 550 mg and 50 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-goldenseal-root-550-mg-50-veggie-capsules': catalogShot('naturesanswer-b326-goldenseal-root-550-mg-50-veggie-capsules.jpg'),
+  // White ginseng alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz. Not the American or Korean ginseng.
+  'naturesanswer-b326-white-ginseng-alcohol-free-1-oz': catalogShot('naturesanswer-b326-white-ginseng-alcohol-free-1-oz.jpg'),
+  // American ginseng alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the white ginseng.
+  'naturesanswer-b326-american-ginseng-alcohol-free-1-oz': catalogShot('naturesanswer-b326-american-ginseng-alcohol-free-1-oz.jpg'),
+  // Korean ginseng capsules. The bottle prints 500 mg and 50 vegetarian capsules. Not a liquid.
+  'naturesanswer-b326-korean-ginseng-root-500mg-50-veggie-capsules': catalogShot('naturesanswer-b326-korean-ginseng-root-500mg-50-veggie-capsules.jpg'),
+  // Ginkgo capsules. The bottle prints Standardized, 80 mg, and 60 vegetarian capsules. Not the liquid.
+  'naturesanswer-b326-ginkgo-leaf-60-standardized-veggie-capsules': catalogShot('naturesanswer-b326-ginkgo-leaf-60-standardized-veggie-capsules.jpg'),
+  // Ginkgo alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the 2 oz and not the capsules.
+  'naturesanswer-b326-ginkgo-biloba-alcohol-free': catalogShot('naturesanswer-b326-ginkgo-biloba-alcohol-free.jpg'),
+  // Licorice alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
+  'naturesanswer-b326-licorice-root-alcohol-free-1-oz': catalogShot('naturesanswer-b326-licorice-root-alcohol-free-1-oz.jpg'),
+  // Ginger root alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-ginger-root-alcohol-free-1-oz': catalogShot('naturesanswer-b326-ginger-root-alcohol-free-1-oz.jpg'),
+  // Fenugreek capsules. The bottle prints 600 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-fenugreek-seed-90-veggie-capsules': catalogShot('naturesanswer-b326-fenugreek-seed-90-veggie-capsules.jpg'),
+  // Female Complex capsules. The bottle prints 800 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-female-complex-90-veggie-capsules': catalogShot('naturesanswer-b326-female-complex-90-veggie-capsules.jpg'),
+  // Eyebright alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the 2 oz.
+  'naturesanswer-b326-eyebright-tincture': catalogShot('naturesanswer-b326-eyebright-tincture.jpg'),
+  // Eleuthero alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 2 fl oz.
+  'naturesanswer-b326-eleuthero-root-alcohol-free-2-oz': catalogShot('naturesanswer-b326-eleuthero-root-alcohol-free-2-oz.jpg'),
+  // Elecampane low-alcohol liquid. The dropper prints 2,000 mg, 12–15% organic alcohol, and Net 1 fl oz. Not the 2 oz.
+  'naturesanswer-b326-elecampane-extract': catalogShot('naturesanswer-b326-elecampane-extract.jpg'),
+  // Echinacea and goldenseal capsules. The bottle prints 900 mg and 60 vegetarian capsules. Not the 90-count.
+  'naturesanswer-b326-echinacea-and-goldenseal-root-capsules': catalogShot('naturesanswer-b326-echinacea-and-goldenseal-root-capsules.jpg'),
+  // Echinacea and astragalus capsules. The bottle prints 1,425 mg and 90 vegetarian capsules. Not the goldenseal combo.
+  'naturesanswer-b326-echinacea-with-astragalus': catalogShot('naturesanswer-b326-echinacea-with-astragalus.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
