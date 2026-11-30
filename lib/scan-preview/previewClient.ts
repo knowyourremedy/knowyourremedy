@@ -19187,6 +19187,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'lifeseasons-b301-adrenal-t-adrenal-support': catalogShot('lifeseasons-b301-adrenal-t-adrenal-support.jpg'),
   // Anxie-T Plus, 1-month bottle. The bottle prints Anxie-T Plus and 60 veg capsules. Not plain Anxie-T.
   'lifeseasons-b301-anxie-t-plus': catalogShot('lifeseasons-b301-anxie-t-plus.jpg'),
+  // Vitamins night run 2026-11-30 12:30 AM PT batch 1.
+  // Exact fronts. Sibling counts, strengths, and forms do not share a file.
+  // Anxie-T, 1-month bottle. The bottle prints Anxie-T and 60 veg capsules. Not Anxie-T Plus.
+  'lifeseasons-b301-anxie-t-stress-support': catalogShot('lifeseasons-b301-anxie-t-stress-support.jpg'),
+  // B/P Stabili-T, 1-month bottle. The bottle prints 120 veg capsules. Not a multipack.
+  'lifeseasons-b301-b-p-stabili-t-blood-pressure-support': catalogShot('lifeseasons-b301-b-p-stabili-t-blood-pressure-support.jpg'),
+  // Beau-T, 1-month bottle. The bottle prints Hair, Skin & Nails and 90 veg capsules.
+  'lifeseasons-b301-beau-t-hair-skin-and-nails': catalogShot('lifeseasons-b301-beau-t-hair-skin-and-nails.jpg'),
+  // Benfotiamine 300 mg, 1-month bottle. The bottle prints 60 veg capsules.
+  'lifeseasons-b301-benfotiamine': catalogShot('lifeseasons-b301-benfotiamine.jpg'),
+  // Blood Nourish-R, 1-month bottle. The bottle prints 60 veg capsules.
+  'lifeseasons-b301-blood-nourish-r-blood-building-support': catalogShot('lifeseasons-b301-blood-nourish-r-blood-building-support.jpg'),
+  // Circulari-T, 1-month bottle. The bottle prints 90 veg capsules.
+  'lifeseasons-b301-circulari-t-blood-circulation-support': catalogShot('lifeseasons-b301-circulari-t-blood-circulation-support.jpg'),
+  // Clari-T, 1-month bottle. The bottle prints 60 veg capsules.
+  'lifeseasons-b301-clari-t-cognitive-support': catalogShot('lifeseasons-b301-clari-t-cognitive-support.jpg'),
+  // Creatine Monohydrate powder, 1-month tub. The tub prints 5 g and 5.64 oz. Not a capsule bottle.
+  'lifeseasons-b301-creatine-monohydrate': catalogShot('lifeseasons-b301-creatine-monohydrate.jpg'),
+  // D-Mannose powder, 1-month canister. The canister prints 2,000 mg and 3.3 oz. Not a capsule bottle.
+  'lifeseasons-b301-d-mannose': catalogShot('lifeseasons-b301-d-mannose.jpg'),
+  // Energy, 1-month bottle. The bottle prints Vitality Support and 60 veg capsules.
+  'lifeseasons-b301-energy-vitality-support': catalogShot('lifeseasons-b301-energy-vitality-support.jpg'),
+  // Women's Fertili-T 2X powder, 1-month tub. The tub prints Fertili-T 2x, unflavored, and 2.3 oz. Not the capsule Fertili-T.
+  'lifeseasons-b301-fertili-t-2x': catalogShot('lifeseasons-b301-fertili-t-2x.jpg'),
+  // Focus-R, 1-month bottle. The bottle prints 60 veg capsules.
+  'lifeseasons-b301-focus-rconcentration-support': catalogShot('lifeseasons-b301-focus-rconcentration-support.jpg'),
+  // Glucose Stabili-T, 1-month bottle. The bottle prints 90 veg capsules. Not the extra-strength bottle.
+  'lifeseasons-b301-glucose-stabili-t-blood-sugar-support': catalogShot('lifeseasons-b301-glucose-stabili-t-blood-sugar-support.jpg'),
+  // Hormone Balance, 1-month bottle. The bottle prints 150 veg capsules.
+  'lifeseasons-b301-hormone-balance': catalogShot('lifeseasons-b301-hormone-balance.jpg'),
+  // Kidney Support, 1-month bottle. The bottle prints 120 veg capsules.
+  'lifeseasons-b301-kidney-support': catalogShot('lifeseasons-b301-kidney-support.jpg'),
+  // L-Ergothioneine 30 mg, 1-month bottle. The bottle prints 60 veg capsules.
+  'lifeseasons-b301-l-ergothioneine': catalogShot('lifeseasons-b301-l-ergothioneine.jpg'),
+  // Liposomal DIM with I-3-C, 200 mg, 1-month bottle. The bottle prints 60 veg capsules.
+  'lifeseasons-b301-liposomal-dim-with-i-3-c': catalogShot('lifeseasons-b301-liposomal-dim-with-i-3-c.jpg'),
+  // Magnesium Glycinate 350 mg, 1-month bottle. The bottle prints 120 veg capsules.
+  'lifeseasons-b301-magnesium-glycinate': catalogShot('lifeseasons-b301-magnesium-glycinate.jpg'),
+  // Masculini-T, 1-month bottle. The bottle prints 90 veg capsules.
+  'lifeseasons-b301-masculini-t-testosterone-support': catalogShot('lifeseasons-b301-masculini-t-testosterone-support.jpg'),
+  // Men's Multivitamin, high potency, 1-month bottle. The bottle prints 120 veg capsules.
+  'lifeseasons-b301-mens-multivitamin-high-potency': catalogShot('lifeseasons-b301-mens-multivitamin-high-potency.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
