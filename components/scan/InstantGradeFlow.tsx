@@ -177,6 +177,7 @@ export default function InstantGradeFlow({
             brand: read.brand,
             productName: read.productName,
             form: read.form,
+            actives: read.actives,
           });
           if (match) {
             rememberPreviouslyScanned({
