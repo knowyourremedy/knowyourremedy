@@ -10,7 +10,7 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { confidentCatalogMatch } from '@/lib/scan/catalogMatch';
-import { instantGradeFromLines, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence } from '@/lib/scan/instantGrade';
+import { instantGradeFromLines, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence } from '@/lib/scan/instantGrade';
 import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
 import {
   getSavedScansServerSnapshot,
@@ -158,6 +158,7 @@ export default function InstantGradeFlow({
   const [blocked, setBlocked] = useState<string[]>([]);
   const [readFailures, setReadFailures] = useState<string[]>([]);
   const [unknown, setUnknown] = useState<string[]>([]);
+  const [unsettled, setUnsettled] = useState<string[]>([]);
   const [identity, setIdentity] = useState<LabelIdentity | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -204,6 +205,7 @@ export default function InstantGradeFlow({
           else blockedLines = read.inactiveLines;
           setReadFailures(result.readFailures);
           setUnknown(result.unknown);
+          setUnsettled(result.unsettled);
         }
       }
     } catch (err) {
@@ -297,6 +299,7 @@ export default function InstantGradeFlow({
           blocked={blocked}
           readFailures={readFailures}
           unknown={unknown}
+          unsettled={unsettled}
           identity={identity}
           photos={photos}
           catalog={catalog}
@@ -315,30 +318,35 @@ export function ungradedCardText(blocked: string[] | undefined): string {
   if (!blocked || blocked.length === 0) return SAVED_PHOTOS_LINE;
   const result = instantGradeFromLines(blocked);
   if (result.readFailures.length > 0) return result.readFailures.map(readFailureSentence).join(' ');
-  if (result.unknown.length > 0) {
-    return `${result.unknown.map(unknownSentence).join(' ')} ${SAVED_PHOTOS_LINE}`;
-  }
-  return SAVED_PHOTOS_LINE;
+  const settled = result.unsettled.map(unsettledSentence).join(' ');
+  const missing = result.unknown.length > 0
+    ? `${result.unknown.map(unknownSentence).join(' ')} ${SAVED_PHOTOS_LINE}`
+    : '';
+  const text = [settled, missing].filter(Boolean).join(' ');
+  return text || SAVED_PHOTOS_LINE;
 }
 
 function UngradedCopy({
   blocked,
   readFailures,
   unknown,
+  unsettled,
   onRetake,
 }: {
   blocked: string[];
   readFailures?: string[];
   unknown?: string[];
+  unsettled?: string[];
   onRetake?: () => void;
 }) {
-  const computed = readFailures && unknown
+  const computed = readFailures && unknown && unsettled
     ? null
     : instantGradeFromLines(blocked);
   const failures = readFailures ?? computed?.readFailures ?? [];
   const unknowns = unknown ?? computed?.unknown ?? [];
+  const open = unsettled ?? computed?.unsettled ?? [];
   const retake = failures.length > 0;
-  if (!retake && unknowns.length === 0) {
+  if (!retake && unknowns.length === 0 && open.length === 0) {
     return <p style={cant}>{SAVED_PHOTOS_LINE}</p>;
   }
   return (
@@ -352,10 +360,17 @@ function UngradedCopy({
         >
           {readFailureSentence(token)}
         </button>
-      )) : unknowns.map((token) => (
-        <p key={token} style={cant}>{unknownSentence(token)}</p>
-      ))}
-      {retake ? null : <p style={cant}>{SAVED_PHOTOS_LINE}</p>}
+      )) : (
+        <>
+          {open.map((token) => (
+            <p key={token} style={cant}>{unsettledSentence(token)}</p>
+          ))}
+          {unknowns.map((token) => (
+            <p key={token} style={cant}>{unknownSentence(token)}</p>
+          ))}
+        </>
+      )}
+      {retake || unknowns.length === 0 ? null : <p style={cant}>{SAVED_PHOTOS_LINE}</p>}
     </>
   );
 }
@@ -366,6 +381,7 @@ export function InstantGradeResult({
   blocked,
   readFailures,
   unknown,
+  unsettled,
   identity,
   photos,
   catalog,
@@ -381,6 +397,7 @@ export function InstantGradeResult({
   blocked: string[];
   readFailures?: string[];
   unknown?: string[];
+  unsettled?: string[];
   identity: LabelIdentity | null;
   photos: Photos | null;
   catalog: RatingRecord[];
@@ -402,6 +419,7 @@ export function InstantGradeResult({
             blocked={blocked}
             readFailures={readFailures}
             unknown={unknown}
+            unsettled={unsettled}
             onRetake={onRetake}
           />
         )}

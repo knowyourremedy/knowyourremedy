@@ -1,10 +1,11 @@
 /**
  * Instant-grade rule for one scan. Does not write a catalog row.
  *
- * Locked tokens come from the catalog lock map (all rounds that landed
- * on a single tier), not only the October exact-set list.
- * A locked High token is Avoid even when other lines fail.
- * A read failure asks for a retake. A clean unknown blocks the grade.
+ * The latest lock wins. Lock files and METHODOLOGY §5 outrank an older
+ * source that grades the same token differently. A locked High token is
+ * Avoid even when other lines fail. A read failure asks for a retake.
+ * A token with no settled tier blocks the grade. A token with no lock
+ * and no catalog entry is not in the database.
  * "Not clean" is the existing Avoid label (verdict `avoid`).
  */
 
@@ -19,6 +20,7 @@ export type InstantGradeResult = {
   blocked: string[];
   readFailures: string[];
   unknown: string[];
+  unsettled: string[];
   retake: boolean;
 };
 
@@ -72,7 +74,7 @@ function closeLocks(key: string): string[] {
   for (const lock of LOCK_KEYS) {
     if (Math.abs(lock.length - key.length) > 2) continue;
     if (levenshtein(key, lock) <= 1) hits.push(lock);
-    if (hits.length > 2) return hits;
+    if (hits.length > 1) return hits;
   }
   return hits;
 }
@@ -101,13 +103,14 @@ function looksUnreadable(key: string, raw: string): boolean {
 type Classified =
   | { kind: 'locked'; flag: IngredientFlag }
   | { kind: 'read-failure'; text: string }
+  | { kind: 'unsettled'; text: string }
   | { kind: 'unknown'; text: string };
 
 function classify(raw: string, unclear: boolean): Classified {
   const key = normalizeIngredient(raw);
   if (!key || isFootnote(raw)) return { kind: 'unknown', text: '' };
   const exact = INSTANT_LOCKS[key];
-  if (INSTANT_UNMATCHED[key]) return { kind: 'unknown', text: raw.trim() };
+  if (INSTANT_UNMATCHED[key]) return { kind: 'unsettled', text: raw.trim() };
   if (exact && !unclear) {
     return {
       kind: 'locked',
@@ -125,9 +128,8 @@ function classify(raw: string, unclear: boolean): Classified {
     return { kind: 'read-failure', text: raw.trim() };
   }
   const close = closeLocks(key);
-  const closeTiers = [...new Set(close.map((lock) => INSTANT_LOCKS[lock]))];
-  if (close.length >= 1 && closeTiers.length === 1 && !unclear) {
-    const tier = closeTiers[0];
+  if (close.length === 1 && !unclear) {
+    const tier = INSTANT_LOCKS[close[0]];
     return {
       kind: 'locked',
       flag: {
@@ -175,24 +177,26 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
   const locked: IngredientFlag[] = [];
   const readFailures: string[] = [];
   const unknown: string[] = [];
+  const unsettled: string[] = [];
   for (const line of prepared) {
     const result = classify(line, false);
     if (result.kind === 'locked') locked.push(result.flag);
     else if (result.kind === 'read-failure') readFailures.push(result.text);
+    else if (result.kind === 'unsettled' && result.text) unsettled.push(result.text);
     else if (result.text) unknown.push(result.text);
   }
   for (const line of unclear) {
     if (typeof line === 'string' && line.trim()) readFailures.push(line.trim());
   }
-  const blocked = [...readFailures, ...unknown];
+  const blocked = [...readFailures, ...unsettled, ...unknown];
   if (locked.some((flag) => flag.riskLevel === 'high')) {
-    return { graded: true, verdict: 'avoid', blocked, readFailures, unknown, retake: false };
+    return { graded: true, verdict: 'avoid', blocked, readFailures, unknown, unsettled, retake: false };
   }
   if (readFailures.length > 0) {
-    return { graded: false, verdict: null, blocked, readFailures, unknown, retake: true };
+    return { graded: false, verdict: null, blocked, readFailures, unknown, unsettled, retake: true };
   }
-  if (unknown.length > 0 || locked.length === 0) {
-    return { graded: false, verdict: null, blocked, readFailures, unknown, retake: false };
+  if (unsettled.length > 0 || unknown.length > 0 || locked.length === 0) {
+    return { graded: false, verdict: null, blocked, readFailures, unknown, unsettled, retake: false };
   }
   return {
     graded: true,
@@ -200,6 +204,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
     blocked: [],
     readFailures: [],
     unknown: [],
+    unsettled: [],
     retake: false,
   };
 }
@@ -210,6 +215,10 @@ export function readFailureSentence(token: string): string {
 
 export function unknownSentence(token: string): string {
   return `This ingredient isn’t in our database yet: ${token}.`;
+}
+
+export function unsettledSentence(token: string): string {
+  return `This ingredient doesn’t have a settled grade yet: ${token}.`;
 }
 
 export const SAVED_PHOTOS_LINE = 'We’ve saved the photos so the team can review.';

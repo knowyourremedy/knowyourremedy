@@ -1670,6 +1670,13 @@ export function isVitaminAFromBetaCarotene(name: string): boolean {
 
 export function ingredientCountsTowardLimitedStack(ingredient: IngredientFlag): boolean {
   if (isVitaminAFromBetaCarotene(ingredient.name)) return false;
+  if (
+    /instant grade lock map/i.test(ingredient.source ?? '')
+    && ingredient.riskLevel === 'limited'
+    && !ingredient.stackCountExempt
+  ) {
+    return true;
+  }
   if (/founder lock t317u/i.test(ingredient.source ?? '')) {
     return ingredient.riskLevel === 'limited' && !ingredient.stackCountExempt;
   }
