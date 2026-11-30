@@ -1,18 +1,31 @@
 /**
  * Rebuild lib/scan/instantLockMap.ts.
  *
- * Lock files and METHODOLOGY §5 are the source. Each lock carries its t-number.
- * The highest t-number wins. An older source that grades the same token
- * differently is not a conflict. A token is unmatched only when the latest
- * round is tied, or every source is undated and the tiers disagree.
+ * Every lock-file grade format is read. The latest lock by commit date wins.
+ * Dates come from scripts/instant-lock-dates.json so the map rebuilds the
+ * same way without a git checkout. t160u–t171u still beat older §5 text.
+ * An active-only or single-form lock is not an inactive grade.
  * Catalog grades fill tokens those locks do not cover.
  */
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { exactLockedInactive } from '../lib/scan/exactLockedInactive';
 
 type Tier = 'cleared' | 'moderate' | 'limited' | 'high';
-type Hit = { tier: Tier; round: number | null; source: string };
+type Scope = 'inactive' | 'active' | 'form';
+type Hit = { tier: Tier; round: number | null; at: number; source: string; scope: Scope };
+
+const dateTable = JSON.parse(readFileSync('scripts/instant-lock-dates.json', 'utf8')) as Record<string, number>;
+
+function fileDate(file: string): number {
+  return dateTable[`lib/scan-preview/${file}`] ?? dateTable[file] ?? 0;
+}
+
+function roundDate(round: number | null): number {
+  if (round == null) return 0;
+  return fileDate(`t${round}uLocks.ts`) || fileDate(`t${round}eLocks.ts`) || fileDate('limitedStackEligibility.ts');
+}
 
 function norm(raw: string): string {
   return raw
@@ -28,13 +41,36 @@ function roundOf(text: string): number | null {
   return match ? Number(match[1]) : null;
 }
 
+const MONTHS: Record<string, number> = {
+  jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+  jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+};
+
+function calendarAt(text: string): number {
+  const match = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2}),\s+(\d{4})/i.exec(text);
+  if (!match) return 0;
+  return Date.UTC(Number(match[3]), MONTHS[match[1].slice(0, 3).toLowerCase()], Number(match[2]), 12) / 1000;
+}
+
 function add(bucket: Map<string, Hit[]>, key: string, hit: Hit) {
   if (!key || key.length < 3 || key.length > 80 || /^\d+$/.test(key) || key === 'unspecified') return;
   if (/^(additive|notes|locked|exact token|also appears|why high risk|why limited risk)$/.test(key)) return;
   const hits = bucket.get(key) ?? [];
-  if (hits.some((item) => item.source === hit.source && item.tier === hit.tier && item.round === hit.round)) return;
+  if (hits.some((item) => item.source === hit.source && item.tier === hit.tier && item.at === hit.at && item.scope === hit.scope)) return;
   hits.push(hit);
   bucket.set(key, hits);
+}
+
+function scopeOf(file: string, name: string, why = ''): Scope {
+  if (file === 't308uLocks.ts') return 'active';
+  const text = `${name} ${why}`;
+  if (/included as a source of|included for its hormone|is a hormone the body produces|supplement facts active stays ungraded|as a supplement facts active/i.test(text)) {
+    return 'active';
+  }
+  if (/only when the form is|gummy only|chewable only|fast-dissolve tablet only|leave-on cream only|topical only|\(gummy\)|\(chewable|\(softgel fill\)|\(topical\)/i.test(text)) {
+    return 'form';
+  }
+  return 'inactive';
 }
 
 function cleanToken(raw: string): string {
@@ -90,7 +126,9 @@ for (const file of readdirSync(lockDir)) {
     add(primary, norm(match[1] ?? match[2] ?? ''), {
       tier: match[3] as Tier,
       round: fileRound,
+      at: roundDate(fileRound) || fileDate(file),
       source: `lock:${file}`,
+      scope: scopeOf(file, match[1] ?? match[2] ?? ''),
     });
   }
   for (const match of text.matchAll(namedMap)) {
@@ -99,7 +137,9 @@ for (const file of readdirSync(lockDir)) {
       add(primary, norm(key[1] ?? key[2] ?? ''), {
         tier,
         round: fileRound,
+        at: roundDate(fileRound) || fileDate(file),
         source: `lock:${file}:${match[1]}`,
+        scope: scopeOf(file, key[1] ?? key[2] ?? ''),
       });
     }
   }
@@ -108,7 +148,9 @@ for (const file of readdirSync(lockDir)) {
       add(primary, norm(match[1] ?? match[2] ?? ''), {
         tier: match[3] as Tier,
         round: fileRound,
+        at: roundDate(fileRound) || fileDate(file),
         source: `lock:${file}`,
+        scope: scopeOf(file, match[1] ?? match[2] ?? ''),
       });
     }
   }
@@ -121,9 +163,67 @@ for (const file of readdirSync(lockDir)) {
         add(primary, norm(key[1] ?? key[2] ?? ''), {
           tier,
           round,
+          at: roundDate(round),
           source: `set:t${round}`,
+          scope: 'inactive',
         });
       }
+    }
+  }
+}
+
+const helperTier: Record<string, Tier> = {
+  cleared: 'cleared',
+  limited: 'limited',
+  moderate: 'moderate',
+  caution: 'moderate',
+  high: 'high',
+  avoid: 'high',
+};
+const recordGrade = /(?:^|[\n,{])\s*(?:'([^'\n]+)'|"([^"\n]+)")\s*:\s*\{[^{}]{0,500}?grade:\s*'(cleared|limited|moderate|high)'/g;
+const normGrade = /t240uNorm\(\s*'([^']+)'\s*\)\s*,\s*\{[^{}]{0,500}?grade:\s*'(cleared|limited|moderate|high)'/g;
+const helperGrade = /\[(?:'([^']+)'|"([^"]+)")\s*,\s*(cleared|limited|moderate|caution|high|avoid)\s*\(/g;
+const setGrade = /\.set\(\s*(?:'([^']+)'|"([^"]+)")\s*,\s*\{[^{}]{0,240}?grade:\s*'(cleared|limited|moderate|high)'/g;
+const loopGrade = /for\s*\(\s*const\s+\w+\s+of\s*\[([\s\S]*?)\]\s*\)\s*\{[\s\S]{0,220}?grade:\s*'(cleared|limited|moderate|high)'/g;
+
+for (const file of readdirSync(lockDir)) {
+  if (!/^t\d+.*\.ts$/.test(file) && file !== 'limitedStackEligibility.ts') continue;
+  const text = readFileSync(join(lockDir, file), 'utf8');
+  const fileRound = roundOf(file);
+  const at = roundDate(fileRound) || fileDate(file);
+  const take = (name: string, tier: Tier, source: string) => {
+    add(primary, norm(name), {
+      tier,
+      round: fileRound,
+      at,
+      source,
+      scope: scopeOf(file, name),
+    });
+  };
+  for (const match of text.matchAll(recordGrade)) take(match[1] ?? match[2] ?? '', match[3] as Tier, `lock:${file}:record`);
+  for (const match of text.matchAll(normGrade)) take(match[1], match[2] as Tier, `lock:${file}:norm`);
+  for (const match of text.matchAll(helperGrade)) take(match[1] ?? match[2] ?? '', helperTier[match[3]], `lock:${file}:helper`);
+  for (const match of text.matchAll(setGrade)) take(match[1] ?? match[2] ?? '', match[3] as Tier, `lock:${file}:set`);
+  for (const match of text.matchAll(loopGrade)) {
+    for (const name of match[1].matchAll(/'([^']+)'|"([^"]+)"/g)) {
+      take(name[1] ?? name[2] ?? '', match[2] as Tier, `lock:${file}:loop`);
+    }
+  }
+  if (file === 't225uLocks.ts' && /STRENGTH\.has[\s\S]{0,240}?grade:\s*'cleared'/.test(text)) {
+    const body = /const STRENGTH = new Set\(\[([\s\S]*?)\]\);/.exec(text);
+    for (const name of body?.[1].matchAll(/'([^']+)'|"([^"]+)"/g) ?? []) {
+      take(name[1] ?? name[2] ?? '', 'cleared', `lock:${file}:strength`);
+    }
+  }
+  if (file === 't308uLocks.ts') {
+    for (const name of text.matchAll(/\['([^']+)',\s*'/g)) {
+      add(primary, norm(name[1]), {
+        tier: 'cleared',
+        round: fileRound,
+        at,
+        source: `lock:${file}:active`,
+        scope: 'active',
+      });
     }
   }
 }
@@ -181,7 +281,13 @@ for (const chunk of section.split(/^### /m).slice(1)) {
     const round = roundOf(row[1]);
     const tokens = [...titleTokens(row[1]), ...aliasTokens(row[2], row[1])];
     for (const name of tokens) {
-      add(primary, norm(name), { tier: stated, round, source: `methodology${round ? `:t${round}` : ''}` });
+      add(primary, norm(name), {
+        tier: stated,
+        round,
+        at: roundDate(round) || calendarAt(`${row[1]} ${row[3] ?? ''}`) || dateTable['docs/METHODOLOGY.md'] || 0,
+        source: `methodology${round ? `:t${round}` : ''}`,
+        scope: scopeOf('METHODOLOGY.md', name, row[3] ?? ''),
+      });
     }
   }
   if (tier === 'cleared') {
@@ -189,7 +295,13 @@ for (const chunk of section.split(/^### /m).slice(1)) {
       if (row[1].includes('---') || row[1].trim() === 'Additive') continue;
       const stated = statedTier(row[1], row[2], 'cleared');
       for (const name of titleTokens(row[1])) {
-        add(primary, norm(name), { tier: stated, round: roundOf(row[1]), source: 'methodology:cleared-table' });
+        add(primary, norm(name), {
+          tier: stated,
+          round: roundOf(row[1]),
+          at: roundDate(roundOf(row[1])) || calendarAt(row[1]) || dateTable['docs/METHODOLOGY.md'] || 0,
+          source: 'methodology:cleared-table',
+          scope: scopeOf('METHODOLOGY.md', name, row[2]),
+        });
       }
     }
   }
@@ -214,34 +326,71 @@ for (const file of readdirSync('lib/rating-drafts').filter((name) => name.endsWi
 const bareShell = readFileSync('lib/scan-preview/t125uBareShell.ts', 'utf8');
 const bareBody = /const BARE_SHELL = new Set\(\[([\s\S]*?)\]\)/.exec(bareShell);
 for (const key of bareBody?.[1].matchAll(/'([^']+)'/g) ?? []) {
-  add(primary, norm(key[1]), { tier: 'cleared', round: 125, source: 'lock:t125uBareShell.ts' });
+  add(primary, norm(key[1]), {
+    tier: 'cleared',
+    round: 125,
+    at: fileDate('t125uBareShell.ts'),
+    source: 'lock:t125uBareShell.ts',
+    scope: 'inactive',
+  });
 }
 
 for (const name of catalogNames) {
   const hit = exactLockedInactive(name);
   if (!hit.matched || hit.flag.riskLevel === undefined) continue;
-  add(primary, norm(name), { tier: hit.flag.riskLevel, round: null, source: 'october' });
+  add(primary, norm(name), {
+    tier: hit.flag.riskLevel,
+    round: null,
+    at: fileDate('limitedStackEligibility.ts'),
+    source: 'october',
+    scope: 'inactive',
+  });
 }
 
-function winning(hits: Hit[]): { tier: Tier; hits: Hit[] } | { conflict: Hit[] } {
-  const dated = hits.filter((hit) => hit.round != null);
+function winning(hits: Hit[], field: 'at' | 'round'): { tier: Tier; hits: Hit[] } | { conflict: Hit[] } {
+  const dated = hits.filter((hit) => (field === 'at' ? hit.at > 0 : hit.round != null));
   const pool = dated.length > 0 ? dated : hits;
-  const max = dated.length > 0 ? Math.max(...dated.map((hit) => hit.round ?? 0)) : null;
-  const top = max == null ? pool : pool.filter((hit) => hit.round === max);
+  const max = dated.length > 0
+    ? Math.max(...dated.map((hit) => (field === 'at' ? hit.at : hit.round ?? 0)))
+    : null;
+  const top = max == null ? pool : pool.filter((hit) => (field === 'at' ? hit.at : hit.round) === max);
   const tiers = [...new Set(top.map((hit) => hit.tier))];
   if (tiers.length === 1) return { tier: tiers[0], hits: top };
   return { conflict: top };
 }
 
+const excluded: Array<{ token: string; scope: Scope; source: string }> = [];
+for (const [key, hits] of [...primary.entries()]) {
+  const inactive = hits.filter((hit) => hit.scope === 'inactive');
+  const dropped = hits.filter((hit) => hit.scope !== 'inactive');
+  for (const hit of dropped) {
+    if (!excluded.some((item) => item.token === key && item.source === hit.source)) {
+      excluded.push({ token: key, scope: hit.scope, source: hit.source });
+    }
+  }
+  if (inactive.length === 0) primary.delete(key);
+  else if (dropped.length > 0) primary.set(key, inactive);
+}
+
+const byRound = new Map<string, Tier | 'unmatched'>();
+for (const [key, hits] of primary) {
+  const result = winning(hits, 'round');
+  byRound.set(key, 'tier' in result ? result.tier : 'unmatched');
+}
+
 const locks = new Map<string, Tier>();
 const conflicts: Array<{ token: string; tiers: string[] }> = [];
+const dateChanges: Array<{ token: string; from: string; to: string }> = [];
 for (const [key, hits] of primary) {
-  const result = winning(hits);
+  const result = winning(hits, 'at');
+  const previous = byRound.get(key) ?? 'missing';
+  const next = 'tier' in result ? result.tier : 'unmatched';
+  if (previous !== next) dateChanges.push({ token: key, from: previous, to: next });
   if ('tier' in result) locks.set(key, result.tier);
   else {
     conflicts.push({
       token: key,
-      tiers: result.conflict.map((hit) => `${hit.source} ${hit.tier}${hit.round == null ? '' : ` t${hit.round}`}`),
+      tiers: result.conflict.map((hit) => `${hit.source} ${hit.tier} @${hit.at}`),
     });
   }
 }
@@ -297,6 +446,8 @@ const watch = [
   'alpha lipoic acid', 'ammonium hydroxide', 'lemon oil', 'menthol', 'natural lemon flavor',
   'natural peppermint flavor', 'silicon', 'xylitol', 'sucrose', 'natural flavor', 'natural flavors',
   'magnesium stearate', 'glycerin', 'polyethylene glycol',
+  'carbomer', 'sodium hydroxide', 'carmine color', 'polyvinylpyrrolidone', 'brown rice protein',
+  'beta carotene color', 'grain alcohol 10', 'grain alcohol 40 45', 'd limonene oil', 'magnesium oxide',
 ];
 const samples: Record<string, string> = {};
 for (const key of watch) {
@@ -304,6 +455,28 @@ for (const key of watch) {
   const result = locks.get(key) ?? (conflicts.some((item) => item.token === key) ? 'unmatched' : 'missing');
   samples[key] = `${result} :: ${hits.map((hit) => `${hit.source}:${hit.tier}${hit.round == null ? '' : `@${hit.round}`}`).join(' | ')}`;
 }
+let dateDrift: string[] = [];
+if (existsSync('.git')) {
+  const log = execSync(
+    'git log --reverse --diff-filter=A --pretty=format:\'COMMIT %at\' --name-only -- lib/scan-preview docs/METHODOLOGY.md',
+    { encoding: 'utf8' },
+  );
+  const fresh: Record<string, number> = {};
+  let current = 0;
+  for (const line of log.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    if (trimmed.startsWith('COMMIT ')) {
+      current = Number(trimmed.split(' ')[1]);
+      continue;
+    }
+    if (current && fresh[trimmed] == null) fresh[trimmed] = current;
+  }
+  dateDrift = Object.keys({ ...dateTable, ...fresh }).filter((key) => dateTable[key] !== fresh[key]).sort();
+}
+
+const activeExcluded = excluded.filter((item) => item.scope === 'active');
+const formExcluded = excluded.filter((item) => item.scope === 'form');
 console.log(JSON.stringify({
   locks: locks.size,
   lockConflicts: lockConflicts.length,
@@ -311,6 +484,10 @@ console.log(JSON.stringify({
   catalogOnly: catalogOnly.length,
   top300: top.filter((key) => locks.has(key)).length,
   caramelBefore,
+  dateChanges,
+  dateDrift,
+  activeExcluded: [...new Set(activeExcluded.map((item) => item.token))].sort(),
+  formExcluded: [...new Set(formExcluded.map((item) => item.token))].sort(),
   conflicts: lockConflicts,
   samples,
 }, null, 2));

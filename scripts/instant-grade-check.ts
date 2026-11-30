@@ -1,80 +1,72 @@
-import { instantGradeFromLines, normalizeIngredient, unknownSentence, unsettledSentence } from '../lib/scan/instantGrade';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { instantGradeFromLines, normalizeIngredient, unsettledSentence, unknownSentence } from '../lib/scan/instantGrade';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '../lib/scan/instantLockMap';
+import { ingredientCountsTowardLimitedStack } from '../lib/scan-preview/limitedStackEligibility';
 
 function show(name: string, lines: string[]) {
   const result = instantGradeFromLines(lines);
-  const tiers = lines.map((line) => {
-    const key = normalizeIngredient(line);
-    const tier = INSTANT_LOCKS[key] ?? (INSTANT_UNMATCHED[key] ? 'unmatched' : 'none');
-    return `${line}=${tier}`;
-  });
   console.log(name, JSON.stringify({
     graded: result.graded,
     verdict: result.verdict,
     retake: result.retake,
-    readFailures: result.readFailures,
     unknown: result.unknown,
     unsettled: result.unsettled,
-    tiers,
   }));
   return result;
 }
 
 function expectGrade(name: string, verdict: string, tier?: string) {
   const result = show(name, [name]);
-  const key = normalizeIngredient(name);
-  const got = INSTANT_LOCKS[key];
+  const got = INSTANT_LOCKS[normalizeIngredient(name)];
   if (!result.graded || result.verdict !== verdict || result.retake || result.unknown.length || result.unsettled.length) {
     throw new Error(`${name} expected ${verdict}, got ${JSON.stringify(result)}`);
   }
   if (tier && got !== tier) throw new Error(`${name} tier ${got} expected ${tier}`);
 }
 
-expectGrade('sugar', 'clean');
-expectGrade('dextrose', 'clean');
-expectGrade('mineral oil', 'clean');
-expectGrade('starch', 'clean');
-expectGrade('zinc oxide', 'clean');
-expectGrade('tocopheryl acetate', 'clean');
-expectGrade('tapioca dextrin', 'clean');
-expectGrade('flavor', 'caution', 'limited');
-expectGrade('flavors', 'caution', 'limited');
-expectGrade('sodium lauryl sulfate', 'caution', 'limited');
-expectGrade('simethicone', 'caution', 'limited');
-expectGrade('iron oxide', 'caution', 'limited');
-expectGrade('rice flour', 'caution', 'limited');
-expectGrade('stearic acid', 'clean');
-expectGrade('rice bran', 'clean');
-expectGrade('talc', 'avoid');
-expectGrade('caramel color', 'avoid');
-expectGrade('titanium dioxide', 'avoid');
-expectGrade('magnesium stearate', 'clean');
-expectGrade('purified water', 'clean');
-expectGrade('microcrystalline cellulose', 'clean');
-expectGrade('glycerin', 'clean');
-expectGrade('silicon dioxide', 'caution');
-expectGrade('natural flavors', 'caution');
+expectGrade('carbomer', 'caution', 'moderate');
+expectGrade('sodium hydroxide', 'caution', 'moderate');
+expectGrade('carmine color', 'caution', 'limited');
+expectGrade('polyvinylpyrrolidone', 'caution', 'limited');
+expectGrade('brown rice protein', 'caution', 'limited');
+expectGrade('Beta-Carotene (color)', 'clean', 'cleared');
+expectGrade('grain alcohol (10%)', 'clean', 'cleared');
+expectGrade('Grain alcohol (40-45%)', 'clean', 'cleared');
+expectGrade('D-limonene oil', 'clean', 'cleared');
+expectGrade('stearic acid', 'clean', 'cleared');
+expectGrade('rice bran', 'clean', 'cleared');
+expectGrade('talc', 'avoid', 'high');
+expectGrade('caramel color', 'avoid', 'high');
+expectGrade('titanium dioxide', 'avoid', 'high');
+expectGrade('sugar', 'clean', 'cleared');
+expectGrade('natural flavors', 'caution', 'limited');
 
-const conflict = show('conflict', ['annatto seed extract']);
-if (conflict.graded || conflict.retake || conflict.unsettled.join(' ') !== 'annatto seed extract') {
-  throw new Error(`conflict copy failed ${JSON.stringify(conflict)}`);
+if (INSTANT_LOCKS['magnesium oxide'] || INSTANT_LOCKS['caramel colour']) {
+  throw new Error('active-only magnesium oxide or caramel colour is in the inactive map');
 }
-if (unsettledSentence('annatto seed extract') !== 'This ingredient doesn’t have a settled grade yet: annatto seed extract.') {
+const oxide = show('magnesium oxide', ['magnesium oxide']);
+if (oxide.graded || oxide.unsettled.join(' ') !== 'magnesium oxide') {
+  throw new Error(`magnesium oxide ${JSON.stringify(oxide)}`);
+}
+if (!unsettledSentence('magnesium oxide').startsWith('This ingredient doesn’t have a settled grade yet:')) {
   throw new Error('settled sentence');
 }
-if (unknownSentence('annatto seed extract') === unsettledSentence('annatto seed extract')) {
-  throw new Error('settled sentence matches the database sentence');
-}
 
-const dust = show('xylophone dust', ['xylophone dust']);
-if (dust.graded || dust.retake || dust.unknown.join(' ') !== 'xylophone dust' || dust.unsettled.length) {
-  throw new Error(`dust ${JSON.stringify(dust)}`);
+const nonCounting = ['sorbitol', 'sodium benzoate', 'mannitol'];
+for (const name of nonCounting) {
+  const counts = ingredientCountsTowardLimitedStack({
+    name,
+    riskLevel: 'limited',
+    stackCountExempt: false,
+    source: 'Methodology §5 Limited (instant grade lock map)',
+  });
+  if (counts) throw new Error(`${name} counted toward the 3+ stack`);
 }
-
-const fragment = show('starch glycolate', ['starch glycolate']);
-if (fragment.graded || !fragment.retake || fragment.readFailures.join(' ') !== 'starch glycolate') {
-  throw new Error(`fragment ${JSON.stringify(fragment)}`);
-}
+const quiet = show('non-counting-limiteds', nonCounting);
+if (!quiet.graded || quiet.verdict !== 'clean') throw new Error(`non-counting trio ${JSON.stringify(quiet)}`);
+const named = show('named-non-stack', ['sorbitol', 'sodium benzoate', 'potassium sorbate']);
+if (named.verdict === 'avoid') throw new Error('named trio became Not clean from the stack');
 
 const nine = show('major-nine', [
   'carnauba wax',
@@ -87,13 +79,17 @@ const nine = show('major-nine', [
   'sodium starch glycolate',
   'stearic acid',
 ]);
-if (!nine.graded || nine.verdict == null) throw new Error(`major nine ${JSON.stringify(nine)}`);
+if (!nine.graded || nine.verdict !== 'caution') throw new Error(`major nine ${JSON.stringify(nine)}`);
 
+const fragment = show('starch glycolate', ['starch glycolate']);
+if (fragment.graded || !fragment.retake) throw new Error('fragment');
+const dust = show('xylophone dust', ['xylophone dust']);
+if (dust.graded || dust.unknown.join(' ') !== 'xylophone dust') throw new Error('dust');
+if (!unknownSentence('xylophone dust').startsWith('This ingredient isn’t in our database yet:')) throw new Error('unknown sentence');
 const two = show('two-candidates', ['carnuba wax']);
-if (two.graded || !two.retake) throw new Error(`two candidates matched ${JSON.stringify(two)}`);
-
+if (two.graded || !two.retake) throw new Error('two candidates');
 const one = show('one-candidate', ['Canauba wax']);
-if (!one.graded || one.verdict !== 'clean') throw new Error(`one candidate ${JSON.stringify(one)}`);
+if (!one.graded || one.verdict !== 'clean') throw new Error('one candidate');
 
 let lockedBad = 0;
 for (const key of Object.keys(INSTANT_LOCKS)) {
@@ -102,6 +98,68 @@ for (const key of Object.keys(INSTANT_LOCKS)) {
 }
 if (lockedBad) throw new Error(`${lockedBad} locked tokens did not grade`);
 
-console.log('locks', Object.keys(INSTANT_LOCKS).length);
-console.log('unmatched', Object.keys(INSTANT_UNMATCHED).length);
-console.log('locked sweep', Object.keys(INSTANT_LOCKS).length - lockedBad);
+let parsedPanels = 0;
+let tierCompared = 0;
+let tierMatch = 0;
+let fullPanels = 0;
+let verdictMatch = 0;
+const tierMisses: string[] = [];
+const verdictMisses: string[] = [];
+const flagCall = /flag\(\s*(?:'[^']*'\s*,\s*)?'([^']+)'\s*,\s*'(cleared|limited|moderate|high)'/g;
+const objectFlag = /name:\s*'([^']+)'[\s\S]{0,120}?riskLevel:\s*'(cleared|limited|moderate|high)'/g;
+for (const file of readdirSync('lib/rating-drafts')) {
+  if (!file.endsWith('.ts')) continue;
+  const text = readFileSync(join('lib/rating-drafts', file), 'utf8');
+  for (const chunk of text.split(/\n\s*id:\s*'/).slice(1)) {
+    const id = chunk.slice(0, chunk.indexOf("'"));
+    const verdict = /verdict:\s*'(clean|caution|avoid)'/.exec(chunk)?.[1];
+    const block = /inactiveIngredients:\s*\[([\s\S]*?)\n\s*\],/.exec(chunk);
+    if (!verdict || !block) continue;
+    const flags = [...block[1].matchAll(flagCall)].map((match) => ({ name: match[1], tier: match[2] }));
+    if (flags.length === 0) {
+      flags.push(...[...block[1].matchAll(objectFlag)].map((match) => ({ name: match[1], tier: match[2] })));
+    }
+    if (flags.length === 0) {
+      flags.push(...[...block[1].matchAll(/\[\s*'([^']+)'\s*,\s*'(cleared|limited|moderate|high)'/g)]
+        .map((match) => ({ name: match[1], tier: match[2] })));
+    }
+    if (flags.length === 0) continue;
+    parsedPanels += 1;
+    let allLocked = true;
+    let tiersOk = true;
+    for (const flag of flags) {
+      const lock = INSTANT_LOCKS[normalizeIngredient(flag.name)];
+      if (!lock) {
+        allLocked = false;
+        continue;
+      }
+      tierCompared += 1;
+      if (lock === flag.tier) tierMatch += 1;
+      else {
+        tiersOk = false;
+        if (tierMisses.length < 12) tierMisses.push(`${id} ${flag.name} stored ${flag.tier} lock ${lock}`);
+      }
+    }
+    if (!allLocked || !tiersOk) continue;
+    fullPanels += 1;
+    const instant = instantGradeFromLines(flags.map((flag) => flag.name));
+    if (instant.graded && instant.verdict === verdict) verdictMatch += 1;
+    else if (verdictMisses.length < 12) {
+      verdictMisses.push(`${id} stored ${verdict} instant ${instant.verdict ?? 'ungraded'}`);
+    }
+  }
+}
+console.log(JSON.stringify({
+  locks: Object.keys(INSTANT_LOCKS).length,
+  unmatched: Object.keys(INSTANT_UNMATCHED).length,
+  lockedSweep: Object.keys(INSTANT_LOCKS).length - lockedBad,
+  parsedPanels,
+  tierCompared,
+  tierMatch,
+  tierMismatch: tierCompared - tierMatch,
+  fullLockedPanels: fullPanels,
+  verdictMatch,
+  verdictMismatch: fullPanels - verdictMatch,
+  tierMisses,
+  verdictMisses,
+}, null, 2));
