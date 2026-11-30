@@ -1,7 +1,25 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BrowserMultiFormatReader } from '@zxing/browser';
+
+const GREEN = '#2d4a3e';
+
+function torchIsSupported(track: MediaStreamTrack): boolean {
+  const caps = track.getCapabilities?.() as (MediaTrackCapabilities & { torch?: boolean }) | undefined;
+  return caps?.torch === true;
+}
+
+async function applyTorch(track: MediaStreamTrack, on: boolean): Promise<boolean> {
+  const torch = { torch: on } as MediaTrackConstraintSet;
+  try {
+    await track.applyConstraints({ advanced: [torch] });
+    return true;
+  } catch (err) {
+    console.error('torch was not applied', err instanceof Error ? err.message : 'unknown');
+    return false;
+  }
+}
 
 async function preferContinuousFocus(stream: MediaStream) {
   const track = stream.getVideoTracks()[0];
@@ -22,11 +40,28 @@ export default function ScanCamera({
   onError: (message: string) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const trackRef = useRef<MediaStreamTrack | null>(null);
   const onCodeRef = useRef(onCode);
   const onErrorRef = useRef(onError);
   const [ready, setReady] = useState(false);
+  const [torchOn, setTorchOn] = useState(false);
+  const [torchAvailable, setTorchAvailable] = useState(false);
   onCodeRef.current = onCode;
   onErrorRef.current = onError;
+
+  function toggleTorch() {
+    const track = trackRef.current;
+    if (!track) return;
+    const next = !torchOn;
+    void applyTorch(track, next).then((ok) => {
+      if (!ok) {
+        setTorchAvailable(false);
+        setTorchOn(false);
+        return;
+      }
+      setTorchOn(next);
+    });
+  }
 
   useEffect(() => {
     const video = videoRef.current;
@@ -49,7 +84,12 @@ export default function ScanCamera({
     ).then((controls) => {
       stopCamera = () => controls.stop();
       const stream = video.srcObject;
-      if (stream instanceof MediaStream) void preferContinuousFocus(stream);
+      if (stream instanceof MediaStream) {
+        void preferContinuousFocus(stream);
+        const track = stream.getVideoTracks()[0] ?? null;
+        trackRef.current = track;
+        if (!stopped) setTorchAvailable(track ? torchIsSupported(track) : false);
+      }
       if (stopped) controls.stop();
     }).catch((err) => {
       if (stopped) return;
@@ -59,6 +99,7 @@ export default function ScanCamera({
 
     return () => {
       stopped = true;
+      trackRef.current = null;
       stopCamera?.();
     };
   }, []);
@@ -94,6 +135,36 @@ export default function ScanCamera({
           Loading…
         </div>
       )}
+      {torchAvailable ? (
+        <button
+          type="button"
+          aria-pressed={torchOn}
+          onClick={toggleTorch}
+          style={{ ...flashButton, ...(torchOn ? flashButtonOn : null) }}
+        >
+          Flash
+        </button>
+      ) : null}
     </>
   );
 }
+
+const flashButton: CSSProperties = {
+  position: 'absolute',
+  top: 12,
+  right: 12,
+  zIndex: 2,
+  background: 'rgba(0,0,0,0.45)',
+  color: '#fff',
+  border: '1px solid #fff',
+  borderRadius: 999,
+  padding: '0.35rem 0.75rem',
+  fontWeight: 700,
+  fontFamily: 'inherit',
+  cursor: 'pointer',
+};
+
+const flashButtonOn: CSSProperties = {
+  background: '#fff',
+  color: GREEN,
+};

@@ -71,17 +71,27 @@ export default function ScannerStage({
               {camera}
               <div style={{
                 position: 'absolute',
-                left: 0,
-                right: 0,
+                left: 12,
+                right: 108,
                 top: 12,
-                textAlign: 'center',
-                color: '#fff',
-                fontWeight: 700,
-                fontSize: '0.95rem',
-                textShadow: '0 1px 2px rgba(0,0,0,0.65)',
+                zIndex: 2,
+                display: 'flex',
+                justifyContent: 'center',
                 pointerEvents: 'none',
               }}>
-                Hover over the barcode.
+                <div style={{
+                  color: '#fff',
+                  fontWeight: 700,
+                  fontSize: '0.95rem',
+                  lineHeight: 1.25,
+                  textAlign: 'center',
+                  textShadow: '0 1px 2px rgba(0,0,0,0.65)',
+                  background: 'rgba(0,0,0,0.72)',
+                  borderRadius: 999,
+                  padding: '0.35rem 0.75rem',
+                }}>
+                  Hover over the barcode.
+                </div>
               </div>
               <img
                 src="/kyr-home-corners.png"
@@ -94,6 +104,7 @@ export default function ScannerStage({
                   height: '100%',
                   objectFit: 'fill',
                   pointerEvents: 'none',
+                  zIndex: 1,
                 }}
               />
             </>
@@ -145,44 +156,32 @@ export default function ScannerStage({
             Close
           </button>
         ) : (
-          <>
-            <div
-              onClick={onScan}
-              style={{
-                fontSize: '1.05rem',
-                fontWeight: 600,
-                color: GREEN,
-                cursor: 'pointer',
-              }}
-            >
-              Tap here to start scanning.
-            </div>
-            <button
-              type="button"
-              onClick={onScan}
-              aria-label="Tap here to start scanning."
-              style={{
-                marginTop: '0.65rem',
-                width: 102,
-                height: 102,
-                flexShrink: 0,
-                background: GREEN,
-                color: '#fff',
-                border: 'none',
-                borderRadius: '50%',
-                padding: 0,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 5v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                <path d="M6.5 12.5L12 18l5.5-5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </>
+          <button
+            type="button"
+            onClick={onScan}
+            aria-label="Tap to Scan"
+            style={{
+              width: 102,
+              height: 102,
+              flexShrink: 0,
+              background: GREEN,
+              color: '#fff',
+              border: 'none',
+              borderRadius: '50%',
+              padding: '0 0.5rem',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontFamily: 'inherit',
+              fontWeight: 700,
+              fontSize: '0.92rem',
+              lineHeight: 1.15,
+              textAlign: 'center',
+            }}
+          >
+            Tap to Scan
+          </button>
         )}
         {cameraError && mode !== 'camera' ? (
           <p style={{
