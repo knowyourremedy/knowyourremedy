@@ -21418,6 +21418,58 @@ function ageMatches(scanned: RatingRecord, alt: RatingRecord): boolean {
   return alt.minAge <= scanned.minAge;
 }
 
+/** Stored refs first, in stored order. Missing ids are pending, not dropped. */
+export function storedProductAlternatives(
+  scanned: RatingRecord,
+  find: (id: string) => RatingRecord | undefined | null,
+): { shown: MatchedCleanAlternative[]; pendingIds: string[] } {
+  const shown: MatchedCleanAlternative[] = [];
+  const pendingIds: string[] = [];
+  const seen = new Set<string>();
+  for (const ref of scanned.cleanAlternatives ?? []) {
+    const id = ref.productId;
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const alt = find(id);
+    if (alt === undefined) {
+      pendingIds.push(id);
+      continue;
+    }
+    if (!alt) continue;
+    shown.push({ record: alt, rankReason: ref.rankReason });
+  }
+  return { shown, pendingIds };
+}
+
+/** Same-category Clean, then Usable, in catalog order. Fallback only. */
+export function fallbackProductAlternatives(
+  scanned: RatingRecord,
+  catalog: RatingRecord[],
+  already: ReadonlySet<string>,
+  needed: number,
+): MatchedCleanAlternative[] {
+  if (needed <= 0) return [];
+  if (scanned.verdict !== 'avoid' && scanned.verdict !== 'caution') return [];
+  const category = scanned.category;
+  if (!category) return [];
+  const clean: RatingRecord[] = [];
+  const usable: RatingRecord[] = [];
+  for (const row of catalog) {
+    if (row.category !== category) continue;
+    if (row.id === scanned.id || already.has(row.id)) continue;
+    if (isParkedBrowseRecord(row)) continue;
+    if (!ageMatches(scanned, row)) continue;
+    if (row.verdict === 'clean') clean.push(row);
+    else if (row.verdict === 'caution') usable.push(row);
+  }
+  const out: MatchedCleanAlternative[] = [];
+  for (const row of [...clean, ...usable]) {
+    if (out.length >= needed) break;
+    out.push({ record: row, rankReason: '' });
+  }
+  return out;
+}
+
 export function matchCleanAlternativesFrom(
   scanned: RatingRecord,
   find: (id: string) => RatingRecord | undefined,
