@@ -41,6 +41,21 @@ expectGrade('caramel color', 'avoid', 'high');
 expectGrade('titanium dioxide', 'avoid', 'high');
 expectGrade('sugar', 'clean', 'cleared');
 expectGrade('natural flavors', 'caution', 'limited');
+expectGrade('flavor', 'clean', 'limited');
+expectGrade('flavors', 'clean', 'limited');
+expectGrade('cassava syrup', 'caution', 'limited');
+expectGrade('coconut glycerin', 'caution', 'limited');
+expectGrade('cassava starch', 'caution', 'limited');
+expectGrade('vegetable waxes', 'caution', 'limited');
+expectGrade('celtic sea salt', 'clean', 'cleared');
+expectGrade('vanilla powder', 'clean', 'cleared');
+expectGrade('lychee flavor', 'clean', 'cleared');
+expectGrade('residual alcohol from extraction', 'caution', 'limited');
+expectGrade('ethyl alcohol USP', 'clean', 'cleared');
+expectGrade('soy lecithin and/or sunflower lecithin', 'caution', 'moderate');
+if (INSTANT_LOCKS['creatine monohydrate'] || INSTANT_LOCKS['soybean oil'] || INSTANT_LOCKS['sunflower oil']) {
+  throw new Error('an active or single-form oil was added to inactive grading');
+}
 
 if (INSTANT_LOCKS['magnesium oxide'] || INSTANT_LOCKS['caramel colour']) {
   throw new Error('active-only magnesium oxide or caramel colour is in the inactive map');
