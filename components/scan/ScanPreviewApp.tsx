@@ -461,6 +461,7 @@ export default function ScanPreviewApp({
                 catalog={catalog.records}
                 findRecord={findRecord}
                 onOpenProduct={selectProduct}
+                onRemember={remember}
                 onBack={() => setProductOpen(false)}
                 saved={cabinetIds.includes(fullRecord.id)}
                 onToggleSaved={handleToggleSaved}

@@ -8,15 +8,17 @@ import {
   VERDICT_TYPE_COLORS,
 } from '@/lib/clean-picks/verdictLabels';
 import type { ActiveIngredient, ActiveSafetyFlag, ProductImage, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
+import { fetchRatingById } from '@/lib/ratings/supabaseRatings';
 import {
   ingredientWhy,
   PENDING_DAILYMED_REVIEW,
   loadPreviewCabinetIds,
-  matchCleanAlternativesFrom,
+  fallbackProductAlternatives,
   NO_CLEANER_MATCH_COPY,
   previewOverlayImage,
   rememberPreviewViewedId,
   restingTypeLine,
+  storedProductAlternatives,
   togglePreviewCabinetId,
   type IngredientWhy,
   type MatchedCleanAlternative,
@@ -35,6 +37,7 @@ type Props = {
   catalog: RatingRecord[];
   findRecord: (id: string) => RatingRecord | undefined;
   onOpenProduct?: (id: string) => void;
+  onRemember?: (record: RatingRecord) => void;
   onBack?: () => void;
   saved?: boolean;
   onToggleSaved?: (id: string) => boolean;
@@ -722,18 +725,78 @@ function InactiveIngredientsLabel() {
 
 function AlternativesBlock({
   record,
+  catalog,
   findRecord,
   onOpenProduct,
+  onRemember,
 }: {
   record: RatingRecord;
+  catalog: RatingRecord[];
   findRecord: (id: string) => RatingRecord | undefined;
   onOpenProduct?: (id: string) => void;
+  onRemember?: (record: RatingRecord) => void;
 }) {
   const [showAll, setShowAll] = useState(false);
-  const matches = useMemo(
-    () => matchCleanAlternativesFrom(record, findRecord),
-    [findRecord, record],
+  const [resolved, setResolved] = useState<ReadonlyMap<string, RatingRecord | null>>(() => new Map());
+  const storedKey = (record.cleanAlternatives ?? []).map((ref) => ref.productId).join('\n');
+
+  useEffect(() => {
+    let cancelled = false;
+    const ids = storedKey.split('\n').filter(Boolean);
+    for (const id of ids) {
+      if (findRecord(id)) continue;
+      fetchRatingById(id).then((result) => {
+        if (cancelled) return;
+        const row = result.ok ? result.record : null;
+        if (row) onRemember?.(row);
+        setResolved((current) => {
+          if (current.has(id)) return current;
+          const next = new Map(current);
+          next.set(id, row);
+          return next;
+        });
+      }).catch(() => {
+        if (cancelled) return;
+        setResolved((current) => {
+          if (current.has(id)) return current;
+          const next = new Map(current);
+          next.set(id, null);
+          return next;
+        });
+      });
+    }
+    return () => {
+      cancelled = true;
+    };
+    // Resolve each stored id once per product. findRecord is read at start.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [record.id, storedKey]);
+
+  const findStored = (id: string): RatingRecord | undefined | null => {
+    const known = findRecord(id);
+    if (known) return known;
+    if (!resolved.has(id)) return undefined;
+    return resolved.get(id) ?? null;
+  };
+
+  const stored = useMemo(
+    () => storedProductAlternatives(record, findStored),
+    // findStored closes over the latest findRecord and resolved map.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [findRecord, record, resolved],
   );
+  const matches = useMemo(() => {
+    if (stored.pendingIds.length > 0) return stored.shown;
+    const needed = stored.shown.length >= 5 ? 0 : 5 - stored.shown.length;
+    const already = new Set(stored.shown.map((item) => item.record.id));
+    return [
+      ...stored.shown,
+      ...fallbackProductAlternatives(record, catalog, already, needed),
+    ].slice(0, 5);
+  }, [catalog, record, stored]);
+  const waiting = stored.pendingIds.length > 0 && matches.length === 0;
+  if (waiting) return null;
+  if (record.verdict === 'clean' && matches.length === 0) return null;
   const count = matches.length;
   const header = count === 1 ? '1 clean alternative' : `${count} clean alternatives`;
 
@@ -808,6 +871,7 @@ export default function PostScanProductScreen({
   catalog,
   findRecord,
   onOpenProduct,
+  onRemember,
   onBack,
   saved: savedProp,
   onToggleSaved,
@@ -997,8 +1061,14 @@ export default function PostScanProductScreen({
             />
           ))}
 
-          {record.verdict !== 'clean' && (
-            <AlternativesBlock record={record} findRecord={findRecord} onOpenProduct={onOpenProduct} />
+          {(record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
+            <AlternativesBlock
+              record={record}
+              catalog={catalog}
+              findRecord={findRecord}
+              onOpenProduct={onOpenProduct}
+              onRemember={onRemember}
+            />
           )}
         </div>
       </div>
