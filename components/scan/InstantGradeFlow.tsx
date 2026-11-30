@@ -285,6 +285,7 @@ export default function InstantGradeFlow({
                     </div>
                   </button>
                 ))}
+                <p style={searchHint}>Or feel free to check the search page for more comparable options.</p>
               </div>
             ) : null}
           </div>
@@ -513,6 +514,13 @@ const comparableHeader: CSSProperties = {
   fontSize: '0.95rem',
   fontWeight: 700,
   lineHeight: 1.4,
+};
+
+const searchHint: CSSProperties = {
+  margin: '0.9rem 0 0',
+  color: '#1a2e27',
+  fontSize: '0.92rem',
+  lineHeight: 1.45,
 };
 
 const similarButton: CSSProperties = {
