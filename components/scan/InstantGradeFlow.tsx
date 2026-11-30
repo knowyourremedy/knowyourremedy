@@ -93,6 +93,22 @@ async function preferContinuousFocus(stream: MediaStream) {
   }
 }
 
+function torchIsSupported(track: MediaStreamTrack): boolean {
+  const caps = track.getCapabilities?.() as (MediaTrackCapabilities & { torch?: boolean }) | undefined;
+  return caps?.torch === true;
+}
+
+async function applyTorch(track: MediaStreamTrack, on: boolean): Promise<boolean> {
+  const torch = { torch: on } as MediaTrackConstraintSet;
+  try {
+    await track.applyConstraints({ advanced: [torch] });
+    return true;
+  } catch (err) {
+    console.error('torch was not applied', err instanceof Error ? err.message : 'unknown');
+    return false;
+  }
+}
+
 async function savePrivateInbox(photos: Photos, upc: string, verdict: Verdict | null, lines: string[] | null, headers: HeadersInit) {
   const body = new FormData();
   body.set('upc', upc);
@@ -111,10 +127,12 @@ export default function InstantGradeFlow({
   upc,
   catalog,
   onClose,
+  onOpenProduct,
 }: {
   upc: string;
   catalog: RatingRecord[];
   onClose: () => void;
+  onOpenProduct: (id: string) => void;
 }) {
   const [step, setStep] = useState<Step>('front');
   const [photos, setPhotos] = useState<Photos | null>(null);
@@ -123,6 +141,7 @@ export default function InstantGradeFlow({
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [capturedNote, setCapturedNote] = useState(false);
+  const [torchOn, setTorchOn] = useState(false);
   const savedJson = useSyncExternalStore(subscribeSavedScans, getSavedScansSnapshot, getSavedScansServerSnapshot);
   const saved = savedId != null && (JSON.parse(savedJson) as string[]).includes(savedId);
 
@@ -180,6 +199,8 @@ export default function InstantGradeFlow({
           capturedNote={capturedNote}
           direction={step === 'front' ? FRONT_DIRECTION : step === 'ingredients' ? INGREDIENTS_DIRECTION : FACTS_DIRECTION}
           allowSkip={step === 'facts'}
+          torchOn={torchOn}
+          onTorchChange={setTorchOn}
           onBack={onClose}
           onShot={(shot) => {
             setCapturedNote(true);
@@ -239,9 +260,15 @@ export default function InstantGradeFlow({
               </button>
             ) : null}
             {similar.length > 0 ? (
-              <div style={{ marginTop: '1rem' }}>
+              <div>
+                <p style={comparableHeader}>Here are some comparable options in our database.</p>
                 {similar.map((record) => (
-                  <div key={record.id} style={similarRow}>
+                  <button
+                    key={record.id}
+                    type="button"
+                    onClick={() => onOpenProduct(record.id)}
+                    style={similarButton}
+                  >
                     <div style={{ fontWeight: 700, color: '#1a2e27' }}>{record.productName}</div>
                     <div style={{ fontSize: '0.8rem', color: '#5a635e', marginTop: 2 }}>{record.brand}</div>
                     <div style={{
@@ -256,7 +283,7 @@ export default function InstantGradeFlow({
                     }}>
                       {VERDICT_LABELS[record.verdict]}
                     </div>
-                  </div>
+                  </button>
                 ))}
               </div>
             ) : null}
@@ -272,6 +299,8 @@ function CaptureStep({
   capturedNote,
   direction,
   allowSkip,
+  torchOn,
+  onTorchChange,
   onBack,
   onShot,
   onSkip,
@@ -280,12 +309,16 @@ function CaptureStep({
   capturedNote: boolean;
   direction: string;
   allowSkip: boolean;
+  torchOn: boolean;
+  onTorchChange: (on: boolean) => void;
   onBack: () => void;
   onShot: (dataUrl: string) => void;
   onSkip: () => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const trackRef = useRef<MediaStreamTrack | null>(null);
   const [ready, setReady] = useState(false);
+  const [torchAvailable, setTorchAvailable] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -303,7 +336,18 @@ function CaptureStep({
       }
       stream = next;
       video.srcObject = next;
+      const track = next.getVideoTracks()[0] ?? null;
+      trackRef.current = track;
+      const supported = track ? torchIsSupported(track) : false;
+      setTorchAvailable(supported);
       void preferContinuousFocus(next);
+      if (supported && torchOn && track) {
+        void applyTorch(track, true).then((ok) => {
+          if (cancelled || ok) return;
+          setTorchAvailable(false);
+          onTorchChange(false);
+        });
+      }
       void video.play().catch(() => undefined);
     }).catch((err) => {
       if (cancelled) return;
@@ -312,9 +356,26 @@ function CaptureStep({
     });
     return () => {
       cancelled = true;
+      trackRef.current = null;
       stream?.getTracks().forEach((track) => track.stop());
     };
+    // The stream is opened once per photo step. torchOn is the session choice at open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  function toggleTorch() {
+    const track = trackRef.current;
+    if (!track) return;
+    const next = !torchOn;
+    void applyTorch(track, next).then((ok) => {
+      if (!ok) {
+        setTorchAvailable(false);
+        onTorchChange(false);
+        return;
+      }
+      onTorchChange(next);
+    });
+  }
 
   function takePhoto() {
     const video = videoRef.current;
@@ -331,7 +392,6 @@ function CaptureStep({
 
   return (
     <div style={capture}>
-      <button type="button" onClick={onBack} style={textButton}>Back</button>
       <p style={stepStyle}>{stepLabel}</p>
       {capturedNote ? <p style={capturedStyle}>Photo captured.</p> : null}
       <p style={directionStyle}>{direction}</p>
@@ -347,6 +407,16 @@ function CaptureStep({
         {ready ? null : (
           <div style={cameraLoading}>Loading…</div>
         )}
+        {torchAvailable ? (
+          <button
+            type="button"
+            aria-pressed={torchOn}
+            onClick={toggleTorch}
+            style={{ ...flashButton, ...(torchOn ? flashButtonOn : null) }}
+          >
+            Flash
+          </button>
+        ) : null}
         <button type="button" disabled={!ready} onClick={takePhoto} style={shutter}>
           {PHOTO_PROMPT}
         </button>
@@ -356,6 +426,7 @@ function CaptureStep({
           Skip
         </button>
       ) : null}
+      <button type="button" onClick={onBack} style={backButton}>Back</button>
       {error ? <p style={cant}>{error}</p> : null}
     </div>
   );
@@ -436,10 +507,25 @@ const resultCard: CSSProperties = {
   boxShadow: '0 8px 20px rgba(45, 74, 62, 0.06)',
 };
 
-const similarRow: CSSProperties = {
+const comparableHeader: CSSProperties = {
+  margin: '1rem 0 0',
+  color: '#1a2e27',
+  fontSize: '0.95rem',
+  fontWeight: 700,
+  lineHeight: 1.4,
+};
+
+const similarButton: CSSProperties = {
+  display: 'block',
+  width: '100%',
   marginTop: 10,
-  paddingTop: 10,
+  padding: '0.75rem 0.1rem 0.15rem',
+  border: 'none',
   borderTop: '1px solid #eee8dc',
+  background: 'transparent',
+  textAlign: 'left',
+  fontFamily: 'inherit',
+  cursor: 'pointer',
 };
 
 const stepStyle: CSSProperties = {
@@ -493,6 +579,26 @@ const videoStyle: CSSProperties = {
   background: '#111',
 };
 
+const flashButton: CSSProperties = {
+  position: 'absolute',
+  top: 12,
+  right: 12,
+  zIndex: 2,
+  background: 'rgba(0,0,0,0.45)',
+  color: '#fff',
+  border: '1px solid #fff',
+  borderRadius: 999,
+  padding: '0.35rem 0.75rem',
+  fontWeight: 700,
+  fontFamily: 'inherit',
+  cursor: 'pointer',
+};
+
+const flashButtonOn: CSSProperties = {
+  background: '#fff',
+  color: GREEN,
+};
+
 const shutter: CSSProperties = {
   position: 'absolute',
   left: '50%',
@@ -528,6 +634,18 @@ const starButton: CSSProperties = {
   border: 'none',
   padding: 0,
   cursor: 'pointer',
+};
+
+const backButton: CSSProperties = {
+  marginTop: 12,
+  background: 'none',
+  border: 'none',
+  color: GREEN,
+  fontWeight: 700,
+  padding: 0,
+  fontFamily: 'inherit',
+  cursor: 'pointer',
+  alignSelf: 'flex-start',
 };
 
 const textButton: CSSProperties = {

@@ -494,6 +494,10 @@ export default function ScanPreviewApp({
                   upc={missCode}
                   catalog={catalog.records}
                   onClose={() => setInstantOpen(false)}
+                  onOpenProduct={(id) => {
+                    setInstantOpen(false);
+                    selectProduct(id);
+                  }}
                 />
               ) : missCode ? (
                 <ScanMissScreen

@@ -77,13 +77,13 @@ export function ScanMissScreen({
 }) {
   return (
     <div style={screen}>
-      <button type="button" onClick={onSearchByName} style={searchByName}>
-        <span>This product might already be in our catalog under a different barcode.</span>
-        <span style={{ textDecoration: 'underline', fontSize: '1.05rem' }}>Tap to search by name.</span>
+      <h1 style={missHeading}>Not in our database yet</h1>
+      <p style={optionsLine}>You have 2 options.</p>
+      <button type="button" onClick={onSearchByName} style={equalOption}>
+        Tap to search by name
       </button>
-      <button type="button" onClick={onInstantGrade} style={instantButton}>
-        <span>Not in our database yet</span>
-        <span>Tap for an instant grade</span>
+      <button type="button" onClick={onInstantGrade} style={equalOption}>
+        Tap for an instant grade
       </button>
       {isMaster ? <MasterExtras /> : null}
     </div>
@@ -138,8 +138,41 @@ const screen: CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'stretch',
-  justifyContent: 'center',
+  justifyContent: 'flex-start',
   boxSizing: 'border-box',
+};
+
+const missHeading: CSSProperties = {
+  margin: '0 0 0.4rem',
+  fontSize: '1.35rem',
+  fontWeight: 700,
+  color: BLACK,
+  lineHeight: 1.25,
+  fontFamily: 'var(--font-inter), sans-serif',
+};
+
+const optionsLine: CSSProperties = {
+  margin: '0 0 0.9rem',
+  fontSize: '1rem',
+  fontWeight: 600,
+  color: BLACK,
+  lineHeight: 1.4,
+};
+
+const equalOption: CSSProperties = {
+  width: '100%',
+  margin: '0 0 0.75rem',
+  padding: '0.95rem 1rem',
+  background: GREEN,
+  color: '#fff',
+  border: `2px solid ${GREEN}`,
+  borderRadius: 16,
+  fontWeight: 700,
+  fontSize: '1.05rem',
+  lineHeight: 1.35,
+  fontFamily: 'inherit',
+  textAlign: 'center',
+  cursor: 'pointer',
 };
 
 const headline: CSSProperties = {
@@ -164,44 +197,6 @@ const helper: CSSProperties = {
   fontSize: '0.84rem',
   color: GRAY,
   lineHeight: 1.45,
-};
-
-const searchByName: CSSProperties = {
-  width: '100%',
-  margin: '0 0 0.75rem',
-  padding: '0.9rem 1rem',
-  background: '#fff',
-  border: `2px solid ${GREEN}`,
-  borderRadius: 16,
-  color: GREEN,
-  fontWeight: 700,
-  fontSize: '0.95rem',
-  lineHeight: 1.45,
-  fontFamily: 'inherit',
-  textAlign: 'left',
-  cursor: 'pointer',
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 6,
-  boxShadow: '0 6px 16px rgba(45, 74, 62, 0.08)',
-};
-
-const instantButton: CSSProperties = {
-  width: '100%',
-  background: GREEN,
-  color: '#fff',
-  border: `1px solid ${GREEN}`,
-  borderRadius: 16,
-  padding: '0.75rem 0.9rem',
-  fontSize: '0.9rem',
-  fontWeight: 700,
-  fontFamily: 'inherit',
-  cursor: 'pointer',
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  gap: 2,
-  lineHeight: 1.3,
 };
 
 const primaryButton: CSSProperties = {
