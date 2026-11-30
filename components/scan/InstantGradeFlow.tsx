@@ -212,6 +212,10 @@ export default function InstantGradeFlow({
       front: next.front,
       ingredients: next.ingredients,
       facts: next.facts,
+      ...(graded ? {} : {
+        blocked: blockedLines,
+        ...(readIdentity ? { identity: readIdentity } : {}),
+      }),
     });
     if (headers) {
       try {
@@ -227,8 +231,6 @@ export default function InstantGradeFlow({
     setBusy(false);
     setStep('result');
   }
-
-  const similar = !verdict && identity ? similarCleanOrUsable(catalog, identity) : [];
 
   return (
     <div style={shell}>
@@ -283,65 +285,110 @@ export default function InstantGradeFlow({
         </div>
       ) : null}
       {step === 'result' ? (
-        <div style={scroll}>
-          <button type="button" onClick={onClose} style={textButton}>Back</button>
-          <div style={resultCard}>
-            <p style={upcLine}>{upc}</p>
-            {verdict ? <GradeBadge verdict={verdict} /> : (
-              <>
-                <p style={cant}>{CANT_GRADE}</p>
-                {blocked.length > 0 ? (
-                  <ul style={blockedList}>
-                    {blocked.map((line, index) => (
-                      <li key={`${index}-${line}`}>{line}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </>
-            )}
-            <p style={reviewLine}>{FOUND_LINE}</p>
-            {savedId ? (
-              <button
-                type="button"
-                aria-label={saved ? 'Remove from cabinet' : 'Save to cabinet'}
-                onClick={() => toggleSavedScanId(savedId)}
-                style={starButton}
-              >
-                <StarIcon filled={saved} />
-              </button>
-            ) : null}
-            {similar.length > 0 ? (
-              <div>
-                <p style={comparableHeader}>Here are some comparable options in our database.</p>
-                {similar.map((record) => (
-                  <button
-                    key={record.id}
-                    type="button"
-                    onClick={() => onOpenProduct(record.id)}
-                    style={similarButton}
-                  >
-                    <div style={{ fontWeight: 700, color: '#1a2e27' }}>{record.productName}</div>
-                    <div style={{ fontSize: '0.8rem', color: '#5a635e', marginTop: 2 }}>{record.brand}</div>
-                    <div style={{
-                      display: 'inline-block',
-                      marginTop: 6,
-                      color: VERDICT_TYPE_COLORS[record.verdict],
-                      background: VERDICT_COLORS[record.verdict],
-                      borderRadius: 999,
-                      padding: '0.15rem 0.55rem',
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
-                    }}>
-                      {VERDICT_LABELS[record.verdict]}
-                    </div>
-                  </button>
-                ))}
-                <p style={searchHint}>Or feel free to check the search page for more comparable options.</p>
-              </div>
-            ) : null}
-          </div>
-        </div>
+        <InstantGradeResult
+          upc={upc}
+          verdict={verdict}
+          blocked={blocked}
+          identity={identity}
+          photos={photos}
+          catalog={catalog}
+          saved={saved}
+          onToggleSaved={savedId ? () => toggleSavedScanId(savedId) : undefined}
+          onBack={onClose}
+          onOpenProduct={onOpenProduct}
+        />
       ) : null}
+    </div>
+  );
+}
+
+export function InstantGradeResult({
+  upc,
+  verdict,
+  blocked,
+  identity,
+  photos,
+  catalog,
+  saved,
+  onToggleSaved,
+  onBack,
+  onOpenProduct,
+  showPhotos = false,
+}: {
+  upc: string;
+  verdict: Verdict | null;
+  blocked: string[];
+  identity: LabelIdentity | null;
+  photos: Photos | null;
+  catalog: RatingRecord[];
+  saved: boolean;
+  onToggleSaved?: () => void;
+  onBack: () => void;
+  onOpenProduct: (id: string) => void;
+  showPhotos?: boolean;
+}) {
+  const similar = !verdict && identity ? similarCleanOrUsable(catalog, identity) : [];
+  return (
+    <div style={scroll}>
+      <button type="button" onClick={onBack} style={textButton}>Back</button>
+      <div style={resultCard}>
+        <p style={upcLine}>{upc}</p>
+        {verdict ? <GradeBadge verdict={verdict} /> : (
+          <>
+            <p style={cant}>{CANT_GRADE}</p>
+            {blocked.length > 0 ? (
+              <ul style={blockedList}>
+                {blocked.map((line, index) => (
+                  <li key={`${index}-${line}`}>{line}</li>
+                ))}
+              </ul>
+            ) : null}
+          </>
+        )}
+        <p style={reviewLine}>{FOUND_LINE}</p>
+        {onToggleSaved ? (
+          <button
+            type="button"
+            aria-label={saved ? 'Remove from cabinet' : 'Save to cabinet'}
+            onClick={onToggleSaved}
+            style={starButton}
+          >
+            <StarIcon filled={saved} />
+          </button>
+        ) : null}
+        {showPhotos && photos?.front ? <PhotoFrame src={photos.front} label="Front" /> : null}
+        {showPhotos && photos?.ingredients ? <PhotoFrame src={photos.ingredients} label="Other ingredients" /> : null}
+        {showPhotos && photos?.facts ? <PhotoFrame src={photos.facts} label="Supplement Facts" /> : null}
+        {similar.length > 0 ? (
+          <div>
+            <p style={comparableHeader}>Here are some comparable options in our database.</p>
+            {similar.map((record) => (
+              <button
+                key={record.id}
+                type="button"
+                onClick={() => onOpenProduct(record.id)}
+                style={similarButton}
+              >
+                <div style={{ fontWeight: 700, color: '#1a2e27' }}>{record.productName}</div>
+                <div style={{ fontSize: '0.8rem', color: '#5a635e', marginTop: 2 }}>{record.brand}</div>
+                <div style={{
+                  display: 'inline-block',
+                  marginTop: 6,
+                  color: VERDICT_TYPE_COLORS[record.verdict],
+                  background: VERDICT_COLORS[record.verdict],
+                  borderRadius: 999,
+                  padding: '0.15rem 0.55rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                }}>
+                  {VERDICT_LABELS[record.verdict]}
+                </div>
+              </button>
+            ))}
+            <p style={searchHint}>Or feel free to check the search page for more comparable options.</p>
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }
