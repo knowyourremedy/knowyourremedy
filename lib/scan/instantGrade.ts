@@ -11,7 +11,7 @@
 import type { IngredientFlag } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
-import { INSTANT_LOCKS } from '@/lib/scan/instantLockMap';
+import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
 
 export type InstantGradeResult = {
   graded: boolean;
@@ -33,18 +33,21 @@ export function normalizeIngredient(raw: string): string {
     .trim();
 }
 
+function withoutFootnote(line: string): string {
+  return line
+    .replace(/\s*[*†‡]*\s*may contain\b[\s\S]*$/i, '')
+    .replace(/^\s*contains one or more of the following\s*:?\s*/i, '')
+    .replace(/^[*†‡•§\s]+|[*†‡•§\s]+$/g, '')
+    .trim();
+}
+
 function isFootnote(line: string): boolean {
   const text = normalizeIngredient(line);
   if (!text) return true;
   if (/^may contain\b/.test(text)) return true;
-  if (/contains one or more of the following/.test(text)) return true;
+  if (/^contains one or more of the following$/.test(text)) return true;
   if (/^one or more of these ingredients$/.test(text)) return true;
   return false;
-}
-
-function splitFootnote(line: string): string[] {
-  const parts = line.split(/\s*(?:[*†‡]+\s*)?(?=may contain\b|contains one or more of the following\b)/i);
-  return parts.map((part) => part.replace(/^[*†‡•§\s]+|[*†‡•§\s]+$/g, '').trim()).filter(Boolean);
 }
 
 function levenshtein(left: string, right: string): number {
@@ -104,6 +107,7 @@ function classify(raw: string, unclear: boolean): Classified {
   const key = normalizeIngredient(raw);
   if (!key || isFootnote(raw)) return { kind: 'unknown', text: '' };
   const exact = INSTANT_LOCKS[key];
+  if (INSTANT_UNMATCHED[key]) return { kind: 'unknown', text: raw.trim() };
   if (exact && !unclear) {
     return {
       kind: 'locked',
@@ -121,8 +125,9 @@ function classify(raw: string, unclear: boolean): Classified {
     return { kind: 'read-failure', text: raw.trim() };
   }
   const close = closeLocks(key);
-  if (close.length === 1 && !unclear) {
-    const tier = INSTANT_LOCKS[close[0]];
+  const closeTiers = [...new Set(close.map((lock) => INSTANT_LOCKS[lock]))];
+  if (close.length >= 1 && closeTiers.length === 1 && !unclear) {
+    const tier = closeTiers[0];
     return {
       kind: 'locked',
       flag: {
@@ -138,12 +143,16 @@ function classify(raw: string, unclear: boolean): Classified {
 }
 
 function explodeList(line: string): string[] {
-  if (line.includes('(') || (line.match(/,/g) ?? []).length < 2) return [line];
+  if (line.includes('(') || !line.includes(',')) return [line];
   return line.split(',').map((part) => part.trim()).filter(Boolean);
 }
 
 function prepare(lines: string[]): string[] {
-  const split = lines.flatMap(explodeList).flatMap(splitFootnote).filter((line) => !isFootnote(line));
+  const split = lines
+    .map(withoutFootnote)
+    .flatMap(explodeList)
+    .map(withoutFootnote)
+    .filter((line) => !isFootnote(line));
   const joined: string[] = [];
   for (let index = 0; index < split.length; index += 1) {
     const current = split[index];
