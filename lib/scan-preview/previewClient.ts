@@ -2812,6 +2812,17 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // bioptimizers.com. Per-id only so other BiOptimizers rows stay letters.
   // Not a text tile. Not a letter.
   'bioptimizers-b291-zinc-breakthrough-30': brandMark('bioptimizers-mark.png'),
+  // Vitamins night run 2026-11-30 1:45 AM PT batch 2.
+  // Tried each SKU. The published Beam Biotic fronts print 15 single-serving
+  // sticks. Do not glue a 15-stick pouch onto a 30-serving row. The lemonade
+  // rows print Citrus on the pouch, not Lemonade. Official wordmark from
+  // shopbeam.com. Per-id only so other Beam rows stay letters.
+  'beam-b323-biotic-watermelon-30': brandMark('beam-mark.png'),
+  'beam-b323-biotic-lemonade-30': brandMark('beam-mark.png'),
+  'beam-b323-biotic-blueraspberry-30': brandMark('beam-mark.png'),
+  'beam-b324-biotic-apple-30': brandMark('beam-mark.png'),
+  'beam-b324-biotic-mb-30': brandMark('beam-mark.png'),
+  'beam-b325-biotic-lemonade-15': brandMark('beam-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -19313,6 +19324,36 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'beam-b323-greens-strawberrykiwi-5': catalogShot('beam-b323-greens-strawberrykiwi-5.jpg'),
   // Greens, strawberry kiwi, 15 sticks. The pouch prints Strawberry Kiwi Flavored and 15 single-serving sticks. Not the 5-stick pouch.
   'beam-b323-greens-strawberrykiwi-15': catalogShot('beam-b323-greens-strawberrykiwi-15.jpg'),
+  // Vitamins night run 2026-11-30 1:45 AM PT batch 2.
+  // Exact fronts. Sibling flavors and counts do not share a file.
+  // Greens, strawberry kiwi, 30 servings. The tub prints Strawberry Kiwi Flavored and 30 servings. Not the 5-stick or 15-stick pouch.
+  'beam-b323-greens-strawberrykiwi-30': catalogShot('beam-b323-greens-strawberrykiwi-30.jpg'),
+  // Creatine, unflavored, 30 servings. The tub prints Unflavored and 30 servings. Not the 5-stick pouch or the 100-serving tub.
+  'beam-b323-creatine-unflavored-30': catalogShot('beam-b323-creatine-unflavored-30.jpg'),
+  // Creatine, blue raspberry, 30 servings. The tub prints Blue Raspberry Flavored and 30 servings. Not unflavored, watermelon, or raspberry lemon.
+  'beam-b323-creatine-blueraspberry-30': catalogShot('beam-b323-creatine-blueraspberry-30.jpg'),
+  // Creatine, watermelon, 30 servings. The tub prints Watermelon Flavored and 30 servings. Not blue raspberry.
+  'beam-b323-creatine-watermelon-30': catalogShot('beam-b323-creatine-watermelon-30.jpg'),
+  // Creatine, raspberry lemon, 30 servings. The tub prints Raspberry Lemon Flavored and 30 servings. Not watermelon.
+  'beam-b323-creatine-raspberrylemon-30': catalogShot('beam-b323-creatine-raspberrylemon-30.jpg'),
+  // Pre-workout jar, blue raspberry, 20 servings. The jar prints Blue Raspberry Flavored and 20 servings. Not the travel-stick pouch.
+  'beam-b323-preworkout-jar-20': catalogShot('beam-b323-preworkout-jar-20.jpg'),
+  // Kids chocolate chip cookie, 5 sticks. The pouch prints Chocolate Chip Cookie Flavor and 5 single-serving sticks. Not the chocolate 5-stick pouch.
+  'beam-b323-kids-cookie-5': catalogShot('beam-b323-kids-cookie-5.jpg'),
+  // Kids chocolate, 20 servings. The pouch prints Chocolate Flavor and 20 servings. Not the 5-stick pouch or the cookie pouch.
+  'beam-b323-kids-chocolate-20': catalogShot('beam-b323-kids-chocolate-20.jpg'),
+  // Kids chocolate chip cookie, 20 servings. The pouch prints Chocolate Chip Cookie Flavor and 20 servings. Not the 5-stick cookie pouch.
+  'beam-b323-kids-cookie-20': catalogShot('beam-b323-kids-cookie-20.jpg'),
+  // Kids berry vanilla, 20 servings. The pouch prints Berry Vanilla and 20 servings. Not strawberry.
+  'beam-b323-kids-berryvanilla-20': catalogShot('beam-b323-kids-berryvanilla-20.jpg'),
+  // Biotic mixed berry, 15 sticks. The pouch prints Mixed Berry Flavored and 15 single-serving sticks. Not the 30-serving listing.
+  'beam-b324-biotic-mb-15': catalogShot('beam-b324-biotic-mb-15.jpg'),
+  // Biotic crisp apple, 15 sticks. The pouch prints Crisp Apple and 15 single-serving sticks. Not the 30-serving listing.
+  'beam-b325-biotic-crispapple-15': catalogShot('beam-b325-biotic-crispapple-15.jpg'),
+  // Kids strawberry milk, 20 servings. The pouch prints Strawberry Flavored and 20 servings. Not berry vanilla.
+  'beam-b325-kids-strawberrymilk-20': catalogShot('beam-b325-kids-strawberrymilk-20.jpg'),
+  // Astragalus root standardized veggie capsules. The bottle prints 500 mg, 60 vegetarian capsules. Not the alcohol-free liquid.
+  'naturesanswer-b326-astragalus-root': catalogShot('naturesanswer-b326-astragalus-root.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
