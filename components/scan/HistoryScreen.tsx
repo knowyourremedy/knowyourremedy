@@ -1,29 +1,117 @@
 'use client';
 
+import { useEffect, useMemo, useState } from 'react';
 import {
   VERDICT_COLORS,
   VERDICT_LABELS,
   VERDICT_TYPE_COLORS,
 } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
-import { toggleSavedScanId, type PreviouslyScannedItem } from '@/lib/scan-preview/previewClient';
+import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
+import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
+import { buildHistoryList, historyResult, type ResultFilter } from '@/lib/scan/historyList';
+import { toggleSavedScanId, type PreviouslyScannedItem, type ViewedEntry } from '@/lib/scan-preview/previewClient';
+import { InstantGradeResult } from './InstantGradeFlow';
 import MemoryProductRow from './MemoryProductRow';
 
 const CANVAS = '#faf7f2';
+const GREEN = '#2d4a3e';
 const CANT_GRADE = "We can't grade this one yet — too many unrecognized ingredients. We've saved the photos so the team can review.";
-const HISTORY_CANT_GRADE = "Can't grade";
+export const HISTORY_CANT_GRADE = "Can't grade";
+
+const FILTERS: { id: ResultFilter; label: string }[] = [
+  { id: 'clean', label: VERDICT_LABELS.clean },
+  { id: 'caution', label: VERDICT_LABELS.caution },
+  { id: 'avoid', label: VERDICT_LABELS.avoid },
+  { id: 'cant', label: HISTORY_CANT_GRADE },
+];
 
 export default function HistoryScreen({
   viewed,
+  findRecord,
   scanned,
+  catalog,
   savedScanIds,
   onOpenProduct,
 }: {
-  viewed: RatingRecord[];
+  viewed: ViewedEntry[];
+  findRecord: (id: string) => RatingRecord | undefined;
   scanned: PreviouslyScannedItem[];
+  catalog: RatingRecord[];
   savedScanIds: string[];
   onOpenProduct: (id: string) => void;
 }) {
+  const [filter, setFilter] = useState<ResultFilter | null>(null);
+  const [upgrades, setUpgrades] = useState<ReadonlyMap<string, RatingRecord | null>>(() => new Map());
+  const [openScan, setOpenScan] = useState<PreviouslyScannedItem | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const targets = scanned.filter((item) => item.verdict === null);
+    for (const item of targets) {
+      const candidates = barcodeCandidates(item.upc);
+      const finish = (record: RatingRecord | null) => {
+        if (cancelled) return;
+        setUpgrades((current) => {
+          if (current.get(item.id) === record) return current;
+          const next = new Map(current);
+          next.set(item.id, record);
+          return next;
+        });
+      };
+      const tryNext = (index: number) => {
+        const candidate = candidates[index];
+        if (!candidate) {
+          finish(null);
+          return;
+        }
+        fetchRatingByBarcode(candidate).then((result) => {
+          if (cancelled) return;
+          if (!result.ok || !result.record) {
+            if (!result.ok) finish(null);
+            else tryNext(index + 1);
+            return;
+          }
+          finish(result.record);
+        }).catch(() => finish(null));
+      };
+      tryNext(0);
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [scanned]);
+
+  const rows = useMemo(
+    () => buildHistoryList(viewed, scanned, findRecord, upgrades),
+    [findRecord, scanned, upgrades, viewed],
+  );
+  const visible = filter ? rows.filter((row) => historyResult(row) === filter) : rows;
+
+  if (openScan) {
+    return (
+      <div style={{ background: CANVAS, minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
+        <InstantGradeResult
+          upc={openScan.upc}
+          verdict={null}
+          blocked={openScan.blocked ?? []}
+          identity={openScan.identity ?? null}
+          photos={{
+            front: openScan.front,
+            ingredients: openScan.ingredients,
+            facts: openScan.facts,
+          }}
+          catalog={catalog}
+          saved={savedScanIds.includes(openScan.id)}
+          showPhotos
+          onToggleSaved={() => toggleSavedScanId(openScan.id)}
+          onBack={() => setOpenScan(null)}
+          onOpenProduct={onOpenProduct}
+        />
+      </div>
+    );
+  }
+
   return (
     <div style={{
       background: CANVAS,
@@ -31,59 +119,50 @@ export default function HistoryScreen({
       padding: '1.2rem 1.1rem 5.5rem',
       fontFamily: 'var(--font-inter), sans-serif',
     }}>
-      <h1 style={{
-        fontFamily: 'var(--font-playfair), Georgia, serif',
-        fontSize: '1.7rem',
-        fontWeight: 700,
-        color: '#1a2e27',
-        margin: '0 0 1rem',
-        letterSpacing: '-0.02em',
-      }}>
-        Previously viewed
-      </h1>
-      {viewed.length === 0 ? (
-        <div style={{
-          fontSize: '0.92rem',
-          color: '#5a635e',
-          marginTop: '0.65rem',
-        }}>
-          Nothing viewed yet.
-        </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: '0.7rem' }}>
-          {viewed.map((record) => (
-            <MemoryProductRow
-              key={record.id}
-              record={record}
-              onOpen={() => onOpenProduct(record.id)}
-            />
-          ))}
-        </div>
-      )}
-      {scanned.length > 0 ? (
-        <section style={{ marginTop: '1.6rem' }}>
-          <h2 style={{
-            fontFamily: 'var(--font-playfair), Georgia, serif',
-            fontSize: '1.35rem',
-            fontWeight: 700,
-            color: '#1a2e27',
-            margin: '0 0 0.8rem',
-          }}>
-            Previously scanned
-          </h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {scanned.map((item) => (
-              <ScannedCard
-                key={item.id}
-                item={item}
-                saved={savedScanIds.includes(item.id)}
-                shortCantGrade
-                onToggle={() => toggleSavedScanId(item.id)}
-              />
-            ))}
-          </div>
-        </section>
-      ) : null}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {FILTERS.map((chip) => {
+          const selected = filter === chip.id;
+          return (
+            <button
+              key={chip.id}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => setFilter(selected ? null : chip.id)}
+              style={{
+                background: selected ? GREEN : '#fff',
+                color: selected ? '#fff' : GREEN,
+                border: `1px solid ${GREEN}`,
+                borderRadius: 999,
+                padding: '0.35rem 0.7rem',
+                fontWeight: 700,
+                fontSize: '0.78rem',
+                fontFamily: 'inherit',
+                cursor: 'pointer',
+              }}
+            >
+              {chip.label}
+            </button>
+          );
+        })}
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: '0.9rem' }}>
+        {visible.map((row) => row.kind === 'product' ? (
+          <MemoryProductRow
+            key={`product-${row.record.id}`}
+            record={row.record}
+            onOpen={() => onOpenProduct(row.record.id)}
+          />
+        ) : (
+          <ScannedCard
+            key={row.item.id}
+            item={row.item}
+            saved={savedScanIds.includes(row.item.id)}
+            shortCantGrade
+            onOpen={row.item.verdict === null ? () => setOpenScan(row.item) : undefined}
+            onToggle={() => toggleSavedScanId(row.item.id)}
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -93,22 +172,28 @@ export function ScannedCard({
   saved,
   onToggle,
   shortCantGrade = false,
+  onOpen,
 }: {
   item: PreviouslyScannedItem;
   saved: boolean;
   onToggle: () => void;
   shortCantGrade?: boolean;
+  onOpen?: () => void;
 }) {
   return (
-    <article style={{
-      display: 'flex',
-      gap: 10,
-      alignItems: 'center',
-      background: '#fff',
-      border: '1px solid #e8e0d0',
-      borderRadius: 12,
-      padding: '0.7rem',
-    }}>
+    <article
+      onClick={onOpen}
+      style={{
+        display: 'flex',
+        gap: 10,
+        alignItems: 'center',
+        background: '#fff',
+        border: '1px solid #e8e0d0',
+        borderRadius: 12,
+        padding: '0.7rem',
+        cursor: onOpen ? 'pointer' : undefined,
+      }}
+    >
       {item.front ? (
         <img src={item.front} alt="" style={{ width: 54, height: 54, objectFit: 'cover', borderRadius: 8, background: '#111' }} />
       ) : null}
@@ -142,7 +227,10 @@ export function ScannedCard({
       <button
         type="button"
         aria-label={saved ? 'Remove from cabinet' : 'Save to cabinet'}
-        onClick={onToggle}
+        onClick={(event) => {
+          event.stopPropagation();
+          onToggle();
+        }}
         style={{
           flexShrink: 0,
           width: 36,

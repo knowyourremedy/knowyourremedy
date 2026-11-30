@@ -1,4 +1,5 @@
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import type { LabelIdentity } from '@/lib/scan/similarCatalog';
 import type { IngredientFlag, ProductImage, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import {
   contradictionHonestNote,
@@ -21228,20 +21229,50 @@ function emitViewedChange() {
   viewedListeners.forEach((listener) => listener());
 }
 
-export function loadPreviewViewedIds(): string[] {
+export type ViewedEntry = { id: string; at?: string };
+
+function readViewed(raw: unknown): ViewedEntry[] {
+  if (!Array.isArray(raw)) return [];
+  const out: ViewedEntry[] = [];
+  const seen = new Set<string>();
+  for (const item of raw) {
+    if (typeof item === 'string') {
+      if (!item || seen.has(item)) continue;
+      seen.add(item);
+      out.push({ id: item });
+      continue;
+    }
+    if (!item || typeof item !== 'object' || typeof (item as { id?: unknown }).id !== 'string') continue;
+    const id = (item as { id: string }).id;
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const at = (item as { at?: unknown }).at;
+    out.push({ id, at: typeof at === 'string' && at ? at : undefined });
+  }
+  return out;
+}
+
+function storedViewed(entries: ViewedEntry[]): Array<string | { id: string; at: string }> {
+  return entries.map((entry) => (entry.at ? { id: entry.id, at: entry.at } : entry.id));
+}
+
+export function loadPreviewViewed(): ViewedEntry[] {
   if (typeof window === 'undefined') return [];
   try {
     const raw = window.localStorage.getItem(PREVIEW_VIEWED_KEY);
     if (!raw) return [];
-    const parsed = JSON.parse(raw) as unknown;
-    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
+    return readViewed(JSON.parse(raw) as unknown);
   } catch {
     return [];
   }
 }
 
+export function loadPreviewViewedIds(): string[] {
+  return loadPreviewViewed().map((entry) => entry.id);
+}
+
 export function getPreviewViewedSnapshot(): string {
-  return JSON.stringify(loadPreviewViewedIds());
+  return JSON.stringify(loadPreviewViewed());
 }
 
 export function getPreviewViewedServerSnapshot(): string {
@@ -21261,11 +21292,13 @@ export function subscribePreviewViewed(listener: ViewedListener): () => void {
   };
 }
 
-export function rememberPreviewViewedId(id: string): string[] {
-  const next = [id, ...loadPreviewViewedIds().filter((existing) => existing !== id)]
-    .slice(0, PREVIEW_VIEWED_CAP);
+export function rememberPreviewViewedId(id: string): ViewedEntry[] {
+  const next = [
+    { id, at: new Date().toISOString() },
+    ...loadPreviewViewed().filter((entry) => entry.id !== id),
+  ].slice(0, PREVIEW_VIEWED_CAP);
   if (typeof window !== 'undefined') {
-    window.localStorage.setItem(PREVIEW_VIEWED_KEY, JSON.stringify(next));
+    window.localStorage.setItem(PREVIEW_VIEWED_KEY, JSON.stringify(storedViewed(next)));
   }
   emitViewedChange();
   return next;
@@ -21283,6 +21316,8 @@ export type PreviouslyScannedItem = {
   front: string;
   ingredients: string;
   facts: string | null;
+  blocked?: string[];
+  identity?: LabelIdentity;
 };
 
 type ScannedListener = () => void;
@@ -21292,16 +21327,45 @@ function emitScannedChange() {
   scannedListeners.forEach((listener) => listener());
 }
 
-function isScannedItem(value: unknown): value is PreviouslyScannedItem {
-  if (!value || typeof value !== 'object') return false;
-  const item = value as PreviouslyScannedItem;
-  return typeof item.id === 'string'
-    && typeof item.upc === 'string'
-    && typeof item.at === 'string'
-    && (item.verdict === null || item.verdict === 'clean' || item.verdict === 'caution' || item.verdict === 'avoid')
-    && typeof item.front === 'string'
-    && typeof item.ingredients === 'string'
-    && (item.facts === null || typeof item.facts === 'string');
+function readBlocked(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const lines = value.filter((line): line is string => typeof line === 'string');
+  return lines.length > 0 ? lines : undefined;
+}
+
+function readIdentity(value: unknown): LabelIdentity | undefined {
+  if (!value || typeof value !== 'object') return undefined;
+  const item = value as Partial<LabelIdentity>;
+  if (typeof item.productName !== 'string' || typeof item.category !== 'string' || !Array.isArray(item.actives)) {
+    return undefined;
+  }
+  if (!item.actives.every((active) => typeof active === 'string')) return undefined;
+  return { productName: item.productName, category: item.category, actives: item.actives };
+}
+
+function readScannedItem(value: unknown): PreviouslyScannedItem | null {
+  if (!value || typeof value !== 'object') return null;
+  const item = value as Partial<PreviouslyScannedItem>;
+  if (typeof item.id !== 'string' || typeof item.upc !== 'string' || typeof item.at !== 'string') return null;
+  if (item.verdict !== null && item.verdict !== 'clean' && item.verdict !== 'caution' && item.verdict !== 'avoid') {
+    return null;
+  }
+  if (typeof item.front !== 'string' || typeof item.ingredients !== 'string') return null;
+  if (item.facts !== null && typeof item.facts !== 'string') return null;
+  const next: PreviouslyScannedItem = {
+    id: item.id,
+    upc: item.upc,
+    at: item.at,
+    verdict: item.verdict,
+    front: item.front,
+    ingredients: item.ingredients,
+    facts: item.facts,
+  };
+  const blocked = readBlocked(item.blocked);
+  const identity = readIdentity(item.identity);
+  if (blocked) next.blocked = blocked;
+  if (identity) next.identity = identity;
+  return next;
 }
 
 export function loadPreviouslyScanned(): PreviouslyScannedItem[] {
@@ -21310,7 +21374,11 @@ export function loadPreviouslyScanned(): PreviouslyScannedItem[] {
     const raw = window.localStorage.getItem(PREVIOUSLY_SCANNED_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
-    return Array.isArray(parsed) ? parsed.filter(isScannedItem) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.flatMap((item) => {
+      const scanned = readScannedItem(item);
+      return scanned ? [scanned] : [];
+    });
   } catch {
     return [];
   }

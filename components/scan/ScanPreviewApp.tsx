@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import type { RatingRecord } from '@/lib/ratingRecord';
+import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import { fetchRatingByBarcode, fetchRatingById } from '@/lib/ratings/supabaseRatings';
 import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import { isParkedBrowseRecord } from '@/lib/scan-preview/parkedBrowseIds';
@@ -12,6 +13,7 @@ import {
   getPreviewViewedServerSnapshot,
   getPreviewViewedSnapshot,
   getPreviouslyScannedServerSnapshot,
+  type ViewedEntry,
   getPreviouslyScannedSnapshot,
   getSavedScansServerSnapshot,
   getSavedScansSnapshot,
@@ -158,7 +160,7 @@ export default function ScanPreviewApp({
     getPreviewViewedServerSnapshot,
   );
   const cabinetIds = useMemo(() => JSON.parse(cabinetJson) as string[], [cabinetJson]);
-  const viewedIds = useMemo(() => JSON.parse(viewedJson) as string[], [viewedJson]);
+  const viewedEntries = useMemo(() => JSON.parse(viewedJson) as ViewedEntry[], [viewedJson]);
   const scannedJson = useSyncExternalStore(
     subscribePreviouslyScanned,
     getPreviouslyScannedSnapshot,
@@ -199,11 +201,6 @@ export default function ScanPreviewApp({
     () => recordsForIds(cabinetIds, (id) => extra.get(id) ?? catalog.byId.get(id)),
     [cabinetIds, catalog.byId, extra],
   );
-  const viewedRecords = useMemo(
-    () => recordsForIds(viewedIds, (id) => extra.get(id) ?? catalog.byId.get(id)),
-    [catalog.byId, extra, viewedIds],
-  );
-
   useEffect(() => {
     if (!initialId) return;
     let cancelled = false;
@@ -255,14 +252,6 @@ export default function ScanPreviewApp({
     setInstantOpen(false);
     setLookupBusy(false);
     setTab('home');
-  }
-
-  function barcodeCandidates(code: string): string[] {
-    const digits = code.replace(/\D/g, '');
-    const candidates = [digits];
-    if (digits.length === 13 && digits.startsWith('0')) candidates.push(digits.slice(1));
-    if (digits.length === 12) candidates.push(`0${digits}`);
-    return candidates.filter((candidate, index) => /^\d{8,14}$/.test(candidate) && candidates.indexOf(candidate) === index);
   }
 
   function lookupBarcode(code: string) {
@@ -528,8 +517,10 @@ export default function ScanPreviewApp({
               )
             ) : tab === 'history' ? (
               <HistoryScreen
-                viewed={viewedRecords}
+                viewed={viewedEntries}
+                findRecord={(id) => extra.get(id) ?? catalog.byId.get(id)}
                 scanned={scanned}
+                catalog={catalog.records}
                 savedScanIds={savedScanIds}
                 onOpenProduct={selectProduct}
               />
