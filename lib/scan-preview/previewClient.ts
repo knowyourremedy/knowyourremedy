@@ -19229,6 +19229,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'lifeseasons-b301-masculini-t-testosterone-support': catalogShot('lifeseasons-b301-masculini-t-testosterone-support.jpg'),
   // Men's Multivitamin, high potency, 1-month bottle. The bottle prints 120 veg capsules.
   'lifeseasons-b301-mens-multivitamin-high-potency': catalogShot('lifeseasons-b301-mens-multivitamin-high-potency.jpg'),
+  // Vitamins night run 2026-11-30 12:30 AM PT batch 2.
+  // Exact fronts. Sibling flavors and strengths do not share a file.
+  // Metabolism, 1-month bottle. The bottle prints Weight Management and 70 veg capsules.
+  'lifeseasons-b301-metabolism-weight-management': catalogShot('lifeseasons-b301-metabolism-weight-management.jpg'),
+  // Mood Stabili-T, 1-month bottle. The bottle prints Emotional Support and 60 veg capsules.
+  'lifeseasons-b301-mood-stabili-t-emotional-support': catalogShot('lifeseasons-b301-mood-stabili-t-emotional-support.jpg'),
+  // Nitro-T, 1-month bottle. The bottle prints Male Performance and 90 veg capsules.
+  'lifeseasons-b301-nitro-t-mens-performance-support': catalogShot('lifeseasons-b301-nitro-t-mens-performance-support.jpg'),
+  // Pausitivi-T, 1-month bottle. The bottle prints Menopause Support and 60 veg capsules.
+  'lifeseasons-b301-pausitivi-t-menopause-support': catalogShot('lifeseasons-b301-pausitivi-t-menopause-support.jpg'),
+  // PreMense-T, 1-month bottle. The bottle prints PMS Support and 60 veg capsules.
+  'lifeseasons-b301-premense-t-pms-support': catalogShot('lifeseasons-b301-premense-t-pms-support.jpg'),
+  // Puri-T, 1-month bottle. The bottle prints Liver Support and 60 veg capsules.
+  'lifeseasons-b301-puri-t-liver-support': catalogShot('lifeseasons-b301-puri-t-liver-support.jpg'),
+  // Stem Boost-R, 1-month bottle. The bottle prints 120 veg capsules.
+  'lifeseasons-b301-stem-boost-r-stem-cell-support': catalogShot('lifeseasons-b301-stem-boost-r-stem-cell-support.jpg'),
+  // Thyro-T, 1-month bottle. The bottle prints Thyroid Support and 60 veg capsules.
+  'lifeseasons-b301-thyro-t-thyroid-support': catalogShot('lifeseasons-b301-thyro-t-thyroid-support.jpg'),
+  // Urinari-X, regular strength, 1-month bottle. The bottle prints 90 veg capsules. Not the extra-strength bottle.
+  'lifeseasons-b301-urinari-x-urinary-tract-support': catalogShot('lifeseasons-b301-urinari-x-urinary-tract-support.jpg'),
+  // Visibili-T, regular strength, 1-month bottle. The bottle prints Eye Health Complex and 60 veg capsules. Not the extra-strength bottle.
+  'lifeseasons-b301-visibili-t-eye-health-complex': catalogShot('lifeseasons-b301-visibili-t-eye-health-complex.jpg'),
+  // Women's Fertili-T capsules, 1-month bottle. The bottle prints 180 veg capsules. Not the 2X powder tub.
+  'lifeseasons-b301-womens-fertili-t': catalogShot('lifeseasons-b301-womens-fertili-t.jpg'),
+  // Women's Vitali-T, 1-month bottle. The bottle prints Libido & Mood Support and 70 veg capsules.
+  'lifeseasons-b301-womens-vitali-t-libido-mood-support': catalogShot('lifeseasons-b301-womens-vitali-t-libido-mood-support.jpg'),
+  // Fizz C lemon lime, 30 stick packs. The box prints Lemon Lime and 30 stick packs. Not peach mango or raspberry lemonade.
+  'zand-b303-fizz-c-lemon-lime-30': catalogShot('zand-b303-fizz-c-lemon-lime-30.jpg'),
+  // Fizz C peach mango, 30 stick packs. The box prints Peach Mango and 30 stick packs. Not lemon lime.
+  'zand-b303-fizz-c-peach-mango-30': catalogShot('zand-b303-fizz-c-peach-mango-30.jpg'),
+  // Fizz C raspberry lemonade, 30 stick packs. The box prints Raspberry Lemonade and 30 stick packs. Not lemon lime.
+  'zand-b303-fizz-c-raspberry-lemonade-30': catalogShot('zand-b303-fizz-c-raspberry-lemonade-30.jpg'),
+  // Creatine gummies, orange, 120. The pouch prints Orange Flavored and 120 gummies. Not a powder tub.
+  'beam-b303-creatine-gummies-orange-120': catalogShot('beam-b303-creatine-gummies-orange-120.jpg'),
+  // Colostrum, unflavored, 30 servings. The tub prints Unflavored and 30 servings. Not raspberry lemon.
+  'beam-b303-colostrum-unflavored-30': catalogShot('beam-b303-colostrum-unflavored-30.jpg'),
+  // Colostrum, raspberry lemon, 30 servings. The tub prints Raspberry Lemon Flavored and 30 servings. Not unflavored.
+  'beam-b303-colostrum-raspberry-lemon-30': catalogShot('beam-b303-colostrum-raspberry-lemon-30.jpg'),
+  // Biotin quick melts, berry, 100. The bottle prints 5,000 mcg, berry flavored, and 100 quick melts.
+  'lifeseasons-b303-biotin-quick-melts-100': catalogShot('lifeseasons-b303-biotin-quick-melts-100.jpg'),
+  // Methyl folate quick melts, lemon, 60. The bottle prints 1,760 mcg DFE, lemon flavored, and 60 quick melts. Not the D3 melts.
+  'lifeseasons-b303-methyl-folate-quick-melts-60': catalogShot('lifeseasons-b303-methyl-folate-quick-melts-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
