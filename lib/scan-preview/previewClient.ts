@@ -19394,6 +19394,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b326-yerba-mate-liquid-extract-1oz': catalogShot('naturesanswer-b326-yerba-mate-liquid-extract-1oz.jpg'),
   // Maca root alcohol-free liquid. The dropper prints 1,000 mg, Alcohol-Free, and Net 1 fl oz. Not a capsule.
   'naturesanswer-b326-maca-root-liquid-extract-1oz-alcohol-free': catalogShot('naturesanswer-b326-maca-root-liquid-extract-1oz-alcohol-free.jpg'),
+  // Saw palmetto veggie capsules. The bottle prints 1,600 mg and 120 vegetarian capsules. Not the alcohol-free liquid.
+  'naturesanswer-b326-saw-palmetto-capsules-120-count': catalogShot('naturesanswer-b326-saw-palmetto-capsules-120-count.jpg'),
+  // Slippery elm alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 2 fl oz. Not a 1 oz bottle.
+  'naturesanswer-b326-slippery-elm-liquid-extract-2oz-alcohol-free': catalogShot('naturesanswer-b326-slippery-elm-liquid-extract-2oz-alcohol-free.jpg'),
+  // Male Complete veggie capsules. The bottle prints LJ100 200 mg and 120 vegetarian capsules.
+  'naturesanswer-b326-male-complete-capsules-120-count': catalogShot('naturesanswer-b326-male-complete-capsules-120-count.jpg'),
+  // Colloidal silver liquid. The bottle prints 50 mcg (10 ppm) and 4 fluid oz.
+  'naturesanswer-b326-colloidal-silver-liquid-4oz': catalogShot('naturesanswer-b326-colloidal-silver-liquid-4oz.jpg'),
+  // Chasteberry vitex capsules. The bottle prints 400 mg and 90 vegetarian capsules. Not a liquid.
+  'naturesanswer-b326-chasteberry-vitex-agnus-castus': catalogShot('naturesanswer-b326-chasteberry-vitex-agnus-castus.jpg'),
+  // Tense-Ease alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 2 fl oz.
+  'naturesanswer-b326-tense-ease': catalogShot('naturesanswer-b326-tense-ease.jpg'),
+  // CogniMax veggie capsules. The bottle prints 1,330 mg and 60 vegetarian capsules.
+  'naturesanswer-b326-cognimax-60-caps': catalogShot('naturesanswer-b326-cognimax-60-caps.jpg'),
+  // Ashwagandha and holy basil capsules. The bottle prints 450 mg and 60 vegetarian capsules. Not the holy basil liquid.
+  'naturesanswer-b326-ashwagandha-holy-basil-capsules-60-count': catalogShot('naturesanswer-b326-ashwagandha-holy-basil-capsules-60-count.jpg'),
+  // Wild and Pure Resveratrol. The Genceutic bottle on this Nature's Answer page prints 500 mg and 60 vegetarian capsules.
+  'naturesanswer-b326-wild-pure-resveratrol-500mg': catalogShot('naturesanswer-b326-wild-pure-resveratrol-500mg.jpg'),
+  // Bio-enhanced natural R-lipoic acid. The Genceutic bottle on this Nature's Answer page prints 300 mg and 60 vegetarian capsules.
+  'naturesanswer-b326-bio-enhanced-natural-r-lipoic-acid': catalogShot('naturesanswer-b326-bio-enhanced-natural-r-lipoic-acid.jpg'),
+  // Saw palmetto alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the 120-capsule bottle.
+  'naturesanswer-b326-saw-palmetto-berries-1oz-alcohol-free': catalogShot('naturesanswer-b326-saw-palmetto-berries-1oz-alcohol-free.jpg'),
+  // Quercetin blend capsules. The bottle prints 250 mg and 60 vegetarian capsules.
+  'naturesanswer-b326-quercetin-blend-60-v-caps': catalogShot('naturesanswer-b326-quercetin-blend-60-v-caps.jpg'),
+  // Milk thistle alcohol-free liquid. The $17.99 pack is the 1 oz. The dropper prints Alcohol-Free and Net 1 fl oz. Not the 2 oz or the 4 oz.
+  'naturesanswer-b326-milk-thistle-alcohol-free': catalogShot('naturesanswer-b326-milk-thistle-alcohol-free.jpg'),
+  // Melatonin Plus capsules. The bottle prints 5 mg and 60 vegetarian capsules. Not the DreamMAX spray.
+  'naturesanswer-b326-melatonin-herb': catalogShot('naturesanswer-b326-melatonin-herb.jpg'),
+  // UT Answer capsules. The bottle prints 1,955 mg and 90 vegetarian capsules.
+  'naturesanswer-b326-ut-answer-cranberry-capsules-90-count': catalogShot('naturesanswer-b326-ut-answer-cranberry-capsules-90-count.jpg'),
+  // Forskohlii capsules. The bottle prints 250 mg and 60 vegetarian capsules.
+  'naturesanswer-b326-forskohlii-standard-60-veggie-caps': catalogShot('naturesanswer-b326-forskohlii-standard-60-veggie-caps.jpg'),
+  // Marine based magnesium liquid. The only bottle on this page prints Vanilla Cream, 500 mg, and Net 16 fl oz. Not the 90-capsule bottle.
+  'naturesanswer-b326-marine-based-magnesium-liquid-500-mg-16-fl-oz': catalogShot('naturesanswer-b326-marine-based-magnesium-liquid-500-mg-16-fl-oz.jpg'),
+  // Marine based magnesium capsules. The bottle prints 500 mg and 90 vegetarian capsules. Not the vanilla liquid.
+  'naturesanswer-b326-marine-based-magnesium-500mg-90-veggie-capsules': catalogShot('naturesanswer-b326-marine-based-magnesium-500mg-90-veggie-capsules.jpg'),
+  // Marine based calcium magnesium liquid. The bottle prints 500/250 mg and Net 16 fl oz. Not the capsule.
+  'naturesanswer-b326-marine-based-cal-mag-liquid-500-250-16-oz': catalogShot('naturesanswer-b326-marine-based-cal-mag-liquid-500-250-16-oz.jpg'),
+  // Marine based calcium magnesium capsules. The bottle prints 250/125 mg and 120 vegetarian capsules. Not the 16 oz liquid.
+  'naturesanswer-b326-marine-based-cal-mag': catalogShot('naturesanswer-b326-marine-based-cal-mag.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
