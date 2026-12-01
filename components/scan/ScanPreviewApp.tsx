@@ -17,10 +17,13 @@ import {
   getPreviouslyScannedSnapshot,
   getSavedScansServerSnapshot,
   getSavedScansSnapshot,
+  getStarredScansServerSnapshot,
+  getStarredScansSnapshot,
   subscribePreviewCabinet,
   subscribePreviewViewed,
   subscribePreviouslyScanned,
   subscribeSavedScans,
+  subscribeStarredScans,
   togglePreviewCabinetId,
   type PreviouslyScannedItem,
 } from '@/lib/scan-preview/previewClient';
@@ -174,9 +177,14 @@ export default function ScanPreviewApp({
     getSavedScansServerSnapshot,
   );
   const savedScanIds = useMemo(() => JSON.parse(savedScanJson) as string[], [savedScanJson]);
+  const starredJson = useSyncExternalStore(
+    subscribeStarredScans,
+    getStarredScansSnapshot,
+    getStarredScansServerSnapshot,
+  );
   const savedScans = useMemo(
-    () => scanned.filter((item) => savedScanIds.includes(item.id)),
-    [savedScanIds, scanned],
+    () => JSON.parse(starredJson) as PreviouslyScannedItem[],
+    [starredJson],
   );
 
   function remember(record: RatingRecord) {
@@ -549,9 +557,10 @@ export default function ScanPreviewApp({
                 key={cabinetLandKey}
                 saved={cabinetRecords}
                 savedScans={savedScans}
+                catalog={catalog.records}
                 onOpenProduct={selectProduct}
                 onUnsave={(id) => {
-                  handleToggleSaved(id);
+                  if (cabinetIds.includes(id)) handleToggleSaved(id);
                   setToast('Removed.');
                 }}
               />

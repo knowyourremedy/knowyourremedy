@@ -21941,10 +21941,13 @@ function writeSavedScanIds(ids: string[]) {
 export function rememberPreviouslyScanned(item: PreviouslyScannedItem): PreviouslyScannedItem[] {
   const { kept, replacedIds } = withoutSameScan(loadPreviouslyScanned(), item);
   const next = [item, ...kept].slice(0, PREVIOUSLY_SCANNED_CAP);
-  if (typeof window !== 'undefined' && replacedIds.length > 0) {
-    let ids = loadSavedScanIds();
-    for (const oldId of replacedIds) ids = retargetStarredScanIds(ids, oldId, item.id);
-    writeSavedScanIds(ids);
+  if (typeof window !== 'undefined') {
+    if (replacedIds.length > 0) {
+      let ids = loadSavedScanIds();
+      for (const oldId of replacedIds) ids = retargetStarredScanIds(ids, oldId, item.id);
+      writeSavedScanIds(ids);
+    }
+    replaceStarredScan(replacedIds, item);
   }
   if (typeof window === 'undefined') return next;
   const clearPhotos = (entry: PreviouslyScannedItem): PreviouslyScannedItem => (
@@ -22013,16 +22016,132 @@ export function subscribeSavedScans(listener: SavedScanListener): () => void {
 }
 
 export function toggleSavedScanId(id: string): { ids: string[]; saved: boolean } {
-  const current = new Set(loadSavedScanIds());
-  const saved = !current.has(id);
-  if (saved) current.add(id);
-  else current.delete(id);
-  const ids = [...current];
+  const current = loadSavedScanIds();
+  const saved = !current.includes(id);
+  const ids = saved
+    ? [...current.filter((item) => item !== id), id]
+    : current.filter((item) => item !== id);
   if (typeof window !== 'undefined') {
     window.localStorage.setItem(SAVED_SCANS_KEY, JSON.stringify(ids));
   }
   emitSavedScanChange();
+  syncStarredObject(id, saved);
   return { ids, saved };
+}
+
+/** Full starred scans. Separate from the 12-item Previously scanned list. */
+export const STARRED_SCANS_KEY = 'kyr-cabinet-starred-scans';
+
+type StarredListener = () => void;
+const starredListeners = new Set<StarredListener>();
+
+function emitStarredChange() {
+  starredListeners.forEach((listener) => listener());
+}
+
+function readStarredRaw(): PreviouslyScannedItem[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(STARRED_SCANS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed.flatMap((item) => {
+      const scanned = readScannedItem(item);
+      return scanned ? [scanned] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+function writeStarred(items: PreviouslyScannedItem[]) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(STARRED_SCANS_KEY, JSON.stringify(items));
+  } catch {
+    // Quota. The star id is still stored.
+  }
+  emitStarredChange();
+}
+
+export function hydrateStarredScans(
+  stored: readonly PreviouslyScannedItem[],
+  ids: readonly string[],
+  history: readonly PreviouslyScannedItem[],
+): PreviouslyScannedItem[] {
+  const byId = new Map<string, PreviouslyScannedItem>();
+  for (const item of stored) byId.set(item.id, item);
+  for (const item of history) {
+    if (!byId.has(item.id)) byId.set(item.id, item);
+  }
+  const out: PreviouslyScannedItem[] = [];
+  for (const id of ids) {
+    const item = byId.get(id);
+    if (item) out.push(item);
+  }
+  return out;
+}
+
+export function loadStarredScans(): PreviouslyScannedItem[] {
+  return hydrateStarredScans(readStarredRaw(), loadSavedScanIds(), loadPreviouslyScanned());
+}
+
+export function ensureStarredScansStored(): void {
+  if (typeof window === 'undefined') return;
+  const raw = readStarredRaw();
+  const next = hydrateStarredScans(raw, loadSavedScanIds(), loadPreviouslyScanned());
+  if (JSON.stringify(raw) !== JSON.stringify(next)) writeStarred(next);
+}
+
+export function getStarredScansSnapshot(): string {
+  return JSON.stringify(loadStarredScans());
+}
+
+export function getStarredScansServerSnapshot(): string {
+  return '[]';
+}
+
+export function subscribeStarredScans(listener: StarredListener): () => void {
+  starredListeners.add(listener);
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', listener);
+  }
+  return () => {
+    starredListeners.delete(listener);
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('storage', listener);
+    }
+  };
+}
+
+function syncStarredObject(id: string, saved: boolean) {
+  const raw = readStarredRaw();
+  if (!saved) {
+    writeStarred(raw.filter((item) => item.id !== id));
+    return;
+  }
+  const fromHistory = loadPreviouslyScanned().find((item) => item.id === id);
+  const existing = raw.find((item) => item.id === id);
+  const item = fromHistory ?? existing;
+  if (!item) return;
+  writeStarred([...raw.filter((entry) => entry.id !== id), item]);
+}
+
+function replaceStarredScan(replacedIds: string[], item: PreviouslyScannedItem) {
+  if (!loadSavedScanIds().includes(item.id)) return;
+  const raw = readStarredRaw();
+  const index = raw.findIndex((entry) => replacedIds.includes(entry.id) || entry.id === item.id);
+  const without = raw.filter((entry) => entry.id !== item.id && !replacedIds.includes(entry.id));
+  if (index < 0) {
+    writeStarred([...without, item]);
+    return;
+  }
+  const removedBefore = raw.slice(0, index).filter((entry) => (
+    entry.id === item.id || replacedIds.includes(entry.id)
+  )).length;
+  const insertAt = Math.max(0, index - removedBefore);
+  writeStarred([...without.slice(0, insertAt), item, ...without.slice(insertAt)]);
 }
 function ageMatches(scanned: RatingRecord, alt: RatingRecord): boolean {
   if (scanned.minAge == null || alt.minAge == null) return true;

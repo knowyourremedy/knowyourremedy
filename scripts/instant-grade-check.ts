@@ -6,6 +6,14 @@ import { laplacianVariance } from '../lib/scan/sharpestFrame';
 import { retargetStarredScanIds, withoutSameScan } from '../lib/scan/historyDedupe';
 import { buildHistoryList } from '../lib/scan/historyList';
 import { formBucket, searchCardTitle } from '../lib/scan-preview/searchDisplay';
+import {
+  APOTHECARY_BANDS,
+  brandBandColor,
+  buildCabinetShelves,
+  cabinetJumpBarVisible,
+  containerShape,
+  hydrateStarredScans,
+} from '../lib/scan/cabinetShelves';
 import type { RatingRecord } from '../lib/ratingRecord';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '../lib/scan/instantLockMap';
 import { ingredientCountsTowardLimitedStack } from '../lib/scan-preview/limitedStackEligibility';
@@ -316,6 +324,92 @@ const forms: Array<[string, string]> = [
 for (const [raw, bucket] of forms) {
   if (formBucket(raw) !== bucket) throw new Error(`${raw} bucket ${formBucket(raw)} expected ${bucket}`);
 }
+
+function cabinetRecord(id: string, category: string): RatingRecord {
+  return {
+    id,
+    productName: id,
+    brand: 'Tylenol',
+    category,
+    activeIngredients: [],
+    inactiveIngredients: [],
+    verdict: 'clean',
+    retailers: [],
+  };
+}
+const favoriteOrder = buildCabinetShelves([
+  cabinetRecord('allergy-1', 'Allergy'),
+  cabinetRecord('pain-1', 'Pain & Fever'),
+  cabinetRecord('vitamin-1', 'Vitamins'),
+], []);
+if (favoriteOrder.map((shelf) => shelf.label).join('|') !== 'Allergies|Pain & Fever|Vitamins') {
+  throw new Error(`shelf order ${favoriteOrder.map((shelf) => shelf.label).join('|')}`);
+}
+const notAlphabetical = buildCabinetShelves([
+  cabinetRecord('vitamin-1', 'Vitamins'),
+  cabinetRecord('allergy-1', 'Allergy'),
+  cabinetRecord('pain-1', 'Pain & Fever'),
+], []);
+if (notAlphabetical.map((shelf) => shelf.label).join('|') !== 'Vitamins|Allergies|Pain & Fever') {
+  throw new Error(`shelf order not saved ${notAlphabetical.map((shelf) => shelf.label).join('|')}`);
+}
+const allergyShelf = buildCabinetShelves([
+  cabinetRecord('a1', 'Allergy'),
+  cabinetRecord('p1', 'Pain & Fever'),
+  cabinetRecord('a2', 'Allergies'),
+], []).find((shelf) => shelf.label === 'Allergies');
+const allergyIds = allergyShelf?.items.map((item) => item.kind === 'product' ? item.record.id : item.scan.id) ?? [];
+if (allergyIds.join('|') !== 'a1|a2') throw new Error(`allergy saved order ${allergyIds.join('|')}`);
+if (cabinetJumpBarVisible(5) || !cabinetJumpBarVisible(6)) throw new Error('jump bar visibility');
+const starredScan = {
+  id: 'scan-allergy',
+  upc: '111111111111',
+  at: '2026-11-30T20:00:00.000Z',
+  verdict: 'clean' as const,
+  front: 'thumb',
+  ingredients: '',
+  facts: null,
+  title: 'Zyrtec Allergy',
+  identity: { productName: 'Zyrtec Allergy', category: 'Allergy', actives: ['cetirizine'] },
+};
+const survived = hydrateStarredScans([starredScan], ['scan-allergy'], []);
+if (survived.length !== 1 || survived[0].id !== 'scan-allergy') throw new Error('starred scan dropped');
+const starredShelf = buildCabinetShelves([], survived);
+if (starredShelf.length !== 1 || starredShelf[0].label !== 'Allergies') {
+  throw new Error(`starred shelf ${starredShelf.map((shelf) => shelf.label).join('|')}`);
+}
+const looseScan = { ...starredScan, id: 'scan-loose', identity: undefined, title: 'Mystery bottle' };
+const loose = hydrateStarredScans([looseScan], ['scan-loose'], []);
+const looseShelf = buildCabinetShelves([], loose);
+if (looseShelf.length !== 1 || looseShelf[0].label !== 'My Scans') {
+  throw new Error(`loose shelf ${looseShelf.map((shelf) => shelf.label).join('|')}`);
+}
+const migrated = hydrateStarredScans([], ['scan-allergy'], [starredScan]);
+if (migrated.length !== 1) throw new Error('starred scan did not migrate from history');
+const shapes: Array<[string, string]> = [
+  ['liquid', 'dropper'],
+  ['drops', 'dropper'],
+  ['nasal spray', 'dropper'],
+  ['gummy', 'jar'],
+  ['powder', 'jar'],
+  ['chewable tablet', 'jar'],
+  ['capsule', 'bottle'],
+  ['tablet', 'bottle'],
+  ['caplet', 'bottle'],
+  ['softgel', 'bottle'],
+  ['liquid gel', 'bottle'],
+  ['lozenge', 'box'],
+  ['packet', 'box'],
+];
+for (const [raw, shape] of shapes) {
+  if (containerShape(raw) !== shape) throw new Error(`${raw} shape ${containerShape(raw)} expected ${shape}`);
+}
+if (brandBandColor('Tylenol') !== '#b91c1c') throw new Error(`tylenol band ${brandBandColor('Tylenol')}`);
+if (brandBandColor('365 Whole Foods Market') !== brandBandColor('365')) throw new Error('365 band');
+if (brandBandColor('A+Health') !== '#0f766e') throw new Error(`a health band ${brandBandColor('A+Health')}`);
+const acme = brandBandColor('Acme Remedies');
+if (brandBandColor('Acme Remedies') !== acme) throw new Error('brand band not stable');
+if (!APOTHECARY_BANDS.includes(acme as typeof APOTHECARY_BANDS[number])) throw new Error(`acme band ${acme}`);
 
 let lockedBad = 0;
 for (const key of Object.keys(INSTANT_LOCKS)) {
