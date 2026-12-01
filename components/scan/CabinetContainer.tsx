@@ -20,10 +20,11 @@ const SRC: Record<ContainerShape, string> = {
   tub: '/cabinet/container-tub.webp',
   'pellet-tube': '/cabinet/container-pellet-tube.webp',
   'liquid-green': '/cabinet/container-liquid-green.webp',
+  blister: '/cabinet/container-blister.webp',
 };
 
 const ZONE: Record<ContainerShape, CSSProperties> = {
-  bottle: { top: '30.25%', left: '20%', width: '60%', height: '56.90%' },
+  bottle: { top: '30.25%', left: '16%', width: '68%', height: '56.90%' },
   dropper: { top: '46.47%', left: '31%', width: '38%', height: '41.56%' },
   jar: { top: '30.23%', left: '19%', width: '62%', height: '55.27%' },
   box: { top: '6.64%', left: '14%', width: '72%', height: '86.73%' },
@@ -32,18 +33,21 @@ const ZONE: Record<ContainerShape, CSSProperties> = {
   'liquid-pink': { top: '29.17%', left: '20%', width: '60%', height: '59.08%' },
   'liquid-amber': { top: '30.23%', left: '20%', width: '60%', height: '56.73%' },
   tube: { top: '12.05%', left: '32%', width: '36%', height: '65.45%' },
-  tub: { top: '26.23%', left: '15%', width: '70%', height: '61.50%' },
+  tub: { top: '26.23%', left: '14%', width: '72%', height: '61.50%' },
   'pellet-tube': { top: '28%', left: '26%', width: '48%', height: '36%' },
   'liquid-green': { top: '29%', left: '25%', width: '50%', height: '59%' },
+  blister: { top: '34%', left: '22%', width: '56%', height: '24%' },
 };
 
 const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube', 'pellet-tube']);
+const WIDE = new Set<ContainerShape>(['bottle', 'tub', 'blister']);
 const COLORED = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-amber', 'liquid-green', 'jar', 'dropper']);
 
 export default function CabinetContainer({
   shape,
   brand,
   brandLine,
+  eyebrow,
   subtitle,
   onOpen,
   label,
@@ -51,14 +55,16 @@ export default function CabinetContainer({
   shape: ContainerShape;
   brand: string;
   brandLine: string;
+  eyebrow?: string | null;
   subtitle?: string | null;
   onOpen: () => void;
   label: string;
 }) {
   const tight = NARROW.has(shape);
+  const wide = WIDE.has(shape);
   const colored = COLORED.has(shape);
   const ink = getBrandLabelColor(brand || brandLine);
-  const brandSize = cabinetBrandFontSize(brandLine, tight);
+  const brandSize = cabinetBrandFontSize(brandLine, tight && !wide);
   const subtitleSize = tight ? '6.5px' : '7px';
   return (
     <button
@@ -115,6 +121,19 @@ export default function CabinetContainer({
             alignItems: 'center',
             justifyContent: 'center',
             position: 'relative',
+          } : wide ? {
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '100%',
+            maxWidth: '100%',
+            padding: '4px 5px',
+            borderRadius: 5,
+            background: ink,
+            boxShadow: '0 1px 2px rgba(0,0,0,0.18)',
+            position: 'relative',
+            overflow: 'hidden',
           } : {
             display: 'inline-flex',
             flexDirection: 'column',
@@ -138,6 +157,22 @@ export default function CabinetContainer({
               gap: 1,
               maxWidth: '100%',
             }}>
+              {eyebrow ? (
+                <span style={{
+                  color: 'rgba(255,255,255,0.9)',
+                  fontSize: '6.5px',
+                  fontWeight: 700,
+                  letterSpacing: '0.05em',
+                  lineHeight: 1.1,
+                  textAlign: 'center',
+                  textTransform: 'uppercase',
+                  maxWidth: '100%',
+                  whiteSpace: 'nowrap',
+                  textShadow: '0 1px 2px rgba(0,0,0,0.28)',
+                }}>
+                  {eyebrow}
+                </span>
+              ) : null}
               <span style={{
                 color: '#ffffff',
                 fontSize: brandSize,
@@ -148,8 +183,6 @@ export default function CabinetContainer({
                 textTransform: 'uppercase',
                 maxWidth: '100%',
                 whiteSpace: 'nowrap',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
                 wordBreak: 'normal',
                 overflowWrap: 'normal',
                 textShadow: '0 1px 2px rgba(0,0,0,0.28)',

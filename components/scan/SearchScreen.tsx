@@ -18,7 +18,7 @@ import {
 import { collapseSearchTiles } from '@/lib/scan-preview/searchTileCollapse';
 import {
   FORM_BUCKETS,
-  compareSearchCards,
+  compareSearchResults,
   formBucket,
   formChipLabel,
   formMetaLabel,
@@ -258,9 +258,9 @@ export default function SearchScreen({
       const right = selectedVerdicts.length > 0
         ? b.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? b.record
         : b.record;
-      return compareSearchCards(left, right);
+      return compareSearchResults(left, right, normalized);
     });
-  }, [filteredResults, selectedVerdicts, typeOnly]);
+  }, [filteredResults, normalized, selectedVerdicts, typeOnly]);
   const showNarrowCue = Boolean(
     typeOnly && results && results.length > TYPE_ONLY_VISIBLE_CAP,
   );
