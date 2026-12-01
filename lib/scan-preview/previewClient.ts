@@ -12181,21 +12181,25 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pataday-b155-twice-5ml': catalogShot('pataday-b155-twice-5ml.jpg'),
   // Ultratabs Go Packs, 8 tablets. Barcode 300450170088. Not the 24.
   'benadryl-b156-ultratabs-8': catalogShot('benadryl-b156-ultratabs-8.jpg'),
-  // Ultratabs, 24 tablets. Barcode 312547170314. Not the 8, 12, 48, or 100.
+  // Ultratabs, 24 tablets. Barcode 312547170314. Official benadryl.com front.
+  // Not the 8, 12, 48, or 100.
   'benadryl-b156-ultratabs-24': catalogShot('benadryl-b156-ultratabs-24.jpg'),
   // Ultratabs, 48 tablets. Barcode 300450171481. Not the 24 and not the 100.
   'benadryl-b156-ultratabs-48': catalogShot('benadryl-b156-ultratabs-48.jpg'),
   // Ultratabs, 100 tablets. Barcode 300450170149. Not the 48.
   'benadryl-b156-ultratabs-100': catalogShot('benadryl-b156-ultratabs-100.jpg'),
-  // Extra Strength, 24 tablets, 50 mg. Barcode 300450235244. Not the 25 mg Ultratabs.
+  // Extra Strength, 24 tablets, 50 mg. Barcode 300450235244.
+  // Official benadryl.com front. Not the 25 mg Ultratabs.
   'benadryl-b156-extra-24': catalogShot('benadryl-b156-extra-24.jpg'),
-  // Allergy Plus Congestion tablets, 24. Barcode 300450557261. Not the liquid.
+  // Allergy Plus Congestion tablets, 24. Barcode 300450557261.
+  // Official benadryl.com front. Not the liquid.
   'benadryl-b156-congestion-24': catalogShot('benadryl-b156-congestion-24.jpg'),
   // Children's dye-free bubble gum, 8 fl oz. Barcode 300450535085. Not the 4 fl oz.
   'benadryl-b156-dyefree-8oz': catalogShot('benadryl-b156-dyefree-8oz.jpg'),
   // Adult Allergy liquid, wild cherry, 4 fl oz. Barcode 300450534248. Not Children's.
   'benadryl-b157-adult-4oz': catalogShot('benadryl-b157-adult-4oz.jpg'),
-  // Children's Allergy liquid, cherry, 4 fl oz. Barcode 350580534045. Not the 8 fl oz.
+  // Children's Allergy liquid, cherry, 4 fl oz. Barcode 350580534045.
+  // Official benadryl.com front. Not the 8 fl oz.
   'benadryl-b157-dyed-4oz': catalogShot('benadryl-b157-dyed-4oz.jpg'),
   // Children's Allergy liquid, cherry, 8 fl oz. Barcode 350580534083. Not the 4 fl oz.
   'benadryl-b157-dyed-8oz': catalogShot('benadryl-b157-dyed-8oz.jpg'),
