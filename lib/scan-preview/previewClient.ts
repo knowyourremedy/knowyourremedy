@@ -2924,6 +2924,57 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'zyrtec-b132-d-24ct': brandMark('zyrtec-mark.png'),
   'now-quercetin-with-bromelain-120': brandMark('now-mark.png'),
   'umcka-allergy-sinus-chewables': brandMark('natures-way-mark.png'),
+
+  // Photo audit. Dieline, wrap, back panel, or non-front. No count-matched upright front.
+  'aplushealth-b93-cool-heat-74': brandMark('aplus-health-mark.png'),
+  'aplushealth-b93-ibu-200-300-india': brandMark('aplus-health-mark.png'),
+  'aplushealth-b93-loperamide-24': brandMark('aplus-health-mark.png'),
+  'aplushealth-b94-ibu-200-us-ink': brandMark('aplus-health-mark.png'),
+  'aplushealth-b94-lidocaine-patch': brandMark('aplus-health-mark.png'),
+  'aplushealth-b94-lidocaine-roll': brandMark('aplus-health-mark.png'),
+  'aplushealth-b94-migraine-160': brandMark('aplus-health-mark.png'),
+  'goodsense-b109-nighttime-sleep-aid-bc4e-100': brandMark('goodsense-mark.png'),
+  'goodsense-b110-fiber-a65c': brandMark('goodsense-mark.png'),
+  'goodsense-b112-esomeprazole-magnesium-35c8': brandMark('goodsense-mark.png'),
+  'goodsense-b112-esomeprazole-magnesium-bcb4': brandMark('goodsense-mark.png'),
+  'goodsense-b112-extra-strength-antacid-74c0': brandMark('goodsense-mark.png'),
+  'goodsense-b112-extra-strength-antacid-assorted-frui-e6fb': brandMark('goodsense-mark.png'),
+  'goodsense-b112-maximum-strength-stomach-relief-528-2970': brandMark('goodsense-mark.png'),
+  'goodsense-b112-omeprazole-817b': brandMark('goodsense-mark.png'),
+  'goodsense-b112-omeprazole-c62e': brandMark('goodsense-mark.png'),
+  'goodsense-b112-regular-strength-antacid-peppermint-0eb5': brandMark('goodsense-mark.png'),
+  'goodsense-b112-ultra-strength-antacid-74c0': brandMark('goodsense-mark.png'),
+  'goodsense-b112-ultra-strength-antacid-assorted-frui-e6fb': brandMark('goodsense-mark.png'),
+  'goodsense-b112-ultra-strength-antacid-peppermint-0eb5': brandMark('goodsense-mark.png'),
+  'goodsense-b113-antacid-fruit-chews-5411': brandMark('goodsense-mark.png'),
+  'goodsense-b113-antacid-soft-chew-e3e9': brandMark('goodsense-mark.png'),
+  'goodsense-b113-dual-action-complete-258b': brandMark('goodsense-mark.png'),
+  'healtha2z-b101-bisacodyl-398-250-fpa015': brandMark('healtha2z-mark.png'),
+  'healtha2z-b101-bismuth-262-200': brandMark('healtha2z-mark.png'),
+  'healtha2z-b101-bismuth-262-288': brandMark('healtha2z-mark.png'),
+  'healtha2z-b101-bismuth-262-720': brandMark('healtha2z-mark.png'),
+  'healtha2z-b96-apap-325': brandMark('healtha2z-mark.png'),
+  'healtha2z-b96-aspirin-325': brandMark('healtha2z-mark.png'),
+  'healtha2z-b98-naproxen-220-10x24': brandMark('healtha2z-mark.png'),
+  'healtha2z-b99-famotidine-20-443-10x24': brandMark('healtha2z-mark.png'),
+  'healtha2z-b99-famotidine-20-443-50x24': brandMark('healtha2z-mark.png'),
+  'icy-hot-dry-spray-original': brandMark('icy-hot-mark.png'),
+  'icy-hot-lidocaine-dry-spray': brandMark('icy-hot-mark.png'),
+  'icy-hot-original-balm': brandMark('icy-hot-mark.png'),
+  'icy-hot-performance-dry-spray': brandMark('icy-hot-mark.png'),
+  'icy-hot-pro-dry-spray': brandMark('icy-hot-mark.png'),
+  'natures-way-aloe': brandMark('natures-way-mark.png'),
+  'natures-way-alpha-lipoic-acid': brandMark('natures-way-mark.png'),
+  'natures-way-artichoke': brandMark('natures-way-mark.png'),
+  'natures-way-complete-liver-cleanse': brandMark('natures-way-mark.png'),
+  'natures-way-slippery-elm-bark': brandMark('natures-way-mark.png'),
+  'natures-way-youthful-you-dhea-5mg': brandMark('natures-way-mark.png'),
+  'now-chondroitin-sulfate-600-mg-120': brandMark('now-mark.png'),
+  'now-sports-advanced-joint-support-60': brandMark('now-mark.png'),
+  'zyrtec-b132-adult-dissolve-12ct': brandMark('zyrtec-mark.png'),
+  'zyrtec-b132-gels-25ct': brandMark('zyrtec-mark.png'),
+  'zyrtec-b132-kids-dissolve-24ct': brandMark('zyrtec-mark.png'),
+  'zyrtec-b132-gels-65ct': brandMark('zyrtec-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -3070,6 +3121,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'tylenol-rs-tablets-plain': catalogShot('tylenol-rs-tablets-plain.jpg'),
   'tylenol-8hr-peg': catalogShot('tylenol-8hr-peg.jpg'),
   'tylenol-8hr-tio2': catalogShot('tylenol-8hr-tio2.jpg'),
+  // Extra Strength, 100 caplets. The stored file was sideways. Upright front.
   'genexa-acetaminophen-es': catalogShot('genexa-acetaminophen-es.jpg'),
   'kirkland-acetaminophen-es': catalogShot('kirkland-acetaminophen-es.jpg'),
   'wf-365-acetaminophen-es': catalogShot('wf-365-acetaminophen-es.jpg'),
@@ -3426,13 +3478,13 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'voltaren-arthritis-pain-gel': catalogShot('voltaren-arthritis-pain-gel.jpg'),
   'aspercreme-arthritis-pain-gel-fragrance': catalogShot('aspercreme-arthritis-pain-gel-fragrance.jpg'),
   'salonpas-pain-relieving-jet-spray': catalogShot('salonpas-pain-relieving-jet-spray.jpg'),
-  'icy-hot-performance-dry-spray': catalogShot('icy-hot-performance-dry-spray.jpg'),
-  'icy-hot-dry-spray-original': catalogShot('icy-hot-dry-spray-original.jpg'),
-  'icy-hot-pro-dry-spray': catalogShot('icy-hot-pro-dry-spray.jpg'),
-  'icy-hot-lidocaine-dry-spray': catalogShot('icy-hot-lidocaine-dry-spray.jpg'),
+
+
+
+
   'aspercreme-lidocaine-dry-spray': catalogShot('aspercreme-lidocaine-dry-spray.jpg'),
   'salonpas-deep-relieving-gel': catalogShot('salonpas-deep-relieving-gel.jpg'),
-  'icy-hot-original-balm': catalogShot('icy-hot-original-balm.jpg'),
+
   'salonpas-lidocaine-plus-liquid': catalogShot('salonpas-lidocaine-plus-liquid.jpg'),
   'aspercreme-original-cream': catalogShot('aspercreme-original-cream.jpg'),
   'aspercreme-professional-cream': catalogShot('aspercreme-professional-cream.jpg'),
@@ -4571,9 +4623,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
     'now-msm-methylsulfonylmethane-120.jpg',
   ),
   // Chondroitin Sulfate 600 mg, 120 capsules, UPC 733739032263.
-  'now-chondroitin-sulfate-600-mg-120': catalogShot(
-    'now-chondroitin-sulfate-600-mg-120.jpg',
-  ),
+
   // CurcuFresh Curcumin 500 mg, 60 veg capsules, UPC 733739049377.
   'now-curcufresh-curcumin-500-mg-60': catalogShot(
     'now-curcufresh-curcumin-500-mg-60.jpg',
@@ -4645,9 +4695,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
     'now-certified-organic-turmeric-extract-2-fl-oz-59-ml.jpg',
   ),
   // Sports Advanced Joint Support, 60 capsules, UPC 733739022776.
-  'now-sports-advanced-joint-support-60': catalogShot(
-    'now-sports-advanced-joint-support-60.jpg',
-  ),
+
   // Glucosamine Sulfate 750 mg, 120 capsules, UPC 733739032355.
   'now-glucosamine-sulfate-120': catalogShot('now-glucosamine-sulfate-120.jpg'),
   // Glucosamine & Chondroitin extra strength, 60 tablets, UPC 733739032423.
@@ -7869,39 +7917,25 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Ibuprofen 200 mg, 300 softgels. DailyMed image1 on setid
   // 2b4ecdd8-627a-445f-8ddc-f2b6c832c1e8. Not the 20-count front
   // and not the 160-count image.
-  'aplushealth-b93-ibu-200-300-india': catalogShot(
-    'aplushealth-b93-ibu-200-300-india.jpg',
-  ),
+
   // Cool & Heat, menthol 16%, 2.5 fl oz (74 mL). DailyMed carton.
-  'aplushealth-b93-cool-heat-74': catalogShot(
-    'aplushealth-b93-cool-heat-74.jpg',
-  ),
+
   // Ibuprofen 200 mg, UPC-less, 160 softgels. DailyMed image2.
   // Not the 300-count image and not the 20-count front.
-  'aplushealth-b94-ibu-200-us-ink': catalogShot(
-    'aplushealth-b94-ibu-200-us-ink.jpg',
-  ),
+
   // Migraine Relief Ibuprofen 200 mg, 160 softgels. DailyMed front.
-  'aplushealth-b94-migraine-160': catalogShot(
-    'aplushealth-b94-migraine-160.jpg',
-  ),
+
   // Lidocaine 4% Roll-On, 2.5 fl oz (74 mL). DailyMed carton.
-  'aplushealth-b94-lidocaine-roll': catalogShot(
-    'aplushealth-b94-lidocaine-roll.jpg',
-  ),
+
   // Lidocaine 4% Patch, 6 count. DailyMed carton.
-  'aplushealth-b94-lidocaine-patch': catalogShot(
-    'aplushealth-b94-lidocaine-patch.jpg',
-  ),
+
   // Aspirin 325 mg, UPC 369168312173, 300 tablets.
   // NDC 69168-312-17. Not the 120-count NDC 69168-312-06.
-  'healtha2z-b96-aspirin-325': catalogShot(
-    'healtha2z-b96-aspirin-325.jpg',
-  ),
+
   // Daytime photo run — HealthA2Z pack fronts from a2z-life.com.
   // Per-id so a shared formula does not inherit the wrong count.
   // Acetaminophen 325 mg, 24 packs of 30 (720). SKU FP1089.
-  'healtha2z-b96-apap-325': catalogShot('healtha2z-b96-apap-325.jpg'),
+
   // Dual Action 80 caplets. SKU FPA142. Not the 150 or 300.
   'healtha2z-b96-dual-action': catalogShot('healtha2z-b96-dual-action.jpg'),
   // Dual Action 150 caplets. SKU FPA143.
@@ -7952,9 +7986,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   ),
   // Naproxen 220 mg, 24 packs of 10 (240). SKU FP0940.
   // Not the 300-count bottle.
-  'healtha2z-b98-naproxen-220-10x24': catalogShot(
-    'healtha2z-b98-naproxen-220-10x24.jpg',
-  ),
+
   // Aspirin 81 mg dye-free, 200 tablets. SKU FPA154.
   'healtha2z-b99-aspirin-81-dye-free': catalogShot(
     'healtha2z-b99-aspirin-81-dye-free.jpg',
@@ -8684,24 +8716,20 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   ),
   // Children's dissolve tabs, citrus, 24 count. UPC 300450242259.
   // Not the adult dissolve box.
-  'zyrtec-b132-kids-dissolve-24ct': catalogShot(
-    'zyrtec-b132-kids-dissolve-24ct.jpg',
-  ),
+
   // Adult dissolve tabs, citrus, 24 count. UPC 300450242242.
   // Not the 12.
   'zyrtec-b132-adult-dissolve-24ct': catalogShot(
     'zyrtec-b132-adult-dissolve-24ct.jpg',
   ),
   // Adult dissolve tabs, citrus, 12 count. Not the 24.
-  'zyrtec-b132-adult-dissolve-12ct': catalogShot(
-    'zyrtec-b132-adult-dissolve-12ct.jpg',
-  ),
+
   // Allergies night run 2026-10-01 6:45 AM PT batch 1.
   // Zyrtec liquid gels, 25 count. UPC 300450204257. Not the 65.
-  'zyrtec-b132-gels-25ct': catalogShot('zyrtec-b132-gels-25ct.jpg'),
+
   // Same liquid gels, 65 count. Official single 65-count box.
   // Not the 25. Not a 25+40 tray.
-  'zyrtec-b132-gels-65ct': catalogShot('zyrtec-b132-gels-65ct.jpg'),
+
   // Claritin 24-hour tablets, 30 count. UPC 041100810984. Not the 70.
   'claritin-b136-tablets-30': catalogShot('claritin-b136-tablets-30.jpg'),
   // Same tablets, 70 count. UPC 041100809643. Not the 30.
@@ -8812,9 +8840,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   ),
   // GoodSense diphenhydramine 25 mg, 100 caplets. Carton prints 100.
   // Not the 2-count blister.
-  'goodsense-b109-nighttime-sleep-aid-bc4e-100': catalogShot(
-    'goodsense-b109-nighttime-sleep-aid-bc4e-100.jpg',
-  ),
+
   // Immune Support night run 2026-10-02 3:00 AM PT batch 1.
   // Sprouts Garlic liquid, 1 fl oz. Shop page UPC 00646670121401
   // (row 646670121401). Bottle prints GARLIC and 1 FL OZ (30 mL).
@@ -17493,21 +17519,21 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Cranberry softgels, 100. UPC 787651101675. Not the 120.
   'azo-b251-cranberry-softgel-100': catalogShot('azo-b251-cranberry-softgel-100.jpg'),
   // Slippery Elm Bark, 100 capsules. UPC 033674171004. Not the Sprouts liquid.
-  'natures-way-slippery-elm-bark': catalogShot('natures-way-slippery-elm-bark.jpg'),
+
   // Uva Ursi Leaves, 100 capsules. UPC 033674176009.
   'natures-way-uva-ursi-leaves': catalogShot('natures-way-uva-ursi-leaves.jpg'),
   // Youthful You DHEA 5 mg, 60 capsules. UPC 763948050062.
-  'natures-way-youthful-you-dhea-5mg': catalogShot('natures-way-youthful-you-dhea-5mg.jpg'),
+
   // Aloe Latex with Fennel, 100 capsules. UPC 033674101506. Not MAXLAX or Aloelax.
-  'natures-way-aloe': catalogShot('natures-way-aloe.jpg'),
+
   // Aloelax, 100 capsules. UPC 033674009000. Not Aloe Latex or MAXLAX.
   'natures-way-aloelax': catalogShot('natures-way-aloelax.jpg'),
   // Alpha Lipoic Acid, 60 capsules. UPC 033674451816.
-  'natures-way-alpha-lipoic-acid': catalogShot('natures-way-alpha-lipoic-acid.jpg'),
+
   // Artichoke, 60 capsules. UPC 033674646007.
-  'natures-way-artichoke': catalogShot('natures-way-artichoke.jpg'),
+
   // Complete Liver Cleanse, 84 capsules. UPC 763948013159.
-  'natures-way-complete-liver-cleanse': catalogShot('natures-way-complete-liver-cleanse.jpg'),
+
   // Digestive night run 2026-10-22 1:45 AM PT batch 2.
   // Single-count bottles only. Two-count rows stay on the mark.
   // CranRx BioActive Cranberry, 30 capsules. UPC 033674152898. Not Cranberry Fruit.
@@ -18044,7 +18070,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Simethicone 125 mg, 365 softgels. Not the combo caplet.
   'welmate-b90-simethicone-125': catalogShot('welmate-b90-simethicone-125.jpg'),
   // A+Health loperamide 2 mg, 24 softgels. NDC 69452-266-12. Not a WELMATE box.
-  'aplushealth-b93-loperamide-24': catalogShot('aplushealth-b93-loperamide-24.jpg'),
+
   // Digestive night run 2026-10-23 3:00 AM PT batch 1.
   // Exact fronts from a2z-life.com. Each count keeps its own file.
   // Sennosides 8.6 mg, 300 tablets. SKU FPA091. Not the 24×30 / 720 pack.
@@ -18078,9 +18104,9 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Famotidine 20 mg, 365 tablets. SKU FPA161. Not the 100.
   'healtha2z-b99-famotidine-20-443-365': catalogShot('healtha2z-b99-famotidine-20-443-365.jpg'),
   // Famotidine 20 mg, 24 packs of 50 (1,200). SKU FP1205. Not the 100-count bottle.
-  'healtha2z-b99-famotidine-20-443-50x24': catalogShot('healtha2z-b99-famotidine-20-443-50x24.jpg'),
+
   // Famotidine 20 mg, 24 packs of 10 (240). SKU FP1197. Not the 50×24 case.
-  'healtha2z-b99-famotidine-20-443-10x24': catalogShot('healtha2z-b99-famotidine-20-443-10x24.jpg'),
+
   // Bisacodyl 5 mg, 150 tablets. SKU FPA129. Not the 25-count blister.
   'healtha2z-b101-bisacodyl-398': catalogShot('healtha2z-b101-bisacodyl-398.jpg'),
   // Bisacodyl 5 mg, 25 tablets, one blister. SKU FP0886A. Not the 150.
@@ -18092,7 +18118,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Woman's Gentle Laxative, 250 tablets. SKU FPA167. Not the compare-to-Dulcolax 250.
   'healtha2z-b101-bisacodyl-398-250': catalogShot('healtha2z-b101-bisacodyl-398-250.jpg'),
   // Bisacodyl 5 mg, 250 tablets, compare to Dulcolax. SKU FPA015. Not FPA167.
-  'healtha2z-b101-bisacodyl-398-250-fpa015': catalogShot('healtha2z-b101-bisacodyl-398-250-fpa015.jpg'),
+
   // Compare-to-Dulcolax value pack, 24×25 (600). SKU FP0917. Not the Woman's Gentle case.
   'healtha2z-b101-bisacodyl-398-600-fp0917': catalogShot('healtha2z-b101-bisacodyl-398-600-fp0917.jpg'),
   // Bisacodyl 5 mg, 100 tablets. SKU FPA094. NDC 69168-404. Not the 150.
@@ -18100,11 +18126,11 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Bismuth subsalicylate 262 mg, 100 chewables. SKU FPA102. Not the 200.
   'healtha2z-b101-bismuth-262': catalogShot('healtha2z-b101-bismuth-262.jpg'),
   // Bismuth subsalicylate 262 mg, 200 tablets. SKU FP1345. Not the 100-count bottle.
-  'healtha2z-b101-bismuth-262-200': catalogShot('healtha2z-b101-bismuth-262-200.jpg'),
+
   // Bismuth, 24 packs of 12 (288). SKU FP0528. Not the 30-count bottle.
-  'healtha2z-b101-bismuth-262-288': catalogShot('healtha2z-b101-bismuth-262-288.jpg'),
+
   // Bismuth, 24 packs of 30 (720). SKU FP0529V. Not the 30-count bottle.
-  'healtha2z-b101-bismuth-262-720': catalogShot('healtha2z-b101-bismuth-262-720.jpg'),
+
   // Bismuth subsalicylate 262 mg, 30 tablets. SKU FP0529. Not the 720 case.
   'healtha2z-b101-bismuth-262-30': catalogShot('healtha2z-b101-bismuth-262-30.jpg'),
   // Calcium carbonate 500 mg, 150 chewables, assorted fruit. SKU FP0535.
@@ -18165,65 +18191,41 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Digestive night run 2026-10-23 5:30 AM PT batch 1.
   // Exact fronts. Sibling counts do not share a file.
   // Methylcellulose 500 mg caplets, 100. Not a different count.
-  'goodsense-b110-fiber-a65c': catalogShot('goodsense-b110-fiber-a65c.jpg'),
+
   // Omeprazole magnesium 20 mg delayed-release capsules, 14. Not a 42.
-  'goodsense-b112-omeprazole-817b': catalogShot('goodsense-b112-omeprazole-817b.jpg'),
+
   // Esomeprazole 20 mg capsules, 14. Not the other 14-count esomeprazole rows.
-  'goodsense-b112-esomeprazole-magnesium-bcb4': catalogShot(
-    'goodsense-b112-esomeprazole-magnesium-bcb4.jpg',
-  ),
+
   // Omeprazole 20 mg tablets, 14. UPC 301130915746. Not the 42-tablet carton.
-  'goodsense-b112-omeprazole-c62e': catalogShot('goodsense-b112-omeprazole-c62e.jpg'),
+
   // Esomeprazole 20 mg capsules, 14. Not the 42-capsule carton on the same label.
-  'goodsense-b112-esomeprazole-magnesium-35c8': catalogShot(
-    'goodsense-b112-esomeprazole-magnesium-35c8.jpg',
-  ),
+
   // Omeprazole delayed-release tablets, 14. Not the 42.
   'goodsense-b112-omeprazole-delayed-release-d05d': catalogShot(
     'goodsense-b112-omeprazole-delayed-release-d05d.jpg',
   ),
   // Extra Strength calcium carbonate 750 mg chewables, 96. Not Ultra and not Assorted Fruit.
-  'goodsense-b112-extra-strength-antacid-74c0': catalogShot(
-    'goodsense-b112-extra-strength-antacid-74c0.jpg',
-  ),
+
   // Ultra Strength calcium carbonate 1000 mg chewables, 72. Not peppermint and not assorted fruit.
-  'goodsense-b112-ultra-strength-antacid-74c0': catalogShot(
-    'goodsense-b112-ultra-strength-antacid-74c0.jpg',
-  ),
+
   // Ultra Strength peppermint, 72. Not the unflavored ultra and not the 150-count regular.
-  'goodsense-b112-ultra-strength-antacid-peppermint-0eb5': catalogShot(
-    'goodsense-b112-ultra-strength-antacid-peppermint-0eb5.jpg',
-  ),
+
   // Regular Strength peppermint, 150. UPC 846036008449. Not the dye-formula 150.
-  'goodsense-b112-regular-strength-antacid-peppermint-0eb5': catalogShot(
-    'goodsense-b112-regular-strength-antacid-peppermint-0eb5.jpg',
-  ),
+
   // Digestive night run 2026-10-23 5:30 AM PT batch 2.
   // Exact fronts. Sibling counts and flavors do not share a file.
   // Ultra Strength assorted fruit, 72. Not the unflavored ultra.
-  'goodsense-b112-ultra-strength-antacid-assorted-frui-e6fb': catalogShot(
-    'goodsense-b112-ultra-strength-antacid-assorted-frui-e6fb.jpg',
-  ),
+
   // Extra Strength assorted fruit, 96. Not the berry extra-strength carton.
-  'goodsense-b112-extra-strength-antacid-assorted-frui-e6fb': catalogShot(
-    'goodsense-b112-extra-strength-antacid-assorted-frui-e6fb.jpg',
-  ),
+
   // Stomach Relief MAX, 8 fl oz (236 mL). Not the regular-strength bottle.
-  'goodsense-b112-maximum-strength-stomach-relief-528-2970': catalogShot(
-    'goodsense-b112-maximum-strength-stomach-relief-528-2970.jpg',
-  ),
+
   // Cherry soft chews, 36. UPC 846036006162. Not the 32-count fruit chews.
-  'goodsense-b113-antacid-soft-chew-e3e9': catalogShot(
-    'goodsense-b113-antacid-soft-chew-e3e9.jpg',
-  ),
+
   // Dual Action Complete berry, 25. Not the 50-count.
-  'goodsense-b113-dual-action-complete-258b': catalogShot(
-    'goodsense-b113-dual-action-complete-258b.jpg',
-  ),
+
   // Assorted fruit chews, 32. UPC 846036009408. Not the 36-count soft chew.
-  'goodsense-b113-antacid-fruit-chews-5411': catalogShot(
-    'goodsense-b113-antacid-fruit-chews-5411.jpg',
-  ),
+
   // Pepcid AC Original Strength, 30. UPC 716837872306. Not the 90.
   'pepcid-b161-original-30': catalogShot('pepcid-b161-original-30.jpg'),
   // Pepcid AC Original Strength, 90. UPC 716837872900. Not the 30.
@@ -21244,6 +21246,45 @@ const PREVIEW_NO_FORMULA_IMAGE = new Set([
   'goodsense-b111-childrens-all-day-allergy-b790',
   'now-quercetin-with-bromelain-120',
   'umcka-allergy-sinus-chewables',
+
+  // Photo audit. Do not inherit a sibling carton.
+  'aplushealth-b93-cool-heat-74',
+  'aplushealth-b93-ibu-200-300-india',
+  'aplushealth-b94-ibu-200-us-ink',
+  'aplushealth-b94-lidocaine-patch',
+  'aplushealth-b94-lidocaine-roll',
+  'aplushealth-b94-migraine-160',
+  'goodsense-b110-fiber-a65c',
+  'goodsense-b112-esomeprazole-magnesium-35c8',
+  'goodsense-b112-esomeprazole-magnesium-bcb4',
+  'goodsense-b112-extra-strength-antacid-74c0',
+  'goodsense-b112-extra-strength-antacid-assorted-frui-e6fb',
+  'goodsense-b112-maximum-strength-stomach-relief-528-2970',
+  'goodsense-b112-omeprazole-817b',
+  'goodsense-b112-omeprazole-c62e',
+  'goodsense-b112-regular-strength-antacid-peppermint-0eb5',
+  'goodsense-b112-ultra-strength-antacid-74c0',
+  'goodsense-b112-ultra-strength-antacid-assorted-frui-e6fb',
+  'goodsense-b112-ultra-strength-antacid-peppermint-0eb5',
+  'goodsense-b113-antacid-fruit-chews-5411',
+  'goodsense-b113-antacid-soft-chew-e3e9',
+  'goodsense-b113-dual-action-complete-258b',
+  'healtha2z-b96-apap-325',
+  'healtha2z-b96-aspirin-325',
+  'healtha2z-b98-naproxen-220-10x24',
+  'icy-hot-dry-spray-original',
+  'icy-hot-lidocaine-dry-spray',
+  'icy-hot-original-balm',
+  'icy-hot-performance-dry-spray',
+  'icy-hot-pro-dry-spray',
+  'natures-way-aloe',
+  'natures-way-alpha-lipoic-acid',
+  'natures-way-artichoke',
+  'natures-way-complete-liver-cleanse',
+  'natures-way-slippery-elm-bark',
+  'natures-way-youthful-you-dhea-5mg',
+  'now-chondroitin-sulfate-600-mg-120',
+  'now-sports-advanced-joint-support-60',
 ]);
 
 // A Supplement Facts panel, label crop, or other in-between file is not a product photo.
