@@ -6,6 +6,7 @@ import { laplacianVariance } from '../lib/scan/sharpestFrame';
 import { retargetStarredScanIds, withoutSameScan } from '../lib/scan/historyDedupe';
 import { buildHistoryList } from '../lib/scan/historyList';
 import { formBucket, searchCardTitle } from '../lib/scan-preview/searchDisplay';
+import { activesStartOpen, cleanPassSummary, inactiveGroupStartsOpen } from '../lib/scan/productResult';
 import {
   APOTHECARY_BANDS,
   brandBandColor,
@@ -410,6 +411,22 @@ if (brandBandColor('A+Health') !== '#0f766e') throw new Error(`a health band ${b
 const acme = brandBandColor('Acme Remedies');
 if (brandBandColor('Acme Remedies') !== acme) throw new Error('brand band not stable');
 if (!APOTHECARY_BANDS.includes(acme as typeof APOTHECARY_BANDS[number])) throw new Error(`acme band ${acme}`);
+const twoCleared = cleanPassSummary({ verdict: 'clean', inactiveCount: 2, clearedCount: 2 });
+if (twoCleared !== 'All 2 inactive ingredients are Cleared — no Caution or Avoid additives found.') {
+  throw new Error(`clean summary ${twoCleared}`);
+}
+const oneCleared = cleanPassSummary({ verdict: 'clean', inactiveCount: 1, clearedCount: 1 });
+if (!oneCleared?.includes('ingredient is')) throw new Error(`clean one ${oneCleared}`);
+const noneListed = cleanPassSummary({ verdict: 'clean', inactiveCount: 0, clearedCount: 0 });
+if (noneListed !== 'No Caution or Avoid inactive additives listed.') throw new Error(`clean none ${noneListed}`);
+if (cleanPassSummary({ verdict: 'clean', inactiveCount: 3, clearedCount: 2 }) !== null) throw new Error('mixed clean summary');
+if (cleanPassSummary({ verdict: 'caution', inactiveCount: 2, clearedCount: 2 }) !== null) throw new Error('usable summary');
+if (!activesStartOpen(1, 2) || !activesStartOpen(8, 2) || !activesStartOpen(3, 9)) throw new Error('actives should open');
+if (activesStartOpen(0, 1) || activesStartOpen(6, 8)) throw new Error('actives should stay closed');
+if (!inactiveGroupStartsOpen(2, 'limited', false)) throw new Error('short limited should open');
+if (inactiveGroupStartsOpen(6, 'high', false)) throw new Error('long high should stay closed');
+if (!inactiveGroupStartsOpen(8, 'cleared', true)) throw new Error('cleared-only should open');
+if (inactiveGroupStartsOpen(8, 'cleared', false)) throw new Error('long cleared in a mixed page stays closed');
 
 let lockedBad = 0;
 for (const key of Object.keys(INSTANT_LOCKS)) {

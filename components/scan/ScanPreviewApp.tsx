@@ -466,6 +466,10 @@ export default function ScanPreviewApp({
                 saved={cabinetIds.includes(fullRecord.id)}
                 onToggleSaved={handleToggleSaved}
                 onToast={setToast}
+                onScanAnother={() => {
+                  setTab('home');
+                  openCamera();
+                }}
               />
             )}
             {lookupBusy && !cameraOpen && !productOpen && (
@@ -550,6 +554,8 @@ export default function ScanPreviewApp({
                   missCode={missCode}
                   isMaster={isMasterUser}
                   onAddPhotos={openPhotos}
+                  cabinetIds={cabinetIds}
+                  onToggleCabinet={handleToggleSaved}
                 />
               </div>
             ) : (

@@ -24,6 +24,7 @@ import {
   type MatchedCleanAlternative,
 } from '@/lib/scan-preview/previewClient';
 import { packSizeLine, packsOnSearchTile } from '@/lib/scan-preview/searchTileCollapse';
+import { activesStartOpen, cleanPassSummary, inactiveGroupStartsOpen } from '@/lib/scan/productResult';
 
 const BRAND_GREEN = '#2d4a3e';
 const BLUE_B = '#4a6781';
@@ -42,6 +43,7 @@ type Props = {
   saved?: boolean;
   onToggleSaved?: (id: string) => boolean;
   onToast?: (message: string) => void;
+  onScanAnother?: () => void;
 };
 
 function riskDotColor(level: RiskLevel): string {
@@ -589,10 +591,10 @@ function ActiveRow({
   );
 }
 
-function ActivesBlock({ record }: { record: RatingRecord }) {
-  const [open, setOpen] = useState(false);
+function ActivesBlock({ record, inactiveCount }: { record: RatingRecord; inactiveCount: number }) {
   const actives = record.activeIngredients;
   const count = actives.length;
+  const [open, setOpen] = useState(() => activesStartOpen(count, inactiveCount));
   if (count === 0) return null;
   const flaggedIndex = flaggedActiveIndex(record);
 
@@ -947,6 +949,7 @@ export default function PostScanProductScreen({
   saved: savedProp,
   onToggleSaved,
   onToast,
+  onScanAnother,
 }: Props) {
   const [savedLocal, setSavedLocal] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -1008,6 +1011,11 @@ export default function PostScanProductScreen({
   const limitedInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'limited' || ingredient.riskLevel === 'moderate');
   const clearedInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'cleared');
   const onlyCleared = highInactives.length === 0 && limitedInactives.length === 0 && clearedInactives.length > 0;
+  const cleanSummary = cleanPassSummary({
+    verdict: record.verdict,
+    inactiveCount: inactives.length,
+    clearedCount: clearedInactives.length,
+  });
 
   return (
     <div style={{
@@ -1129,65 +1137,146 @@ export default function PostScanProductScreen({
         </button>
       </div>
 
-      <div style={{ padding: '0.7rem 0.9rem 2rem', background: CANVAS }}>
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, paddingBottom: 8 }}>
-          <ProductThumb
-            productName={record.productName}
-            image={previewOverlayImage(record) ?? record.productImage}
-            onAddPhoto={() => showToast(PHOTO_REVIEW_TOAST)}
-          />
-          <div style={{ flex: 1, minWidth: 0, paddingTop: 2 }}>
-            <h1 style={{
-              fontFamily: 'var(--font-playfair), Georgia, serif',
-              fontSize: '1.05rem',
-              fontWeight: 700,
-              color: '#1a2e27',
-              lineHeight: 1.25,
-              letterSpacing: '-0.02em',
-              margin: 0,
-            }}>
-              {record.productName}
-            </h1>
-            <div style={{ fontSize: '0.8rem', color: '#5a635e', marginTop: 4 }}>
-              {record.brand}
+      <div style={{ padding: '0.7rem 0.9rem 1.4rem', background: CANVAS, display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{
+          background: '#fff',
+          border: '1px solid #ece7de',
+          borderRadius: 16,
+          boxShadow: '0 2px 8px rgba(26,46,39,0.04)',
+          padding: '0.85rem',
+        }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+            <ProductThumb
+              productName={record.productName}
+              image={previewOverlayImage(record) ?? record.productImage}
+              onAddPhoto={() => showToast(PHOTO_REVIEW_TOAST)}
+            />
+            <div style={{ flex: 1, minWidth: 0, paddingTop: 2 }}>
+              <h1 style={{
+                fontFamily: 'var(--font-playfair), Georgia, serif',
+                fontSize: '1.05rem',
+                fontWeight: 700,
+                color: '#1a2e27',
+                lineHeight: 1.25,
+                letterSpacing: '-0.02em',
+                margin: 0,
+              }}>
+                {record.productName}
+              </h1>
+              <div style={{ fontSize: '0.8rem', color: '#5a635e', marginTop: 4 }}>
+                {record.brand}
+              </div>
+              <ActivesBlock key={`actives-${record.id}`} record={record} inactiveCount={inactives.length} />
+              <SizesRow packs={sizePacks} />
             </div>
-            <ActivesBlock key={`actives-${record.id}`} record={record} />
-            <SizesRow packs={sizePacks} />
           </div>
         </div>
+
+        {cleanSummary ? (
+          <div style={{
+            background: '#eef6f1',
+            border: '1px solid #cde4d6',
+            borderRadius: 14,
+            padding: '0.75rem 0.85rem',
+            display: 'flex',
+            gap: 10,
+            alignItems: 'flex-start',
+          }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }}>
+              <circle cx="12" cy="12" r="9" stroke="#2d4a3e" strokeWidth="1.6" />
+              <path d="M8 12.2l2.4 2.4L16.2 9" stroke="#2d4a3e" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <p style={{ margin: 0, color: '#1a2e27', fontSize: '0.86rem', fontWeight: 700, lineHeight: 1.4 }}>
+              {cleanSummary}
+            </p>
+          </div>
+        ) : null}
 
         {record.honestNote && (
           <HonestNote key={record.id} note={record.honestNote} />
         )}
 
-        <div key={`inactives-${record.id}`}>
+        <div
+          key={`inactives-${record.id}`}
+          style={{
+            background: '#fff',
+            border: '1px solid #ece7de',
+            borderRadius: 16,
+            boxShadow: '0 2px 8px rgba(26,46,39,0.04)',
+            padding: '0.35rem 0.85rem 0.5rem',
+          }}
+        >
           <InactiveIngredientsLabel />
           <InactiveColorGroup
             label="high risk"
             color={riskDotColor('high')}
             ingredients={highInactives}
+            defaultOpen={inactiveGroupStartsOpen(highInactives.length, 'high', onlyCleared)}
           />
           <InactiveColorGroup
             label="limited"
             color={riskDotColor('limited')}
             ingredients={limitedInactives}
+            defaultOpen={inactiveGroupStartsOpen(limitedInactives.length, 'limited', onlyCleared)}
           />
           <InactiveColorGroup
             label="cleared"
             color={riskDotColor('cleared')}
             ingredients={clearedInactives}
-            defaultOpen={onlyCleared}
+            defaultOpen={inactiveGroupStartsOpen(clearedInactives.length, 'cleared', onlyCleared)}
           />
+        </div>
 
-          {(record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
-            <AlternativesBlock
-              record={record}
-              catalog={catalog}
-              findRecord={findRecord}
-              onOpenProduct={onOpenProduct}
-              onRemember={onRemember}
-            />
-          )}
+        {(record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
+          <AlternativesBlock
+            record={record}
+            catalog={catalog}
+            findRecord={findRecord}
+            onOpenProduct={onOpenProduct}
+            onRemember={onRemember}
+          />
+        )}
+
+        <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+          <button
+            type="button"
+            onClick={toggleSaved}
+            aria-pressed={saved}
+            style={{
+              flex: 1,
+              minWidth: 0,
+              background: '#fff',
+              color: BRAND_GREEN,
+              border: `1px solid ${BRAND_GREEN}`,
+              borderRadius: 12,
+              padding: '0.72rem 0.6rem',
+              fontWeight: 700,
+              fontSize: '0.82rem',
+              fontFamily: 'inherit',
+              cursor: 'pointer',
+            }}
+          >
+            {saved ? 'Saved in Cabinet ★' : 'Save to Cabinet ☆'}
+          </button>
+          <button
+            type="button"
+            onClick={onScanAnother ?? onBack}
+            style={{
+              flex: 1,
+              minWidth: 0,
+              background: BRAND_GREEN,
+              color: '#fff',
+              border: 'none',
+              borderRadius: 12,
+              padding: '0.72rem 0.6rem',
+              fontWeight: 700,
+              fontSize: '0.82rem',
+              fontFamily: 'inherit',
+              cursor: 'pointer',
+            }}
+          >
+            Scan another
+          </button>
         </div>
       </div>
 

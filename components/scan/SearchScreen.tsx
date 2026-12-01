@@ -64,6 +64,8 @@ type Props = {
   missCode?: string | null;
   isMaster?: boolean;
   onAddPhotos?: () => void;
+  cabinetIds?: readonly string[];
+  onToggleCabinet?: (id: string) => void;
 };
 
 function barcodeTokens(barcode: string | undefined): string[] {
@@ -144,6 +146,8 @@ export default function SearchScreen({
   missCode = null,
   isMaster = false,
   onAddPhotos,
+  cabinetIds = [],
+  onToggleCabinet,
 }: Props) {
   const { query, selectedCategory, selectedVerdicts, listScrollTop } = state;
   const selectedForms = state.selectedForms ?? [];
@@ -420,6 +424,22 @@ export default function SearchScreen({
                 minWidth: 0,
               }}
             >
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+                flexShrink: 0,
+                color: '#6b756f',
+                fontSize: '0.68rem',
+                fontWeight: 600,
+                lineHeight: 1,
+                whiteSpace: 'nowrap',
+              }}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 5h16l-6 7.2V19l-4 2v-8.8L4 5z" stroke="#6b756f" strokeWidth="1.8" strokeLinejoin="round" />
+                </svg>
+                Filter:
+              </span>
               {categoryOn && VERDICT_FILTERS.map((verdict) => {
                 const active = selectedVerdicts.includes(verdict);
                 const color = VERDICT_COLORS[verdict];
@@ -582,16 +602,17 @@ export default function SearchScreen({
                   ? tile.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? tile.record
                   : tile.record;
                 const color = VERDICT_COLORS[record.verdict];
+                const saved = cabinetIds.includes(record.id);
                 return (
-                  <button
+                  <div
                     key={tile.record.id}
-                    type="button"
-                    onClick={() => onOpenProduct(record.id)}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
                       gap: 12,
                       width: '100%',
+                      maxWidth: '100%',
+                      minWidth: 0,
                       height: 'auto',
                       minHeight: 72,
                       flexShrink: 0,
@@ -600,53 +621,107 @@ export default function SearchScreen({
                       border: '1px solid #ece7de',
                       borderRadius: 12,
                       padding: '12px 14px',
-                      textAlign: 'left',
-                      cursor: 'pointer',
-                      fontFamily: 'inherit',
                     }}
                   >
-                    <SearchThumb productName={record.productName} image={rowImage(record)} />
-                    <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3, textAlign: 'left' }}>
-                      <div style={{
-                        fontSize: '0.9rem',
-                        fontWeight: 700,
-                        color: '#1a2e27',
-                        lineHeight: 1.3,
-                        letterSpacing: '-0.01em',
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                      }}>
-                        {searchCardTitle(record)}
-                      </div>
-                      {searchCardLine(record) ? (
+                    <button
+                      type="button"
+                      onClick={() => onOpenProduct(record.id)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 12,
+                        flex: 1,
+                        minWidth: 0,
+                        padding: 0,
+                        border: 'none',
+                        background: 'transparent',
+                        textAlign: 'left',
+                        cursor: 'pointer',
+                        fontFamily: 'inherit',
+                      }}
+                    >
+                      <SearchThumb productName={record.productName} image={rowImage(record)} />
+                      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3, textAlign: 'left' }}>
                         <div style={{
-                          fontSize: '0.76rem',
-                          color: '#5c6660',
+                          fontSize: '0.9rem',
+                          fontWeight: 700,
+                          color: '#1a2e27',
                           lineHeight: 1.3,
+                          letterSpacing: '-0.01em',
+                          display: '-webkit-box',
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: 'vertical',
                           overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap',
                         }}>
-                          {searchCardLine(record)}
+                          {searchCardTitle(record)}
                         </div>
-                      ) : null}
-                    </div>
-                    <span style={{
+                        {searchCardLine(record) ? (
+                          <div style={{
+                            fontSize: '0.76rem',
+                            color: '#5c6660',
+                            lineHeight: 1.3,
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                          }}>
+                            {searchCardLine(record)}
+                          </div>
+                        ) : null}
+                      </div>
+                    </button>
+                    <div style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: 6,
                       flexShrink: 0,
-                      whiteSpace: 'nowrap',
-                      color,
-                      border: `1px solid ${color}`,
-                      borderRadius: 999,
-                      padding: '0.18rem 0.5rem',
-                      fontSize: '0.66rem',
-                      fontWeight: 700,
-                      letterSpacing: '0.01em',
                     }}>
-                      {VERDICT_LABELS[record.verdict]}
-                    </span>
-                  </button>
+                      <button
+                        type="button"
+                        aria-label={saved ? 'Remove from Cabinet' : 'Save to Cabinet'}
+                        aria-pressed={saved}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onToggleCabinet?.(record.id);
+                        }}
+                        style={{
+                          width: 28,
+                          height: 28,
+                          padding: 0,
+                          border: 'none',
+                          background: 'transparent',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
+                            fill={saved ? BRAND_GREEN : 'none'}
+                            stroke={saved ? BRAND_GREEN : '#9ca39e'}
+                            strokeWidth="1.6"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </button>
+                      <span style={{
+                        flexShrink: 0,
+                        whiteSpace: 'nowrap',
+                        color,
+                        border: `1px solid ${color}`,
+                        borderRadius: 999,
+                        padding: '0.18rem 0.5rem',
+                        fontSize: '0.66rem',
+                        fontWeight: 700,
+                        letterSpacing: '0.01em',
+                      }}>
+                        {VERDICT_LABELS[record.verdict]}
+                      </span>
+                    </div>
+                  </div>
                 );
               })}
             </div>
