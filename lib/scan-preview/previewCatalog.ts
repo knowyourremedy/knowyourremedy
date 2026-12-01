@@ -3036,7 +3036,7 @@ function previewCatalogChecks7() {
   assertExactCarton('culturelle-digestive-daily', 'Culturelle', 'culturelle-digestive-daily.jpg');
   assertExactCarton('align-daily-probiotic', 'Align', 'align-daily-probiotic.jpg');
   assertExactCarton('tylenol-es-caplets', 'Tylenol', 'tylenol-es-caplets.jpg');
-  assertExactCarton('tylenol-es-rapid-release-gels', 'Tylenol', 'tylenol-es-rapid-release-gels.jpg');
+  assertBrandMark('tylenol-es-rapid-release-gels', 'Tylenol', 'tylenol-mark.png');
   assertExactCarton('tylenol-es-liquid-gels', 'Tylenol', 'tylenol-es-liquid-gels.jpg');
   assertExactCarton('tylenol-rs-tablets-plain', 'Tylenol', 'tylenol-rs-tablets-plain.jpg');
   assertExactCarton('tylenol-8hr-peg', 'Tylenol', 'tylenol-8hr-peg.jpg');
@@ -3044,7 +3044,7 @@ function previewCatalogChecks7() {
   assertExactCarton('genexa-acetaminophen-es', 'Genexa', 'genexa-acetaminophen-es.jpg');
   assertExactCarton('kirkland-acetaminophen-es', 'Kirkland Signature', 'kirkland-acetaminophen-es.jpg');
   assertExactCarton('wf-365-acetaminophen-es', '365 Whole Foods Market', 'wf-365-acetaminophen-es.jpg');
-  assertExactCarton('cvs-health-es-castor', 'CVS Health', 'cvs-health-es-castor.jpg');
+  assertBrandMark('cvs-health-es-castor', 'CVS Health', 'cvs-mark.png');
   assertExactCarton('cvs-health-es-red40-tio2', 'CVS Health', 'cvs-health-es-red40-tio2.jpg');
   assertExactCarton('walgreens-es-mineral-oil', 'Walgreens', 'walgreens-es-mineral-oil.jpg');
   assertExactCarton('advil-tablets', 'Advil', 'advil-tablets.jpg');
@@ -3063,7 +3063,7 @@ function previewCatalogChecks7() {
   assertExactCarton('upup-ibuprofen', 'up&up', 'upup-ibuprofen.jpg');
   assertExactCarton('signature-care-ibuprofen', 'Signature Care', 'signature-care-ibuprofen.jpg');
   assertExactCarton('members-mark-ibuprofen', "Member's Mark", 'members-mark-ibuprofen.jpg');
-  assertExactCarton('junior-strength-advil', 'Advil', 'junior-strength-advil.jpg');
+  assertBrandMark('junior-strength-advil', 'Advil', 'advil-mark.png');
   assertExactCarton('childrens-advil-suspension', 'Advil', 'childrens-advil-suspension.jpg');
   assertExactCarton('childrens-advil-suspension-dyefree', 'Advil', 'childrens-advil-suspension-dyefree.jpg');
   assertExactCarton('cvs-children-apap-dyed', 'CVS Health', 'cvs-children-apap-dyed.jpg');
@@ -3072,18 +3072,18 @@ function previewCatalogChecks7() {
   assertExactCarton('topcare-es-pain-relief-tablets', 'TopCare', 'topcare-es-pain-relief-tablets.jpg');
   assertExactCarton('topcare-ibuprofen-caplets', 'TopCare', 'topcare-ibuprofen-caplets.jpg');
   assertExactCarton('topcare-dual-action', 'TopCare', 'topcare-dual-action.jpg');
-  assertExactCarton('family-wellness-es-apap-caplets', 'Family Wellness', 'family-wellness-es-apap-caplets.jpg');
+  assertBrandMark('family-wellness-es-apap-caplets', 'Family Wellness', 'family-wellness-mark.png');
   assertExactCarton('rexall-pain-relief-apap', 'Rexall', 'rexall-pain-relief-apap.jpg');
-  assertExactCarton('assured-ibuprofen-200', 'Assured', 'assured-ibuprofen-200.jpg');
-  assertExactCarton('dg-health-ibuprofen-tablets', 'DG Health', 'dg-health-ibuprofen-tablets.jpg');
-  assertExactCarton('dg-health-apap-dyed', 'DG Health', 'dg-health-apap-dyed.jpg');
-  assertExactCarton('basic-care-apap-rs-l403', 'Amazon Basic Care', 'basic-care-apap-rs-l403.jpg');
+  assertBrandMark('assured-ibuprofen-200', 'Assured', 'assured-mark.png');
+  assertBrandMark('dg-health-ibuprofen-tablets', 'DG Health', 'dg-health-mark.png');
+  assertBrandMark('dg-health-apap-dyed', 'DG Health', 'dg-health-mark.png');
+  assertBrandMark('basic-care-apap-rs-l403', 'Amazon Basic Care', 'amazon-basic-care-mark.png');
   assertExactCarton('amazon-basic-care-apap-es-aurohealth', 'Amazon Basic Care', 'amazon-basic-care-apap-es-aurohealth.jpg');
   assertExactCarton('amazon-basic-care-ibuprofen-tio2', 'Amazon Basic Care', 'amazon-basic-care-ibuprofen-tio2.jpg');
-  assertExactCarton('amazon-basic-care-ibuprofen-dyed-talc', 'Amazon Basic Care', 'amazon-basic-care-ibuprofen-dyed-talc.jpg');
-  assertExactCarton('amazon-basic-care-dual-action', 'Amazon Basic Care', 'amazon-basic-care-dual-action.jpg');
+  assertBrandMark('amazon-basic-care-ibuprofen-dyed-talc', 'Amazon Basic Care', 'amazon-basic-care-mark.png');
+  assertBrandMark('amazon-basic-care-dual-action', 'Amazon Basic Care', 'amazon-basic-care-mark.png');
   assertExactCarton('amazon-basics-apap-rapid-release', 'Amazon Basics', 'amazon-basics-apap-rapid-release.jpg');
-  assertExactCarton('amazon-basic-care-es-apap-l484', 'Amazon Basic Care', 'amazon-basic-care-es-apap-l484.jpg');
+  assertBrandMark('amazon-basic-care-es-apap-l484', 'Amazon Basic Care', 'amazon-basic-care-mark.png');
   assertExactCarton('hylands-arnica-30x', "Hyland's", 'hylands-arnica-30x.jpg');
   assertExactCarton('hylands-ferrum-phos-6x', "Hyland's", 'hylands-ferrum-phos-6x.jpg');
   assertExactCarton('hylands-leg-cramps', "Hyland's", 'hylands-leg-cramps.jpg');
@@ -3401,7 +3401,7 @@ function previewCatalogChecks7() {
   assertBrandMark('icy-hot-dry-spray-original', 'Icy Hot', 'icy-hot-mark.png');
   assertBrandMark('icy-hot-pro-dry-spray', 'Icy Hot', 'icy-hot-mark.png');
   assertBrandMark('icy-hot-lidocaine-dry-spray', 'Icy Hot', 'icy-hot-mark.png');
-  assertExactCarton('aspercreme-lidocaine-dry-spray', 'Aspercreme', 'aspercreme-lidocaine-dry-spray.jpg');
+  assertBrandMark('aspercreme-lidocaine-dry-spray', 'Aspercreme', 'aspercreme-mark.png');
   assertExactCarton('salonpas-deep-relieving-gel', 'Salonpas', 'salonpas-deep-relieving-gel.jpg');
   assertBrandMark('icy-hot-original-balm', 'Icy Hot', 'icy-hot-mark.png');
   assertExactCarton('salonpas-lidocaine-plus-liquid', 'Salonpas', 'salonpas-lidocaine-plus-liquid.jpg');
@@ -5117,10 +5117,10 @@ function previewCatalogChecks10() {
     '365 Whole Foods Market',
     '365-elderberry-gummies.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'we-heart-wholesome-immunity',
     'We Heart Nutrition',
-    'we-heart-wholesome-immunity.jpg',
+    'we-heart-mark.png',
   );
   assertBrandMark(
     'natures-way-sambucus-kids-gummies-coconut',
@@ -6037,11 +6037,11 @@ function previewCatalogChecks10() {
       brand: 'Family Wellness',
     });
     if (
-      !familyTwin?.url.endsWith('/family-wellness-triple-antibiotic-pain.jpg')
-      || !familyTwin.verifiedSku
+      !familyTwin?.url.endsWith('/family-wellness-mark.png')
+      || familyTwin.verifiedSku
       || familyTwin.url.includes('neosporin')
     ) {
-      throw new Error('Family Wellness pain ointment must keep its own carton');
+      throw new Error('Family Wellness pain ointment uses the brand mark, not the Neosporin carton');
     }
     const amazonTwin = previewOverlayImage({
       id: 'amazon-basic-care-triple-pain-ointment',
@@ -6147,17 +6147,17 @@ function previewCatalogChecks10() {
     'Equate',
     'equate-ear-wax-removal.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'family-wellness-triple-antibiotic-pain',
     'Family Wellness',
-    'family-wellness-triple-antibiotic-pain.jpg',
+    'family-wellness-mark.png',
   );
   assertExactCarton(
     'amazon-basic-care-hydrocortisone-bht',
     'Amazon Basic Care',
     'amazon-basic-care-hydrocortisone-bht.jpg',
   );
-  assertExactCarton('hylands-silicea-6x', "Hyland's", 'hylands-silicea-6x.jpg');
+  assertBrandMark('hylands-silicea-6x', "Hyland's", 'hylands-mark.png');
   assertExactCarton(
     'hylands-prid-drawing-salve',
     "Hyland's",
@@ -17256,10 +17256,10 @@ function previewCatalogChecks33() {
       ['neo-synephrine-b171-extra-15', 'Neo-Synephrine', 'neo-synephrine-b171-plain', 'neo-synephrine-b171-extra-15.jpg'],
       ['neo-synephrine-b171-mild-15', 'Neo-Synephrine', 'neo-synephrine-b171-plain', 'neo-synephrine-b171-mild-15.jpg'],
       ['neo-synephrine-b171-regular-15', 'Neo-Synephrine', 'neo-synephrine-b171-plain', 'neo-synephrine-b171-regular-15.jpg'],
-      ['sinex-b172-moisturizing-uf-05', 'Vicks', 'sinex-b172-moisturizing-uf', 'sinex-b172-moisturizing-uf-05.jpg'],
-      ['sinex-b172-original-uf-05', 'Vicks', 'sinex-b172-original-uf', 'sinex-b172-original-uf-05.jpg'],
-      ['sinex-b172-vapocool-05', 'Vicks', 'sinex-b172-vapocool', 'sinex-b172-vapocool-05.jpg'],
-      ['sinex-b173-severe-original-15', 'Vicks', 'sinex-b172-vapocool', 'sinex-b173-severe-original-15.jpg'],
+      ['sinex-b172-moisturizing-uf-05', 'Vicks', 'sinex-b172-moisturizing-uf', 'vicks-mark.png'],
+      ['sinex-b172-original-uf-05', 'Vicks', 'sinex-b172-original-uf', 'vicks-mark.png'],
+      ['sinex-b172-vapocool-05', 'Vicks', 'sinex-b172-vapocool', 'vicks-mark.png'],
+      ['sinex-b173-severe-original-15', 'Vicks', 'sinex-b172-vapocool', 'vicks-mark.png'],
       ['theraflu-b175-flu-day-syrup-83', 'Theraflu', 'theraflu-b175-flu-day-syrup', 'theraflu-b175-flu-day-syrup-83.jpg'],
       ['theraflu-b175-severe-day-chews-20', 'Theraflu', 'theraflu-b175-severe-day-chews', 'theraflu-b175-severe-day-chews-20.jpg'],
       ['theraflu-b175-severe-night-chews-20', 'Theraflu', 'theraflu-b175-severe-night-chews', 'theraflu-b175-severe-night-chews-20.jpg'],
@@ -17476,14 +17476,14 @@ function previewCatalogChecks33() {
       ['advil-b184-dual-18', 'Advil', 'advil-b184-dual', 'advil-b184-dual-18.jpg'],
       ['advil-b184-dual-72', 'Advil', 'advil-b184-dual', 'advil-b184-dual-72.jpg'],
       ['advil-b184-back-144', 'Advil', 'advil-b184-dual', 'advil-b184-back-144.jpg'],
-      ['motrin-b184-df-berry-4', 'Motrin', 'motrin-b184-df-susp', 'motrin-b184-df-berry-4.jpg'],
+      ['motrin-b184-df-berry-4', 'Motrin', 'motrin-b184-df-susp', 'motrin-mark.png'],
       ['motrin-b184-df-berry-8', 'Motrin', 'motrin-b184-df-susp', 'motrin-b184-df-berry-8.jpg'],
-      ['motrin-b184-bubble-4', 'Motrin', 'motrin-b184-bubble', 'motrin-b184-bubble-4.jpg'],
-      ['motrin-b184-df-grape-24', 'Motrin', 'motrin-b184-df-chew', 'motrin-b184-df-grape-24.jpg'],
-      ['motrin-b184-dual-80', 'Motrin', 'motrin-b184-dual', 'motrin-b184-dual-80.jpg'],
+      ['motrin-b184-bubble-4', 'Motrin', 'motrin-b184-bubble', 'motrin-mark.png'],
+      ['motrin-b184-df-grape-24', 'Motrin', 'motrin-b184-df-chew', 'motrin-mark.png'],
+      ['motrin-b184-dual-80', 'Motrin', 'motrin-b184-dual', 'motrin-mark.png'],
       ['motrin-b184-dual-120', 'Motrin', 'motrin-b184-dual', 'motrin-b184-dual-120.jpg'],
       ['tylenol-b184-df-cherry-8', 'Tylenol', 'tylenol-b184-df-susp', 'tylenol-b184-df-cherry-8.jpg'],
-      ['tylenol-b184-bubble-4', 'Tylenol', 'tylenol-b184-bubble', 'tylenol-b184-bubble-4.jpg'],
+      ['tylenol-b184-bubble-4', 'Tylenol', 'tylenol-b184-bubble', 'tylenol-mark.png'],
     ];
     const seenFiles = new Set<string>();
     for (const [id, brand, formulaId, file] of painCartons) {
@@ -20627,7 +20627,6 @@ function previewCatalogChecks33() {
       ['natures-bounty-b198-red-yeast-rice-600-250', "Nature's Bounty", 'natures-bounty-b198-red-yeast-rice-600-250.jpg'],
       ['natures-bounty-b198-glucosamine-chondroitin-110', "Nature's Bounty", 'natures-bounty-b198-glucosamine-chondroitin-110.jpg'],
       ['slowfe-b201-iron-30', 'Slow Fe', 'slowfe-b201-iron-30.jpg'],
-      ['osteo-b201-inflammatory-response-30', 'Osteo Bi-Flex', 'osteo-b201-inflammatory-response-30.jpg'],
       ['osteo-b201-omega3-80', 'Osteo Bi-Flex', 'osteo-b201-omega3-80.jpg'],
       ['osteo-b201-triple-strength-80', 'Osteo Bi-Flex', 'osteo-b201-triple-strength-80.jpg'],
       ['osteo-b201-triple-strength-vitd-80', 'Osteo Bi-Flex', 'osteo-b201-triple-strength-vitd-80.jpg'],
@@ -20858,8 +20857,6 @@ function previewCatalogChecks33() {
       ['rainbow-b207-lugols-iodine-2oz', 'Rainbow Light', 'rainbow-b207-lugols-iodine-2oz.jpg'],
       ['rainbow-b208-magnesium-glycinate-powder-5oz', 'Rainbow Light', 'rainbow-b208-magnesium-glycinate-powder-5oz.jpg'],
       ['rainbow-b208-nad-advanced-gummies-60', 'Rainbow Light', 'rainbow-b208-nad-advanced-gummies-60.jpg'],
-      ['osteo-b209-triple-strength-turmeric-80', 'Osteo Bi-Flex', 'osteo-b209-triple-strength-turmeric-80.jpg'],
-      ['osteo-b209-triple-strength-magnesium-80', 'Osteo Bi-Flex', 'osteo-b209-triple-strength-magnesium-80.jpg'],
     ];
     const seen1020j = new Set<string>();
     for (const [id, brand, file] of batch1020j) {
@@ -20934,7 +20931,6 @@ function previewCatalogChecks33() {
       ['move-free-b212-ultra-triple-action-30', 'Move Free', 'move-free-b212-ultra-triple-action-30.jpg'],
       ['move-free-b212-advanced-plus-msm-d3-80', 'Move Free', 'move-free-b212-advanced-plus-msm-d3-80.jpg'],
       ['citracal-b212-maximum-plus-180', 'Citracal', 'citracal-b212-maximum-plus-180.jpg'],
-      ['citracal-b212-petites-200', 'Citracal', 'citracal-b212-petites-200.jpg'],
       ['citracal-b212-slow-release-1200-80', 'Citracal', 'citracal-b212-slow-release-1200-80.jpg'],
       ['caltrate-b213-gummy-bites-100', 'Caltrate', 'caltrate-b213-gummy-bites-100.jpg'],
     ];
@@ -22152,7 +22148,6 @@ function previewCatalogChecks33() {
       ['hilma-fiber-gummy', 'Hilma', 'hilma-fiber-gummy.jpg'],
       ['arrae-bloat-relief', 'Arrae', 'arrae-bloat-relief.jpg'],
       ['arrae-tribiotic-womens', 'Arrae', 'arrae-tribiotic-womens.jpg'],
-      ['trace-probiotic-55-billion', 'Trace Minerals', 'trace-probiotic-55-billion.jpg'],
       ['country-life-activated-charcoal', 'Country Life', 'country-life-activated-charcoal.jpg'],
       ['codeage-akkermansia', 'Codeage', 'codeage-akkermansia.jpg'],
       ['gol-once-daily-womens-probiotic', 'Garden of Life', 'gol-once-daily-womens-probiotic.jpg'],
@@ -23390,12 +23385,10 @@ function previewCatalogChecks33() {
       ['pepcid-b161-original-90', 'Pepcid', 'pepcid-b161-original-90.jpg'],
       ['pepcid-b161-max-25', 'Pepcid', 'pepcid-b161-max-25.jpg'],
       ['pepcid-b161-max-50', 'Pepcid', 'pepcid-b161-max-50.jpg'],
-      ['pepcid-b161-max-75', 'Pepcid', 'pepcid-b161-max-75.jpg'],
       ['pepcid-b161-icy-20', 'Pepcid', 'pepcid-b161-icy-20.jpg'],
       ['pepcid-b161-icy-40', 'Pepcid', 'pepcid-b161-icy-40.jpg'],
       ['pepcid-b161-complete-berry-25', 'Pepcid', 'pepcid-b161-complete-berry-25.jpg'],
       ['pepcid-b161-complete-berry-50', 'Pepcid', 'pepcid-b161-complete-berry-50.jpg'],
-      ['pepcid-b161-complete-berry-70', 'Pepcid', 'pepcid-b161-complete-berry-70.jpg'],
     ];
     const seen1530b = new Set<string>();
     for (const [id, brand, file] of batch1530b) {
@@ -25225,3 +25218,14 @@ function previewCatalogPhotoAuditMarks() {
   assertBrandMark('goodsense-b113-antacid-fruit-chews-5411', 'GoodSense', 'goodsense-mark.png');
 }
 previewCatalogPhotoAuditMarks();
+
+function previewCatalogPhotoAuditMarks2() {
+  assertBrandMark('osteo-b201-inflammatory-response-30', 'Osteo Bi-Flex', 'osteo-biflex-mark.png');
+  assertBrandMark('osteo-b209-triple-strength-turmeric-80', 'Osteo Bi-Flex', 'osteo-biflex-mark.png');
+  assertBrandMark('osteo-b209-triple-strength-magnesium-80', 'Osteo Bi-Flex', 'osteo-biflex-mark.png');
+  assertBrandMark('citracal-b212-petites-200', 'Citracal', 'bayer-mark.png');
+  assertBrandMark('trace-probiotic-55-billion', 'Trace Minerals', 'trace-minerals-mark.png');
+  assertBrandMark('pepcid-b161-max-75', 'Pepcid', 'pepcid-mark.png');
+  assertBrandMark('pepcid-b161-complete-berry-70', 'Pepcid', 'pepcid-mark.png');
+}
+previewCatalogPhotoAuditMarks2();
