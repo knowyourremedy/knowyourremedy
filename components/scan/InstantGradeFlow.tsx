@@ -10,7 +10,7 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { confidentCatalogMatch } from '@/lib/scan/catalogMatch';
-import { instantGradeFromLines, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence } from '@/lib/scan/instantGrade';
+import { gradeWithConfirmedCandidate, instantGradeFromLines, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence, type ConfirmCandidate } from '@/lib/scan/instantGrade';
 import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
 import {
   getSavedScansServerSnapshot,
@@ -159,6 +159,10 @@ export default function InstantGradeFlow({
   const [readFailures, setReadFailures] = useState<string[]>([]);
   const [unknown, setUnknown] = useState<string[]>([]);
   const [unsettled, setUnsettled] = useState<string[]>([]);
+  const [confirmCandidate, setConfirmCandidate] = useState<ConfirmCandidate | null>(null);
+  const [sourceLines, setSourceLines] = useState<string[]>([]);
+  const [sourceUnclear, setSourceUnclear] = useState<string[]>([]);
+  const [scannedAt, setScannedAt] = useState('');
   const [identity, setIdentity] = useState<LabelIdentity | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -206,16 +210,29 @@ export default function InstantGradeFlow({
           setReadFailures(result.readFailures);
           setUnknown(result.unknown);
           setUnsettled(result.unsettled);
+          setConfirmCandidate(result.confirmCandidate);
+          setSourceLines(read.inactiveLines);
+          setSourceUnclear(read.unclear);
+        } else {
+          setConfirmCandidate(null);
+          setSourceLines([]);
+          setSourceUnclear([]);
         }
+      } else {
+        setConfirmCandidate(null);
+        setSourceLines([]);
+        setSourceUnclear([]);
       }
     } catch (err) {
       console.error('instant grade read failed', err instanceof Error ? err.message : 'unknown');
     }
     const id = `${upc}-${Date.now()}`;
+    const at = new Date().toISOString();
+    setScannedAt(at);
     rememberPreviouslyScanned({
       id,
       upc,
-      at: new Date().toISOString(),
+      at,
       verdict: graded,
       front: next.front,
       ingredients: next.ingredients,
@@ -238,6 +255,37 @@ export default function InstantGradeFlow({
     setVerdict(graded);
     setBusy(false);
     setStep('result');
+  }
+
+  function acceptConfirm() {
+    if (!confirmCandidate) return;
+    const result = gradeWithConfirmedCandidate(sourceLines, sourceUnclear, confirmCandidate);
+    setConfirmCandidate(result.confirmCandidate);
+    setReadFailures(result.readFailures);
+    setUnknown(result.unknown);
+    setUnsettled(result.unsettled);
+    if (result.graded && result.verdict) {
+      setVerdict(result.verdict);
+      setBlocked([]);
+      if (savedId && photos) {
+        rememberPreviouslyScanned({
+          id: savedId,
+          upc,
+          at: scannedAt || new Date().toISOString(),
+          verdict: result.verdict,
+          front: photos.front,
+          ingredients: photos.ingredients,
+          facts: photos.facts,
+        });
+      }
+      return;
+    }
+    setVerdict(null);
+    setBlocked(sourceLines);
+  }
+
+  function declineConfirm() {
+    setConfirmCandidate(null);
   }
 
   return (
@@ -300,6 +348,9 @@ export default function InstantGradeFlow({
           readFailures={readFailures}
           unknown={unknown}
           unsettled={unsettled}
+          confirmCandidate={confirmCandidate}
+          onConfirm={acceptConfirm}
+          onDeclineConfirm={declineConfirm}
           identity={identity}
           photos={photos}
           catalog={catalog}
@@ -352,14 +403,11 @@ function UngradedCopy({
   return (
     <>
       {retake ? failures.map((token) => (
-        <button
-          key={token}
-          type="button"
-          onClick={onRetake}
-          style={{ ...cant, display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: 0, cursor: onRetake ? 'pointer' : 'default' }}
-        >
-          {readFailureSentence(token)}
-        </button>
+        <p key={token} style={cant}>
+          {onRetake
+            ? `We couldn’t make out ${token} — it looks blurry or incomplete.`
+            : readFailureSentence(token)}
+        </p>
       )) : (
         <>
           {open.map((token) => (
@@ -370,6 +418,11 @@ function UngradedCopy({
           ))}
         </>
       )}
+      {onRetake && retake ? (
+        <button type="button" className="kyr-grade-primary" onClick={onRetake} style={primary}>
+          Retake photo
+        </button>
+      ) : null}
       {retake || unknowns.length === 0 ? null : <p style={cant}>{SAVED_PHOTOS_LINE}</p>}
     </>
   );
@@ -382,6 +435,9 @@ export function InstantGradeResult({
   readFailures,
   unknown,
   unsettled,
+  confirmCandidate = null,
+  onConfirm,
+  onDeclineConfirm,
   identity,
   photos,
   catalog,
@@ -398,6 +454,9 @@ export function InstantGradeResult({
   readFailures?: string[];
   unknown?: string[];
   unsettled?: string[];
+  confirmCandidate?: ConfirmCandidate | null;
+  onConfirm?: () => void;
+  onDeclineConfirm?: () => void;
   identity: LabelIdentity | null;
   photos: Photos | null;
   catalog: RatingRecord[];
@@ -408,13 +467,22 @@ export function InstantGradeResult({
   onOpenProduct: (id: string) => void;
   showPhotos?: boolean;
 }) {
-  const similar = !verdict && identity ? similarCleanOrUsable(catalog, identity) : [];
+  const similar = !verdict && !confirmCandidate && identity ? similarCleanOrUsable(catalog, identity) : [];
   return (
     <div style={scroll}>
+      <style>{GRADE_BUTTON_CSS}</style>
       <button type="button" onClick={onBack} style={textButton}>Back</button>
       <div style={resultCard}>
         <p style={upcLine}>{upc}</p>
-        {verdict ? <GradeBadge verdict={verdict} /> : (
+        {confirmCandidate ? (
+          <div style={confirmBlock}>
+            <p style={confirmQuestion}>It looked a little blurry — is {confirmCandidate.candidate} on the label?</p>
+            <div style={confirmRow}>
+              <button type="button" className="kyr-grade-primary" onClick={onConfirm} style={confirmYes}>Yes</button>
+              <button type="button" className="kyr-grade-secondary" onClick={onDeclineConfirm} style={confirmNo}>No</button>
+            </div>
+          </div>
+        ) : verdict ? <GradeBadge verdict={verdict} /> : (
           <UngradedCopy
             blocked={blocked}
             readFailures={readFailures}
@@ -423,8 +491,8 @@ export function InstantGradeResult({
             onRetake={onRetake}
           />
         )}
-        <p style={reviewLine}>{FOUND_LINE}</p>
-        {onToggleSaved ? (
+        {confirmCandidate ? null : <p style={reviewLine}>{FOUND_LINE}</p>}
+        {!confirmCandidate && onToggleSaved ? (
           <button
             type="button"
             aria-label={saved ? 'Remove from cabinet' : 'Save to cabinet'}
@@ -434,10 +502,10 @@ export function InstantGradeResult({
             <StarIcon filled={saved} />
           </button>
         ) : null}
-        {showPhotos && photos?.front ? <PhotoFrame src={photos.front} label="Front" /> : null}
-        {showPhotos && photos?.ingredients ? <PhotoFrame src={photos.ingredients} label="Other ingredients" /> : null}
-        {showPhotos && photos?.facts ? <PhotoFrame src={photos.facts} label="Supplement Facts" /> : null}
-        {similar.length > 0 ? (
+        {!confirmCandidate && showPhotos && photos?.front ? <PhotoFrame src={photos.front} label="Front" /> : null}
+        {!confirmCandidate && showPhotos && photos?.ingredients ? <PhotoFrame src={photos.ingredients} label="Other ingredients" /> : null}
+        {!confirmCandidate && showPhotos && photos?.facts ? <PhotoFrame src={photos.facts} label="Supplement Facts" /> : null}
+        {!confirmCandidate && similar.length > 0 ? (
           <div>
             <p style={comparableHeader}>Here are some comparable options in our database.</p>
             {similar.map((record) => (
@@ -862,6 +930,63 @@ const primary: CSSProperties = {
   fontFamily: 'inherit',
   cursor: 'pointer',
 };
+
+const secondary: CSSProperties = {
+  width: '100%',
+  marginTop: '0.55rem',
+  background: '#fff',
+  color: GREEN,
+  border: `2px solid ${GREEN}`,
+  borderRadius: 999,
+  padding: '0.7rem 0.9rem',
+  fontWeight: 700,
+  fontFamily: 'inherit',
+  cursor: 'pointer',
+};
+
+const confirmBlock: CSSProperties = {
+  marginTop: '1.6rem',
+  marginBottom: '0.4rem',
+};
+
+const confirmQuestion: CSSProperties = {
+  margin: 0,
+  color: '#1a2e27',
+  fontSize: '1.08rem',
+  lineHeight: 1.45,
+  textAlign: 'center',
+};
+
+const confirmRow: CSSProperties = {
+  display: 'flex',
+  gap: '0.85rem',
+  marginTop: '1.45rem',
+};
+
+const confirmYes: CSSProperties = {
+  ...primary,
+  flex: 1,
+  width: 'auto',
+  marginTop: 0,
+  minHeight: '3.5rem',
+  fontSize: '1.08rem',
+};
+
+const confirmNo: CSSProperties = {
+  ...secondary,
+  flex: 1,
+  width: 'auto',
+  marginTop: 0,
+  minHeight: '3.5rem',
+  fontSize: '1.08rem',
+};
+
+const GRADE_BUTTON_CSS = `
+.kyr-grade-primary:hover { background: #243f35 !important; }
+.kyr-grade-primary:active { background: #1b332b !important; }
+.kyr-grade-secondary:hover { background: #e7efe9 !important; }
+.kyr-grade-secondary:active { background: #d5e4da !important; }
+`;
 
 const cant: CSSProperties = {
   margin: '0.8rem 0 0',
