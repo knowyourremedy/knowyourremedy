@@ -225,7 +225,7 @@ export default function CompareReadersPage() {
       <h1 style={{ fontFamily: 'var(--font-playfair), serif', fontWeight: 500, fontSize: '1.8rem' }}>
         Label reader comparison
       </h1>
-      <p style={{ color: '#5c574e' }}>Photos only. The live scanner still uses gpt-4o-mini.</p>
+      <p style={{ color: '#5c574e' }}>Photos only. The live scanner uses grok-4.3.</p>
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
         <Pill label="OpenAI ready" on={Boolean(envStatus?.openai)} />
         <Pill label="xAI ready" on={Boolean(envStatus?.xai)} />
