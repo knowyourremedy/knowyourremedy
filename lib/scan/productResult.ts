@@ -16,16 +16,16 @@ export function activesStartOpen(activeCount: number, inactiveCount: number): bo
   return inactiveCount <= 5 || activeCount <= 5;
 }
 
+export type InactiveGroupKind = 'high' | 'limited' | 'cleared';
+
 /**
- * A group of 5 or fewer opens. A cleared-only group still opens when it is longer.
- * A flagged group longer than 5 stays closed until tapped.
+ * One non-empty inactive category opens. Two or more categories start collapsed.
  */
-export function inactiveGroupStartsOpen(
-  count: number,
-  kind: 'high' | 'limited' | 'cleared',
-  onlyCleared: boolean,
-): boolean {
-  if (count <= 0) return false;
-  if (count <= 5) return true;
-  return kind === 'cleared' && onlyCleared;
+export function defaultOpenInactiveGroups(counts: {
+  high?: number;
+  limited?: number;
+  cleared?: number;
+}): InactiveGroupKind[] {
+  const present = (['high', 'limited', 'cleared'] as const).filter((kind) => (counts[kind] ?? 0) > 0);
+  return present.length === 1 ? [present[0]] : [];
 }
