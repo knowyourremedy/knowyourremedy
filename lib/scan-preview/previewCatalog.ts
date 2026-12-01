@@ -2594,10 +2594,10 @@ function previewCatalogChecks6() {
     'NOW',
     'now-msm-methylsulfonylmethane-120.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'now-chondroitin-sulfate-600-mg-120',
     'NOW',
-    'now-chondroitin-sulfate-600-mg-120.jpg',
+    'now-mark.png',
   );
   assertExactCarton(
     'now-curcufresh-curcumin-500-mg-60',
@@ -2682,10 +2682,10 @@ function previewCatalogChecks6() {
     'NOW',
     'now-certified-organic-turmeric-extract-2-fl-oz-59-ml.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'now-sports-advanced-joint-support-60',
     'NOW',
-    'now-sports-advanced-joint-support-60.jpg',
+    'now-mark.png',
   );
   assertExactCarton(
     'now-glucosamine-sulfate-120',
@@ -3397,13 +3397,13 @@ function previewCatalogChecks7() {
   assertExactCarton('voltaren-arthritis-pain-gel', 'Voltaren', 'voltaren-arthritis-pain-gel.jpg');
   assertExactCarton('aspercreme-arthritis-pain-gel-fragrance', 'Aspercreme', 'aspercreme-arthritis-pain-gel-fragrance.jpg');
   assertExactCarton('salonpas-pain-relieving-jet-spray', 'Salonpas', 'salonpas-pain-relieving-jet-spray.jpg');
-  assertExactCarton('icy-hot-performance-dry-spray', 'Icy Hot', 'icy-hot-performance-dry-spray.jpg');
-  assertExactCarton('icy-hot-dry-spray-original', 'Icy Hot', 'icy-hot-dry-spray-original.jpg');
-  assertExactCarton('icy-hot-pro-dry-spray', 'Icy Hot', 'icy-hot-pro-dry-spray.jpg');
-  assertExactCarton('icy-hot-lidocaine-dry-spray', 'Icy Hot', 'icy-hot-lidocaine-dry-spray.jpg');
+  assertBrandMark('icy-hot-performance-dry-spray', 'Icy Hot', 'icy-hot-mark.png');
+  assertBrandMark('icy-hot-dry-spray-original', 'Icy Hot', 'icy-hot-mark.png');
+  assertBrandMark('icy-hot-pro-dry-spray', 'Icy Hot', 'icy-hot-mark.png');
+  assertBrandMark('icy-hot-lidocaine-dry-spray', 'Icy Hot', 'icy-hot-mark.png');
   assertExactCarton('aspercreme-lidocaine-dry-spray', 'Aspercreme', 'aspercreme-lidocaine-dry-spray.jpg');
   assertExactCarton('salonpas-deep-relieving-gel', 'Salonpas', 'salonpas-deep-relieving-gel.jpg');
-  assertExactCarton('icy-hot-original-balm', 'Icy Hot', 'icy-hot-original-balm.jpg');
+  assertBrandMark('icy-hot-original-balm', 'Icy Hot', 'icy-hot-mark.png');
   assertExactCarton('salonpas-lidocaine-plus-liquid', 'Salonpas', 'salonpas-lidocaine-plus-liquid.jpg');
   assertExactCarton('aspercreme-original-cream', 'Aspercreme', 'aspercreme-original-cream.jpg');
   assertExactCarton('aspercreme-professional-cream', 'Aspercreme', 'aspercreme-professional-cream.jpg');
@@ -11001,10 +11001,10 @@ function previewCatalogChecks13() {
     'Nutricost',
     'nutricost-sage-extract-120-capsules.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'healtha2z-b96-apap-325',
     'HealthA2Z',
-    'healtha2z-b96-apap-325.jpg',
+    'healtha2z-mark.png',
   );
   assertExactCarton(
     'healtha2z-b96-dual-action',
@@ -11079,10 +11079,10 @@ function previewCatalogChecks13() {
     'HealthA2Z',
     'healtha2z-b98-apap-650-300.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'healtha2z-b98-naproxen-220-10x24',
     'HealthA2Z',
-    'healtha2z-b98-naproxen-220-10x24.jpg',
+    'healtha2z-mark.png',
   );
   assertExactCarton(
     'healtha2z-b99-aspirin-81-dye-free',
@@ -12358,23 +12358,23 @@ function previewCatalogChecks15() {
     'Zyrtec',
     'zyrtec-b132-dye-free-chew-24ct.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'zyrtec-b132-kids-dissolve-24ct',
     'Zyrtec',
-    'zyrtec-b132-kids-dissolve-24ct.jpg',
+    'zyrtec-mark.png',
   );
   assertExactCarton(
     'zyrtec-b132-adult-dissolve-24ct',
     'Zyrtec',
     'zyrtec-b132-adult-dissolve-24ct.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'zyrtec-b132-adult-dissolve-12ct',
     'Zyrtec',
-    'zyrtec-b132-adult-dissolve-12ct.jpg',
+    'zyrtec-mark.png',
   );
-  assertExactCarton('zyrtec-b132-gels-25ct', 'Zyrtec', 'zyrtec-b132-gels-25ct.jpg');
-  assertExactCarton('zyrtec-b132-gels-65ct', 'Zyrtec', 'zyrtec-b132-gels-65ct.jpg');
+  assertBrandMark('zyrtec-b132-gels-25ct', 'Zyrtec', 'zyrtec-mark.png');
+  assertBrandMark('zyrtec-b132-gels-65ct', 'Zyrtec', 'zyrtec-mark.png');
   assertExactCarton('claritin-b136-tablets-30', 'Claritin', 'claritin-b136-tablets-30.jpg');
   assertExactCarton('claritin-b136-tablets-70', 'Claritin', 'claritin-b136-tablets-70.jpg');
   assertExactCarton(
@@ -12481,10 +12481,10 @@ function previewCatalogChecks16() {
     'HealthA2Z',
     'healtha2z-b102-doxylamine-25.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'goodsense-b109-nighttime-sleep-aid-bc4e-100',
     'GoodSense',
-    'goodsense-b109-nighttime-sleep-aid-bc4e-100.jpg',
+    'goodsense-mark.png',
   );
   assertBrandMark('aplushealth-b93-sleep-50-160', 'A+Health', 'aplus-health-mark.png');
   assertBrandMark('aplushealth-b94-sleep-blue', 'A+Health', 'aplus-health-mark.png');
@@ -13295,7 +13295,7 @@ function previewCatalogChecks29() {
     ['healtha2z-b100-dph-25-24x6', 'healtha2z-b100-dph-25-24', 'HealthA2Z', 'healtha2z-mark.png'],
     ['healtha2z-b100-dph-25-30x24', 'healtha2z-b100-dph-25-24', 'HealthA2Z', 'healtha2z-mark.png'],
     ['healtha2z-b100-dph-25-24x24', 'healtha2z-b100-dph-25-24', 'HealthA2Z', 'healtha2z-mark.png'],
-    ['goodsense-b109-nighttime-sleep-aid-bc4e-100', 'goodsense-b109-nighttime-sleep-aid-bc4e', 'GoodSense', 'goodsense-b109-nighttime-sleep-aid-bc4e-100.jpg'],
+    ['goodsense-b109-nighttime-sleep-aid-bc4e-100', 'goodsense-b109-nighttime-sleep-aid-bc4e', 'GoodSense', 'goodsense-mark.png'],
   ] as const) {
     const image = previewOverlayImage({ id, formulaId, brand });
     if (!image?.url.endsWith(`/${file}`)) {
@@ -21933,13 +21933,13 @@ function previewCatalogChecks33() {
     if (
       !aloeMax?.verifiedSku
       || !aloeMax.url.endsWith('/natures-way-aloe-maxlax.jpg')
-      || !aloeLatex?.verifiedSku
-      || !aloeLatex.url.endsWith('/natures-way-aloe.jpg')
+      || aloeLatex?.verifiedSku
+      || !aloeLatex.url.endsWith('/natures-way-mark.png')
       || !aloeLax?.verifiedSku
       || !aloeLax.url.endsWith('/natures-way-aloelax.jpg')
       || new Set([aloeMax.url, aloeLatex.url, aloeLax.url]).size !== 3
     ) {
-      throw new Error('Aloe MAXLAX, Aloe Latex, and Aloelax must keep three different cartons');
+      throw new Error('Aloe MAXLAX and Aloelax keep their cartons. Aloe Latex uses the Nature\'s Way mark.');
     }
   }
 
@@ -21957,14 +21957,8 @@ function previewCatalogChecks33() {
       ['azo-b251-boric-30', 'AZO', 'azo-b251-boric-30.jpg'],
       ['azo-b251-d-mannose-packets-10', 'AZO', 'azo-b251-d-mannose-packets-10.jpg'],
       ['azo-b251-cranberry-softgel-100', 'AZO', 'azo-b251-cranberry-softgel-100.jpg'],
-      ['natures-way-slippery-elm-bark', "Nature's Way", 'natures-way-slippery-elm-bark.jpg'],
       ['natures-way-uva-ursi-leaves', "Nature's Way", 'natures-way-uva-ursi-leaves.jpg'],
-      ['natures-way-youthful-you-dhea-5mg', "Nature's Way", 'natures-way-youthful-you-dhea-5mg.jpg'],
-      ['natures-way-aloe', "Nature's Way", 'natures-way-aloe.jpg'],
       ['natures-way-aloelax', "Nature's Way", 'natures-way-aloelax.jpg'],
-      ['natures-way-alpha-lipoic-acid', "Nature's Way", 'natures-way-alpha-lipoic-acid.jpg'],
-      ['natures-way-artichoke', "Nature's Way", 'natures-way-artichoke.jpg'],
-      ['natures-way-complete-liver-cleanse', "Nature's Way", 'natures-way-complete-liver-cleanse.jpg'],
     ];
     const seen1022a = new Set<string>();
     for (const [id, brand, file] of batch1022a) {
@@ -22966,7 +22960,6 @@ function previewCatalogChecks33() {
       ['welmate-b88-esomeprazole-2pack', 'WELMATE', 'welmate-b88-esomeprazole-2pack.jpg'],
       ['welmate-b88-loperamide-simethicone', 'WELMATE', 'welmate-b88-loperamide-simethicone.jpg'],
       ['welmate-b90-simethicone-125', 'WELMATE', 'welmate-b90-simethicone-125.jpg'],
-      ['aplushealth-b93-loperamide-24', 'A+Health', 'aplushealth-b93-loperamide-24.jpg'],
     ];
     const seen1023b = new Set<string>();
     for (const [id, brand, file] of batch1023b) {
@@ -23045,8 +23038,6 @@ function previewCatalogChecks33() {
       ['healtha2z-b99-famotidine-20-443', 'HealthA2Z', 'healtha2z-b99-famotidine-20-443.jpg'],
       ['healtha2z-b99-famotidine-20-443-225', 'HealthA2Z', 'healtha2z-b99-famotidine-20-443-225.jpg'],
       ['healtha2z-b99-famotidine-20-443-365', 'HealthA2Z', 'healtha2z-b99-famotidine-20-443-365.jpg'],
-      ['healtha2z-b99-famotidine-20-443-50x24', 'HealthA2Z', 'healtha2z-b99-famotidine-20-443-50x24.jpg'],
-      ['healtha2z-b99-famotidine-20-443-10x24', 'HealthA2Z', 'healtha2z-b99-famotidine-20-443-10x24.jpg'],
       ['healtha2z-b101-bisacodyl-398', 'HealthA2Z', 'healtha2z-b101-bisacodyl-398.jpg'],
       ['healtha2z-b101-bisacodyl-398-25', 'HealthA2Z', 'healtha2z-b101-bisacodyl-398-25.jpg'],
     ];
@@ -23128,13 +23119,9 @@ function previewCatalogChecks33() {
     const batch1023d: [string, string, string][] = [
       ['healtha2z-b101-bisacodyl-398-600', 'HealthA2Z', 'healtha2z-b101-bisacodyl-398-600.jpg'],
       ['healtha2z-b101-bisacodyl-398-250', 'HealthA2Z', 'healtha2z-b101-bisacodyl-398-250.jpg'],
-      ['healtha2z-b101-bisacodyl-398-250-fpa015', 'HealthA2Z', 'healtha2z-b101-bisacodyl-398-250-fpa015.jpg'],
       ['healtha2z-b101-bisacodyl-398-600-fp0917', 'HealthA2Z', 'healtha2z-b101-bisacodyl-398-600-fp0917.jpg'],
       ['healtha2z-b101-bisacodyl-404', 'HealthA2Z', 'healtha2z-b101-bisacodyl-404.jpg'],
       ['healtha2z-b101-bismuth-262', 'HealthA2Z', 'healtha2z-b101-bismuth-262.jpg'],
-      ['healtha2z-b101-bismuth-262-200', 'HealthA2Z', 'healtha2z-b101-bismuth-262-200.jpg'],
-      ['healtha2z-b101-bismuth-262-288', 'HealthA2Z', 'healtha2z-b101-bismuth-262-288.jpg'],
-      ['healtha2z-b101-bismuth-262-720', 'HealthA2Z', 'healtha2z-b101-bismuth-262-720.jpg'],
       ['healtha2z-b101-bismuth-262-30', 'HealthA2Z', 'healtha2z-b101-bismuth-262-30.jpg'],
       ['healtha2z-b101-calcium-500', 'HealthA2Z', 'healtha2z-b101-calcium-500.jpg'],
       ['healtha2z-b101-docusate-420', 'HealthA2Z', 'healtha2z-b101-docusate-420.jpg'],
@@ -23341,16 +23328,7 @@ function previewCatalogChecks33() {
     // Digestive night run 2026-10-23 5:30 AM PT batch 1.
     // Ten cartons. Ten attempted rows stay on the official brand mark.
     const batch1530a: [string, string, string][] = [
-      ['goodsense-b110-fiber-a65c', 'GoodSense', 'goodsense-b110-fiber-a65c.jpg'],
-      ['goodsense-b112-omeprazole-817b', 'GoodSense', 'goodsense-b112-omeprazole-817b.jpg'],
-      ['goodsense-b112-esomeprazole-magnesium-bcb4', 'GoodSense', 'goodsense-b112-esomeprazole-magnesium-bcb4.jpg'],
-      ['goodsense-b112-omeprazole-c62e', 'GoodSense', 'goodsense-b112-omeprazole-c62e.jpg'],
-      ['goodsense-b112-esomeprazole-magnesium-35c8', 'GoodSense', 'goodsense-b112-esomeprazole-magnesium-35c8.jpg'],
       ['goodsense-b112-omeprazole-delayed-release-d05d', 'GoodSense', 'goodsense-b112-omeprazole-delayed-release-d05d.jpg'],
-      ['goodsense-b112-extra-strength-antacid-74c0', 'GoodSense', 'goodsense-b112-extra-strength-antacid-74c0.jpg'],
-      ['goodsense-b112-ultra-strength-antacid-74c0', 'GoodSense', 'goodsense-b112-ultra-strength-antacid-74c0.jpg'],
-      ['goodsense-b112-ultra-strength-antacid-peppermint-0eb5', 'GoodSense', 'goodsense-b112-ultra-strength-antacid-peppermint-0eb5.jpg'],
-      ['goodsense-b112-regular-strength-antacid-peppermint-0eb5', 'GoodSense', 'goodsense-b112-regular-strength-antacid-peppermint-0eb5.jpg'],
     ];
     const seen1530a = new Set<string>();
     for (const [id, brand, file] of batch1530a) {
@@ -23408,12 +23386,6 @@ function previewCatalogChecks33() {
     // Digestive night run 2026-10-23 5:30 AM PT batch 2.
     // Sixteen cartons. Four attempted rows stay on the official brand mark.
     const batch1530b: [string, string, string][] = [
-      ['goodsense-b112-ultra-strength-antacid-assorted-frui-e6fb', 'GoodSense', 'goodsense-b112-ultra-strength-antacid-assorted-frui-e6fb.jpg'],
-      ['goodsense-b112-extra-strength-antacid-assorted-frui-e6fb', 'GoodSense', 'goodsense-b112-extra-strength-antacid-assorted-frui-e6fb.jpg'],
-      ['goodsense-b112-maximum-strength-stomach-relief-528-2970', 'GoodSense', 'goodsense-b112-maximum-strength-stomach-relief-528-2970.jpg'],
-      ['goodsense-b113-antacid-soft-chew-e3e9', 'GoodSense', 'goodsense-b113-antacid-soft-chew-e3e9.jpg'],
-      ['goodsense-b113-dual-action-complete-258b', 'GoodSense', 'goodsense-b113-dual-action-complete-258b.jpg'],
-      ['goodsense-b113-antacid-fruit-chews-5411', 'GoodSense', 'goodsense-b113-antacid-fruit-chews-5411.jpg'],
       ['pepcid-b161-original-30', 'Pepcid', 'pepcid-b161-original-30.jpg'],
       ['pepcid-b161-original-90', 'Pepcid', 'pepcid-b161-original-90.jpg'],
       ['pepcid-b161-max-25', 'Pepcid', 'pepcid-b161-max-25.jpg'],
@@ -25221,3 +25193,35 @@ function previewCatalogChecks33() {
   }
 }
 previewCatalogChecks33();
+
+function previewCatalogPhotoAuditMarks() {
+  assertBrandMark('natures-way-slippery-elm-bark', "Nature's Way", 'natures-way-mark.png');
+  assertBrandMark('natures-way-youthful-you-dhea-5mg', "Nature's Way", 'natures-way-mark.png');
+  assertBrandMark('natures-way-aloe', "Nature's Way", 'natures-way-mark.png');
+  assertBrandMark('natures-way-alpha-lipoic-acid', "Nature's Way", 'natures-way-mark.png');
+  assertBrandMark('natures-way-artichoke', "Nature's Way", 'natures-way-mark.png');
+  assertBrandMark('natures-way-complete-liver-cleanse', "Nature's Way", 'natures-way-mark.png');
+  assertBrandMark('aplushealth-b93-loperamide-24', 'A+Health', 'aplus-health-mark.png');
+  assertBrandMark('healtha2z-b99-famotidine-20-443-50x24', 'HealthA2Z', 'healtha2z-mark.png');
+  assertBrandMark('healtha2z-b99-famotidine-20-443-10x24', 'HealthA2Z', 'healtha2z-mark.png');
+  assertBrandMark('healtha2z-b101-bisacodyl-398-250-fpa015', 'HealthA2Z', 'healtha2z-mark.png');
+  assertBrandMark('healtha2z-b101-bismuth-262-200', 'HealthA2Z', 'healtha2z-mark.png');
+  assertBrandMark('healtha2z-b101-bismuth-262-288', 'HealthA2Z', 'healtha2z-mark.png');
+  assertBrandMark('healtha2z-b101-bismuth-262-720', 'HealthA2Z', 'healtha2z-mark.png');
+  assertBrandMark('goodsense-b110-fiber-a65c', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-omeprazole-817b', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-esomeprazole-magnesium-bcb4', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-omeprazole-c62e', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-esomeprazole-magnesium-35c8', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-extra-strength-antacid-74c0', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-ultra-strength-antacid-74c0', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-ultra-strength-antacid-peppermint-0eb5', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-regular-strength-antacid-peppermint-0eb5', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-ultra-strength-antacid-assorted-frui-e6fb', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-extra-strength-antacid-assorted-frui-e6fb', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b112-maximum-strength-stomach-relief-528-2970', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b113-antacid-soft-chew-e3e9', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b113-dual-action-complete-258b', 'GoodSense', 'goodsense-mark.png');
+  assertBrandMark('goodsense-b113-antacid-fruit-chews-5411', 'GoodSense', 'goodsense-mark.png');
+}
+previewCatalogPhotoAuditMarks();
