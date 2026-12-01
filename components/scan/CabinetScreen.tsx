@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import {
-  brandBandColor,
   buildCabinetShelves,
   cabinetJumpBarVisible,
   cabinetScanFace,
+  cabinetShelfLabels,
   cabinetVerdictStyle,
   containerShape,
   type CabinetShelf,
@@ -177,7 +177,7 @@ function ShelfBay({
             zIndex: 2,
             display: 'flex',
             alignItems: 'flex-end',
-            gap: 8,
+            gap: 6,
             overflowX: 'auto',
             overflowY: 'hidden',
             WebkitOverflowScrolling: 'touch',
@@ -186,10 +186,13 @@ function ShelfBay({
             scrollbarWidth: 'none',
           }}
         >
-          {shelf.items.map((item) => {
-            const face = item.kind === 'product'
+          {(() => {
+            const faces = shelf.items.map((item) => item.kind === 'product'
               ? { brand: item.record.brand, productName: item.record.productName, form: item.record.form, verdict: item.record.verdict }
-              : { ...cabinetScanFace(item.scan), verdict: item.scan.verdict };
+              : { ...cabinetScanFace(item.scan), verdict: item.scan.verdict });
+            const labels = cabinetShelfLabels(faces);
+            return faces.map((face, index) => {
+            const item = shelf.items[index];
             const verdict = cabinetVerdictStyle(face.verdict);
             const shape = containerShape({
               form: face.form,
@@ -199,7 +202,7 @@ function ShelfBay({
             return (
               <div key={itemKey(item)} style={{
                 flexShrink: 0,
-                width: 90,
+                width: 106,
                 position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
@@ -209,10 +212,9 @@ function ShelfBay({
               }}>
                 <CabinetContainer
                   shape={shape}
-                  band={brandBandColor(face.brand)}
                   brand={face.brand}
-                  productName={face.productName}
-                  form={face.form}
+                  brandLine={labels[index].brand}
+                  subtitle={labels[index].subtitle}
                   label={`${face.brand} ${face.productName}`.trim()}
                   onOpen={() => {
                     if (item.kind === 'product') onOpenProduct(item.record.id);
@@ -228,6 +230,10 @@ function ShelfBay({
                   background: verdict.background,
                   color: verdict.color,
                   borderRadius: 999,
+                  border: face.verdict === 'caution' ? '1.5px solid rgba(255, 255, 255, 0.92)' : '1.5px solid transparent',
+                  boxShadow: face.verdict === 'caution'
+                    ? '0 2px 5px rgba(0, 0, 0, 0.38)'
+                    : '0 1px 3px rgba(0, 0, 0, 0.28)',
                   padding: '0.1rem 0.42rem',
                   fontSize: '0.62rem',
                   fontWeight: 800,
@@ -238,7 +244,8 @@ function ShelfBay({
                 </span>
               </div>
             );
-          })}
+            });
+          })()}
         </div>
         {hint ? (
           <div aria-hidden="true" style={{

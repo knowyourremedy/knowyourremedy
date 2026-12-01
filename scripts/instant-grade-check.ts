@@ -12,7 +12,11 @@ import {
   brandBandColor,
   buildCabinetShelves,
   cabinetJumpBarVisible,
+  cabinetLabelParts,
+  cabinetShelfLabels,
+  cabinetTitleFontSize,
   containerShape,
+  getBrandLabelColor,
   hydrateStarredScans,
 } from '../lib/scan/cabinetShelves';
 import type { RatingRecord } from '../lib/ratingRecord';
@@ -413,6 +417,77 @@ const shapes: Array<[string, string]> = [
   ['Hydrocortisone Cream', 'tube'],
   ['365 Loratadine 10 mg Tablets', 'bottle'],
 ];
+const phillips = cabinetLabelParts({
+  brand: "Phillips'",
+  productName: "Phillips' Original Milk of Magnesia",
+  form: 'liquid',
+});
+if (phillips.title !== 'Milk of Magnesia' || phillips.footer !== 'Liquid' || phillips.title.includes('...')) {
+  throw new Error(`phillips label ${phillips.title} / ${phillips.footer}`);
+}
+const afrinLabel = cabinetLabelParts({
+  brand: 'Afrin',
+  productName: 'Afrin Saline Burst Extra Strength Daily Nasal Mist (5 oz)',
+  form: 'nasal mist',
+});
+if (afrinLabel.title !== 'Saline Burst' || afrinLabel.footer !== 'Nasal Mist' || afrinLabel.title.includes('...')) {
+  throw new Error(`afrin label ${afrinLabel.title} / ${afrinLabel.footer}`);
+}
+const allergyLabel = cabinetLabelParts({
+  brand: 'A+Health',
+  productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg Dye-Free, 65 Softgels',
+  form: 'softgel',
+});
+if (allergyLabel.title !== 'Allergy Relief' || allergyLabel.footer !== 'Softgels' || allergyLabel.title.includes('...')) {
+  throw new Error(`allergy label ${allergyLabel.title} / ${allergyLabel.footer}`);
+}
+const loratadine = cabinetLabelParts({
+  brand: '365',
+  productName: '365 Loratadine 10 mg, 100 Tablets',
+  form: 'tablet',
+});
+if (loratadine.title !== 'Loratadine 10 mg' || loratadine.footer !== 'Tablets' || loratadine.title.includes('...')) {
+  throw new Error(`loratadine label ${loratadine.title} / ${loratadine.footer}`);
+}
+if (cabinetTitleFontSize('Loratadine 10 mg', false) !== '7px') throw new Error('long word font');
+if (cabinetTitleFontSize('Allergy Relief', false) !== '8px') throw new Error('short word font');
+if (cabinetTitleFontSize('Saline Burst', true) !== '7px') throw new Error('narrow short font');
+if (cabinetTitleFontSize('Loratadine', true) !== '6.5px') throw new Error('narrow long font');
+const alone = cabinetShelfLabels([{
+  brand: 'Afrin',
+  productName: 'Afrin Saline Burst Extra Strength Daily Nasal Mist (5 oz)',
+  form: 'nasal mist',
+}]);
+if (alone[0].brand !== 'Afrin' || alone[0].subtitle) throw new Error(`single brand ${alone[0].brand} ${alone[0].subtitle}`);
+const pair = cabinetShelfLabels([
+  { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg Dye-Free, 65 Softgels', form: 'softgel' },
+  { brand: 'A+Health', productName: 'A+Health Allergy Relief Diphenhydramine HCl 25 mg, 100 Tablets', form: 'tablet' },
+]);
+if (pair[0].brand !== 'A+Health' || pair[0].subtitle !== 'Cetirizine') throw new Error(`cetirizine ${pair[0].subtitle}`);
+if (pair[1].brand !== 'A+Health' || pair[1].subtitle !== 'Diphenhydramine') throw new Error(`diphenhydramine ${pair[1].subtitle}`);
+const colors: Array<[string, string]> = [
+  ['365', '#00674b'],
+  ['Whole Foods Market', '#00674b'],
+  ["Phillips'", '#003da5'],
+  ['Afrin', '#00529b'],
+  ['Pepto-Bismol', '#c2185b'],
+  ['A+Health', '#0f5c8e'],
+  ['Tylenol', '#b91c1c'],
+  ['Advil', '#1d4ed8'],
+  ['Boiron', '#004b93'],
+  ['Allegra', '#6d28d9'],
+  ['Zyrtec', '#166534'],
+  ['NOW', '#b45309'],
+  ['Tums', '#0f766e'],
+];
+for (const [name, color] of colors) {
+  if (getBrandLabelColor(name) !== color) throw new Error(`${name} color ${getBrandLabelColor(name)}`);
+}
+const acmeColor = getBrandLabelColor('Acme Bottle Co');
+if (acmeColor !== getBrandLabelColor('Acme Bottle Co')) throw new Error('brand color not stable');
+if (!['#1b4332', '#1e3a5f', '#7c2d12', '#581c87', '#991b1b', '#0f5132'].includes(acmeColor)) {
+  throw new Error(`acme label color ${acmeColor}`);
+}
 for (const [raw, shape] of shapes) {
   if (containerShape(raw) !== shape) throw new Error(`${raw} shape ${containerShape(raw)} expected ${shape}`);
 }

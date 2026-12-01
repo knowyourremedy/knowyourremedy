@@ -108,6 +108,90 @@ export function brandBandColor(brand: string): string {
   return APOTHECARY_BANDS[hash % APOTHECARY_BANDS.length];
 }
 
+const LABEL_COLOR_ENTRIES: Array<[string, string]> = [
+  ['whole foods', '#00674b'],
+  ['nordic naturals', '#004b93'],
+  ['pure encapsulations', '#004b93'],
+  ['garden of life', '#166534'],
+  ['nature made', '#b45309'],
+  ['natures way', '#166534'],
+  ['herb pharm', '#166534'],
+  ['up and up', '#b91c1c'],
+  ['a health', '#0f5c8e'],
+  ['now foods', '#b45309'],
+  ['smartypants', '#b45309'],
+  ['smarty pants', '#b45309'],
+  ['wishgarden', '#166534'],
+  ['wish garden', '#166534'],
+  ['emergen c', '#b45309'],
+  ['maryruth', '#6d28d9'],
+  ['mary ruth', '#6d28d9'],
+  ['cellcore', '#166534'],
+  ['earthley', '#166534'],
+  ['culturelle', '#004b93'],
+  ['robitussin', '#b91c1c'],
+  ['walgreens', '#b91c1c'],
+  ['benadryl', '#1d4ed8'],
+  ['claritin', '#1d4ed8'],
+  ['excedrin', '#b91c1c'],
+  ['kirkland', '#b91c1c'],
+  ['sudafed', '#b91c1c'],
+  ['prilosec', '#6d28d9'],
+  ['solaray', '#166534'],
+  ['zarbees', '#b45309'],
+  ['hylands', '#b45309'],
+  ['airborne', '#b45309'],
+  ['phillips', '#003da5'],
+  ['tylenol', '#b91c1c'],
+  ['allegra', '#6d28d9'],
+  ['mucinex', '#004b93'],
+  ['miralax', '#6d28d9'],
+  ['genexa', '#166534'],
+  ['nyquil', '#166534'],
+  ['solgar', '#b45309'],
+  ['zicam', '#b45309'],
+  ['motrin', '#b45309'],
+  ['boiron', '#004b93'],
+  ['equate', '#004b93'],
+  ['target', '#b91c1c'],
+  ['advil', '#1d4ed8'],
+  ['aleve', '#1d4ed8'],
+  ['bayer', '#004b93'],
+  ['vicks', '#004b93'],
+  ['pepcid', '#004b93'],
+  ['zyrtec', '#166534'],
+  ['thorne', '#166534'],
+  ['afrin', '#00529b'],
+  ['pepto', '#c2185b'],
+  ['major', '#b91c1c'],
+  ['nexium', '#6d28d9'],
+  ['olly', '#6d28d9'],
+  ['gaia', '#166534'],
+  ['tums', '#0f766e'],
+  ['now', '#b45309'],
+  ['cvs', '#b91c1c'],
+  ['365', '#00674b'],
+];
+
+const LABEL_FALLBACK = ['#1b4332', '#1e3a5f', '#7c2d12', '#581c87', '#991b1b', '#0f5132'] as const;
+
+function brandColorKeyMatches(normalized: string, key: string): boolean {
+  return normalized === key
+    || normalized.startsWith(`${key} `)
+    || normalized.endsWith(` ${key}`)
+    || normalized.includes(` ${key} `);
+}
+
+export function getBrandLabelColor(brand: string): string {
+  const normalized = normalizeCabinetBrand(brand);
+  if (!normalized) return LABEL_FALLBACK[0];
+  const match = LABEL_COLOR_ENTRIES.find(([key]) => brandColorKeyMatches(normalized, key));
+  if (match) return match[1];
+  let hash = 0;
+  for (const char of normalized) hash = (Math.imul(hash, 33) + char.charCodeAt(0)) >>> 0;
+  return LABEL_FALLBACK[hash % LABEL_FALLBACK.length];
+}
+
 export function cabinetBrandLabel(brand: string): string {
   const trimmed = brand.replace(/\s+/g, ' ').trim();
   const normalized = normalizeCabinetBrand(trimmed);
@@ -162,22 +246,102 @@ export function containerShape(input: ContainerShapeInput): ContainerShape {
   return 'bottle';
 }
 
+const LABEL_FILLER = /\b(?:original|extra strength|maximum strength|daily|dye[-\s]?free|fast[-\s]?acting)\b/gi;
+
+function escapeLabel(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function dropTrailingIngredientStrength(title: string): string {
+  const match = title.match(/^(.*?)\s+([A-Za-z][A-Za-z'-]*(?:\s+HCl|\s+Hydrochloride)?\s+\d+(?:\.\d+)?\s*mg)$/i);
+  const before = match?.[1]?.trim() ?? '';
+  return before || title;
+}
+
 export function cabinetLabelParts(input: { productName: string; brand: string; form?: string }): { title: string; footer: string } {
-  const titled = cabinetProductTitle({
+  const footer = cabinetLabelFooter(input.form, input.productName);
+  let title = cabinetProductTitle({
     productName: input.productName,
     brand: input.brand,
     form: input.form,
   });
-  const title = titled
-    .replace(/\s*\([^)]*(?:\d|oz|fl|ml|mg|mcg|ct|count)[^)]*\)/gi, ' ')
-    .replace(/,?\s*\b\d[\d,]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|chewables?)\b/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/[\s,.\-–—/·]+$/g, '')
-    .trim();
-  return {
-    title: title || titled,
-    footer: cabinetLabelFooter(input.form, input.productName),
-  };
+  title = title.replace(/\s*\([^)]*(?:\d|oz|fl|ml|mg|mcg|ct|count)[^)]*\)/gi, ' ');
+  title = title.replace(/,?\s*\b\d[\d,]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|chewables?)\b/gi, ' ');
+  title = title.replace(LABEL_FILLER, ' ');
+  title = title.replace(/\s+/g, ' ').trim().replace(/^['’\s,.\-–—/·]+/, '').replace(/[\s,.\-–—/·]+$/g, '');
+  title = dropTrailingIngredientStrength(title);
+  if (footer) {
+    title = title.replace(new RegExp(`\\s+${escapeLabel(footer)}$`, 'i'), '').trim();
+  }
+  title = title.replace(/\s+/g, ' ').trim();
+  return { title: title || cabinetProductTitle(input), footer };
+}
+
+export function cabinetTitleFontSize(title: string, narrow: boolean): string {
+  const maxWord = title.split(/\s+/).reduce((longest, word) => Math.max(longest, word.length), 0);
+  if (narrow) return maxWord >= 7 ? '6.5px' : '7px';
+  return maxWord >= 9 ? '7px' : '8px';
+}
+
+export function cabinetBrandFontSize(brand: string, narrow: boolean): string {
+  const length = brand.replace(/\s+/g, '').length;
+  if (narrow) return length >= 9 ? '6px' : '6.5px';
+  return length >= 9 ? '7px' : '8px';
+}
+
+const DOSE_WORDS = new Set(['hcl', 'hydrochloride', 'mg', 'mcg', 'ml', 'oz', 'iu', 'ct', 'count', 'g']);
+const DIFFERENTIATOR_FILLER = /\b(?:extra strength|maximum strength|daily|dye[-\s]?free|fast[-\s]?acting)\b/gi;
+
+export type ShelfLabelInput = { brand: string; productName: string; form?: string };
+export type ShelfLabel = { brand: string; subtitle: string | null };
+
+function shelfWords(productName: string, brand: string): string[] {
+  let text = cabinetProductTitle({ productName, brand });
+  text = text.replace(/\s*\([^)]*\)/g, ' ');
+  text = text.replace(/,?\s*\b\d[\d,]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|chewables?)\b/gi, ' ');
+  text = text.replace(DIFFERENTIATOR_FILLER, ' ');
+  text = text.replace(/\b\d+(?:\.\d+)?\b/g, ' ');
+  return text.split(/\s+/).map((word) => word.replace(/^['’.,]+|['’.,]+$/g, '')).filter((word) => {
+    const key = word.toLowerCase();
+    return Boolean(key) && !DOSE_WORDS.has(key);
+  });
+}
+
+function wordsSharedByAll(lists: string[][]): Set<string> {
+  if (lists.length < 2) return new Set();
+  const sets = lists.map((list) => new Set(list.map((word) => word.toLowerCase())));
+  const [first, ...rest] = sets;
+  const shared = new Set<string>();
+  for (const word of first) {
+    if (rest.every((set) => set.has(word))) shared.add(word);
+  }
+  return shared;
+}
+
+export function cabinetShelfLabels(items: readonly ShelfLabelInput[]): ShelfLabel[] {
+  const keys = items.map((item) => normalizeCabinetBrand(item.brand));
+  const counts = new Map<string, number>();
+  for (const key of keys) {
+    if (!key) continue;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  const wordLists = items.map((item) => shelfWords(item.productName, item.brand));
+  return items.map((item, index) => {
+    const key = keys[index];
+    const named = cabinetBrandLabel(item.brand);
+    if (!named) {
+      const fallback = wordLists[index].slice(0, 2).join(' ');
+      return { brand: fallback || 'Saved', subtitle: null };
+    }
+    if ((counts.get(key) ?? 0) < 2) return { brand: named, subtitle: null };
+    const group = wordLists.filter((_, wordIndex) => keys[wordIndex] === key);
+    const shared = wordsSharedByAll(group);
+    const subtitle = wordLists[index]
+      .filter((word) => !shared.has(word.toLowerCase()))
+      .slice(0, 2)
+      .join(' ');
+    return { brand: named, subtitle: subtitle || null };
+  });
 }
 
 function cabinetLabelFooter(form: string | undefined, productName: string): string {
@@ -258,7 +422,7 @@ export function cabinetScanFace(scan: PreviouslyScannedItem): { brand: string; p
 
 export function cabinetVerdictStyle(verdict: Verdict | null): { label: string; background: string; color: string } {
   if (verdict === 'clean') return { label: VERDICT_LABELS.clean, background: '#27ae60', color: '#fff' };
-  if (verdict === 'caution') return { label: VERDICT_LABELS.caution, background: '#c4a035', color: '#1a1a1a' };
+  if (verdict === 'caution') return { label: VERDICT_LABELS.caution, background: '#facc15', color: '#1c1917' };
   if (verdict === 'avoid') return { label: VERDICT_LABELS.avoid, background: '#c0392b', color: '#fff' };
   return { label: "Can't grade", background: '#5b6b7c', color: '#fff' };
 }
