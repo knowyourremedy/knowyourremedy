@@ -511,6 +511,7 @@ export default function ScanPreviewApp({
                 <InstantGradeFlow
                   upc={missCode}
                   catalog={catalog.records}
+                  isMaster={isMasterUser}
                   onClose={() => setInstantOpen(false)}
                   onOpenProduct={(id) => {
                     selectProduct(id);
