@@ -417,25 +417,49 @@ export default function CabinetScreen({
           overflow: 'hidden',
         }}>
           {shelves.length === 0 ? (
-            <div style={{ padding: '0.85rem 0.85rem 0.35rem 1.15rem' }}>
-              <p style={{
-                margin: '0.15rem auto 0.85rem',
-                maxWidth: '18rem',
+            <div style={{ position: 'relative', minHeight: 460 }}>
+              <div style={{ padding: '1.4rem 0.85rem 0.35rem' }}>
+                <EmptyBay />
+                <EmptyBay />
+                <EmptyBay />
+              </div>
+              <div style={{
+                position: 'absolute',
+                left: '50%',
+                top: '46%',
+                transform: 'translate(-50%, -50%)',
+                width: 'min(18.5rem, 86%)',
+                boxSizing: 'border-box',
+                background: 'rgba(250, 247, 242, 0.94)',
+                border: '1px solid rgba(90, 60, 30, 0.16)',
+                boxShadow: '0 10px 24px rgba(62, 38, 16, 0.16)',
+                borderRadius: 16,
+                padding: '1.15rem 1.15rem',
                 textAlign: 'center',
-                color: '#1a2e27',
-                fontWeight: 700,
-                fontSize: '0.92rem',
-                lineHeight: 1.45,
-                background: 'rgba(255,252,247,0.9)',
-                border: '1px solid rgba(90, 60, 30, 0.14)',
-                borderRadius: 14,
-                padding: '0.55rem 0.75rem',
+                color: '#1c1917',
+                fontSize: '0.98rem',
+                fontWeight: 600,
+                lineHeight: 1.5,
               }}>
-                Star any product from Search, or after a scan, and it will stand on these shelves.
-              </p>
-              <EmptyBay />
-              <EmptyBay />
-              <EmptyBay />
+                Tap{' '}
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  aria-label="star"
+                  role="img"
+                  style={{ display: 'inline-block', verticalAlign: '-0.2em' }}
+                >
+                  <path
+                    d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
+                    fill="#1b4332"
+                    stroke="#1b4332"
+                    strokeWidth="1.4"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                {' '}on any product to save it to your cabinet.
+              </div>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', paddingLeft: 6 }}>
