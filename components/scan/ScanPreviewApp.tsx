@@ -70,8 +70,11 @@ function TabIcon({ tab }: { tab: ChromeTab }) {
   if (tab === 'home') {
     return (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M4.5 11.2L12 5l7.5 6.2V19a1.2 1.2 0 0 1-1.2 1.2H5.7A1.2 1.2 0 0 1 4.5 19v-7.8z" stroke={stroke} strokeWidth="1.6" strokeLinejoin="round" />
-        <path d="M9.5 20.2V14h5v6.2" stroke={stroke} strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M8 5H6.2A1.2 1.2 0 0 0 5 6.2V8" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M16 5h1.8A1.2 1.2 0 0 1 19 6.2V8" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M19 16v1.8a1.2 1.2 0 0 1-1.2 1.2H16" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M8 19H6.2A1.2 1.2 0 0 1 5 17.8V16" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M5.5 12h13" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
       </svg>
     );
   }
@@ -642,7 +645,7 @@ export default function ScanPreviewApp({
             }}
           >
             {([
-              ['home', 'Home'],
+              ['home', 'Scan'],
               ['history', 'History'],
               ['search', 'Search'],
               ['cabinet', 'Cabinet'],
