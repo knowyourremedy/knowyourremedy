@@ -8,7 +8,17 @@ export { hydrateStarredScans } from '@/lib/scan-preview/previewClient';
 
 export const MY_SCANS_LABEL = 'My Scans';
 
-export type ContainerShape = 'dropper' | 'jar' | 'box' | 'bottle';
+export type ContainerShape =
+  | 'spray'
+  | 'dropper'
+  | 'liquid'
+  | 'liquid-pink'
+  | 'liquid-amber'
+  | 'tub'
+  | 'tube'
+  | 'box'
+  | 'jar'
+  | 'bottle';
 
 export type CabinetShelfItem =
   | { kind: 'product'; record: RatingRecord }
@@ -107,14 +117,89 @@ export function cabinetBrandLabel(brand: string): string {
   return trimmed.split(' ')[0] ?? trimmed;
 }
 
-export function containerShape(form: string | undefined): ContainerShape {
-  const text = (form ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+export type ContainerShapeInput = string | {
+  form?: string;
+  productName?: string;
+  brand?: string;
+} | undefined;
+
+function containerHaystack(input: ContainerShapeInput): string {
+  const raw = typeof input === 'string'
+    ? input
+    : `${input?.brand ?? ''} ${input?.productName ?? ''} ${input?.form ?? ''}`;
+  return raw.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/** Form decides the container. Brand color only chooses among liquids. */
+export function containerShape(input: ContainerShapeInput): ContainerShape {
+  const text = containerHaystack(input);
   if (!text) return 'bottle';
-  if (/\b(blisters?|packets?|patches?|lozenges?|strips?|cartons?|boxes?|packs?)\b/.test(text)) return 'box';
-  if (/\b(gummies|gummy|chewables?|chews?|powders?|drink mix)\b/.test(text) || text.includes('soft chew')) return 'jar';
-  if (/\b(capsules?|tablets?|caplets?|softgels?|gelcaps?|liquid gels?)\b/.test(text)) return 'bottle';
-  if (/\b(droppers?|drops?|tinctures?|elixirs?|syrups?|sprays?|mists?|oils?|liquids?)\b/.test(text)) return 'dropper';
+  if (/\b(?:nasal sprays?|nasal mists?|saline mists?|saline sprays?|throat sprays?|sprays?|mists?)\b/.test(text)) {
+    return 'spray';
+  }
+  if (/\b(?:eye drops?|ear drops?|liquid drops?|drops?|tinctures?|droppers?|essential oils?)\b/.test(text)) {
+    return 'dropper';
+  }
+  if (/\b(?:capsules?|tablets?|caplets?|softgels?|gelcaps?|liquid gels?|chewables?|pills?|pellets?)\b/.test(text)) {
+    return 'bottle';
+  }
+  if (/\b(?:powders?|drink mix|collagen|electrolyte powders?)\b/.test(text)) return 'tub';
+  if (/\b(?:creams?|ointments?|gels?|balms?|lotions?|pastes?|salves?)\b/.test(text)) return 'tube';
+  if (/\b(?:lozenges?|patches?|gums?|teas?|packets?|pouches?|strips?|chocolates?|wafers?|suppositories|boxes?)\b/.test(text)) {
+    return 'box';
+  }
+  if (/\b(?:gummies|gummy)\b/.test(text)) return 'jar';
+  const oral = /\b(?:liquids?|suspensions?|syrups?|elixirs?|oral solutions?|tonics?)\b/.test(text)
+    || /\bmilk of magnesia\b/.test(text)
+    || /\bmagnesium hydroxide\b/.test(text);
+  if (oral) {
+    if (/\bpepto\b/.test(text) || /\bbismuth subsalicylate\b/.test(text)) return 'liquid-pink';
+    if (/\bphillips\b/.test(text) || /\bmilk of magnesia\b/.test(text) || /\bmagnesium hydroxide\b/.test(text)) {
+      return 'liquid';
+    }
+    return 'liquid-amber';
+  }
   return 'bottle';
+}
+
+export function cabinetLabelParts(input: { productName: string; brand: string; form?: string }): { title: string; footer: string } {
+  const titled = cabinetProductTitle({
+    productName: input.productName,
+    brand: input.brand,
+    form: input.form,
+  });
+  const title = titled
+    .replace(/\s*\([^)]*(?:\d|oz|fl|ml|mg|mcg|ct|count)[^)]*\)/gi, ' ')
+    .replace(/,?\s*\b\d[\d,]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|chewables?)\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/[\s,.\-–—/·]+$/g, '')
+    .trim();
+  return {
+    title: title || titled,
+    footer: cabinetLabelFooter(input.form, input.productName),
+  };
+}
+
+function cabinetLabelFooter(form: string | undefined, productName: string): string {
+  const text = `${form ?? ''} ${productName}`.toLowerCase();
+  if (/\bnasal mists?\b/.test(text)) return 'Nasal Mist';
+  if (/\bnasal sprays?\b/.test(text)) return 'Nasal Spray';
+  if (/\bthroat sprays?\b/.test(text)) return 'Throat Spray';
+  if (/\bsyrups?\b/.test(text)) return 'Syrup';
+  if (/\bsoftgels?\b/.test(text)) return 'Softgels';
+  if (/\bcaplets?\b/.test(text)) return 'Caplets';
+  if (/\btablets?\b/.test(text)) return 'Tablets';
+  if (/\bcapsules?\b/.test(text)) return 'Capsules';
+  if (/\bdrops?\b/.test(text)) return 'Drops';
+  if (/\bpowders?\b/.test(text)) return 'Powder';
+  if (/\bcreams?\b/.test(text)) return 'Cream';
+  if (/\b(?:gummies|gummy)\b/.test(text)) return 'Gummies';
+  if (/\bliquids?\b/.test(text) || /\bmilk of magnesia\b/.test(text)) return 'Liquid';
+  const ounces = productName.match(/\b(\d+(?:\.\d+)?\s*(?:fl\.?\s*)?oz)\b/i);
+  if (ounces) return ounces[1].replace(/\s+/g, ' ');
+  const count = productName.match(/\b(\d[\d,]*)\s*(?:ct|count)\b/i);
+  if (count) return `${count[1].replace(/,/g, '')} ct`;
+  return '';
 }
 
 export function cabinetShelfId(label: string): string {

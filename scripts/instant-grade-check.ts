@@ -388,12 +388,12 @@ if (looseShelf.length !== 1 || looseShelf[0].label !== 'My Scans') {
 const migrated = hydrateStarredScans([], ['scan-allergy'], [starredScan]);
 if (migrated.length !== 1) throw new Error('starred scan did not migrate from history');
 const shapes: Array<[string, string]> = [
-  ['liquid', 'dropper'],
+  ['liquid', 'liquid-amber'],
   ['drops', 'dropper'],
-  ['nasal spray', 'dropper'],
+  ['nasal spray', 'spray'],
   ['gummy', 'jar'],
-  ['powder', 'jar'],
-  ['chewable tablet', 'jar'],
+  ['powder', 'tub'],
+  ['chewable tablet', 'bottle'],
   ['capsule', 'bottle'],
   ['tablet', 'bottle'],
   ['caplet', 'bottle'],
@@ -401,6 +401,17 @@ const shapes: Array<[string, string]> = [
   ['liquid gel', 'bottle'],
   ['lozenge', 'box'],
   ['packet', 'box'],
+  ['Afrin Saline Burst Extra Strength Daily Nasal Mist (5 oz)', 'spray'],
+  ["Phillips' Original Milk of Magnesia", 'liquid'],
+  ["Phillips' Milk of Magnesia Caplets", 'bottle'],
+  ['Pepto-Bismol Original Liquid', 'liquid-pink'],
+  ['Pepto-Bismol Chewables', 'bottle'],
+  ['Pepto-Bismol Caplets', 'bottle'],
+  ['Elderberry Syrup', 'liquid-amber'],
+  ['Vitamin D3 Drops', 'dropper'],
+  ['Magnesium Powder', 'tub'],
+  ['Hydrocortisone Cream', 'tube'],
+  ['365 Loratadine 10 mg Tablets', 'bottle'],
 ];
 for (const [raw, shape] of shapes) {
   if (containerShape(raw) !== shape) throw new Error(`${raw} shape ${containerShape(raw)} expected ${shape}`);
