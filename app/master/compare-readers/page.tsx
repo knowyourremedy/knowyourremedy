@@ -36,6 +36,7 @@ type CompareResult = {
   upc: string;
   storedInactiveLines: string[];
   readers: Reader[];
+  error?: string;
 };
 
 type EnvStatus = { openai: boolean; xai: boolean; supabaseAdmin: boolean };
@@ -69,51 +70,90 @@ export default function CompareReadersPage() {
   const [results, setResults] = useState<CompareResult[]>([]);
   const [progress, setProgress] = useState('');
   const [busy, setBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [error, setError] = useState('');
+  const resultsJson = JSON.stringify(results, null, 2);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const token = await accessToken();
-      if (!token) {
-        if (!cancelled) setGate('denied');
-        return;
-      }
-      const response = await fetch('/api/master/compare-readers', {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (response.status === 401 || response.status === 403) {
-        if (!cancelled) setGate('denied');
-        return;
-      }
-      const payload = await response.json() as { ok?: boolean; envStatus?: EnvStatus; rows?: Row[]; error?: string };
-      if (!cancelled) {
-        if (!response.ok || !payload.ok) {
-          setError(payload.error || 'The photo list could not be loaded.');
+      try {
+        const token = await accessToken();
+        if (!token) {
+          if (!cancelled) setGate('denied');
+          return;
+        }
+        const response = await fetch('/api/master/compare-readers', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (response.status === 401 || response.status === 403) {
+          if (!cancelled) setGate('denied');
+          return;
+        }
+        const text = await response.text();
+        let payload: { ok?: boolean; envStatus?: EnvStatus; rows?: Row[]; error?: string } | null = null;
+        try {
+          payload = JSON.parse(text) as { ok?: boolean; envStatus?: EnvStatus; rows?: Row[]; error?: string };
+        } catch {
+          payload = null;
+        }
+        if (cancelled) return;
+        if (!payload || !response.ok || !payload.ok) {
+          setError(payload?.error || 'The photo list could not be loaded.');
           setGate('ready');
           return;
         }
         setEnvStatus(payload.envStatus ?? null);
         setRows(payload.rows ?? []);
         setGate('ready');
+      } catch {
+        if (!cancelled) {
+          setError('The photo list could not be loaded.');
+          setGate('ready');
+        }
       }
     })();
     return () => { cancelled = true; };
   }, []);
 
-  async function runOne(row: Row, token: string): Promise<CompareResult | null> {
-    const response = await fetch('/api/master/compare-readers', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ rowId: row.id }),
-    });
-    const payload = await response.json() as CompareResult & { ok?: boolean; error?: string };
-    if (!response.ok || !payload.ok) {
-      setError(payload.error || `The comparison for ${row.upc || row.id} failed.`);
-      return null;
+  function errorCard(row: Row, message: string): CompareResult {
+    return {
+      id: row.id,
+      createdAt: row.createdAt,
+      upc: row.upc,
+      storedInactiveLines: row.storedInactiveLines,
+      readers: [],
+      error: message,
+    };
+  }
+
+  async function runOne(row: Row, token: string): Promise<CompareResult> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 65_000);
+    try {
+      const response = await fetch('/api/master/compare-readers', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rowId: row.id }),
+        signal: controller.signal,
+      });
+      const text = await response.text();
+      let payload: (CompareResult & { ok?: boolean; error?: string }) | null = null;
+      try {
+        payload = JSON.parse(text) as CompareResult & { ok?: boolean; error?: string };
+      } catch {
+        payload = null;
+      }
+      if (!payload || !response.ok || !payload.ok || !Array.isArray(payload.readers)) {
+        return errorCard(row, payload?.error || `The comparison failed (${response.status || 'network'}).`);
+      }
+      return payload;
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') return errorCard(row, 'Timed out after 65s');
+      return errorCard(row, 'The comparison could not be reached.');
+    } finally {
+      clearTimeout(timer);
     }
-    return payload;
   }
 
   async function runRows(targets: Row[]) {
@@ -123,22 +163,54 @@ export default function CompareReadersPage() {
       return;
     }
     setBusy(true);
-    setCopied(false);
+    setCopyState('idle');
     setError('');
     const next = results.filter((item) => !targets.some((row) => row.id === item.id));
-    for (let index = 0; index < targets.length; index += 1) {
-      setProgress(`${index + 1}/${targets.length}`);
-      const result = await runOne(targets[index], token);
-      if (result) next.push(result);
-      setResults([...next]);
+    try {
+      for (let index = 0; index < targets.length; index += 1) {
+        setProgress(`${index + 1}/${targets.length}`);
+        const result = await runOne(targets[index], token);
+        next.push(result);
+        setResults([...next]);
+      }
+    } finally {
+      setProgress('');
+      setBusy(false);
     }
-    setProgress('');
-    setBusy(false);
+  }
+
+  function markCopied() {
+    setCopyState('copied');
+    window.setTimeout(() => setCopyState((current) => (current === 'copied' ? 'idle' : current)), 2000);
   }
 
   async function copyJson() {
-    await navigator.clipboard.writeText(JSON.stringify(results, null, 2));
-    setCopied(true);
+    try {
+      await navigator.clipboard.writeText(resultsJson);
+      markCopied();
+      return;
+    } catch {
+      /* Mobile browsers often block clipboard.writeText. Fall through. */
+    }
+    const area = document.createElement('textarea');
+    area.value = resultsJson;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    } finally {
+      document.body.removeChild(area);
+    }
+    if (copied) markCopied();
+    else setCopyState('failed');
   }
 
   if (gate === 'checking') {
@@ -176,14 +248,28 @@ export default function CompareReadersPage() {
         ))}
       </ul>
       {results.length > 0 ? (
-        <button type="button" style={primaryButton} onClick={copyJson}>
-          {copied ? 'Copied JSON results' : 'Copy JSON results'}
-        </button>
+        <div>
+          <button type="button" style={primaryButton} onClick={copyJson}>
+            {copyState === 'copied' ? 'Copied!' : copyState === 'failed' ? 'Copy failed — select below' : 'Copy JSON results'}
+          </button>
+          {copyState === 'failed' ? (
+            <details open style={{ marginTop: '0.8rem' }}>
+              <summary>Comparison JSON</summary>
+              <textarea
+                readOnly
+                value={resultsJson}
+                aria-label="Comparison JSON"
+                style={{ display: 'block', width: '100%', minHeight: '12rem', marginTop: '0.4rem', fontFamily: 'ui-monospace, monospace', fontSize: '0.8rem' }}
+              />
+            </details>
+          ) : null}
+        </div>
       ) : null}
       {results.map((result) => (
         <section key={result.id} style={{ marginTop: '1.5rem', overflowX: 'auto' }}>
           <h2 style={{ fontSize: '1.05rem' }}>{result.upc || result.id}</h2>
           <p style={{ margin: '0.2rem 0 0.6rem', color: '#5c574e' }}>{result.createdAt}</p>
+          {result.error ? <p style={{ color: '#8a3b32' }}>{result.error}</p> : null}
           <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: '0.92rem' }}>
             <thead>
               <tr>
