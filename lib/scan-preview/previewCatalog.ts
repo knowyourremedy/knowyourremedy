@@ -18281,7 +18281,7 @@ function previewCatalogChecks33() {
       seen.add(file);
       assertExactCarton(id, brand, file);
     }
-    assertBrandMark('solaray-b117-076280048803', 'Solaray', 'solaray-mark.png');
+    assertExactCarton('solaray-b117-076280048803', 'Solaray', 'solaray-b117-076280048803.jpg');
     const milk60 = previewOverlayImage({
       id: 'solaray-b117-076280037005',
       formulaId: 'solaray-b117-076280037005',
@@ -18300,8 +18300,8 @@ function previewCatalogChecks33() {
       formulaId: 'solaray-b117-076280048803',
       brand: 'Solaray',
     });
-    if (!arginine || arginine.verifiedSku || !arginine.url.endsWith('/solaray-mark.png')) {
-      throw new Error('Arginine 50-count must keep the brand mark, not the 90-count face');
+    if (!arginine?.verifiedSku || !arginine.url.endsWith('/solaray-b117-076280048803.jpg')) {
+      throw new Error('Arginine 50-count must keep its own 50-vegcap carton');
     }
   }
 
@@ -18874,7 +18874,7 @@ function previewCatalogChecks33() {
       assertExactCarton(id, brand, file);
     }
     assertBrandMark('solaray-b123-076280043549', 'Solaray', 'solaray-mark.png');
-    assertBrandMark('solaray-b123-076280047103', 'Solaray', 'solaray-mark.png');
+    assertExactCarton('solaray-b123-076280047103', 'Solaray', 'solaray-b123-076280047103.jpg');
     const groups415a: [string, string, string][][] = [
       [
         ['solaray-b123-076280037814', 'solaray-b123-076280037814', 'Solaray'],
@@ -18934,8 +18934,8 @@ function previewCatalogChecks33() {
           continue;
         }
         if (id === 'solaray-b123-076280047103') {
-          if (!image?.url.endsWith('/solaray-mark.png') || image.verifiedSku) {
-            throw new Error(`${id} keeps the Solaray mark`);
+          if (!image?.verifiedSku || !image.url.endsWith('/solaray-b123-076280047103.jpg')) {
+            throw new Error(`${id} must keep the 50 mg 100-count carton`);
           }
           continue;
         }
@@ -25086,6 +25086,77 @@ function previewCatalogChecks33() {
       });
       if (new Set(urls).size !== group.length) {
         throw new Error(`Vitamins siblings must not share a photo: ${group.join(', ')}`);
+      }
+    }
+  }
+
+  {
+    // Vitamins night run 2026-12-01 3:30 AM PT batch 1.
+    // Eighteen cartons. Sibling flavors and forms do not share a file.
+    const batch330a: [string, string, string][] = [
+      ['naturesanswer-b326-kava-extract', "Nature's Answer", 'naturesanswer-b326-kava-extract.jpg'],
+      ['naturesanswer-b326-ashwagandha-root', "Nature's Answer", 'naturesanswer-b326-ashwagandha-root.jpg'],
+      ['naturesanswer-b326-aloe-vera-phytogel', "Nature's Answer", 'naturesanswer-b326-aloe-vera-phytogel.jpg'],
+      ['naturesanswer-b326-alfalfa-alcohol-free-1oz', "Nature's Answer", 'naturesanswer-b326-alfalfa-alcohol-free-1oz.jpg'],
+      ['naturesanswer-b326-genceutic-24hr-microactive-coq10-100mg', "Nature's Answer", 'naturesanswer-b326-genceutic-24hr-microactive-coq10-100mg.jpg'],
+      ['naturalstacks-b327-hydrate-creatine-lemonlime', 'Natural Stacks', 'naturalstacks-b327-hydrate-creatine-lemonlime.jpg'],
+      ['naturalstacks-b327-sleep-drink', 'Natural Stacks', 'naturalstacks-b327-sleep-drink.jpg'],
+      ['naturalstacks-b327-cognition-drink', 'Natural Stacks', 'naturalstacks-b327-cognition-drink.jpg'],
+      ['naturalstacks-b327-sleep-gummies-30', 'Natural Stacks', 'naturalstacks-b327-sleep-gummies-30.jpg'],
+      ['naturalstacks-b327-mood-gummies-30', 'Natural Stacks', 'naturalstacks-b327-mood-gummies-30.jpg'],
+      ['naturalstacks-b327-mood-bites-30', 'Natural Stacks', 'naturalstacks-b327-mood-bites-30.jpg'],
+      ['naturalstacks-b327-acetylcholine-60', 'Natural Stacks', 'naturalstacks-b327-acetylcholine-60.jpg'],
+      ['naturalstacks-b327-neuroalert-60', 'Natural Stacks', 'naturalstacks-b327-neuroalert-60.jpg'],
+      ['naturalstacks-b327-vitamind3-60', 'Natural Stacks', 'naturalstacks-b327-vitamind3-60.jpg'],
+      ['naturalstacks-b327-dopamine-60', 'Natural Stacks', 'naturalstacks-b327-dopamine-60.jpg'],
+      ['naturalstacks-b327-neurofuel-60', 'Natural Stacks', 'naturalstacks-b327-neurofuel-60.jpg'],
+    ];
+    const seen330a = new Set<string>();
+    for (const [id, brand, file] of batch330a) {
+      if (seen330a.has(file)) throw new Error(`duplicate night-photo carton ${file}`);
+      seen330a.add(file);
+      assertExactCarton(id, brand, file);
+    }
+    const kavaLiquid = previewOverlayImage({
+      id: 'naturesanswer-b326-kava-extract',
+      formulaId: 'naturesanswer-b326-kava-extract',
+      brand: "Nature's Answer",
+    });
+    const kavaCaps = previewOverlayImage({
+      id: 'naturesanswer-b326-kava-6-90-veggie-capsules',
+      formulaId: 'naturesanswer-b326-kava-6-90-veggie-capsules',
+      brand: "Nature's Answer",
+    });
+    if (!kavaLiquid?.verifiedSku || kavaLiquid.url === kavaCaps?.url) {
+      throw new Error('kava liquid must not share the Kava-6 capsule bottle');
+    }
+    const apart330a: [string, string][][] = [
+      [
+        ['naturalstacks-b327-hydrate-creatine-lemonlime', 'Natural Stacks'],
+        ['naturalstacks-b327-sleep-drink', 'Natural Stacks'],
+        ['naturalstacks-b327-cognition-drink', 'Natural Stacks'],
+      ],
+      [
+        ['naturalstacks-b327-sleep-gummies-30', 'Natural Stacks'],
+        ['naturalstacks-b327-mood-gummies-30', 'Natural Stacks'],
+        ['naturalstacks-b327-mood-bites-30', 'Natural Stacks'],
+      ],
+      [
+        ['naturalstacks-b327-acetylcholine-60', 'Natural Stacks'],
+        ['naturalstacks-b327-neuroalert-60', 'Natural Stacks'],
+        ['naturalstacks-b327-vitamind3-60', 'Natural Stacks'],
+        ['naturalstacks-b327-dopamine-60', 'Natural Stacks'],
+        ['naturalstacks-b327-neurofuel-60', 'Natural Stacks'],
+      ],
+    ];
+    for (const group of apart330a) {
+      const urls = group.map(([id, brand]) => {
+        const image = previewOverlayImage({ id, formulaId: id, brand });
+        if (!image?.verifiedSku) throw new Error(`${id} must keep its own carton`);
+        return image.url;
+      });
+      if (new Set(urls).size !== group.length) {
+        throw new Error(`Vitamins siblings must not share a photo: ${group.map((row) => row[0]).join(', ')}`);
       }
     }
   }

@@ -2836,6 +2836,15 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Brainstorm face is a 1 oz liquid, not these capsules. Do not glue it.
   // Official wordmark already on disk. Per-id only. Not a text tile. Not a letter.
   'naturesanswer-b326-brainstorm-2-90-v-caps': brandMark('naturesanswer-mark.png'),
+  // Vitamins night run 2026-12-01 3:30 AM PT batch 1.
+  // Biotin lozenge 1000 mcg is a 60-count row. The solaray.com bottle
+  // prints 100 LOZENGES. Do not glue the 100. Official wordmark.
+  // Per-id only so other Solaray rows stay letters.
+  'solaray-b123-076280043549': brandMark('solaray-mark.png'),
+  // High Energy Multi 120, barcode 076280047318. The only 120-count
+  // front on the brand page is barcode 076280109016. Do not glue it.
+  // Official wordmark. Per-id only.
+  'solaray-b120-076280047318': brandMark('solaray-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -15708,9 +15717,9 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'solaray-b117-076280539318': catalogShot('solaray-b117-076280539318.jpg'),
   'solaray-b117-076280661668': catalogShot('solaray-b117-076280661668.jpg'),
   'solaray-b117-076280330922': catalogShot('solaray-b117-076280330922.jpg'),
-  // Tried the 50-count SKU. The only 3D file on that variant reads 90 VEGCAPS.
-  // Pack-size mismatch. Official Solaray wordmark. Not a letter.
-  'solaray-b117-076280048803': brandMark('solaray-mark.png'),
+  // L-Arginine & L-Ornithine, 500 mg / 250 mg, 50 vegcaps. Barcode 076280048803.
+  // The bottle prints 50 VEGCAPS. Not a 90-count face.
+  'solaray-b117-076280048803': catalogShot('solaray-b117-076280048803.jpg'),
   'solaray-b117-076280658095': catalogShot('solaray-b117-076280658095.jpg'),
   'solaray-b117-076280039702': catalogShot('solaray-b117-076280039702.jpg'),
   'solaray-b117-076280138979': catalogShot('solaray-b117-076280138979.jpg'),
@@ -15895,11 +15904,9 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'solaray-b120-076280472950': catalogShot('solaray-b120-076280472950.jpg'),
   // Once Daily High Energy Multi, 60 vegcaps. Not the 30, 120, or 180.
   'solaray-b120-076280047301': catalogShot('solaray-b120-076280047301.jpg'),
-  // Once Daily High Energy Multi, 120 vegcaps. The only 120-count front
-  // on the brand page prints barcode 076280109016, already wired to
-  // solaray-b117-076280109016. This row is 076280047318.
-  // Barcode mismatch. Official Solaray wordmark. Not a letter.
-  'solaray-b120-076280047318': brandMark('solaray-mark.png'),
+  // Once Daily High Energy Multi, 120 vegcaps, barcode 076280047318.
+  // The only 120-count front on solaray.com prints barcode 076280109016.
+  // That face stays on solaray-b117-076280109016. Mark is per-id below.
   // Once Daily High Energy Multi, 180 vegcaps. Not the 30, 60, or 120.
   'solaray-b120-076280473124': catalogShot('solaray-b120-076280473124.jpg'),
   // Bilberry and lutein, one daily, 30 vegcaps.
@@ -16035,9 +16042,8 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'solaray-b123-076280043501': catalogShot('solaray-b123-076280043501.jpg'),
   // Vitamin B-12 black cherry lozenge 5000 mcg, 30 lozenges. Not the 1000 or 2000.
   'solaray-b123-076280043518': catalogShot('solaray-b123-076280043518.jpg'),
-  // Biotin lozenge 1000 mcg. The brand-site face for this SKU is 100 lozenges.
-  // The row is 60. Pack-size mismatch. Official Solaray wordmark. Not a letter.
-  'solaray-b123-076280043549': brandMark('solaray-mark.png'),
+  // Biotin lozenge 1000 mcg, 60 count. The solaray.com face for this SKU
+  // prints 100 LOZENGES. Pack-size mismatch. Mark is per-id below.
   // Niacin 500 mg, 100 vegcaps.
   'solaray-b123-076280043631': catalogShot('solaray-b123-076280043631.jpg'),
   // Pantothenic acid 500 mg, 100 vegcaps. Not the 250.
@@ -16048,10 +16054,9 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'solaray-b123-076280044676': catalogShot('solaray-b123-076280044676.jpg'),
   // Bio zinc 15 mg, 100 vegcaps. Not zinc 50 mg.
   'solaray-b123-076280047059': catalogShot('solaray-b123-076280047059.jpg'),
-  // Zinc 50 mg, 100 vegcaps. The brand-site front on this page prints
-  // barcode 076280610413. The matching file is a flat facts panel.
-  // Official Solaray wordmark. Not a letter.
-  'solaray-b123-076280047103': brandMark('solaray-mark.png'),
+  // Zinc 50 mg, 100 vegcaps. Barcode 076280047103. The bottle prints
+  // 50 mg and 100 VEGCAPS. Not the 15 mg Bio Zinc bottle.
+  'solaray-b123-076280047103': catalogShot('solaray-b123-076280047103.jpg'),
   // Vitamins night run 2026-10-18 4:15 AM PT batch 2.
   // Exact brand-site fronts. Barcode in the filename matches the row.
   // Sibling counts and strengths do not share a file.
@@ -19683,6 +19688,40 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b326-bacopa-extract': catalogShot('naturesanswer-b326-bacopa-extract.jpg'),
   // Astragalus alcohol-free liquid. The dropper prints 2,000 mg, Alcohol-Free, and Net 1 fl oz. Not the capsules.
   'naturesanswer-b326-astragalus-root-1oz-alcohol-free': catalogShot('naturesanswer-b326-astragalus-root-1oz-alcohol-free.jpg'),
+  // Vitamins night run 2026-12-01 3:30 AM PT batch 1.
+  // Exact brand-site fronts. Sibling counts, flavors, and forms do not share a file.
+  // Kava alcohol-free liquid. The dropper prints Kava Extract, Alcohol-Free, and Net 1 fl oz. Not the 90-capsule Kava-6 bottle.
+  'naturesanswer-b326-kava-extract': catalogShot('naturesanswer-b326-kava-extract.jpg'),
+  // Ashwagandha alcohol-free liquid. The dropper prints Ashwagandha Root, Alcohol-Free, and Net 2 fl oz.
+  'naturesanswer-b326-ashwagandha-root': catalogShot('naturesanswer-b326-ashwagandha-root.jpg'),
+  // Aloe Vera Phytogel. The bottle on that page prints Aloe Vera, 250 mg, and 90 vegetarian capsules.
+  'naturesanswer-b326-aloe-vera-phytogel': catalogShot('naturesanswer-b326-aloe-vera-phytogel.jpg'),
+  // Alfalfa alcohol-free liquid. The dropper prints Alfalfa, Alcohol-Free, and Net 1 fl oz.
+  'naturesanswer-b326-alfalfa-alcohol-free-1oz': catalogShot('naturesanswer-b326-alfalfa-alcohol-free-1oz.jpg'),
+  // Genceutic 24hr CoQ10 on the Nature's Answer page. The bottle prints 100 mg and 60 vegetarian capsules.
+  'naturesanswer-b326-genceutic-24hr-microactive-coq10-100mg': catalogShot('naturesanswer-b326-genceutic-24hr-microactive-coq10-100mg.jpg'),
+  // MagTech Hydrate + Creatine, Lemon Lime, 14 sticks. Not the watermelon pouch.
+  'naturalstacks-b327-hydrate-creatine-lemonlime': catalogShot('naturalstacks-b327-hydrate-creatine-lemonlime.jpg'),
+  // MagTech Sleep drink, 14 sticks. The pouch prints Lavender Berry.
+  'naturalstacks-b327-sleep-drink': catalogShot('naturalstacks-b327-sleep-drink.jpg'),
+  // MagTech Cognition drink, 14 sticks. The pouch prints Raspberry Lemonade.
+  'naturalstacks-b327-cognition-drink': catalogShot('naturalstacks-b327-cognition-drink.jpg'),
+  // Sleep magnesium gummies. The jar prints Sleep and 30 vegan gummies. Not the Mood jar.
+  'naturalstacks-b327-sleep-gummies-30': catalogShot('naturalstacks-b327-sleep-gummies-30.jpg'),
+  // Mood magnesium gummies. The jar prints Mood, Green Apple, and 30 vegan gummies.
+  'naturalstacks-b327-mood-gummies-30': catalogShot('naturalstacks-b327-mood-gummies-30.jpg'),
+  // Mood Bites. The jar prints Citrus Peach and 30 chewable pieces. Not the gummy jar.
+  'naturalstacks-b327-mood-bites-30': catalogShot('naturalstacks-b327-mood-bites-30.jpg'),
+  // Acetylcholine Brain Food. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-acetylcholine-60': catalogShot('naturalstacks-b327-acetylcholine-60.jpg'),
+  // NeuroAlert. The bottle prints 60 vegan capsules. Not a how-to graphic.
+  'naturalstacks-b327-neuroalert-60': catalogShot('naturalstacks-b327-neuroalert-60.jpg'),
+  // Smart Vitamin D3. The bottle prints 5,000 IU and 60 vegan capsules.
+  'naturalstacks-b327-vitamind3-60': catalogShot('naturalstacks-b327-vitamind3-60.jpg'),
+  // Dopamine Brain Food. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-dopamine-60': catalogShot('naturalstacks-b327-dopamine-60.jpg'),
+  // Neuro Fuel with Zembrin. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-neurofuel-60': catalogShot('naturalstacks-b327-neurofuel-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
