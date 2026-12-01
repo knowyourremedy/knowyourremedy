@@ -24,7 +24,7 @@ import {
   type MatchedCleanAlternative,
 } from '@/lib/scan-preview/previewClient';
 import { packSizeLine, packsOnSearchTile } from '@/lib/scan-preview/searchTileCollapse';
-import { activesStartOpen, cleanPassSummary, inactiveGroupStartsOpen } from '@/lib/scan/productResult';
+import { activesStartOpen, defaultOpenInactiveGroups, type InactiveGroupKind } from '@/lib/scan/productResult';
 
 const BRAND_GREEN = '#2d4a3e';
 const BLUE_B = '#4a6781';
@@ -703,18 +703,27 @@ function SizesRow({ packs }: { packs: RatingRecord[] }) {
   );
 }
 
+const INACTIVE_ROW_TINT: Record<InactiveGroupKind, { background: string; edge: string }> = {
+  high: { background: 'rgba(220, 38, 38, 0.055)', edge: 'rgba(220, 38, 38, 0.45)' },
+  limited: { background: 'rgba(217, 155, 22, 0.065)', edge: 'rgba(217, 155, 22, 0.5)' },
+  cleared: { background: 'rgba(22, 163, 74, 0.055)', edge: 'rgba(22, 163, 74, 0.42)' },
+};
+
 function InactiveColorGroup({
   label,
   color,
+  kind,
   ingredients,
   defaultOpen = false,
 }: {
   label: string;
   color: string;
+  kind: InactiveGroupKind;
   ingredients: ReturnType<typeof sortedInactives>;
   defaultOpen?: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  const tint = INACTIVE_ROW_TINT[kind];
   if (ingredients.length === 0) return null;
   return (
     <div style={{ borderBottom: `1px solid ${HAIRLINE}` }}>
@@ -728,7 +737,7 @@ function InactiveColorGroup({
           gap: 10,
           width: '100%',
           textAlign: 'left',
-          background: 'none',
+          background: '#fff',
           border: 'none',
           padding: '0.72rem 0',
           cursor: 'pointer',
@@ -761,15 +770,25 @@ function InactiveColorGroup({
           <Chevron open={open} />
         </span>
       </button>
-      {open ? ingredients.map((ingredient, index) => (
-        <IngredientRow
-          key={`${ingredient.name}-${index}`}
-          name={ingredient.name}
-          riskLevel={ingredient.riskLevel}
-          typeLine={restingTypeLine(ingredient)}
-          why={ingredientWhy(ingredient)}
-        />
-      )) : null}
+      {open ? (
+        <div style={{
+          background: tint.background,
+          borderLeft: `3px solid ${tint.edge}`,
+          borderRadius: '0 10px 10px 0',
+          margin: '0 0 0.4rem',
+          padding: '0.1rem 0.2rem 0.1rem 0.55rem',
+        }}>
+          {ingredients.map((ingredient, index) => (
+            <IngredientRow
+              key={`${ingredient.name}-${index}`}
+              name={ingredient.name}
+              riskLevel={ingredient.riskLevel}
+              typeLine={restingTypeLine(ingredient)}
+              why={ingredientWhy(ingredient)}
+            />
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -1010,11 +1029,10 @@ export default function PostScanProductScreen({
   const highInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'high');
   const limitedInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'limited' || ingredient.riskLevel === 'moderate');
   const clearedInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'cleared');
-  const onlyCleared = highInactives.length === 0 && limitedInactives.length === 0 && clearedInactives.length > 0;
-  const cleanSummary = cleanPassSummary({
-    verdict: record.verdict,
-    inactiveCount: inactives.length,
-    clearedCount: clearedInactives.length,
+  const openInactiveGroups = defaultOpenInactiveGroups({
+    high: highInactives.length,
+    limited: limitedInactives.length,
+    cleared: clearedInactives.length,
   });
 
   return (
@@ -1172,26 +1190,6 @@ export default function PostScanProductScreen({
           </div>
         </div>
 
-        {cleanSummary ? (
-          <div style={{
-            background: '#eef6f1',
-            border: '1px solid #cde4d6',
-            borderRadius: 14,
-            padding: '0.75rem 0.85rem',
-            display: 'flex',
-            gap: 10,
-            alignItems: 'flex-start',
-          }}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }}>
-              <circle cx="12" cy="12" r="9" stroke="#2d4a3e" strokeWidth="1.6" />
-              <path d="M8 12.2l2.4 2.4L16.2 9" stroke="#2d4a3e" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <p style={{ margin: 0, color: '#1a2e27', fontSize: '0.86rem', fontWeight: 700, lineHeight: 1.4 }}>
-              {cleanSummary}
-            </p>
-          </div>
-        ) : null}
-
         {record.honestNote && (
           <HonestNote key={record.id} note={record.honestNote} />
         )}
@@ -1208,22 +1206,28 @@ export default function PostScanProductScreen({
         >
           <InactiveIngredientsLabel />
           <InactiveColorGroup
+            key={`${record.id}-high`}
             label="high risk"
+            kind="high"
             color={riskDotColor('high')}
             ingredients={highInactives}
-            defaultOpen={inactiveGroupStartsOpen(highInactives.length, 'high', onlyCleared)}
+            defaultOpen={openInactiveGroups.includes('high')}
           />
           <InactiveColorGroup
+            key={`${record.id}-limited`}
             label="limited"
+            kind="limited"
             color={riskDotColor('limited')}
             ingredients={limitedInactives}
-            defaultOpen={inactiveGroupStartsOpen(limitedInactives.length, 'limited', onlyCleared)}
+            defaultOpen={openInactiveGroups.includes('limited')}
           />
           <InactiveColorGroup
+            key={`${record.id}-cleared`}
             label="cleared"
+            kind="cleared"
             color={riskDotColor('cleared')}
             ingredients={clearedInactives}
-            defaultOpen={inactiveGroupStartsOpen(clearedInactives.length, 'cleared', onlyCleared)}
+            defaultOpen={openInactiveGroups.includes('cleared')}
           />
         </div>
 

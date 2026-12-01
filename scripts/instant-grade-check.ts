@@ -6,7 +6,7 @@ import { laplacianVariance } from '../lib/scan/sharpestFrame';
 import { retargetStarredScanIds, withoutSameScan } from '../lib/scan/historyDedupe';
 import { buildHistoryList } from '../lib/scan/historyList';
 import { compareSearchCards, compareSearchResults, formBucket, groupSearchByBrand, orderBySearchRelevance, searchCardTitle } from '../lib/scan-preview/searchDisplay';
-import { activesStartOpen, cleanPassSummary, inactiveGroupStartsOpen } from '../lib/scan/productResult';
+import { activesStartOpen, cleanPassSummary, defaultOpenInactiveGroups } from '../lib/scan/productResult';
 import {
   APOTHECARY_BANDS,
   brandBandColor,
@@ -686,10 +686,14 @@ if (cleanPassSummary({ verdict: 'clean', inactiveCount: 3, clearedCount: 2 }) !=
 if (cleanPassSummary({ verdict: 'caution', inactiveCount: 2, clearedCount: 2 }) !== null) throw new Error('usable summary');
 if (!activesStartOpen(1, 2) || !activesStartOpen(8, 2) || !activesStartOpen(3, 9)) throw new Error('actives should open');
 if (activesStartOpen(0, 1) || activesStartOpen(6, 8)) throw new Error('actives should stay closed');
-if (!inactiveGroupStartsOpen(2, 'limited', false)) throw new Error('short limited should open');
-if (inactiveGroupStartsOpen(6, 'high', false)) throw new Error('long high should stay closed');
-if (!inactiveGroupStartsOpen(8, 'cleared', true)) throw new Error('cleared-only should open');
-if (inactiveGroupStartsOpen(8, 'cleared', false)) throw new Error('long cleared in a mixed page stays closed');
+const onlyClearedOpen = defaultOpenInactiveGroups({ cleared: 2 });
+if (onlyClearedOpen.join('|') !== 'cleared') throw new Error(`single cleared ${onlyClearedOpen.join('|')}`);
+const twoGroups = defaultOpenInactiveGroups({ limited: 2, cleared: 3 });
+if (twoGroups.length !== 0) throw new Error(`two groups opened ${twoGroups.join('|')}`);
+const threeGroups = defaultOpenInactiveGroups({ high: 2, limited: 3, cleared: 3 });
+if (threeGroups.length !== 0) throw new Error(`three groups opened ${threeGroups.join('|')}`);
+if (defaultOpenInactiveGroups({ limited: 8 }).join('|') !== 'limited') throw new Error('lone limited stays closed');
+if (defaultOpenInactiveGroups({ high: 8 }).join('|') !== 'high') throw new Error('lone high stays closed');
 
 let lockedBad = 0;
 for (const key of Object.keys(INSTANT_LOCKS)) {
