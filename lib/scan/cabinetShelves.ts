@@ -19,6 +19,7 @@ export type ContainerShape =
   | 'tub'
   | 'tube'
   | 'box'
+  | 'blister'
   | 'jar'
   | 'bottle';
 
@@ -229,9 +230,10 @@ export function containerShape(input: ContainerShapeInput): ContainerShape {
   const topicalOrLiquid = /\b(?:creams?|ointments?|gels?|balms?|lotions?|pastes?|salves?|liquids?|syrups?|sprays?)\b/.test(text);
   if (!topicalOrLiquid && /\b(?:pellets?|globules?)\b/.test(text)) return 'pellet-tube';
   const gummy = /\b(?:gummies|gummy)\b/.test(text);
-  if (!gummy && /\b(?:chewables?|lozenges?|cough drops?|rapid melts?|meltaways?|orally disintegrating|\bodt\b|packets?|sachets?|strips?|effervescent)\b/.test(text)) {
-    return 'box';
+  if (!gummy && /\b(?:chewables?|lozenges?|cough drops?|rapid melts?|meltaways?|orally disintegrating|\bodt\b|blisters?)\b/.test(text)) {
+    return 'blister';
   }
+  if (/\b(?:packets?|sachets?|strips?|effervescent)\b/.test(text)) return 'box';
   if (/\b(?:eye drops?|ear drops?|liquid drops?|drops?|tinctures?|droppers?|essential oils?)\b/.test(text)) {
     return 'dropper';
   }
@@ -302,8 +304,48 @@ export function cabinetTitleFontSize(title: string, narrow: boolean): string {
 
 export function cabinetBrandFontSize(brand: string, narrow: boolean): string {
   const length = brand.replace(/\s+/g, '').length;
-  if (narrow) return length >= 9 ? '6px' : '6.5px';
-  return length >= 9 ? '7px' : '8px';
+  if (narrow) {
+    if (length <= 6) return '9.5px';
+    if (length <= 8) return '8.5px';
+    if (length <= 10) return '7.5px';
+    return '6.5px';
+  }
+  if (length <= 6) return '10.5px';
+  if (length <= 10) return '9px';
+  return '7.5px';
+}
+
+const REMEDY_SKIP = new Set([
+  'homeopathic', 'pellet', 'pellets', 'globule', 'globules', 'meltaway', 'meltaways',
+  'single', 'medicine', 'medicines', 'remedy', 'quick', 'dissolve',
+]);
+const SPECIES_WORDS = new Set(['montana', 'officinalis', 'vulgaris', 'recutita']);
+const SHORT_REMEDY: Record<string, string> = { oscillococcinum: 'Oscillo' };
+
+export function pelletRemedyName(productName: string, brand: string): string {
+  const brandWords = new Set(brand.toLowerCase().split(/[^a-z0-9+]+/).filter(Boolean));
+  const text = productName.toLowerCase()
+    .replace(/\b\d+\s*(?:x|c|ck|ch)\b/g, ' ')
+    .replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|ct|count|oz|ml|g)\b/g, ' ')
+    .replace(/[^a-z0-9+]+/g, ' ');
+  const words = text.split(/\s+/).filter((word) => {
+    if (!word || brandWords.has(word) || REMEDY_SKIP.has(word) || SPECIES_WORDS.has(word)) return false;
+    if (/^\d/.test(word)) return false;
+    return true;
+  });
+  if (words.length === 0) return '';
+  const short = SHORT_REMEDY[words[0]];
+  if (short) return short;
+  const second = words[1];
+  const keep = second && second.length > 2 ? words.slice(0, 2) : words.slice(0, 1);
+  return keep.map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+}
+
+export function pelletTubeLabel(input: { brand: string; productName: string }): { eyebrow: string; remedy: string } | null {
+  const remedy = pelletRemedyName(input.productName, input.brand);
+  const eyebrow = cabinetBrandLabel(input.brand);
+  if (!remedy || !eyebrow) return null;
+  return { eyebrow, remedy };
 }
 
 const DOSE_WORDS = new Set(['hcl', 'hydrochloride', 'mg', 'mcg', 'ml', 'oz', 'iu', 'ct', 'count', 'g']);

@@ -124,6 +124,43 @@ export function compareSearchCards(
   return searchCardTitle(a).localeCompare(searchCardTitle(b), undefined, { sensitivity: 'base', numeric: true });
 }
 
+function searchWords(value: string): string[] {
+  return value.toLowerCase().split(/[^a-z0-9+]+/).filter(Boolean);
+}
+
+/** Lower numbers are closer to the typed query. An empty query has no tier. */
+export function searchRelevanceTier(
+  record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>,
+  query: string,
+): number {
+  const q = query.trim().toLowerCase();
+  if (!q) return 0;
+  const brandLower = (record.brand || '').trim().toLowerCase();
+  const brandWords = searchWords(brandLower);
+  if (brandLower === q) return 0;
+  if (brandLower.startsWith(q)) return 1;
+  if (brandWords.some((word) => word.startsWith(q))) return 2;
+  if (brandLower.includes(q)) return 3;
+  const title = searchCardTitle(record).toLowerCase();
+  const full = `${record.productName} ${title}`.toLowerCase();
+  if (title.startsWith(q) || record.productName.trim().toLowerCase().startsWith(q)) return 4;
+  if (searchWords(full).some((word) => word.startsWith(q))) return 5;
+  return 6;
+}
+
+export function compareSearchResults(
+  a: Pick<RatingRecord, 'productName' | 'brand' | 'form'>,
+  b: Pick<RatingRecord, 'productName' | 'brand' | 'form'>,
+  query: string,
+): number {
+  const q = query.trim();
+  if (q) {
+    const tier = searchRelevanceTier(a, q) - searchRelevanceTier(b, q);
+    if (tier !== 0) return tier;
+  }
+  return compareSearchCards(a, b);
+}
+
 export function searchCardMeta(record: Pick<RatingRecord, 'productName' | 'form'>): string {
   const form = formMetaLabel(record.form);
   const count = record.productName.match(/\b(\d[\d,]*)\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?)\b/i);

@@ -5,7 +5,7 @@ import { instantGradeTitle } from '../lib/scan/labelTitle';
 import { laplacianVariance } from '../lib/scan/sharpestFrame';
 import { retargetStarredScanIds, withoutSameScan } from '../lib/scan/historyDedupe';
 import { buildHistoryList } from '../lib/scan/historyList';
-import { compareSearchCards, formBucket, searchCardTitle } from '../lib/scan-preview/searchDisplay';
+import { compareSearchCards, compareSearchResults, formBucket, searchCardTitle } from '../lib/scan-preview/searchDisplay';
 import { activesStartOpen, cleanPassSummary, inactiveGroupStartsOpen } from '../lib/scan/productResult';
 import {
   APOTHECARY_BANDS,
@@ -14,6 +14,7 @@ import {
   cabinetJumpBarVisible,
   cabinetLabelParts,
   cabinetShelfLabels,
+  pelletTubeLabel,
   cabinetTitleFontSize,
   containerShape,
   getBrandLabelColor,
@@ -397,19 +398,19 @@ const shapes: Array<[string, string]> = [
   ['nasal spray', 'spray'],
   ['gummy', 'jar'],
   ['powder', 'tub'],
-  ['chewable tablet', 'box'],
+  ['chewable tablet', 'blister'],
   ['capsule', 'bottle'],
   ['tablet', 'bottle'],
   ['caplet', 'bottle'],
   ['softgel', 'bottle'],
   ['liquid gel', 'bottle'],
-  ['lozenge', 'box'],
+  ['lozenge', 'blister'],
   ['packet', 'box'],
   ['Afrin Saline Burst Extra Strength Daily Nasal Mist (5 oz)', 'spray'],
   ["Phillips' Original Milk of Magnesia", 'liquid'],
   ["Phillips' Milk of Magnesia Caplets", 'bottle'],
   ['Pepto-Bismol Original Liquid', 'liquid-pink'],
-  ['Pepto-Bismol Chewables', 'box'],
+  ['Pepto-Bismol Chewables', 'blister'],
   ['Pepto-Bismol Caplets', 'bottle'],
   ['Elderberry Syrup', 'liquid-amber'],
   ['Vitamin D3 Drops', 'dropper'],
@@ -499,7 +500,38 @@ if (containerShape({ brand: 'Vicks', productName: 'Vicks NyQuil Cold & Flu Night
 if (containerShape({ brand: 'Vicks', productName: 'Vicks DayQuil Cold & Flu Liquid', form: 'liquid' }) !== 'liquid-amber') {
   throw new Error('dayquil liquid');
 }
-if (containerShape('Pepto-Bismol Chewables') !== 'box') throw new Error('pepto chewables box');
+if (containerShape('Pepto-Bismol Chewables') !== 'blister') throw new Error('pepto chewables blister');
+if (containerShape('packet') !== 'box') throw new Error('packet stays a box');
+const boironPellets = containerShape({ brand: 'Boiron', productName: 'Boiron Arnica Montana 30C Pellets', form: 'pellets' });
+if (boironPellets !== 'pellet-tube') throw new Error(`boiron shape ${boironPellets}`);
+const boironFace = pelletTubeLabel({ brand: 'Boiron', productName: 'Boiron Arnica Montana 30C Pellets' });
+if (!boironFace || boironFace.eyebrow.toLowerCase() !== 'boiron' || !/arnica/i.test(boironFace.remedy)) {
+  throw new Error(`boiron face ${boironFace?.eyebrow} ${boironFace?.remedy}`);
+}
+const oscillo = pelletTubeLabel({ brand: 'Boiron', productName: 'Boiron Oscillococcinum Pellets' });
+if (!oscillo || !/oscillo/i.test(oscillo.remedy)) throw new Error(`oscillo ${oscillo?.remedy}`);
+const typedRanks = [
+  { brand: '21st Century', productName: '21st Century Peppermint Oil', form: 'softgel' },
+  { brand: '365 Whole Foods Market', productName: '365 Peppermint', form: 'tablet' },
+  { brand: 'Cymbiotika', productName: 'Cymbiotika Peptide', form: 'capsule' },
+  { brand: 'Gas-X', productName: 'Gas-X Peppermint', form: 'chewable' },
+  { brand: 'GoodSense', productName: 'GoodSense Peppermint', form: 'tablet' },
+  { brand: 'Pepto-Bismol', productName: 'Pepto-Bismol Chewables', form: 'chewable' },
+  { brand: 'Pepcid', productName: 'Pepcid AC', form: 'tablet' },
+  { brand: 'Pedialyte', productName: 'Pedialyte Powder', form: 'powder' },
+];
+const behind = ['365 Whole Foods Market', 'Gas-X', 'GoodSense', '21st Century', 'Cymbiotika'];
+for (const query of ['Pe', 'Pep']) {
+  const ranked = [...typedRanks].sort((a, b) => compareSearchResults(a, b, query)).map((item) => item.brand);
+  for (const brand of ['Pepto-Bismol', 'Pepcid']) {
+    const at = ranked.indexOf(brand);
+    if (behind.some((other) => ranked.indexOf(other) < at)) throw new Error(`${query} buried ${brand}: ${ranked.join('|')}`);
+  }
+}
+const peRank = [...typedRanks].sort((a, b) => compareSearchResults(a, b, 'Pe')).map((item) => item.brand);
+if (peRank.slice(0, 3).join('|') !== 'Pedialyte|Pepcid|Pepto-Bismol') throw new Error(`Pe rank ${peRank.join('|')}`);
+const browsed = [...typedRanks].sort((a, b) => compareSearchResults(a, b, '')).map((item) => item.brand);
+if (browsed[0] !== '21st Century') throw new Error(`empty search ${browsed.join('|')}`);
 const cetirizineTrio = cabinetShelfLabels([
   { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg Dye-Free, 65 Softgels', form: 'softgel' },
   { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg, 40 Softgels', form: 'softgel' },

@@ -7,6 +7,7 @@ import {
   cabinetJumpBarVisible,
   cabinetScanFace,
   cabinetShelfLabels,
+  pelletTubeLabel,
   cabinetVerdictStyle,
   containerShape,
   type CabinetShelf,
@@ -199,6 +200,7 @@ function ShelfBay({
               productName: face.productName,
               brand: face.brand,
             });
+            const pellet = shape === 'pellet-tube' ? pelletTubeLabel(face) : null;
             return (
               <div key={itemKey(item)} style={{
                 flexShrink: 0,
@@ -213,7 +215,8 @@ function ShelfBay({
                 <CabinetContainer
                   shape={shape}
                   brand={face.brand}
-                  brandLine={labels[index].brand}
+                  brandLine={pellet?.remedy ?? labels[index].brand}
+                  eyebrow={pellet?.eyebrow}
                   subtitle={labels[index].subtitle}
                   label={`${face.brand} ${face.productName}`.trim()}
                   onOpen={() => {
