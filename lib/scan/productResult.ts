@@ -1,3 +1,5 @@
+import type { RiskLevel } from '@/lib/ratingRecord';
+
 export function cleanPassSummary(input: {
   verdict: 'clean' | 'caution' | 'avoid';
   inactiveCount: number;
@@ -17,6 +19,19 @@ export function activesStartOpen(activeCount: number, inactiveCount: number): bo
 }
 
 export type InactiveGroupKind = 'high' | 'limited' | 'cleared';
+
+/** Same buckets PostScanProductScreen renders. Moderate stays in limited. */
+export function postScanInactiveBuckets<T extends { riskLevel: RiskLevel }>(ingredients: readonly T[]): {
+  high: T[];
+  limited: T[];
+  cleared: T[];
+} {
+  return {
+    high: ingredients.filter((ingredient) => ingredient.riskLevel === 'high'),
+    limited: ingredients.filter((ingredient) => ingredient.riskLevel === 'limited' || ingredient.riskLevel === 'moderate'),
+    cleared: ingredients.filter((ingredient) => ingredient.riskLevel === 'cleared'),
+  };
+}
 
 /**
  * One non-empty inactive category opens. Two or more categories start collapsed.

@@ -24,7 +24,7 @@ import {
   type MatchedCleanAlternative,
 } from '@/lib/scan-preview/previewClient';
 import { packSizeLine, packsOnSearchTile } from '@/lib/scan-preview/searchTileCollapse';
-import { activesStartOpen, defaultOpenInactiveGroups, type InactiveGroupKind } from '@/lib/scan/productResult';
+import { activesStartOpen, defaultOpenInactiveGroups, postScanInactiveBuckets, type InactiveGroupKind } from '@/lib/scan/productResult';
 
 const BRAND_GREEN = '#2d4a3e';
 const BLUE_B = '#4a6781';
@@ -44,6 +44,8 @@ type Props = {
   onToggleSaved?: (id: string) => boolean;
   onToast?: (message: string) => void;
   onScanAnother?: () => void;
+  photoNote?: string;
+  omitAlternatives?: boolean;
 };
 
 function riskDotColor(level: RiskLevel): string {
@@ -969,6 +971,8 @@ export default function PostScanProductScreen({
   onToggleSaved,
   onToast,
   onScanAnother,
+  photoNote,
+  omitAlternatives = false,
 }: Props) {
   const [savedLocal, setSavedLocal] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -1026,9 +1030,10 @@ export default function PostScanProductScreen({
     showToast(next ? 'Saved to your cabinet.' : 'Removed.');
   }
 
-  const highInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'high');
-  const limitedInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'limited' || ingredient.riskLevel === 'moderate');
-  const clearedInactives = inactives.filter((ingredient) => ingredient.riskLevel === 'cleared');
+  const buckets = postScanInactiveBuckets(inactives);
+  const highInactives = buckets.high;
+  const limitedInactives = buckets.limited;
+  const clearedInactives = buckets.cleared;
   const openInactiveGroups = defaultOpenInactiveGroups({
     high: highInactives.length,
     limited: limitedInactives.length,
@@ -1190,11 +1195,22 @@ export default function PostScanProductScreen({
           </div>
         </div>
 
+        {photoNote ? (
+          <p style={{
+            margin: 0,
+            fontSize: '0.75rem',
+            lineHeight: 1.45,
+            color: '#6b756f',
+          }}>
+            {photoNote}
+          </p>
+        ) : null}
+
         {record.honestNote && (
           <HonestNote key={record.id} note={record.honestNote} />
         )}
 
-        <div
+        {inactives.length > 0 ? <div
           key={`inactives-${record.id}`}
           style={{
             background: '#fff',
@@ -1229,9 +1245,9 @@ export default function PostScanProductScreen({
             ingredients={clearedInactives}
             defaultOpen={openInactiveGroups.includes('cleared')}
           />
-        </div>
+        </div> : null}
 
-        {(record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
+        {!omitAlternatives && (record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
           <AlternativesBlock
             record={record}
             catalog={catalog}

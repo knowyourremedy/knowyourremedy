@@ -26,6 +26,7 @@ import {
 import { sharpestFrame } from '@/lib/scan/sharpestFrame';
 import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence, type ConfirmCandidate } from '@/lib/scan/instantGrade';
+import { instantGradePanel, instantGradePhotoNote, instantGradeRecord, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
 import { instantGradeTitle, type LabelTitleInput } from '@/lib/scan/labelTitle';
 import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
 import {
@@ -36,6 +37,7 @@ import {
   toggleSavedScanId,
 } from '@/lib/scan-preview/previewClient';
 import { supabase } from '@/lib/supabase';
+import PostScanProductScreen from './PostScanProductScreen';
 
 const GREEN = '#2d4a3e';
 const CANVAS = '#faf7f2';
@@ -148,6 +150,7 @@ export default function InstantGradeFlow({
   const [scannedAt, setScannedAt] = useState('');
   const [labelTitle, setLabelTitle] = useState('');
   const [frontThumb, setFrontThumb] = useState('');
+  const [panel, setPanel] = useState<InstantGradeLine[]>([]);
   const [identity, setIdentity] = useState<LabelIdentity | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -159,6 +162,7 @@ export default function InstantGradeFlow({
   async function submit(next: Photos) {
     setBusy(true);
     let graded: Verdict | null = null;
+    let nextPanel: InstantGradeLine[] = [];
     let blockedLines: string[] = [];
     let lines: string[] | null = null;
     let readIdentity: LabelIdentity | null = null;
@@ -195,8 +199,10 @@ export default function InstantGradeFlow({
           title = instantGradeTitle(read);
           readIdentity = { productName: read.productName, category: read.category, actives: read.actives };
           const result = instantGradeFromLines(read.inactiveLines, read.unclear);
-          if (result.graded && result.verdict) graded = result.verdict;
-          else blockedLines = read.inactiveLines;
+          if (result.graded && result.verdict) {
+            graded = result.verdict;
+            nextPanel = instantGradePanel(result.flags);
+          } else blockedLines = read.inactiveLines;
           setReadFailures(result.readFailures);
           setUnknown(result.unknown);
           setUnsettled(result.unsettled);
@@ -228,10 +234,9 @@ export default function InstantGradeFlow({
       ingredients: next.ingredients,
       facts: next.facts,
       ...(title ? { title } : {}),
-      ...(graded ? {} : {
-        blocked: blockedLines,
-        ...(readIdentity ? { identity: readIdentity } : {}),
-      }),
+      ...(readIdentity ? { identity: readIdentity } : {}),
+      ...(nextPanel.length > 0 ? { panel: nextPanel } : {}),
+      ...(graded ? {} : { blocked: blockedLines }),
     });
     if (headers) {
       try {
@@ -244,6 +249,7 @@ export default function InstantGradeFlow({
     setLabelTitle(title);
     setFrontThumb(thumb);
     setIdentity(readIdentity);
+    setPanel(nextPanel);
     setBlocked(graded ? [] : blockedLines);
     setVerdict(graded);
     setBusy(false);
@@ -258,7 +264,9 @@ export default function InstantGradeFlow({
     setUnknown(result.unknown);
     setUnsettled(result.unsettled);
     if (result.graded && result.verdict) {
+      const nextPanel = instantGradePanel(result.flags);
       setVerdict(result.verdict);
+      setPanel(nextPanel);
       setBlocked([]);
       if (savedId && photos) {
         rememberPreviouslyScanned({
@@ -270,6 +278,8 @@ export default function InstantGradeFlow({
           ingredients: photos.ingredients,
           facts: photos.facts,
           ...(labelTitle ? { title: labelTitle } : {}),
+          ...(identity ? { identity } : {}),
+          ...(nextPanel.length > 0 ? { panel: nextPanel } : {}),
         });
       }
       return;
@@ -281,6 +291,17 @@ export default function InstantGradeFlow({
   function declineConfirm() {
     setConfirmCandidate(null);
   }
+
+  const gradedScan = {
+    id: savedId ?? upc,
+    upc,
+    verdict,
+    front: frontThumb || photos?.front || '',
+    ...(labelTitle ? { title: labelTitle } : {}),
+    ...(identity ? { identity } : {}),
+    ...(panel.length > 0 ? { panel } : {}),
+  };
+  const gradedRecord = verdict && !confirmCandidate ? instantGradeRecord(gradedScan) : null;
 
   return (
     <div style={shell}>
@@ -356,7 +377,22 @@ export default function InstantGradeFlow({
           </button>
         </div>
       ) : null}
-      {!busy && step === 'result' ? (
+      {!busy && step === 'result' && gradedRecord ? (
+        <PostScanProductScreen
+          key={gradedRecord.id}
+          record={gradedRecord}
+          catalog={catalog}
+          findRecord={(id) => catalog.find((row) => row.id === id)}
+          onOpenProduct={onOpenProduct}
+          onBack={onClose}
+          saved={saved}
+          onToggleSaved={savedId ? () => toggleSavedScanId(savedId).saved : undefined}
+          photoNote={instantGradePhotoNote(gradedScan)}
+          omitAlternatives
+          onScanAnother={onClose}
+        />
+      ) : null}
+      {!busy && step === 'result' && !gradedRecord ? (
         <InstantGradeResult
           upc={upc}
           verdict={verdict}

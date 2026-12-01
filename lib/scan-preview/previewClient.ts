@@ -1,5 +1,6 @@
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { retargetStarredScanIds, withoutSameScan } from '@/lib/scan/historyDedupe';
+import { readInstantGradePanel, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
 import type { LabelIdentity } from '@/lib/scan/similarCatalog';
 import type { IngredientFlag, ProductImage, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import {
@@ -22350,6 +22351,7 @@ export type PreviouslyScannedItem = {
   blocked?: string[];
   identity?: LabelIdentity;
   title?: string;
+  panel?: InstantGradeLine[];
 };
 
 type ScannedListener = () => void;
@@ -22395,8 +22397,10 @@ function readScannedItem(value: unknown): PreviouslyScannedItem | null {
   };
   const blocked = readBlocked(item.blocked);
   const identity = readIdentity(item.identity);
+  const panel = readInstantGradePanel(item.panel);
   if (blocked) next.blocked = blocked;
   if (identity) next.identity = identity;
+  if (panel) next.panel = panel;
   if (typeof item.title === 'string' && item.title.trim()) next.title = item.title.trim();
   return next;
 }
