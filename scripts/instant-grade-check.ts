@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { instantGradeFromLines, normalizeIngredient, unsettledSentence, unknownSentence } from '../lib/scan/instantGrade';
+import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, unsettledSentence, unknownSentence } from '../lib/scan/instantGrade';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '../lib/scan/instantLockMap';
 import { ingredientCountsTowardLimitedStack } from '../lib/scan-preview/limitedStackEligibility';
 
@@ -110,8 +110,76 @@ if (fragment.graded || !fragment.retake) throw new Error('fragment');
 const dust = show('xylophone dust', ['xylophone dust']);
 if (dust.graded || dust.unknown.join(' ') !== 'xylophone dust') throw new Error('dust');
 if (!unknownSentence('xylophone dust').startsWith('This ingredient isn’t in our database yet:')) throw new Error('unknown sentence');
-const two = show('two-candidates', ['carnuba wax']);
-if (two.graded || !two.retake) throw new Error('two candidates');
+if (INSTANT_LOCKS['carnauba wax'] !== 'cleared' || INSTANT_LOCKS['carnuaba wax'] !== 'cleared') {
+  throw new Error('carnauba wax locks are no longer the same cleared tier');
+}
+const sameTier = show('carnuba-wax', ['carnuba wax']);
+if (!sameTier.graded || sameTier.verdict !== 'clean' || sameTier.retake) {
+  throw new Error(`carnuba wax ${JSON.stringify(sameTier)}`);
+}
+const acetaminophen = show('major-acetaminophen-carnuba', [
+  'carnuba wax',
+  'corn starch',
+  'croscarmellose sodium',
+  'hypromellose',
+  'polyethylene glycol',
+  'povidone',
+  'pregelatinized starch',
+  'sodium starch glycolate',
+  'stearic acid',
+]);
+if (!acetaminophen.graded || acetaminophen.verdict !== 'caution' || acetaminophen.retake || acetaminophen.confirmCandidate) {
+  throw new Error(`major acetaminophen ${JSON.stringify(acetaminophen)}`);
+}
+const canaubaPanel = show('major-acetaminophen-canauba', [
+  'Canauba wax',
+  'corn starch',
+  'croscarmellose sodium',
+  'hypromellose',
+  'polyethylene glycol',
+  'povidone',
+  'pregelatinized starch',
+  'sodium starch glycolate',
+  'stearic acid',
+]);
+if (!canaubaPanel.graded || canaubaPanel.verdict !== 'caution' || canaubaPanel.retake || canaubaPanel.confirmCandidate) {
+  throw new Error(`canauba panel ${JSON.stringify(canaubaPanel)}`);
+}
+const cajeput = INSTANT_LOCKS['cajeput oil'];
+const cajuput = INSTANT_LOCKS['cajuput oil'];
+if (!cajeput || !cajuput) throw new Error('cajaput neighbors missing from the lock map');
+const mixedTier = show('mixed-tier-close', ['cajaput oil']);
+if (cajeput !== cajuput) {
+  if (mixedTier.graded || !mixedTier.retake || mixedTier.confirmCandidate) {
+    throw new Error(`mixed tier close ${JSON.stringify(mixedTier)}`);
+  }
+} else if (!mixedTier.graded || mixedTier.retake) {
+  throw new Error(`same tier close ${JSON.stringify(mixedTier)}`);
+}
+const cherry = show('cherry-prefix', ['Natural Cherry Flavo']);
+if (cherry.graded || !cherry.retake || !cherry.confirmCandidate || cherry.confirmCandidate.candidate !== 'Natural Cherry Flavor' || cherry.confirmCandidate.tier !== 'cleared') {
+  throw new Error(`cherry prefix ${JSON.stringify(cherry)}`);
+}
+const cherryConfirmed = gradeWithConfirmedCandidate(['Natural Cherry Flavo'], [], cherry.confirmCandidate);
+if (!cherryConfirmed.graded || cherryConfirmed.verdict !== 'clean' || cherryConfirmed.retake || cherryConfirmed.confirmCandidate) {
+  throw new Error(`cherry confirmed ${JSON.stringify(cherryConfirmed)}`);
+}
+const unclearCherry = instantGradeFromLines(['corn starch'], ['natural cherry flavor']);
+if (!unclearCherry.confirmCandidate || unclearCherry.confirmCandidate.candidate !== 'Natural Cherry Flavor' || unclearCherry.unknown.length || unclearCherry.unsettled.length) {
+  throw new Error(`unclear cherry ${JSON.stringify(unclearCherry)}`);
+}
+const unclearConfirmed = gradeWithConfirmedCandidate(['corn starch'], ['natural cherry flavor'], unclearCherry.confirmCandidate);
+if (!unclearConfirmed.graded || unclearConfirmed.verdict !== 'clean' || unclearConfirmed.confirmCandidate) {
+  throw new Error(`unclear confirmed ${JSON.stringify(unclearConfirmed)}`);
+}
+const manyFailures = instantGradeFromLines(['Natural Cherry Flavo', 'starch glycolate']);
+if (manyFailures.confirmCandidate || !manyFailures.retake) throw new Error(`many failures ${JSON.stringify(manyFailures)}`);
+if (fragment.confirmCandidate) throw new Error(`fragment offered a confirm ${JSON.stringify(fragment)}`);
+if (dust.confirmCandidate) throw new Error('unknown offered a confirm');
+const avoided = instantGradeFromLines(['talc', 'Natural Cherry Flavo']);
+if (!avoided.graded || avoided.verdict !== 'avoid' || avoided.confirmCandidate) {
+  throw new Error(`high avoid confirm ${JSON.stringify(avoided)}`);
+}
 const one = show('one-candidate', ['Canauba wax']);
 if (!one.graded || one.verdict !== 'clean') throw new Error('one candidate');
 

@@ -9,10 +9,16 @@
  * "Not clean" is the existing Avoid label (verdict `avoid`).
  */
 
-import type { IngredientFlag } from '@/lib/ratingRecord';
+import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
+
+export type ConfirmCandidate = {
+  raw: string;
+  candidate: string;
+  tier: RiskLevel;
+};
 
 export type InstantGradeResult = {
   graded: boolean;
@@ -23,6 +29,7 @@ export type InstantGradeResult = {
   unsettled: string[];
   retake: boolean;
   matched: string[];
+  confirmCandidate: ConfirmCandidate | null;
 };
 
 const LOCK_KEYS = Object.keys(INSTANT_LOCKS);
@@ -69,15 +76,49 @@ function levenshtein(left: string, right: string): number {
   return row[right.length];
 }
 
-function closeLocks(key: string): string[] {
+function nearLocks(key: string): { lock: string; distance: number }[] {
   if (key.length < 5) return [];
-  const hits: string[] = [];
+  const hits: { lock: string; distance: number }[] = [];
   for (const lock of LOCK_KEYS) {
+    if (lock === key) continue;
     if (Math.abs(lock.length - key.length) > 2) continue;
-    if (levenshtein(key, lock) <= 1) hits.push(lock);
-    if (hits.length > 1) return hits;
+    const distance = levenshtein(key, lock);
+    if (distance > 0 && distance <= 2) hits.push({ lock, distance });
   }
   return hits;
+}
+
+function closeLocks(key: string): string[] {
+  return nearLocks(key).filter((hit) => hit.distance <= 1).map((hit) => hit.lock);
+}
+
+function isCutOffPrefix(key: string, lock: string): boolean {
+  return lock.startsWith(key) && lock.length > key.length;
+}
+
+function displayName(lock: string): string {
+  return lock.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+}
+
+function singleCandidate(raw: string): ConfirmCandidate | null {
+  const key = normalizeIngredient(raw);
+  if (!key || key.length < 5) return null;
+  const exact = INSTANT_LOCKS[key];
+  if (exact) return { raw: raw.trim(), candidate: displayName(key), tier: exact };
+  const hits = nearLocks(key);
+  const tiers = new Set(hits.map((hit) => INSTANT_LOCKS[hit.lock]));
+  if (hits.length !== 1 || tiers.size !== 1) return null;
+  return { raw: raw.trim(), candidate: displayName(hits[0].lock), tier: INSTANT_LOCKS[hits[0].lock] };
+}
+
+function confirmFor(
+  readFailures: string[],
+  unknown: string[],
+  unsettled: string[],
+  high: boolean,
+): ConfirmCandidate | null {
+  if (high || unknown.length > 0 || unsettled.length > 0 || readFailures.length !== 1) return null;
+  return singleCandidate(readFailures[0]);
 }
 
 function fragmentOfLock(key: string): boolean {
@@ -129,19 +170,26 @@ function classify(raw: string, unclear: boolean): Classified {
     return { kind: 'read-failure', text: raw.trim() };
   }
   const close = closeLocks(key);
-  if (close.length === 1 && !unclear) {
-    const tier = INSTANT_LOCKS[close[0]];
-    return {
-      kind: 'locked',
-      flag: {
-        name: raw.trim(),
-        riskLevel: tier,
-        source: 'Methodology exact token (instant grade close match)',
-        ...(tier === 'cleared' || tier === 'moderate' ? { stackCountExempt: true } : {}),
-      },
-    };
+  if (close.length >= 1 && !unclear) {
+    const typed = close.filter((lock) => !isCutOffPrefix(key, lock));
+    const considered = typed.length > 0 ? typed : close;
+    const tiers = new Set(considered.map((lock) => INSTANT_LOCKS[lock]));
+    if (typed.length > 0 && tiers.size === 1) {
+      const tier = [...tiers][0];
+      return {
+        kind: 'locked',
+        flag: {
+          name: raw.trim(),
+          riskLevel: tier,
+          source: 'Methodology exact token (instant grade close match)',
+          ...(tier === 'cleared' || tier === 'moderate' ? { stackCountExempt: true } : {}),
+        },
+      };
+    }
+    if (tiers.size > 1 || typed.length === 0) return { kind: 'read-failure', text: raw.trim() };
   }
-  if (close.length >= 2) return { kind: 'read-failure', text: raw.trim() };
+  const near = nearLocks(key);
+  if (near.length > 0) return { kind: 'read-failure', text: raw.trim() };
   return { kind: 'unknown', text: raw.trim() };
 }
 
@@ -191,14 +239,45 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
   }
   const blocked = [...readFailures, ...unsettled, ...unknown];
   const matched = locked.map((flag) => flag.name);
-  if (locked.some((flag) => flag.riskLevel === 'high')) {
-    return { graded: true, verdict: 'avoid', blocked, readFailures, unknown, unsettled, retake: false, matched };
+  const high = locked.some((flag) => flag.riskLevel === 'high');
+  if (high) {
+    return {
+      graded: true,
+      verdict: 'avoid',
+      blocked,
+      readFailures,
+      unknown,
+      unsettled,
+      retake: false,
+      matched,
+      confirmCandidate: confirmFor(readFailures, unknown, unsettled, true),
+    };
   }
   if (readFailures.length > 0) {
-    return { graded: false, verdict: null, blocked, readFailures, unknown, unsettled, retake: true, matched };
+    return {
+      graded: false,
+      verdict: null,
+      blocked,
+      readFailures,
+      unknown,
+      unsettled,
+      retake: true,
+      matched,
+      confirmCandidate: confirmFor(readFailures, unknown, unsettled, false),
+    };
   }
   if (unsettled.length > 0 || unknown.length > 0 || locked.length === 0) {
-    return { graded: false, verdict: null, blocked, readFailures, unknown, unsettled, retake: false, matched };
+    return {
+      graded: false,
+      verdict: null,
+      blocked,
+      readFailures,
+      unknown,
+      unsettled,
+      retake: false,
+      matched,
+      confirmCandidate: null,
+    };
   }
   return {
     graded: true,
@@ -209,7 +288,25 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
     unsettled: [],
     retake: false,
     matched,
+    confirmCandidate: null,
   };
+}
+
+export function gradeWithConfirmedCandidate(
+  lines: string[],
+  unclear: string[],
+  confirmed: ConfirmCandidate,
+): InstantGradeResult {
+  const rawKey = normalizeIngredient(confirmed.raw);
+  let replaced = false;
+  const nextLines = lines.map((line) => {
+    if (normalizeIngredient(line) !== rawKey) return line;
+    replaced = true;
+    return confirmed.candidate;
+  });
+  if (!replaced) nextLines.push(confirmed.candidate);
+  const nextUnclear = unclear.filter((line) => normalizeIngredient(line) !== rawKey);
+  return instantGradeFromLines(nextLines, nextUnclear);
 }
 
 export function readFailureSentence(token: string): string {
