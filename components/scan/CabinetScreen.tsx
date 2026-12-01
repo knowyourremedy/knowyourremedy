@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import {
   buildCabinetShelves,
@@ -99,31 +99,159 @@ function CabinetDoors() {
   );
 }
 
+const OAK_PLANK = '/cabinet/shelf-plank.webp';
+const RAIL = 14;
+
 function ShelfLip() {
   return (
     <div aria-hidden="true" style={{
+      position: 'relative',
+      zIndex: 2,
       height: LIP,
-      backgroundImage: 'linear-gradient(180deg, #f3ddb8 0%, #e2c08a 22%, #c49255 62%, #a56b34 100%), repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 8px)',
-      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.62), 0 7px 8px rgba(70,42,18,0.16)',
-    }} />
+      backgroundImage: `linear-gradient(180deg, rgba(255,236,210,0.45), rgba(90,52,22,0.18)), url(${OAK_PLANK})`,
+      backgroundRepeat: 'repeat-x',
+      backgroundSize: 'auto 100%',
+      backgroundPosition: 'center',
+      boxShadow: 'inset 0 1px 0 rgba(255,236,210,0.8), 0 10px 12px rgba(36,22,10,0.22)',
+    }}>
+      <span style={{
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        top: '100%',
+        height: 26,
+        background: 'linear-gradient(180deg, rgba(36,22,10,0.26), rgba(36,22,10,0))',
+        pointerEvents: 'none',
+      }} />
+    </div>
+  );
+}
+
+function GrainRail({
+  vertical,
+  style,
+}: {
+  vertical: boolean;
+  style: CSSProperties;
+}) {
+  if (!vertical) {
+    return (
+      <div aria-hidden="true" style={{
+        ...style,
+        backgroundImage: `url(${OAK_PLANK})`,
+        backgroundRepeat: 'repeat-x',
+        backgroundSize: 'auto 100%',
+        backgroundPosition: 'center',
+      }} />
+    );
+  }
+  return (
+    <div aria-hidden="true" style={{ ...style, overflow: 'hidden' }}>
+      <div style={{
+        position: 'absolute',
+        left: '50%',
+        top: '50%',
+        width: 1600,
+        height: RAIL,
+        transform: 'translate(-50%, -50%) rotate(90deg)',
+        backgroundImage: `url(${OAK_PLANK})`,
+        backgroundRepeat: 'repeat-x',
+        backgroundSize: 'auto 100%',
+      }} />
+    </div>
+  );
+}
+
+function OakFrame({ children }: { children: ReactNode }) {
+  return (
+    <div style={{
+      position: 'relative',
+      width: '100%',
+      maxWidth: '100%',
+      boxSizing: 'border-box',
+      padding: RAIL,
+      filter: 'drop-shadow(0 10px 16px rgba(70,42,18,0.18))',
+    }}>
+      <GrainRail vertical={false} style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: RAIL,
+        clipPath: `polygon(0 0, 100% 0, calc(100% - ${RAIL}px) 100%, ${RAIL}px 100%)`,
+      }} />
+      <GrainRail vertical={false} style={{
+        position: 'absolute',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        height: RAIL,
+        clipPath: `polygon(${RAIL}px 0, calc(100% - ${RAIL}px) 0, 100% 100%, 0 100%)`,
+      }} />
+      <GrainRail vertical style={{
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        left: 0,
+        width: RAIL,
+        clipPath: `polygon(0 0, 100% ${RAIL}px, 100% calc(100% - ${RAIL}px), 0 100%)`,
+      }} />
+      <GrainRail vertical style={{
+        position: 'absolute',
+        top: 0,
+        bottom: 0,
+        right: 0,
+        width: RAIL,
+        clipPath: `polygon(0 ${RAIL}px, 100% 0, 100% 100%, 0 calc(100% - ${RAIL}px))`,
+      }} />
+      <div style={{
+        position: 'relative',
+        overflow: 'hidden',
+        background: '#f3ead8',
+        boxShadow: 'inset 0 26px 22px -10px rgba(36,22,10,0.28), inset 14px 0 16px -8px rgba(36,22,10,0.14), inset -14px 0 16px -8px rgba(36,22,10,0.14)',
+      }}>
+        {children}
+      </div>
+    </div>
   );
 }
 
 function BrassHinge({ side }: { side: 'left' | 'right' }) {
+  const left = side === 'left';
   return (
     <span aria-hidden="true" style={{
       position: 'absolute',
-      top: 14,
-      [side]: 5,
-      width: 8,
-      height: 22,
-      borderRadius: 2,
-      background: 'linear-gradient(90deg, #8a6a32, #e8cc86 42%, #b08a3e 72%, #7a5a28)',
-      boxShadow: '0 1px 1px rgba(0,0,0,0.28)',
-      zIndex: 2,
+      top: '54%',
+      transform: 'translateY(-50%)',
+      [side]: 0,
+      width: 13,
+      height: 36,
+      zIndex: 4,
+      pointerEvents: 'none',
     }}>
-      <span style={{ position: 'absolute', top: 3, left: 2, width: 4, height: 4, borderRadius: '50%', background: '#5c4318' }} />
-      <span style={{ position: 'absolute', bottom: 3, left: 2, width: 4, height: 4, borderRadius: '50%', background: '#5c4318' }} />
+      <span style={{
+        position: 'absolute',
+        top: 3,
+        bottom: 3,
+        [left ? 'left' : 'right']: -1,
+        width: 5,
+        borderRadius: 3,
+        background: 'linear-gradient(90deg, #6b5122, #f2d48a 46%, #a67c3a)',
+        boxShadow: left ? '2px 1px 3px rgba(36,22,10,0.28)' : '-2px 1px 3px rgba(36,22,10,0.28)',
+      }} />
+      <span style={{
+        position: 'absolute',
+        top: 7,
+        bottom: 7,
+        [left ? 'left' : 'right']: 3,
+        width: 8,
+        borderRadius: 1.5,
+        background: 'linear-gradient(180deg, #c9a15a, #8d6b34 45%, #e4c98a)',
+        boxShadow: '0 1px 2px rgba(36,22,10,0.3)',
+      }}>
+        <span style={{ position: 'absolute', top: 3, left: 2.5, width: 3, height: 3, borderRadius: '50%', background: '#5a4218' }} />
+        <span style={{ position: 'absolute', bottom: 3, left: 2.5, width: 3, height: 3, borderRadius: '50%', background: '#5a4218' }} />
+      </span>
     </span>
   );
 }
@@ -314,6 +442,7 @@ export default function CabinetScreen({
   const [openScan, setOpenScan] = useState<PreviouslyScannedItem | null>(null);
   const shelves = useMemo(() => buildCabinetShelves(saved, savedScans), [saved, savedScans]);
   const showJump = cabinetJumpBarVisible(cabinetShelfRowCount(shelves));
+  const activeId = shelves.some((shelf) => shelf.id === activeShelf) ? activeShelf : shelves[0]?.id ?? null;
 
   useEffect(() => {
     ensureStarredScansStored();
@@ -433,7 +562,7 @@ export default function CabinetScreen({
             }}
           >
             {shelves.map((shelf) => {
-              const selected = activeShelf === shelf.id;
+              const selected = activeId === shelf.id;
               return (
                 <button
                   key={shelf.id}
@@ -448,10 +577,10 @@ export default function CabinetScreen({
                   }}
                   style={{
                     flexShrink: 0,
-                    background: selected ? BRAND_GREEN : '#fff',
+                    background: selected ? BRAND_GREEN : '#faf7f2',
                     color: selected ? '#fff' : '#2b2a27',
-                    border: `1px solid ${selected ? BRAND_GREEN : '#e2dcd0'}`,
-                    borderRadius: 999,
+                    border: `1px solid ${selected ? BRAND_GREEN : '#e2ddd3'}`,
+                    borderRadius: 8,
                     padding: '0.32rem 0.72rem',
                     fontWeight: 650,
                     fontSize: '0.75rem',
@@ -466,23 +595,7 @@ export default function CabinetScreen({
           </div>
         </div>
       ) : null}
-      <div style={{
-        width: '100%',
-        maxWidth: '100%',
-        overflow: 'hidden',
-        borderRadius: 12,
-        boxSizing: 'border-box',
-        padding: 13,
-        backgroundImage: 'linear-gradient(145deg, #f0d7ae 0%, #d7b07a 16%, #c49255 46%, #8d5d32 78%, #e4c48e 100%), repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0 1px, transparent 1px 7px)',
-        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -2px 4px rgba(70,40,12,0.35), 0 10px 18px rgba(70,42,18,0.16)',
-      }}>
-        <div style={{
-          position: 'relative',
-          overflow: 'hidden',
-          borderRadius: 4,
-          background: 'linear-gradient(180deg, #efe9dd 0%, #eae3d5 100%)',
-          boxShadow: 'inset 0 12px 18px rgba(90,60,30,0.16), inset 10px 0 14px rgba(90,60,30,0.08), inset -10px 0 14px rgba(90,60,30,0.08)',
-        }}>
+      <OakFrame>
           {shelves.length === 0 ? (
             <div style={{ position: 'relative', minHeight: 460 }}>
               <div style={{ padding: '1.4rem 0.85rem 0.35rem' }}>
@@ -540,8 +653,7 @@ export default function CabinetScreen({
               ))}
             </div>
           )}
-        </div>
-      </div>
+      </OakFrame>
     </div>
   );
 }
