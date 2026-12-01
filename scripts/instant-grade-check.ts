@@ -5,7 +5,7 @@ import { instantGradeTitle } from '../lib/scan/labelTitle';
 import { laplacianVariance } from '../lib/scan/sharpestFrame';
 import { retargetStarredScanIds, withoutSameScan } from '../lib/scan/historyDedupe';
 import { buildHistoryList } from '../lib/scan/historyList';
-import { compareSearchCards, compareSearchResults, formBucket, orderBySearchRelevance, searchCardTitle } from '../lib/scan-preview/searchDisplay';
+import { compareSearchCards, compareSearchResults, formBucket, groupSearchByBrand, orderBySearchRelevance, searchCardTitle } from '../lib/scan-preview/searchDisplay';
 import { activesStartOpen, cleanPassSummary, inactiveGroupStartsOpen } from '../lib/scan/productResult';
 import {
   APOTHECARY_BANDS,
@@ -570,6 +570,22 @@ for (const brand of ['21st Century', '365 Whole Foods Market', 'A+Health', 'Aard
   }
 }
 if (pepRank[0] !== 'Pepcid' || pepRank[1] !== 'Pepto-Bismol') throw new Error(`Pep lead ${pepRank.slice(0, 4).join('|')}`);
+const herbRows = [
+  ...Array.from({ length: 40 }, (_, index) => ({
+    brand: 'Bach',
+    productName: `Bach Rescue Remedy ${index}`,
+    form: 'liquid',
+  })),
+  { brand: 'Gaia Herbs', productName: 'Gaia Herbs Elderberry', form: 'capsule' },
+  { brand: 'Herb Pharm', productName: 'Herb Pharm Valerian', form: 'liquid' },
+];
+const herbGroups = groupSearchByBrand(herbRows);
+if (herbGroups.map((group) => group.brand).join('|') !== 'Bach|Gaia Herbs|Herb Pharm') {
+  throw new Error(`herb brands ${herbGroups.map((group) => group.brand).join('|')}`);
+}
+if (herbGroups[0].items.length !== 40 || herbGroups[1].items.length !== 1 || herbGroups[2].items.length !== 1) {
+  throw new Error(`herb counts ${herbGroups.map((group) => group.items.length).join('|')}`);
+}
 const cetirizineTrio = cabinetShelfLabels([
   { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg Dye-Free, 65 Softgels', form: 'softgel' },
   { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg, 40 Softgels', form: 'softgel' },

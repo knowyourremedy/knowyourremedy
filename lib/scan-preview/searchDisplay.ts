@@ -115,6 +115,33 @@ export function searchCardLine(record: Pick<RatingRecord, 'productName' | 'brand
   return brand || meta;
 }
 
+export type BrandSearchGroup<T> = {
+  brand: string;
+  items: T[];
+};
+
+/** Every matching item stays in a brand group. Groups and items are A–Z. No display cap. */
+export function groupSearchByBrand<T extends Pick<RatingRecord, 'brand' | 'productName' | 'form'>>(
+  items: readonly T[],
+): BrandSearchGroup<T>[] {
+  const buckets = new Map<string, { brand: string; items: T[] }>();
+  for (const item of items) {
+    const brand = item.brand.replace(/\s+/g, ' ').trim() || 'Other';
+    const key = brand.toLocaleLowerCase();
+    const bucket = buckets.get(key) ?? { brand, items: [] };
+    bucket.items.push(item);
+    buckets.set(key, bucket);
+  }
+  return [...buckets.values()]
+    .map((bucket) => ({
+      brand: bucket.brand,
+      items: [...bucket.items].sort((a, b) =>
+        searchCardTitle(a).localeCompare(searchCardTitle(b), undefined, { sensitivity: 'base', numeric: true }),
+      ),
+    }))
+    .sort((a, b) => a.brand.localeCompare(b.brand, undefined, { sensitivity: 'base', numeric: true }));
+}
+
 export function compareSearchCards(
   a: Pick<RatingRecord, 'productName' | 'brand' | 'form'>,
   b: Pick<RatingRecord, 'productName' | 'brand' | 'form'>,

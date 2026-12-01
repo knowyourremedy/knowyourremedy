@@ -15,10 +15,11 @@ import {
   matchesSearchCategory,
   previewOverlayImage,
 } from '@/lib/scan-preview/previewClient';
-import { collapseSearchTiles } from '@/lib/scan-preview/searchTileCollapse';
+import { collapseSearchTiles, type SearchTile } from '@/lib/scan-preview/searchTileCollapse';
 import {
   FORM_BUCKETS,
   compareSearchResults,
+  groupSearchByBrand,
   orderBySearchRelevance,
   formBucket,
   formChipLabel,
@@ -157,6 +158,8 @@ export default function SearchScreen({
   const listRef = useRef<HTMLDivElement>(null);
   const [barcodeHit, setBarcodeHit] = useState<RatingRecord | null>(null);
   const [formOpen, setFormOpen] = useState(false);
+  const [openBrands, setOpenBrands] = useState<ReadonlySet<string>>(() => new Set());
+  const [shownBrands, setShownBrands] = useState<ReadonlySet<string>>(() => new Set());
   const normalized = query.trim().toLowerCase();
   const barcodeQuery = /^\d{8,14}$/.test(query.trim()) ? query.trim() : '';
 
@@ -260,9 +263,29 @@ export default function SearchScreen({
     const ordered = orderBySearchRelevance(faces, normalized).map((face) => face.tile);
     return typeOnly ? ordered.slice(0, TYPE_ONLY_VISIBLE_CAP) : ordered;
   }, [filteredResults, normalized, selectedVerdicts, typeOnly]);
+  const brandBrowse = normalized.length === 0 && !showTiles;
+  const brandGroups = useMemo(() => {
+    if (!brandBrowse || !filteredResults) return [];
+    return groupSearchByBrand(filteredResults.map((tile) => ({
+      id: tile.record.id,
+      brand: tile.record.brand,
+      productName: tile.record.productName,
+      form: tile.record.form,
+      tile,
+    }))).map((group) => ({
+      brand: group.brand,
+      tiles: group.items.map((item) => item.tile),
+    }));
+  }, [brandBrowse, filteredResults]);
   const showNarrowCue = Boolean(
-    typeOnly && filteredResults && filteredResults.length > TYPE_ONLY_VISIBLE_CAP,
+    normalized.length > 0 && typeOnly && filteredResults && filteredResults.length > TYPE_ONLY_VISIBLE_CAP,
   );
+  const filterKey = `${selectedCategory ?? ''}|${selectedVerdicts.join(',')}|${selectedForms.join(',')}|${normalized}`;
+
+  useEffect(() => {
+    setOpenBrands(new Set());
+    setShownBrands(new Set());
+  }, [filterKey]);
 
   const missEmpty = Boolean(
     missCode && status === 'ready' && normalized && results && results.length === 0,
@@ -289,6 +312,159 @@ export default function SearchScreen({
     if (!listRef.current || showTiles) return;
     listRef.current.scrollTop = listScrollTop;
   }, [listScrollTop, showTiles, selectedCategory]);
+
+  function toggleBrand(brand: string) {
+    setOpenBrands((current) => {
+      const next = new Set(current);
+      if (next.has(brand)) next.delete(brand);
+      else next.add(brand);
+      return next;
+    });
+  }
+
+  function productCard(tile: SearchTile, indent: boolean) {
+    const record = selectedVerdicts.length > 0
+      ? tile.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? tile.record
+      : tile.record;
+    const color = VERDICT_COLORS[record.verdict];
+    const saved = cabinetIds.includes(record.id);
+    return (
+      <div
+        key={tile.record.id}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 12,
+          width: indent ? 'calc(100% - 14px)' : '100%',
+          maxWidth: '100%',
+          minWidth: 0,
+          height: 'auto',
+          minHeight: 72,
+          flexShrink: 0,
+          boxSizing: 'border-box',
+          background: '#fff',
+          border: '1px solid #ece7de',
+          borderRadius: 12,
+          padding: '12px 14px',
+          marginLeft: indent ? 14 : 0,
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => onOpenProduct(record.id)}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            flex: 1,
+            minWidth: 0,
+            padding: 0,
+            border: 'none',
+            background: 'transparent',
+            textAlign: 'left',
+            cursor: 'pointer',
+            fontFamily: 'inherit',
+          }}
+        >
+          <SearchThumb productName={record.productName} image={rowImage(record)} />
+          <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3, textAlign: 'left' }}>
+            <div style={{
+              fontSize: '0.9rem',
+              fontWeight: 700,
+              color: '#1a2e27',
+              lineHeight: 1.3,
+              letterSpacing: '-0.01em',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}>
+              {record.brand.trim() || searchCardTitle(record)}
+            </div>
+            {record.brand.trim() ? (
+              <div style={{
+                fontSize: '0.76rem',
+                fontWeight: 400,
+                color: '#5c6660',
+                lineHeight: 1.3,
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+                wordBreak: 'normal',
+                overflowWrap: 'normal',
+              }}>
+                {[searchCardTitle(record), formMetaLabel(record.form)].filter(Boolean).join(' · ')}
+              </div>
+            ) : formMetaLabel(record.form) ? (
+              <div style={{
+                fontSize: '0.76rem',
+                fontWeight: 400,
+                color: '#5c6660',
+                lineHeight: 1.3,
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}>
+                {formMetaLabel(record.form)}
+              </div>
+            ) : null}
+          </div>
+        </button>
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 6,
+          flexShrink: 0,
+        }}>
+          <button
+            type="button"
+            aria-label={saved ? 'Remove from Cabinet' : 'Save to Cabinet'}
+            aria-pressed={saved}
+            onClick={(event) => {
+              event.stopPropagation();
+              onToggleCabinet?.(record.id);
+            }}
+            style={{
+              width: 28,
+              height: 28,
+              padding: 0,
+              border: 'none',
+              background: 'transparent',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
+                fill={saved ? BRAND_GREEN : 'none'}
+                stroke={saved ? BRAND_GREEN : '#9ca39e'}
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+          <span style={{
+            flexShrink: 0,
+            whiteSpace: 'nowrap',
+            color,
+            border: `1px solid ${color}`,
+            borderRadius: 999,
+            padding: '0.18rem 0.5rem',
+            fontSize: '0.66rem',
+            fontWeight: 700,
+            letterSpacing: '0.01em',
+          }}>
+            {VERDICT_LABELS[record.verdict]}
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   if (status === 'loading') return <BrandLoadingScreen fill />;
 
@@ -609,148 +785,107 @@ export default function SearchScreen({
               onScroll={(event) => onStateChange({ listScrollTop: event.currentTarget.scrollTop })}
               style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: '0.9rem', flex: 1, minHeight: 0, minWidth: 0, width: '100%', overflowY: 'auto', overflowX: 'hidden' }}
             >
-              {visibleResults.map((tile) => {
-                const record = selectedVerdicts.length > 0
-                  ? tile.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? tile.record
-                  : tile.record;
-                const color = VERDICT_COLORS[record.verdict];
-                const saved = cabinetIds.includes(record.id);
+              {brandBrowse ? brandGroups.map((group) => {
+                const open = openBrands.has(group.brand);
+                const count = group.tiles.length;
+                const shown = shownBrands.has(group.brand) ? group.tiles : group.tiles.slice(0, TYPE_ONLY_VISIBLE_CAP);
+                const image = rowImage(group.tiles[0].record);
+                const letter = group.brand.trim().charAt(0).toUpperCase() || '?';
                 return (
-                  <div
-                    key={tile.record.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 12,
-                      width: '100%',
-                      maxWidth: '100%',
-                      minWidth: 0,
-                      height: 'auto',
-                      minHeight: 72,
-                      flexShrink: 0,
-                      boxSizing: 'border-box',
-                      background: '#fff',
-                      border: '1px solid #ece7de',
-                      borderRadius: 12,
-                      padding: '12px 14px',
-                    }}
-                  >
+                  <div key={group.brand} style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%', minWidth: 0 }}>
                     <button
                       type="button"
-                      onClick={() => onOpenProduct(record.id)}
+                      aria-expanded={open}
+                      onClick={() => toggleBrand(group.brand)}
                       style={{
                         display: 'flex',
                         alignItems: 'center',
                         gap: 12,
-                        flex: 1,
-                        minWidth: 0,
-                        padding: 0,
-                        border: 'none',
-                        background: 'transparent',
-                        textAlign: 'left',
+                        width: '100%',
+                        minHeight: 72,
+                        boxSizing: 'border-box',
+                        background: '#fff',
+                        border: '1px solid #ece7de',
+                        borderRadius: 12,
+                        padding: '12px 14px',
                         cursor: 'pointer',
                         fontFamily: 'inherit',
+                        textAlign: 'left',
                       }}
                     >
-                      <SearchThumb productName={record.productName} image={rowImage(record)} />
-                      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3, textAlign: 'left' }}>
-                        <div style={{
-                          fontSize: '0.9rem',
-                          fontWeight: 700,
-                          color: '#1a2e27',
-                          lineHeight: 1.3,
-                          letterSpacing: '-0.01em',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap',
-                        }}>
-                          {record.brand.trim() || searchCardTitle(record)}
-                        </div>
-                        {record.brand.trim() ? (
-                          <div style={{
-                            fontSize: '0.76rem',
-                            fontWeight: 400,
-                            color: '#5c6660',
-                            lineHeight: 1.3,
-                            display: '-webkit-box',
-                            WebkitLineClamp: 2,
-                            WebkitBoxOrient: 'vertical',
-                            overflow: 'hidden',
-                            wordBreak: 'normal',
-                            overflowWrap: 'normal',
-                          }}>
-                            {[searchCardTitle(record), formMetaLabel(record.form)].filter(Boolean).join(' · ')}
-                          </div>
-                        ) : formMetaLabel(record.form) ? (
-                          <div style={{
-                            fontSize: '0.76rem',
-                            fontWeight: 400,
-                            color: '#5c6660',
-                            lineHeight: 1.3,
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            whiteSpace: 'nowrap',
-                          }}>
-                            {formMetaLabel(record.form)}
-                          </div>
-                        ) : null}
-                      </div>
-                    </button>
-                    <div style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: 6,
-                      flexShrink: 0,
-                    }}>
-                      <button
-                        type="button"
-                        aria-label={saved ? 'Remove from Cabinet' : 'Save to Cabinet'}
-                        aria-pressed={saved}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onToggleCabinet?.(record.id);
-                        }}
-                        style={{
-                          width: 28,
-                          height: 28,
-                          padding: 0,
-                          border: 'none',
-                          background: 'transparent',
-                          cursor: 'pointer',
+                      {image?.url ? (
+                        <SearchThumb productName={group.brand} image={image} />
+                      ) : (
+                        <span aria-hidden="true" style={{
+                          width: THUMB,
+                          height: THUMB,
+                          borderRadius: 8,
+                          border: '1px solid #ece7de',
+                          background: '#fff',
+                          color: BRAND_GREEN,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
+                          fontWeight: 800,
+                          fontSize: '1.05rem',
                           flexShrink: 0,
-                        }}
-                      >
-                        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                          <path
-                            d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
-                            fill={saved ? BRAND_GREEN : 'none'}
-                            stroke={saved ? BRAND_GREEN : '#9ca39e'}
-                            strokeWidth="1.6"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </button>
-                      <span style={{
-                        flexShrink: 0,
-                        whiteSpace: 'nowrap',
-                        color,
-                        border: `1px solid ${color}`,
-                        borderRadius: 999,
-                        padding: '0.18rem 0.5rem',
-                        fontSize: '0.66rem',
-                        fontWeight: 700,
-                        letterSpacing: '0.01em',
-                      }}>
-                        {VERDICT_LABELS[record.verdict]}
+                        }}>
+                          {letter}
+                        </span>
+                      )}
+                      <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
+                        <span style={{
+                          fontSize: '0.9rem',
+                          fontWeight: 700,
+                          color: '#1a2e27',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                        }}>
+                          {group.brand}
+                        </span>
+                        <span style={{ fontSize: '0.74rem', color: '#6b756f', fontWeight: 500 }}>
+                          {count === 1 ? '1 product' : `${count} products`}
+                        </span>
                       </span>
-                    </div>
+                      <span aria-hidden="true" style={{ color: BRAND_GREEN, fontSize: '0.95rem', fontWeight: 700 }}>
+                        {open ? '▾' : '▸'}
+                      </span>
+                    </button>
+                    {open ? (
+                      <div style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 8,
+                        marginLeft: 10,
+                        paddingLeft: 8,
+                        borderLeft: '2px solid #e4eee8',
+                      }}>
+                        {shown.map((tile) => productCard(tile, true))}
+                        {count > TYPE_ONLY_VISIBLE_CAP && !shownBrands.has(group.brand) ? (
+                          <button
+                            type="button"
+                            onClick={() => setShownBrands((current) => new Set(current).add(group.brand))}
+                            style={{
+                              alignSelf: 'flex-start',
+                              border: 'none',
+                              background: 'transparent',
+                              color: BRAND_GREEN,
+                              fontWeight: 700,
+                              fontSize: '0.82rem',
+                              cursor: 'pointer',
+                              fontFamily: 'inherit',
+                              padding: '0.15rem 0.2rem',
+                            }}
+                          >
+                            {`Show all ${count} products`}
+                          </button>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </div>
                 );
-              })}
+              }) : visibleResults?.map((tile) => productCard(tile, false))}
             </div>
           )}
 
