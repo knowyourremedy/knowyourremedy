@@ -444,15 +444,149 @@ function profileLabel(profile: ShelfProfile, pool: ShelfProfile[]): string {
   return label || profile.core || profile.form || profile.count;
 }
 
+const PRODUCT_LINES: Array<[string, string]> = [
+  ['mucus dm', 'Mucus DM'],
+  ['formula 44', 'Formula 44'],
+  ['liqui-gels', 'Liqui-Gels'],
+  ['liqui gels', 'Liqui-Gels'],
+  ['liquid gels', 'Liqui-Gels'],
+  ['rapid release', 'Rapid Release'],
+  ['vapo rub', 'VapoRub'],
+  ['vaporub', 'VapoRub'],
+  ['zzzquil', 'ZzzQuil'],
+  ['nyquil', 'NyQuil'],
+  ['dayquil', 'DayQuil'],
+  ['sinex', 'Sinex'],
+];
+
+const NAMED_VARIANTS: Array<[string, string]> = [
+  ['extra strength', 'Extra Strength'],
+  ['maximum strength', 'Maximum Strength'],
+  ['dye-free', 'Dye-Free'],
+  ['dye free', 'Dye-Free'],
+  ['sugar-free', 'Sugar-Free'],
+  ['sugar free', 'Sugar-Free'],
+  ['alcohol-free', 'Alcohol-Free'],
+  ['alcohol free', 'Alcohol-Free'],
+  ['non-drowsy', 'Non-Drowsy'],
+  ['non drowsy', 'Non-Drowsy'],
+  ["children's", "Children's"],
+  ['childrens', "Children's"],
+  ['kids', 'Kids'],
+  ['severe', 'Severe'],
+  ['ultra', 'Ultra'],
+  ['original', 'Original'],
+  ['pm', 'PM'],
+];
+
+const LONE_QUALIFIERS = new Set([
+  'Severe', 'PM', 'Kids', "Children's", 'Extra Strength', 'Maximum Strength', 'Ultra', 'Original', 'Non-Drowsy',
+]);
+
+const KNOWN_ACTIVES: Array<[string, string]> = [
+  ['diphenhydramine', 'Diphenhydramine'],
+  ['acetaminophen', 'Acetaminophen'],
+  ['ibuprofen', 'Ibuprofen'],
+  ['cetirizine', 'Cetirizine'],
+  ['fexofenadine', 'Fexofenadine'],
+  ['loratadine', 'Loratadine'],
+  ['naproxen', 'Naproxen'],
+  ['vitamin d3', 'Vitamin D3'],
+  ['vitamin d', 'Vitamin D'],
+  ['fish oil', 'Fish Oil'],
+  ['melatonin', 'Melatonin'],
+  ['magnesium', 'Magnesium'],
+  ['electrolytes', 'Electrolytes'],
+  ['electrolyte', 'Electrolytes'],
+  ['simethicone', 'Simethicone'],
+  ['famotidine', 'Famotidine'],
+  ['omeprazole', 'Omeprazole'],
+  ['guaifenesin', 'Guaifenesin'],
+  ['dextromethorphan', 'Dextromethorphan'],
+  ['phenylephrine', 'Phenylephrine'],
+  ['bismuth', 'Bismuth'],
+  ['calcium', 'Calcium'],
+  ['aspirin', 'Aspirin'],
+  ['zinc', 'Zinc'],
+];
+
+type ProductFace = {
+  line: string;
+  variant: string;
+  form: string;
+  strength: string;
+};
+
+function matchesPhrase(text: string, phrase: string): boolean {
+  return new RegExp(`\\b${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text);
+}
+
+function productFace(item: ShelfLabelInput): ProductFace {
+  const text = `${item.productName} ${item.form ?? ''}`.toLowerCase();
+  const lineHit = PRODUCT_LINES.find(([phrase]) => matchesPhrase(text, phrase));
+  const variantHit = NAMED_VARIANTS.find(([phrase, label]) => {
+    if (lineHit && label.toLowerCase() === lineHit[1].toLowerCase()) return false;
+    if (lineHit?.[0] === 'mucus dm' && phrase === 'dm') return false;
+    return matchesPhrase(text, phrase);
+  });
+  const activeHit = KNOWN_ACTIVES.find(([phrase]) => matchesPhrase(text, phrase));
+  const form = cabinetLabelFooter(item.form, item.productName);
+  const strength = text.match(/\b(\d[\d,]*)\s*iu\b/i);
+  let line = lineHit?.[1] ?? activeHit?.[1] ?? '';
+  if (!line) {
+    const brandWords = new Set(item.brand.toLowerCase().split(/[^a-z0-9+]+/).filter(Boolean));
+    const skip = new Set([
+      ...brandWords, 'allergy', 'relief', 'pain', 'cold', 'flu', 'and', 'the', 'with', 'for',
+      'nighttime', 'night', 'nite', 'daytime', 'day', 'daily', 'fast', 'acting', 'compare', 'to',
+      'dietary', 'supplement', 'ndc', 'medicine', 'multi', 'symptom', 'soothing', 'plus',
+    ]);
+    const word = text.replace(/[^a-z0-9+]+/g, ' ').split(/\s+/).find((token) => {
+      if (!token || skip.has(token) || DOSE_WORDS.has(token) || /^\d/.test(token)) return false;
+      return true;
+    });
+    line = word ? titleCaseWords(word) : form;
+  }
+  if (line.toLowerCase() === 'chewable') line = 'Chewables';
+  return {
+    line,
+    variant: variantHit && variantHit[1].toLowerCase() !== line.toLowerCase() ? variantHit[1] : '',
+    form,
+    strength: strength ? `${strength[1].replace(/,/g, '')} IU` : '',
+  };
+}
+
+function joinType(line: string, extra: string): string {
+  if (!extra || extra.toLowerCase() === line.toLowerCase()) return line;
+  const words = `${line} ${extra}`.replace(/\s+/g, ' ').trim().split(' ');
+  if (words.length <= 3) return `${line} · ${extra}`;
+  return words.slice(0, 3).join(' ');
+}
+
+function typeFromFace(face: ProductFace, pool: ProductFace[]): string {
+  const same = pool.filter((item) => item.line.toLowerCase() === face.line.toLowerCase());
+  const group = same.length > 1 ? same : [face];
+  if (group.length < 2) {
+    if (face.variant && LONE_QUALIFIERS.has(face.variant)) return joinType(face.line, face.variant);
+    return face.line;
+  }
+  const variantVaries = new Set(group.map((item) => item.variant.toLowerCase())).size > 1;
+  const formVaries = new Set(group.map((item) => item.form.toLowerCase())).size > 1;
+  const strengthVaries = new Set(group.map((item) => item.strength)).size > 1;
+  if (variantVaries && face.variant) return joinType(face.line, face.variant);
+  if (formVaries && face.form && face.form.toLowerCase() !== face.line.toLowerCase()) return joinType(face.line, face.form);
+  if (strengthVaries && face.strength) return joinType(face.line, face.strength);
+  if (face.variant && LONE_QUALIFIERS.has(face.variant)) return joinType(face.line, face.variant);
+  return face.line;
+}
+
 export function cabinetShelfLabels(items: readonly ShelfLabelInput[]): ShelfLabel[] {
+  const faces = items.map((item) => productFace(item));
   const keys = items.map((item) => normalizeCabinetBrand(item.brand));
   const counts = new Map<string, number>();
   for (const key of keys) {
     if (!key) continue;
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
-  const profiles = items.map((item) => shelfProfile(item));
-  const subtitles = items.map(() => null as string | null);
   const groups = new Map<string, number[]>();
   keys.forEach((key, index) => {
     if (!key || (counts.get(key) ?? 0) < 2) return;
@@ -460,18 +594,35 @@ export function cabinetShelfLabels(items: readonly ShelfLabelInput[]): ShelfLabe
     list.push(index);
     groups.set(key, list);
   });
-  for (const indexes of groups.values()) {
-    const pool = indexes.map((index) => profiles[index]);
+  const subtitles = items.map((item, index) => {
+    const key = keys[index];
+    const indexes = key ? groups.get(key) : undefined;
+    const pool = indexes ? indexes.map((itemIndex) => faces[itemIndex]) : [faces[index]];
+    return typeFromFace(faces[index], pool) || null;
+  });
+  const seen = new Map<string, number[]>();
+  subtitles.forEach((subtitle, index) => {
+    const key = `${keys[index]}|${(subtitle ?? '').toLowerCase()}`;
+    const list = seen.get(key) ?? [];
+    list.push(index);
+    seen.set(key, list);
+  });
+  for (const indexes of seen.values()) {
+    if (indexes.length < 2) continue;
+    const forms = new Set(indexes.map((index) => faces[index].form.toLowerCase()));
+    const strengths = new Set(indexes.map((index) => faces[index].strength));
     indexes.forEach((index) => {
-      subtitles[index] = profileLabel(profiles[index], pool);
+      const face = faces[index];
+      if (forms.size > 1 && face.form && !subtitles[index]?.toLowerCase().includes(face.form.toLowerCase())) {
+        subtitles[index] = joinType(subtitles[index] || face.line, face.form);
+      } else if (strengths.size > 1 && face.strength && !subtitles[index]?.includes(face.strength)) {
+        subtitles[index] = joinType(subtitles[index] || face.line, face.strength);
+      }
     });
   }
   return items.map((item, index) => {
     const named = cabinetBrandLabel(item.brand);
-    if (!named) {
-      const fallback = profiles[index].core;
-      return { brand: fallback || 'Saved', subtitle: null };
-    }
+    if (!named) return { brand: faces[index].line || 'Saved', subtitle: null };
     return { brand: named, subtitle: subtitles[index] };
   });
 }

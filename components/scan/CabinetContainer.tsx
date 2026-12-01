@@ -43,8 +43,9 @@ const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube', 'pellet-tube
 const WIDE = new Set<ContainerShape>(['bottle', 'tub', 'blister']);
 const CYLINDER = new Set<ContainerShape>(['bottle', 'spray', 'tube', 'tub']);
 const FLAT = new Set<ContainerShape>(['blister', 'box']);
-const COLORED = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-amber', 'liquid-green', 'jar', 'dropper']);
-const CYLINDER_LIGHT = 'linear-gradient(90deg, rgba(0,0,0,0.46) 0%, rgba(0,0,0,0.18) 7%, rgba(255,255,255,0.22) 32%, rgba(255,255,255,0.05) 44%, rgba(0,0,0,0.10) 74%, rgba(0,0,0,0.42) 100%)';
+const PHARMACY = new Set<ContainerShape>(['bottle', 'tub', 'spray', 'tube', 'dropper']);
+const COLORED = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-amber', 'liquid-green', 'jar']);
+const CYLINDER_LIGHT = 'linear-gradient(90deg, rgba(0,0,0,0.40) 0%, rgba(0,0,0,0.14) 8%, rgba(255,255,255,0.05) 18%, rgba(255,255,255,0.55) 32%, rgba(255,255,255,0.08) 40%, rgba(0,0,0,0.06) 72%, rgba(0,0,0,0.38) 100%)';
 const FLAT_LIGHT = 'linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(0,0,0,0.06) 100%)';
 const EDGE_FADE = 'linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%)';
 const PELLET_INK = '#1A4E8A';
@@ -68,6 +69,7 @@ export default function CabinetContainer({
 }) {
   const tight = NARROW.has(shape);
   const wide = WIDE.has(shape);
+  const pharmacy = PHARMACY.has(shape);
   const colored = COLORED.has(shape);
   const cylinder = CYLINDER.has(shape);
   const flat = FLAT.has(shape);
@@ -204,6 +206,113 @@ export default function CabinetContainer({
                 </span>
               ) : null}
             </span>
+          ) : pharmacy ? (
+            <span style={{
+              width: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              borderRadius: tight ? 6 : 8,
+              overflow: 'hidden',
+              position: 'relative',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 1.5px rgba(0,0,0,0.24), 0 1px 2px rgba(0,0,0,0.12)',
+            }}>
+              <span style={{
+                background: ink,
+                color: 'rgba(255,255,255,0.96)',
+                fontSize: brandSize,
+                fontWeight: 800,
+                letterSpacing: '0.03em',
+                lineHeight: 1.1,
+                textAlign: 'center',
+                textTransform: 'uppercase',
+                padding: tight ? '2px 3px' : '3px 4px',
+                whiteSpace: 'nowrap',
+              }}>
+                {brandLine}
+              </span>
+              {subtitle ? (
+                <span style={{
+                  background: '#FAF8F4',
+                  color: '#1C2430',
+                  borderTop: '1px solid rgba(28,36,48,0.16)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  padding: '2px 3px 3px',
+                  gap: 0,
+                }}>
+                  {subtitle.split(' · ').map((part) => (
+                    <span key={part} style={{
+                      fontSize: subtitleSize,
+                      fontWeight: 700,
+                      lineHeight: 1.15,
+                      textAlign: 'center',
+                      whiteSpace: 'nowrap',
+                    }}>
+                      {part}
+                    </span>
+                  ))}
+                </span>
+              ) : null}
+              <span aria-hidden="true" style={{
+                position: 'absolute',
+                inset: 0,
+                pointerEvents: 'none',
+                backgroundImage: CYLINDER_LIGHT,
+                WebkitMaskImage: EDGE_FADE,
+                maskImage: EDGE_FADE,
+              }} />
+            </span>
+          ) : colored ? (
+            <span style={{
+              width: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              position: 'relative',
+              gap: 1,
+            }}>
+              <span style={{
+                color: printedInk,
+                fontSize: brandSize,
+                fontWeight: 800,
+                letterSpacing: '0.04em',
+                lineHeight: 1.05,
+                textAlign: 'center',
+                textTransform: 'uppercase',
+                textShadow: printedShadow,
+                whiteSpace: 'nowrap',
+              }}>
+                {brandLine}
+              </span>
+              <span aria-hidden="true" style={{
+                width: '46%',
+                height: 1,
+                background: 'rgba(255,255,255,0.78)',
+              }} />
+              {subtitle?.split(' · ').map((part, index) => (
+                <span key={part} style={{
+                  color: printedInk,
+                  fontSize: index === 0 ? (tight ? '8px' : '9px') : subtitleSize,
+                  fontWeight: 800,
+                  lineHeight: 1.1,
+                  textAlign: 'center',
+                  whiteSpace: 'nowrap',
+                  textShadow: printedShadow,
+                }}>
+                  {part}
+                </span>
+              ))}
+              <span aria-hidden="true" style={{
+                position: 'absolute',
+                inset: 0,
+                pointerEvents: 'none',
+                backgroundImage: CYLINDER_LIGHT,
+                WebkitMaskImage: EDGE_FADE,
+                maskImage: EDGE_FADE,
+              }} />
+            </span>
           ) : (
           <span style={band}>
             <span style={{
@@ -213,59 +322,33 @@ export default function CabinetContainer({
               justifyContent: 'center',
               gap: 1,
               maxWidth: '100%',
-              WebkitMaskImage: colored ? EDGE_FADE : undefined,
-              maskImage: colored ? EDGE_FADE : undefined,
             }}>
-              {eyebrow ? (
-                <span style={{
-                  color: printedInk,
-                  fontSize: '6.5px',
-                  fontWeight: 700,
-                  letterSpacing: '0.05em',
-                  lineHeight: 1.1,
-                  textAlign: 'center',
-                  textTransform: 'uppercase',
-                  maxWidth: '100%',
-                  whiteSpace: 'nowrap',
-                  textShadow: printedShadow,
-                }}>
-                  {eyebrow}
-                </span>
-              ) : null}
               <span style={{
                 color: printedInk,
                 fontSize: brandSize,
-                fontWeight: 700,
-                letterSpacing: '0.02em',
-                lineHeight: 1.15,
+                fontWeight: 800,
+                letterSpacing: '0.03em',
+                lineHeight: 1.1,
                 textAlign: 'center',
                 textTransform: 'uppercase',
-                maxWidth: '100%',
                 whiteSpace: 'nowrap',
-                wordBreak: 'normal',
-                overflowWrap: 'normal',
                 textShadow: printedShadow,
               }}>
                 {brandLine}
               </span>
-              {subtitle ? (
-                <span style={{
+              {subtitle?.split(' · ').map((part) => (
+                <span key={part} style={{
                   color: printedInk,
                   fontSize: subtitleSize,
                   fontWeight: 700,
-                  lineHeight: 1.15,
-                  letterSpacing: '-0.015em',
+                  lineHeight: 1.1,
                   textAlign: 'center',
-                  maxWidth: '100%',
-                  whiteSpace: 'normal',
-                  overflow: 'hidden',
-                  wordBreak: 'normal',
-                  overflowWrap: 'normal',
+                  whiteSpace: 'nowrap',
                   textShadow: printedShadow,
                 }}>
-                  {subtitle}
+                  {part}
                 </span>
-              ) : null}
+              ))}
             </span>
           </span>
           )}
