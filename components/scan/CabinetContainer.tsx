@@ -49,12 +49,34 @@ const FLAT_LIGHT = 'linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(0,0,
 const EDGE_FADE = 'linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%)';
 const PELLET_INK = '#1A4E8A';
 
-function fitBrand(text: string, narrow: boolean): string {
+function brandStyle(text: string, narrow: boolean): CSSProperties {
   const count = Math.max(text.replace(/\s+/g, '').length, 1);
-  const width = narrow ? 32 : 62;
-  const size = width / (count * 0.58);
-  const clamped = Math.max(6.5, Math.min(narrow ? 8.5 : 10, size));
-  return `${Math.round(clamped * 10) / 10}px`;
+  const width = narrow ? 30 : 64;
+  const oneLineSize = width / (count * 0.58);
+  const canSplit = /[\s-]/.test(text);
+  if (!canSplit || (count <= 10 && oneLineSize >= 7.5)) {
+    const size = Math.max(6, Math.min(narrow ? 8.5 : 10, oneLineSize));
+    return {
+      ...oneLine,
+      textOverflow: 'clip',
+      fontSize: `${Math.round(size * 10) / 10}px`,
+    };
+  }
+  return {
+    display: '-webkit-box',
+    width: '100%',
+    maxWidth: '100%',
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: 'vertical',
+    overflow: 'hidden',
+    wordBreak: 'normal',
+    overflowWrap: 'normal',
+    whiteSpace: 'normal',
+    textAlign: 'center',
+    lineHeight: 1.05,
+    flexShrink: 0,
+    fontSize: narrow ? '6px' : '6.5px',
+  };
 }
 
 const oneLine: CSSProperties = {
@@ -109,7 +131,7 @@ export default function CabinetContainer({
   const cylinder = CYLINDER.has(shape);
   const flat = FLAT.has(shape);
   const ink = getBrandLabelColor(brand || brandLine);
-  const brandSize = fitBrand(brandLine, tight && !wide);
+  const brandLook = brandStyle(brandLine, tight && !wide);
   const detailText = detail && detail.trim() && detail.trim().toLowerCase() !== (subtitle ?? '').trim().toLowerCase()
     && !(subtitle ?? '').toLowerCase().includes(detail.trim().toLowerCase())
     ? detail.trim()
@@ -262,12 +284,11 @@ export default function CabinetContainer({
               <span style={{
                 background: ink,
                 color: 'rgba(255,255,255,0.96)',
-                fontSize: brandSize,
                 fontWeight: 800,
                 letterSpacing: '0.01em',
                 textTransform: 'uppercase',
                 padding: '3px 3px 2px',
-                ...oneLine,
+                ...brandLook,
               }}>
                 {brandLine}
               </span>
@@ -333,12 +354,11 @@ export default function CabinetContainer({
             }}>
               <span style={{
                 color: printedInk,
-                fontSize: brandSize,
                 fontWeight: 800,
                 letterSpacing: '0.01em',
                 textTransform: 'uppercase',
                 textShadow: printedShadow,
-                ...oneLine,
+                ...brandLook,
               }}>
                 {brandLine}
               </span>
@@ -390,12 +410,11 @@ export default function CabinetContainer({
             }}>
               <span style={{
                 color: printedInk,
-                fontSize: brandSize,
                 fontWeight: 800,
                 letterSpacing: '0.01em',
                 textTransform: 'uppercase',
                 textShadow: printedShadow,
-                ...oneLine,
+                ...brandLook,
               }}>
                 {brandLine}
               </span>

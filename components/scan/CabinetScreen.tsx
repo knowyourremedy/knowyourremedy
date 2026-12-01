@@ -24,7 +24,7 @@ import CabinetContainer from './CabinetContainer';
 const BRAND_GREEN = '#2d4a3e';
 const CANVAS = '#faf7f2';
 const DOOR_MS = 1000;
-const LIP = 24;
+const LIP = 20;
 
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -99,20 +99,21 @@ function CabinetDoors() {
   );
 }
 
-const OAK_PLANK = '/cabinet/shelf-plank.webp';
-const RAIL = 14;
+const OAK_H = '/cabinet/oak-grain-h.webp';
+const OAK_V = '/cabinet/oak-grain-v.webp';
+const RAIL = 15;
 
 function ShelfLip() {
   return (
     <div aria-hidden="true" style={{
       position: 'relative',
-      zIndex: 2,
+      zIndex: 5,
       height: LIP,
-      backgroundImage: `linear-gradient(180deg, rgba(255,236,210,0.45), rgba(90,52,22,0.18)), url(${OAK_PLANK})`,
+      backgroundImage: `linear-gradient(180deg, rgba(255,228,196,0.28), rgba(70,40,16,0.22)), url(${OAK_H})`,
       backgroundRepeat: 'repeat-x',
       backgroundSize: 'auto 100%',
       backgroundPosition: 'center',
-      boxShadow: 'inset 0 1px 0 rgba(255,236,210,0.8), 0 10px 12px rgba(36,22,10,0.22)',
+      boxShadow: 'inset 0 1px 0 rgba(255,228,196,0.55)',
     }}>
       <span style={{
         position: 'absolute',
@@ -120,8 +121,9 @@ function ShelfLip() {
         right: 0,
         top: '100%',
         height: 26,
-        background: 'linear-gradient(180deg, rgba(36,22,10,0.26), rgba(36,22,10,0))',
+        background: 'linear-gradient(180deg, rgba(28,16,6,0.30), rgba(28,16,6,0))',
         pointerEvents: 'none',
+        zIndex: 1,
       }} />
     </div>
   );
@@ -134,31 +136,14 @@ function GrainRail({
   vertical: boolean;
   style: CSSProperties;
 }) {
-  if (!vertical) {
-    return (
-      <div aria-hidden="true" style={{
-        ...style,
-        backgroundImage: `url(${OAK_PLANK})`,
-        backgroundRepeat: 'repeat-x',
-        backgroundSize: 'auto 100%',
-        backgroundPosition: 'center',
-      }} />
-    );
-  }
   return (
-    <div aria-hidden="true" style={{ ...style, overflow: 'hidden' }}>
-      <div style={{
-        position: 'absolute',
-        left: '50%',
-        top: '50%',
-        width: 1600,
-        height: RAIL,
-        transform: 'translate(-50%, -50%) rotate(90deg)',
-        backgroundImage: `url(${OAK_PLANK})`,
-        backgroundRepeat: 'repeat-x',
-        backgroundSize: 'auto 100%',
-      }} />
-    </div>
+    <div aria-hidden="true" style={{
+      ...style,
+      backgroundImage: `url(${vertical ? OAK_V : OAK_H})`,
+      backgroundRepeat: vertical ? 'repeat-y' : 'repeat-x',
+      backgroundSize: vertical ? '100% auto' : 'auto 100%',
+      backgroundPosition: 'center',
+    }} />
   );
 }
 
@@ -207,8 +192,8 @@ function OakFrame({ children }: { children: ReactNode }) {
       <div style={{
         position: 'relative',
         overflow: 'hidden',
-        background: '#f3ead8',
-        boxShadow: 'inset 0 26px 22px -10px rgba(36,22,10,0.28), inset 14px 0 16px -8px rgba(36,22,10,0.14), inset -14px 0 16px -8px rgba(36,22,10,0.14)',
+        background: '#efe7d8',
+        boxShadow: 'inset 0 26px 22px -8px rgba(28,16,6,0.30), inset 16px 0 18px -8px rgba(28,16,6,0.16), inset -16px 0 18px -8px rgba(28,16,6,0.16)',
       }}>
         {children}
       </div>
@@ -236,7 +221,7 @@ function BrassHinge({ side }: { side: 'left' | 'right' }) {
         [left ? 'left' : 'right']: -1,
         width: 5,
         borderRadius: 3,
-        background: 'linear-gradient(90deg, #6b5122, #f2d48a 46%, #a67c3a)',
+        background: 'linear-gradient(90deg, #947648, #b89b6a 48%, #947648)',
         boxShadow: left ? '2px 1px 3px rgba(36,22,10,0.28)' : '-2px 1px 3px rgba(36,22,10,0.28)',
       }} />
       <span style={{
@@ -246,7 +231,7 @@ function BrassHinge({ side }: { side: 'left' | 'right' }) {
         [left ? 'left' : 'right']: 3,
         width: 8,
         borderRadius: 1.5,
-        background: 'linear-gradient(180deg, #c9a15a, #8d6b34 45%, #e4c98a)',
+        background: 'linear-gradient(180deg, #b89b6a, #947648 55%, #b89b6a)',
         boxShadow: '0 1px 2px rgba(36,22,10,0.3)',
       }}>
         <span style={{ position: 'absolute', top: 3, left: 2.5, width: 3, height: 3, borderRadius: '50%', background: '#5a4218' }} />
@@ -361,8 +346,7 @@ function ShelfBay({
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
-                  marginBottom: -16,
-                  zIndex: 2,
+                  zIndex: 6,
                 }}>
                   <CabinetContainer
                     shape={shape}
@@ -378,9 +362,11 @@ function ShelfBay({
                     }}
                   />
                   <span style={{
-                    position: 'relative',
-                    zIndex: 3,
-                    marginTop: 2,
+                    position: 'absolute',
+                    left: '50%',
+                    bottom: -16,
+                    transform: 'translateX(-50%)',
+                    zIndex: 20,
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -390,7 +376,7 @@ function ShelfBay({
                     color: verdict.color,
                     border: `1px solid ${verdict.border}`,
                     borderRadius: 999,
-                    boxShadow: '0 1px 2px rgba(43,32,18,0.18)',
+                    boxShadow: '0 2px 5px rgba(24, 14, 4, 0.35)',
                     padding: '0.12rem 0.38rem',
                     fontSize: '0.62rem',
                     fontWeight: 700,
@@ -539,15 +525,6 @@ export default function CabinetScreen({
       <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />
       {showJump ? (
         <div style={{ marginBottom: 12 }}>
-          <div style={{
-            color: '#5a635e',
-            fontSize: 12,
-            fontWeight: 650,
-            lineHeight: 1.2,
-            marginBottom: 6,
-          }}>
-            Jump to shelf
-          </div>
           <div
             className="kyr-cabinet-jump"
             style={{
