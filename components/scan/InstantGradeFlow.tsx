@@ -32,12 +32,6 @@ const FOUND_LINE = 'You can find this in Previously scanned. It will not be adde
 const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in your browser settings and try again.';
 const PHOTO_PROMPT = 'Tap to take the picture.';
 
-const STEP_LABEL: Record<'front' | 'ingredients' | 'facts', string> = {
-  front: '1 of 3',
-  ingredients: '2 of 3',
-  facts: '3 of 3',
-};
-
 type Step = 'front' | 'ingredients' | 'facts' | 'review' | 'result';
 
 type Photos = {
@@ -166,7 +160,6 @@ export default function InstantGradeFlow({
   const [identity, setIdentity] = useState<LabelIdentity | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [capturedNote, setCapturedNote] = useState(false);
   const [torchOn, setTorchOn] = useState(false);
   const savedJson = useSyncExternalStore(subscribeSavedScans, getSavedScansSnapshot, getSavedScansServerSnapshot);
   const saved = savedId != null && (JSON.parse(savedJson) as string[]).includes(savedId);
@@ -293,15 +286,13 @@ export default function InstantGradeFlow({
       {step === 'front' || step === 'ingredients' || step === 'facts' ? (
         <CaptureStep
           key={step}
-          stepLabel={STEP_LABEL[step]}
-          capturedNote={capturedNote}
+          photoStep={step}
           direction={step === 'front' ? FRONT_DIRECTION : step === 'ingredients' ? INGREDIENTS_DIRECTION : FACTS_DIRECTION}
           allowSkip={step === 'facts'}
           torchOn={torchOn}
           onTorchChange={setTorchOn}
           onBack={onClose}
           onShot={(shot) => {
-            setCapturedNote(true);
             if (step === 'front') {
               setPhotos({ front: shot, ingredients: '', facts: null });
               setStep('ingredients');
@@ -540,8 +531,7 @@ export function InstantGradeResult({
 }
 
 function CaptureStep({
-  stepLabel,
-  capturedNote,
+  photoStep,
   direction,
   allowSkip,
   torchOn,
@@ -550,8 +540,7 @@ function CaptureStep({
   onShot,
   onSkip,
 }: {
-  stepLabel: string;
-  capturedNote: boolean;
+  photoStep: 'front' | 'ingredients' | 'facts';
   direction: string;
   allowSkip: boolean;
   torchOn: boolean;
@@ -635,10 +624,22 @@ function CaptureStep({
     onShot(canvas.toDataURL('image/jpeg', 0.6));
   }
 
+  const heading = photoStep === 'front'
+    ? '1. Front of bottle'
+    : photoStep === 'ingredients'
+      ? '2. Ingredients list'
+      : 'Supplement Facts';
+  const indicator = photoStep === 'front' ? 'Step 1 of 2' : photoStep === 'ingredients' ? 'Step 2 of 2' : 'Optional';
+  const captured = photoStep === 'ingredients'
+    ? '✓ Front photo captured'
+    : photoStep === 'facts'
+      ? '✓ Ingredients photo captured'
+      : null;
   return (
     <div style={capture}>
-      <p style={stepStyle}>{stepLabel}</p>
-      {capturedNote ? <p style={capturedStyle}>Photo captured.</p> : null}
+      <p style={stepStyle}>{indicator}</p>
+      {captured ? <p style={capturedPill}>{captured}</p> : null}
+      <h2 style={stepHeading}>{heading}</h2>
       <p style={directionStyle}>{direction}</p>
       <div style={cameraBox}>
         <video
@@ -781,18 +782,30 @@ const similarButton: CSSProperties = {
 };
 
 const stepStyle: CSSProperties = {
-  margin: '0.45rem 0 0',
+  margin: '0.2rem 0 0',
   color: GREEN,
-  fontSize: '0.78rem',
+  fontSize: '0.82rem',
   fontWeight: 700,
   letterSpacing: '0.04em',
 };
 
-const capturedStyle: CSSProperties = {
-  margin: '0.25rem 0 0',
+const stepHeading: CSSProperties = {
+  margin: '0.35rem 0 0',
   color: '#1a2e27',
-  fontSize: '0.84rem',
+  fontSize: '1.45rem',
   fontWeight: 700,
+  lineHeight: 1.15,
+};
+
+const capturedPill: CSSProperties = {
+  alignSelf: 'flex-start',
+  margin: '0.7rem 0 0',
+  background: '#e5f2ea',
+  color: '#1f6b45',
+  borderRadius: 999,
+  padding: '0.38rem 0.8rem',
+  fontWeight: 700,
+  fontSize: '0.92rem',
 };
 
 const cameraLoading: CSSProperties = {
