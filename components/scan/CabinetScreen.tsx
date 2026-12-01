@@ -14,7 +14,9 @@ import {
   type CabinetShelfItem,
 } from '@/lib/scan/cabinetShelves';
 import { ensureStarredScansStored, toggleSavedScanId, type PreviouslyScannedItem } from '@/lib/scan-preview/previewClient';
+import { instantGradePhotoNote, instantGradeRecord } from '@/lib/scan/instantGradeRecord';
 import { InstantGradeResult } from './InstantGradeFlow';
+import PostScanProductScreen from './PostScanProductScreen';
 import CabinetContainer from './CabinetContainer';
 
 const BRAND_GREEN = '#2d4a3e';
@@ -309,6 +311,28 @@ export default function CabinetScreen({
     const timer = window.setTimeout(() => setDoors(false), DOOR_MS);
     return () => window.clearTimeout(timer);
   }, [reduced]);
+
+  const gradedRecord = openScan?.verdict ? instantGradeRecord(openScan) : null;
+  if (openScan && gradedRecord) {
+    return (
+      <PostScanProductScreen
+        key={gradedRecord.id}
+        record={gradedRecord}
+        catalog={catalog}
+        findRecord={(id) => catalog.find((row) => row.id === id)}
+        onOpenProduct={onOpenProduct}
+        onBack={() => setOpenScan(null)}
+        saved
+        onToggleSaved={() => {
+          const next = toggleSavedScanId(openScan.id);
+          if (!next.saved) onUnsave(openScan.id);
+          return next.saved;
+        }}
+        photoNote={instantGradePhotoNote(openScan)}
+        omitAlternatives
+      />
+    );
+  }
 
   if (openScan) {
     return (

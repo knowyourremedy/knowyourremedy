@@ -6,7 +6,14 @@ import { laplacianVariance } from '../lib/scan/sharpestFrame';
 import { retargetStarredScanIds, withoutSameScan } from '../lib/scan/historyDedupe';
 import { buildHistoryList } from '../lib/scan/historyList';
 import { compareSearchCards, compareSearchResults, formBucket, groupSearchByBrand, orderBySearchRelevance, searchCardTitle } from '../lib/scan-preview/searchDisplay';
-import { activesStartOpen, cleanPassSummary, defaultOpenInactiveGroups } from '../lib/scan/productResult';
+import { activesStartOpen, cleanPassSummary, defaultOpenInactiveGroups, postScanInactiveBuckets } from '../lib/scan/productResult';
+import {
+  INSTANT_GRADE_LEGACY_NOTE,
+  INSTANT_GRADE_PHOTO_NOTE,
+  instantGradePanel,
+  instantGradePhotoNote,
+  instantGradeRecord,
+} from '../lib/scan/instantGradeRecord';
 import {
   APOTHECARY_BANDS,
   brandBandColor,
@@ -767,3 +774,102 @@ console.log(JSON.stringify({
   tierMisses,
   verdictMisses,
 }, null, 2));
+
+function screenOf(lines: string[], verdict: 'clean' | 'caution' | 'avoid') {
+  const result = instantGradeFromLines(lines);
+  if (!result.graded || result.verdict !== verdict) {
+    throw new Error(`screen ${verdict} graded ${result.graded} verdict ${result.verdict}`);
+  }
+  const panel = instantGradePanel(result.flags);
+  if (panel.some((line) => Object.keys(line).join() !== 'name,tier')) {
+    throw new Error('panel stored more than a name and a tier');
+  }
+  const scan = {
+    id: `map-${verdict}`,
+    upc: '000000000000',
+    verdict: result.verdict,
+    front: 'data:image/jpeg;base64,abc',
+    title: 'MAJOR Acetaminophen 500 mg',
+    identity: {
+      productName: 'Acetaminophen 500 mg',
+      category: 'Pain & Fever',
+      actives: ['Acetaminophen 500 mg'],
+    },
+    panel,
+  };
+  const record = instantGradeRecord(scan);
+  if (!record) throw new Error(`screen ${verdict} record`);
+  if (record.brand !== 'MAJOR') throw new Error(`screen ${verdict} brand ${record.brand}`);
+  if (record.activeIngredients.map((active) => active.name).join() !== 'Acetaminophen 500 mg') {
+    throw new Error(`screen ${verdict} actives`);
+  }
+  if (record.honestNote || record.founderHonestNote) throw new Error(`screen ${verdict} wrote a note`);
+  if ((record.cleanAlternatives ?? []).length !== 0) throw new Error(`screen ${verdict} alternatives`);
+  if (record.productImage?.source !== 'user' || record.productImage.verifiedSku) throw new Error(`screen ${verdict} photo`);
+  if (instantGradePhotoNote(scan) !== INSTANT_GRADE_PHOTO_NOTE) throw new Error(`screen ${verdict} photo note`);
+  if (/too many unrecognized/i.test(INSTANT_GRADE_PHOTO_NOTE)) throw new Error('photo note restored the old miss line');
+  const buckets = postScanInactiveBuckets(record.inactiveIngredients);
+  const open = defaultOpenInactiveGroups({
+    high: buckets.high.length,
+    limited: buckets.limited.length,
+    cleared: buckets.cleared.length,
+  });
+  return { buckets, open };
+}
+
+const cleanScreen = screenOf(['stearic acid', 'rice bran'], 'clean');
+if (cleanScreen.buckets.high.length !== 0 || cleanScreen.buckets.limited.length !== 0 || cleanScreen.buckets.cleared.length !== 2) {
+  throw new Error(`clean buckets ${JSON.stringify(cleanScreen.buckets)}`);
+}
+if (cleanScreen.open.join() !== 'cleared') throw new Error(`clean open ${cleanScreen.open.join()}`);
+
+const usableScreen = screenOf(['carmine color', 'stearic acid'], 'caution');
+if (usableScreen.buckets.high.length !== 0 || usableScreen.buckets.limited.length !== 1 || usableScreen.buckets.cleared.length !== 1) {
+  throw new Error(`usable buckets ${JSON.stringify(usableScreen.buckets)}`);
+}
+if (usableScreen.open.length !== 0) throw new Error(`usable open ${usableScreen.open.join()}`);
+
+const usableLone = screenOf(['carmine color'], 'caution');
+if (usableLone.buckets.limited.length !== 1 || usableLone.open.join() !== 'limited') {
+  throw new Error(`lone usable ${usableLone.open.join()}`);
+}
+
+const avoidScreen = screenOf(['talc', 'carmine color', 'stearic acid'], 'avoid');
+if (avoidScreen.buckets.high.length !== 1 || avoidScreen.buckets.limited.length !== 1 || avoidScreen.buckets.cleared.length !== 1) {
+  throw new Error(`avoid buckets ${JSON.stringify(avoidScreen.buckets)}`);
+}
+if (avoidScreen.open.length !== 0) throw new Error(`avoid open ${avoidScreen.open.join()}`);
+
+const avoidLone = screenOf(['talc'], 'avoid');
+if (avoidLone.buckets.high.length !== 1 || avoidLone.open.join() !== 'high') {
+  throw new Error(`lone avoid ${avoidLone.open.join()}`);
+}
+
+const legacyScan = {
+  id: 'legacy-major',
+  upc: '012345678905',
+  verdict: 'caution' as const,
+  front: 'data:image/jpeg;base64,old',
+  title: 'MAJOR Acetaminophen 500 mg caplets 100',
+};
+const legacyRecord = instantGradeRecord(legacyScan);
+if (!legacyRecord) throw new Error('legacy record');
+if (legacyRecord.inactiveIngredients.length !== 0) throw new Error('legacy invented ingredients');
+if (legacyRecord.productName !== legacyScan.title) throw new Error('legacy name');
+if (legacyRecord.barcode !== legacyScan.upc) throw new Error('legacy upc');
+if (legacyRecord.productImage?.url !== legacyScan.front) throw new Error('legacy photo');
+if (legacyRecord.verdict !== 'caution') throw new Error('legacy verdict');
+if ((legacyRecord.cleanAlternatives ?? []).length !== 0) throw new Error('legacy alternatives');
+if (instantGradePhotoNote(legacyScan) !== INSTANT_GRADE_LEGACY_NOTE) throw new Error('legacy note');
+if (/too many unrecognized/i.test(INSTANT_GRADE_LEGACY_NOTE)) throw new Error('legacy note restored the old miss line');
+const legacyOpen = defaultOpenInactiveGroups({ high: 0, limited: 0, cleared: 0 });
+if (legacyOpen.length !== 0) throw new Error('legacy opened an empty category');
+
+console.log('instant grade screen', JSON.stringify({
+  clean: cleanScreen.open,
+  usable: usableScreen.open,
+  usableLone: usableLone.open,
+  avoid: avoidScreen.open,
+  avoidLone: avoidLone.open,
+  legacyIngredients: legacyRecord.inactiveIngredients.length,
+}));

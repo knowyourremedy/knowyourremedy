@@ -11,8 +11,10 @@ import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
 import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import { buildHistoryList, historyResult, type ResultFilter } from '@/lib/scan/historyList';
 import { toggleSavedScanId, type PreviouslyScannedItem, type ViewedEntry } from '@/lib/scan-preview/previewClient';
+import { instantGradePhotoNote, instantGradeRecord } from '@/lib/scan/instantGradeRecord';
 import { InstantGradeResult, ungradedCardText } from './InstantGradeFlow';
 import MemoryProductRow from './MemoryProductRow';
+import PostScanProductScreen from './PostScanProductScreen';
 
 const CANVAS = '#faf7f2';
 const GREEN = '#2d4a3e';
@@ -86,6 +88,24 @@ export default function HistoryScreen({
     [findRecord, scanned, upgrades, viewed],
   );
   const visible = filter ? rows.filter((row) => historyResult(row) === filter) : rows;
+
+  const gradedRecord = openScan?.verdict ? instantGradeRecord(openScan) : null;
+  if (openScan && gradedRecord) {
+    return (
+      <PostScanProductScreen
+        key={gradedRecord.id}
+        record={gradedRecord}
+        catalog={catalog}
+        findRecord={findRecord}
+        onOpenProduct={onOpenProduct}
+        onBack={() => setOpenScan(null)}
+        saved={savedScanIds.includes(openScan.id)}
+        onToggleSaved={() => toggleSavedScanId(openScan.id).saved}
+        photoNote={instantGradePhotoNote(openScan)}
+        omitAlternatives
+      />
+    );
+  }
 
   if (openScan) {
     return (
@@ -187,7 +207,7 @@ export default function HistoryScreen({
             item={row.item}
             saved={savedScanIds.includes(row.item.id)}
             shortCantGrade
-            onOpen={row.item.verdict === null ? () => setOpenScan(row.item) : undefined}
+            onOpen={() => setOpenScan(row.item)}
             onToggle={() => toggleSavedScanId(row.item.id)}
           />
         ))}

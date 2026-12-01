@@ -29,6 +29,7 @@ export type InstantGradeResult = {
   unsettled: string[];
   retake: boolean;
   matched: string[];
+  flags: IngredientFlag[];
   confirmCandidate: ConfirmCandidate | null;
 };
 
@@ -250,6 +251,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
       unsettled,
       retake: false,
       matched,
+      flags: locked,
       confirmCandidate: confirmFor(readFailures, unknown, unsettled, true),
     };
   }
@@ -263,6 +265,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
       unsettled,
       retake: true,
       matched,
+      flags: locked,
       confirmCandidate: confirmFor(readFailures, unknown, unsettled, false),
     };
   }
@@ -276,6 +279,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
       unsettled,
       retake: false,
       matched,
+      flags: locked,
       confirmCandidate: null,
     };
   }
@@ -288,6 +292,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
     unsettled: [],
     retake: false,
     matched,
+    flags: locked,
     confirmCandidate: null,
   };
 }
