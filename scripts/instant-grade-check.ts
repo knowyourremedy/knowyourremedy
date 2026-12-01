@@ -18,7 +18,9 @@ import {
   APOTHECARY_BANDS,
   brandBandColor,
   buildCabinetShelves,
+  cabinetDetailLine,
   cabinetJumpBarVisible,
+  cabinetShelfRowCount,
   cabinetLabelParts,
   cabinetShelfLabels,
   pelletTubeLabel,
@@ -377,7 +379,18 @@ const allergyShelf = buildCabinetShelves([
 ], []).find((shelf) => shelf.label === 'Allergies');
 const allergyIds = allergyShelf?.items.map((item) => item.kind === 'product' ? item.record.id : item.scan.id) ?? [];
 if (allergyIds.join('|') !== 'a1|a2') throw new Error(`allergy saved order ${allergyIds.join('|')}`);
-if (cabinetJumpBarVisible(5) || !cabinetJumpBarVisible(6)) throw new Error('jump bar visibility');
+if (cabinetJumpBarVisible(3) || !cabinetJumpBarVisible(4)) throw new Error('jump bar visibility');
+const shelfRows = cabinetShelfRowCount([
+  { items: [1, 2, 3, 4, 5] },
+  { items: [1] },
+]);
+if (shelfRows !== 3) throw new Error(`shelf rows ${shelfRows}`);
+if (cabinetDetailLine({ productName: 'Acetaminophen 500 mg caplets', form: 'caplet' }) !== '500 mg') {
+  throw new Error('detail strength');
+}
+if (cabinetDetailLine({ productName: 'Pepto-Bismol Chewables', form: 'chewable' }) !== 'Chewables') {
+  throw new Error('detail form');
+}
 const starredScan = {
   id: 'scan-allergy',
   upc: '111111111111',

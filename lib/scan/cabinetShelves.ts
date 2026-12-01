@@ -660,8 +660,22 @@ export function cabinetShelfId(label: string): string {
   return `cabinet-shelf-${slug || 'saved'}`;
 }
 
-export function cabinetJumpBarVisible(shelfCount: number): boolean {
-  return shelfCount >= 6;
+/** Shelf rows if each category wraps at three items. */
+export function cabinetShelfRowCount(shelves: readonly { items: readonly unknown[] }[]): number {
+  return shelves.reduce((total, shelf) => total + Math.ceil(shelf.items.length / 3), 0);
+}
+
+/** The jump bar appears once the cabinet is four shelf-rows tall. */
+export function cabinetJumpBarVisible(rowCount: number): boolean {
+  return rowCount >= 4;
+}
+
+/** Strength, then form or count, only when the record already says it. */
+export function cabinetDetailLine(input: { productName: string; form?: string; extra?: string }): string {
+  const text = `${input.extra ?? ''} ${input.form ?? ''} ${input.productName}`;
+  const strength = text.match(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|iu|ml|%)\b/i);
+  if (strength) return strength[0].replace(/\s+/g, ' ');
+  return cabinetLabelFooter(input.form, input.productName);
 }
 
 function shelfLabelForProduct(record: RatingRecord): string {
@@ -709,10 +723,10 @@ export function cabinetScanFace(scan: PreviouslyScannedItem): { brand: string; p
   return { brand, productName: title || scan.upc };
 }
 
-export function cabinetVerdictStyle(verdict: Verdict | null): { label: string; background: string; color: string } {
-  if (verdict === 'clean') return { label: VERDICT_LABELS.clean, background: '#27ae60', color: '#fff' };
-  if (verdict === 'caution') return { label: VERDICT_LABELS.caution, background: '#facc15', color: '#1c1917' };
-  if (verdict === 'avoid') return { label: VERDICT_LABELS.avoid, background: '#c0392b', color: '#fff' };
-  return { label: "Can't grade", background: '#5b6b7c', color: '#fff' };
+export function cabinetVerdictStyle(verdict: Verdict | null): { label: string; background: string; color: string; border: string } {
+  if (verdict === 'clean') return { label: VERDICT_LABELS.clean, background: '#2d4a3e', color: '#fff', border: 'transparent' };
+  if (verdict === 'caution') return { label: VERDICT_LABELS.caution, background: '#f6eedb', color: '#4a3b1f', border: '#dec99a' };
+  if (verdict === 'avoid') return { label: VERDICT_LABELS.avoid, background: '#fdf4f4', color: '#9f2222', border: '#e8c2c2' };
+  return { label: "Can't grade", background: '#f4f1ea', color: '#5a635e', border: '#e2dcd0' };
 }
 
