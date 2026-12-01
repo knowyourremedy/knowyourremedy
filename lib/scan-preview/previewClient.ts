@@ -3013,6 +3013,44 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'tylenol-b184-bubble-4': brandMark('tylenol-mark.png'),
   'tylenol-es-rapid-release-gels': brandMark('tylenol-mark.png'),
   'we-heart-wholesome-immunity': brandMark('we-heart-mark.png'),
+
+  // Final photo audit. Dieline, wrap, or banner. Official brand mark.
+  'afrin-b171-no-drip-original-05': brandMark('afrin-mark.png'),
+  'afrin-b171-original-05': brandMark('afrin-mark.png'),
+  'afrin-b172-allergy-sinus-05': brandMark('afrin-mark.png'),
+  'afrin-b172-severe-05': brandMark('afrin-mark.png'),
+  'afrin-b173-no-drip-allergy-05': brandMark('afrin-mark.png'),
+  'anbesol-b181-gel-033': brandMark('anbesol-mark.png'),
+  'anbesol-b181-liquid-041': brandMark('anbesol-mark.png'),
+  'benadryl-b158-chewables-20': brandMark('benadryl-mark.png'),
+  'boogie-bottoms-rash-spray': brandMark('boogie-mark.png'),
+  'caladryl-clear': brandMark('caladryl-mark.png'),
+  'flonase-b152-sensimist-child-60': brandMark('flonase-mark.png'),
+  'imodium-ad-liquid': brandMark('imodium-mark.png'),
+  'imodium-multi-symptom': brandMark('imodium-mark.png'),
+  'lotrimin-b186-jock-powder-177': brandMark('lotrimin-mark.png'),
+  'manuka-health-lemon-ginger-lozenges': brandMark('manuka-health-mark.png'),
+  'neo-synephrine-b171-extra-15': brandMark('neo-synephrine-mark.png'),
+  'neo-synephrine-b171-mild-15': brandMark('neo-synephrine-mark.png'),
+  'neo-synephrine-b171-regular-15': brandMark('neo-synephrine-mark.png'),
+  'nexium-b164-capsules-14': brandMark('nexium-mark.png'),
+  'orajel-b182-mario-58': brandMark('orajel-mark.png'),
+  'orajel-b182-rinse-16': brandMark('orajel-mark.png'),
+  'orajel-b182-toystory-58': brandMark('orajel-mark.png'),
+  'orajel-b183-paw-119': brandMark('orajel-mark.png'),
+  'pataday-b155-extra-25ml': brandMark('pataday-mark.png'),
+  'pepto-bismol-caplets': brandMark('pepto-bismol-mark.png'),
+  'phillips-mom-cherry': brandMark('phillips-mark.png'),
+  'preph-b182-cream-09': brandMark('preparation-h-mark.png'),
+  'preph-b182-cream-18': brandMark('preparation-h-mark.png'),
+  'preph-b182-ointment-1': brandMark('preparation-h-mark.png'),
+  'preph-b182-ointment-2': brandMark('preparation-h-mark.png'),
+  'rexall-pain-relief-apap': brandMark('rexall-mark.png'),
+  'viactiv-b219-calcium-chocolate-60': brandMark('viactiv-mark.png'),
+  'voltaren-arthritis-pain-gel': brandMark('voltaren-mark.png'),
+  'capzasin-hp-arthritis-cream': brandMark('sanofi-mark.png'),
+  'little-remedies-b167-fever-berry-2': brandMark('little-remedies-mark.png'),
+  'polysporin-ointment': brandMark('polysporin-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -3036,6 +3074,8 @@ const PREVIEW_ID_BRAND_TEXT: Record<string, string> = {
   // 365: wholefoodsmarket.com PDP not retrieved; DailyMed is 2D. Tile
   // text 365, never the letter 3.
   '365-loratadine-plain-ssg': '365',
+  // Ibuprofen 200 mg dieline. No standalone 365 mark. Tile text is 365.
+  '365-ibuprofen-200-tio2': '365',
   // Daytime re-attempt — dollargeneral.com PDP for UPC 370030659432
   // is still the placeholder image, not a 3D carton. No standalone
   // official Rexall mark on that page. Do not use the Dollar General logo.
@@ -3099,7 +3139,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'boiron-motioncalm': catalogShot('boiron-motioncalm.jpg'),
   'rolaids-ultra-mint': catalogShot('rolaids-ultra-mint.jpg'),
   'phillips-mom-mint': catalogShot('phillips-mom-mint.jpg'),
-  'phillips-mom-cherry': catalogShot('phillips-mom-cherry.jpg'),
+
   'gaviscon-es-cool-mint': catalogShot('gaviscon-es-cool-mint.jpg'),
   'gaviscon-es-tablets': catalogShot('gaviscon-es-tablets.jpg'),
   'gaviscon-rs-liquid-dyed': catalogShot('gaviscon-rs-liquid-dyed.jpg'),
@@ -3110,8 +3150,8 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pepcid-ac': catalogShot('pepcid-ac.jpg'),
   'pepcid-max': catalogShot('pepcid-max.jpg'),
   'imodium-ad-softgels': catalogShot('imodium-ad-softgels.jpg'),
-  'imodium-ad-liquid': catalogShot('imodium-ad-liquid.jpg'),
-  'imodium-multi-symptom': catalogShot('imodium-multi-symptom.jpg'),
+
+
 
   'equate-famotidine': catalogShot('equate-famotidine.jpg'),
   'prilosec-otc': catalogShot('prilosec-otc.jpg'),
@@ -3122,7 +3162,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'dramamine-chewable-orange': catalogShot('dramamine-chewable-orange.jpg'),
   'bonine': catalogShot('bonine.jpg'),
   'emetrol-liquid-cherry': catalogShot('emetrol-liquid-cherry.jpg'),
-  'pepto-bismol-caplets': catalogShot('pepto-bismol-caplets.jpg'),
+
   'mylanta-gas-minis': catalogShot('mylanta-gas-minis.jpg'),
   'upup-digestive-relief': catalogShot('upup-digestive-relief.jpg'),
   'boiron-gasalia-meltaways': catalogShot('boiron-gasalia-meltaways.jpg'),
@@ -3186,13 +3226,13 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'childrens-advil-suspension': catalogShot('childrens-advil-suspension.jpg'),
   'childrens-advil-suspension-dyefree': catalogShot('childrens-advil-suspension-dyefree.jpg'),
   'cvs-children-apap-dyed': catalogShot('cvs-children-apap-dyed.jpg'),
-  '365-ibuprofen-200-tio2': catalogShot('365-ibuprofen-200-tio2.jpg'),
+
   'topcare-es-pain-relief-softgels': catalogShot('topcare-es-pain-relief-softgels.jpg'),
   'topcare-es-pain-relief-tablets': catalogShot('topcare-es-pain-relief-tablets.jpg'),
   'topcare-ibuprofen-caplets': catalogShot('topcare-ibuprofen-caplets.jpg'),
   'topcare-dual-action': catalogShot('topcare-dual-action.jpg'),
 
-  'rexall-pain-relief-apap': catalogShot('rexall-pain-relief-apap.jpg'),
+
 
 
 
@@ -3513,7 +3553,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'boiron-viscumalbum-pellets': catalogShot('boiron-viscumalbum-pellets.jpg'),
   'boiron-xanthoxylumfraxineum-pellets': catalogShot('boiron-xanthoxylumfraxineum-pellets.jpg'),
   'boiron-zincumsulphuricum-pellets': catalogShot('boiron-zincumsulphuricum-pellets.jpg'),
-  'voltaren-arthritis-pain-gel': catalogShot('voltaren-arthritis-pain-gel.jpg'),
+
   'aspercreme-arthritis-pain-gel-fragrance': catalogShot('aspercreme-arthritis-pain-gel-fragrance.jpg'),
   'salonpas-pain-relieving-jet-spray': catalogShot('salonpas-pain-relieving-jet-spray.jpg'),
 
@@ -3585,7 +3625,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'absorbine-jr-neck-patch': catalogShot('absorbine-jr-neck-patch.jpg'),
   'absorbine-jr-back-patch': catalogShot('absorbine-jr-back-patch.jpg'),
   'absorbine-jr-knee-patch': catalogShot('absorbine-jr-knee-patch.jpg'),
-  'capzasin-hp-arthritis-cream': catalogShot('capzasin-hp-arthritis-cream.jpg'),
+
   'bengay-ultra-strength-patch-5': catalogShot('bengay-ultra-strength-patch-5.jpg'),
   'medinatura-t-relief-xs-oral-drops': catalogShot('medinatura-t-relief-xs-oral-drops.jpg'),
   'medinatura-t-relief-xs-gel': catalogShot('medinatura-t-relief-xs-gel.jpg'),
@@ -5564,7 +5604,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'neosporin-plus-pain-ointment': catalogShot('neosporin-plus-pain-ointment.jpg'),
   // Polysporin 0.9 g packets, 144 count, UPC 312547238137.
   // Not the 1 oz consumer tube.
-  'polysporin-ointment': catalogShot('polysporin-ointment.jpg'),
+
   // Equate Bacitracin ointment, 1 oz, UPC 194346256778.
   'equate-bacitracin-ointment': catalogShot('equate-bacitracin-ointment.jpg'),
   // Equate First Aid Antibiotic + Pain Relief ointment, 1 oz,
@@ -5623,7 +5663,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   ),
   // Caladryl Clear lotion, 6 fl oz, UPC 301875466060.
   // Not the pink calamine lotion.
-  'caladryl-clear': catalogShot('caladryl-clear.jpg'),
+
   // GNP 70% isopropyl with wintergreen, 16 fl oz, UPC 087701427282.
   // Not the plain Walgreens bottle.
   'isopropyl-alcohol-dyed': catalogShot('isopropyl-alcohol-dyed.jpg'),
@@ -5636,7 +5676,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Equate Cortisone 1% anti-itch spray. Not a cream.
   'equate-cortisone-simple': catalogShot('equate-cortisone-simple.jpg'),
   // Boogie Bottoms No-Rub diaper rash spray. Not the cream.
-  'boogie-bottoms-rash-spray': catalogShot('boogie-bottoms-rash-spray.jpg'),
+
   // Boudreaux's Original Butt Paste, 4 oz. Not Butt Barrier.
   'boudreauxs-butt-paste': catalogShot('boudreauxs-butt-paste.jpg'),
   // Balmex Multi-Purpose Healing Ointment, 3.5 oz, UPC 030103043000.
@@ -9832,9 +9872,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   ),
   // MGO 400+ lemon and ginger lozenges, 15 count.
   // UPC 895015002336. This code is this tin.
-  'manuka-health-lemon-ginger-lozenges': catalogShot(
-    'manuka-health-lemon-ginger-lozenges.jpg',
-  ),
+
   // Night photo run 2026-10-04 12:30 AM PT — Allergies brand-text batch 1.
   // Exact US pack fronts. Per-id only. verifiedSku.
   // Astepro 120 metered sprays. UPC 041100589903. Not the 60-spray
@@ -12203,9 +12241,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Children's Sensimist, 60 sprays. UPC 353100202301.
   // DailyMed backercard prints Children's and 0.20 fl oz.
   // Not the adult 60.
-  'flonase-b152-sensimist-child-60': catalogShot(
-    'flonase-b152-sensimist-child-60.jpg',
-  ),
+
   // Allergies night run 2026-10-13 6:45 AM PT. Last letter leftovers.
   // Adult Sensimist, 72 metered sprays. NDC 0135-0615-06. 0.22 fl oz (6.4 mL).
   // Not the 60 (0.20 fl oz) and not the 120 (0.31 fl oz). Not Children's.
@@ -12231,7 +12267,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Allergies night run 2026-10-14 3:00 AM PT. One batch. Aisle finishes.
   // Per-id only. Do not glue a sibling count. Not a text tile. Not a letter.
   // Pataday Extra Strength, 2.5 mL. Barcode 300650816045. Not Once Daily 0.2%.
-  'pataday-b155-extra-25ml': catalogShot('pataday-b155-extra-25ml.jpg'),
+
   // Pataday Once Daily Relief, 2.5 mL. Barcode 300658150011. Not Extra Strength.
   'pataday-b155-once-25ml': catalogShot('pataday-b155-once-25ml.jpg'),
   // Pataday Twice Daily Relief, 5 mL. Barcode 300654274018. Not the 2.5 mL.
@@ -12263,7 +12299,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Ultratabs, 12 tablets. Barcode 300450171122. Not the 24.
   'benadryl-b157-ultratabs-12': catalogShot('benadryl-b157-ultratabs-12.jpg'),
   // Children's chewables, grape, 20 tablets. Barcode 300450553201. Not the uncounted chew.
-  'benadryl-b158-chewables-20': catalogShot('benadryl-b158-chewables-20.jpg'),
+
   // Alavert Citrus Burst, 60 tablets. Barcode 850024429062. Not the 20.
   // Citrus 20, Fresh Mint 60, and D-12 12 are the Alavert wordmark.
   'alavert-b160-citrus-60': catalogShot('alavert-b160-citrus-60.jpg'),
@@ -14826,9 +14862,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // DailyMed setid af5c3b3b-079f-4ee6-a9a4-a13ee8cd99a5 package photo.
   // Front reads natural berry flavor and 2 FL OZ (59 mL). Not the grape bottle.
   // Not the 2-pack carton.
-  'little-remedies-b167-fever-berry-2': catalogShot(
-    'little-remedies-b167-fever-berry-2.jpg',
-  ),
+
   // Midol Complete gelcaps, 24 count. Barcode 312843172531.
   // DailyMed setid 0a4477ce-0a02-197d-e054-00144ff88e88 package photo.
   // Front reads GELCAPS and 24 GELCAPS. Not the caplet carton.
@@ -14848,15 +14882,11 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // No Drip Original pump, 0.5 oz. Barcode 041100811196.
   // DailyMed setid 530b2d27-5883-489e-87fa-90b45eb93b3c package photo.
   // Front reads NO DRIP ORIGINAL and 15 mL. Single carton.
-  'afrin-b171-no-drip-original-05': catalogShot(
-    'afrin-b171-no-drip-original-05.jpg',
-  ),
+
   // Original squeeze spray, 0.5 oz. Barcode 041100811233.
   // DailyMed setid 89c165ba-3ad5-49b5-a5bb-423dc8e15bad package photo.
   // Front reads ORIGINAL and 15 mL (0.5 FL OZ). Not the 30 mL box.
-  'afrin-b171-original-05': catalogShot(
-    'afrin-b171-original-05.jpg',
-  ),
+
   // Original squeeze spray, 1 oz. Barcode 041100811257.
   // Walmart pack shot for that code. Front reads ORIGINAL and
   // 1 FL OZ (30 mL). Not the 15 mL carton.
@@ -14867,9 +14897,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // DailyMed setid c2d903bf-5c51-82d7-e053-2995a90aea49 package photo.
   // Front reads ALLERGY SINUS and 1/2 FL OZ (15 mL). Oxymetazoline
   // 0.05%. Not the No Drip pump.
-  'afrin-b172-allergy-sinus-05': catalogShot(
-    'afrin-b172-allergy-sinus-05.jpg',
-  ),
+
   // No Drip Severe Congestion, 0.5 oz. Barcode 041100820334.
   // Target pack shot for that code. Front reads NO DRIP SEVERE
   // CONGESTION and 0.5 FL OZ (15 mL). DailyMed setid
@@ -14881,9 +14909,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Severe Congestion squeeze spray, 0.5 oz. Barcode 041100811172.
   // DailyMed setid a49a506e-aca2-4af0-a50b-dca2c031e61d package photo.
   // Front reads SEVERE CONGESTION and 15 mL. Not the No Drip pump.
-  'afrin-b172-severe-05': catalogShot(
-    'afrin-b172-severe-05.jpg',
-  ),
+
   // Vapor Burst inhaler, 0.8 mL. No barcode on the row.
   // afrin.com names this single drug-free inhaler. The Amazon
   // front of that same inhaler reads VAPOR BURST and 0.8 mL.
@@ -14894,9 +14920,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // No Drip Allergy Sinus, 0.5 oz. Barcode 041100015099.
   // DailyMed setid 3beb5839-7422-449d-e054-00144ff88e88 package photo.
   // Front reads NO DRIP ALLERGY SINUS and 15 mL (0.5 FL OZ).
-  'afrin-b173-no-drip-allergy-05': catalogShot(
-    'afrin-b173-no-drip-allergy-05.jpg',
-  ),
+
   // Daytime Propolis Cough Syrup, 4 fl oz. Barcode 628055142843.
   // Target pack shot for that code. Front reads DAYTIME PROPOLIS
   // COUGH SYRUP and 4 FL OZ (118 mL). Not the nighttime bottle.
@@ -15003,21 +15027,15 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // DailyMed setid ab8682a4-1f66-6709-e053-2995a90a8b4a package photo.
   // Front reads MAXIMUM STRENGTH, 1%, and 1/2 FL OZ (15 mL).
   // That is this Extra Strength row. Not Mild. Not Regular.
-  'neo-synephrine-b171-extra-15': catalogShot(
-    'neo-synephrine-b171-extra-15.jpg',
-  ),
+
   // Mild 0.25% nasal spray, 0.5 oz. Barcode 302250800479.
   // DailyMed setid 9b8e9162-e4da-14d9-e053-2995a90a2269 package photo.
   // Front reads MILD, 0.25%, and 1/2 FL OZ (15 mL).
-  'neo-synephrine-b171-mild-15': catalogShot(
-    'neo-synephrine-b171-mild-15.jpg',
-  ),
+
   // Regular 0.5% nasal spray, 0.5 oz. Barcode 302250805474.
   // DailyMed setid ab860c10-b8cf-3f92-e053-2a95a90a7317 package photo.
   // Front reads REGULAR, 0.5%, and 1/2 FL OZ (15 mL).
-  'neo-synephrine-b171-regular-15': catalogShot(
-    'neo-synephrine-b171-regular-15.jpg',
-  ),
+
   // Sinex Severe Moisturizing Ultra Fine Mist, 0.5 oz.
   // Barcode 323900023260.
   // DailyMed setid 464534ee-15f8-3af8-e063-6394a90a3f18 package photo.
@@ -15150,11 +15168,11 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Anbesol Maximum Strength gel, 0.33 oz. Barcode 850024432031.
   // DailyMed setid dcc37403-0192-4658-bb7a-059273ce0047 package photo.
   // Front reads MAXIMUM STRENGTH and NET WT 0.33 OZ (9 g). Not the liquid.
-  'anbesol-b181-gel-033': catalogShot('anbesol-b181-gel-033.jpg'),
+
   // Anbesol Maximum Strength liquid, 0.41 fl oz. Barcode 850024432017.
   // DailyMed setid 8c6ac499-9bd2-4ea5-9f26-df7947bff4a6 package photo.
   // Front reads LIQUID and 0.41 FL OZ (12 mL). Not the gel.
-  'anbesol-b181-liquid-041': catalogShot('anbesol-b181-liquid-041.jpg'),
+
   // Preparation H Maximum Strength medicated wipes, 48 count.
   // Target pack shot. Front reads MEDICATED WIPES and 48.
   // Not the 2 x 48 twin pack. Not the 60-count soothing wipes.
@@ -15162,19 +15180,19 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Preparation H hemorrhoidal ointment, 1 oz.
   // DailyMed setid 507c08ab-a98b-33fe-e2ac-eb9b9a810d5a package photo.
   // Front reads OINTMENT and NET WT 1 OZ (28.3 g). Not the 2 oz tube.
-  'preph-b182-ointment-1': catalogShot('preph-b182-ointment-1.jpg'),
+
   // Preparation H hemorrhoidal ointment, 2 oz.
   // Same DailyMed setid, the 2 oz package photo.
   // Front reads OINTMENT and NET WT 2 OZ (56.7 g). Not the 1 oz tube.
-  'preph-b182-ointment-2': catalogShot('preph-b182-ointment-2.jpg'),
+
   // Preparation H Maximum Strength cream, 0.9 oz.
   // DailyMed setid 7cc03d2e-e708-589a-d9bb-58ebbda989c0 package photo.
   // Front reads MAXIMUM STRENGTH and NET WT 0.9 OZ (26 g). Not the 1.8 oz.
-  'preph-b182-cream-09': catalogShot('preph-b182-cream-09.jpg'),
+
   // Preparation H Maximum Strength cream, 1.8 oz.
   // Same DailyMed setid, the 1.8 oz package photo.
   // Front reads MAXIMUM STRENGTH and NET WT 1.8 OZ (51 g). Not the 0.9 oz.
-  'preph-b182-cream-18': catalogShot('preph-b182-cream-18.jpg'),
+
   // Preparation H Rapid Relief spray with lidocaine, 3.8 oz.
   // DailyMed setid 27db1d58-4609-4a80-af2f-9e36f10482e1 package photo.
   // Front reads RAPID RELIEF, WITH LIDOCAINE, and NET WT 3.8 OZ (107 g).
@@ -15186,17 +15204,17 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Orajel Toothache Rinse, 16 fl oz. 
   // DailyMed setid 41709710-5392-3119-e054-00144ff88e88 package photo.
   // Front reads TOOTHACHE RINSE and 16 FL OZ (473 mL).
-  'orajel-b182-rinse-16': catalogShot('orajel-b182-rinse-16.jpg'),
+
   // Orajel Super Mario anticavity fluoride toothpaste, 5.8 oz.
   // DailyMed setid 27d2f6cb-8661-da9c-e063-6394a90a5bde package photo.
   // Front reads SUPER MARIO and NET WT 5.8 OZ (164 g).
   // Not the Toy Story tube. Not the Paw Patrol 4.2 oz.
-  'orajel-b182-mario-58': catalogShot('orajel-b182-mario-58.jpg'),
+
   // Orajel Toy Story 5 anticavity fluoride toothpaste, 5.8 oz.
   // DailyMed setid 4b80947d-f389-2f80-e063-6294a90abd55 package photo.
   // Front reads TOY STORY 5 and NET WT 5.8 OZ (164 g).
   // Not the Super Mario tube. Not the Paw Patrol 4.2 oz.
-  'orajel-b182-toystory-58': catalogShot('orajel-b182-toystory-58.jpg'),
+
   // Abreva docosanol 10% cream pump, 0.07 oz.
   // DailyMed setid bf02c8c5-af60-41f1-a202-38a97491a720 package photo.
   // Front reads PUMP and NET WT 0.07 OZ (2 g). Not the tube.
@@ -15215,7 +15233,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // DailyMed setid 99d87bea-3e99-5d04-e053-2a95a90aaf54 package photo.
   // Front reads PAW PATROL and NET WT 4.2 OZ (119 g).
   // Not the 5.8 oz Mario or Toy Story tubes.
-  'orajel-b183-paw-119': catalogShot('orajel-b183-paw-119.jpg'),
+
   // Advil Liqui-Gels, 20 liquid gels.
   // DailyMed setid 1f01c10a-9434-91a4-2ee4-352315a6b610 package photo.
   // Front reads LIQUI-GELS and 20 Liquid Filled Capsules. Not the minis.
@@ -15431,7 +15449,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Lotrimin AF Jock Itch 177g.jpg.
   // Front reads JOCK ITCH POWDER and NET WT 177g (6.25 OZ).
   // Not the 3 oz daily prevention powder. Not the 4.6 oz powder spray.
-  'lotrimin-b186-jock-powder-177': catalogShot('lotrimin-b186-jock-powder-177.jpg'),
+
   // Monistat Care chafing relief powder gel, dimethicone 1.2%, 1.5 oz.
   // Barcode 363736447205. Target front for that code.
   // Front reads CHAFING RELIEF POWDER GEL and NET WT 1.5 OZ (42 g).
@@ -17223,7 +17241,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Neuriva Ultra, 60 capsules. Official 60-count bottle. Not the 40.
   'schiff-b215-neuriva-ultra-60': catalogShot('schiff-b215-neuriva-ultra-60.jpg'),
   // Viactiv Milk Chocolate, 60 soft chews. Not the 100 or the 180.
-  'viactiv-b219-calcium-chocolate-60': catalogShot('viactiv-b219-calcium-chocolate-60.jpg'),
+
   // Viactiv Milk Chocolate, 100 soft chews. Not the 60 or the 180.
   'viactiv-b219-calcium-chocolate-100': catalogShot('viactiv-b219-calcium-chocolate-100.jpg'),
   // Viactiv Rich Caramel, 100 soft chews. Not the 60 and not chocolate.
@@ -18293,7 +18311,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Not the peach raspberry stress gummies.
   'pepcid-b162-sleep-gummy-32': catalogShot('pepcid-b162-sleep-gummy-32.jpg'),
   // Nexium 24HR capsules, 14. UPC 305732450148. Not ClearMinis. Not the 42.
-  'nexium-b164-capsules-14': catalogShot('nexium-b164-capsules-14.jpg'),
+
   // Nexium 24HR capsules, 42. UPC 305732450421. Not ClearMinis.
   'nexium-b164-capsules-42': catalogShot('nexium-b164-capsules-42.jpg'),
   // Nexium 24HR ClearMinis, 14. UPC 305732452142. Not the regular capsules.
@@ -21342,6 +21360,36 @@ const PREVIEW_NO_FORMULA_IMAGE = new Set([
   'tylenol-b184-bubble-4',
   'tylenol-es-rapid-release-gels',
   'we-heart-wholesome-immunity',
+
+  // Final photo audit. Do not inherit a sibling carton.
+  'afrin-b171-no-drip-original-05',
+  'afrin-b171-original-05',
+  'afrin-b172-allergy-sinus-05',
+  'afrin-b172-severe-05',
+  'afrin-b173-no-drip-allergy-05',
+  'anbesol-b181-gel-033',
+  'anbesol-b181-liquid-041',
+  'benadryl-b158-chewables-20',
+  'boogie-bottoms-rash-spray',
+  'caladryl-clear',
+  'flonase-b152-sensimist-child-60',
+  'imodium-ad-liquid',
+  'imodium-multi-symptom',
+  'manuka-health-lemon-ginger-lozenges',
+  'neo-synephrine-b171-extra-15',
+  'neo-synephrine-b171-mild-15',
+  'neo-synephrine-b171-regular-15',
+  'orajel-b182-rinse-16',
+  'pataday-b155-extra-25ml',
+  'pepto-bismol-caplets',
+  'phillips-mom-cherry',
+  'rexall-pain-relief-apap',
+  'viactiv-b219-calcium-chocolate-60',
+  'voltaren-arthritis-pain-gel',
+  'capzasin-hp-arthritis-cream',
+  'little-remedies-b167-fever-berry-2',
+  'polysporin-ointment',
+  '365-ibuprofen-200-tio2',
 ]);
 
 // A Supplement Facts panel, label crop, or other in-between file is not a product photo.
