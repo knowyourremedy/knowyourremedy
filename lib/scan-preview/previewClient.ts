@@ -2875,6 +2875,30 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Spagyric Greens row is 4 oz. The live bottle prints 2 fl oz.
   // Do not glue the 2 oz. Same wordmark. Per-id only.
   'energetix-b394-spagyric-greens': brandMark('energetix-mark.png'),
+  // Vitamins night run 2026-12-01 6:45 AM PT batch 2.
+  // Tried each SKU. No matching count on a clean upright front.
+  // Official badge from the current US bottle. Per-id only so other
+  // Sundown rows stay letters. Not a text tile. Not a letter.
+  // Fish Oil 1,200 mg row is 300 softgels. The retrieved face prints 100.
+  'sundown-b403-fish-oil-1200-mg-360-mg-omega-3': brandMark('sundown-mark.png'),
+  // Niacin 500 mg row is 200 time-release caplets. No matching 200-count front.
+  'sundown-b403-niacin-500-mg': brandMark('sundown-mark.png'),
+  // Folate row is 100 tablets. The retrieved face prints 350.
+  'sundown-b403-folate-1-333-mcg-dfe': brandMark('sundown-mark.png'),
+  // Whole Herb Echinacea 400 mg, 100 capsules. No matching front.
+  'sundown-b403-whole-herb-echinacea-400-mg': brandMark('sundown-mark.png'),
+  // L-Arginine 500 mg, 90 capsules. No matching front.
+  'sundown-b403-l-arginine-500-mg': brandMark('sundown-mark.png'),
+  // Fish Oil 1,000 mg row is 144 softgels. The retrieved face prints 72.
+  'sundown-b403-fish-oil-1000-mg': brandMark('sundown-mark.png'),
+  // Milk Thistle 240 mg, 60 capsules. The retrieved face is a different UPC.
+  'sundown-b403-milk-thistle-240-mg': brandMark('sundown-mark.png'),
+  // Co Q-10 400 mg, 30 softgels. No matching front.
+  'sundown-b403-co-q-10-400-mg': brandMark('sundown-mark.png'),
+  // Vitamin C 1,000 mg row is 300 caplets. The 133-count bottle is a different row.
+  'sundown-b403-vitamin-c-1000-mg-5052': brandMark('sundown-mark.png'),
+  // Co Q-10 200 mg, 40 softgels. No matching front.
+  'sundown-b403-co-q-10-200-mg': brandMark('sundown-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -19982,6 +20006,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-milk-thistle-capsules-emilk60': catalogShot('herb-pharm-milk-thistle-capsules-emilk60.jpg'),
   'herb-pharm-maca-capsules-emaca60': catalogShot('herb-pharm-maca-capsules-emaca60.jpg'),
   'herb-pharm-kava-capsules-epkava60': catalogShot('herb-pharm-kava-capsules-epkava60.jpg'),
+  // Vitamins night run 2026-12-01 6:45 AM PT batch 2.
+  // Exact fronts. Sibling counts do not share a file.
+  // Magnesium 500 mg. The bottle prints 180 coated caplets.
+  'sundown-b403-magnesium-500-mg': catalogShot('sundown-b403-magnesium-500-mg.jpg'),
+  // Turmeric 500 mg. The bottle prints 90 capsules.
+  'sundown-b403-turmeric-500-mg': catalogShot('sundown-b403-turmeric-500-mg.jpg'),
+  // Calcium, magnesium, and zinc. The bottle prints 100 caplets.
+  'sundown-b403-calcium-magnesium-and-zinc': catalogShot('sundown-b403-calcium-magnesium-and-zinc.jpg'),
+  // Hair, Skin & Nails. The bottle prints 120 caplets.
+  'sundown-b403-hair-skin-and-nails': catalogShot('sundown-b403-hair-skin-and-nails.jpg'),
+  // Vitamin C 1,000 mg. The bottle prints 133 caplets. Not the 300-count row.
+  'sundown-b403-vitamin-c-1000-mg': catalogShot('sundown-b403-vitamin-c-1000-mg.jpg'),
+  // Calcium 1,200 mg plus D3. The bottle prints 60 softgels.
+  'sundown-b403-calcium-1200-mg-plus-vitamin-d3': catalogShot('sundown-b403-calcium-1200-mg-plus-vitamin-d3.jpg'),
+  // Melatonin 10 mg. The bottle prints 90 capsules.
+  'sundown-b403-melatonin-10-mg': catalogShot('sundown-b403-melatonin-10-mg.jpg'),
+  // Omega 3-6-9. The bottle prints 200 softgels.
+  'sundown-b403-omega-3-6-9': catalogShot('sundown-b403-omega-3-6-9.jpg'),
+  // Biotin 1,000 mcg. The bottle prints 120 tablets.
+  'sundown-b403-biotin-1000-mcg': catalogShot('sundown-b403-biotin-1000-mcg.jpg'),
+  // Calcium 600 mg plus D3. The bottle prints 120 coated tablets.
+  'sundown-b403-calcium-600-mg-plus-vitamin-d3': catalogShot('sundown-b403-calcium-600-mg-plus-vitamin-d3.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
