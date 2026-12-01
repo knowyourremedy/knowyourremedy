@@ -459,7 +459,9 @@ const alone = cabinetShelfLabels([{
   productName: 'Afrin Saline Burst Extra Strength Daily Nasal Mist (5 oz)',
   form: 'nasal mist',
 }]);
-if (alone[0].brand !== 'Afrin' || alone[0].subtitle) throw new Error(`single brand ${alone[0].brand} ${alone[0].subtitle}`);
+if (alone[0].brand !== 'Afrin' || !/saline/i.test(alone[0].subtitle ?? '')) {
+  throw new Error(`single brand ${alone[0].brand} ${alone[0].subtitle}`);
+}
 const pair = cabinetShelfLabels([
   { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg Dye-Free, 65 Softgels', form: 'softgel' },
   { brand: 'A+Health', productName: 'A+Health Allergy Relief Diphenhydramine HCl 25 mg, 100 Tablets', form: 'tablet' },
@@ -581,6 +583,49 @@ if (new Set(cetirizineTrio.map((item) => item.subtitle)).size !== 3) throw new E
 if (!/dye-free/i.test(cetirizineTrio[0].subtitle ?? '')) throw new Error(`dye-free ${cetirizineTrio[0].subtitle}`);
 if (!/softgel/i.test(cetirizineTrio[1].subtitle ?? '')) throw new Error(`softgels ${cetirizineTrio[1].subtitle}`);
 if (!/tablet/i.test(cetirizineTrio[2].subtitle ?? '')) throw new Error(`tablets ${cetirizineTrio[2].subtitle}`);
+if (cetirizineTrio.some((item) => !/cetirizine/i.test(item.subtitle ?? ''))) {
+  throw new Error(`cetirizine missing from type ${trioText}`);
+}
+const loneNyquil = cabinetShelfLabels([{
+  brand: 'Vicks',
+  productName: 'Vicks NyQuil Cold & Flu Nighttime Relief Liquid, 12 fl oz',
+  form: 'liquid',
+}]);
+if (loneNyquil[0].brand !== 'Vicks' || !/nyquil/i.test(loneNyquil[0].subtitle ?? '') || !loneNyquil[0].subtitle) {
+  throw new Error(`lone nyquil ${loneNyquil[0].subtitle}`);
+}
+const vicksLines = cabinetShelfLabels([
+  { brand: 'Vicks', productName: 'Vicks NyQuil Cold & Flu', form: 'liquid' },
+  { brand: 'Vicks', productName: 'Vicks DayQuil Cold & Flu', form: 'liquid' },
+]);
+if (!/nyquil/i.test(vicksLines[0].subtitle ?? '') || !/dayquil/i.test(vicksLines[1].subtitle ?? '')) {
+  throw new Error(`vicks lines ${vicksLines.map((item) => item.subtitle).join(' | ')}`);
+}
+if (vicksLines[0].subtitle === vicksLines[1].subtitle) throw new Error('nyquil and dayquil collided');
+const nyquilVariants = cabinetShelfLabels([
+  { brand: 'Vicks', productName: 'Vicks NyQuil Original', form: 'liquid' },
+  { brand: 'Vicks', productName: 'Vicks NyQuil Severe', form: 'liquid' },
+]);
+if (!/nyquil/i.test(nyquilVariants[0].subtitle ?? '') || !/original/i.test(nyquilVariants[0].subtitle ?? '')) {
+  throw new Error(`nyquil original ${nyquilVariants[0].subtitle}`);
+}
+if (!/nyquil/i.test(nyquilVariants[1].subtitle ?? '') || !/severe/i.test(nyquilVariants[1].subtitle ?? '')) {
+  throw new Error(`nyquil severe ${nyquilVariants[1].subtitle}`);
+}
+const loneSevere = cabinetShelfLabels([{
+  brand: 'Vicks',
+  productName: 'Vicks NyQuil Severe',
+  form: 'liquid',
+}]);
+if (!/nyquil/i.test(loneSevere[0].subtitle ?? '') || !/severe/i.test(loneSevere[0].subtitle ?? '')) {
+  throw new Error(`lone severe ${loneSevere[0].subtitle}`);
+}
+const peptoChew = cabinetShelfLabels([{
+  brand: 'Pepto-Bismol',
+  productName: 'Pepto-Bismol Chewables',
+  form: 'chewable',
+}]);
+if (!/chewable/i.test(peptoChew[0].subtitle ?? '')) throw new Error(`pepto type ${peptoChew[0].subtitle}`);
 const colors: Array<[string, string]> = [
   ['365', '#00674b'],
   ['Whole Foods Market', '#00674b'],

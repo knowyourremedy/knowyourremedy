@@ -21912,10 +21912,10 @@ function previewCatalogChecks33() {
       !aloeMax?.verifiedSku
       || !aloeMax.url.endsWith('/natures-way-aloe-maxlax.jpg')
       || aloeLatex?.verifiedSku
-      || !aloeLatex.url.endsWith('/natures-way-mark.png')
+      || !aloeLatex?.url.endsWith('/natures-way-mark.png')
       || !aloeLax?.verifiedSku
       || !aloeLax.url.endsWith('/natures-way-aloelax.jpg')
-      || new Set([aloeMax.url, aloeLatex.url, aloeLax.url]).size !== 3
+      || new Set([aloeMax.url, aloeLatex?.url, aloeLax.url]).size !== 3
     ) {
       throw new Error('Aloe MAXLAX and Aloelax keep their cartons. Aloe Latex uses the Nature\'s Way mark.');
     }
