@@ -25,7 +25,8 @@ import {
 } from '@/lib/scan/cameraControls';
 import { sharpestFrame } from '@/lib/scan/sharpestFrame';
 import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
-import { gradeWithConfirmedCandidate, instantGradeFromLines, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence, type ConfirmCandidate } from '@/lib/scan/instantGrade';
+import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence, type ConfirmCandidate } from '@/lib/scan/instantGrade';
+import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 import { instantGradePanel, instantGradePhotoNote, instantGradeRecord, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
 import { instantGradeTitle, type LabelTitleInput } from '@/lib/scan/labelTitle';
 import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
@@ -124,15 +125,27 @@ async function savePrivateInbox(photos: Photos, upc: string, verdict: Verdict | 
   }
 }
 
+type LabelFields = {
+  brand: string;
+  productName: string;
+  form: string;
+  count: string;
+  category: string;
+  actives: string[];
+  inactiveLines: string[];
+};
+
 export default function InstantGradeFlow({
   upc,
   catalog,
+  isMaster = false,
   onClose,
   onOpenProduct,
   onCatalogMatch,
 }: {
   upc: string;
   catalog: RatingRecord[];
+  isMaster?: boolean;
   onClose: () => void;
   onOpenProduct: (id: string) => void;
   onCatalogMatch: (id: string) => void;
@@ -152,6 +165,7 @@ export default function InstantGradeFlow({
   const [frontThumb, setFrontThumb] = useState('');
   const [panel, setPanel] = useState<InstantGradeLine[]>([]);
   const [identity, setIdentity] = useState<LabelIdentity | null>(null);
+  const [labelFields, setLabelFields] = useState<LabelFields | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [retake, setRetake] = useState<null | 'front' | 'ingredients' | 'facts'>(null);
@@ -166,6 +180,7 @@ export default function InstantGradeFlow({
     let blockedLines: string[] = [];
     let lines: string[] | null = null;
     let readIdentity: LabelIdentity | null = null;
+    let readFields: LabelFields | null = null;
     let title = '';
     const headers = await authHeader().catch(() => null);
     const thumb = await compressFrontThumbnail(next.front).catch(() => next.front);
@@ -198,6 +213,15 @@ export default function InstantGradeFlow({
           lines = read.inactiveLines;
           title = instantGradeTitle(read);
           readIdentity = { productName: read.productName, category: read.category, actives: read.actives };
+          readFields = {
+            brand: read.brand ?? '',
+            productName: read.productName,
+            form: read.form ?? '',
+            count: read.count ?? '',
+            category: read.category,
+            actives: read.actives,
+            inactiveLines: read.inactiveLines,
+          };
           const result = instantGradeFromLines(read.inactiveLines, read.unclear);
           if (result.graded && result.verdict) {
             graded = result.verdict;
@@ -249,6 +273,7 @@ export default function InstantGradeFlow({
     setLabelTitle(title);
     setFrontThumb(thumb);
     setIdentity(readIdentity);
+    setLabelFields(readFields);
     setPanel(nextPanel);
     setBlocked(graded ? [] : blockedLines);
     setVerdict(graded);
@@ -259,6 +284,13 @@ export default function InstantGradeFlow({
   function acceptConfirm() {
     if (!confirmCandidate) return;
     const result = gradeWithConfirmedCandidate(sourceLines, sourceUnclear, confirmCandidate);
+    const confirmedKey = normalizeIngredient(confirmCandidate.raw);
+    setLabelFields((current) => current ? {
+      ...current,
+      inactiveLines: current.inactiveLines.map((line) => (
+        normalizeIngredient(line) === confirmedKey ? confirmCandidate.candidate : line
+      )),
+    } : current);
     setConfirmCandidate(result.confirmCandidate);
     setReadFailures(result.readFailures);
     setUnknown(result.unknown);
@@ -302,6 +334,18 @@ export default function InstantGradeFlow({
     ...(panel.length > 0 ? { panel } : {}),
   };
   const gradedRecord = verdict && !confirmCandidate ? instantGradeRecord(gradedScan) : null;
+  const masterCapture: InstantGradeMasterCapture | undefined = isMaster && photos && gradedRecord ? {
+    upc,
+    front: photos.front,
+    facts: photos.facts || photos.ingredients,
+    brand: labelFields?.brand ?? '',
+    productName: labelFields?.productName ?? identity?.productName ?? '',
+    form: labelFields?.form ?? '',
+    count: labelFields?.count ?? '',
+    category: labelFields?.category ?? identity?.category ?? '',
+    actives: (labelFields?.actives ?? identity?.actives ?? []).join('\n'),
+    inactiveLines: (labelFields?.inactiveLines ?? []).join('\n'),
+  } : undefined;
 
   return (
     <div style={shell}>
@@ -390,6 +434,7 @@ export default function InstantGradeFlow({
           photoNote={instantGradePhotoNote(gradedScan)}
           omitAlternatives
           onScanAnother={onClose}
+          masterCapture={masterCapture}
         />
       ) : null}
       {!busy && step === 'result' && !gradedRecord ? (

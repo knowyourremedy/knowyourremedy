@@ -25,6 +25,7 @@ import {
 } from '@/lib/scan-preview/previewClient';
 import { packSizeLine, packsOnSearchTile } from '@/lib/scan-preview/searchTileCollapse';
 import { activesStartOpen, defaultOpenInactiveGroups, postScanInactiveBuckets, type InactiveGroupKind } from '@/lib/scan/productResult';
+import InstantGradeMasterPublish, { type InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 
 const BRAND_GREEN = '#2d4a3e';
 const BLUE_B = '#4a6781';
@@ -46,6 +47,7 @@ type Props = {
   onScanAnother?: () => void;
   photoNote?: string;
   omitAlternatives?: boolean;
+  masterCapture?: InstantGradeMasterCapture;
 };
 
 function riskDotColor(level: RiskLevel): string {
@@ -973,6 +975,7 @@ export default function PostScanProductScreen({
   onScanAnother,
   photoNote,
   omitAlternatives = false,
+  masterCapture,
 }: Props) {
   const [savedLocal, setSavedLocal] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -1205,6 +1208,16 @@ export default function PostScanProductScreen({
             {photoNote}
           </p>
         ) : null}
+        {record.recordStatus === 'provisional-pending-review' ? (
+          <p style={{
+            margin: 0,
+            fontSize: '0.75rem',
+            lineHeight: 1.45,
+            color: '#6b756f',
+          }}>
+            This grade is from these photos and is pending verification.
+          </p>
+        ) : null}
 
         {record.honestNote && (
           <HonestNote key={record.id} note={record.honestNote} />
@@ -1298,6 +1311,7 @@ export default function PostScanProductScreen({
             Scan another
           </button>
         </div>
+        {masterCapture ? <InstantGradeMasterPublish capture={masterCapture} /> : null}
       </div>
 
       {toast && (
