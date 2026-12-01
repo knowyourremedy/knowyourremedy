@@ -14,11 +14,15 @@ export type ContainerShape =
   | 'liquid'
   | 'liquid-pink'
   | 'liquid-amber'
+  | 'liquid-green'
+  | 'pellet-tube'
   | 'tub'
   | 'tube'
   | 'box'
   | 'jar'
   | 'bottle';
+
+export type CabinetContainerKind = ContainerShape;
 
 export type CabinetShelfItem =
   | { kind: 'product'; record: RatingRecord }
@@ -221,10 +225,17 @@ export function containerShape(input: ContainerShapeInput): ContainerShape {
   if (/\b(?:nasal sprays?|nasal mists?|saline mists?|saline sprays?|throat sprays?|sprays?|mists?)\b/.test(text)) {
     return 'spray';
   }
+  if (/\bvapo ?rub\b/.test(text)) return 'tube';
+  const topicalOrLiquid = /\b(?:creams?|ointments?|gels?|balms?|lotions?|pastes?|salves?|liquids?|syrups?|sprays?)\b/.test(text);
+  if (!topicalOrLiquid && /\b(?:pellets?|globules?)\b/.test(text)) return 'pellet-tube';
+  const gummy = /\b(?:gummies|gummy)\b/.test(text);
+  if (!gummy && /\b(?:chewables?|lozenges?|cough drops?|rapid melts?|meltaways?|orally disintegrating|\bodt\b|packets?|sachets?|strips?|effervescent)\b/.test(text)) {
+    return 'box';
+  }
   if (/\b(?:eye drops?|ear drops?|liquid drops?|drops?|tinctures?|droppers?|essential oils?)\b/.test(text)) {
     return 'dropper';
   }
-  if (/\b(?:capsules?|tablets?|caplets?|softgels?|gelcaps?|liquid gels?|chewables?|pills?|pellets?)\b/.test(text)) {
+  if (/\b(?:capsules?|tablets?|caplets?|softgels?|gelcaps?|liquid gels?|pills?)\b/.test(text)) {
     return 'bottle';
   }
   if (/\b(?:powders?|drink mix|collagen|electrolyte powders?)\b/.test(text)) return 'tub';
@@ -240,6 +251,12 @@ export function containerShape(input: ContainerShapeInput): ContainerShape {
     if (/\bpepto\b/.test(text) || /\bbismuth subsalicylate\b/.test(text)) return 'liquid-pink';
     if (/\bphillips\b/.test(text) || /\bmilk of magnesia\b/.test(text) || /\bmagnesium hydroxide\b/.test(text)) {
       return 'liquid';
+    }
+    if (/\bdayquil\b/.test(text) && !/\bnyquil\b/.test(text)) return 'liquid-amber';
+    const nightFlu = /\b(?:nighttime|nite)\b/.test(text) && /\b(?:cold|flu)\b/.test(text);
+    const vicksLiquid = /\bvicks\b/.test(text) && !/\b(?:sinex|vaporub|vapo rub)\b/.test(text);
+    if (/\bnyquil\b/.test(text) || nightFlu || vicksLiquid || /\bchlorophyll\b/.test(text) || /\bmint green\b/.test(text)) {
+      return 'liquid-green';
     }
     return 'liquid-amber';
   }
@@ -290,78 +307,99 @@ export function cabinetBrandFontSize(brand: string, narrow: boolean): string {
 }
 
 const DOSE_WORDS = new Set(['hcl', 'hydrochloride', 'mg', 'mcg', 'ml', 'oz', 'iu', 'ct', 'count', 'g']);
-const DIFFERENTIATOR_FILLER = /\b(?:extra strength|maximum strength|daily|dye[-\s]?free|fast[-\s]?acting)\b/gi;
+const CATEGORY_WORDS = /\b(?:allergy relief|pain relief|cold(?:\s+and|\s*&\s*)?\s*flu|digestive)\b/gi;
+const MODIFIER_PATTERNS = [
+  'extra strength',
+  'maximum strength',
+  'dye-free',
+  'dye free',
+  'sugar-free',
+  'sugar free',
+  'alcohol-free',
+  'alcohol free',
+  'non-drowsy',
+  'non drowsy',
+  'nighttime',
+  'night time',
+  'daytime',
+  'day time',
+  "children's",
+  'childrens',
+  'kids',
+  'severe',
+  'ultra',
+  'cherry',
+  'berry',
+  'mint',
+  'honey',
+  'pm',
+];
 
 export type ShelfLabelInput = { brand: string; productName: string; form?: string };
 export type ShelfLabel = { brand: string; subtitle: string | null };
 
-function shelfWords(productName: string, brand: string): string[] {
-  let text = cabinetProductTitle({ productName, brand });
-  text = text.replace(/\s*\([^)]*\)/g, ' ');
-  text = text.replace(/,?\s*\b\d[\d,]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|chewables?)\b/gi, ' ');
-  text = text.replace(DIFFERENTIATOR_FILLER, ' ');
-  text = text.replace(/\b\d+(?:\.\d+)?\b/g, ' ');
-  return text.split(/\s+/).map((word) => word.replace(/^['’.,]+|['’.,]+$/g, '')).filter((word) => {
-    const key = word.toLowerCase();
-    return Boolean(key) && !DOSE_WORDS.has(key);
-  });
-}
-
-function wordsSharedByAll(lists: string[][]): Set<string> {
-  if (lists.length < 2) return new Set();
-  const sets = lists.map((list) => new Set(list.map((word) => word.toLowerCase())));
-  const [first, ...rest] = sets;
-  const shared = new Set<string>();
-  for (const word of first) {
-    if (rest.every((set) => set.has(word))) shared.add(word);
-  }
-  return shared;
-}
-
-type ShelfDetail = {
-  words: string[];
-  strength: string;
+type ShelfProfile = {
+  core: string;
+  modifier: string;
   form: string;
   count: string;
 };
 
-function shelfDetail(item: ShelfLabelInput): ShelfDetail {
-  const strength = item.productName.match(/\b(\d+(?:\.\d+)?)\s*mg\b/i);
+function titleCaseWords(value: string): string {
+  return value.replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+}
+
+function shelfProfile(item: ShelfLabelInput): ShelfProfile {
+  let text = cabinetProductTitle({ productName: item.productName, brand: item.brand, form: item.form });
+  text = `${text} ${item.productName}`;
+  const found: string[] = [];
+  let rest = text;
+  for (const pattern of MODIFIER_PATTERNS) {
+    const flags = new RegExp(`\\b${pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+    if (flags.test(rest)) {
+      found.push(titleCaseWords(pattern.replace(/\s+/g, ' ')));
+      rest = rest.replace(new RegExp(`\\b${pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'ig'), ' ');
+    }
+  }
+  rest = rest.replace(CATEGORY_WORDS, ' ');
+  rest = rest.replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|ml|g|oz|iu)\b/gi, ' ');
+  rest = rest.replace(/,?\s*\b\d[\d,]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|chewables?)\b/gi, ' ');
+  const core = rest.split(/\s+/).map((word) => word.replace(/^['’.,]+|['’.,]+$/g, '')).find((word) => {
+    const key = word.toLowerCase();
+    return Boolean(key) && !DOSE_WORDS.has(key) && !/^\d+$/.test(key);
+  }) ?? '';
   const count = item.productName.match(/\b(\d[\d,]*)\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?)\b/i);
   return {
-    words: shelfWords(item.productName, item.brand),
-    strength: strength ? `${strength[1]} mg` : '',
+    core,
+    modifier: found[0] ?? '',
     form: cabinetLabelFooter(item.form, item.productName),
     count: count ? `${count[1].replace(/,/g, '')} ct` : '',
   };
 }
 
-function activeWord(words: string[], shared: Set<string>): string {
-  const left = words.filter((word) => !shared.has(word.toLowerCase()));
-  return left[0] ?? '';
-}
-
-function disambiguate(details: ShelfDetail[]): Array<string | null> {
-  const shared = wordsSharedByAll(details.map((detail) => detail.words));
-  let labels = details.map((detail) => activeWord(detail.words, shared));
-  for (const field of ['strength', 'form', 'count'] as const) {
-    const groups = new Map<string, number[]>();
-    labels.forEach((label, index) => {
-      const key = label.toLowerCase();
-      const list = groups.get(key) ?? [];
-      list.push(index);
-      groups.set(key, list);
-    });
-    for (const indexes of groups.values()) {
-      if (indexes.length < 2) continue;
-      const values = indexes.map((index) => details[index][field]);
-      if (new Set(values.filter(Boolean)).size < 2) continue;
-      for (const index of indexes) {
-        if (details[index][field]) labels[index] = details[index][field];
-      }
-    }
+function profileLabel(profile: ShelfProfile, pool: ShelfProfile[]): string {
+  const cores = new Set(pool.map((item) => item.core.toLowerCase()).filter(Boolean));
+  const sameCore = pool.filter((item) => item.core.toLowerCase() === profile.core.toLowerCase());
+  if (profile.core && cores.size > 1 && sameCore.length === 1) return profile.core;
+  const group = sameCore.length > 1 ? sameCore : pool;
+  const modifierVaries = new Set(group.map((item) => item.modifier.toLowerCase())).size > 1;
+  const formVaries = new Set(group.map((item) => item.form.toLowerCase())).size > 1;
+  const pieces: string[] = [];
+  if (modifierVaries && profile.modifier) pieces.push(profile.modifier);
+  if ((pieces.length === 0 || (modifierVaries && formVaries && !profile.modifier)) && formVaries && profile.form) {
+    pieces.push(profile.form);
   }
-  return labels.map((label) => label || null);
+  if (pieces.length === 0 && formVaries && profile.form) pieces.push(profile.form);
+  let label = pieces.join(' ');
+  const rendered = group.map((item) => {
+    const bits: string[] = [];
+    if (modifierVaries && item.modifier) bits.push(item.modifier);
+    if ((bits.length === 0) && formVaries && item.form) bits.push(item.form);
+    return bits.join(' ');
+  });
+  const collisions = rendered.filter((item) => item.toLowerCase() === label.toLowerCase()).length;
+  if ((collisions > 1 || !label) && profile.count) return profile.count;
+  return label || profile.core || profile.form || profile.count;
 }
 
 export function cabinetShelfLabels(items: readonly ShelfLabelInput[]): ShelfLabel[] {
@@ -371,7 +409,7 @@ export function cabinetShelfLabels(items: readonly ShelfLabelInput[]): ShelfLabe
     if (!key) continue;
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
-  const details = items.map((item) => shelfDetail(item));
+  const profiles = items.map((item) => shelfProfile(item));
   const subtitles = items.map(() => null as string | null);
   const groups = new Map<string, number[]>();
   keys.forEach((key, index) => {
@@ -381,15 +419,15 @@ export function cabinetShelfLabels(items: readonly ShelfLabelInput[]): ShelfLabe
     groups.set(key, list);
   });
   for (const indexes of groups.values()) {
-    const chosen = disambiguate(indexes.map((index) => details[index]));
-    indexes.forEach((index, chosenIndex) => {
-      subtitles[index] = chosen[chosenIndex];
+    const pool = indexes.map((index) => profiles[index]);
+    indexes.forEach((index) => {
+      subtitles[index] = profileLabel(profiles[index], pool);
     });
   }
   return items.map((item, index) => {
     const named = cabinetBrandLabel(item.brand);
     if (!named) {
-      const fallback = details[index].words.slice(0, 2).join(' ');
+      const fallback = profiles[index].core;
       return { brand: fallback || 'Saved', subtitle: null };
     }
     return { brand: named, subtitle: subtitles[index] };
@@ -404,11 +442,17 @@ function cabinetLabelFooter(form: string | undefined, productName: string): stri
   if (/\bsyrups?\b/.test(text)) return 'Syrup';
   if (/\bsoftgels?\b/.test(text)) return 'Softgels';
   if (/\bcaplets?\b/.test(text)) return 'Caplets';
+  if (/\bchewables?\b/.test(text)) return 'Chewables';
+  if (/\blozenges?\b/.test(text)) return 'Lozenges';
+  if (/\b(?:pellets?|globules?)\b/.test(text)) return 'Pellets';
   if (/\btablets?\b/.test(text)) return 'Tablets';
   if (/\bcapsules?\b/.test(text)) return 'Capsules';
   if (/\bdrops?\b/.test(text)) return 'Drops';
   if (/\bpowders?\b/.test(text)) return 'Powder';
+  if (/\bointments?\b/.test(text)) return 'Ointment';
+  if (/\bgels?\b/.test(text)) return 'Gel';
   if (/\bcreams?\b/.test(text)) return 'Cream';
+  if (/\bsprays?\b/.test(text)) return 'Spray';
   if (/\b(?:gummies|gummy)\b/.test(text)) return 'Gummies';
   if (/\bliquids?\b/.test(text) || /\bmilk of magnesia\b/.test(text)) return 'Liquid';
   const ounces = productName.match(/\b(\d+(?:\.\d+)?\s*(?:fl\.?\s*)?oz)\b/i);

@@ -314,8 +314,8 @@ export default function SearchScreen({
         type="search"
         value={query}
         onChange={(event) => onStateChange({ query: event.target.value, listScrollTop: 0 })}
-        placeholder="Product, brand, or barcode"
-        aria-label="Product, brand, or barcode"
+        placeholder="Brand, product, or barcode"
+        aria-label="Brand, product, or barcode"
         style={{
           display: 'block',
           width: '100%',

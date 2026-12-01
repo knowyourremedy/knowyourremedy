@@ -18,6 +18,8 @@ const SRC: Record<ContainerShape, string> = {
   'liquid-amber': '/cabinet/container-liquid-amber.webp',
   tube: '/cabinet/container-tube.webp',
   tub: '/cabinet/container-tub.webp',
+  'pellet-tube': '/cabinet/container-pellet-tube.webp',
+  'liquid-green': '/cabinet/container-liquid-green.webp',
 };
 
 const ZONE: Record<ContainerShape, CSSProperties> = {
@@ -26,15 +28,17 @@ const ZONE: Record<ContainerShape, CSSProperties> = {
   jar: { top: '30.23%', left: '19%', width: '62%', height: '55.27%' },
   box: { top: '6.64%', left: '14%', width: '72%', height: '86.73%' },
   spray: { top: '50.16%', left: '29%', width: '42%', height: '40.24%' },
-  liquid: { top: '29.19%', left: '20%', width: '60%', height: '59.26%' },
+  liquid: { top: '29%', left: '25%', width: '50%', height: '59%' },
   'liquid-pink': { top: '29.17%', left: '20%', width: '60%', height: '59.08%' },
   'liquid-amber': { top: '30.23%', left: '20%', width: '60%', height: '56.73%' },
   tube: { top: '12.05%', left: '32%', width: '36%', height: '65.45%' },
   tub: { top: '26.23%', left: '15%', width: '70%', height: '61.50%' },
+  'pellet-tube': { top: '28%', left: '26%', width: '48%', height: '36%' },
+  'liquid-green': { top: '29%', left: '25%', width: '50%', height: '59%' },
 };
 
-const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube']);
-const COLORED = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-amber', 'jar', 'dropper']);
+const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube', 'pellet-tube']);
+const COLORED = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-amber', 'liquid-green', 'jar', 'dropper']);
 
 export default function CabinetContainer({
   shape,
@@ -97,28 +101,42 @@ export default function CabinetContainer({
           ...ZONE[shape],
           overflow: 'hidden',
           display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
           pointerEvents: 'none',
         }}>
-          <span style={{
+          <span style={colored ? {
             width: '100%',
             height: '100%',
-            background: colored ? 'transparent' : ink,
-            borderRadius: 3,
-            overflow: 'hidden',
+            background: 'transparent',
             border: 'none',
             display: 'flex',
             flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
             position: 'relative',
+          } : {
+            display: 'inline-flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: 'fit-content',
+            maxWidth: '94%',
+            minWidth: '48%',
+            padding: tight ? '3px 6px' : '4px 8px',
+            borderRadius: 6,
+            background: ink,
+            boxShadow: '0 1px 2px rgba(0,0,0,0.18)',
+            position: 'relative',
+            overflow: 'hidden',
           }}>
             <span style={{
-              flex: 1,
-              minHeight: 0,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
               gap: 1,
-              padding: tight ? '1px 2px' : '2px 3px',
+              maxWidth: '100%',
             }}>
               <span style={{
                 color: '#ffffff',

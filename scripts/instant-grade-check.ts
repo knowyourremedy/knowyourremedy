@@ -397,7 +397,7 @@ const shapes: Array<[string, string]> = [
   ['nasal spray', 'spray'],
   ['gummy', 'jar'],
   ['powder', 'tub'],
-  ['chewable tablet', 'bottle'],
+  ['chewable tablet', 'box'],
   ['capsule', 'bottle'],
   ['tablet', 'bottle'],
   ['caplet', 'bottle'],
@@ -409,7 +409,7 @@ const shapes: Array<[string, string]> = [
   ["Phillips' Original Milk of Magnesia", 'liquid'],
   ["Phillips' Milk of Magnesia Caplets", 'bottle'],
   ['Pepto-Bismol Original Liquid', 'liquid-pink'],
-  ['Pepto-Bismol Chewables', 'bottle'],
+  ['Pepto-Bismol Chewables', 'box'],
   ['Pepto-Bismol Caplets', 'bottle'],
   ['Elderberry Syrup', 'liquid-amber'],
   ['Vitamin D3 Drops', 'dropper'],
@@ -490,6 +490,29 @@ const withinBrand = compareSearchCards(
   { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg', form: 'tablet' },
 );
 if (withinBrand <= 0) throw new Error('description sort');
+if (containerShape({ brand: 'Boiron', productName: 'Boiron Arnica Montana 30C Pellets', form: 'pellets' }) !== 'pellet-tube') {
+  throw new Error('boiron pellets');
+}
+if (containerShape({ brand: 'Vicks', productName: 'Vicks NyQuil Cold & Flu Nighttime Relief Liquid', form: 'liquid' }) !== 'liquid-green') {
+  throw new Error('nyquil liquid');
+}
+if (containerShape({ brand: 'Vicks', productName: 'Vicks DayQuil Cold & Flu Liquid', form: 'liquid' }) !== 'liquid-amber') {
+  throw new Error('dayquil liquid');
+}
+if (containerShape('Pepto-Bismol Chewables') !== 'box') throw new Error('pepto chewables box');
+const cetirizineTrio = cabinetShelfLabels([
+  { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg Dye-Free, 65 Softgels', form: 'softgel' },
+  { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg, 40 Softgels', form: 'softgel' },
+  { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg, 100 Tablets', form: 'tablet' },
+]);
+const trioText = cetirizineTrio.map((item) => item.subtitle).join(' | ');
+if (cetirizineTrio.some((item) => !item.subtitle || /\bct\b/i.test(item.subtitle))) {
+  throw new Error(`cetirizine trio used a count ${trioText}`);
+}
+if (new Set(cetirizineTrio.map((item) => item.subtitle)).size !== 3) throw new Error(`cetirizine trio ${trioText}`);
+if (!/dye-free/i.test(cetirizineTrio[0].subtitle ?? '')) throw new Error(`dye-free ${cetirizineTrio[0].subtitle}`);
+if (!/softgel/i.test(cetirizineTrio[1].subtitle ?? '')) throw new Error(`softgels ${cetirizineTrio[1].subtitle}`);
+if (!/tablet/i.test(cetirizineTrio[2].subtitle ?? '')) throw new Error(`tablets ${cetirizineTrio[2].subtitle}`);
 const colors: Array<[string, string]> = [
   ['365', '#00674b'],
   ['Whole Foods Market', '#00674b'],
