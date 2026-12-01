@@ -2868,6 +2868,13 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Core Scrofulara Blend row is 4 oz. The live bottle prints 2 fl oz.
   // Do not glue the 2 oz. Same wordmark. Per-id only.
   'energetix-b394-core-scrofulara-blend': brandMark('energetix-mark.png'),
+  // Vitamins night run 2026-12-01 6:45 AM PT batch 1.
+  // Phyto Rad row is 4 oz. The live bottle prints 2 fl oz.
+  // Do not glue the 2 oz. Same wordmark. Per-id only.
+  'energetix-b394-phyto-rad': brandMark('energetix-mark.png'),
+  // Spagyric Greens row is 4 oz. The live bottle prints 2 fl oz.
+  // Do not glue the 2 oz. Same wordmark. Per-id only.
+  'energetix-b394-spagyric-greens': brandMark('energetix-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -19943,6 +19950,38 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'energetix-b394-microactive-coq10-60-capsules': catalogShot('energetix-b394-microactive-coq10-60-capsules.jpg'),
   // Phyto B Complex. The bottle prints 60 capsules.
   'energetix-b394-phyto-b-complex-60-capsules': catalogShot('energetix-b394-phyto-b-complex-60-capsules.jpg'),
+  // Vitamins night run 2026-12-01 6:45 AM PT batch 1.
+  // Exact fronts. The 4 oz Phyto Rad and Spagyric Greens rows stay on the mark.
+  // Sibling sizes do not share a file.
+  // Phyto Cal-Mag Plus. The bottle prints 120 capsules.
+  'energetix-b394-phyto-cal-mag-plus-120-capsules': catalogShot('energetix-b394-phyto-cal-mag-plus-120-capsules.jpg'),
+  // Phyto EFA. The bottle prints 120 softgels.
+  'energetix-b394-phyto-efa': catalogShot('energetix-b394-phyto-efa.jpg'),
+  // Pure Body Clear. The bottle prints 180 capsules.
+  'energetix-b394-pure-body-clear-180-capsules': catalogShot('energetix-b394-pure-body-clear-180-capsules.jpg'),
+  // ReHydration. The dropper prints 2 fl oz. Not the 4 oz bottle.
+  'energetix-b394-rehydration-2-oz': catalogShot('energetix-b394-rehydration-2-oz.jpg'),
+  // ReHydration. The dropper prints 4 fl oz. Not the 2 oz bottle.
+  'energetix-b394-rehydration-4-oz': catalogShot('energetix-b394-rehydration-4-oz.jpg'),
+  // Seratran. The bottle prints 120 capsules.
+  'energetix-b394-seratran-120-capsules': catalogShot('energetix-b394-seratran-120-capsules.jpg'),
+  // SpectraMin. The dropper prints 2 fl oz. Not the 4 oz bottle.
+  'energetix-b394-spectramin-2-oz': catalogShot('energetix-b394-spectramin-2-oz.jpg'),
+  // SpectraMin. The dropper prints 4 fl oz. Not the 2 oz bottle.
+  'energetix-b394-spectramin-4-oz': catalogShot('energetix-b394-spectramin-4-oz.jpg'),
+  // XenoForce. The bottle prints 90 capsules.
+  'energetix-b394-xenoforce-90-capsules': catalogShot('energetix-b394-xenoforce-90-capsules.jpg'),
+  // Herb Pharm capsule fronts. Each bottle prints 60 vegetarian capsules.
+  // Not the flat label art. Not a sibling liquid.
+  'herb-pharm-lemon-balm-calm-capsules-elemon60': catalogShot('herb-pharm-lemon-balm-calm-capsules-elemon60.jpg'),
+  'herb-pharm-sleep-easier-capsules-efslpez60': catalogShot('herb-pharm-sleep-easier-capsules-efslpez60.jpg'),
+  'herb-pharm-valerian-capsules-eval60': catalogShot('herb-pharm-valerian-capsules-eval60.jpg'),
+  'herb-pharm-guayusa-capsules-eguay60': catalogShot('herb-pharm-guayusa-capsules-eguay60.jpg'),
+  'herb-pharm-pomegranate-capsules-epome60': catalogShot('herb-pharm-pomegranate-capsules-epome60.jpg'),
+  'herb-pharm-triphala-capsules-etrip60': catalogShot('herb-pharm-triphala-capsules-etrip60.jpg'),
+  'herb-pharm-milk-thistle-capsules-emilk60': catalogShot('herb-pharm-milk-thistle-capsules-emilk60.jpg'),
+  'herb-pharm-maca-capsules-emaca60': catalogShot('herb-pharm-maca-capsules-emaca60.jpg'),
+  'herb-pharm-kava-capsules-epkava60': catalogShot('herb-pharm-kava-capsules-epkava60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
