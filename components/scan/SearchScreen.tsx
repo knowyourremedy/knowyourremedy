@@ -19,6 +19,7 @@ import { collapseSearchTiles } from '@/lib/scan-preview/searchTileCollapse';
 import {
   FORM_BUCKETS,
   compareSearchResults,
+  orderBySearchRelevance,
   formBucket,
   formChipLabel,
   formMetaLabel,
@@ -247,22 +248,20 @@ export default function SearchScreen({
   }
 
   const visibleResults = useMemo(() => {
-    const rows = filteredResults && typeOnly
-      ? filteredResults.slice(0, TYPE_ONLY_VISIBLE_CAP)
-      : filteredResults;
-    if (!rows) return rows;
-    return [...rows].sort((a, b) => {
-      const left = selectedVerdicts.length > 0
-        ? a.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? a.record
-        : a.record;
-      const right = selectedVerdicts.length > 0
-        ? b.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? b.record
-        : b.record;
-      return compareSearchResults(left, right, normalized);
+    if (!filteredResults) return filteredResults;
+    const faces = filteredResults.map((tile) => {
+      const packs = selectedVerdicts.length > 0
+        ? tile.packs.filter((pack) => selectedVerdicts.includes(pack.verdict))
+        : tile.packs;
+      const pool = packs.length > 0 ? packs : [tile.record];
+      const best = [...pool].sort((a, b) => compareSearchResults(a, b, normalized))[0];
+      return { id: tile.record.id, brand: best.brand, productName: best.productName, form: best.form, tile };
     });
+    const ordered = orderBySearchRelevance(faces, normalized).map((face) => face.tile);
+    return typeOnly ? ordered.slice(0, TYPE_ONLY_VISIBLE_CAP) : ordered;
   }, [filteredResults, normalized, selectedVerdicts, typeOnly]);
   const showNarrowCue = Boolean(
-    typeOnly && results && results.length > TYPE_ONLY_VISIBLE_CAP,
+    typeOnly && filteredResults && filteredResults.length > TYPE_ONLY_VISIBLE_CAP,
   );
 
   const missEmpty = Boolean(

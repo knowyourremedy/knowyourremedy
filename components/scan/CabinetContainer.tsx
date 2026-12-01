@@ -24,28 +24,30 @@ const SRC: Record<ContainerShape, string> = {
 };
 
 const ZONE: Record<ContainerShape, CSSProperties> = {
-  bottle: { top: '30.25%', left: '16%', width: '68%', height: '56.90%' },
-  dropper: { top: '46.47%', left: '31%', width: '38%', height: '41.56%' },
-  jar: { top: '30.23%', left: '19%', width: '62%', height: '55.27%' },
-  box: { top: '6.64%', left: '14%', width: '72%', height: '86.73%' },
-  spray: { top: '50.16%', left: '29%', width: '42%', height: '40.24%' },
-  liquid: { top: '29%', left: '25%', width: '50%', height: '59%' },
-  'liquid-pink': { top: '29.17%', left: '20%', width: '60%', height: '59.08%' },
-  'liquid-amber': { top: '30.23%', left: '20%', width: '60%', height: '56.73%' },
-  tube: { top: '12.05%', left: '32%', width: '36%', height: '65.45%' },
-  tub: { top: '26.23%', left: '14%', width: '72%', height: '61.50%' },
-  'pellet-tube': { top: '28%', left: '26%', width: '48%', height: '36%' },
-  'liquid-green': { top: '29%', left: '25%', width: '50%', height: '59%' },
-  blister: { top: '34%', left: '22%', width: '56%', height: '24%' },
+  bottle: { top: '36%', left: '22%', width: '56%', height: '24%' },
+  dropper: { top: '48%', left: '34%', width: '32%', height: '28%' },
+  jar: { top: '32%', left: '24%', width: '52%', height: '36%' },
+  box: { top: '18%', left: '18%', width: '64%', height: '28%' },
+  spray: { top: '52%', left: '34%', width: '32%', height: '26%' },
+  liquid: { top: '34%', left: '24%', width: '46%', height: '40%' },
+  'liquid-pink': { top: '34%', left: '24%', width: '52%', height: '40%' },
+  'liquid-amber': { top: '36%', left: '24%', width: '52%', height: '36%' },
+  tube: { top: '24%', left: '36%', width: '28%', height: '42%' },
+  tub: { top: '34%', left: '16%', width: '68%', height: '26%' },
+  'pellet-tube': { top: '23%', left: '39.5%', width: '21%', height: '50%' },
+  'liquid-green': { top: '34%', left: '22%', width: '48%', height: '40%' },
+  blister: { top: '36%', left: '28%', width: '44%', height: '22%' },
 };
 
 const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube', 'pellet-tube']);
 const WIDE = new Set<ContainerShape>(['bottle', 'tub', 'blister']);
-const CYLINDER = new Set<ContainerShape>(['bottle', 'spray', 'tube', 'tub', 'pellet-tube']);
+const CYLINDER = new Set<ContainerShape>(['bottle', 'spray', 'tube', 'tub']);
 const FLAT = new Set<ContainerShape>(['blister', 'box']);
 const COLORED = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-amber', 'liquid-green', 'jar', 'dropper']);
-const CYLINDER_LIGHT = 'linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.08) 12%, rgba(255,255,255,0.16) 34%, rgba(255,255,255,0.04) 55%, rgba(0,0,0,0.06) 82%, rgba(0,0,0,0.26) 100%)';
+const CYLINDER_LIGHT = 'linear-gradient(90deg, rgba(0,0,0,0.46) 0%, rgba(0,0,0,0.18) 7%, rgba(255,255,255,0.22) 32%, rgba(255,255,255,0.05) 44%, rgba(0,0,0,0.10) 74%, rgba(0,0,0,0.42) 100%)';
 const FLAT_LIGHT = 'linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(0,0,0,0.06) 100%)';
+const EDGE_FADE = 'linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%)';
+const PELLET_INK = '#1A4E8A';
 
 export default function CabinetContainer({
   shape,
@@ -73,7 +75,15 @@ export default function CabinetContainer({
   const brandSize = cabinetBrandFontSize(brandLine, tight && !wide);
   const subtitleSize = tight ? '6.5px' : '7px';
   const printedInk = colored ? 'rgba(255,255,255,0.94)' : 'rgba(255,255,255,0.95)';
-  const printedShadow = colored ? '0 1px 2px rgba(0,0,0,0.32)' : '0 1px 1px rgba(0,0,0,0.24)';
+  const printedShadow = colored
+    ? '0 1px 0 rgba(255,255,255,0.35), 0 1px 2px rgba(0,0,0,0.35)'
+    : '0 1px 1px rgba(0,0,0,0.24)';
+  const pelletRemedy = brandLine.trim();
+  const pelletSize = pelletRemedy.replace(/\s+/g, '').length <= 7
+    ? '11px'
+    : pelletRemedy.replace(/\s+/g, '').length <= 10
+      ? '9px'
+      : '7.5px';
   const band: CSSProperties = colored ? {
     width: '100%',
     height: '100%',
@@ -94,14 +104,16 @@ export default function CabinetContainer({
     maxWidth: wide ? '100%' : '94%',
     minWidth: wide ? undefined : '48%',
     padding: wide ? '4px 5px' : tight ? '3px 6px' : '4px 8px',
-    borderRadius: cylinder ? 3 : flat ? 4 : 6,
+    borderRadius: cylinder ? (wide ? 10 : 8) : flat ? 4 : 6,
     backgroundColor: ink,
     backgroundImage: cylinder ? CYLINDER_LIGHT : flat ? FLAT_LIGHT : 'none',
     boxShadow: cylinder
-      ? 'inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.22), 0 1px 2px rgba(0,0,0,0.14)'
+      ? 'inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 1px rgba(0,0,0,0.28), 0 1px 2px rgba(0,0,0,0.12)'
       : flat
         ? 'inset 0 1px 0 rgba(255,255,255,0.2), 0 1px 2px rgba(0,0,0,0.18)'
         : '0 1px 2px rgba(0,0,0,0.18)',
+    WebkitMaskImage: cylinder ? EDGE_FADE : undefined,
+    maskImage: cylinder ? EDGE_FADE : undefined,
     position: 'relative',
     overflow: 'hidden',
   };
@@ -146,10 +158,53 @@ export default function CabinetContainer({
           ...ZONE[shape],
           overflow: 'hidden',
           display: 'flex',
-          alignItems: 'center',
+          alignItems: shape === 'pellet-tube' ? 'stretch' : 'center',
           justifyContent: 'center',
           pointerEvents: 'none',
+          background: 'transparent',
         }}>
+          {shape === 'pellet-tube' ? (
+            <span style={{
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'flex-start',
+              background: 'transparent',
+              gap: 2,
+            }}>
+              <span style={{
+                color: PELLET_INK,
+                fontSize: '5.5px',
+                fontWeight: 700,
+                letterSpacing: '0.04em',
+                lineHeight: 1,
+                textAlign: 'center',
+                textTransform: 'uppercase',
+                whiteSpace: 'nowrap',
+                maxWidth: '100%',
+              }}>
+                {eyebrow || brand}
+              </span>
+              {pelletRemedy.toLowerCase() !== (eyebrow || brand).trim().toLowerCase() ? (
+                <span style={{
+                  color: PELLET_INK,
+                  fontSize: pelletSize,
+                  fontWeight: 700,
+                  letterSpacing: '0.06em',
+                  lineHeight: 1,
+                  textAlign: 'center',
+                  writingMode: 'vertical-rl',
+                  textOrientation: 'mixed',
+                  maxHeight: '100%',
+                  whiteSpace: 'nowrap',
+                }}>
+                  {pelletRemedy}
+                </span>
+              ) : null}
+            </span>
+          ) : (
           <span style={band}>
             <span style={{
               display: 'flex',
@@ -158,6 +213,8 @@ export default function CabinetContainer({
               justifyContent: 'center',
               gap: 1,
               maxWidth: '100%',
+              WebkitMaskImage: colored ? EDGE_FADE : undefined,
+              maskImage: colored ? EDGE_FADE : undefined,
             }}>
               {eyebrow ? (
                 <span style={{
@@ -211,6 +268,7 @@ export default function CabinetContainer({
               ) : null}
             </span>
           </span>
+          )}
         </span>
       </span>
       <span aria-hidden="true" style={{
