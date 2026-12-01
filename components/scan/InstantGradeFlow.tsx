@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from 'react';
 import {
   VERDICT_COLORS,
   VERDICT_LABELS,
@@ -10,7 +10,17 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { confidentCatalogMatch } from '@/lib/scan/catalogMatch';
+import {
+  REAR_CAMERA_VIDEO,
+  applyTorch,
+  focusAt,
+  normalizedVideoPoint,
+  prepareCameraTrack,
+  torchSupported,
+} from '@/lib/scan/cameraControls';
+import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence, type ConfirmCandidate } from '@/lib/scan/instantGrade';
+import { instantGradeTitle, type LabelTitleInput } from '@/lib/scan/labelTitle';
 import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
 import {
   getSavedScansServerSnapshot,
@@ -56,9 +66,7 @@ function dataUrlToFile(dataUrl: string, name: string): File {
   return new File([bytes], name, { type });
 }
 
-async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIdentity & {
-  brand: string;
-  form: string;
+async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIdentity & LabelTitleInput & {
   inactiveLines: string[];
   unclear: string[];
 } | null> {
@@ -77,6 +85,7 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
       actives?: string[];
       brand?: string;
       form?: string;
+      count?: string;
     } | null;
   };
   if (!payload.ok || !payload.read) return null;
@@ -87,36 +96,10 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
     form: typeof read.form === 'string' ? read.form : '',
     category: typeof read.category === 'string' ? read.category : '',
     actives: Array.isArray(read.actives) ? read.actives.filter((line) => typeof line === 'string') : [],
+    count: typeof read.count === 'string' ? read.count : '',
     inactiveLines: Array.isArray(read.inactiveLines) ? read.inactiveLines.filter((line) => typeof line === 'string') : [],
     unclear: Array.isArray(read.unclear) ? read.unclear.filter((line) => typeof line === 'string') : [],
   };
-}
-
-async function preferContinuousFocus(stream: MediaStream) {
-  const track = stream.getVideoTracks()[0];
-  if (!track) return;
-  const focus = { focusMode: 'continuous' } as MediaTrackConstraintSet;
-  try {
-    await track.applyConstraints({ advanced: [focus] });
-  } catch (err) {
-    console.error('continuous focus was not applied', err instanceof Error ? err.message : 'unknown');
-  }
-}
-
-function torchIsSupported(track: MediaStreamTrack): boolean {
-  const caps = track.getCapabilities?.() as (MediaTrackCapabilities & { torch?: boolean }) | undefined;
-  return caps?.torch === true;
-}
-
-async function applyTorch(track: MediaStreamTrack, on: boolean): Promise<boolean> {
-  const torch = { torch: on } as MediaTrackConstraintSet;
-  try {
-    await track.applyConstraints({ advanced: [torch] });
-    return true;
-  } catch (err) {
-    console.error('torch was not applied', err instanceof Error ? err.message : 'unknown');
-    return false;
-  }
 }
 
 async function savePrivateInbox(photos: Photos, upc: string, verdict: Verdict | null, lines: string[] | null, headers: HeadersInit) {
@@ -157,6 +140,8 @@ export default function InstantGradeFlow({
   const [sourceLines, setSourceLines] = useState<string[]>([]);
   const [sourceUnclear, setSourceUnclear] = useState<string[]>([]);
   const [scannedAt, setScannedAt] = useState('');
+  const [labelTitle, setLabelTitle] = useState('');
+  const [frontThumb, setFrontThumb] = useState('');
   const [identity, setIdentity] = useState<LabelIdentity | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -170,32 +155,37 @@ export default function InstantGradeFlow({
     let blockedLines: string[] = [];
     let lines: string[] | null = null;
     let readIdentity: LabelIdentity | null = null;
+    let title = '';
     const headers = await authHeader().catch(() => null);
+    const thumb = await compressFrontThumbnail(next.front).catch(() => next.front);
     try {
       if (headers) {
         const read = await readLabel(next, headers);
         if (read) {
           const match = confidentCatalogMatch(catalog, {
-            brand: read.brand,
-            productName: read.productName,
-            form: read.form,
-            actives: read.actives,
+            brand: read.brand ?? '',
+            productName: read.productName ?? '',
+            form: read.form ?? '',
+            actives: read.actives ?? [],
           });
           if (match) {
+            title = instantGradeTitle(read);
             rememberPreviouslyScanned({
               id: `${upc}-${Date.now()}`,
               upc,
               at: new Date().toISOString(),
               verdict: match.verdict,
-              front: next.front,
+              front: thumb,
               ingredients: next.ingredients,
               facts: next.facts,
+              ...(title ? { title } : {}),
             });
             setBusy(false);
             onCatalogMatch(match.id);
             return;
           }
           lines = read.inactiveLines;
+          title = instantGradeTitle(read);
           readIdentity = { productName: read.productName, category: read.category, actives: read.actives };
           const result = instantGradeFromLines(read.inactiveLines, read.unclear);
           if (result.graded && result.verdict) graded = result.verdict;
@@ -227,9 +217,10 @@ export default function InstantGradeFlow({
       upc,
       at,
       verdict: graded,
-      front: next.front,
+      front: thumb,
       ingredients: next.ingredients,
       facts: next.facts,
+      ...(title ? { title } : {}),
       ...(graded ? {} : {
         blocked: blockedLines,
         ...(readIdentity ? { identity: readIdentity } : {}),
@@ -243,6 +234,8 @@ export default function InstantGradeFlow({
       }
     }
     setSavedId(id);
+    setLabelTitle(title);
+    setFrontThumb(thumb);
     setIdentity(readIdentity);
     setBlocked(graded ? [] : blockedLines);
     setVerdict(graded);
@@ -266,9 +259,10 @@ export default function InstantGradeFlow({
           upc,
           at: scannedAt || new Date().toISOString(),
           verdict: result.verdict,
-          front: photos.front,
+          front: frontThumb || photos.front,
           ingredients: photos.ingredients,
           facts: photos.facts,
+          ...(labelTitle ? { title: labelTitle } : {}),
         });
       }
       return;
@@ -342,6 +336,7 @@ export default function InstantGradeFlow({
           confirmCandidate={confirmCandidate}
           onConfirm={acceptConfirm}
           onDeclineConfirm={declineConfirm}
+          title={labelTitle}
           identity={identity}
           photos={photos}
           catalog={catalog}
@@ -429,6 +424,7 @@ export function InstantGradeResult({
   confirmCandidate = null,
   onConfirm,
   onDeclineConfirm,
+  title = '',
   identity,
   photos,
   catalog,
@@ -448,6 +444,7 @@ export function InstantGradeResult({
   confirmCandidate?: ConfirmCandidate | null;
   onConfirm?: () => void;
   onDeclineConfirm?: () => void;
+  title?: string;
   identity: LabelIdentity | null;
   photos: Photos | null;
   catalog: RatingRecord[];
@@ -464,6 +461,8 @@ export function InstantGradeResult({
       <style>{GRADE_BUTTON_CSS}</style>
       <button type="button" onClick={onBack} style={textButton}>Back</button>
       <div style={resultCard}>
+        {photos?.front ? <img src={photos.front} alt="" style={frontPhoto} /> : null}
+        {title ? <h2 style={productTitle}>{title}</h2> : null}
         <p style={upcLine}>{upc}</p>
         {confirmCandidate ? (
           <div style={confirmBlock}>
@@ -493,7 +492,6 @@ export function InstantGradeResult({
             <StarIcon filled={saved} />
           </button>
         ) : null}
-        {!confirmCandidate && showPhotos && photos?.front ? <PhotoFrame src={photos.front} label="Front" /> : null}
         {!confirmCandidate && showPhotos && photos?.ingredients ? <PhotoFrame src={photos.ingredients} label="Other ingredients" /> : null}
         {!confirmCandidate && showPhotos && photos?.facts ? <PhotoFrame src={photos.facts} label="Supplement Facts" /> : null}
         {!confirmCandidate && similar.length > 0 ? (
@@ -553,6 +551,7 @@ function CaptureStep({
   const trackRef = useRef<MediaStreamTrack | null>(null);
   const [ready, setReady] = useState(false);
   const [torchAvailable, setTorchAvailable] = useState(false);
+  const [focusRing, setFocusRing] = useState<{ x: number; y: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -561,20 +560,23 @@ function CaptureStep({
     let stream: MediaStream | null = null;
     let cancelled = false;
     navigator.mediaDevices.getUserMedia({
-      video: { facingMode: { ideal: 'environment' } },
+      video: REAR_CAMERA_VIDEO,
       audio: false,
     }).then((next) => {
       if (cancelled) {
-        next.getTracks().forEach((track) => track.stop());
+        next.getTracks().forEach((track) => {
+          void applyTorch(track, false);
+          track.stop();
+        });
         return;
       }
       stream = next;
       video.srcObject = next;
       const track = next.getVideoTracks()[0] ?? null;
       trackRef.current = track;
-      const supported = track ? torchIsSupported(track) : false;
+      const supported = track ? torchSupported(track) : false;
       setTorchAvailable(supported);
-      void preferContinuousFocus(next);
+      if (track) void prepareCameraTrack(track);
       if (supported && torchOn && track) {
         void applyTorch(track, true).then((ok) => {
           if (cancelled || ok) return;
@@ -590,8 +592,10 @@ function CaptureStep({
     });
     return () => {
       cancelled = true;
+      const track = trackRef.current;
       trackRef.current = null;
-      stream?.getTracks().forEach((track) => track.stop());
+      if (track) void applyTorch(track, false);
+      stream?.getTracks().forEach((item) => item.stop());
     };
     // The stream is opened once per photo step. torchOn is the session choice at open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -609,6 +613,18 @@ function CaptureStep({
       }
       onTorchChange(next);
     });
+  }
+
+  function focusVideo(event: MouseEvent<HTMLVideoElement>) {
+    const video = videoRef.current;
+    const track = trackRef.current;
+    if (!video || !track) return;
+    const point = normalizedVideoPoint(video, event.clientX, event.clientY);
+    if (!point) return;
+    const rect = video.getBoundingClientRect();
+    setFocusRing({ x: event.clientX - rect.left, y: event.clientY - rect.top });
+    window.setTimeout(() => setFocusRing(null), 700);
+    void focusAt(track, point.x, point.y);
   }
 
   function takePhoto() {
@@ -648,6 +664,7 @@ function CaptureStep({
           playsInline
           autoPlay
           onLoadedData={() => setReady(true)}
+          onClick={focusVideo}
           style={videoStyle}
         />
         {ready ? null : (
@@ -660,9 +677,10 @@ function CaptureStep({
             onClick={toggleTorch}
             style={{ ...flashButton, ...(torchOn ? flashButtonOn : null) }}
           >
-            Flash
+            Flashlight
           </button>
         ) : null}
+        {focusRing ? <span style={{ ...focusRingStyle, left: focusRing.x, top: focusRing.y }} /> : null}
         <button type="button" disabled={!ready} onClick={takePhoto} style={shutter}>
           {PHOTO_PROMPT}
         </button>
@@ -864,6 +882,19 @@ const flashButtonOn: CSSProperties = {
   color: GREEN,
 };
 
+const focusRingStyle: CSSProperties = {
+  position: 'absolute',
+  width: 64,
+  height: 64,
+  marginLeft: -32,
+  marginTop: -32,
+  border: '2px solid #fff',
+  borderRadius: '50%',
+  boxShadow: '0 0 0 1px rgba(0,0,0,0.35)',
+  pointerEvents: 'none',
+  zIndex: 2,
+};
+
 const shutter: CSSProperties = {
   position: 'absolute',
   left: '50%',
@@ -1016,8 +1047,25 @@ const blockedList: CSSProperties = {
   lineHeight: 1.45,
 };
 
+const frontPhoto: CSSProperties = {
+  display: 'block',
+  width: '100%',
+  maxHeight: 220,
+  objectFit: 'contain',
+  borderRadius: 12,
+  background: '#f4f0e8',
+};
+
+const productTitle: CSSProperties = {
+  margin: '0.75rem 0 0',
+  color: '#1a2e27',
+  fontSize: '1.15rem',
+  fontWeight: 700,
+  lineHeight: 1.3,
+};
+
 const upcLine: CSSProperties = {
-  margin: '0.45rem 0 0',
+  margin: '0.35rem 0 0',
   color: '#5a635e',
   fontSize: '0.84rem',
 };

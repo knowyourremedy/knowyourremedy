@@ -92,6 +92,7 @@ export default function HistoryScreen({
       <div style={{ background: CANVAS, minHeight: '100%', display: 'flex', flexDirection: 'column' }}>
         <InstantGradeResult
           upc={openScan.upc}
+          title={openScan.title}
           verdict={null}
           blocked={openScan.blocked ?? []}
           identity={openScan.identity ?? null}
@@ -197,6 +198,9 @@ export function ScannedCard({
         <img src={item.front} alt="" style={{ width: 54, height: 54, objectFit: 'cover', borderRadius: 8, background: '#111' }} />
       ) : null}
       <div style={{ minWidth: 0, flex: 1 }}>
+        {item.title ? (
+          <div style={{ fontWeight: 700, color: '#1a2e27', lineHeight: 1.3 }}>{item.title}</div>
+        ) : null}
         <div style={{ fontSize: '0.82rem', color: '#5a635e' }}>{item.upc}</div>
         {item.verdict ? (
           <div style={{

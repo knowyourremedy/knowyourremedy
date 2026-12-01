@@ -21842,6 +21842,7 @@ export type PreviouslyScannedItem = {
   facts: string | null;
   blocked?: string[];
   identity?: LabelIdentity;
+  title?: string;
 };
 
 type ScannedListener = () => void;
@@ -21889,6 +21890,7 @@ function readScannedItem(value: unknown): PreviouslyScannedItem | null {
   const identity = readIdentity(item.identity);
   if (blocked) next.blocked = blocked;
   if (identity) next.identity = identity;
+  if (typeof item.title === 'string' && item.title.trim()) next.title = item.title.trim();
   return next;
 }
 
@@ -21933,9 +21935,15 @@ export function rememberPreviouslyScanned(item: PreviouslyScannedItem): Previous
   const next = [item, ...loadPreviouslyScanned().filter((existing) => existing.id !== item.id)]
     .slice(0, PREVIOUSLY_SCANNED_CAP);
   if (typeof window === 'undefined') return next;
-  const attempts = [next, next.map((entry, index) => (
-    index === 0 ? entry : { ...entry, front: '', ingredients: '', facts: null }
-  ))];
+  const clearPhotos = (entry: PreviouslyScannedItem): PreviouslyScannedItem => (
+    { ...entry, front: '', ingredients: '', facts: null }
+  );
+  const attempts = [
+    next,
+    next.map((entry, index) => (index === 0 ? entry : clearPhotos(entry))),
+    next.map((entry, index) => (index === 0 ? { ...entry, ingredients: '', facts: null } : clearPhotos(entry))),
+    next.map(clearPhotos),
+  ];
   for (const attempt of attempts) {
     try {
       window.localStorage.setItem(PREVIOUSLY_SCANNED_KEY, JSON.stringify(attempt));
