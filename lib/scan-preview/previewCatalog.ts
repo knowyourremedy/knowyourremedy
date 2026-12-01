@@ -16814,14 +16814,14 @@ function previewCatalogChecks33() {
       ['benadryl-b157-dyed-8oz', 'benadryl-b157-dyed-8oz.jpg'],
       ['benadryl-b157-ultratabs-12', 'benadryl-b157-ultratabs-12.jpg'],
       ['benadryl-b158-chewables-20', 'benadryl-b158-chewables-20.jpg'],
-      ['alavert-b159-citrus-20', 'alavert-b159-citrus-20.jpg'],
-      ['alavert-b159-mint-60', 'alavert-b159-mint-60.jpg'],
       ['alavert-b160-citrus-60', 'alavert-b160-citrus-60.jpg'],
-      ['alavert-b160-d12-12', 'alavert-b160-d12-12.jpg'],
     ];
     for (const [id, file] of allergyOwn) {
       assertExactCarton(id, 'Benadryl', file);
     }
+    assertBrandMark('alavert-b159-citrus-20', 'Alavert', 'alavert-mark.png');
+    assertBrandMark('alavert-b159-mint-60', 'Alavert', 'alavert-mark.png');
+    assertBrandMark('alavert-b160-d12-12', 'Alavert', 'alavert-mark.png');
   }
 
   assertBrandMark(

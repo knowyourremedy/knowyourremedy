@@ -2899,6 +2899,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b403-vitamin-c-1000-mg-5052': brandMark('sundown-mark.png'),
   // Co Q-10 200 mg, 40 softgels. No matching front.
   'sundown-b403-co-q-10-200-mg': brandMark('sundown-mark.png'),
+  // Allergies photo audit. DailyMed dielines, and the only alavert.com
+  // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
+  // have no upright front that matches the count. Official wordmark.
+  'alavert-b159-citrus-20': brandMark('alavert-mark.png'),
+  'alavert-b159-mint-60': brandMark('alavert-mark.png'),
+  'alavert-b160-d12-12': brandMark('alavert-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -12207,14 +12213,9 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'benadryl-b157-ultratabs-12': catalogShot('benadryl-b157-ultratabs-12.jpg'),
   // Children's chewables, grape, 20 tablets. Barcode 300450553201. Not the uncounted chew.
   'benadryl-b158-chewables-20': catalogShot('benadryl-b158-chewables-20.jpg'),
-  // Alavert Citrus Burst, 20 tablets. Barcode 850024429086. Not the 60.
-  'alavert-b159-citrus-20': catalogShot('alavert-b159-citrus-20.jpg'),
-  // Alavert Fresh Mint, 60 tablets. Barcode 850024429079. Not citrus.
-  'alavert-b159-mint-60': catalogShot('alavert-b159-mint-60.jpg'),
   // Alavert Citrus Burst, 60 tablets. Barcode 850024429062. Not the 20.
+  // Citrus 20, Fresh Mint 60, and D-12 12 are the Alavert wordmark.
   'alavert-b160-citrus-60': catalogShot('alavert-b160-citrus-60.jpg'),
-  // Alavert D-12, 12 tablets. NDC 80070-100-12. Not the 24-count.
-  'alavert-b160-d12-12': catalogShot('alavert-b160-d12-12.jpg'),
   // Vitamins night run 2026-10-08 1:45 AM PT batch 1.
   // nutricost.com pack fronts. Per-id only. Barcode pins the variant.
   // Vitamin B12 5,000 mcg, 120 capsules. Barcode 810014678504.
@@ -21233,6 +21234,10 @@ const PREVIEW_NO_FORMULA_IMAGE = new Set([
   'phillips-b260-colon-health-30',
   'phillips-b262-colon-health-45',
   'phillips-b262-colon-health-60',
+  // Allergies photo audit. Do not inherit the Citrus Burst 60 carton.
+  'alavert-b159-citrus-20',
+  'alavert-b159-mint-60',
+  'alavert-b160-d12-12',
 ]);
 
 // A Supplement Facts panel, label crop, or other in-between file is not a product photo.
