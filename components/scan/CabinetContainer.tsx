@@ -2,8 +2,9 @@
 
 import type { CSSProperties } from 'react';
 import {
-  cabinetBrandLabel,
-  cabinetLabelParts,
+  cabinetBrandFontSize,
+  cabinetTitleFontSize,
+  getBrandLabelColor,
   type ContainerShape,
 } from '@/lib/scan/cabinetShelves';
 
@@ -21,16 +22,16 @@ const SRC: Record<ContainerShape, string> = {
 };
 
 const ZONE: Record<ContainerShape, CSSProperties> = {
-  bottle: { top: '30.25%', left: '24.75%', width: '50.18%', height: '56.90%' },
-  dropper: { top: '46.47%', left: '36.14%', width: '27.41%', height: '41.56%' },
-  jar: { top: '30.23%', left: '22.73%', width: '54.22%', height: '55.27%' },
-  box: { top: '6.64%', left: '16.41%', width: '66.55%', height: '86.73%' },
-  spray: { top: '50.16%', left: '35.74%', width: '27.90%', height: '40.24%' },
-  liquid: { top: '29.19%', left: '25.47%', width: '48.75%', height: '59.26%' },
-  'liquid-pink': { top: '29.17%', left: '25.97%', width: '47.75%', height: '59.08%' },
-  'liquid-amber': { top: '30.23%', left: '24.71%', width: '49.95%', height: '56.73%' },
-  tube: { top: '12.05%', left: '37.81%', width: '23.75%', height: '65.45%' },
-  tub: { top: '26.23%', left: '17.22%', width: '65.25%', height: '61.50%' },
+  bottle: { top: '30.25%', left: '20%', width: '60%', height: '56.90%' },
+  dropper: { top: '46.47%', left: '31%', width: '38%', height: '41.56%' },
+  jar: { top: '30.23%', left: '19%', width: '62%', height: '55.27%' },
+  box: { top: '6.64%', left: '14%', width: '72%', height: '86.73%' },
+  spray: { top: '50.16%', left: '29%', width: '42%', height: '40.24%' },
+  liquid: { top: '29.19%', left: '20%', width: '60%', height: '59.26%' },
+  'liquid-pink': { top: '29.17%', left: '20%', width: '60%', height: '59.08%' },
+  'liquid-amber': { top: '30.23%', left: '20%', width: '60%', height: '56.73%' },
+  tube: { top: '12.05%', left: '32%', width: '36%', height: '65.45%' },
+  tub: { top: '26.23%', left: '15%', width: '70%', height: '61.50%' },
 };
 
 const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube']);
@@ -38,25 +39,23 @@ const CURVED = new Set<ContainerShape>(['bottle', 'dropper', 'spray', 'liquid', 
 
 export default function CabinetContainer({
   shape,
-  band,
   brand,
-  productName,
-  form,
+  brandLine,
+  subtitle,
   onOpen,
   label,
 }: {
   shape: ContainerShape;
-  band: string;
   brand: string;
-  productName: string;
-  form?: string;
+  brandLine: string;
+  subtitle?: string | null;
   onOpen: () => void;
   label: string;
 }) {
-  const parts = cabinetLabelParts({ productName, brand, form });
-  const bandText = (cabinetBrandLabel(brand) || parts.title.split(' ')[0] || 'Saved').toUpperCase();
   const tight = NARROW.has(shape);
-  const showFooter = Boolean(parts.footer) && !tight;
+  const ink = getBrandLabelColor(brand || brandLine);
+  const brandSize = cabinetBrandFontSize(brandLine, tight);
+  const subtitleSize = subtitle ? cabinetTitleFontSize(subtitle, tight) : brandSize;
   return (
     <button
       type="button"
@@ -112,66 +111,54 @@ export default function CabinetContainer({
             flexDirection: 'column',
             position: 'relative',
           }}>
-            <span style={{ height: tight ? 2 : 3, background: band, flexShrink: 0 }} />
-            <span style={{
-              color: '#1a2e27',
-              fontSize: tight ? '6.5px' : '8px',
-              fontWeight: 800,
-              letterSpacing: '0.04em',
-              lineHeight: 1.15,
-              textAlign: 'center',
-              textTransform: 'uppercase',
-              padding: tight ? '1px 2px 0' : '2px 3px 0',
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              wordBreak: 'normal',
-            }}>
-              {bandText}
-            </span>
+            <span style={{ height: tight ? 2 : 3, background: ink, flexShrink: 0 }} />
             <span style={{
               flex: 1,
               minHeight: 0,
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
+              gap: 1,
               padding: tight ? '1px 2px' : '2px 3px',
             }}>
               <span style={{
-                color: '#1a2e27',
-                fontSize: tight ? '7.5px' : '9.5px',
+                color: ink,
+                fontSize: brandSize,
                 fontWeight: 700,
+                letterSpacing: '0.02em',
                 lineHeight: 1.15,
                 textAlign: 'center',
-                display: '-webkit-box',
-                WebkitLineClamp: 3,
-                WebkitBoxOrient: 'vertical',
-                overflow: 'hidden',
-                wordBreak: 'normal',
-                overflowWrap: 'break-word',
+                textTransform: 'uppercase',
                 maxWidth: '100%',
-              }}>
-                {parts.title}
-              </span>
-            </span>
-            {showFooter ? (
-              <span style={{
-                flexShrink: 0,
-                borderTop: '1px solid rgba(90, 60, 30, 0.16)',
-                color: '#6b6458',
-                fontSize: '6.5px',
-                fontWeight: 600,
-                lineHeight: 1.2,
-                textAlign: 'center',
-                padding: '1px 3px 2px',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 wordBreak: 'normal',
+                overflowWrap: 'normal',
               }}>
-                {parts.footer}
+                {brandLine}
               </span>
-            ) : null}
+              {subtitle ? (
+                <span style={{
+                  color: ink,
+                  fontSize: subtitleSize,
+                  fontWeight: 700,
+                  lineHeight: 1.15,
+                  letterSpacing: '-0.015em',
+                  textAlign: 'center',
+                  maxWidth: '100%',
+                  display: '-webkit-box',
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden',
+                  wordBreak: 'normal',
+                  overflowWrap: 'normal',
+                }}>
+                  {subtitle}
+                </span>
+              ) : null}
+            </span>
             {CURVED.has(shape) ? (
               <span aria-hidden="true" style={{
                 position: 'absolute',
