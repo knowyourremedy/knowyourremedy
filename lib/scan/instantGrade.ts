@@ -22,6 +22,7 @@ export type InstantGradeResult = {
   unknown: string[];
   unsettled: string[];
   retake: boolean;
+  matched: string[];
 };
 
 const LOCK_KEYS = Object.keys(INSTANT_LOCKS);
@@ -189,14 +190,15 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
     if (typeof line === 'string' && line.trim()) readFailures.push(line.trim());
   }
   const blocked = [...readFailures, ...unsettled, ...unknown];
+  const matched = locked.map((flag) => flag.name);
   if (locked.some((flag) => flag.riskLevel === 'high')) {
-    return { graded: true, verdict: 'avoid', blocked, readFailures, unknown, unsettled, retake: false };
+    return { graded: true, verdict: 'avoid', blocked, readFailures, unknown, unsettled, retake: false, matched };
   }
   if (readFailures.length > 0) {
-    return { graded: false, verdict: null, blocked, readFailures, unknown, unsettled, retake: true };
+    return { graded: false, verdict: null, blocked, readFailures, unknown, unsettled, retake: true, matched };
   }
   if (unsettled.length > 0 || unknown.length > 0 || locked.length === 0) {
-    return { graded: false, verdict: null, blocked, readFailures, unknown, unsettled, retake: false };
+    return { graded: false, verdict: null, blocked, readFailures, unknown, unsettled, retake: false, matched };
   }
   return {
     graded: true,
@@ -206,6 +208,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
     unknown: [],
     unsettled: [],
     retake: false,
+    matched,
   };
 }
 
