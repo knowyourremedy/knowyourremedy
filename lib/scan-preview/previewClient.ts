@@ -2864,6 +2864,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Do not glue the 2 oz. Official wordmark from energetix.com.
   // Per-id only so other Energetix rows stay letters.
   'energetix-b394-core-goldenrod-blend': brandMark('energetix-mark.png'),
+  // Vitamins night run 2026-12-01 5:30 AM PT batch 2.
+  // Core Scrofulara Blend row is 4 oz. The live bottle prints 2 fl oz.
+  // Do not glue the 2 oz. Same wordmark. Per-id only.
+  'energetix-b394-core-scrofulara-blend': brandMark('energetix-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -19899,6 +19903,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'energetix-b394-core-ginkgo-blend': catalogShot('energetix-b394-core-ginkgo-blend.jpg'),
   // Core Guggulipid Blend. The dropper prints 2 fl oz.
   'energetix-b394-core-guggulipid-blend': catalogShot('energetix-b394-core-guggulipid-blend.jpg'),
+  // Vitamins night run 2026-12-01 5:30 AM PT batch 2.
+  // Exact brand-site fronts. The 4 oz Scrofulara row stays on the mark.
+  // Core Hawthorn. The dropper prints 2 fl oz.
+  'energetix-b394-core-hawthorn': catalogShot('energetix-b394-core-hawthorn.jpg'),
+  // Core Hydrangea Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-hydrangea-blend': catalogShot('energetix-b394-core-hydrangea-blend.jpg'),
+  // Core Licro Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-licro-blend': catalogShot('energetix-b394-core-licro-blend.jpg'),
+  // Core Maca Gold. The dropper prints 2 fl oz.
+  'energetix-b394-core-maca-gold': catalogShot('energetix-b394-core-maca-gold.jpg'),
+  // Core Milk Thistle. The dropper prints 2 fl oz.
+  'energetix-b394-core-milk-thistle': catalogShot('energetix-b394-core-milk-thistle.jpg'),
+  // Core Mycelia Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-mycelia-blend': catalogShot('energetix-b394-core-mycelia-blend.jpg'),
+  // Core Myrrh Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-myrrh-blend': catalogShot('energetix-b394-core-myrrh-blend.jpg'),
+  // Core Olive Leaf. The dropper prints 2 fl oz.
+  'energetix-b394-core-olive-leaf': catalogShot('energetix-b394-core-olive-leaf.jpg'),
+  // Core Para-V Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-para-v-blend': catalogShot('energetix-b394-core-para-v-blend.jpg'),
+  // Core Pau d'Arco Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-pau-darco-blend': catalogShot('energetix-b394-core-pau-darco-blend.jpg'),
+  // Core Red Clover Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-red-clover-blend': catalogShot('energetix-b394-core-red-clover-blend.jpg'),
+  // Core Sarsaparilla. The dropper prints 2 fl oz.
+  'energetix-b394-core-sarsaparilla': catalogShot('energetix-b394-core-sarsaparilla.jpg'),
+  // Core Saw Palmetto Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-saw-palmetto-blend': catalogShot('energetix-b394-core-saw-palmetto-blend.jpg'),
+  // Core St. John's Wort. The dropper prints 2 fl oz.
+  'energetix-b394-core-st-johns-wort': catalogShot('energetix-b394-core-st-johns-wort.jpg'),
+  // Core Valerian. The dropper prints 2 fl oz.
+  'energetix-b394-core-valerian': catalogShot('energetix-b394-core-valerian.jpg'),
+  // D3-K2 LipoSpray. The bottle prints 1 fl oz.
+  'energetix-b394-d3-k2-lipospray': catalogShot('energetix-b394-d3-k2-lipospray.jpg'),
+  // Fields of Flowers. The dropper prints 2 fl oz and 15% cane alcohol.
+  'energetix-b394-fields-of-flowers': catalogShot('energetix-b394-fields-of-flowers.jpg'),
+  // MicroActive CoQ10. The bottle prints 60 capsules.
+  'energetix-b394-microactive-coq10-60-capsules': catalogShot('energetix-b394-microactive-coq10-60-capsules.jpg'),
+  // Phyto B Complex. The bottle prints 60 capsules.
+  'energetix-b394-phyto-b-complex-60-capsules': catalogShot('energetix-b394-phyto-b-complex-60-capsules.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
