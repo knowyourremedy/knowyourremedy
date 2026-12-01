@@ -19722,6 +19722,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturalstacks-b327-dopamine-60': catalogShot('naturalstacks-b327-dopamine-60.jpg'),
   // Neuro Fuel with Zembrin. The bottle prints 60 vegan capsules.
   'naturalstacks-b327-neurofuel-60': catalogShot('naturalstacks-b327-neurofuel-60.jpg'),
+  // Vitamins night run 2026-12-01 3:30 AM PT batch 2.
+  // Exact brand-site fronts. Sibling counts and flavors do not share a file.
+  // GABA Brain Food. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-gaba-60': catalogShot('naturalstacks-b327-gaba-60.jpg'),
+  // MagTech Magnesium, 180 vegan capsules. Not the 90-count bottle.
+  'naturalstacks-b327-magtech-180': catalogShot('naturalstacks-b327-magtech-180.jpg'),
+  // MagTech Magnesium, 90 vegan capsules. Not the 180-count bottle.
+  'naturalstacks-b327-magtech-90': catalogShot('naturalstacks-b327-magtech-90.jpg'),
+  // NeuroMulti. The bottle prints 30 vegetable capsules.
+  'naturalstacks-b327-neuromulti-30': catalogShot('naturalstacks-b327-neuromulti-30.jpg'),
+  // Smart Omegas. The bottle prints 30 vegan capsules.
+  'naturalstacks-b327-smart-omegas-30': catalogShot('naturalstacks-b327-smart-omegas-30.jpg'),
+  // Smart Resveratrol. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-resveratrol-60': catalogShot('naturalstacks-b327-resveratrol-60.jpg'),
+  // Serotonin Brain Food. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-serotonin-60': catalogShot('naturalstacks-b327-serotonin-60.jpg'),
+  // Cordyceps+. The jar prints 60 vegan capsules.
+  'naturalstacks-b327-cordyceps-60': catalogShot('naturalstacks-b327-cordyceps-60.jpg'),
+  // Smart NMN. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-nmn-60': catalogShot('naturalstacks-b327-nmn-60.jpg'),
+  // Smart Apigenin. The bottle prints 120 vegan capsules.
+  'naturalstacks-b327-apigenin-120': catalogShot('naturalstacks-b327-apigenin-120.jpg'),
+  // Smart Creatine. The bottle prints 120 vegan capsules.
+  'naturalstacks-b327-creatine-120': catalogShot('naturalstacks-b327-creatine-120.jpg'),
+  // Smart Lion's Mane. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-lions-mane-60': catalogShot('naturalstacks-b327-lions-mane-60.jpg'),
+  // Smart Ginkgo. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-ginkgo-60': catalogShot('naturalstacks-b327-ginkgo-60.jpg'),
+  // Smart Caffeine with L-Theanine. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-smart-caffeine-60': catalogShot('naturalstacks-b327-smart-caffeine-60.jpg'),
+  // Neuro Life. The bottle prints 60 vegan capsules.
+  'naturalstacks-b327-neurolife-60': catalogShot('naturalstacks-b327-neurolife-60.jpg'),
+  // MagTech Magnesium Lemonade. The box prints Lemonade and 20 stick packs. Not a hydrate pouch.
+  'naturalstacks-b328-magtech-lemonade': catalogShot('naturalstacks-b328-magtech-lemonade.jpg'),
+  // MagTech Hydrate drink. The pouch prints Citrus Splash and 14 stick packs. Not the creatine pouch.
+  'naturalstacks-b328-hydrate-drink': catalogShot('naturalstacks-b328-hydrate-drink.jpg'),
+  // MagTech Hydrate + Creatine, Watermelon Lime, 14 sticks. Not the lemon lime pouch.
+  'naturalstacks-b328-hydrate-creatine-watermelon': catalogShot('naturalstacks-b328-hydrate-creatine-watermelon.jpg'),
+  // Focus Bites. The jar prints Melon-Mint and 30 pieces. Not the Mood Bites jar.
+  'naturalstacks-b328-focus-bites-30': catalogShot('naturalstacks-b328-focus-bites-30.jpg'),
+  // Reprise Menopause Gummies. The pouch prints White Grape and 60 gummies.
+  'reprise-b329-menopause-60': catalogShot('reprise-b329-menopause-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →

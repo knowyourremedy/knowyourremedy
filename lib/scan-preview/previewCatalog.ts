@@ -25160,5 +25160,64 @@ function previewCatalogChecks33() {
       }
     }
   }
+
+  {
+    // Vitamins night run 2026-12-01 3:30 AM PT batch 2.
+    // Twenty cartons. Sibling counts and flavors do not share a file.
+    const batch330b: [string, string, string][] = [
+      ['naturalstacks-b327-gaba-60', 'Natural Stacks', 'naturalstacks-b327-gaba-60.jpg'],
+      ['naturalstacks-b327-magtech-180', 'Natural Stacks', 'naturalstacks-b327-magtech-180.jpg'],
+      ['naturalstacks-b327-magtech-90', 'Natural Stacks', 'naturalstacks-b327-magtech-90.jpg'],
+      ['naturalstacks-b327-neuromulti-30', 'Natural Stacks', 'naturalstacks-b327-neuromulti-30.jpg'],
+      ['naturalstacks-b327-smart-omegas-30', 'Natural Stacks', 'naturalstacks-b327-smart-omegas-30.jpg'],
+      ['naturalstacks-b327-resveratrol-60', 'Natural Stacks', 'naturalstacks-b327-resveratrol-60.jpg'],
+      ['naturalstacks-b327-serotonin-60', 'Natural Stacks', 'naturalstacks-b327-serotonin-60.jpg'],
+      ['naturalstacks-b327-cordyceps-60', 'Natural Stacks', 'naturalstacks-b327-cordyceps-60.jpg'],
+      ['naturalstacks-b327-nmn-60', 'Natural Stacks', 'naturalstacks-b327-nmn-60.jpg'],
+      ['naturalstacks-b327-apigenin-120', 'Natural Stacks', 'naturalstacks-b327-apigenin-120.jpg'],
+      ['naturalstacks-b327-creatine-120', 'Natural Stacks', 'naturalstacks-b327-creatine-120.jpg'],
+      ['naturalstacks-b327-lions-mane-60', 'Natural Stacks', 'naturalstacks-b327-lions-mane-60.jpg'],
+      ['naturalstacks-b327-ginkgo-60', 'Natural Stacks', 'naturalstacks-b327-ginkgo-60.jpg'],
+      ['naturalstacks-b327-smart-caffeine-60', 'Natural Stacks', 'naturalstacks-b327-smart-caffeine-60.jpg'],
+      ['naturalstacks-b327-neurolife-60', 'Natural Stacks', 'naturalstacks-b327-neurolife-60.jpg'],
+      ['naturalstacks-b328-magtech-lemonade', 'Natural Stacks', 'naturalstacks-b328-magtech-lemonade.jpg'],
+      ['naturalstacks-b328-hydrate-drink', 'Natural Stacks', 'naturalstacks-b328-hydrate-drink.jpg'],
+      ['naturalstacks-b328-hydrate-creatine-watermelon', 'Natural Stacks', 'naturalstacks-b328-hydrate-creatine-watermelon.jpg'],
+      ['naturalstacks-b328-focus-bites-30', 'Natural Stacks', 'naturalstacks-b328-focus-bites-30.jpg'],
+      ['reprise-b329-menopause-60', 'Reprise', 'reprise-b329-menopause-60.jpg'],
+    ];
+    const seen330b = new Set<string>();
+    for (const [id, brand, file] of batch330b) {
+      if (seen330b.has(file)) throw new Error(`duplicate night-photo carton ${file}`);
+      seen330b.add(file);
+      assertExactCarton(id, brand, file);
+    }
+    const apart330b: [string, string][][] = [
+      [
+        ['naturalstacks-b327-magtech-180', 'Natural Stacks'],
+        ['naturalstacks-b327-magtech-90', 'Natural Stacks'],
+      ],
+      [
+        ['naturalstacks-b327-hydrate-creatine-lemonlime', 'Natural Stacks'],
+        ['naturalstacks-b328-hydrate-creatine-watermelon', 'Natural Stacks'],
+        ['naturalstacks-b328-hydrate-drink', 'Natural Stacks'],
+        ['naturalstacks-b328-magtech-lemonade', 'Natural Stacks'],
+      ],
+      [
+        ['naturalstacks-b327-mood-bites-30', 'Natural Stacks'],
+        ['naturalstacks-b328-focus-bites-30', 'Natural Stacks'],
+      ],
+    ];
+    for (const group of apart330b) {
+      const urls = group.map(([id, brand]) => {
+        const image = previewOverlayImage({ id, formulaId: id, brand });
+        if (!image?.verifiedSku) throw new Error(`${id} must keep its own carton`);
+        return image.url;
+      });
+      if (new Set(urls).size !== group.length) {
+        throw new Error(`Vitamins siblings must not share a photo: ${group.map((row) => row[0]).join(', ')}`);
+      }
+    }
+  }
 }
 previewCatalogChecks33();
