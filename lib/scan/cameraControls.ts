@@ -7,12 +7,16 @@ type TorchCaps = { torch?: boolean };
 type FocusCaps = { focusMode?: string[] };
 type ExposureCaps = { exposureMode?: string[] };
 type PointCaps = { pointsOfInterest?: boolean };
+type ZoomCaps = { zoom?: { min?: number; max?: number } };
+
+export type ZoomRange = { min: number; max: number };
 
 export type CameraCapabilities = {
   torch: boolean;
   focusModes: string[];
   exposureModes: string[];
   pointsOfInterest: boolean;
+  zoom: ZoomRange | null;
 };
 
 export const REAR_CAMERA_VIDEO = {
@@ -21,10 +25,17 @@ export const REAR_CAMERA_VIDEO = {
   height: { ideal: 720 },
 };
 
-function capabilityBag(track: MediaStreamTrack): TorchCaps & FocusCaps & ExposureCaps & PointCaps {
+function capabilityBag(track: MediaStreamTrack): TorchCaps & FocusCaps & ExposureCaps & PointCaps & ZoomCaps {
   const read = track.getCapabilities?.();
   if (!read || typeof read !== 'object') return {};
-  return read as TorchCaps & FocusCaps & ExposureCaps & PointCaps;
+  return read as TorchCaps & FocusCaps & ExposureCaps & PointCaps & ZoomCaps;
+}
+
+function zoomRange(value: ZoomCaps['zoom']): ZoomRange | null {
+  const min = Number(value?.min);
+  const max = Number(value?.max);
+  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= 1) return null;
+  return { min, max };
 }
 
 export function readCameraCapabilities(track: MediaStreamTrack): CameraCapabilities {
@@ -34,11 +45,34 @@ export function readCameraCapabilities(track: MediaStreamTrack): CameraCapabilit
     focusModes: Array.isArray(caps.focusMode) ? caps.focusMode.filter((mode) => typeof mode === 'string') : [],
     exposureModes: Array.isArray(caps.exposureMode) ? caps.exposureMode.filter((mode) => typeof mode === 'string') : [],
     pointsOfInterest: caps.pointsOfInterest === true,
+    zoom: zoomRange(caps.zoom),
   };
+}
+
+export function zoomStops(range: ZoomRange): { wide: number; tight: number } {
+  return {
+    wide: Math.max(1, range.min),
+    tight: Math.min(2, range.max),
+  };
+}
+
+export function formatZoom(value: number): string {
+  const rounded = Math.round(value * 10) / 10;
+  const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  return `${text}×`;
 }
 
 export function torchSupported(track: MediaStreamTrack): boolean {
   return readCameraCapabilities(track).torch;
+}
+
+export async function applyZoom(track: MediaStreamTrack, value: number): Promise<boolean> {
+  try {
+    await track.applyConstraints({ advanced: [{ zoom: value } as MediaTrackConstraintSet] });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function applyTorch(track: MediaStreamTrack, on: boolean): Promise<boolean> {
@@ -99,14 +133,6 @@ export async function focusAt(track: MediaStreamTrack, x: number, y: number): Pr
   try {
     await track.applyConstraints({ advanced: [constraint as MediaTrackConstraintSet] });
   } catch {
-    return;
-  }
-  if (!caps.focusModes.includes('continuous') || constraint.focusMode !== 'single-shot') return;
-  await new Promise((resolve) => setTimeout(resolve, 400));
-  if (track.readyState !== 'live') return;
-  try {
-    await track.applyConstraints({ advanced: [{ focusMode: 'continuous' } as MediaTrackConstraintSet] });
-  } catch {
-    // Continuous focus was refused after the single-shot. The tap already landed.
+    // The phone refused the focus lock. Leave the current focus mode.
   }
 }
