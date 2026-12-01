@@ -191,7 +191,11 @@ function ShelfBay({
               ? { brand: item.record.brand, productName: item.record.productName, form: item.record.form, verdict: item.record.verdict }
               : { ...cabinetScanFace(item.scan), verdict: item.scan.verdict };
             const verdict = cabinetVerdictStyle(face.verdict);
-            const shape = containerShape(face.form);
+            const shape = containerShape({
+              form: face.form,
+              productName: face.productName,
+              brand: face.brand,
+            });
             return (
               <div key={itemKey(item)} style={{
                 flexShrink: 0,

@@ -116,30 +116,31 @@ export default function HistoryScreen({
     <div style={{
       background: CANVAS,
       minHeight: '100%',
-      padding: '1.2rem 1.1rem 5.5rem',
+      padding: '1.05rem 0.55rem 5.5rem',
       fontFamily: 'var(--font-inter), sans-serif',
     }}>
       <div style={{
         display: 'flex',
-        flexWrap: 'wrap',
+        flexWrap: 'nowrap',
         alignItems: 'center',
-        gap: 8,
+        gap: 4,
         width: '100%',
         maxWidth: '100%',
         minWidth: 0,
+        overflow: 'hidden',
       }}>
         <span style={{
           display: 'inline-flex',
           alignItems: 'center',
-          gap: 4,
+          gap: 3,
           flexShrink: 0,
           color: '#6b756f',
-          fontSize: '0.68rem',
+          fontSize: '11px',
           fontWeight: 600,
           lineHeight: 1,
           whiteSpace: 'nowrap',
         }}>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 5h16l-6 7.2V19l-4 2v-8.8L4 5z" stroke="#6b756f" strokeWidth="1.8" strokeLinejoin="round" />
           </svg>
           Filter:
@@ -157,11 +158,14 @@ export default function HistoryScreen({
                 color: selected ? chip.selectedText : chip.color,
                 border: `1px solid ${chip.color}`,
                 borderRadius: 999,
-                padding: '0.35rem 0.7rem',
+                padding: '4px 8px',
                 fontWeight: 700,
-                fontSize: '0.78rem',
+                fontSize: '11px',
+                lineHeight: 1.2,
                 fontFamily: 'inherit',
                 cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
               }}
             >
               {chip.label}
