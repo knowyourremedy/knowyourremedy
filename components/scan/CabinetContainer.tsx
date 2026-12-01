@@ -2,7 +2,6 @@
 
 import type { CSSProperties } from 'react';
 import {
-  cabinetBrandFontSize,
   getBrandLabelColor,
   type ContainerShape,
 } from '@/lib/scan/cabinetShelves';
@@ -50,12 +49,37 @@ const FLAT_LIGHT = 'linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(0,0,
 const EDGE_FADE = 'linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%)';
 const PELLET_INK = '#1A4E8A';
 
+function wrapSize(text: string, narrow: boolean): string {
+  const parts = text.split(/[\s-]+/).filter(Boolean);
+  const longest = parts.reduce((max, part) => Math.max(max, part.length), 0);
+  const bulky = text.replace(/\s+/g, '').length;
+  const score = Math.max(longest, bulky > 10 ? bulky : 0);
+  if (narrow) {
+    if (score >= 12) return '6px';
+    if (score >= 9) return '6.5px';
+    return '7.5px';
+  }
+  if (score >= 12) return '6.5px';
+  if (score >= 9) return '7.5px';
+  if (score >= 7) return '8.5px';
+  return '10px';
+}
+
+const inkLine: CSSProperties = {
+  maxWidth: '100%',
+  overflowWrap: 'anywhere',
+  wordBreak: 'break-word',
+  textAlign: 'center',
+  lineHeight: 1.12,
+};
+
 export default function CabinetContainer({
   shape,
   brand,
   brandLine,
   eyebrow,
   subtitle,
+  detail,
   onOpen,
   label,
 }: {
@@ -64,6 +88,7 @@ export default function CabinetContainer({
   brandLine: string;
   eyebrow?: string | null;
   subtitle?: string | null;
+  detail?: string | null;
   onOpen: () => void;
   label: string;
 }) {
@@ -74,7 +99,11 @@ export default function CabinetContainer({
   const cylinder = CYLINDER.has(shape);
   const flat = FLAT.has(shape);
   const ink = getBrandLabelColor(brand || brandLine);
-  const brandSize = cabinetBrandFontSize(brandLine, tight && !wide);
+  const brandSize = wrapSize(brandLine, tight && !wide);
+  const detailText = detail && detail.trim() && detail.trim().toLowerCase() !== (subtitle ?? '').trim().toLowerCase()
+    && !(subtitle ?? '').toLowerCase().includes(detail.trim().toLowerCase())
+    ? detail.trim()
+    : '';
   const subtitleSize = tight ? '6.5px' : '7px';
   const printedInk = colored ? 'rgba(255,255,255,0.94)' : 'rgba(255,255,255,0.95)';
   const printedShadow = colored
@@ -221,16 +250,14 @@ export default function CabinetContainer({
                 color: 'rgba(255,255,255,0.96)',
                 fontSize: brandSize,
                 fontWeight: 800,
-                letterSpacing: '0.03em',
-                lineHeight: 1.1,
-                textAlign: 'center',
+                letterSpacing: '0.02em',
                 textTransform: 'uppercase',
-                padding: tight ? '2px 3px' : '3px 4px',
-                whiteSpace: 'nowrap',
+                padding: tight ? '2px 2px' : '3px 3px',
+                ...inkLine,
               }}>
                 {brandLine}
               </span>
-              {subtitle ? (
+              {subtitle || detailText ? (
                 <span style={{
                   background: '#FAF8F4',
                   color: '#1C2430',
@@ -238,20 +265,30 @@ export default function CabinetContainer({
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
-                  padding: '2px 3px 3px',
+                  padding: '2px 2px 3px',
                   gap: 0,
+                  maxWidth: '100%',
                 }}>
-                  {subtitle.split(' · ').map((part) => (
+                  {subtitle?.split(' · ').map((part) => (
                     <span key={part} style={{
-                      fontSize: subtitleSize,
+                      fontSize: wrapSize(part, tight),
                       fontWeight: 700,
-                      lineHeight: 1.15,
-                      textAlign: 'center',
-                      whiteSpace: 'nowrap',
+                      color: '#1C2430',
+                      ...inkLine,
                     }}>
                       {part}
                     </span>
                   ))}
+                  {detailText ? (
+                    <span style={{
+                      fontSize: subtitleSize,
+                      fontWeight: 650,
+                      color: '#1C2430',
+                      ...inkLine,
+                    }}>
+                      {detailText}
+                    </span>
+                  ) : null}
                 </span>
               ) : null}
               <span aria-hidden="true" style={{
@@ -277,12 +314,11 @@ export default function CabinetContainer({
                 color: printedInk,
                 fontSize: brandSize,
                 fontWeight: 800,
-                letterSpacing: '0.04em',
-                lineHeight: 1.05,
-                textAlign: 'center',
+                letterSpacing: '0.02em',
                 textTransform: 'uppercase',
                 textShadow: printedShadow,
-                whiteSpace: 'nowrap',
+                width: '100%',
+                ...inkLine,
               }}>
                 {brandLine}
               </span>
@@ -294,16 +330,27 @@ export default function CabinetContainer({
               {subtitle?.split(' · ').map((part, index) => (
                 <span key={part} style={{
                   color: printedInk,
-                  fontSize: index === 0 ? (tight ? '8px' : '9px') : subtitleSize,
+                  fontSize: index === 0 ? wrapSize(part, tight) : subtitleSize,
                   fontWeight: 800,
-                  lineHeight: 1.1,
-                  textAlign: 'center',
-                  whiteSpace: 'nowrap',
                   textShadow: printedShadow,
+                  width: '100%',
+                  ...inkLine,
                 }}>
                   {part}
                 </span>
               ))}
+              {detailText ? (
+                <span style={{
+                  color: printedInk,
+                  fontSize: subtitleSize,
+                  fontWeight: 700,
+                  textShadow: printedShadow,
+                  width: '100%',
+                  ...inkLine,
+                }}>
+                  {detailText}
+                </span>
+              ) : null}
               <span aria-hidden="true" style={{
                 position: 'absolute',
                 inset: 0,
@@ -327,12 +374,11 @@ export default function CabinetContainer({
                 color: printedInk,
                 fontSize: brandSize,
                 fontWeight: 800,
-                letterSpacing: '0.03em',
-                lineHeight: 1.1,
-                textAlign: 'center',
+                letterSpacing: '0.02em',
                 textTransform: 'uppercase',
-                whiteSpace: 'nowrap',
                 textShadow: printedShadow,
+                width: '100%',
+                ...inkLine,
               }}>
                 {brandLine}
               </span>
@@ -341,14 +387,25 @@ export default function CabinetContainer({
                   color: printedInk,
                   fontSize: subtitleSize,
                   fontWeight: 700,
-                  lineHeight: 1.1,
-                  textAlign: 'center',
-                  whiteSpace: 'nowrap',
                   textShadow: printedShadow,
+                  width: '100%',
+                  ...inkLine,
                 }}>
                   {part}
                 </span>
               ))}
+              {detailText ? (
+                <span style={{
+                  color: printedInk,
+                  fontSize: subtitleSize,
+                  fontWeight: 700,
+                  textShadow: printedShadow,
+                  width: '100%',
+                  ...inkLine,
+                }}>
+                  {detailText}
+                </span>
+              ) : null}
             </span>
           </span>
           )}
@@ -361,7 +418,7 @@ export default function CabinetContainer({
         bottom: '1.2%',
         height: 7,
         borderRadius: '50%',
-        background: 'rgba(70, 42, 18, 0.28)',
+        background: 'rgba(43, 32, 18, 0.34)',
         filter: 'blur(1px)',
         pointerEvents: 'none',
       }} />

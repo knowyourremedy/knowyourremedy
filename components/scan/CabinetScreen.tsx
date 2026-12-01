@@ -4,9 +4,11 @@ import { useEffect, useMemo, useState } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import {
   buildCabinetShelves,
+  cabinetDetailLine,
   cabinetJumpBarVisible,
   cabinetScanFace,
   cabinetShelfLabels,
+  cabinetShelfRowCount,
   pelletTubeLabel,
   cabinetVerdictStyle,
   containerShape,
@@ -22,8 +24,7 @@ import CabinetContainer from './CabinetContainer';
 const BRAND_GREEN = '#2d4a3e';
 const CANVAS = '#faf7f2';
 const DOOR_MS = 1000;
-const PLANK_HEIGHT = 79;
-const PLANK_LIP = 47;
+const LIP = 24;
 
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -98,23 +99,60 @@ function CabinetDoors() {
   );
 }
 
-function ShelfPlank() {
+function ShelfLip() {
   return (
     <div aria-hidden="true" style={{
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      bottom: 0,
-      zIndex: 1,
-      height: PLANK_HEIGHT,
-      backgroundImage: 'url(/cabinet/shelf-plank.webp)',
-      backgroundRepeat: 'repeat-x',
-      backgroundSize: 'auto 79px',
-      backgroundPosition: 'left bottom',
-      pointerEvents: 'none',
-      filter: 'drop-shadow(0 8px 8px rgba(70, 42, 18, 0.2))',
+      height: LIP,
+      backgroundImage: 'linear-gradient(180deg, #f3ddb8 0%, #e2c08a 22%, #c49255 62%, #a56b34 100%), repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 8px)',
+      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.62), 0 7px 8px rgba(70,42,18,0.16)',
     }} />
   );
+}
+
+function BrassHinge({ side }: { side: 'left' | 'right' }) {
+  return (
+    <span aria-hidden="true" style={{
+      position: 'absolute',
+      top: 14,
+      [side]: 5,
+      width: 8,
+      height: 22,
+      borderRadius: 2,
+      background: 'linear-gradient(90deg, #8a6a32, #e8cc86 42%, #b08a3e 72%, #7a5a28)',
+      boxShadow: '0 1px 1px rgba(0,0,0,0.28)',
+      zIndex: 2,
+    }}>
+      <span style={{ position: 'absolute', top: 3, left: 2, width: 4, height: 4, borderRadius: '50%', background: '#5c4318' }} />
+      <span style={{ position: 'absolute', bottom: 3, left: 2, width: 4, height: 4, borderRadius: '50%', background: '#5c4318' }} />
+    </span>
+  );
+}
+
+function VerdictMark({ verdict }: { verdict: 'clean' | 'caution' | 'avoid' | null }) {
+  if (verdict === 'clean') {
+    return (
+      <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 19c8-1 13-8 14-15-7 1-14 6-14 15z" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M9 15c2-2 4-4 7-6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (verdict === 'caution') {
+    return (
+      <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3.2l6.5 2.6v5.7c0 4.2-2.7 7-6.5 8.7-3.8-1.7-6.5-4.5-6.5-8.7V5.8L12 3.2z" fill="none" stroke="#b08a3e" strokeWidth="2" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (verdict === 'avoid') {
+    return (
+      <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="#9f2222" strokeWidth="2" />
+        <path d="M9 9l6 6M15 9l-6 6" fill="none" stroke="#9f2222" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  return null;
 }
 
 function itemKey(item: CabinetShelfItem): string {
@@ -130,153 +168,132 @@ function ShelfBay({
   onOpenProduct: (id: string) => void;
   onOpenScan: (scan: PreviouslyScannedItem) => void;
 }) {
-  const [hint, setHint] = useState(shelf.items.length > 3);
+  const rows: CabinetShelfItem[][] = [];
+  for (let index = 0; index < shelf.items.length; index += 3) rows.push(shelf.items.slice(index, index + 3));
+  const faces = shelf.items.map((item) => item.kind === 'product'
+    ? {
+      brand: item.record.brand,
+      productName: item.record.productName,
+      form: item.record.form,
+      verdict: item.record.verdict,
+      extra: item.record.activeIngredients.map((active) => [active.name, active.strength].filter(Boolean).join(' ')).join(' '),
+    }
+    : { ...cabinetScanFace(item.scan), verdict: item.scan.verdict, extra: '' });
+  const labels = cabinetShelfLabels(faces);
   return (
-    <section id={shelf.id} style={{ flexShrink: 0, scrollMarginTop: 8, position: 'relative' }}>
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 8,
-        padding: '0.55rem 0.7rem 0.35rem',
-      }}>
-        <div style={{
-          background: 'rgba(255,252,247,0.88)',
-          color: '#1a2e27',
-          border: '1px solid rgba(90, 60, 30, 0.14)',
-          boxShadow: '0 2px 6px rgba(70,42,18,0.08)',
-          borderRadius: 999,
-          padding: '0.28rem 0.72rem',
-          fontWeight: 800,
-          fontSize: '0.84rem',
-          letterSpacing: '0.01em',
-        }}>
-          {shelf.label}
-          <span style={{ color: '#6b4b2a', fontWeight: 800 }}>{` · ${shelf.items.length}`}</span>
-        </div>
-        {hint ? (
-          <div style={{
-            flexShrink: 0,
-            background: 'rgba(255,252,247,0.88)',
-            color: '#6b4b2a',
-            border: '1px solid #e5d7c3',
-            borderRadius: 999,
-            padding: '0.16rem 0.5rem',
-            fontSize: '0.68rem',
-            fontWeight: 800,
-          }}>
-            Swipe →
-          </div>
-        ) : null}
-      </div>
-      <div style={{ position: 'relative' }}>
-        <div
-          className="kyr-shelf-scroll"
-          onScroll={(event) => {
-            if (event.currentTarget.scrollLeft > 8) setHint(false);
-          }}
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            display: 'flex',
-            alignItems: 'flex-end',
-            gap: 6,
-            overflowX: 'auto',
-            overflowY: 'hidden',
-            WebkitOverflowScrolling: 'touch',
-            scrollSnapType: 'x proximity',
-            padding: '0.15rem 0.35rem 0',
-            scrollbarWidth: 'none',
-          }}
+    <div>
+      {rows.map((row, rowIndex) => (
+        <section
+          key={`${shelf.id}-${rowIndex}`}
+          id={rowIndex === 0 ? shelf.id : undefined}
+          style={{ position: 'relative', scrollMarginTop: 12 }}
         >
-          {(() => {
-            const faces = shelf.items.map((item) => item.kind === 'product'
-              ? { brand: item.record.brand, productName: item.record.productName, form: item.record.form, verdict: item.record.verdict }
-              : { ...cabinetScanFace(item.scan), verdict: item.scan.verdict });
-            const labels = cabinetShelfLabels(faces);
-            return faces.map((face, index) => {
-            const item = shelf.items[index];
-            const verdict = cabinetVerdictStyle(face.verdict);
-            const shape = containerShape({
-              form: face.form,
-              productName: face.productName,
-              brand: face.brand,
-            });
-            const pellet = shape === 'pellet-tube' ? pelletTubeLabel(face) : null;
-            return (
-              <div key={itemKey(item)} style={{
-                flexShrink: 0,
-                width: 106,
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                paddingBottom: PLANK_LIP,
-                zIndex: 2,
-              }}>
-                <CabinetContainer
-                  shape={shape}
-                  brand={face.brand}
-                  brandLine={pellet?.remedy ?? labels[index].brand}
-                  eyebrow={pellet?.eyebrow}
-                  subtitle={labels[index].subtitle}
-                  label={`${face.brand} ${face.productName}`.trim()}
-                  onOpen={() => {
-                    if (item.kind === 'product') onOpenProduct(item.record.id);
-                    else onOpenScan(item.scan);
-                  }}
-                />
-                <span style={{
-                  position: 'absolute',
-                  left: '50%',
-                  bottom: 14,
-                  transform: 'translateX(-50%)',
-                  zIndex: 3,
-                  background: verdict.background,
-                  color: verdict.color,
-                  borderRadius: 999,
-                  border: face.verdict === 'caution' ? '1.5px solid rgba(255, 255, 255, 0.92)' : '1.5px solid transparent',
-                  boxShadow: face.verdict === 'caution'
-                    ? '0 2px 5px rgba(0, 0, 0, 0.38)'
-                    : '0 1px 3px rgba(0, 0, 0, 0.28)',
-                  padding: '0.1rem 0.42rem',
-                  fontSize: '0.62rem',
-                  fontWeight: 800,
-                  lineHeight: 1.3,
-                  whiteSpace: 'nowrap',
+          <BrassHinge side="left" />
+          <BrassHinge side="right" />
+          {rowIndex === 0 ? (
+            <div style={{
+              padding: '0.55rem 1.15rem 0.15rem',
+              color: '#2b2a27',
+              fontSize: '0.82rem',
+              fontWeight: 650,
+              letterSpacing: '0.01em',
+            }}>
+              {shelf.label}
+              <span>{` · ${shelf.items.length}`}</span>
+            </div>
+          ) : (
+            <div style={{ height: 10 }} />
+          )}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+            columnGap: 6,
+            alignItems: 'end',
+            padding: '0.15rem 1rem 0',
+          }}>
+            {row.map((item) => {
+              const index = shelf.items.indexOf(item);
+              const face = faces[index];
+              const verdict = cabinetVerdictStyle(face.verdict);
+              const shape = containerShape({
+                form: face.form,
+                productName: face.productName,
+                brand: face.brand,
+              });
+              const pellet = shape === 'pellet-tube' ? pelletTubeLabel(face) : null;
+              const detail = cabinetDetailLine({
+                productName: face.productName,
+                form: face.form,
+                extra: face.extra,
+              });
+              return (
+                <div key={itemKey(item)} style={{
+                  minWidth: 0,
+                  position: 'relative',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  marginBottom: -16,
+                  zIndex: 2,
                 }}>
-                  {verdict.label}
-                </span>
-              </div>
-            );
-            });
-          })()}
-        </div>
-        {hint ? (
-          <div aria-hidden="true" style={{
-            position: 'absolute',
-            top: 0,
-            right: 0,
-            bottom: PLANK_LIP,
-            zIndex: 3,
-            width: 36,
-            pointerEvents: 'none',
-            background: 'linear-gradient(90deg, rgba(232,223,208,0), rgba(232,223,208,0.96))',
-          }} />
-        ) : null}
-        <ShelfPlank />
-      </div>
-    </section>
+                  <CabinetContainer
+                    shape={shape}
+                    brand={face.brand}
+                    brandLine={pellet?.remedy ?? labels[index].brand}
+                    eyebrow={pellet?.eyebrow}
+                    subtitle={labels[index].subtitle}
+                    detail={pellet ? null : detail}
+                    label={`${face.brand} ${face.productName}`.trim()}
+                    onOpen={() => {
+                      if (item.kind === 'product') onOpenProduct(item.record.id);
+                      else onOpenScan(item.scan);
+                    }}
+                  />
+                  <span style={{
+                    position: 'relative',
+                    zIndex: 3,
+                    marginTop: 2,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 3,
+                    maxWidth: '100%',
+                    background: verdict.background,
+                    color: verdict.color,
+                    border: `1px solid ${verdict.border}`,
+                    borderRadius: 999,
+                    boxShadow: '0 1px 2px rgba(43,32,18,0.18)',
+                    padding: '0.12rem 0.38rem',
+                    fontSize: '0.62rem',
+                    fontWeight: 700,
+                    lineHeight: 1.15,
+                    whiteSpace: 'nowrap',
+                  }}>
+                    <VerdictMark verdict={face.verdict} />
+                    {verdict.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <ShelfLip />
+        </section>
+      ))}
+    </div>
   );
 }
 
 function EmptyBay() {
   return (
-    <div style={{ flexShrink: 0, position: 'relative', minHeight: PLANK_HEIGHT }}>
-      <ShelfPlank />
-    </div>
+    <section style={{ position: 'relative' }}>
+      <BrassHinge side="left" />
+      <BrassHinge side="right" />
+      <div style={{ height: 92 }} />
+      <ShelfLip />
+    </section>
   );
 }
+
 
 export default function CabinetScreen({
   saved,
@@ -296,7 +313,7 @@ export default function CabinetScreen({
   const [activeShelf, setActiveShelf] = useState<string | null>(null);
   const [openScan, setOpenScan] = useState<PreviouslyScannedItem | null>(null);
   const shelves = useMemo(() => buildCabinetShelves(saved, savedScans), [saved, savedScans]);
-  const showJump = cabinetJumpBarVisible(shelves.length);
+  const showJump = cabinetJumpBarVisible(cabinetShelfRowCount(shelves));
 
   useEffect(() => {
     ensureStarredScansStored();
@@ -370,7 +387,7 @@ export default function CabinetScreen({
       width: '100%',
       maxWidth: '100%',
       overflowX: 'hidden',
-      padding: '0.85rem 0.4rem 5.5rem',
+      padding: '0.95rem 0.55rem 6.75rem',
       boxSizing: 'border-box',
       fontFamily: 'var(--font-inter), sans-serif',
       position: 'relative',
@@ -380,68 +397,91 @@ export default function CabinetScreen({
         .kyr-cabinet-jump::-webkit-scrollbar { display: none; }
       `}</style>
       {doors ? <CabinetDoors /> : null}
+      <h1 style={{
+        margin: 0,
+        color: '#1a2e27',
+        fontSize: '1.45rem',
+        fontWeight: 750,
+        letterSpacing: '-0.03em',
+        lineHeight: 1.1,
+      }}>
+        My Cabinet
+      </h1>
+      <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />
       {showJump ? (
-        <div
-          className="kyr-cabinet-jump"
-          style={{
-            display: 'flex',
-            gap: 8,
-            overflowX: 'auto',
-            overflowY: 'hidden',
-            width: '100%',
-            maxWidth: '100%',
-            minWidth: 0,
-            marginBottom: 10,
-            scrollbarWidth: 'none',
-          }}
-        >
-          {shelves.map((shelf) => {
-            const selected = activeShelf === shelf.id;
-            return (
-              <button
-                key={shelf.id}
-                type="button"
-                aria-current={selected ? 'true' : undefined}
-                onClick={() => {
-                  setActiveShelf(shelf.id);
-                  document.getElementById(shelf.id)?.scrollIntoView({
-                    behavior: reduced ? 'auto' : 'smooth',
-                    block: 'start',
-                  });
-                }}
-                style={{
-                  flexShrink: 0,
-                  background: selected ? BRAND_GREEN : '#fff',
-                  color: selected ? '#fff' : BRAND_GREEN,
-                  border: `1px solid ${BRAND_GREEN}`,
-                  borderRadius: 999,
-                  padding: '0.28rem 0.7rem',
-                  fontWeight: 700,
-                  fontSize: '0.75rem',
-                  fontFamily: 'inherit',
-                  cursor: 'pointer',
-                }}
-              >
-                {shelf.label}
-              </button>
-            );
-          })}
+        <div style={{ marginBottom: 12 }}>
+          <div style={{
+            color: '#5a635e',
+            fontSize: 12,
+            fontWeight: 650,
+            lineHeight: 1.2,
+            marginBottom: 6,
+          }}>
+            Jump to shelf
+          </div>
+          <div
+            className="kyr-cabinet-jump"
+            style={{
+              display: 'flex',
+              gap: 8,
+              overflowX: 'auto',
+              overflowY: 'hidden',
+              width: '100%',
+              maxWidth: '100%',
+              minWidth: 0,
+              scrollbarWidth: 'none',
+            }}
+          >
+            {shelves.map((shelf) => {
+              const selected = activeShelf === shelf.id;
+              return (
+                <button
+                  key={shelf.id}
+                  type="button"
+                  aria-current={selected ? 'true' : undefined}
+                  onClick={() => {
+                    setActiveShelf(shelf.id);
+                    document.getElementById(shelf.id)?.scrollIntoView({
+                      behavior: reduced ? 'auto' : 'smooth',
+                      block: 'start',
+                    });
+                  }}
+                  style={{
+                    flexShrink: 0,
+                    background: selected ? BRAND_GREEN : '#fff',
+                    color: selected ? '#fff' : '#2b2a27',
+                    border: `1px solid ${selected ? BRAND_GREEN : '#e2dcd0'}`,
+                    borderRadius: 999,
+                    padding: '0.32rem 0.72rem',
+                    fontWeight: 650,
+                    fontSize: '0.75rem',
+                    fontFamily: 'inherit',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {shelf.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       ) : null}
       <div style={{
         width: '100%',
         maxWidth: '100%',
         overflow: 'hidden',
-        borderRadius: 18,
+        borderRadius: 12,
         boxSizing: 'border-box',
-        backgroundImage: 'url(/cabinet/wood-back.webp)',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        boxShadow: 'inset 0 14px 24px rgba(62, 38, 16, 0.28), 0 12px 24px rgba(70,42,18,0.16)',
+        padding: 13,
+        backgroundImage: 'linear-gradient(145deg, #f0d7ae 0%, #d7b07a 16%, #c49255 46%, #8d5d32 78%, #e4c48e 100%), repeating-linear-gradient(90deg, rgba(255,255,255,0.14) 0 1px, transparent 1px 7px)',
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -2px 4px rgba(70,40,12,0.35), 0 10px 18px rgba(70,42,18,0.16)',
       }}>
         <div style={{
           position: 'relative',
           overflow: 'hidden',
+          borderRadius: 4,
+          background: 'linear-gradient(180deg, #efe9dd 0%, #eae3d5 100%)',
+          boxShadow: 'inset 0 12px 18px rgba(90,60,30,0.16), inset 10px 0 14px rgba(90,60,30,0.08), inset -10px 0 14px rgba(90,60,30,0.08)',
         }}>
           {shelves.length === 0 ? (
             <div style={{ position: 'relative', minHeight: 460 }}>
@@ -489,7 +529,7 @@ export default function CabinetScreen({
               </div>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', paddingLeft: 6 }}>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
               {shelves.map((shelf) => (
                 <ShelfBay
                   key={shelf.id}
