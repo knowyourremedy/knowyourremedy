@@ -2845,6 +2845,13 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // front on the brand page is barcode 076280109016. Do not glue it.
   // Official wordmark. Per-id only.
   'solaray-b120-076280047318': brandMark('solaray-mark.png'),
+  // Vitamins night run 2026-12-01 4:15 AM PT batch 1.
+  // Jujube Seed row is 45 gummies. The live pouch prints 40 GUMMIES.
+  // Do not glue the 40. Wordmark from the brand pouch. Per-id only.
+  'reprise-b330-jujube-45': brandMark('reprise-mark.png'),
+  // B12 Awake 20 patches. The published front prints 4 patches.
+  // Do not glue the 4. Official wordmark from thegoodpatch.com.
+  'goodpatch-b332-b12-awake-20': brandMark('goodpatch-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -19764,6 +19771,44 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturalstacks-b328-focus-bites-30': catalogShot('naturalstacks-b328-focus-bites-30.jpg'),
   // Reprise Menopause Gummies. The pouch prints White Grape and 60 gummies.
   'reprise-b329-menopause-60': catalogShot('reprise-b329-menopause-60.jpg'),
+  // Vitamins night run 2026-12-01 4:15 AM PT batch 1.
+  // Exact brand-site fronts. Sibling counts and flavors do not share a file.
+  // Restful Sleep. The pouch prints Summer Lemon and 60 gummies.
+  'reprise-b329-sleep-60': catalogShot('reprise-b329-sleep-60.jpg'),
+  // Reishi. The pouch prints Ripe Strawberry and 45 gummies.
+  'reprise-b329-reishi-45': catalogShot('reprise-b329-reishi-45.jpg'),
+  // Turmeric. The pouch prints Mandarin Orange and 45 gummies.
+  'reprise-b329-turmeric-45': catalogShot('reprise-b329-turmeric-45.jpg'),
+  // Bestie Creatine. The pouch prints creatine monohydrate, 30 servings.
+  'bestie-b329-creatine': catalogShot('bestie-b329-creatine.jpg'),
+  // De-Stress. The pouch prints Passion Fruit and 60 gummies.
+  'reprise-b330-destress-60': catalogShot('reprise-b330-destress-60.jpg'),
+  // Super Focus. The pouch prints Bright Mango and 60 gummies.
+  'reprise-b330-focus-60': catalogShot('reprise-b330-focus-60.jpg'),
+  // Korean Ginseng. The pouch prints Golden Pineapple and 45 gummies.
+  'reprise-b330-ginseng-45': catalogShot('reprise-b330-ginseng-45.jpg'),
+  // Finesse. The bottle prints 80 veggie capsules.
+  'bestie-b330-finesse': catalogShot('bestie-b330-finesse.jpg'),
+  // Baby Dancin'. The bottle prints 60 veggie capsules.
+  'bestie-b330-baby-dancin': catalogShot('bestie-b330-baby-dancin.jpg'),
+  // Hey Ladies. The bottle prints 60 veggie capsules.
+  'bestie-b330-hey-ladies': catalogShot('bestie-b330-hey-ladies.jpg'),
+  // Vibe Check. The bottle prints 60 veggie capsules.
+  'bestie-b330-vibe-check': catalogShot('bestie-b330-vibe-check.jpg'),
+  // Brain Flex. The bottle prints 80 veggie capsules.
+  'bestie-b330-brain-flex': catalogShot('bestie-b330-brain-flex.jpg'),
+  // Burn Baby Burn. The pouch prints 20 servings.
+  'bestie-b330-burn': catalogShot('bestie-b330-burn.jpg'),
+  // B12 Awake. The pouch prints 4 dermal wellness patches. Not the 20.
+  'goodpatch-b332-b12-awake-4': catalogShot('goodpatch-b332-b12-awake-4.jpg'),
+  // Energy & Focus gum, Cinnamon, 90 pieces. Not the 54.
+  'neuro-b342-energy-focus-gum-cinnamon-90': catalogShot('neuro-b342-energy-focus-gum-cinnamon-90.jpg'),
+  // Energy & Focus gum, Spearmint, 90 pieces. Not the 54.
+  'neuro-b342-energy-focus-gum-spearmint-90': catalogShot('neuro-b342-energy-focus-gum-spearmint-90.jpg'),
+  // Energy & Focus gum, Wintergreen, 90 pieces. Not the 54.
+  'neuro-b342-energy-focus-gum-wintergreen-90': catalogShot('neuro-b342-energy-focus-gum-wintergreen-90.jpg'),
+  // Energy & Focus gum, Peppermint, 90 pieces. Not the 54.
+  'neuro-b342-energy-focus-gum-peppermint-90': catalogShot('neuro-b342-energy-focus-gum-peppermint-90.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
