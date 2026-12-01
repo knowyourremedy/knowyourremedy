@@ -2859,6 +2859,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Gluco-Control 60. The bottle face has a large arrow across the label.
   // Official wordmark from thegoodinside.com. Per-id only.
   'touchstone-b392-gluco-control-60': brandMark('touchstone-mark.png'),
+  // Vitamins night run 2026-12-01 5:30 AM PT batch 1.
+  // Core Goldenrod Blend row is 4 oz. The live bottle prints 2 fl oz.
+  // Do not glue the 2 oz. Official wordmark from energetix.com.
+  // Per-id only so other Energetix rows stay letters.
+  'energetix-b394-core-goldenrod-blend': brandMark('energetix-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -19854,6 +19859,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'energetix-b394-adrenatran-180-capsules': catalogShot('energetix-b394-adrenatran-180-capsules.jpg'),
   // Alka-C Complex. The brand-page bottle prints the vitamin C powder, 5.87 oz.
   'energetix-b394-alka-c-complex': catalogShot('energetix-b394-alka-c-complex.jpg'),
+  // Vitamins night run 2026-12-01 5:30 AM PT batch 1.
+  // Exact brand-site fronts. Sibling sizes do not share a file.
+  // BioNutrient Multi. The bottle prints 120 capsules.
+  'energetix-b394-bionutrient-multi-120-capsules': catalogShot('energetix-b394-bionutrient-multi-120-capsules.jpg'),
+  // Buffered Vitamin C with Rosehips. The bottle prints 120 capsules.
+  'energetix-b394-buffered-vitamin-c': catalogShot('energetix-b394-buffered-vitamin-c.jpg'),
+  // Core Artemisia Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-artemisia-blend': catalogShot('energetix-b394-core-artemisia-blend.jpg'),
+  // Core Ashwagandha. The dropper prints 2 fl oz.
+  'energetix-b394-core-ashwagandha': catalogShot('energetix-b394-core-ashwagandha.jpg'),
+  // Core Berberine Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-berberine-blend': catalogShot('energetix-b394-core-berberine-blend.jpg'),
+  // Core Black Radish Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-black-radish-blend': catalogShot('energetix-b394-core-black-radish-blend.jpg'),
+  // Core Burdock Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-burdock-blend': catalogShot('energetix-b394-core-burdock-blend.jpg'),
+  // Core Cat's Claw. The dropper prints 2 fl oz.
+  'energetix-b394-core-cats-claw': catalogShot('energetix-b394-core-cats-claw.jpg'),
+  // Core Cilantro Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-cilantro-blend': catalogShot('energetix-b394-core-cilantro-blend.jpg'),
+  // Core Cohosh Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-cohosh-blend': catalogShot('energetix-b394-core-cohosh-blend.jpg'),
+  // Core Condurango Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-condurango-blend': catalogShot('energetix-b394-core-condurango-blend.jpg'),
+  // Core Dandi Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-dandi-blend': catalogShot('energetix-b394-core-dandi-blend.jpg'),
+  // Core Dong Quai Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-dong-quai-blend': catalogShot('energetix-b394-core-dong-quai-blend.jpg'),
+  // Core Echinacea. The dropper prints 2 fl oz.
+  'energetix-b394-core-echinacea': catalogShot('energetix-b394-core-echinacea.jpg'),
+  // Core Feverfew. The dropper prints 2 fl oz.
+  'energetix-b394-core-feverfew': catalogShot('energetix-b394-core-feverfew.jpg'),
+  // Core Gen 2 Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-gen-2-blend': catalogShot('energetix-b394-core-gen-2-blend.jpg'),
+  // Core Ginger. The dropper prints 2 fl oz.
+  'energetix-b394-core-ginger': catalogShot('energetix-b394-core-ginger.jpg'),
+  // Core Ginkgo Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-ginkgo-blend': catalogShot('energetix-b394-core-ginkgo-blend.jpg'),
+  // Core Guggulipid Blend. The dropper prints 2 fl oz.
+  'energetix-b394-core-guggulipid-blend': catalogShot('energetix-b394-core-guggulipid-blend.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
