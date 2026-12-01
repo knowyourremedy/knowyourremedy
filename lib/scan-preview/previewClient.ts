@@ -1,4 +1,5 @@
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import { retargetStarredScanIds, withoutSameScan } from '@/lib/scan/historyDedupe';
 import type { LabelIdentity } from '@/lib/scan/similarCatalog';
 import type { IngredientFlag, ProductImage, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import {
@@ -21931,9 +21932,20 @@ export function subscribePreviouslyScanned(listener: ScannedListener): () => voi
   };
 }
 
+function writeSavedScanIds(ids: string[]) {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(SAVED_SCANS_KEY, JSON.stringify(ids));
+  emitSavedScanChange();
+}
+
 export function rememberPreviouslyScanned(item: PreviouslyScannedItem): PreviouslyScannedItem[] {
-  const next = [item, ...loadPreviouslyScanned().filter((existing) => existing.id !== item.id)]
-    .slice(0, PREVIOUSLY_SCANNED_CAP);
+  const { kept, replacedIds } = withoutSameScan(loadPreviouslyScanned(), item);
+  const next = [item, ...kept].slice(0, PREVIOUSLY_SCANNED_CAP);
+  if (typeof window !== 'undefined' && replacedIds.length > 0) {
+    let ids = loadSavedScanIds();
+    for (const oldId of replacedIds) ids = retargetStarredScanIds(ids, oldId, item.id);
+    writeSavedScanIds(ids);
+  }
   if (typeof window === 'undefined') return next;
   const clearPhotos = (entry: PreviouslyScannedItem): PreviouslyScannedItem => (
     { ...entry, front: '', ingredients: '', facts: null }

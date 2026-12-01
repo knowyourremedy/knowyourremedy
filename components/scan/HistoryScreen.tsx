@@ -18,11 +18,11 @@ const CANVAS = '#faf7f2';
 const GREEN = '#2d4a3e';
 export const HISTORY_CANT_GRADE = "Can't grade";
 
-const FILTERS: { id: ResultFilter; label: string }[] = [
-  { id: 'clean', label: VERDICT_LABELS.clean },
-  { id: 'caution', label: VERDICT_LABELS.caution },
-  { id: 'avoid', label: VERDICT_LABELS.avoid },
-  { id: 'cant', label: HISTORY_CANT_GRADE },
+const FILTERS: { id: ResultFilter; label: string; color: string; selectedText: string }[] = [
+  { id: 'clean', label: VERDICT_LABELS.clean, color: '#27ae60', selectedText: '#fff' },
+  { id: 'caution', label: VERDICT_LABELS.caution, color: '#c4a035', selectedText: '#1a1a1a' },
+  { id: 'avoid', label: VERDICT_LABELS.avoid, color: '#c0392b', selectedText: '#fff' },
+  { id: 'cant', label: HISTORY_CANT_GRADE, color: '#5b6b7c', selectedText: '#fff' },
 ];
 
 export default function HistoryScreen({
@@ -129,9 +129,9 @@ export default function HistoryScreen({
               aria-pressed={selected}
               onClick={() => setFilter(selected ? null : chip.id)}
               style={{
-                background: selected ? GREEN : '#fff',
-                color: selected ? '#fff' : GREEN,
-                border: `1px solid ${GREEN}`,
+                background: selected ? chip.color : '#fff',
+                color: selected ? chip.selectedText : chip.color,
+                border: `1px solid ${chip.color}`,
                 borderRadius: 999,
                 padding: '0.35rem 0.7rem',
                 fontWeight: 700,
@@ -150,6 +150,7 @@ export default function HistoryScreen({
           <MemoryProductRow
             key={`product-${row.record.id}`}
             record={row.record}
+            front={row.front}
             onOpen={() => onOpenProduct(row.record.id)}
           />
         ) : (

@@ -70,10 +70,12 @@ export default function MemoryProductRow({
   record,
   onOpen,
   onUnsave,
+  front,
 }: {
   record: RatingRecord;
   onOpen: () => void;
   onUnsave?: () => void;
+  front?: string;
 }) {
   const color = VERDICT_COLORS[record.verdict];
 
@@ -107,7 +109,21 @@ export default function MemoryProductRow({
           fontFamily: 'inherit',
         }}
       >
-        <MemoryThumb productName={record.productName} image={rowImage(record)} />
+        {front ? (
+          <div style={{
+            background: '#fff',
+            border: `1px solid ${HAIRLINE}`,
+            borderRadius: 10,
+            width: THUMB,
+            height: THUMB,
+            overflow: 'hidden',
+            flexShrink: 0,
+          }}>
+            <img src={front} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          </div>
+        ) : (
+          <MemoryThumb productName={record.productName} image={rowImage(record)} />
+        )}
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{
             fontSize: '0.92rem',
