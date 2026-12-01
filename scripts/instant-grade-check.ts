@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, unsettledSentence, unknownSentence } from '../lib/scan/instantGrade';
 import { instantGradeTitle } from '../lib/scan/labelTitle';
+import { laplacianVariance } from '../lib/scan/sharpestFrame';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '../lib/scan/instantLockMap';
 import { ingredientCountsTowardLimitedStack } from '../lib/scan-preview/limitedStackEligibility';
 
@@ -199,6 +200,23 @@ const repeatedBrand = instantGradeTitle({
 });
 if (repeatedBrand !== 'Major Extra Strength Acetaminophen 500 mg') throw new Error(`repeated ${repeatedBrand}`);
 if (instantGradeTitle({ brand: ' ', productName: '', actives: [] }) !== '') throw new Error('blank title');
+function grayPixels(width: number, height: number, fill: (x: number) => number): Uint8ClampedArray {
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const offset = (y * width + x) * 4;
+      const tone = fill(x);
+      data[offset] = tone;
+      data[offset + 1] = tone;
+      data[offset + 2] = tone;
+      data[offset + 3] = 255;
+    }
+  }
+  return data;
+}
+const flatScore = laplacianVariance(grayPixels(8, 8, () => 40), 8, 8);
+const edgeScore = laplacianVariance(grayPixels(8, 8, (x) => (x < 4 ? 0 : 255)), 8, 8);
+if (!(edgeScore > flatScore)) throw new Error(`sharpness flat ${flatScore} edge ${edgeScore}`);
 
 let lockedBad = 0;
 for (const key of Object.keys(INSTANT_LOCKS)) {

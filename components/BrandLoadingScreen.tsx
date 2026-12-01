@@ -21,7 +21,7 @@ export default function BrandLoadingScreen({
 }) {
   return (
     <div style={{
-      minHeight: '60vh',
+      minHeight: fill ? 0 : '60vh',
       height: fill ? '100%' : undefined,
       flex: fill ? 1 : undefined,
       width: '100%',
@@ -29,12 +29,13 @@ export default function BrandLoadingScreen({
       alignItems: 'center',
       justifyContent: 'center',
       background: '#faf7f2',
-      padding: '2.5rem 1.25rem',
+      padding: fill ? '0.6rem' : '2.5rem 1.25rem',
       boxSizing: 'border-box',
+      overflow: 'hidden',
     }}>
       <style>{RING}</style>
       <div style={{ textAlign: 'center' }}>
-        <div style={{ position: 'relative', width: 168, height: 168, margin: '0 auto' }}>
+        <div style={{ position: 'relative', width: fill ? 92 : 168, height: fill ? 92 : 168, margin: '0 auto' }}>
           <div className="kyr-load-ring" aria-hidden="true" />
           <img
             src="/kyr-home-logo.png"
@@ -43,18 +44,18 @@ export default function BrandLoadingScreen({
             height={541}
             style={{
               position: 'absolute',
-              inset: 18,
-              width: 'calc(100% - 36px)',
-              height: 'calc(100% - 36px)',
+              inset: fill ? 8 : 18,
+              width: fill ? 'calc(100% - 16px)' : 'calc(100% - 36px)',
+              height: fill ? 'calc(100% - 16px)' : 'calc(100% - 36px)',
               objectFit: 'contain',
             }}
           />
         </div>
         <p style={{
-          margin: '1.15rem 0 0',
+          margin: fill ? '0.45rem 0 0' : '1.15rem 0 0',
           color: '#1a2e27',
           fontWeight: 700,
-          fontSize: '1.2rem',
+          fontSize: fill ? '0.95rem' : '1.2rem',
           letterSpacing: '0.01em',
           fontFamily: 'var(--font-inter), sans-serif',
         }}>

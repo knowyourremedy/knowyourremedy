@@ -14,11 +14,16 @@ import { confidentCatalogMatch } from '@/lib/scan/catalogMatch';
 import {
   REAR_CAMERA_VIDEO,
   applyTorch,
+  applyZoom,
   focusAt,
+  formatZoom,
   normalizedVideoPoint,
   prepareCameraTrack,
-  torchSupported,
+  readCameraCapabilities,
+  zoomStops,
+  type ZoomRange,
 } from '@/lib/scan/cameraControls';
+import { sharpestFrame } from '@/lib/scan/sharpestFrame';
 import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence, type ConfirmCandidate } from '@/lib/scan/instantGrade';
 import { instantGradeTitle, type LabelTitleInput } from '@/lib/scan/labelTitle';
@@ -579,6 +584,9 @@ function CaptureStep({
   const trackRef = useRef<MediaStreamTrack | null>(null);
   const [ready, setReady] = useState(false);
   const [torchAvailable, setTorchAvailable] = useState(false);
+  const [zoomRange, setZoomRange] = useState<ZoomRange | null>(null);
+  const [zoom, setZoom] = useState<number | null>(null);
+  const [capturing, setCapturing] = useState(false);
   const [focusRing, setFocusRing] = useState<{ x: number; y: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -587,6 +595,7 @@ function CaptureStep({
     if (!video) return;
     let stream: MediaStream | null = null;
     let cancelled = false;
+    const timers: number[] = [];
     navigator.mediaDevices.getUserMedia({
       video: REAR_CAMERA_VIDEO,
       audio: false,
@@ -602,8 +611,19 @@ function CaptureStep({
       video.srcObject = next;
       const track = next.getVideoTracks()[0] ?? null;
       trackRef.current = track;
-      const supported = track ? torchSupported(track) : false;
-      setTorchAvailable(supported);
+      const readCaps = () => {
+        const live = trackRef.current;
+        if (!live || cancelled) return;
+        const raw = live.getCapabilities?.();
+        if (!raw || Object.keys(raw).length === 0) return;
+        const caps = readCameraCapabilities(live);
+        setTorchAvailable(caps.torch);
+        setZoomRange(caps.zoom);
+        if (!caps.torch) onTorchChange(false);
+      };
+      readCaps();
+      for (const delay of [250, 600]) timers.push(window.setTimeout(readCaps, delay));
+      const supported = track ? readCameraCapabilities(track).torch : false;
       if (track) void prepareCameraTrack(track);
       if (supported && torchOn && track) {
         void applyTorch(track, true).then((ok) => {
@@ -620,9 +640,14 @@ function CaptureStep({
     });
     return () => {
       cancelled = true;
+      for (const timer of timers) window.clearTimeout(timer);
       const track = trackRef.current;
       trackRef.current = null;
-      if (track) void applyTorch(track, false);
+      if (track) {
+        const range = readCameraCapabilities(track).zoom;
+        if (range) void applyZoom(track, zoomStops(range).wide);
+        void applyTorch(track, false);
+      }
       stream?.getTracks().forEach((item) => item.stop());
     };
     // The stream is opened once per photo step. torchOn is the session choice at open.
@@ -643,6 +668,17 @@ function CaptureStep({
     });
   }
 
+  function toggleZoom() {
+    const track = trackRef.current;
+    if (!track || !zoomRange) return;
+    const stops = zoomStops(zoomRange);
+    const current = zoom ?? stops.wide;
+    const next = Math.abs(current - stops.wide) < 0.05 ? stops.tight : stops.wide;
+    void applyZoom(track, next).then((ok) => {
+      if (ok) setZoom(next);
+    });
+  }
+
   function focusVideo(event: MouseEvent<HTMLVideoElement>) {
     const video = videoRef.current;
     const track = trackRef.current;
@@ -655,17 +691,16 @@ function CaptureStep({
     void focusAt(track, point.x, point.y);
   }
 
-  function takePhoto() {
+  async function takePhoto() {
     const video = videoRef.current;
-    if (!video || video.videoWidth === 0) return;
-    const scale = Math.min(1, 480 / video.videoWidth);
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
-    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
-    const context = canvas.getContext('2d');
-    if (!context) return;
-    context.drawImage(video, 0, 0, canvas.width, canvas.height);
-    onShot(canvas.toDataURL('image/jpeg', 0.6));
+    if (!video || capturing || video.videoWidth === 0) return;
+    setCapturing(true);
+    try {
+      const shot = await sharpestFrame(video);
+      if (shot) onShot(shot);
+    } finally {
+      setCapturing(false);
+    }
   }
 
   const heading = retake
@@ -706,6 +741,11 @@ function CaptureStep({
             <BrandLoadingScreen fill />
           </div>
         )}
+        {zoomRange ? (
+          <button type="button" onClick={toggleZoom} style={{ ...flashButton, left: 12, right: 'auto' }}>
+            {formatZoom(zoom ?? zoomStops(zoomRange).wide)}
+          </button>
+        ) : null}
         {torchAvailable ? (
           <button
             type="button"
@@ -717,7 +757,7 @@ function CaptureStep({
           </button>
         ) : null}
         {focusRing ? <span style={{ ...focusRingStyle, left: focusRing.x, top: focusRing.y }} /> : null}
-        <button type="button" disabled={!ready} onClick={takePhoto} style={shutter}>
+        <button type="button" disabled={!ready || capturing} onClick={() => { void takePhoto(); }} style={shutter}>
           {PHOTO_PROMPT}
         </button>
       </div>
@@ -744,10 +784,12 @@ function ReviewPhoto({
   onClear?: () => void;
 }) {
   return (
-    <figure style={{ position: 'relative', margin: '0.85rem 0 0' }}>
-      <img src={src} alt={label} style={photo} />
-      <span style={photoTag}>{label}</span>
-      <button type="button" onClick={onRetake} style={retakePill}>× Retake</button>
+    <figure style={{ margin: '0.85rem 0 0' }}>
+      <div style={{ position: 'relative' }}>
+        <img src={src} alt={label} style={photo} />
+        <span style={photoTag}>{label}</span>
+        <button type="button" onClick={onRetake} style={retakePill}>× Retake</button>
+      </div>
       {onClear ? (
         <button type="button" onClick={onClear} style={clearPhoto}>Remove this photo</button>
       ) : null}

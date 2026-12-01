@@ -6,10 +6,14 @@ import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import {
   REAR_CAMERA_VIDEO,
   applyTorch,
+  applyZoom,
   focusAt,
+  formatZoom,
   normalizedVideoPoint,
   prepareCameraTrack,
   readCameraCapabilities,
+  zoomStops,
+  type ZoomRange,
 } from '@/lib/scan/cameraControls';
 
 const GREEN = '#2d4a3e';
@@ -28,6 +32,8 @@ export default function ScanCamera({
   const [ready, setReady] = useState(false);
   const [torchOn, setTorchOn] = useState(false);
   const [torchAvailable, setTorchAvailable] = useState(false);
+  const [zoomRange, setZoomRange] = useState<ZoomRange | null>(null);
+  const [zoom, setZoom] = useState<number | null>(null);
   const [focusRing, setFocusRing] = useState<{ x: number; y: number } | null>(null);
   onCodeRef.current = onCode;
   onErrorRef.current = onError;
@@ -43,6 +49,17 @@ export default function ScanCamera({
         return;
       }
       setTorchOn(next);
+    });
+  }
+
+  function toggleZoom() {
+    const track = trackRef.current;
+    if (!track || !zoomRange) return;
+    const stops = zoomStops(zoomRange);
+    const current = zoom ?? stops.wide;
+    const next = Math.abs(current - stops.wide) < 0.05 ? stops.tight : stops.wide;
+    void applyZoom(track, next).then((ok) => {
+      if (ok) setZoom(next);
     });
   }
 
@@ -96,6 +113,7 @@ export default function ScanCamera({
       const caps = readCameraCapabilities(track);
       const raw = track.getCapabilities?.();
       const empty = !raw || Object.keys(raw).length === 0;
+      if (!empty) setZoomRange(caps.zoom);
       if (caps.torch) {
         setTorchAvailable(true);
         clearPolls();
@@ -164,6 +182,8 @@ export default function ScanCamera({
       const track = trackRef.current;
       if (track) {
         track.onunmute = null;
+        const range = readCameraCapabilities(track).zoom;
+        if (range) void applyZoom(track, zoomStops(range).wide);
         void applyTorch(track, false);
       }
       clearPolls();
@@ -207,6 +227,11 @@ export default function ScanCamera({
           <BrandLoadingScreen fill />
         </div>
       )}
+      {zoomRange ? (
+        <button type="button" onClick={toggleZoom} style={{ ...flashButton, left: 12, right: 'auto' }}>
+          {formatZoom(zoom ?? zoomStops(zoomRange).wide)}
+        </button>
+      ) : null}
       {torchAvailable ? (
         <button
           type="button"
