@@ -30,6 +30,10 @@ import {
 import type { RatingRecord } from '../lib/ratingRecord';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '../lib/scan/instantLockMap';
 import { ingredientCountsTowardLimitedStack } from '../lib/scan-preview/limitedStackEligibility';
+import { plainIngredientWhy } from '../lib/scan-preview/plainLanguage';
+import { ingredientWhy } from '../lib/scan-preview/previewClient';
+import { PUBLISHED_SOURCE_NAMES } from '../lib/scan-preview/consumerWhy';
+import type { RiskLevel } from '../lib/ratingRecord';
 
 function show(name: string, lines: string[]) {
   const result = instantGradeFromLines(lines);
@@ -872,4 +876,100 @@ console.log('instant grade screen', JSON.stringify({
   avoid: avoidScreen.open,
   avoidLone: avoidLone.open,
   legacyIngredients: legacyRecord.inactiveIngredients.length,
+}));
+
+const SHOPPER_JARGON = /founder lock|founder locked|the founder|prior-lock|prior locks were not|re-eval|three-or-more|dock rule|§\s*[0-9]|methodology|\bt\d+[a-z]\b|\bL10\d\d\b|exact token|exact printed string|bare\b[^.]{0,80}\brow\b|ingredient rules|ingredient lock|\btoken\b|\block\b/i;
+const LABEL_SOURCE = /dailymed|dsld|methodology/i;
+
+function assertShopperWhy(
+  label: string,
+  why: { body: string; sourceName: string | null },
+  level: RiskLevel,
+) {
+  if (SHOPPER_JARGON.test(why.body)) {
+    throw new Error(`${label} still has internal wording: ${why.body.slice(0, 180)}`);
+  }
+  if (level === 'limited' || level === 'high') {
+    if (!why.sourceName || !PUBLISHED_SOURCE_NAMES.has(why.sourceName) || LABEL_SOURCE.test(why.sourceName)) {
+      throw new Error(`${label} source ${why.sourceName ?? 'none'}`);
+    }
+  }
+}
+
+let scrubbedExplainers = 0;
+let methodologyReplaced = 0;
+for (const [name, tier] of Object.entries(INSTANT_LOCKS)) {
+  const raw = plainIngredientWhy({
+    name,
+    riskLevel: tier,
+    source: 'Methodology §5 (founder lock t138u)',
+  }) ?? '';
+  const shown = ingredientWhy({
+    name,
+    riskLevel: tier,
+    source: 'Methodology exact token (instant grade lock map)',
+  });
+  const unsourced = ingredientWhy({ name, riskLevel: tier });
+  assertShopperWhy(name, shown, tier);
+  assertShopperWhy(`${name} instant`, unsourced, tier);
+  if (SHOPPER_JARGON.test(raw)) scrubbedExplainers += 1;
+  if ((tier === 'limited' || tier === 'high') && shown.sourceName !== 'Methodology') methodologyReplaced += 1;
+}
+
+const samples: { name: string; must: RegExp; source: string }[] = [
+  { name: 'polyethylene glycol', must: /ethylene oxide/, source: 'U.S. National Toxicology Program' },
+  { name: 'propylene glycol', must: /solvent/, source: 'European Food Safety Authority' },
+  { name: 'sucralose', must: /DNA|gut/i, source: 'European Food Safety Authority' },
+  { name: 'acesulfame potassium', must: /microbiome|DNA/i, source: 'European Food Safety Authority' },
+  { name: 'saccharin', must: /cancer/i, source: 'U.S. National Toxicology Program' },
+  { name: 'polysorbate 80', must: /gut barrier/i, source: 'European Food Safety Authority' },
+  { name: 'tapioca maltodextrin', must: /sweetener|starch/i, source: 'Joint FAO/WHO Expert Committee on Food Additives' },
+  { name: 'gomct', must: /medium-chain triglyceride/i, source: 'European Food Safety Authority' },
+  { name: 'medium chain triglycerides', must: /plant/i, source: 'European Food Safety Authority' },
+  { name: 'natural flavors', must: /flavor/i, source: 'Environmental Working Group' },
+  { name: 'methacrylic acid copolymer', must: /enteric/i, source: 'European Medicines Agency' },
+  { name: 'fd c red 40', must: /dye/i, source: 'Center for Science in the Public Interest' },
+];
+for (const sample of samples) {
+  const tier = INSTANT_LOCKS[sample.name];
+  if (tier !== 'limited' && tier !== 'high') throw new Error(`${sample.name} tier ${tier}`);
+  const why = ingredientWhy({
+    name: sample.name,
+    riskLevel: tier,
+    source: 'Methodology §5',
+  });
+  if (!sample.must.test(why.body)) throw new Error(`${sample.name} lost the reason: ${why.body}`);
+  if (why.sourceName !== sample.source) throw new Error(`${sample.name} source ${why.sourceName}`);
+}
+const carnauba = ingredientWhy({
+  name: 'carnauba wax',
+  riskLevel: INSTANT_LOCKS['carnauba wax'],
+  source: 'Methodology §5 Cleared (Carnauba wax — founder lock t133u; §4 prior-lock re-eval; supersedes L1002).',
+});
+assertShopperWhy('carnauba wax', carnauba, INSTANT_LOCKS['carnauba wax']);
+if (!/wax|coating/i.test(carnauba.body)) throw new Error(`carnauba reason ${carnauba.body}`);
+
+let storedScrubbed = 0;
+for (const file of readdirSync('lib/rating-drafts')) {
+  if (!file.endsWith('.ts')) continue;
+  const text = readFileSync(join('lib/rating-drafts', file), 'utf8');
+  for (const match of text.matchAll(/'((?:\\'|[^'])*That is why it is (Cleared|Limited risk|Moderate risk|High risk|Usable)\.)'/g)) {
+    const stored = match[1].replace(/\\'/g, "'");
+    const level: RiskLevel = /High risk/.test(match[2])
+      ? 'high'
+      : /Limited risk/.test(match[2])
+        ? 'limited'
+        : /Moderate risk|Usable/.test(match[2])
+          ? 'moderate'
+          : 'cleared';
+    const shown = ingredientWhy({ name: 'Stored ingredient', riskLevel: level, why: stored });
+    assertShopperWhy(`${file} stored`, shown, level);
+    if (SHOPPER_JARGON.test(stored)) storedScrubbed += 1;
+  }
+}
+
+console.log('consumer explainers', JSON.stringify({
+  scrubbedExplainers,
+  methodologyReplaced,
+  storedScrubbed,
 }));
