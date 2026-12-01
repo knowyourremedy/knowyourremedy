@@ -119,7 +119,31 @@ export default function HistoryScreen({
       padding: '1.2rem 1.1rem 5.5rem',
       fontFamily: 'var(--font-inter), sans-serif',
     }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <div style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: 8,
+        width: '100%',
+        maxWidth: '100%',
+        minWidth: 0,
+      }}>
+        <span style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 4,
+          flexShrink: 0,
+          color: '#6b756f',
+          fontSize: '0.68rem',
+          fontWeight: 600,
+          lineHeight: 1,
+          whiteSpace: 'nowrap',
+        }}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 5h16l-6 7.2V19l-4 2v-8.8L4 5z" stroke="#6b756f" strokeWidth="1.8" strokeLinejoin="round" />
+          </svg>
+          Filter:
+        </span>
         {FILTERS.map((chip) => {
           const selected = filter === chip.id;
           return (
