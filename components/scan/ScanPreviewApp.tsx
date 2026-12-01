@@ -29,6 +29,7 @@ import CabinetScreen from './CabinetScreen';
 import HistoryScreen from './HistoryScreen';
 import PostScanProductScreen from './PostScanProductScreen';
 import ScanCamera from './ScanCamera';
+import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import ScannerStage from './ScannerStage';
 import SearchScreen, { EMPTY_SEARCH_STATE, type SearchViewState } from './SearchScreen';
 import { ScanMissScreen } from './ScanMissScreen';
@@ -456,18 +457,20 @@ export default function ScanPreviewApp({
               />
             )}
             {lookupBusy && !cameraOpen && !productOpen && (
-              <div style={{ padding: '1.25rem 1.1rem', fontSize: '0.95rem', fontWeight: 700, color: '#2d4a3e' }}>
-                Loading…
-              </div>
+              <BrandLoadingScreen fill />
             )}
             {productOpen && !fullRecord && !cameraOpen && (
-              <div style={{ padding: '1.25rem 1.1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
-                {productMissing
-                  ? 'This product is not in the catalog.'
-                  : catalog.status === 'error'
-                    ? catalog.error ?? 'Ratings are unavailable.'
-                    : 'Loading ratings…'}
-              </div>
+              productMissing ? (
+                <div style={{ padding: '1.25rem 1.1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
+                  This product is not in the catalog.
+                </div>
+              ) : catalog.status === 'error' ? (
+                <div style={{ padding: '1.25rem 1.1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
+                  {catalog.error ?? 'Ratings are unavailable.'}
+                </div>
+              ) : (
+                <BrandLoadingScreen fill />
+              )
             )}
             <div
               style={{

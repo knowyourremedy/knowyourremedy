@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import BrandLoadingScreen from '@/components/BrandLoadingScreen'
 import { supabase } from '@/lib/supabase'
 
 type Profile = {
@@ -84,8 +85,8 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#fafaf7] flex items-center justify-center">
-        <p className="text-sm text-[#6b6b6b]">Loading your account...</p>
+      <main className="min-h-screen bg-[#faf7f2]">
+        <BrandLoadingScreen />
       </main>
     )
   }

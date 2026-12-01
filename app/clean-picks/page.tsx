@@ -1,6 +1,7 @@
 'use client';
 
 import CategoryTile from '@/components/clean-picks/CategoryTile';
+import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import { useCleanPicks } from '@/lib/clean-picks/useCleanPicks';
 
 // ─── Category metadata ─────────────────────────────────────
@@ -55,6 +56,13 @@ export default function CleanPicksPage() {
     if (!name) return 0;
     return rows.filter((row) => row.category === name).length;
   };
+  if (status === 'loading') {
+    return (
+      <main style={{ backgroundColor: '#faf7f2', minHeight: '100vh' }}>
+        <BrandLoadingScreen />
+      </main>
+    );
+  }
   return (
     <main style={{
       maxWidth: '900px',
@@ -147,9 +155,7 @@ export default function CleanPicksPage() {
         <strong style={{ color: '#2d4a3e' }}>3 of 5 categories live.</strong>{' '}
         {status === 'error'
           ? error ?? 'Clean Picks are unavailable.'
-          : status === 'loading'
-            ? 'Loading Clean Picks…'
-            : `Pain & Fever (${countFor('pain-fever')} picks), Cold & Flu (${countFor('cold-flu')} picks), and Allergies (${countFor('allergies')} picks) are live. Sleep and First Aid coming next — sign up below to be notified.`}
+          : `Pain & Fever (${countFor('pain-fever')} picks), Cold & Flu (${countFor('cold-flu')} picks), and Allergies (${countFor('allergies')} picks) are live. Sleep and First Aid coming next — sign up below to be notified.`}
       </div>
 
       {/* Email signup */}

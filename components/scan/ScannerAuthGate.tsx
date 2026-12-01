@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import AuthForm from '@/components/AuthForm';
+import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import { supabase } from '@/lib/supabase';
 
 export default function ScannerAuthGate({ children }: { children: ReactNode }) {
@@ -31,16 +32,8 @@ export default function ScannerAuthGate({ children }: { children: ReactNode }) {
 
   if (!ready) {
     return (
-      <main style={{
-        minHeight: '50vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: '#faf7f2',
-        color: '#6b6b6b',
-        fontFamily: 'var(--font-inter), sans-serif',
-      }}>
-        Loading...
+      <main style={{ minHeight: '100vh', background: '#faf7f2' }}>
+        <BrandLoadingScreen />
       </main>
     );
   }

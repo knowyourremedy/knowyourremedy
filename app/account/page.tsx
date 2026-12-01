@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import AuthForm from '@/components/AuthForm'
 import AccountDashboard from '@/components/AccountDashboard'
+import BrandLoadingScreen from '@/components/BrandLoadingScreen'
 import { supabase } from '@/lib/supabase'
 
 export default function AccountPage() {
@@ -52,8 +53,8 @@ export default function AccountPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#fafaf7] flex items-center justify-center">
-        <p className="text-sm text-[#6b6b6b]">Loading...</p>
+      <main className="min-h-screen bg-[#faf7f2]">
+        <BrandLoadingScreen />
       </main>
     )
   }
