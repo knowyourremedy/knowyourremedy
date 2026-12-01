@@ -23,19 +23,19 @@ const SRC: Record<ContainerShape, string> = {
 };
 
 const ZONE: Record<ContainerShape, CSSProperties> = {
-  bottle: { top: '36%', left: '22%', width: '56%', height: '24%' },
-  dropper: { top: '48%', left: '34%', width: '32%', height: '28%' },
-  jar: { top: '32%', left: '24%', width: '52%', height: '36%' },
-  box: { top: '18%', left: '18%', width: '64%', height: '28%' },
-  spray: { top: '52%', left: '34%', width: '32%', height: '26%' },
-  liquid: { top: '34%', left: '24%', width: '46%', height: '40%' },
-  'liquid-pink': { top: '34%', left: '24%', width: '52%', height: '40%' },
-  'liquid-amber': { top: '36%', left: '24%', width: '52%', height: '36%' },
-  tube: { top: '24%', left: '36%', width: '28%', height: '42%' },
-  tub: { top: '34%', left: '16%', width: '68%', height: '26%' },
+  bottle: { top: '31%', left: '16%', width: '68%', height: '42%' },
+  dropper: { top: '44%', left: '28%', width: '44%', height: '36%' },
+  jar: { top: '28%', left: '18%', width: '64%', height: '44%' },
+  box: { top: '14%', left: '12%', width: '76%', height: '38%' },
+  spray: { top: '46%', left: '26%', width: '48%', height: '34%' },
+  liquid: { top: '28%', left: '18%', width: '58%', height: '48%' },
+  'liquid-pink': { top: '28%', left: '16%', width: '66%', height: '48%' },
+  'liquid-amber': { top: '30%', left: '16%', width: '66%', height: '44%' },
+  tube: { top: '20%', left: '30%', width: '40%', height: '50%' },
+  tub: { top: '28%', left: '12%', width: '76%', height: '36%' },
   'pellet-tube': { top: '23%', left: '39.5%', width: '21%', height: '50%' },
-  'liquid-green': { top: '34%', left: '22%', width: '48%', height: '40%' },
-  blister: { top: '36%', left: '28%', width: '44%', height: '22%' },
+  'liquid-green': { top: '28%', left: '18%', width: '58%', height: '48%' },
+  blister: { top: '24%', left: '12%', width: '76%', height: '42%' },
 };
 
 const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube', 'pellet-tube']);
@@ -49,28 +49,38 @@ const FLAT_LIGHT = 'linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(0,0,
 const EDGE_FADE = 'linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%)';
 const PELLET_INK = '#1A4E8A';
 
-function wrapSize(text: string, narrow: boolean): string {
-  const parts = text.split(/[\s-]+/).filter(Boolean);
-  const longest = parts.reduce((max, part) => Math.max(max, part.length), 0);
-  const bulky = text.replace(/\s+/g, '').length;
-  const score = Math.max(longest, bulky > 10 ? bulky : 0);
-  if (narrow) {
-    if (score >= 12) return '6px';
-    if (score >= 9) return '6.5px';
-    return '7.5px';
-  }
-  if (score >= 12) return '6.5px';
-  if (score >= 9) return '7.5px';
-  if (score >= 7) return '8.5px';
-  return '10px';
+function fitBrand(text: string, narrow: boolean): string {
+  const count = Math.max(text.replace(/\s+/g, '').length, 1);
+  const width = narrow ? 32 : 62;
+  const size = width / (count * 0.58);
+  const clamped = Math.max(6.5, Math.min(narrow ? 8.5 : 10, size));
+  return `${Math.round(clamped * 10) / 10}px`;
 }
 
-const inkLine: CSSProperties = {
+const oneLine: CSSProperties = {
+  display: 'block',
+  width: '100%',
   maxWidth: '100%',
-  overflowWrap: 'anywhere',
-  wordBreak: 'break-word',
+  whiteSpace: 'nowrap',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
   textAlign: 'center',
-  lineHeight: 1.12,
+  lineHeight: 1.15,
+  flexShrink: 0,
+  wordBreak: 'normal',
+};
+
+const twoLine: CSSProperties = {
+  display: '-webkit-box',
+  width: '100%',
+  maxWidth: '100%',
+  WebkitLineClamp: 2,
+  WebkitBoxOrient: 'vertical',
+  overflow: 'hidden',
+  wordBreak: 'normal',
+  overflowWrap: 'break-word',
+  textAlign: 'center',
+  lineHeight: 1.15,
 };
 
 export default function CabinetContainer({
@@ -99,7 +109,7 @@ export default function CabinetContainer({
   const cylinder = CYLINDER.has(shape);
   const flat = FLAT.has(shape);
   const ink = getBrandLabelColor(brand || brandLine);
-  const brandSize = wrapSize(brandLine, tight && !wide);
+  const brandSize = fitBrand(brandLine, tight && !wide);
   const detailText = detail && detail.trim() && detail.trim().toLowerCase() !== (subtitle ?? '').trim().toLowerCase()
     && !(subtitle ?? '').toLowerCase().includes(detail.trim().toLowerCase())
     ? detail.trim()
@@ -127,14 +137,15 @@ export default function CabinetContainer({
     justifyContent: 'center',
     position: 'relative',
   } : {
-    display: wide ? 'flex' : 'inline-flex',
+    display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    width: wide ? '100%' : 'fit-content',
-    maxWidth: wide ? '100%' : '94%',
-    minWidth: wide ? undefined : '48%',
-    padding: wide ? '4px 5px' : tight ? '3px 6px' : '4px 8px',
+    width: '100%',
+    height: '100%',
+    maxWidth: '100%',
+    boxSizing: 'border-box',
+    padding: '4px 3px',
     borderRadius: cylinder ? (wide ? 10 : 8) : flat ? 4 : 6,
     backgroundColor: ink,
     backgroundImage: cylinder ? CYLINDER_LIGHT : flat ? FLAT_LIGHT : 'none',
@@ -189,8 +200,9 @@ export default function CabinetContainer({
           ...ZONE[shape],
           overflow: 'hidden',
           display: 'flex',
-          alignItems: shape === 'pellet-tube' ? 'stretch' : 'center',
-          justifyContent: 'center',
+          flexDirection: 'column',
+          alignItems: 'stretch',
+          justifyContent: 'stretch',
           pointerEvents: 'none',
           background: 'transparent',
         }}>
@@ -238,11 +250,13 @@ export default function CabinetContainer({
           ) : pharmacy ? (
             <span style={{
               width: '100%',
+              height: '100%',
               display: 'flex',
               flexDirection: 'column',
               borderRadius: tight ? 6 : 8,
               overflow: 'hidden',
               position: 'relative',
+              boxSizing: 'border-box',
               boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 1.5px rgba(0,0,0,0.24), 0 1px 2px rgba(0,0,0,0.12)',
             }}>
               <span style={{
@@ -250,10 +264,10 @@ export default function CabinetContainer({
                 color: 'rgba(255,255,255,0.96)',
                 fontSize: brandSize,
                 fontWeight: 800,
-                letterSpacing: '0.02em',
+                letterSpacing: '0.01em',
                 textTransform: 'uppercase',
-                padding: tight ? '2px 2px' : '3px 3px',
-                ...inkLine,
+                padding: '3px 3px 2px',
+                ...oneLine,
               }}>
                 {brandLine}
               </span>
@@ -265,26 +279,29 @@ export default function CabinetContainer({
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
-                  padding: '2px 2px 3px',
-                  gap: 0,
-                  maxWidth: '100%',
+                  justifyContent: 'center',
+                  flex: 1,
+                  minHeight: 0,
+                  padding: '3px 3px 4px',
+                  gap: 1,
+                  boxSizing: 'border-box',
                 }}>
-                  {subtitle?.split(' · ').map((part) => (
-                    <span key={part} style={{
-                      fontSize: wrapSize(part, tight),
+                  {subtitle ? (
+                    <span style={{
+                      fontSize: tight ? '7px' : '8px',
                       fontWeight: 700,
                       color: '#1C2430',
-                      ...inkLine,
+                      ...twoLine,
                     }}>
-                      {part}
+                      {subtitle}
                     </span>
-                  ))}
+                  ) : null}
                   {detailText ? (
                     <span style={{
-                      fontSize: subtitleSize,
+                      fontSize: '7px',
                       fontWeight: 650,
                       color: '#1C2430',
-                      ...inkLine,
+                      ...oneLine,
                     }}>
                       {detailText}
                     </span>
@@ -303,22 +320,25 @@ export default function CabinetContainer({
           ) : colored ? (
             <span style={{
               width: '100%',
+              height: '100%',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
               position: 'relative',
               gap: 1,
+              boxSizing: 'border-box',
+              padding: '3px 2px',
+              overflow: 'hidden',
             }}>
               <span style={{
                 color: printedInk,
                 fontSize: brandSize,
                 fontWeight: 800,
-                letterSpacing: '0.02em',
+                letterSpacing: '0.01em',
                 textTransform: 'uppercase',
                 textShadow: printedShadow,
-                width: '100%',
-                ...inkLine,
+                ...oneLine,
               }}>
                 {brandLine}
               </span>
@@ -327,26 +347,24 @@ export default function CabinetContainer({
                 height: 1,
                 background: 'rgba(255,255,255,0.78)',
               }} />
-              {subtitle?.split(' · ').map((part, index) => (
-                <span key={part} style={{
+              {subtitle ? (
+                <span style={{
                   color: printedInk,
-                  fontSize: index === 0 ? wrapSize(part, tight) : subtitleSize,
+                  fontSize: tight ? '7px' : '8px',
                   fontWeight: 800,
                   textShadow: printedShadow,
-                  width: '100%',
-                  ...inkLine,
+                  ...twoLine,
                 }}>
-                  {part}
+                  {subtitle}
                 </span>
-              ))}
+              ) : null}
               {detailText ? (
                 <span style={{
                   color: printedInk,
-                  fontSize: subtitleSize,
+                  fontSize: '7px',
                   fontWeight: 700,
                   textShadow: printedShadow,
-                  width: '100%',
-                  ...inkLine,
+                  ...oneLine,
                 }}>
                   {detailText}
                 </span>
@@ -374,34 +392,31 @@ export default function CabinetContainer({
                 color: printedInk,
                 fontSize: brandSize,
                 fontWeight: 800,
-                letterSpacing: '0.02em',
+                letterSpacing: '0.01em',
                 textTransform: 'uppercase',
                 textShadow: printedShadow,
-                width: '100%',
-                ...inkLine,
+                ...oneLine,
               }}>
                 {brandLine}
               </span>
-              {subtitle?.split(' · ').map((part) => (
-                <span key={part} style={{
-                  color: printedInk,
-                  fontSize: subtitleSize,
-                  fontWeight: 700,
-                  textShadow: printedShadow,
-                  width: '100%',
-                  ...inkLine,
-                }}>
-                  {part}
-                </span>
-              ))}
-              {detailText ? (
+              {subtitle ? (
                 <span style={{
                   color: printedInk,
                   fontSize: subtitleSize,
                   fontWeight: 700,
                   textShadow: printedShadow,
-                  width: '100%',
-                  ...inkLine,
+                  ...twoLine,
+                }}>
+                  {subtitle}
+                </span>
+              ) : null}
+              {detailText ? (
+                <span style={{
+                  color: printedInk,
+                  fontSize: '7px',
+                  fontWeight: 700,
+                  textShadow: printedShadow,
+                  ...oneLine,
                 }}>
                   {detailText}
                 </span>
@@ -413,14 +428,15 @@ export default function CabinetContainer({
       </span>
       <span aria-hidden="true" style={{
         position: 'absolute',
-        left: '18%',
-        right: '18%',
-        bottom: '1.2%',
-        height: 7,
+        left: '8%',
+        right: '8%',
+        bottom: '0%',
+        height: '16%',
         borderRadius: '50%',
-        background: 'rgba(43, 32, 18, 0.34)',
-        filter: 'blur(1px)',
+        background: 'radial-gradient(ellipse at center, rgba(36,22,10,0.28), rgba(36,22,10,0) 70%)',
+        filter: 'blur(1.5px)',
         pointerEvents: 'none',
+        zIndex: 0,
       }} />
     </button>
   );
