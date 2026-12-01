@@ -293,6 +293,12 @@ const wholeFoods = searchCardTitle({
 if (wholeFoods.includes('365') || /[,.\-–—/·(]$/.test(wholeFoods) || /softgels?$/i.test(wholeFoods)) {
   throw new Error(`whole foods ${wholeFoods}`);
 }
+const afrin = searchCardTitle({
+  brand: 'Afrin',
+  productName: 'Afrin Saline Daily Care Nasal Mist (4.5 oz)',
+  form: 'nasal mist',
+});
+if (afrin === '(4.5 oz)' || !afrin.toLowerCase().includes('saline')) throw new Error(`afrin title ${afrin}`);
 const forms: Array<[string, string]> = [
   ['capsule', 'Capsules'],
   ['caplet', 'Caplets'],

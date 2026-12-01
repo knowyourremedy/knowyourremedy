@@ -282,12 +282,15 @@ export default function SearchScreen({
       minHeight: '100%',
       height: '100%',
       flex: 1,
+      width: '100%',
+      maxWidth: '100%',
+      minWidth: 0,
       boxSizing: 'border-box',
       padding: '1.1rem 1.05rem 1.25rem',
       fontFamily: 'var(--font-inter), sans-serif',
       display: 'flex',
       flexDirection: 'column',
-      overflow: 'hidden',
+      overflowX: 'hidden',
     }}>
       <style>{CHIP_SCROLL}</style>
       <input
@@ -365,8 +368,10 @@ export default function SearchScreen({
                 display: 'flex',
                 gap: 8,
                 overflowX: 'auto',
-                margin: '0.75rem -1.05rem 0',
-                padding: '0 1.05rem',
+                margin: '0.75rem 0 0',
+                width: '100%',
+                maxWidth: '100%',
+                minWidth: 0,
                 WebkitOverflowScrolling: 'touch',
                 flexShrink: 0,
               }}
@@ -410,6 +415,9 @@ export default function SearchScreen({
                 flexShrink: 0,
                 alignItems: 'center',
                 flexWrap: 'wrap',
+                width: '100%',
+                maxWidth: '100%',
+                minWidth: 0,
               }}
             >
               {categoryOn && VERDICT_FILTERS.map((verdict) => {
@@ -438,14 +446,16 @@ export default function SearchScreen({
                   </button>
                 );
               })}
+              {categoryOn && formChoices.length > 0 ? (
+                <span aria-hidden="true" style={{ width: 1, height: 16, background: '#ddd6ca', margin: '0 2px', flexShrink: 0 }} />
+              ) : null}
               {formChoices.length > 0 && (
                 <div style={{
-                  marginLeft: 'auto',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  background: visibleForms.length > 0 ? BRAND_GREEN : '#fff',
-                  color: visibleForms.length > 0 ? '#fff' : '#3a433e',
-                  border: `1px solid ${visibleForms.length > 0 ? BRAND_GREEN : '#d1d5db'}`,
+                  background: visibleForms.length > 0 ? BRAND_GREEN : '#f2ede4',
+                  color: visibleForms.length > 0 ? '#fff' : BRAND_GREEN,
+                  border: `1px solid ${visibleForms.length > 0 ? BRAND_GREEN : '#2d4a3e40'}`,
                   borderRadius: 999,
                   overflow: 'hidden',
                   flexShrink: 0,
@@ -504,10 +514,15 @@ export default function SearchScreen({
               flexWrap: 'wrap',
               gap: 6,
               marginTop: 8,
-              padding: '0.55rem',
+              padding: '0.7rem',
               background: '#fff',
               border: '1px solid #e5dfd4',
               borderRadius: 12,
+              boxShadow: '0 8px 20px rgba(45, 74, 62, 0.08)',
+              width: '100%',
+              maxWidth: '100%',
+              minWidth: 0,
+              boxSizing: 'border-box',
             }}>
               <button
                 type="button"
@@ -560,7 +575,7 @@ export default function SearchScreen({
             <div
               ref={listRef}
               onScroll={(event) => onStateChange({ listScrollTop: event.currentTarget.scrollTop })}
-              style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: '0.9rem', flex: 1, minHeight: 0, overflow: 'auto' }}
+              style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: '0.9rem', flex: 1, minHeight: 0, minWidth: 0, width: '100%', overflowY: 'auto', overflowX: 'hidden' }}
             >
               {visibleResults.map((tile) => {
                 const record = selectedVerdicts.length > 0
@@ -578,6 +593,8 @@ export default function SearchScreen({
                       gap: 12,
                       width: '100%',
                       height: 'auto',
+                      minHeight: 72,
+                      flexShrink: 0,
                       boxSizing: 'border-box',
                       background: '#fff',
                       border: '1px solid #ece7de',
@@ -586,36 +603,31 @@ export default function SearchScreen({
                       textAlign: 'left',
                       cursor: 'pointer',
                       fontFamily: 'inherit',
-                      overflow: 'hidden',
                     }}
                   >
                     <SearchThumb productName={record.productName} image={rowImage(record)} />
-                    <div style={{ flex: '1 1 auto', minWidth: 0, overflow: 'hidden' }}>
+                    <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3, textAlign: 'left' }}>
                       <div style={{
-                        fontSize: '15px',
+                        fontSize: '0.9rem',
                         fontWeight: 700,
                         color: '#1a2e27',
-                        lineHeight: 1.25,
+                        lineHeight: 1.3,
                         letterSpacing: '-0.01em',
                         display: '-webkit-box',
                         WebkitLineClamp: 2,
                         WebkitBoxOrient: 'vertical',
                         overflow: 'hidden',
-                        maxHeight: '2.5em',
-                        wordBreak: 'break-word',
                       }}>
                         {searchCardTitle(record)}
                       </div>
                       {searchCardLine(record) ? (
                         <div style={{
-                          fontSize: '13px',
-                          color: '#6b756f',
-                          marginTop: 4,
+                          fontSize: '0.76rem',
+                          color: '#5c6660',
                           lineHeight: 1.3,
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
                           whiteSpace: 'nowrap',
-                          maxHeight: '1.3em',
                         }}>
                           {searchCardLine(record)}
                         </div>
@@ -623,6 +635,7 @@ export default function SearchScreen({
                     </div>
                     <span style={{
                       flexShrink: 0,
+                      whiteSpace: 'nowrap',
                       color,
                       border: `1px solid ${color}`,
                       borderRadius: 999,
