@@ -2908,10 +2908,10 @@ function previewCatalogChecks6() {
     'Biofreeze',
     'biofreeze-pain-relief-spray-10-5-denatonium.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'capzasin-hp-arthritis-cream',
     'Capzasin',
-    'capzasin-hp-arthritis-cream.jpg',
+    'sanofi-mark.png',
   );
   assertExactCarton(
     'bengay-ultra-strength-patch-5',
@@ -3067,13 +3067,13 @@ function previewCatalogChecks7() {
   assertExactCarton('childrens-advil-suspension', 'Advil', 'childrens-advil-suspension.jpg');
   assertExactCarton('childrens-advil-suspension-dyefree', 'Advil', 'childrens-advil-suspension-dyefree.jpg');
   assertExactCarton('cvs-children-apap-dyed', 'CVS Health', 'cvs-children-apap-dyed.jpg');
-  assertExactCarton('365-ibuprofen-200-tio2', '365 Whole Foods Market', '365-ibuprofen-200-tio2.jpg');
+  assertBrandTextTile('365-ibuprofen-200-tio2', '365 Whole Foods Market', '365');
   assertExactCarton('topcare-es-pain-relief-softgels', 'TopCare', 'topcare-es-pain-relief-softgels.jpg');
   assertExactCarton('topcare-es-pain-relief-tablets', 'TopCare', 'topcare-es-pain-relief-tablets.jpg');
   assertExactCarton('topcare-ibuprofen-caplets', 'TopCare', 'topcare-ibuprofen-caplets.jpg');
   assertExactCarton('topcare-dual-action', 'TopCare', 'topcare-dual-action.jpg');
   assertBrandMark('family-wellness-es-apap-caplets', 'Family Wellness', 'family-wellness-mark.png');
-  assertExactCarton('rexall-pain-relief-apap', 'Rexall', 'rexall-pain-relief-apap.jpg');
+  assertBrandMark('rexall-pain-relief-apap', 'Rexall', 'rexall-mark.png');
   assertBrandMark('assured-ibuprofen-200', 'Assured', 'assured-mark.png');
   assertBrandMark('dg-health-ibuprofen-tablets', 'DG Health', 'dg-health-mark.png');
   assertBrandMark('dg-health-apap-dyed', 'DG Health', 'dg-health-mark.png');
@@ -3394,7 +3394,7 @@ function previewCatalogChecks7() {
   assertExactCarton('boiron-viscumalbum-pellets', 'Boiron', 'boiron-viscumalbum-pellets.jpg');
   assertExactCarton('boiron-xanthoxylumfraxineum-pellets', 'Boiron', 'boiron-xanthoxylumfraxineum-pellets.jpg');
   assertExactCarton('boiron-zincumsulphuricum-pellets', 'Boiron', 'boiron-zincumsulphuricum-pellets.jpg');
-  assertExactCarton('voltaren-arthritis-pain-gel', 'Voltaren', 'voltaren-arthritis-pain-gel.jpg');
+  assertBrandMark('voltaren-arthritis-pain-gel', 'Voltaren', 'voltaren-mark.png');
   assertExactCarton('aspercreme-arthritis-pain-gel-fragrance', 'Aspercreme', 'aspercreme-arthritis-pain-gel-fragrance.jpg');
   assertExactCarton('salonpas-pain-relieving-jet-spray', 'Salonpas', 'salonpas-pain-relieving-jet-spray.jpg');
   assertBrandMark('icy-hot-performance-dry-spray', 'Icy Hot', 'icy-hot-mark.png');
@@ -5694,10 +5694,10 @@ function previewCatalogChecks10() {
     'Amazon Elements',
     'amazon-elements-mark.png',
   );
-  assertExactCarton(
+  assertBrandMark(
     'manuka-health-lemon-ginger-lozenges',
     'Manuka Health',
-    'manuka-health-lemon-ginger-lozenges.jpg',
+    'manuka-health-mark.png',
   );
   assertExactCarton(
     'now-c-1000-with-bioflavonoids-250',
@@ -5967,7 +5967,7 @@ function previewCatalogChecks10() {
     'Neosporin',
     'neosporin-plus-pain-ointment.jpg',
   );
-  assertExactCarton('polysporin-ointment', 'Polysporin', 'polysporin-ointment.jpg');
+  assertBrandMark('polysporin-ointment', 'Polysporin', 'polysporin-mark.png');
   assertExactCarton(
     'equate-bacitracin-ointment',
     'Equate',
@@ -6095,7 +6095,7 @@ function previewCatalogChecks10() {
     'Benadryl',
     'benadryl-itch-stopping-cream.jpg',
   );
-  assertExactCarton('caladryl-clear', 'Caladryl', 'caladryl-clear.jpg');
+  assertBrandMark('caladryl-clear', 'Caladryl', 'caladryl-mark.png');
   assertExactCarton(
     'isopropyl-alcohol-dyed',
     'GNP (Good Neighbor Pharmacy)',
@@ -6116,10 +6116,10 @@ function previewCatalogChecks10() {
     'Equate',
     'equate-cortisone-simple.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'boogie-bottoms-rash-spray',
     'Boogie',
-    'boogie-bottoms-rash-spray.jpg',
+    'boogie-mark.png',
   );
   assertExactCarton(
     'boudreauxs-butt-paste',
@@ -9458,10 +9458,10 @@ function previewCatalogChecks12() {
     'Flonase',
     'flonase-b152-sensimist-120.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'flonase-b152-sensimist-child-60',
     'Flonase',
-    'flonase-b152-sensimist-child-60.jpg',
+    'flonase-mark.png',
   );
   {
     const nasalOwn: [string, string, string][] = [
@@ -9475,7 +9475,6 @@ function previewCatalogChecks12() {
       ['nasacort-b152-allergy-120', 'nasacort-b152-allergy', 'nasacort-b152-allergy-120.jpg'],
       ['flonase-b152-sensimist-60', 'flonase-sensimist-bkc-ps80', 'flonase-b152-sensimist-60.jpg'],
       ['flonase-b152-sensimist-120', 'flonase-sensimist-bkc-ps80', 'flonase-b152-sensimist-120.jpg'],
-      ['flonase-b152-sensimist-child-60', 'flonase-sensimist-bkc-ps80', 'flonase-b152-sensimist-child-60.jpg'],
       ['flonase-b153-sensimist-72', 'flonase-sensimist-bkc-ps80', 'flonase-b153-sensimist-72.jpg'],
       ['zaditor-b154-5ml', 'zaditor-bkc', 'zaditor.jpg'],
       ['rhinocort-b154-allergy-120', 'rhinocort-b154-allergy', 'rhinocort-b154-allergy-120.jpg'],
@@ -16800,7 +16799,6 @@ function previewCatalogChecks33() {
 
   {
     const allergyOwn: [string, string][] = [
-      ['pataday-b155-extra-25ml', 'pataday-b155-extra-25ml.jpg'],
       ['pataday-b155-once-25ml', 'pataday-b155-once-25ml.jpg'],
       ['pataday-b155-twice-5ml', 'pataday-b155-twice-5ml.jpg'],
       ['benadryl-b156-ultratabs-8', 'benadryl-b156-ultratabs-8.jpg'],
@@ -16813,7 +16811,6 @@ function previewCatalogChecks33() {
       ['benadryl-b157-dyed-4oz', 'benadryl-b157-dyed-4oz.jpg'],
       ['benadryl-b157-dyed-8oz', 'benadryl-b157-dyed-8oz.jpg'],
       ['benadryl-b157-ultratabs-12', 'benadryl-b157-ultratabs-12.jpg'],
-      ['benadryl-b158-chewables-20', 'benadryl-b158-chewables-20.jpg'],
       ['alavert-b160-citrus-60', 'alavert-b160-citrus-60.jpg'],
     ];
     for (const [id, file] of allergyOwn) {
@@ -17134,11 +17131,11 @@ function previewCatalogChecks33() {
   {
     // Pain & Fever night run 2026-10-15 3:00 AM PT batch 1.
     // New catalog letters. Exact package photos. Not a sibling face.
-    assertExactCarton(
-      'little-remedies-b167-fever-berry-2',
-      'Little Remedies',
-      'little-remedies-b167-fever-berry-2.jpg',
-    );
+    assertBrandMark(
+    'little-remedies-b167-fever-berry-2',
+    'Little Remedies',
+    'little-remedies-mark.png',
+  );
     assertExactCarton(
       'midol-b175-complete-gelcaps-24',
       'Midol',
@@ -17150,10 +17147,10 @@ function previewCatalogChecks33() {
       brand: 'Little Remedies',
     });
     if (
-      !berry?.verifiedSku
-      || !berry.url.endsWith('/little-remedies-b167-fever-berry-2.jpg')
+      berry?.verifiedSku
+      || !berry?.url.endsWith('/little-remedies-mark.png')
     ) {
-      throw new Error('Berry 2 fl oz must keep its own carton');
+      throw new Error('Berry 2 fl oz uses the Little Remedies mark');
     }
     const gelcaps = previewOverlayImage({
       id: 'midol-b175-complete-gelcaps-24',
@@ -17173,14 +17170,9 @@ function previewCatalogChecks33() {
     // Letter rows. Exact package photos. Not a sibling face.
     const coldCartons: [string, string, string, string][] = [
       ['afrin-b171-no-drip-extra-moisturizing-05', 'Afrin', 'afrin-b171-no-drip-extra-moisturizing', 'afrin-b171-no-drip-extra-moisturizing-05.jpg'],
-      ['afrin-b171-no-drip-original-05', 'Afrin', 'afrin-b171-no-drip-original', 'afrin-b171-no-drip-original-05.jpg'],
-      ['afrin-b171-original-05', 'Afrin', 'afrin-b171-original', 'afrin-b171-original-05.jpg'],
       ['afrin-b171-original-1', 'Afrin', 'afrin-b171-original', 'afrin-b171-original-1.jpg'],
-      ['afrin-b172-allergy-sinus-05', 'Afrin', 'afrin-b172-squeeze-menthol', 'afrin-b172-allergy-sinus-05.jpg'],
       ['afrin-b172-no-drip-severe-05', 'Afrin', 'afrin-b172-no-drip-severe', 'afrin-b172-no-drip-severe-05.jpg'],
-      ['afrin-b172-severe-05', 'Afrin', 'afrin-b172-squeeze-menthol', 'afrin-b172-severe-05.jpg'],
       ['afrin-b172-vapor-burst', 'Afrin', 'afrin-b172-vapor-burst', 'afrin-b172-vapor-burst.jpg'],
-      ['afrin-b173-no-drip-allergy-05', 'Afrin', 'afrin-b173-no-drip-allergy', 'afrin-b173-no-drip-allergy-05.jpg'],
       ['beekeepers-b165-cough-day-4', "Beekeeper's Naturals", 'beekeepers-b165-cough-day', 'beekeepers-b165-cough-day-4.jpg'],
       ['beekeepers-b165-kids-throat-1', "Beekeeper's Naturals", 'beekeepers-b165-kids-throat', 'beekeepers-b165-kids-throat-1.jpg'],
       ['beekeepers-b165-lozenges-14', "Beekeeper's Naturals", 'beekeepers-b165-lozenges', 'beekeepers-b165-lozenges-14.jpg'],
@@ -17226,8 +17218,12 @@ function previewCatalogChecks33() {
       formulaId: 'afrin-b172-squeeze-menthol',
       brand: 'Afrin',
     });
-    if (allergySqueeze?.url === severeSqueeze?.url) {
-      throw new Error('Allergy Sinus must not share the Severe Congestion carton');
+    if (
+      allergySqueeze?.url !== severeSqueeze?.url
+      || !allergySqueeze?.url.endsWith('/afrin-mark.png')
+      || allergySqueeze.verifiedSku
+    ) {
+      throw new Error('Allergy Sinus and Severe Congestion use the Afrin mark');
     }
     const loz14 = previewOverlayImage({
       id: 'beekeepers-b165-lozenges-14',
@@ -17253,9 +17249,6 @@ function previewCatalogChecks33() {
       ['coricidin-b175-multi-flu-24', 'Coricidin', 'coricidin-b175-multi-flu', 'coricidin-b175-multi-flu-24.jpg'],
       ['little-remedies-b165-saline-drops-1', 'Little Remedies', 'little-remedies-b165-saline-drops', 'little-remedies-b165-saline-drops-1.jpg'],
       ['little-remedies-b165-saline-mist-3', 'Little Remedies', 'little-remedies-b165-saline-mist', 'little-remedies-b165-saline-mist-3.jpg'],
-      ['neo-synephrine-b171-extra-15', 'Neo-Synephrine', 'neo-synephrine-b171-plain', 'neo-synephrine-b171-extra-15.jpg'],
-      ['neo-synephrine-b171-mild-15', 'Neo-Synephrine', 'neo-synephrine-b171-plain', 'neo-synephrine-b171-mild-15.jpg'],
-      ['neo-synephrine-b171-regular-15', 'Neo-Synephrine', 'neo-synephrine-b171-plain', 'neo-synephrine-b171-regular-15.jpg'],
       ['sinex-b172-moisturizing-uf-05', 'Vicks', 'sinex-b172-moisturizing-uf', 'vicks-mark.png'],
       ['sinex-b172-original-uf-05', 'Vicks', 'sinex-b172-original-uf', 'vicks-mark.png'],
       ['sinex-b172-vapocool-05', 'Vicks', 'sinex-b172-vapocool', 'vicks-mark.png'],
@@ -17288,8 +17281,8 @@ function previewCatalogChecks33() {
       formulaId: 'neo-synephrine-b171-plain',
       brand: 'Neo-Synephrine',
     })?.url);
-    if (new Set(neoUrls).size !== 3) {
-      throw new Error('Neo-Synephrine strengths must not share a carton');
+    if (new Set(neoUrls).size !== 1 || !neoUrls[0]?.endsWith('/neo-synephrine-mark.png')) {
+      throw new Error('Neo-Synephrine strengths use the brand mark');
     }
     const vapocool = previewOverlayImage({
       id: 'sinex-b172-vapocool-05',
@@ -17402,22 +17395,12 @@ function previewCatalogChecks33() {
     // Pain & Fever night run 2026-10-16 3:00 AM PT batch 1.
     // Exact package photos. Not a sibling face.
     const painCartons: [string, string, string, string][] = [
-      ['anbesol-b181-gel-033', 'Anbesol', 'anbesol-b181-gel', 'anbesol-b181-gel-033.jpg'],
-      ['anbesol-b181-liquid-041', 'Anbesol', 'anbesol-b181-liquid', 'anbesol-b181-liquid-041.jpg'],
       ['preph-b182-wipes-48', 'Preparation H', 'preph-b182-wipes', 'preph-b182-wipes-48.jpg'],
-      ['preph-b182-ointment-1', 'Preparation H', 'preph-b182-ointment', 'preph-b182-ointment-1.jpg'],
-      ['preph-b182-ointment-2', 'Preparation H', 'preph-b182-ointment', 'preph-b182-ointment-2.jpg'],
-      ['preph-b182-cream-09', 'Preparation H', 'preph-b182-maxcream', 'preph-b182-cream-09.jpg'],
-      ['preph-b182-cream-18', 'Preparation H', 'preph-b182-maxcream', 'preph-b182-cream-18.jpg'],
       ['preph-b182-spray-38', 'Preparation H', 'preph-b182-spray', 'preph-b182-spray-38.jpg'],
       ['preph-b182-supp-12', 'Preparation H', 'preph-b182-supp', 'preph-b182-supp-12.jpg'],
-      ['orajel-b182-rinse-16', 'Orajel', 'orajel-b182-rinse', 'orajel-b182-rinse-16.jpg'],
-      ['orajel-b182-mario-58', 'Orajel', 'orajel-b182-kids-fluoride', 'orajel-b182-mario-58.jpg'],
-      ['orajel-b182-toystory-58', 'Orajel', 'orajel-b182-kids-fluoride', 'orajel-b182-toystory-58.jpg'],
       ['abreva-b182-pump-007', 'Abreva', 'abreva-b182-docosanol', 'abreva-b182-pump-007.jpg'],
       ['abreva-b182-tube-007', 'Abreva', 'abreva-b182-docosanol', 'abreva-b182-tube-007.jpg'],
       ['abreva-b182-rapid-010', 'Abreva', 'abreva-b182-rapid', 'abreva-b182-rapid-010.jpg'],
-      ['orajel-b183-paw-119', 'Orajel', 'orajel-b182-kids-fluoride', 'orajel-b183-paw-119.jpg'],
       ['advil-b184-liquigel-20', 'Advil', 'advil-b184-liquigels', 'advil-b184-liquigel-20.jpg'],
       ['advil-b184-liquigel-40', 'Advil', 'advil-b184-liquigels', 'advil-b184-liquigel-40.jpg'],
       ['advil-b184-liquigel-80', 'Advil', 'advil-b184-liquigels', 'advil-b184-liquigel-80.jpg'],
@@ -17434,9 +17417,6 @@ function previewCatalogChecks33() {
       }
     }
     const groups = [
-      ['preph-b182-ointment-1', 'preph-b182-ointment-2'],
-      ['preph-b182-cream-09', 'preph-b182-cream-18'],
-      ['orajel-b182-mario-58', 'orajel-b182-toystory-58', 'orajel-b183-paw-119'],
       ['abreva-b182-pump-007', 'abreva-b182-tube-007', 'abreva-b182-rapid-010'],
       ['advil-b184-liquigel-20', 'advil-b184-liquigel-40', 'advil-b184-liquigel-80', 'advil-b184-liquigel-160'],
     ];
@@ -17460,8 +17440,12 @@ function previewCatalogChecks33() {
       formulaId: 'anbesol-b181-liquid',
       brand: 'Anbesol',
     });
-    if (gel?.url === liquid?.url) {
-      throw new Error('Anbesol gel must not share the liquid');
+    if (
+      gel?.url !== liquid?.url
+      || !gel?.url.endsWith('/anbesol-mark.png')
+      || gel.verifiedSku
+    ) {
+      throw new Error('Anbesol gel and liquid use the Anbesol mark');
     }
   }
 
@@ -17707,7 +17691,6 @@ function previewCatalogChecks33() {
     // First Aid night run 2026-10-16 6:45 AM PT batch 2.
     // Exact package photos. These two were the last letter rows on the aisle.
     const firstAidCartons: [string, string, string, string][] = [
-      ['lotrimin-b186-jock-powder-177', 'Lotrimin', 'lotrimin-b186-jock-powder', 'lotrimin-b186-jock-powder-177.jpg'],
       ['monistat-b186-chafing-42', 'Monistat', 'monistat-b186-chafing', 'monistat-b186-chafing-42.jpg'],
     ];
     const seenFiles = new Set<string>();
@@ -21021,7 +21004,6 @@ function previewCatalogChecks33() {
       ['schiff-b217-neuriva-plus-30', 'Schiff', 'schiff-b217-neuriva-plus-30.jpg'],
       ['schiff-b217-neuriva-plus-gummies-50', 'Schiff', 'schiff-b217-neuriva-plus-gummies-50.jpg'],
       ['schiff-b215-neuriva-ultra-60', 'Schiff', 'schiff-b215-neuriva-ultra-60.jpg'],
-      ['viactiv-b219-calcium-chocolate-60', 'Viactiv', 'viactiv-b219-calcium-chocolate-60.jpg'],
       ['viactiv-b219-calcium-chocolate-100', 'Viactiv', 'viactiv-b219-calcium-chocolate-100.jpg'],
       ['viactiv-b219-calcium-caramel-100', 'Viactiv', 'viactiv-b219-calcium-caramel-100.jpg'],
     ];
@@ -23475,7 +23457,6 @@ function previewCatalogChecks33() {
       ['prilosec-b161-wildberry-42', 'Prilosec', 'prilosec-b161-wildberry-42.jpg'],
       ['prilosec-b162-wildberry-14', 'Prilosec', 'prilosec-b162-wildberry-14.jpg'],
       ['pepcid-b162-sleep-gummy-32', 'Pepcid', 'pepcid-b162-sleep-gummy-32.jpg'],
-      ['nexium-b164-capsules-14', 'Nexium', 'nexium-b164-capsules-14.jpg'],
       ['nexium-b164-capsules-42', 'Nexium', 'nexium-b164-capsules-42.jpg'],
       ['nexium-b164-clearminis-14', 'Nexium', 'nexium-b164-clearminis-14.jpg'],
       ['nexium-b164-clearminis-42', 'Nexium', 'nexium-b164-clearminis-42.jpg'],
@@ -23496,7 +23477,6 @@ function previewCatalogChecks33() {
     const shared645a: [string, string, string][] = [
       ['prilosec-b161-tablets-14', 'prilosec-b161-tablets', 'Prilosec'],
       ['prilosec-b161-tablets-42', 'prilosec-b161-tablets', 'Prilosec'],
-      ['nexium-b164-capsules-14', 'nexium-b164-capsules', 'Nexium'],
       ['nexium-b164-capsules-42', 'nexium-b164-capsules', 'Nexium'],
       ['nexium-b164-clearminis-14', 'nexium-b164-clearminis', 'Nexium'],
       ['nexium-b164-clearminis-42', 'nexium-b164-clearminis', 'Nexium'],
@@ -25229,3 +25209,44 @@ function previewCatalogPhotoAuditMarks2() {
   assertBrandMark('pepcid-b161-complete-berry-70', 'Pepcid', 'pepcid-mark.png');
 }
 previewCatalogPhotoAuditMarks2();
+
+function previewCatalogPhotoAuditFinal() {
+  assertBrandMark('flonase-b152-sensimist-child-60', 'flonase-sensimist-bkc-ps80', 'flonase-mark.png');
+  assertBrandMark('viactiv-b219-calcium-chocolate-60', 'Viactiv', 'viactiv-mark.png');
+  assertBrandMark('nexium-b164-capsules-14', 'Nexium', 'nexium-mark.png');
+  assertBrandMark('afrin-b171-no-drip-original-05', 'Audit', 'afrin-mark.png');
+  assertBrandMark('afrin-b171-original-05', 'Audit', 'afrin-mark.png');
+  assertBrandMark('afrin-b172-allergy-sinus-05', 'Audit', 'afrin-mark.png');
+  assertBrandMark('afrin-b172-severe-05', 'Audit', 'afrin-mark.png');
+  assertBrandMark('afrin-b173-no-drip-allergy-05', 'Audit', 'afrin-mark.png');
+  assertBrandMark('anbesol-b181-gel-033', 'Audit', 'anbesol-mark.png');
+  assertBrandMark('anbesol-b181-liquid-041', 'Audit', 'anbesol-mark.png');
+  assertBrandMark('benadryl-b158-chewables-20', 'Audit', 'benadryl-mark.png');
+  assertBrandMark('boogie-bottoms-rash-spray', 'Audit', 'boogie-mark.png');
+  assertBrandMark('caladryl-clear', 'Audit', 'caladryl-mark.png');
+  assertBrandMark('imodium-ad-liquid', 'Audit', 'imodium-mark.png');
+  assertBrandMark('imodium-multi-symptom', 'Audit', 'imodium-mark.png');
+  assertBrandMark('lotrimin-b186-jock-powder-177', 'Audit', 'lotrimin-mark.png');
+  assertBrandMark('manuka-health-lemon-ginger-lozenges', 'Audit', 'manuka-health-mark.png');
+  assertBrandMark('neo-synephrine-b171-extra-15', 'Audit', 'neo-synephrine-mark.png');
+  assertBrandMark('neo-synephrine-b171-mild-15', 'Audit', 'neo-synephrine-mark.png');
+  assertBrandMark('neo-synephrine-b171-regular-15', 'Audit', 'neo-synephrine-mark.png');
+  assertBrandMark('orajel-b182-mario-58', 'Audit', 'orajel-mark.png');
+  assertBrandMark('orajel-b182-rinse-16', 'Audit', 'orajel-mark.png');
+  assertBrandMark('orajel-b182-toystory-58', 'Audit', 'orajel-mark.png');
+  assertBrandMark('orajel-b183-paw-119', 'Audit', 'orajel-mark.png');
+  assertBrandMark('pataday-b155-extra-25ml', 'Audit', 'pataday-mark.png');
+  assertBrandMark('pepto-bismol-caplets', 'Audit', 'pepto-bismol-mark.png');
+  assertBrandMark('phillips-mom-cherry', 'Audit', 'phillips-mark.png');
+  assertBrandMark('preph-b182-cream-09', 'Audit', 'preparation-h-mark.png');
+  assertBrandMark('preph-b182-cream-18', 'Audit', 'preparation-h-mark.png');
+  assertBrandMark('preph-b182-ointment-1', 'Audit', 'preparation-h-mark.png');
+  assertBrandMark('preph-b182-ointment-2', 'Audit', 'preparation-h-mark.png');
+  assertBrandMark('rexall-pain-relief-apap', 'Audit', 'rexall-mark.png');
+  assertBrandMark('voltaren-arthritis-pain-gel', 'Audit', 'voltaren-mark.png');
+  assertBrandMark('capzasin-hp-arthritis-cream', 'Audit', 'sanofi-mark.png');
+  assertBrandMark('little-remedies-b167-fever-berry-2', 'Audit', 'little-remedies-mark.png');
+  assertBrandMark('polysporin-ointment', 'Audit', 'polysporin-mark.png');
+  assertBrandTextTile('365-ibuprofen-200-tio2', '365 Whole Foods Market', '365');
+}
+previewCatalogPhotoAuditFinal();
