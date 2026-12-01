@@ -41,7 +41,11 @@ const ZONE: Record<ContainerShape, CSSProperties> = {
 
 const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube', 'pellet-tube']);
 const WIDE = new Set<ContainerShape>(['bottle', 'tub', 'blister']);
+const CYLINDER = new Set<ContainerShape>(['bottle', 'spray', 'tube', 'tub', 'pellet-tube']);
+const FLAT = new Set<ContainerShape>(['blister', 'box']);
 const COLORED = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-amber', 'liquid-green', 'jar', 'dropper']);
+const CYLINDER_LIGHT = 'linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.08) 12%, rgba(255,255,255,0.16) 34%, rgba(255,255,255,0.04) 55%, rgba(0,0,0,0.06) 82%, rgba(0,0,0,0.26) 100%)';
+const FLAT_LIGHT = 'linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(0,0,0,0.06) 100%)';
 
 export default function CabinetContainer({
   shape,
@@ -63,9 +67,44 @@ export default function CabinetContainer({
   const tight = NARROW.has(shape);
   const wide = WIDE.has(shape);
   const colored = COLORED.has(shape);
+  const cylinder = CYLINDER.has(shape);
+  const flat = FLAT.has(shape);
   const ink = getBrandLabelColor(brand || brandLine);
   const brandSize = cabinetBrandFontSize(brandLine, tight && !wide);
   const subtitleSize = tight ? '6.5px' : '7px';
+  const printedInk = colored ? 'rgba(255,255,255,0.94)' : 'rgba(255,255,255,0.95)';
+  const printedShadow = colored ? '0 1px 2px rgba(0,0,0,0.32)' : '0 1px 1px rgba(0,0,0,0.24)';
+  const band: CSSProperties = colored ? {
+    width: '100%',
+    height: '100%',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
+    border: 'none',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  } : {
+    display: wide ? 'flex' : 'inline-flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: wide ? '100%' : 'fit-content',
+    maxWidth: wide ? '100%' : '94%',
+    minWidth: wide ? undefined : '48%',
+    padding: wide ? '4px 5px' : tight ? '3px 6px' : '4px 8px',
+    borderRadius: cylinder ? 3 : flat ? 4 : 6,
+    backgroundColor: ink,
+    backgroundImage: cylinder ? CYLINDER_LIGHT : flat ? FLAT_LIGHT : 'none',
+    boxShadow: cylinder
+      ? 'inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.22), 0 1px 2px rgba(0,0,0,0.14)'
+      : flat
+        ? 'inset 0 1px 0 rgba(255,255,255,0.2), 0 1px 2px rgba(0,0,0,0.18)'
+        : '0 1px 2px rgba(0,0,0,0.18)',
+    position: 'relative',
+    overflow: 'hidden',
+  };
   return (
     <button
       type="button"
@@ -111,44 +150,7 @@ export default function CabinetContainer({
           justifyContent: 'center',
           pointerEvents: 'none',
         }}>
-          <span style={colored ? {
-            width: '100%',
-            height: '100%',
-            background: 'transparent',
-            border: 'none',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            position: 'relative',
-          } : wide ? {
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '100%',
-            maxWidth: '100%',
-            padding: '4px 5px',
-            borderRadius: 5,
-            background: ink,
-            boxShadow: '0 1px 2px rgba(0,0,0,0.18)',
-            position: 'relative',
-            overflow: 'hidden',
-          } : {
-            display: 'inline-flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: 'fit-content',
-            maxWidth: '94%',
-            minWidth: '48%',
-            padding: tight ? '3px 6px' : '4px 8px',
-            borderRadius: 6,
-            background: ink,
-            boxShadow: '0 1px 2px rgba(0,0,0,0.18)',
-            position: 'relative',
-            overflow: 'hidden',
-          }}>
+          <span style={band}>
             <span style={{
               display: 'flex',
               flexDirection: 'column',
@@ -159,7 +161,7 @@ export default function CabinetContainer({
             }}>
               {eyebrow ? (
                 <span style={{
-                  color: 'rgba(255,255,255,0.9)',
+                  color: printedInk,
                   fontSize: '6.5px',
                   fontWeight: 700,
                   letterSpacing: '0.05em',
@@ -168,13 +170,13 @@ export default function CabinetContainer({
                   textTransform: 'uppercase',
                   maxWidth: '100%',
                   whiteSpace: 'nowrap',
-                  textShadow: '0 1px 2px rgba(0,0,0,0.28)',
+                  textShadow: printedShadow,
                 }}>
                   {eyebrow}
                 </span>
               ) : null}
               <span style={{
-                color: '#ffffff',
+                color: printedInk,
                 fontSize: brandSize,
                 fontWeight: 700,
                 letterSpacing: '0.02em',
@@ -185,13 +187,13 @@ export default function CabinetContainer({
                 whiteSpace: 'nowrap',
                 wordBreak: 'normal',
                 overflowWrap: 'normal',
-                textShadow: '0 1px 2px rgba(0,0,0,0.28)',
+                textShadow: printedShadow,
               }}>
                 {brandLine}
               </span>
               {subtitle ? (
                 <span style={{
-                  color: 'rgba(255,255,255,0.92)',
+                  color: printedInk,
                   fontSize: subtitleSize,
                   fontWeight: 700,
                   lineHeight: 1.15,
@@ -202,20 +204,12 @@ export default function CabinetContainer({
                   overflow: 'hidden',
                   wordBreak: 'normal',
                   overflowWrap: 'normal',
-                  textShadow: '0 1px 2px rgba(0,0,0,0.28)',
+                  textShadow: printedShadow,
                 }}>
                   {subtitle}
                 </span>
               ) : null}
             </span>
-            {colored ? null : (
-              <span aria-hidden="true" style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'linear-gradient(90deg, rgba(0,0,0,0.14) 0%, transparent 18%, transparent 82%, rgba(0,0,0,0.16) 100%)',
-                pointerEvents: 'none',
-              }} />
-            )}
           </span>
         </span>
       </span>
