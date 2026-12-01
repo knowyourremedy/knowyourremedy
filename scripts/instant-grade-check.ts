@@ -5,7 +5,7 @@ import { instantGradeTitle } from '../lib/scan/labelTitle';
 import { laplacianVariance } from '../lib/scan/sharpestFrame';
 import { retargetStarredScanIds, withoutSameScan } from '../lib/scan/historyDedupe';
 import { buildHistoryList } from '../lib/scan/historyList';
-import { compareSearchCards, compareSearchResults, formBucket, searchCardTitle } from '../lib/scan-preview/searchDisplay';
+import { compareSearchCards, compareSearchResults, formBucket, orderBySearchRelevance, searchCardTitle } from '../lib/scan-preview/searchDisplay';
 import { activesStartOpen, cleanPassSummary, inactiveGroupStartsOpen } from '../lib/scan/productResult';
 import {
   APOTHECARY_BANDS,
@@ -532,6 +532,42 @@ const peRank = [...typedRanks].sort((a, b) => compareSearchResults(a, b, 'Pe')).
 if (peRank.slice(0, 3).join('|') !== 'Pedialyte|Pepcid|Pepto-Bismol') throw new Error(`Pe rank ${peRank.join('|')}`);
 const browsed = [...typedRanks].sort((a, b) => compareSearchResults(a, b, '')).map((item) => item.brand);
 if (browsed[0] !== '21st Century') throw new Error(`empty search ${browsed.join('|')}`);
+const phonePool = [
+  { id: 'petites', brand: '21st Century', productName: '21st Century Petites', form: 'tablet' },
+  { id: 'peach', brand: '21st Century', productName: '21st Century Peach-Apricot', form: 'gummy' },
+  { id: 'mint', brand: '365 Whole Foods Market', productName: '365 Peppermint', form: 'tablet' },
+  { id: 'peroxide', brand: 'A+Health', productName: 'A+Health Peroxide', form: 'liquid' },
+  { id: 'pedialyte', brand: 'Pedialyte', productName: 'Pedialyte Powder', form: 'powder' },
+  { id: 'pepcid', brand: 'Pepcid', productName: 'Pepcid AC', form: 'tablet' },
+  { id: 'pepto', brand: 'Pepto-Bismol', productName: 'Pepto-Bismol Chewables', form: 'chewable' },
+  ...Array.from({ length: 40 }, (_, index) => ({
+    id: `fill-${index}`,
+    brand: `Aardvark ${String(index).padStart(2, '0')}`,
+    productName: `Aardvark ${index} Peppermint`,
+    form: 'tablet',
+  })),
+];
+function cappedBrands(query: string): string[] {
+  const q = query.toLowerCase();
+  const hits = phonePool.filter((item) => `${item.productName} ${item.brand}`.toLowerCase().includes(q));
+  return orderBySearchRelevance(hits, query).slice(0, 35).map((item) => item.brand);
+}
+for (const query of ['P', 'Pe']) {
+  const ranked = cappedBrands(query);
+  const lead = ['Pedialyte', 'Pepcid', 'Pepto-Bismol'];
+  if (ranked.slice(0, 3).join('|') !== lead.join('|')) throw new Error(`${query} cap ${ranked.slice(0, 8).join('|')}`);
+  for (const brand of ['21st Century', '365 Whole Foods Market', 'A+Health']) {
+    if (ranked.indexOf(lead[0]) > ranked.indexOf(brand)) throw new Error(`${query} buried ${ranked.slice(0, 6).join('|')}`);
+  }
+}
+const pepRank = cappedBrands('Pep');
+for (const brand of ['21st Century', '365 Whole Foods Market', 'A+Health', 'Aardvark 00']) {
+  const at = pepRank.indexOf(brand);
+  if (at >= 0 && (pepRank.indexOf('Pepcid') > at || pepRank.indexOf('Pepto-Bismol') > at)) {
+    throw new Error(`Pep cap ${pepRank.slice(0, 8).join('|')}`);
+  }
+}
+if (pepRank[0] !== 'Pepcid' || pepRank[1] !== 'Pepto-Bismol') throw new Error(`Pep lead ${pepRank.slice(0, 4).join('|')}`);
 const cetirizineTrio = cabinetShelfLabels([
   { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg Dye-Free, 65 Softgels', form: 'softgel' },
   { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg, 40 Softgels', form: 'softgel' },

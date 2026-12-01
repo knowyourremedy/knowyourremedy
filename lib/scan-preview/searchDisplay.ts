@@ -137,15 +137,47 @@ export function searchRelevanceTier(
   if (!q) return 0;
   const brandLower = (record.brand || '').trim().toLowerCase();
   const brandWords = searchWords(brandLower);
-  if (brandLower === q) return 0;
-  if (brandLower.startsWith(q)) return 1;
-  if (brandWords.some((word) => word.startsWith(q))) return 2;
-  if (brandLower.includes(q)) return 3;
+  if (brandLower === q || brandLower.startsWith(q)) return 0;
+  if (brandWords.some((word) => word.startsWith(q))) return 1;
   const title = searchCardTitle(record).toLowerCase();
   const full = `${record.productName} ${title}`.toLowerCase();
-  if (title.startsWith(q) || record.productName.trim().toLowerCase().startsWith(q)) return 4;
-  if (searchWords(full).some((word) => word.startsWith(q))) return 5;
-  return 6;
+  const titleWords = searchWords(full);
+  if (title.startsWith(q) || record.productName.trim().toLowerCase().startsWith(q) || titleWords.some((word) => word.startsWith(q))) {
+    return 2;
+  }
+  return 3;
+}
+
+export function brandStartsWithQuery(brand: string, query: string): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) return false;
+  const brandLower = brand.trim().toLowerCase();
+  return brandLower === q || brandLower.startsWith(q);
+}
+
+/** Brand-prefix hits stay ahead of description matches, then each group sorts by relevance and A–Z. */
+export function orderBySearchRelevance<T extends Pick<RatingRecord, 'id' | 'productName' | 'brand' | 'form'>>(
+  items: readonly T[],
+  query: string,
+): T[] {
+  const q = query.trim().toLowerCase();
+  const seen = new Set<string>();
+  const unique: T[] = [];
+  for (const item of items) {
+    if (seen.has(item.id)) continue;
+    seen.add(item.id);
+    unique.push(item);
+  }
+  if (!q) return unique.sort((a, b) => compareSearchCards(a, b));
+  const prefix: T[] = [];
+  const rest: T[] = [];
+  for (const item of unique) {
+    if (brandStartsWithQuery(item.brand, q)) prefix.push(item);
+    else rest.push(item);
+  }
+  prefix.sort((a, b) => compareSearchCards(a, b));
+  rest.sort((a, b) => compareSearchResults(a, b, q));
+  return [...prefix, ...rest];
 }
 
 export function compareSearchResults(
