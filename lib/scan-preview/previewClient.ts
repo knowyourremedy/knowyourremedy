@@ -2852,6 +2852,13 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // B12 Awake 20 patches. The published front prints 4 patches.
   // Do not glue the 4. Official wordmark from thegoodpatch.com.
   'goodpatch-b332-b12-awake-20': brandMark('goodpatch-mark.png'),
+  // Vitamins night run 2026-12-01 4:15 AM PT batch 2.
+  // Sambucus Daily row is 45 gummies. The live face is Sambucus Mega, 30 gummies.
+  // Do not glue the 30. Official mark already on disk. Per-id only.
+  'naturesanswer-b342-sambucus-gummies-45': brandMark('naturesanswer-mark.png'),
+  // Gluco-Control 60. The bottle face has a large arrow across the label.
+  // Official wordmark from thegoodinside.com. Per-id only.
+  'touchstone-b392-gluco-control-60': brandMark('touchstone-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -19809,6 +19816,44 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'neuro-b342-energy-focus-gum-wintergreen-90': catalogShot('neuro-b342-energy-focus-gum-wintergreen-90.jpg'),
   // Energy & Focus gum, Peppermint, 90 pieces. Not the 54.
   'neuro-b342-energy-focus-gum-peppermint-90': catalogShot('neuro-b342-energy-focus-gum-peppermint-90.jpg'),
+  // Vitamins night run 2026-12-01 4:15 AM PT batch 2.
+  // Exact brand-site fronts. Sibling counts and flavors do not share a file.
+  // Chlorophyll gummies. The jar prints 60 pectin gummies.
+  'naturesanswer-b342-chlorophyll-gummies-60': catalogShot('naturesanswer-b342-chlorophyll-gummies-60.jpg'),
+  // Methyl B-12 spray. The bottle prints 1 fl oz.
+  'naturesanswer-b342-methyl-b12-spray-1': catalogShot('naturesanswer-b342-methyl-b12-spray-1.jpg'),
+  // Zinc Plus. The bottle prints 60 vegetarian capsules.
+  'naturesanswer-b342-zinc-plus-60': catalogShot('naturesanswer-b342-zinc-plus-60.jpg'),
+  // Gentle Iron. The bottle prints 8 fl oz.
+  'naturesanswer-b343-gentle-iron-8': catalogShot('naturesanswer-b343-gentle-iron-8.jpg'),
+  // Glow, Lemon Ginger. The pouch prints Lemon Ginger Flavor and 15 sticks.
+  'beam-b356-glow-lemon-15': catalogShot('beam-b356-glow-lemon-15.jpg'),
+  // Blue Raspberry pre-workout. The pouch prints 5 single-serving sticks.
+  'beam-b357-preworkout-blueraspberry-5': catalogShot('beam-b357-preworkout-blueraspberry-5.jpg'),
+  // Natto-Clear. The bottle prints 60 capsules.
+  'touchstone-b392-natto-clear-60': catalogShot('touchstone-b392-natto-clear-60.jpg'),
+  // Fulvic Minerals+. The bottle prints 2 fl oz (60 mL).
+  'touchstone-b392-fulvic-minerals-60': catalogShot('touchstone-b392-fulvic-minerals-60.jpg'),
+  // Boost Focus Fuel. The bottle prints 90 capsules.
+  'touchstone-b393-boost-focus-fuel-90': catalogShot('touchstone-b393-boost-focus-fuel-90.jpg'),
+  // Essentials. The bottle prints 120 capsules.
+  'touchstone-b393-essentials-120': catalogShot('touchstone-b393-essentials-120.jpg'),
+  // Pure Body Extra. The bottle prints 2 fl oz (60 mL). Not the 20 mL dropper.
+  'touchstone-b393-pure-body-extra-60': catalogShot('touchstone-b393-pure-body-extra-60.jpg'),
+  // Pure Body. The bottle prints 20 mL. Not the Extra spray.
+  'touchstone-b393-pure-body-20': catalogShot('touchstone-b393-pure-body-20.jpg'),
+  // Super Green Juice. The pouch is the single 30-serving bag.
+  'touchstone-b393-super-green-juice-30': catalogShot('touchstone-b393-super-green-juice-30.jpg'),
+  // Telo-Vital. The bottle prints 30 capsules.
+  'touchstone-b393-telo-vital-30': catalogShot('touchstone-b393-telo-vital-30.jpg'),
+  // Wellspring. The bottle prints 60 capsules.
+  'touchstone-b393-wellspring-60': catalogShot('touchstone-b393-wellspring-60.jpg'),
+  // Adrenal Force. The bottle prints 60 capsules.
+  'energetix-b394-adrenal-force-60-capsules': catalogShot('energetix-b394-adrenal-force-60-capsules.jpg'),
+  // Adrenatran. The bottle prints 180 capsules.
+  'energetix-b394-adrenatran-180-capsules': catalogShot('energetix-b394-adrenatran-180-capsules.jpg'),
+  // Alka-C Complex. The brand-page bottle prints the vitamin C powder, 5.87 oz.
+  'energetix-b394-alka-c-complex': catalogShot('energetix-b394-alka-c-complex.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
