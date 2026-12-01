@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import {
   VERDICT_COLORS,
@@ -216,9 +217,7 @@ export default function SearchScreen({
     ? null
     : status === 'error'
       ? error ?? 'Ratings are unavailable.'
-      : status === 'loading'
-        ? 'Loading ratings…'
-        : results && results.length === 0
+      : results && results.length === 0
           ? categoryOn && !normalized && selectedVerdicts.length === 0
             ? 'No products in this category yet.'
             : 'No matches.'
@@ -236,6 +235,8 @@ export default function SearchScreen({
     if (!listRef.current || showTiles) return;
     listRef.current.scrollTop = listScrollTop;
   }, [listScrollTop, showTiles, selectedCategory]);
+
+  if (status === 'loading') return <BrandLoadingScreen fill />;
 
   return (
     <div style={{
@@ -287,7 +288,7 @@ export default function SearchScreen({
 
       {status !== 'ready' ? (
         <div style={{ marginTop: '1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
-          {status === 'error' ? error ?? 'Ratings are unavailable.' : 'Loading ratings…'}
+          {error ?? 'Ratings are unavailable.'}
         </div>
       ) : showTiles ? (
         <div

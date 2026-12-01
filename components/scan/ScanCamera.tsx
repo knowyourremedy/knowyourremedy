@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { BrowserMultiFormatReader } from '@zxing/browser';
+import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import {
   REAR_CAMERA_VIDEO,
   applyTorch,
@@ -202,17 +203,8 @@ export default function ScanCamera({
         }}
       />
       {ready ? null : (
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: '#fff',
-          fontWeight: 700,
-          background: 'rgba(0,0,0,0.35)',
-        }}>
-          Loading…
+        <div style={{ position: 'absolute', inset: 0, zIndex: 3, display: 'flex' }}>
+          <BrandLoadingScreen fill />
         </div>
       )}
       {torchAvailable ? (

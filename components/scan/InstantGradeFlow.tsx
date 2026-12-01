@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from 'react';
+import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import {
   VERDICT_COLORS,
   VERDICT_LABELS,
@@ -145,6 +146,7 @@ export default function InstantGradeFlow({
   const [identity, setIdentity] = useState<LabelIdentity | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [retake, setRetake] = useState<null | 'front' | 'ingredients' | 'facts'>(null);
   const [torchOn, setTorchOn] = useState(false);
   const savedJson = useSyncExternalStore(subscribeSavedScans, getSavedScansSnapshot, getSavedScansServerSnapshot);
   const saved = savedId != null && (JSON.parse(savedJson) as string[]).includes(savedId);
@@ -277,7 +279,25 @@ export default function InstantGradeFlow({
 
   return (
     <div style={shell}>
-      {step === 'front' || step === 'ingredients' || step === 'facts' ? (
+      {busy ? <BrandLoadingScreen fill /> : null}
+      {!busy && retake ? (
+        <CaptureStep
+          key={`retake-${retake}`}
+          photoStep={retake}
+          retake
+          direction={retake === 'front' ? FRONT_DIRECTION : retake === 'ingredients' ? INGREDIENTS_DIRECTION : FACTS_DIRECTION}
+          allowSkip={false}
+          torchOn={torchOn}
+          onTorchChange={setTorchOn}
+          onBack={() => setRetake(null)}
+          onShot={(shot) => {
+            setPhotos((current) => current ? { ...current, [retake]: shot } : current);
+            setRetake(null);
+          }}
+          onSkip={() => setRetake(null)}
+        />
+      ) : null}
+      {!busy && !retake && (step === 'front' || step === 'ingredients' || step === 'facts') ? (
         <CaptureStep
           key={step}
           photoStep={step}
@@ -307,14 +327,20 @@ export default function InstantGradeFlow({
           onSkip={() => setStep('review')}
         />
       ) : null}
-      {step === 'review' && photos ? (
+      {!busy && !retake && step === 'review' && photos ? (
         <div style={scroll}>
           <button type="button" onClick={onClose} style={textButton}>Back</button>
-          <PhotoFrame src={photos.front} label="Front" />
-          <PhotoFrame src={photos.ingredients} label="Other ingredients" />
-          {photos.facts ? <PhotoFrame src={photos.facts} label="Supplement Facts" /> : null}
+          <ReviewPhoto src={photos.front} label="Front" onRetake={() => setRetake('front')} />
+          <ReviewPhoto src={photos.ingredients} label="Ingredients" onRetake={() => setRetake('ingredients')} />
+          {photos.facts ? (
+            <ReviewPhoto
+              src={photos.facts}
+              label="Supplement Facts"
+              onRetake={() => setRetake('facts')}
+              onClear={() => setPhotos((current) => current ? { ...current, facts: null } : current)}
+            />
+          ) : null}
           <p style={reviewLine}>{REVIEW_LINE}</p>
-          {busy ? <p style={reviewLine}>Loading…</p> : null}
           <button
             type="button"
             disabled={busy}
@@ -325,7 +351,7 @@ export default function InstantGradeFlow({
           </button>
         </div>
       ) : null}
-      {step === 'result' ? (
+      {!busy && step === 'result' ? (
         <InstantGradeResult
           upc={upc}
           verdict={verdict}
@@ -530,6 +556,7 @@ export function InstantGradeResult({
 
 function CaptureStep({
   photoStep,
+  retake = false,
   direction,
   allowSkip,
   torchOn,
@@ -539,6 +566,7 @@ function CaptureStep({
   onSkip,
 }: {
   photoStep: 'front' | 'ingredients' | 'facts';
+  retake?: boolean;
   direction: string;
   allowSkip: boolean;
   torchOn: boolean;
@@ -640,17 +668,23 @@ function CaptureStep({
     onShot(canvas.toDataURL('image/jpeg', 0.6));
   }
 
-  const heading = photoStep === 'front'
-    ? '1. Front of bottle'
+  const heading = retake
+    ? (photoStep === 'front' ? 'Front of bottle' : photoStep === 'ingredients' ? 'Ingredients list' : 'Supplement Facts')
+    : photoStep === 'front'
+      ? '1. Front of bottle'
+      : photoStep === 'ingredients'
+        ? '2. Ingredients list'
+        : 'Supplement Facts';
+  const indicator = retake
+    ? 'Retake'
+    : photoStep === 'front' ? 'Step 1 of 2' : photoStep === 'ingredients' ? 'Step 2 of 2' : 'Optional';
+  const captured = retake
+    ? null
     : photoStep === 'ingredients'
-      ? '2. Ingredients list'
-      : 'Supplement Facts';
-  const indicator = photoStep === 'front' ? 'Step 1 of 2' : photoStep === 'ingredients' ? 'Step 2 of 2' : 'Optional';
-  const captured = photoStep === 'ingredients'
-    ? '✓ Front photo captured'
-    : photoStep === 'facts'
-      ? '✓ Ingredients photo captured'
-      : null;
+      ? '✓ Front photo captured'
+      : photoStep === 'facts'
+        ? '✓ Ingredients photo captured'
+        : null;
   return (
     <div style={capture}>
       <p style={stepStyle}>{indicator}</p>
@@ -668,7 +702,9 @@ function CaptureStep({
           style={videoStyle}
         />
         {ready ? null : (
-          <div style={cameraLoading}>Loading…</div>
+          <div style={cameraLoading}>
+            <BrandLoadingScreen fill />
+          </div>
         )}
         {torchAvailable ? (
           <button
@@ -693,6 +729,29 @@ function CaptureStep({
       <button type="button" onClick={onBack} style={backButton}>Back</button>
       {error ? <p style={cant}>{error}</p> : null}
     </div>
+  );
+}
+
+function ReviewPhoto({
+  src,
+  label,
+  onRetake,
+  onClear,
+}: {
+  src: string;
+  label: string;
+  onRetake: () => void;
+  onClear?: () => void;
+}) {
+  return (
+    <figure style={{ position: 'relative', margin: '0.85rem 0 0' }}>
+      <img src={src} alt={label} style={photo} />
+      <span style={photoTag}>{label}</span>
+      <button type="button" onClick={onRetake} style={retakePill}>× Retake</button>
+      {onClear ? (
+        <button type="button" onClick={onClear} style={clearPhoto}>Remove this photo</button>
+      ) : null}
+    </figure>
   );
 }
 
@@ -829,12 +888,48 @@ const capturedPill: CSSProperties = {
 const cameraLoading: CSSProperties = {
   position: 'absolute',
   inset: 0,
+  zIndex: 3,
   display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  color: '#fff',
+  background: '#faf7f2',
+};
+
+const photoTag: CSSProperties = {
+  position: 'absolute',
+  left: 10,
+  bottom: 10,
+  background: 'rgba(255,255,255,0.94)',
+  color: '#1a2e27',
+  borderRadius: 999,
+  padding: '0.28rem 0.65rem',
+  fontSize: '0.78rem',
   fontWeight: 700,
-  background: 'rgba(0,0,0,0.35)',
+};
+
+const retakePill: CSSProperties = {
+  position: 'absolute',
+  top: 10,
+  right: 10,
+  background: 'rgba(26, 46, 39, 0.9)',
+  color: '#fff',
+  border: 'none',
+  borderRadius: 999,
+  padding: '0.62rem 0.95rem',
+  fontWeight: 700,
+  fontSize: '1rem',
+  fontFamily: 'inherit',
+  cursor: 'pointer',
+  boxShadow: '0 2px 8px rgba(0,0,0,0.28)',
+};
+
+const clearPhoto: CSSProperties = {
+  marginTop: 8,
+  background: 'none',
+  border: 'none',
+  color: GREEN,
+  fontWeight: 700,
+  fontFamily: 'inherit',
+  cursor: 'pointer',
+  padding: 0,
 };
 
 const directionStyle: CSSProperties = {

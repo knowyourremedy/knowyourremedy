@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import PickCard from '@/components/clean-picks/PickCard';
+import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import { useCleanPicks } from '@/lib/clean-picks/useCleanPicks';
 
 type Props = {
@@ -15,6 +16,14 @@ export default function CleanPicksCategory({ title, category, detail }: Props) {
   const picks = rows
     .filter((row) => row.category === category)
     .sort((a, b) => a.rank - b.rank);
+
+  if (status === 'loading') {
+    return (
+      <main style={{ backgroundColor: '#faf7f2', minHeight: '100vh' }}>
+        <BrandLoadingScreen />
+      </main>
+    );
+  }
 
   return (
     <main style={{
@@ -60,11 +69,6 @@ export default function CleanPicksCategory({ title, category, detail }: Props) {
         </p>
       </div>
 
-      {status === 'loading' && (
-        <div style={{ fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
-          Loading Clean Picks…
-        </div>
-      )}
       {status === 'error' && (
         <div style={{ fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
           {error ?? 'Clean Picks are unavailable.'}
