@@ -3,6 +3,10 @@ import { join } from 'node:path';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, unsettledSentence, unknownSentence } from '../lib/scan/instantGrade';
 import { instantGradeTitle } from '../lib/scan/labelTitle';
 import { laplacianVariance } from '../lib/scan/sharpestFrame';
+import { retargetStarredScanIds, withoutSameScan } from '../lib/scan/historyDedupe';
+import { buildHistoryList } from '../lib/scan/historyList';
+import { formBucket, searchCardTitle } from '../lib/scan-preview/searchDisplay';
+import type { RatingRecord } from '../lib/ratingRecord';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '../lib/scan/instantLockMap';
 import { ingredientCountsTowardLimitedStack } from '../lib/scan-preview/limitedStackEligibility';
 
@@ -217,6 +221,71 @@ function grayPixels(width: number, height: number, fill: (x: number) => number):
 const flatScore = laplacianVariance(grayPixels(8, 8, () => 40), 8, 8);
 const edgeScore = laplacianVariance(grayPixels(8, 8, (x) => (x < 4 ? 0 : 255)), 8, 8);
 if (!(edgeScore > flatScore)) throw new Error(`sharpness flat ${flatScore} edge ${edgeScore}`);
+
+function storedScan(id: string, upc: string, at: string, title?: string) {
+  return { id, upc, at, verdict: 'avoid' as const, front: `photo-${id}`, ingredients: '', facts: null, title };
+}
+let stored = [storedScan('a', '309046720591', '2026-11-30T19:00:00.000Z', 'MAJOR Acetaminophen')];
+const replaced: string[] = [];
+for (const id of ['b', 'c', 'd', 'e']) {
+  const incoming = storedScan(id, '3090-467-20591', `2026-11-30T19:0${id.charCodeAt(0) - 97}:00.000Z`, 'MAJOR Acetaminophen');
+  const step = withoutSameScan(stored, incoming);
+  replaced.push(...step.replacedIds);
+  stored = [incoming, ...step.kept];
+}
+if (stored.length !== 1 || stored[0].id !== 'e' || !replaced.includes('a')) {
+  throw new Error(`upc dedupe ${stored.map((item) => item.id).join(',')} replaced ${replaced.join(',')}`);
+}
+const stars = retargetStarredScanIds(['a', 'other'], 'a', 'e');
+if (stars.includes('a') || !stars.includes('e') || !stars.includes('other')) throw new Error(`stars ${stars.join(',')}`);
+const titledScans = withoutSameScan(
+  [storedScan('old', '', '2026-11-30T18:00:00.000Z', 'Same Bottle')],
+  storedScan('new', '', '2026-11-30T19:00:00.000Z', 'same bottle'),
+);
+if (!titledScans.replacedIds.includes('old')) throw new Error('title dedupe');
+const major = {
+  id: 'major-acetaminophen',
+  productName: 'Extra Strength Acetaminophen',
+  brand: 'Major',
+  category: 'Pain & Fever',
+  barcode: '309046720591',
+  activeIngredients: [],
+  inactiveIngredients: [],
+  verdict: 'avoid',
+  retailers: [],
+} as RatingRecord;
+const history = buildHistoryList(
+  [{ id: 'major-acetaminophen', at: '2026-11-30T18:00:00.000Z' }],
+  [storedScan('scan-1', '309046720591', '2026-11-30T20:00:00.000Z', 'MAJOR Acetaminophen')],
+  (id) => (id === 'major-acetaminophen' ? major : undefined),
+  new Map(),
+);
+if (history.length !== 1 || history[0].kind !== 'product' || history[0].front !== 'photo-scan-1') {
+  throw new Error(`history rows ${JSON.stringify(history.map((row) => row.kind))}`);
+}
+const cleaned = searchCardTitle({
+  productName: 'Major Extra Strength Acetaminophen (Acetaminophen, Caffeine) 100 ct',
+  brand: 'Major',
+});
+if (cleaned !== 'Extra Strength Acetaminophen') throw new Error(`search title ${cleaned}`);
+if (searchCardTitle({ productName: 'Major', brand: 'Major' }) !== 'Major') throw new Error('search title fallback');
+const forms: Array<[string, string]> = [
+  ['capsule', 'Capsules'],
+  ['caplet', 'Caplets'],
+  ['tablet', 'Tablets'],
+  ['film-coated tablet', 'Tablets'],
+  ['softgel', 'Softgels & Gels'],
+  ['liquid gel', 'Softgels & Gels'],
+  ['liquid', 'Liquid & Drops'],
+  ['drops', 'Liquid & Drops'],
+  ['gummy', 'Gummies & Chews'],
+  ['chewable tablet', 'Gummies & Chews'],
+  ['powder', 'Powder'],
+  ['pellets', 'Other'],
+];
+for (const [raw, bucket] of forms) {
+  if (formBucket(raw) !== bucket) throw new Error(`${raw} bucket ${formBucket(raw)} expected ${bucket}`);
+}
 
 let lockedBad = 0;
 for (const key of Object.keys(INSTANT_LOCKS)) {

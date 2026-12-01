@@ -15,7 +15,14 @@ import {
   matchesSearchCategory,
   previewOverlayImage,
 } from '@/lib/scan-preview/previewClient';
-import { collapseSearchTiles, searchTileTitle } from '@/lib/scan-preview/searchTileCollapse';
+import { collapseSearchTiles } from '@/lib/scan-preview/searchTileCollapse';
+import {
+  FORM_BUCKETS,
+  formBucket,
+  searchCardMeta,
+  searchCardTitle,
+  type FormBucket,
+} from '@/lib/scan-preview/searchDisplay';
 import { SavedScanChip, SearchEmptyMiss } from './ScanMissScreen';
 
 const BRAND_GREEN = '#2d4a3e';
@@ -28,6 +35,7 @@ export type SearchViewState = {
   query: string;
   selectedCategory: string | null;
   selectedVerdicts: Verdict[];
+  selectedForms?: FormBucket[];
   listScrollTop: number;
 };
 
@@ -35,8 +43,14 @@ export const EMPTY_SEARCH_STATE: SearchViewState = {
   query: '',
   selectedCategory: null,
   selectedVerdicts: [],
+  selectedForms: [],
   listScrollTop: 0,
 };
+
+const CHIP_SCROLL = `
+.kyr-chip-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.kyr-chip-scroll::-webkit-scrollbar { display: none; }
+`;
 
 type Props = {
   records: RatingRecord[];
@@ -131,6 +145,7 @@ export default function SearchScreen({
   onAddPhotos,
 }: Props) {
   const { query, selectedCategory, selectedVerdicts, listScrollTop } = state;
+  const selectedForms = state.selectedForms ?? [];
   const chipRowRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [barcodeHit, setBarcodeHit] = useState<RatingRecord | null>(null);
@@ -186,14 +201,34 @@ export default function SearchScreen({
     }
     return rows;
   }, [categoryOn, normalized, selectedCategory, selectedVerdicts, showTiles, tiles]);
+  const formChoices = useMemo(() => {
+    const present = new Set<FormBucket>();
+    for (const tile of results ?? []) {
+      for (const record of tile.packs) present.add(formBucket(record.form));
+    }
+    return FORM_BUCKETS.filter((bucket) => present.has(bucket));
+  }, [results]);
+  const visibleForms = selectedForms.filter((bucket) => formChoices.includes(bucket));
+  const filteredResults = useMemo(() => {
+    if (!results || visibleForms.length === 0) return results;
+    return results.filter((tile) => tile.packs.some((record) => visibleForms.includes(formBucket(record.form))));
+  }, [results, visibleForms]);
 
   function toggleCategory(name: string) {
     const next = selectedCategory === name ? null : name;
     onStateChange({
       selectedCategory: next,
       selectedVerdicts: next ? selectedVerdicts : [],
+      selectedForms: [],
       listScrollTop: 0,
     });
+  }
+
+  function toggleForm(bucket: FormBucket) {
+    const next = selectedForms.includes(bucket)
+      ? selectedForms.filter((item) => item !== bucket)
+      : [...selectedForms, bucket];
+    onStateChange({ selectedForms: next, listScrollTop: 0 });
   }
 
   function toggleVerdict(verdict: Verdict) {
@@ -203,9 +238,9 @@ export default function SearchScreen({
     onStateChange({ selectedVerdicts: next, listScrollTop: 0 });
   }
 
-  const visibleResults = results && typeOnly
-    ? results.slice(0, TYPE_ONLY_VISIBLE_CAP)
-    : results;
+  const visibleResults = filteredResults && typeOnly
+    ? filteredResults.slice(0, TYPE_ONLY_VISIBLE_CAP)
+    : filteredResults;
   const showNarrowCue = Boolean(
     typeOnly && results && results.length > TYPE_ONLY_VISIBLE_CAP,
   );
@@ -251,6 +286,7 @@ export default function SearchScreen({
       flexDirection: 'column',
       overflow: 'hidden',
     }}>
+      <style>{CHIP_SCROLL}</style>
       <div style={{
         fontSize: '0.64rem',
         fontWeight: 700,
@@ -332,6 +368,7 @@ export default function SearchScreen({
           {categoryOn && (
             <div
               ref={chipRowRef}
+              className="kyr-chip-scroll"
               aria-label="Use category"
               style={{
                 display: 'flex',
@@ -411,6 +448,47 @@ export default function SearchScreen({
             </div>
           )}
 
+          {!showTiles && formChoices.length > 0 && (
+            <div
+              className="kyr-chip-scroll"
+              aria-label="Form"
+              style={{
+                display: 'flex',
+                gap: 6,
+                overflowX: 'auto',
+                marginTop: '0.55rem',
+                flexShrink: 0,
+              }}
+            >
+              {formChoices.map((bucket) => {
+                const active = visibleForms.includes(bucket);
+                return (
+                  <button
+                    key={bucket}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => toggleForm(bucket)}
+                    style={{
+                      flexShrink: 0,
+                      background: active ? BRAND_GREEN : '#fff',
+                      color: active ? '#fff' : BRAND_GREEN,
+                      border: `1px solid ${BRAND_GREEN}`,
+                      borderRadius: 999,
+                      padding: '0.28rem 0.65rem',
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      fontFamily: 'inherit',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {bucket}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           {visibleResults && visibleResults.length > 0 && (
             <div
               ref={listRef}
@@ -437,33 +515,44 @@ export default function SearchScreen({
                       background: '#fff',
                       border: '1px solid #ece7de',
                       borderRadius: 12,
-                      padding: '0.65rem 0.75rem',
+                      padding: '1rem 0.9rem',
                       textAlign: 'left',
                       cursor: 'pointer',
                       fontFamily: 'inherit',
                     }}
                   >
                     <SearchThumb productName={record.productName} image={rowImage(record)} />
-                    <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ flex: 1, minWidth: 0, padding: '0.15rem 0' }}>
                       <div style={{
-                        fontSize: '0.92rem',
+                        fontSize: '0.95rem',
                         fontWeight: 700,
                         color: '#1a2e27',
-                        lineHeight: 1.25,
+                        lineHeight: 1.3,
                         letterSpacing: '-0.01em',
-                      }}>
-                        {searchTileTitle(tile)}
-                      </div>
-                      <div style={{
-                        fontSize: '0.76rem',
-                        color: '#6b756f',
-                        marginTop: 3,
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
                         overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
                       }}>
-                        {record.brand}
+                        {searchCardTitle(record)}
                       </div>
+                      {record.brand ? (
+                        <div style={{
+                          fontSize: '0.78rem',
+                          color: '#6b756f',
+                          marginTop: 4,
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                        }}>
+                          {record.brand}
+                        </div>
+                      ) : null}
+                      {searchCardMeta(record) ? (
+                        <div style={{ fontSize: '0.75rem', color: '#6b756f', marginTop: 3 }}>
+                          {searchCardMeta(record)}
+                        </div>
+                      ) : null}
                     </div>
                     <span style={{
                       flexShrink: 0,

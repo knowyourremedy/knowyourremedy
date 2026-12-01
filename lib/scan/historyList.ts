@@ -2,12 +2,14 @@ import type { RatingRecord } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { isParkedBrowseRecord } from '@/lib/scan-preview/parkedBrowseIds';
 import type { PreviouslyScannedItem, ViewedEntry } from '@/lib/scan-preview/previewClient';
+import { barcodeDigits, digitsOnly, normalizeHistoryTitle } from '@/lib/scan/historyDedupe';
 
 export type HistoryProduct = {
   kind: 'product';
   record: RatingRecord;
   at?: string;
   legacyIndex: number;
+  front?: string;
 };
 
 export type HistoryScan = {
@@ -28,6 +30,68 @@ function rowAt(row: HistoryRow): string | undefined {
   return row.kind === 'product' ? row.at : row.item.at;
 }
 
+function frontOf(row: HistoryRow): string {
+  if (row.kind === 'scan') return row.item.front;
+  return row.front ?? '';
+}
+
+function rowKeys(row: HistoryRow): string[] {
+  if (row.kind === 'product') {
+    const keys = [`id:${row.record.id}`];
+    for (const digits of barcodeDigits(row.record.barcode)) keys.push(`upc:${digits}`);
+    return keys;
+  }
+  const upc = digitsOnly(row.item.upc);
+  if (upc) return [`upc:${upc}`];
+  const title = normalizeHistoryTitle(row.item.title);
+  if (title) return [`title:${title}`];
+  return [`scan:${row.item.id}`];
+}
+
+function preferHistoryRow(newer: HistoryRow, older: HistoryRow): HistoryRow {
+  const at = later(rowAt(newer), rowAt(older));
+  const front = frontOf(newer) || frontOf(older);
+  const product = newer.kind === 'product' ? newer : older.kind === 'product' ? older : null;
+  if (product) {
+    return {
+      ...product,
+      at,
+      legacyIndex: at ? -1 : product.legacyIndex,
+      front: front || product.front,
+    };
+  }
+  if (newer.kind !== 'scan') return newer;
+  return { kind: 'scan', item: { ...newer.item, front: front || newer.item.front } };
+}
+
+export function collapseHistoryRows(rows: HistoryRow[]): HistoryRow[] {
+  const dated = rows.filter((row) => rowAt(row)).sort((a, b) => (rowAt(a)! < rowAt(b)! ? 1 : -1));
+  const undated = rows.filter((row) => !rowAt(row));
+  const slots: Array<HistoryRow | null> = [];
+  const owner = new Map<string, number>();
+  for (const row of [...dated, ...undated]) {
+    const keys = rowKeys(row);
+    const hits = [...new Set(keys.map((key) => owner.get(key)).filter((index): index is number => index != null && slots[index] != null))];
+    if (hits.length === 0) {
+      const index = slots.length;
+      slots.push(row);
+      for (const key of keys) owner.set(key, index);
+      continue;
+    }
+    const target = hits[0];
+    let merged = slots[target] as HistoryRow;
+    merged = preferHistoryRow(merged, row);
+    for (const other of hits.slice(1)) {
+      const extra = slots[other];
+      if (extra) merged = preferHistoryRow(merged, extra);
+      slots[other] = null;
+    }
+    slots[target] = merged;
+    for (const key of [...rowKeys(merged), ...keys]) owner.set(key, target);
+  }
+  return slots.filter((row): row is HistoryRow => row != null);
+}
+
 export function buildHistoryList(
   viewed: ViewedEntry[],
   scanned: PreviouslyScannedItem[],
@@ -39,7 +103,12 @@ export function buildHistoryList(
   for (const entry of viewed) {
     const record = find(entry.id);
     if (!record || isParkedBrowseRecord(record)) continue;
-    if (products.has(record.id)) continue;
+    const already = products.get(record.id);
+    if (already) {
+      const at = later(already.at, entry.at);
+      products.set(record.id, { ...already, at, legacyIndex: at ? -1 : already.legacyIndex });
+      continue;
+    }
     products.set(record.id, {
       kind: 'product',
       record,
@@ -85,7 +154,7 @@ export function buildHistoryList(
   const undated = rows
     .filter((row): row is HistoryProduct => row.kind === 'product' && !row.at)
     .sort((a, b) => a.legacyIndex - b.legacyIndex);
-  return [...dated, ...undated];
+  return collapseHistoryRows([...dated, ...undated]);
 }
 
 export function historyResult(row: HistoryRow): Verdict | 'cant' {
