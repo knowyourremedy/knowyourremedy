@@ -2975,6 +2975,44 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'zyrtec-b132-gels-25ct': brandMark('zyrtec-mark.png'),
   'zyrtec-b132-kids-dissolve-24ct': brandMark('zyrtec-mark.png'),
   'zyrtec-b132-gels-65ct': brandMark('zyrtec-mark.png'),
+
+  // Photo audit. Dieline, wrap, or facts panel. Official brand mark.
+  'amazon-basic-care-dual-action': brandMark('amazon-basic-care-mark.png'),
+  'amazon-basic-care-es-apap-l484': brandMark('amazon-basic-care-mark.png'),
+  'amazon-basic-care-ibuprofen-dyed-talc': brandMark('amazon-basic-care-mark.png'),
+  'amazon-basic-care-omeprazole': brandMark('amazon-basic-care-mark.png'),
+  'aspercreme-lidocaine-dry-spray': brandMark('aspercreme-mark.png'),
+  'assured-ibuprofen-200': brandMark('assured-mark.png'),
+  'basic-care-apap-rs-l403': brandMark('amazon-basic-care-mark.png'),
+  'citracal-b212-petites-200': brandMark('bayer-mark.png'),
+  'cvs-health-es-castor': brandMark('cvs-mark.png'),
+  'cvs-infants-gas-dyefree': brandMark('cvs-mark.png'),
+  'dg-health-apap-dyed': brandMark('dg-health-mark.png'),
+  'dg-health-ibuprofen-tablets': brandMark('dg-health-mark.png'),
+  'family-wellness-es-apap-caplets': brandMark('family-wellness-mark.png'),
+  'family-wellness-triple-antibiotic-pain': brandMark('family-wellness-mark.png'),
+  'hylands-silicea-6x': brandMark('hylands-mark.png'),
+  'junior-strength-advil': brandMark('advil-mark.png'),
+  'motrin-b184-bubble-4': brandMark('motrin-mark.png'),
+  'motrin-b184-df-berry-4': brandMark('motrin-mark.png'),
+  'motrin-b184-df-grape-24': brandMark('motrin-mark.png'),
+  'motrin-b184-dual-80': brandMark('motrin-mark.png'),
+  'natural-vitality-calm-kids-gummies': brandMark('natural-vitality-mark.png'),
+  'natural-vitality-calm-sleep-gummies': brandMark('natural-vitality-mark.png'),
+  'osteo-b201-inflammatory-response-30': brandMark('osteo-biflex-mark.png'),
+  'osteo-b209-triple-strength-magnesium-80': brandMark('osteo-biflex-mark.png'),
+  'osteo-b209-triple-strength-turmeric-80': brandMark('osteo-biflex-mark.png'),
+  'pepcid-b161-complete-berry-70': brandMark('pepcid-mark.png'),
+  'pepcid-b161-max-75': brandMark('pepcid-mark.png'),
+  'pepcid-icy-cool-mint': brandMark('pepcid-mark.png'),
+  'sinex-b172-moisturizing-uf-05': brandMark('vicks-mark.png'),
+  'sinex-b172-original-uf-05': brandMark('vicks-mark.png'),
+  'sinex-b172-vapocool-05': brandMark('vicks-mark.png'),
+  'sinex-b173-severe-original-15': brandMark('vicks-mark.png'),
+  'trace-probiotic-55-billion': brandMark('trace-minerals-mark.png'),
+  'tylenol-b184-bubble-4': brandMark('tylenol-mark.png'),
+  'tylenol-es-rapid-release-gels': brandMark('tylenol-mark.png'),
+  'we-heart-wholesome-immunity': brandMark('we-heart-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -3074,7 +3112,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'imodium-ad-softgels': catalogShot('imodium-ad-softgels.jpg'),
   'imodium-ad-liquid': catalogShot('imodium-ad-liquid.jpg'),
   'imodium-multi-symptom': catalogShot('imodium-multi-symptom.jpg'),
-  'pepcid-icy-cool-mint': catalogShot('pepcid-icy-cool-mint.jpg'),
+
   'equate-famotidine': catalogShot('equate-famotidine.jpg'),
   'prilosec-otc': catalogShot('prilosec-otc.jpg'),
   'gasx-max-softgels': catalogShot('gasx-max-softgels.jpg'),
@@ -3096,7 +3134,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'mylicon-all-in-one-liquid': catalogShot('mylicon-all-in-one-liquid.jpg'),
   'mylicon-infants-original': catalogShot('mylicon-infants-original.jpg'),
   'mylicon-infants-dyefree': catalogShot('mylicon-infants-dyefree.jpg'),
-  'cvs-infants-gas-dyefree': catalogShot('cvs-infants-gas-dyefree.jpg'),
+
   'walgreens-infants-gas-dyefree': catalogShot('walgreens-infants-gas-dyefree.jpg'),
   'dramamine-for-kids': catalogShot('dramamine-for-kids.jpg'),
   '365-antacid-peppermint-ultra': catalogShot('365-antacid-peppermint-ultra.jpg'),
@@ -3105,7 +3143,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'topcare-esomeprazole-20': catalogShot('topcare-esomeprazole-20.jpg'),
   'assured-gas-relief-es': catalogShot('assured-gas-relief-es.jpg'),
   'dg-health-omeprazole-dr': catalogShot('dg-health-omeprazole-dr.jpg'),
-  'amazon-basic-care-omeprazole': catalogShot('amazon-basic-care-omeprazole.jpg'),
+
   'amazon-basic-care-famotidine': catalogShot('amazon-basic-care-famotidine.jpg'),
   'amazon-basic-care-esomeprazole': catalogShot('amazon-basic-care-esomeprazole.jpg'),
   'amazon-basics-clearlax-orange': catalogShot('amazon-basics-clearlax-orange.jpg'),
@@ -3116,7 +3154,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'culturelle-digestive-daily': catalogShot('culturelle-digestive-daily.jpg'),
   'align-daily-probiotic': catalogShot('align-daily-probiotic.jpg'),
   'tylenol-es-caplets': catalogShot('tylenol-es-caplets.jpg'),
-  'tylenol-es-rapid-release-gels': catalogShot('tylenol-es-rapid-release-gels.jpg'),
+
   'tylenol-es-liquid-gels': catalogShot('tylenol-es-liquid-gels.jpg'),
   'tylenol-rs-tablets-plain': catalogShot('tylenol-rs-tablets-plain.jpg'),
   'tylenol-8hr-peg': catalogShot('tylenol-8hr-peg.jpg'),
@@ -3125,7 +3163,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'genexa-acetaminophen-es': catalogShot('genexa-acetaminophen-es.jpg'),
   'kirkland-acetaminophen-es': catalogShot('kirkland-acetaminophen-es.jpg'),
   'wf-365-acetaminophen-es': catalogShot('wf-365-acetaminophen-es.jpg'),
-  'cvs-health-es-castor': catalogShot('cvs-health-es-castor.jpg'),
+
   'cvs-health-es-red40-tio2': catalogShot('cvs-health-es-red40-tio2.jpg'),
   'walgreens-es-mineral-oil': catalogShot('walgreens-es-mineral-oil.jpg'),
   'advil-tablets': catalogShot('advil-tablets.jpg'),
@@ -3144,7 +3182,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'upup-ibuprofen': catalogShot('upup-ibuprofen.jpg'),
   'signature-care-ibuprofen': catalogShot('signature-care-ibuprofen.jpg'),
   'members-mark-ibuprofen': catalogShot('members-mark-ibuprofen.jpg'),
-  'junior-strength-advil': catalogShot('junior-strength-advil.jpg'),
+
   'childrens-advil-suspension': catalogShot('childrens-advil-suspension.jpg'),
   'childrens-advil-suspension-dyefree': catalogShot('childrens-advil-suspension-dyefree.jpg'),
   'cvs-children-apap-dyed': catalogShot('cvs-children-apap-dyed.jpg'),
@@ -3153,18 +3191,18 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'topcare-es-pain-relief-tablets': catalogShot('topcare-es-pain-relief-tablets.jpg'),
   'topcare-ibuprofen-caplets': catalogShot('topcare-ibuprofen-caplets.jpg'),
   'topcare-dual-action': catalogShot('topcare-dual-action.jpg'),
-  'family-wellness-es-apap-caplets': catalogShot('family-wellness-es-apap-caplets.jpg'),
+
   'rexall-pain-relief-apap': catalogShot('rexall-pain-relief-apap.jpg'),
-  'assured-ibuprofen-200': catalogShot('assured-ibuprofen-200.jpg'),
-  'dg-health-ibuprofen-tablets': catalogShot('dg-health-ibuprofen-tablets.jpg'),
-  'dg-health-apap-dyed': catalogShot('dg-health-apap-dyed.jpg'),
-  'basic-care-apap-rs-l403': catalogShot('basic-care-apap-rs-l403.jpg'),
+
+
+
+
   'amazon-basic-care-apap-es-aurohealth': catalogShot('amazon-basic-care-apap-es-aurohealth.jpg'),
   'amazon-basic-care-ibuprofen-tio2': catalogShot('amazon-basic-care-ibuprofen-tio2.jpg'),
-  'amazon-basic-care-ibuprofen-dyed-talc': catalogShot('amazon-basic-care-ibuprofen-dyed-talc.jpg'),
-  'amazon-basic-care-dual-action': catalogShot('amazon-basic-care-dual-action.jpg'),
+
+
   'amazon-basics-apap-rapid-release': catalogShot('amazon-basics-apap-rapid-release.jpg'),
-  'amazon-basic-care-es-apap-l484': catalogShot('amazon-basic-care-es-apap-l484.jpg'),
+
   'hylands-arnica-30x': catalogShot('hylands-arnica-30x.jpg'),
   'hylands-ferrum-phos-6x': catalogShot('hylands-ferrum-phos-6x.jpg'),
   'hylands-leg-cramps': catalogShot('hylands-leg-cramps.jpg'),
@@ -3482,7 +3520,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
 
 
 
-  'aspercreme-lidocaine-dry-spray': catalogShot('aspercreme-lidocaine-dry-spray.jpg'),
+
   'salonpas-deep-relieving-gel': catalogShot('salonpas-deep-relieving-gel.jpg'),
 
   'salonpas-lidocaine-plus-liquid': catalogShot('salonpas-lidocaine-plus-liquid.jpg'),
@@ -4776,9 +4814,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'goodys-pm-powder': catalogShot('goodys-pm-powder.jpg'),
   // CALM Sleep gummies Blueberry Pomegranate 120ct, UPC 183405043459
   // (naturalvitality.com). Not the 60ct sibling.
-  'natural-vitality-calm-sleep-gummies': catalogShot(
-    'natural-vitality-calm-sleep-gummies.jpg',
-  ),
+
   // Kids Lemon Balm Calm alcohol-free 1 fl oz, UPC 090700015244
   // (herb-pharm.com).
   'herb-pharm-kids-lemon-balm-calm-af': catalogShot(
@@ -5073,7 +5109,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // UPC 099482487591.
   '365-elderberry-gummies': catalogShot('365-elderberry-gummies.jpg'),
   // Wholesome Immunity capsules, UPC 850063728140. Official bottle front.
-  'we-heart-wholesome-immunity': catalogShot('we-heart-wholesome-immunity.jpg'),
+
   // Immune Support night run 2026-09-24 5:30 PT batch 2 — exact US pack
   // faces from megafood.com / genexa.com. Per-id only. Single barcode
   // on each row, so the count on the face is that SKU.
@@ -5627,9 +5663,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Family Wellness Triple Antibiotic + Pain Relief box.
   // NDC 69396-053 / UPC 032251533129. Not the Pain / Itch / Scar tube
   // and not the Neosporin carton this formulaId shares.
-  'family-wellness-triple-antibiotic-pain': catalogShot(
-    'family-wellness-triple-antibiotic-pain.jpg',
-  ),
+
   // Basic Care Hydrocortisone 1% cream, 1 oz, UPC 370030145683.
   // The BHT formula. Not the 2 oz plus-10-moisturizers parabens tube.
   'amazon-basic-care-hydrocortisone-bht': catalogShot(
@@ -5637,7 +5671,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   ),
   // Cell Salt #12 Silicea 6X, 500 tablets, UPC 354973409811.
   // Not the live 100-count (barcode 354973808119).
-  'hylands-silicea-6x': catalogShot('hylands-silicea-6x.jpg'),
+
   // PRID Drawing Salve, 18 g / 0.63 oz. Official face for UPC 354973406919.
   // Row also lists 354973413016. This file is the 406919 pack.
   'hylands-prid-drawing-salve': catalogShot('hylands-prid-drawing-salve.jpg'),
@@ -6412,9 +6446,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // One variant each. The barcode on that variant matches the row.
   // CALM Kids Gummies Sweet Citrus, UPC 183405043817, 120 gummies.
   // naturalvitality.com. Not the adult orange or raspberry-lemon pouch.
-  'natural-vitality-calm-kids-gummies': catalogShot(
-    'natural-vitality-calm-kids-gummies.jpg',
-  ),
+
   // Flaxseed Oil 3000 mg, UPC 810157851277, 90 softgels. naturewise.com.
   'naturewise-b114-flaxseed-oil-3000-90': catalogShot(
     'naturewise-b114-flaxseed-oil-3000-90.jpg',
@@ -14990,31 +15022,23 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Barcode 323900023260.
   // DailyMed setid 464534ee-15f8-3af8-e063-6394a90a3f18 package photo.
   // Front reads MOISTURIZING ULTRA FINE MIST and 0.5 FL OZ (15 mL).
-  'sinex-b172-moisturizing-uf-05': catalogShot(
-    'sinex-b172-moisturizing-uf-05.jpg',
-  ),
+
   // Sinex Severe Original Ultra Fine Mist, 0.5 oz.
   // Barcode 323900023253.
   // DailyMed setid 4645336e-40d8-89e6-e063-6294a90a7655 package photo.
   // Front reads ORIGINAL ULTRA FINE MIST and 0.5 FL OZ (15 mL).
   // Not the non-mist 15 mL spray.
-  'sinex-b172-original-uf-05': catalogShot(
-    'sinex-b172-original-uf-05.jpg',
-  ),
+
   // Sinex Severe VapoCool Ultra Fine Mist, 0.5 oz.
   // Barcode 323900041677.
   // DailyMed setid 464550b3-5970-aca5-e063-6294a90a5954 package photo.
   // Front reads VAPOCOOL ULTRA FINE MIST and 0.5 FL OZ (15 mL).
-  'sinex-b172-vapocool-05': catalogShot(
-    'sinex-b172-vapocool-05.jpg',
-  ),
+
   // Sinex Severe Original nasal spray, 15 mL. Not the ultra fine mist.
   // Barcode 323900012523.
   // DailyMed setid 4644c4ae-9607-d404-e063-6294a90aca24 package photo.
   // Front reads ORIGINAL and 0.5 FL OZ (15 mL). No ultra fine mist line.
-  'sinex-b173-severe-original-15': catalogShot(
-    'sinex-b173-severe-original-15.jpg',
-  ),
+
   // Flu Relief Max Strength Daytime syrup, honey and elderberry, 8.3 fl oz.
   // No barcode on the row.
   // DailyMed setid 0324195f-506d-4747-990e-ad44e2a117d9 package photo.
@@ -15238,7 +15262,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Children's Motrin dye-free berry suspension, 4 fl oz.
   // DailyMed setid 9e1cdef7-921f-4163-869c-6c062e31c5bb package photo.
   // Front reads DYE FREE, ORIGINAL BERRY, and 4 FL OZ (120 mL). Not the 8 oz.
-  'motrin-b184-df-berry-4': catalogShot('motrin-b184-df-berry-4.jpg'),
+
   // Children's Motrin dye-free berry suspension, 8 fl oz.
   // motrin.com front for the 8 oz dye-free bottle.
   // Front reads DYE-FREE, BERRY, and 8 FL OZ (240 mL). Not the 4 oz.
@@ -15246,15 +15270,15 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Children's Motrin bubble gum suspension, 4 fl oz.
   // DailyMed setid 152189e5-391c-42d3-a03b-c8364e2de6bf package photo.
   // Front reads BUBBLE GUM and 4 FL OZ (120 mL). Not the dye-free berry.
-  'motrin-b184-bubble-4': catalogShot('motrin-b184-bubble-4.jpg'),
+
   // Children's Motrin dye-free grape chewables, 24 tablets.
   // DailyMed setid 15b0b56d-6188-4937-b541-902022e35b24 package photo.
   // Front reads DYE-FREE, GRAPE, and 24 CHEWABLE TABLETS.
-  'motrin-b184-df-grape-24': catalogShot('motrin-b184-df-grape-24.jpg'),
+
   // Motrin Dual Action with Tylenol, 80 caplets.
   // DailyMed setid f2ee9cf5-02b7-6612-e053-2995a90a90c4 package photo.
   // Front reads DUAL ACTION and 80 CAPLETS. Not the 120.
-  'motrin-b184-dual-80': catalogShot('motrin-b184-dual-80.jpg'),
+
   // Motrin Dual Action with Tylenol, 120 caplets.
   // Target pack shot. Front reads DUAL ACTION and 120 CAPLETS. Not the 80.
   'motrin-b184-dual-120': catalogShot('motrin-b184-dual-120.jpg'),
@@ -15265,7 +15289,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Children's Tylenol bubble gum suspension, 4 fl oz.
   // DailyMed setid 333f6231-3778-4c1f-9558-2afddca22c86 package photo.
   // Front reads BUBBLE GUM and 4 FL OZ (120 mL). Not the dye-free cherry.
-  'tylenol-b184-bubble-4': catalogShot('tylenol-b184-bubble-4.jpg'),
+
   // Pain & Fever night run 2026-10-16 4:15 AM PT batch 1.
   // Children's Tylenol dye-free wild berry chewables, 24 tablets.
   // tylenol.com front TYL_NA_US_00300450156242 Child_DF_Berry_Chew_Tablets_24ct.
@@ -17022,7 +17046,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Slow Fe 30 tablets. Not the 60.
   'slowfe-b201-iron-30': catalogShot('slowfe-b201-iron-30.jpg'),
   // Osteo Bi-Flex One Per Day Inflammatory Response, 30 capsules.
-  'osteo-b201-inflammatory-response-30': catalogShot('osteo-b201-inflammatory-response-30.jpg'),
+
   // Advanced Omega-3, 80 softgels.
   'osteo-b201-omega3-80': catalogShot('osteo-b201-omega3-80.jpg'),
   // Triple Strength, 80 tablets. Not the 40 or 120.
@@ -17162,9 +17186,9 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // NAD+ advanced gummies, peach, 60. Not the collagen capsules.
   'rainbow-b208-nad-advanced-gummies-60': catalogShot('rainbow-b208-nad-advanced-gummies-60.jpg'),
   // Triple Strength + Turmeric, 80 tablets. Not plain Triple Strength or + Magnesium.
-  'osteo-b209-triple-strength-turmeric-80': catalogShot('osteo-b209-triple-strength-turmeric-80.jpg'),
+
   // Triple Strength + Magnesium, 80 tablets. Not plain Triple Strength or + Turmeric.
-  'osteo-b209-triple-strength-magnesium-80': catalogShot('osteo-b209-triple-strength-magnesium-80.jpg'),
+
   // Vitamins night run 2026-10-21 1:45 AM PT batch 1.
   // Exact fronts. Sibling counts do not share a file.
   // Triple Strength, 40 coated tablets. Hy-Vee asset for UPC 030768031206.
@@ -17179,7 +17203,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Citracal Maximum Plus, 180 caplets. Not the 120.
   'citracal-b212-maximum-plus-180': catalogShot('citracal-b212-maximum-plus-180.jpg'),
   // Citracal Petites, 200 caplets.
-  'citracal-b212-petites-200': catalogShot('citracal-b212-petites-200.jpg'),
+
   // Citracal Slow Release 1200, 80 caplets.
   'citracal-b212-slow-release-1200-80': catalogShot('citracal-b212-slow-release-1200-80.jpg'),
   // Caltrate Gummy Bites, 100. Not the 50.
@@ -17586,7 +17610,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Arrae Tribiotic, one-time bottle. UPC 850045105228. Not Bloat.
   'arrae-tribiotic-womens': catalogShot('arrae-tribiotic-womens.jpg'),
   // Trace Minerals Probiotic 55 Billion, 30 capsules. UPC 878941002120.
-  'trace-probiotic-55-billion': catalogShot('trace-probiotic-55-billion.jpg'),
+
   // Country Life Activated Charcoal, 100 capsules. UPC 015794034926.
   // Not the 40 (015794034919) or the 180 (015794034933).
   'country-life-activated-charcoal': catalogShot('country-life-activated-charcoal.jpg'),
@@ -18235,7 +18259,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Maximum Strength, 50. UPC 716837855507. Not the 25 or the 75.
   'pepcid-b161-max-50': catalogShot('pepcid-b161-max-50.jpg'),
   // Maximum Strength, 75. UPC 716837855781.
-  'pepcid-b161-max-75': catalogShot('pepcid-b161-max-75.jpg'),
+
   // Icy Cool Mint, 20. UPC 716837879206. Not the 40.
   'pepcid-b161-icy-20': catalogShot('pepcid-b161-icy-20.jpg'),
   // Icy Cool Mint, 40. UPC 716837879404. Not the 20.
@@ -18245,7 +18269,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Complete berry chews, 50. UPC 716837291503.
   'pepcid-b161-complete-berry-50': catalogShot('pepcid-b161-complete-berry-50.jpg'),
   // Complete berry chews, 70. UPC 716837291725. Not the cool-mint 70.
-  'pepcid-b161-complete-berry-70': catalogShot('pepcid-b161-complete-berry-70.jpg'),
+
   // Digestive night run 2026-10-23 6:45 AM PT batch 1.
   // Exact fronts. Sibling counts and flavors do not share a file.
   // Complete cool mint chews, 25. UPC 716837888253. Not the 50 or the 70. Not berry.
@@ -21285,6 +21309,39 @@ const PREVIEW_NO_FORMULA_IMAGE = new Set([
   'natures-way-youthful-you-dhea-5mg',
   'now-chondroitin-sulfate-600-mg-120',
   'now-sports-advanced-joint-support-60',
+
+  // Photo audit. Do not inherit a sibling carton.
+  'amazon-basic-care-dual-action',
+  'amazon-basic-care-es-apap-l484',
+  'amazon-basic-care-ibuprofen-dyed-talc',
+  'amazon-basic-care-omeprazole',
+  'aspercreme-lidocaine-dry-spray',
+  'assured-ibuprofen-200',
+  'basic-care-apap-rs-l403',
+  'citracal-b212-petites-200',
+  'cvs-health-es-castor',
+  'cvs-infants-gas-dyefree',
+  'dg-health-apap-dyed',
+  'dg-health-ibuprofen-tablets',
+  'family-wellness-es-apap-caplets',
+  'hylands-silicea-6x',
+  'junior-strength-advil',
+  'motrin-b184-bubble-4',
+  'motrin-b184-df-grape-24',
+  'natural-vitality-calm-kids-gummies',
+  'natural-vitality-calm-sleep-gummies',
+  'osteo-b201-inflammatory-response-30',
+  'osteo-b209-triple-strength-magnesium-80',
+  'osteo-b209-triple-strength-turmeric-80',
+  'pepcid-icy-cool-mint',
+  'sinex-b172-moisturizing-uf-05',
+  'sinex-b172-original-uf-05',
+  'sinex-b172-vapocool-05',
+  'sinex-b173-severe-original-15',
+  'trace-probiotic-55-billion',
+  'tylenol-b184-bubble-4',
+  'tylenol-es-rapid-release-gels',
+  'we-heart-wholesome-immunity',
 ]);
 
 // A Supplement Facts panel, label crop, or other in-between file is not a product photo.
