@@ -1,36 +1,17 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { BrowserMultiFormatReader } from '@zxing/browser';
+import {
+  REAR_CAMERA_VIDEO,
+  applyTorch,
+  focusAt,
+  normalizedVideoPoint,
+  prepareCameraTrack,
+  readCameraCapabilities,
+} from '@/lib/scan/cameraControls';
 
 const GREEN = '#2d4a3e';
-
-function torchIsSupported(track: MediaStreamTrack): boolean {
-  const caps = track.getCapabilities?.() as (MediaTrackCapabilities & { torch?: boolean }) | undefined;
-  return caps?.torch === true;
-}
-
-async function applyTorch(track: MediaStreamTrack, on: boolean): Promise<boolean> {
-  const torch = { torch: on } as MediaTrackConstraintSet;
-  try {
-    await track.applyConstraints({ advanced: [torch] });
-    return true;
-  } catch (err) {
-    console.error('torch was not applied', err instanceof Error ? err.message : 'unknown');
-    return false;
-  }
-}
-
-async function preferContinuousFocus(stream: MediaStream) {
-  const track = stream.getVideoTracks()[0];
-  if (!track) return;
-  const focus = { focusMode: 'continuous' } as MediaTrackConstraintSet;
-  try {
-    await track.applyConstraints({ advanced: [focus] });
-  } catch (err) {
-    console.error('continuous focus was not applied', err instanceof Error ? err.message : 'unknown');
-  }
-}
 
 export default function ScanCamera({
   onCode,
@@ -46,6 +27,7 @@ export default function ScanCamera({
   const [ready, setReady] = useState(false);
   const [torchOn, setTorchOn] = useState(false);
   const [torchAvailable, setTorchAvailable] = useState(false);
+  const [focusRing, setFocusRing] = useState<{ x: number; y: number } | null>(null);
   onCodeRef.current = onCode;
   onErrorRef.current = onError;
 
@@ -94,7 +76,8 @@ export default function ScanCamera({
       const stream = video.srcObject;
       if (!(stream instanceof MediaStream)) return;
       focused = true;
-      void preferContinuousFocus(stream);
+      const track = stream.getVideoTracks()[0];
+      if (track) void prepareCameraTrack(track);
     }
 
     function bindTrack(fromEvent: boolean) {
@@ -109,9 +92,10 @@ export default function ScanCamera({
         trackRef.current = track;
         track.onunmute = () => bindTrack(true);
       }
-      const caps = track.getCapabilities?.() as (MediaTrackCapabilities & { torch?: boolean }) | undefined;
-      const empty = !caps || Object.keys(caps).length === 0;
-      if (caps?.torch === true) {
+      const caps = readCameraCapabilities(track);
+      const raw = track.getCapabilities?.();
+      const empty = !raw || Object.keys(raw).length === 0;
+      if (caps.torch) {
         setTorchAvailable(true);
         clearPolls();
         return;
@@ -135,8 +119,8 @@ export default function ScanCamera({
         pending -= 1;
         if (pending > 0 || stopped) return;
         const track = liveTrack();
-        const caps = track?.getCapabilities?.() as (MediaTrackCapabilities & { torch?: boolean }) | undefined;
-        const empty = !track || !caps || Object.keys(caps).length === 0;
+        const raw = track?.getCapabilities?.();
+        const empty = !track || !raw || Object.keys(raw).length === 0;
         if (empty) pollsArmed = false;
       };
       rafId = requestAnimationFrame(step);
@@ -151,7 +135,7 @@ export default function ScanCamera({
     video.addEventListener('playing', onMedia);
 
     reader.decodeFromConstraints(
-      { video: { facingMode: { ideal: 'environment' } }, audio: false },
+      { video: REAR_CAMERA_VIDEO, audio: false },
       video,
       (result) => {
         if (stopped || !result) return;
@@ -176,12 +160,28 @@ export default function ScanCamera({
       video.removeEventListener('loadedmetadata', onMedia);
       video.removeEventListener('loadeddata', onMedia);
       video.removeEventListener('playing', onMedia);
-      if (trackRef.current) trackRef.current.onunmute = null;
+      const track = trackRef.current;
+      if (track) {
+        track.onunmute = null;
+        void applyTorch(track, false);
+      }
       clearPolls();
       trackRef.current = null;
       stopCamera?.();
     };
   }, []);
+
+  function focusVideo(event: MouseEvent<HTMLVideoElement>) {
+    const video = videoRef.current;
+    const track = trackRef.current;
+    if (!video || !track) return;
+    const point = normalizedVideoPoint(video, event.clientX, event.clientY);
+    if (!point) return;
+    const rect = video.getBoundingClientRect();
+    setFocusRing({ x: event.clientX - rect.left, y: event.clientY - rect.top });
+    window.setTimeout(() => setFocusRing(null), 700);
+    void focusAt(track, point.x, point.y);
+  }
 
   return (
     <>
@@ -191,6 +191,7 @@ export default function ScanCamera({
         playsInline
         autoPlay
         onLoadedData={() => setReady(true)}
+        onClick={focusVideo}
         style={{
           position: 'absolute',
           inset: 0,
@@ -221,9 +222,10 @@ export default function ScanCamera({
           onClick={toggleTorch}
           style={{ ...flashButton, ...(torchOn ? flashButtonOn : null) }}
         >
-          Flash
+          Flashlight
         </button>
       ) : null}
+      {focusRing ? <span style={{ ...focusRingStyle, left: focusRing.x, top: focusRing.y }} /> : null}
     </>
   );
 }
@@ -246,4 +248,17 @@ const flashButton: CSSProperties = {
 const flashButtonOn: CSSProperties = {
   background: '#fff',
   color: GREEN,
+};
+
+const focusRingStyle: CSSProperties = {
+  position: 'absolute',
+  width: 64,
+  height: 64,
+  marginLeft: -32,
+  marginTop: -32,
+  border: '2px solid #fff',
+  borderRadius: '50%',
+  boxShadow: '0 0 0 1px rgba(0,0,0,0.35)',
+  pointerEvents: 'none',
+  zIndex: 2,
 };

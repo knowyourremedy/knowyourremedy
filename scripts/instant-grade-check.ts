@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, unsettledSentence, unknownSentence } from '../lib/scan/instantGrade';
+import { instantGradeTitle } from '../lib/scan/labelTitle';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '../lib/scan/instantLockMap';
 import { ingredientCountsTowardLimitedStack } from '../lib/scan-preview/limitedStackEligibility';
 
@@ -182,6 +183,22 @@ if (!avoided.graded || avoided.verdict !== 'avoid' || avoided.confirmCandidate) 
 }
 const one = show('one-candidate', ['Canauba wax']);
 if (!one.graded || one.verdict !== 'clean') throw new Error('one candidate');
+
+const titled = instantGradeTitle({
+  brand: 'Major',
+  productName: 'Extra Strength Acetaminophen',
+  actives: ['Acetaminophen 500 mg'],
+  form: 'caplet',
+  count: '100',
+});
+if (titled !== 'Major Extra Strength Acetaminophen 500 mg caplet 100') throw new Error(`title ${titled}`);
+const repeatedBrand = instantGradeTitle({
+  brand: 'Major',
+  productName: 'Major Extra Strength Acetaminophen',
+  actives: ['Acetaminophen 500 mg'],
+});
+if (repeatedBrand !== 'Major Extra Strength Acetaminophen 500 mg') throw new Error(`repeated ${repeatedBrand}`);
+if (instantGradeTitle({ brand: ' ', productName: '', actives: [] }) !== '') throw new Error('blank title');
 
 let lockedBad = 0;
 for (const key of Object.keys(INSTANT_LOCKS)) {
