@@ -89,12 +89,19 @@ function stripTrailingForm(title: string, formLabel: string): string {
   return next || title;
 }
 
+function isTitleFragment(title: string): boolean {
+  const bare = title.replace(/[()\s]/g, '');
+  if (bare.length < 4) return true;
+  return /^\(?\d+(?:\.\d+)?\s*(?:fl\.?\s*)?(?:oz|ml|mg|mcg|g|ct)\)?$/i.test(title.trim());
+}
+
 export function searchCardTitle(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>): string {
   const original = record.productName.replace(/\s+/g, ' ').trim();
   const stripped = stripLeadingBrand(original, record.brand);
   const tamed = tameHeadline(stripped || original);
   const withoutForm = stripTrailingForm(tamed || original, formMetaLabel(record.form));
-  return withoutForm || original;
+  if (!withoutForm || isTitleFragment(withoutForm)) return stripped && !isTitleFragment(stripped) ? stripped : original;
+  return withoutForm;
 }
 
 export function searchCardLine(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>): string {

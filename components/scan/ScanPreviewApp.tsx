@@ -413,7 +413,11 @@ export default function ScanPreviewApp({
           <div style={{
             flex: 1,
             overflow: !productOpen && tab === 'search' ? 'hidden' : 'auto',
+            overflowX: 'hidden',
             minHeight: 0,
+            width: '100%',
+            maxWidth: '100%',
+            minWidth: 0,
             display: 'flex',
             flexDirection: 'column',
             position: 'relative',
@@ -526,7 +530,7 @@ export default function ScanPreviewApp({
                 onOpenProduct={selectProduct}
               />
             ) : tab === 'search' ? (
-              <div style={{ flex: 1, minHeight: 0, height: '100%', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ flex: 1, minHeight: 0, height: '100%', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 <SearchScreen
                   records={catalog.records}
                   categories={catalog.categories}
