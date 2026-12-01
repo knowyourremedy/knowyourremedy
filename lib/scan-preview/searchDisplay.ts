@@ -65,12 +65,16 @@ function stripTrailingPunctuation(value: string): string {
 }
 
 function stripLeadingBrand(title: string, brand: string): string {
-  const trimmedBrand = brand.trim();
-  if (!trimmedBrand) return title;
-  const pattern = new RegExp(`^${escapeRegExp(trimmedBrand)}[\\s,.:;\\-–—/]*`, 'i');
-  if (!pattern.test(title)) return title;
-  const rest = stripTrailingPunctuation(title.replace(pattern, ''));
-  return rest || title;
+  const brandWords = brand.trim().split(/[^A-Za-z0-9+]+/).filter(Boolean);
+  if (brandWords.length === 0) return title;
+  let rest = title.trim();
+  for (const word of brandWords) {
+    const pattern = new RegExp(`^${escapeRegExp(word)}(?=$|[^A-Za-z0-9+])`, 'i');
+    if (!pattern.test(rest)) return title;
+    rest = rest.replace(pattern, '').replace(/^[\s,.:;&\-–—/·]+/, '');
+  }
+  const cleaned = rest.replace(/^[\s,.:;&\-–—/·]+/, '').trim();
+  return cleaned || title;
 }
 
 function tameHeadline(title: string): string {
@@ -109,6 +113,15 @@ export function searchCardLine(record: Pick<RatingRecord, 'productName' | 'brand
   const meta = searchCardMeta(record);
   if (brand && meta) return `${brand} · ${meta}`;
   return brand || meta;
+}
+
+export function compareSearchCards(
+  a: Pick<RatingRecord, 'productName' | 'brand' | 'form'>,
+  b: Pick<RatingRecord, 'productName' | 'brand' | 'form'>,
+): number {
+  const brand = (a.brand || '').localeCompare(b.brand || '', undefined, { sensitivity: 'base', numeric: true });
+  if (brand !== 0) return brand;
+  return searchCardTitle(a).localeCompare(searchCardTitle(b), undefined, { sensitivity: 'base', numeric: true });
 }
 
 export function searchCardMeta(record: Pick<RatingRecord, 'productName' | 'form'>): string {

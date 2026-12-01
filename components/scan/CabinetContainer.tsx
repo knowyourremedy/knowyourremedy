@@ -3,7 +3,6 @@
 import type { CSSProperties } from 'react';
 import {
   cabinetBrandFontSize,
-  cabinetTitleFontSize,
   getBrandLabelColor,
   type ContainerShape,
 } from '@/lib/scan/cabinetShelves';
@@ -35,7 +34,7 @@ const ZONE: Record<ContainerShape, CSSProperties> = {
 };
 
 const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube']);
-const CURVED = new Set<ContainerShape>(['bottle', 'dropper', 'spray', 'liquid', 'liquid-pink', 'liquid-amber', 'jar', 'tub']);
+const COLORED = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-amber', 'jar', 'dropper']);
 
 export default function CabinetContainer({
   shape,
@@ -53,9 +52,10 @@ export default function CabinetContainer({
   label: string;
 }) {
   const tight = NARROW.has(shape);
+  const colored = COLORED.has(shape);
   const ink = getBrandLabelColor(brand || brandLine);
   const brandSize = cabinetBrandFontSize(brandLine, tight);
-  const subtitleSize = subtitle ? cabinetTitleFontSize(subtitle, tight) : brandSize;
+  const subtitleSize = tight ? '6.5px' : '7px';
   return (
     <button
       type="button"
@@ -102,16 +102,14 @@ export default function CabinetContainer({
           <span style={{
             width: '100%',
             height: '100%',
-            background: '#fffaf3',
+            background: colored ? 'transparent' : ink,
             borderRadius: 3,
             overflow: 'hidden',
-            border: '1px solid rgba(90, 60, 30, 0.14)',
-            boxShadow: '0 1px 2px rgba(48, 32, 16, 0.1)',
+            border: 'none',
             display: 'flex',
             flexDirection: 'column',
             position: 'relative',
           }}>
-            <span style={{ height: tight ? 2 : 3, background: ink, flexShrink: 0 }} />
             <span style={{
               flex: 1,
               minHeight: 0,
@@ -123,7 +121,7 @@ export default function CabinetContainer({
               padding: tight ? '1px 2px' : '2px 3px',
             }}>
               <span style={{
-                color: ink,
+                color: '#ffffff',
                 fontSize: brandSize,
                 fontWeight: 700,
                 letterSpacing: '0.02em',
@@ -136,37 +134,37 @@ export default function CabinetContainer({
                 textOverflow: 'ellipsis',
                 wordBreak: 'normal',
                 overflowWrap: 'normal',
+                textShadow: '0 1px 2px rgba(0,0,0,0.28)',
               }}>
                 {brandLine}
               </span>
               {subtitle ? (
                 <span style={{
-                  color: ink,
+                  color: 'rgba(255,255,255,0.92)',
                   fontSize: subtitleSize,
                   fontWeight: 700,
                   lineHeight: 1.15,
                   letterSpacing: '-0.015em',
                   textAlign: 'center',
                   maxWidth: '100%',
-                  display: '-webkit-box',
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: 'vertical',
+                  whiteSpace: 'normal',
                   overflow: 'hidden',
                   wordBreak: 'normal',
                   overflowWrap: 'normal',
+                  textShadow: '0 1px 2px rgba(0,0,0,0.28)',
                 }}>
                   {subtitle}
                 </span>
               ) : null}
             </span>
-            {CURVED.has(shape) ? (
+            {colored ? null : (
               <span aria-hidden="true" style={{
                 position: 'absolute',
                 inset: 0,
-                background: 'linear-gradient(90deg, rgba(0,0,0,0.06) 0%, transparent 16%, transparent 84%, rgba(0,0,0,0.08) 100%)',
+                background: 'linear-gradient(90deg, rgba(0,0,0,0.14) 0%, transparent 18%, transparent 82%, rgba(0,0,0,0.16) 100%)',
                 pointerEvents: 'none',
               }} />
-            ) : null}
+            )}
           </span>
         </span>
       </span>

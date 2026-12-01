@@ -5,7 +5,7 @@ import { instantGradeTitle } from '../lib/scan/labelTitle';
 import { laplacianVariance } from '../lib/scan/sharpestFrame';
 import { retargetStarredScanIds, withoutSameScan } from '../lib/scan/historyDedupe';
 import { buildHistoryList } from '../lib/scan/historyList';
-import { formBucket, searchCardTitle } from '../lib/scan-preview/searchDisplay';
+import { compareSearchCards, formBucket, searchCardTitle } from '../lib/scan-preview/searchDisplay';
 import { activesStartOpen, cleanPassSummary, inactiveGroupStartsOpen } from '../lib/scan/productResult';
 import {
   APOTHECARY_BANDS,
@@ -465,6 +465,31 @@ const pair = cabinetShelfLabels([
 ]);
 if (pair[0].brand !== 'A+Health' || pair[0].subtitle !== 'Cetirizine') throw new Error(`cetirizine ${pair[0].subtitle}`);
 if (pair[1].brand !== 'A+Health' || pair[1].subtitle !== 'Diphenhydramine') throw new Error(`diphenhydramine ${pair[1].subtitle}`);
+const shelfPair = cabinetShelfLabels([
+  { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg Dye-Free, 65 Softgels', form: 'softgel' },
+  { brand: 'A+Health', productName: 'A+Health Allergy Relief Diphenhydramine HCl 25 mg, 600 Tablets', form: 'tablet' },
+]);
+if (shelfPair[0].subtitle !== 'Cetirizine' || shelfPair[1].subtitle !== 'Diphenhydramine') {
+  throw new Error(`shelf pair ${shelfPair.map((item) => item.subtitle).join(' / ')}`);
+}
+const wholeFoodsTitle = searchCardTitle({
+  brand: '365 Whole Foods Market',
+  productName: '365 / Whole Foods Market Health Ultra Strength Natural Antacid Peppermint',
+  form: 'chewable tablet',
+});
+if (/^365\b/.test(wholeFoodsTitle) || wholeFoodsTitle.includes('/') || !wholeFoodsTitle.startsWith('Health Ultra Strength')) {
+  throw new Error(`whole foods slash ${wholeFoodsTitle}`);
+}
+const byBrand = compareSearchCards(
+  { brand: 'NOW', productName: 'NOW Zinc 50 mg', form: 'tablet' },
+  { brand: 'A+Health', productName: 'A+Health Allergy Relief', form: 'tablet' },
+);
+if (byBrand <= 0) throw new Error('brand sort');
+const withinBrand = compareSearchCards(
+  { brand: 'A+Health', productName: 'A+Health Allergy Relief Diphenhydramine HCl 25 mg', form: 'tablet' },
+  { brand: 'A+Health', productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg', form: 'tablet' },
+);
+if (withinBrand <= 0) throw new Error('description sort');
 const colors: Array<[string, string]> = [
   ['365', '#00674b'],
   ['Whole Foods Market', '#00674b'],

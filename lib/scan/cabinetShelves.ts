@@ -318,6 +318,52 @@ function wordsSharedByAll(lists: string[][]): Set<string> {
   return shared;
 }
 
+type ShelfDetail = {
+  words: string[];
+  strength: string;
+  form: string;
+  count: string;
+};
+
+function shelfDetail(item: ShelfLabelInput): ShelfDetail {
+  const strength = item.productName.match(/\b(\d+(?:\.\d+)?)\s*mg\b/i);
+  const count = item.productName.match(/\b(\d[\d,]*)\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?)\b/i);
+  return {
+    words: shelfWords(item.productName, item.brand),
+    strength: strength ? `${strength[1]} mg` : '',
+    form: cabinetLabelFooter(item.form, item.productName),
+    count: count ? `${count[1].replace(/,/g, '')} ct` : '',
+  };
+}
+
+function activeWord(words: string[], shared: Set<string>): string {
+  const left = words.filter((word) => !shared.has(word.toLowerCase()));
+  return left[0] ?? '';
+}
+
+function disambiguate(details: ShelfDetail[]): Array<string | null> {
+  const shared = wordsSharedByAll(details.map((detail) => detail.words));
+  let labels = details.map((detail) => activeWord(detail.words, shared));
+  for (const field of ['strength', 'form', 'count'] as const) {
+    const groups = new Map<string, number[]>();
+    labels.forEach((label, index) => {
+      const key = label.toLowerCase();
+      const list = groups.get(key) ?? [];
+      list.push(index);
+      groups.set(key, list);
+    });
+    for (const indexes of groups.values()) {
+      if (indexes.length < 2) continue;
+      const values = indexes.map((index) => details[index][field]);
+      if (new Set(values.filter(Boolean)).size < 2) continue;
+      for (const index of indexes) {
+        if (details[index][field]) labels[index] = details[index][field];
+      }
+    }
+  }
+  return labels.map((label) => label || null);
+}
+
 export function cabinetShelfLabels(items: readonly ShelfLabelInput[]): ShelfLabel[] {
   const keys = items.map((item) => normalizeCabinetBrand(item.brand));
   const counts = new Map<string, number>();
@@ -325,22 +371,28 @@ export function cabinetShelfLabels(items: readonly ShelfLabelInput[]): ShelfLabe
     if (!key) continue;
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
-  const wordLists = items.map((item) => shelfWords(item.productName, item.brand));
+  const details = items.map((item) => shelfDetail(item));
+  const subtitles = items.map(() => null as string | null);
+  const groups = new Map<string, number[]>();
+  keys.forEach((key, index) => {
+    if (!key || (counts.get(key) ?? 0) < 2) return;
+    const list = groups.get(key) ?? [];
+    list.push(index);
+    groups.set(key, list);
+  });
+  for (const indexes of groups.values()) {
+    const chosen = disambiguate(indexes.map((index) => details[index]));
+    indexes.forEach((index, chosenIndex) => {
+      subtitles[index] = chosen[chosenIndex];
+    });
+  }
   return items.map((item, index) => {
-    const key = keys[index];
     const named = cabinetBrandLabel(item.brand);
     if (!named) {
-      const fallback = wordLists[index].slice(0, 2).join(' ');
+      const fallback = details[index].words.slice(0, 2).join(' ');
       return { brand: fallback || 'Saved', subtitle: null };
     }
-    if ((counts.get(key) ?? 0) < 2) return { brand: named, subtitle: null };
-    const group = wordLists.filter((_, wordIndex) => keys[wordIndex] === key);
-    const shared = wordsSharedByAll(group);
-    const subtitle = wordLists[index]
-      .filter((word) => !shared.has(word.toLowerCase()))
-      .slice(0, 2)
-      .join(' ');
-    return { brand: named, subtitle: subtitle || null };
+    return { brand: named, subtitle: subtitles[index] };
   });
 }
 

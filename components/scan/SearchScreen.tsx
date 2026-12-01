@@ -18,9 +18,10 @@ import {
 import { collapseSearchTiles } from '@/lib/scan-preview/searchTileCollapse';
 import {
   FORM_BUCKETS,
+  compareSearchCards,
   formBucket,
   formChipLabel,
-  searchCardLine,
+  formMetaLabel,
   searchCardTitle,
   type FormBucket,
 } from '@/lib/scan-preview/searchDisplay';
@@ -245,9 +246,21 @@ export default function SearchScreen({
     onStateChange({ selectedVerdicts: next, listScrollTop: 0 });
   }
 
-  const visibleResults = filteredResults && typeOnly
-    ? filteredResults.slice(0, TYPE_ONLY_VISIBLE_CAP)
-    : filteredResults;
+  const visibleResults = useMemo(() => {
+    const rows = filteredResults && typeOnly
+      ? filteredResults.slice(0, TYPE_ONLY_VISIBLE_CAP)
+      : filteredResults;
+    if (!rows) return rows;
+    return [...rows].sort((a, b) => {
+      const left = selectedVerdicts.length > 0
+        ? a.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? a.record
+        : a.record;
+      const right = selectedVerdicts.length > 0
+        ? b.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? b.record
+        : b.record;
+      return compareSearchCards(left, right);
+    });
+  }, [filteredResults, selectedVerdicts, typeOnly]);
   const showNarrowCue = Boolean(
     typeOnly && results && results.length > TYPE_ONLY_VISIBLE_CAP,
   );
@@ -648,23 +661,38 @@ export default function SearchScreen({
                           color: '#1a2e27',
                           lineHeight: 1.3,
                           letterSpacing: '-0.01em',
-                          display: '-webkit-box',
-                          WebkitLineClamp: 2,
-                          WebkitBoxOrient: 'vertical',
                           overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
                         }}>
-                          {searchCardTitle(record)}
+                          {record.brand.trim() || searchCardTitle(record)}
                         </div>
-                        {searchCardLine(record) ? (
+                        {record.brand.trim() ? (
                           <div style={{
                             fontSize: '0.76rem',
+                            fontWeight: 400,
+                            color: '#5c6660',
+                            lineHeight: 1.3,
+                            display: '-webkit-box',
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: 'vertical',
+                            overflow: 'hidden',
+                            wordBreak: 'normal',
+                            overflowWrap: 'normal',
+                          }}>
+                            {[searchCardTitle(record), formMetaLabel(record.form)].filter(Boolean).join(' · ')}
+                          </div>
+                        ) : formMetaLabel(record.form) ? (
+                          <div style={{
+                            fontSize: '0.76rem',
+                            fontWeight: 400,
                             color: '#5c6660',
                             lineHeight: 1.3,
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             whiteSpace: 'nowrap',
                           }}>
-                            {searchCardLine(record)}
+                            {formMetaLabel(record.form)}
                           </div>
                         ) : null}
                       </div>
