@@ -105,12 +105,33 @@ async function dataUrlFromStorage(
   return `data:${type};base64,${bytes.toString('base64')}`;
 }
 
+const MODEL_TIMEOUT_MS = 35_000;
+
+function failedReader(model: string, error: string, status: number | null, ms: number, note: string | null = null): ReaderResult {
+  return {
+    model,
+    ok: false,
+    status,
+    error,
+    note,
+    ms,
+    usage: null,
+    read: null,
+    instantGrade: null,
+  };
+}
+
+function isTimeout(err: unknown): boolean {
+  return err instanceof Error && (err.name === 'AbortError' || err.name === 'TimeoutError');
+}
+
 async function callReader(options: {
   url: string;
   key: string;
   model: string;
   messages: ReturnType<typeof labelReaderMessages>;
   extra?: Record<string, unknown>;
+  signal: AbortSignal;
 }): Promise<{ status: number; ok: boolean; body: string; payload: Record<string, unknown> | null }> {
   const response = await fetch(options.url, {
     method: 'POST',
@@ -124,6 +145,7 @@ async function callReader(options: {
       messages: options.messages,
       ...options.extra,
     }),
+    signal: options.signal,
   });
   const body = await response.text();
   let payload: Record<string, unknown> | null = null;
@@ -145,35 +167,34 @@ async function readModel(options: {
 }): Promise<ReaderResult> {
   const started = Date.now();
   if (!options.key) {
-    return {
-      model: options.model,
-      ok: false,
-      status: null,
-      error: 'This reader is not configured.',
-      note: null,
-      ms: 0,
-      usage: null,
-      read: null,
-      instantGrade: null,
-    };
+    return failedReader(options.model, 'This reader is not configured.', null, 0);
   }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), MODEL_TIMEOUT_MS);
+  let note: string | null = null;
   try {
-    let note: string | null = null;
     let result = await callReader({
       url: options.url,
       key: options.key,
       model: options.model,
       messages: options.messages,
       extra: options.extra,
+      signal: controller.signal,
     });
-    if (!result.ok && options.retryWithoutReasoning && /reasoning_effort/i.test(result.body)) {
+    if (
+      options.retryWithoutReasoning
+      && result.status === 400
+      && /reasoning_effort/i.test(result.body)
+      && !controller.signal.aborted
+    ) {
+      note = 'Retried without reasoning_effort.';
       result = await callReader({
         url: options.url,
         key: options.key,
         model: options.model,
         messages: options.messages,
+        signal: controller.signal,
       });
-      note = 'Retried without reasoning_effort.';
     }
     const content = typeof (result.payload?.choices as Array<{ message?: { content?: string } }> | undefined)?.[0]?.message?.content === 'string'
       ? ((result.payload?.choices as Array<{ message?: { content?: string } }>)[0].message?.content ?? '')
@@ -191,17 +212,18 @@ async function readModel(options: {
       instantGrade: gradeOf(read),
     };
   } catch (err) {
-    return {
-      model: options.model,
-      ok: false,
-      status: null,
-      error: sanitizeError(err instanceof Error ? err.message : 'The reader failed.'),
-      note: null,
-      ms: Date.now() - started,
-      usage: null,
-      read: null,
-      instantGrade: null,
-    };
+    if (isTimeout(err) || controller.signal.aborted) {
+      return failedReader(options.model, 'Timed out after 35s', 0, Date.now() - started, note);
+    }
+    return failedReader(
+      options.model,
+      sanitizeError(err instanceof Error ? err.message : 'The reader failed.'),
+      null,
+      Date.now() - started,
+      note,
+    );
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -267,7 +289,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: 'The saved photos could not be downloaded.' }, { status: 500 });
   }
   const messages = labelReaderMessages(frontUrl, ingredientsUrl);
-  const [openai, grok47, grok43] = await Promise.all([
+  const readers = await Promise.all([
     readModel({
       model: 'gpt-4o-mini',
       url: 'https://api.openai.com/v1/chat/completions',
@@ -279,6 +301,8 @@ export async function POST(request: Request) {
       url: 'https://api.x.ai/v1/chat/completions',
       key: process.env.XAI_API_KEY,
       messages,
+      extra: { reasoning_effort: 'low' },
+      retryWithoutReasoning: true,
     }),
     readModel({
       model: 'grok-4.3',
@@ -288,13 +312,18 @@ export async function POST(request: Request) {
       extra: { reasoning_effort: 'none' },
       retryWithoutReasoning: true,
     }),
-  ]);
+  ].map((work, index) => work.catch(() => failedReader(
+    ['gpt-4o-mini', 'grok-4.7', 'grok-4.3'][index] ?? 'reader',
+    'The reader failed.',
+    null,
+    0,
+  ))));
   return Response.json({
     ok: true,
     id: String(data.id),
     createdAt: typeof data.created_at === 'string' ? data.created_at : '',
     upc: typeof data.upc === 'string' ? data.upc : '',
     storedInactiveLines: stringList(data.inactive_lines),
-    readers: [openai, grok47, grok43],
+    readers,
   });
 }
