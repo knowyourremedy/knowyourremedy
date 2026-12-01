@@ -4,6 +4,12 @@ import { readInstantGradePanel, type InstantGradeLine } from '@/lib/scan/instant
 import type { LabelIdentity } from '@/lib/scan/similarCatalog';
 import type { IngredientFlag, ProductImage, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import {
+  consumerFallback,
+  needsPublishedSource,
+  publishedCitation,
+  scrubConsumerWhy,
+} from '@/lib/scan-preview/consumerWhy';
+import {
   contradictionHonestNote,
   FRUIT_VEGETABLE_JUICE_LOCK_SOURCE,
   HYDROGENATED_OIL_LOCK_SOURCE,
@@ -22878,8 +22884,13 @@ function sourceForWhy(ingredient: IngredientFlag, body: string): Pick<Ingredient
 }
 
 export function ingredientWhy(ingredient: IngredientFlag): IngredientWhy {
-  const body = typeof ingredient.why === 'string'
+  const raw = typeof ingredient.why === 'string'
     ? ingredient.why
     : (plainIngredientWhy(ingredient) ?? '');
+  const scrubbed = scrubConsumerWhy(raw);
+  const body = scrubbed || consumerFallback(ingredient.name, ingredient.riskLevel);
+  if (needsPublishedSource(ingredient.riskLevel)) {
+    return { body, ...publishedCitation(ingredient, `${body}\n${raw}`) };
+  }
   return { body, ...sourceForWhy(ingredient, body) };
 }
