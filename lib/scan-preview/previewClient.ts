@@ -2905,6 +2905,25 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'alavert-b159-citrus-20': brandMark('alavert-mark.png'),
   'alavert-b159-mint-60': brandMark('alavert-mark.png'),
   'alavert-b160-d12-12': brandMark('alavert-mark.png'),
+
+  // Allergy photo audit. Flat dielines, Drug Facts panels, or a lifestyle
+  // crop. No count-matched upright front. Official brand mark.
+  'aplushealth-b93-dph-25-600': brandMark('aplus-health-mark.png'),
+  'aplushealth-b93-dph-50-150': brandMark('aplus-health-mark.png'),
+  'aplushealth-b94-cetirizine-dyefree': brandMark('aplus-health-mark.png'),
+  'aplushealth-b94-cetirizine-yellow6': brandMark('aplus-health-mark.png'),
+  'aplushealth-b94-dph-50-peg600': brandMark('aplus-health-mark.png'),
+  'aplushealth-b94-dph-25': brandMark('aplus-health-mark.png'),
+  'healtha2z-b96-fluticasone-50-144': brandMark('healtha2z-mark.png'),
+  'goodsense-b109-levocetirizine-7ba9': brandMark('goodsense-mark.png'),
+  'goodsense-b111-childrens-all-day-allergy-3b14': brandMark('goodsense-mark.png'),
+  'goodsense-b111-childrens-all-day-allergy-b790': brandMark('goodsense-mark.png'),
+  'goodsense-b112-allergy-2a73-118-ml': brandMark('goodsense-mark.png'),
+  'goodsense-b112-childrens-allergy-relief-3685-240-ml': brandMark('goodsense-mark.png'),
+  'zyrtec-b132-d-12ct': brandMark('zyrtec-mark.png'),
+  'zyrtec-b132-d-24ct': brandMark('zyrtec-mark.png'),
+  'now-quercetin-with-bromelain-120': brandMark('now-mark.png'),
+  'umcka-allergy-sinus-chewables': brandMark('natures-way-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -4129,9 +4148,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'now-quercetin-phytosome-90': catalogShot(
     'now-quercetin-phytosome-90.jpg',
   ),
-  'now-quercetin-with-bromelain-120': catalogShot(
-    'now-quercetin-with-bromelain-120.jpg',
-  ),
+
   'now-quercetin-with-bromelain-240': catalogShot(
     'now-quercetin-with-bromelain-240.jpg',
   ),
@@ -4142,9 +4159,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'now-stinging-nettle-root-extract-250-mg-90': catalogShot(
     'now-stinging-nettle-root-extract-250-mg-90.jpg',
   ),
-  'umcka-allergy-sinus-chewables': catalogShot(
-    'umcka-allergy-sinus-chewables.jpg',
-  ),
+
   'visine-red-eye-comfort': catalogShot('visine-red-eye-comfort.jpg'),
   'theratears-pf': catalogShot('theratears-pf.jpg'),
   // Allergies leftover night run 2026-09-22 3:00 PT — official US 3D
@@ -8401,24 +8416,16 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   ),
   // Diphenhydramine HCl 25 mg, 600 tablets. DailyMed 600ct-bottle-2
   // on setid 23750ea1-18a4-bfa7-e063-6394a90afd09. UPC 369452444313.
-  'aplushealth-b93-dph-25-600': catalogShot(
-    'aplushealth-b93-dph-25-600.jpg',
-  ),
+
   // Diphenhydramine HCl 50 mg, 150 tablets. DailyMed carton on
   // setid 3c1953a1-32e9-6c81-e063-6294a90a9fa2. Not the 48-count blister.
-  'aplushealth-b93-dph-50-150': catalogShot(
-    'aplushealth-b93-dph-50-150.jpg',
-  ),
+
   // Cetirizine HCl 10 mg dye-free, 65 softgels. DailyMed image001
   // on setid 4fe8f764-a8e2-a432-e063-6294a90a33b0. Not the yellow #6 bottle.
-  'aplushealth-b94-cetirizine-dyefree': catalogShot(
-    'aplushealth-b94-cetirizine-dyefree.jpg',
-  ),
+
   // Cetirizine HCl 10 mg, 25 softgels. DailyMed carton on setid
   // 2c2c4828-0479-4ff3-b2b0-dde5fa74efaf. Not the 40 or the 65.
-  'aplushealth-b94-cetirizine-yellow6': catalogShot(
-    'aplushealth-b94-cetirizine-yellow6.jpg',
-  ),
+
   // Allergies night run 2026-10-01 3:00 AM PT batch 2.
   // Exact pack faces. Per-id only. verifiedSku.
   // A+Health faces are the DailyMed 3D pack for that count.
@@ -8426,11 +8433,9 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // except the 144-spray bottle, which is the DailyMed 3D pack
   // (the brand hero on that page is the 72-spray bottle).
   // Diphenhydramine HCl 50 mg, 300 softgels. Not the sleep-aid 120.
-  'aplushealth-b94-dph-50-peg600': catalogShot(
-    'aplushealth-b94-dph-50-peg600.jpg',
-  ),
+
   // Diphenhydramine HCl 25 mg dye-free, 48 softgels (4 cards of 12).
-  'aplushealth-b94-dph-25': catalogShot('aplushealth-b94-dph-25.jpg'),
+
   // Cetirizine HCl 10 mg, 500 tablets. UPC 369168396050. Not the 60,
   // the 300, or the 1080 shipper.
   'healtha2z-b96-cetirizine-10': catalogShot(
@@ -8456,9 +8461,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   ),
   // 144 metered sprays. DailyMed 3D bottle on setid
   // 4250d331-17b0-46be-a779-fb4f09bade16. Not the 72 and not the 2-pack.
-  'healtha2z-b96-fluticasone-50-144': catalogShot(
-    'healtha2z-b96-fluticasone-50-144.jpg',
-  ),
+
   // NDC 69168-380-01 / FPA006. Brand page is the 120-spray bottle.
   // UPC 369168380011. Not the 2-pack.
   'healtha2z-b96-fluticasone-50-380-01': catalogShot(
@@ -8604,9 +8607,7 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   ),
   // GoodSense levocetirizine 5 mg, 35 tablets. UPC 301130241012.
   // Not the 80.
-  'goodsense-b109-levocetirizine-7ba9': catalogShot(
-    'goodsense-b109-levocetirizine-7ba9.jpg',
-  ),
+
   // GoodSense loratadine 10 mg, 10 tablets. UPC 370030146628.
   // Not the 30.
   'goodsense-b109-allergy-relief-78a7': catalogShot(
@@ -8649,29 +8650,21 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   ),
   // Children's cetirizine grape, 4 fl oz (118 mL). Not the 240 mL
   // and not the bubble-gum bottle.
-  'goodsense-b111-childrens-all-day-allergy-3b14': catalogShot(
-    'goodsense-b111-childrens-all-day-allergy-3b14.jpg',
-  ),
+
   // Children's cetirizine bubble gum, 4 fl oz (118 mL). Not the grape.
-  'goodsense-b111-childrens-all-day-allergy-b790': catalogShot(
-    'goodsense-b111-childrens-all-day-allergy-b790.jpg',
-  ),
+
   // Allergies night run 2026-10-01 5:30 AM PT batch 2.
   // Diphenhydramine liquid, 4 fl oz (118 mL). Not the 5 mL cup
   // and not the 237 mL.
-  'goodsense-b112-allergy-2a73-118-ml': catalogShot(
-    'goodsense-b112-allergy-2a73-118-ml.jpg',
-  ),
+
   // Children's loratadine grape, 8 fl oz (240 mL). Not the 4 fl oz.
-  'goodsense-b112-childrens-allergy-relief-3685-240-ml': catalogShot(
-    'goodsense-b112-childrens-allergy-relief-3685-240-ml.jpg',
-  ),
+
   // Zyrtec-D, 12 extended-release tablets. UPC 300450204271.
   // Not the 24.
-  'zyrtec-b132-d-12ct': catalogShot('zyrtec-b132-d-12ct.jpg'),
+
   // Zyrtec-D, 24 extended-release tablets. UPC 300450204240.
   // Not the 12.
-  'zyrtec-b132-d-24ct': catalogShot('zyrtec-b132-d-24ct.jpg'),
+
   // Zyrtec 10 mg tablets, 45 count. UPC 300450204653. Not the 90
   // or the 120.
   'zyrtec-b132-10mg-45ct': catalogShot('zyrtec-b132-10mg-45ct.jpg'),
@@ -21238,6 +21231,19 @@ const PREVIEW_NO_FORMULA_IMAGE = new Set([
   'alavert-b159-citrus-20',
   'alavert-b159-mint-60',
   'alavert-b160-d12-12',
+
+  // Allergy photo audit. Do not inherit a sibling carton.
+  'aplushealth-b93-dph-25-600',
+  'aplushealth-b93-dph-50-150',
+  'aplushealth-b94-cetirizine-dyefree',
+  'aplushealth-b94-cetirizine-yellow6',
+  'aplushealth-b94-dph-50-peg600',
+  'aplushealth-b94-dph-25',
+  'goodsense-b109-levocetirizine-7ba9',
+  'goodsense-b111-childrens-all-day-allergy-3b14',
+  'goodsense-b111-childrens-all-day-allergy-b790',
+  'now-quercetin-with-bromelain-120',
+  'umcka-allergy-sinus-chewables',
 ]);
 
 // A Supplement Facts panel, label crop, or other in-between file is not a product photo.

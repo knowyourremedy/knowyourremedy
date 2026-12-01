@@ -2166,10 +2166,10 @@ function previewCatalogChecks5() {
     'NOW',
     'now-quercetin-phytosome-90.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'now-quercetin-with-bromelain-120',
     'NOW',
-    'now-quercetin-with-bromelain-120.jpg',
+    'now-mark.png',
   );
   assertExactCarton(
     'now-quercetin-with-bromelain-240',
@@ -2243,10 +2243,10 @@ function previewCatalogChecks6() {
     'NOW',
     'now-stinging-nettle-root-extract-250-mg-90.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'umcka-allergy-sinus-chewables',
     "Nature's Way",
-    'umcka-allergy-sinus-chewables.jpg',
+    'natures-way-mark.png',
   );
   assertExactCarton(
     'visine-red-eye-comfort',
@@ -12047,25 +12047,25 @@ function previewCatalogChecks15() {
     'WELMATE',
     'welmate-b90-levocetirizine-180.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'aplushealth-b93-dph-25-600',
     'A+Health',
-    'aplushealth-b93-dph-25-600.jpg',
+    'aplus-health-mark.png',
   );
-  assertExactCarton(
+  assertBrandMark(
     'aplushealth-b93-dph-50-150',
     'A+Health',
-    'aplushealth-b93-dph-50-150.jpg',
+    'aplus-health-mark.png',
   );
-  assertExactCarton(
+  assertBrandMark(
     'aplushealth-b94-cetirizine-dyefree',
     'A+Health',
-    'aplushealth-b94-cetirizine-dyefree.jpg',
+    'aplus-health-mark.png',
   );
-  assertExactCarton(
+  assertBrandMark(
     'aplushealth-b94-cetirizine-yellow6',
     'A+Health',
-    'aplushealth-b94-cetirizine-yellow6.jpg',
+    'aplus-health-mark.png',
   );
   for (const [id, formulaId] of [
     ['aplushealth-b93-dph-50-48', 'aplushealth-b93-dph-50'],
@@ -12078,12 +12078,12 @@ function previewCatalogChecks15() {
       throw new Error(`${id} must stay the A+Health mark, not a sibling carton`);
     }
   }
-  assertExactCarton(
+  assertBrandMark(
     'aplushealth-b94-dph-50-peg600',
     'A+Health',
-    'aplushealth-b94-dph-50-peg600.jpg',
+    'aplus-health-mark.png',
   );
-  assertExactCarton('aplushealth-b94-dph-25', 'A+Health', 'aplushealth-b94-dph-25.jpg');
+  assertBrandMark('aplushealth-b94-dph-25', 'A+Health', 'aplus-health-mark.png');
   assertExactCarton(
     'healtha2z-b96-cetirizine-10',
     'HealthA2Z',
@@ -12109,10 +12109,10 @@ function previewCatalogChecks15() {
     'HealthA2Z',
     'healtha2z-b96-fluticasone-50-kids-72.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'healtha2z-b96-fluticasone-50-144',
     'HealthA2Z',
-    'healtha2z-b96-fluticasone-50-144.jpg',
+    'healtha2z-mark.png',
   );
   assertExactCarton(
     'healtha2z-b96-fluticasone-50-380-01',
@@ -12275,10 +12275,10 @@ function previewCatalogChecks15() {
     'TIME-Cap Labs',
     'timecap-b106-cetirizine-10-365.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'goodsense-b109-levocetirizine-7ba9',
     'GoodSense',
-    'goodsense-b109-levocetirizine-7ba9.jpg',
+    'goodsense-mark.png',
   );
   assertExactCarton(
     'goodsense-b109-allergy-relief-78a7',
@@ -12325,28 +12325,28 @@ function previewCatalogChecks15() {
     'GoodSense',
     'goodsense-b109-allergy-relief-df82.jpg',
   );
-  assertExactCarton(
+  assertBrandMark(
     'goodsense-b111-childrens-all-day-allergy-3b14',
     'GoodSense',
-    'goodsense-b111-childrens-all-day-allergy-3b14.jpg',
+    'goodsense-mark.png',
   );
-  assertExactCarton(
+  assertBrandMark(
     'goodsense-b111-childrens-all-day-allergy-b790',
     'GoodSense',
-    'goodsense-b111-childrens-all-day-allergy-b790.jpg',
+    'goodsense-mark.png',
   );
-  assertExactCarton(
+  assertBrandMark(
     'goodsense-b112-allergy-2a73-118-ml',
     'GoodSense',
-    'goodsense-b112-allergy-2a73-118-ml.jpg',
+    'goodsense-mark.png',
   );
-  assertExactCarton(
+  assertBrandMark(
     'goodsense-b112-childrens-allergy-relief-3685-240-ml',
     'GoodSense',
-    'goodsense-b112-childrens-allergy-relief-3685-240-ml.jpg',
+    'goodsense-mark.png',
   );
-  assertExactCarton('zyrtec-b132-d-12ct', 'Zyrtec', 'zyrtec-b132-d-12ct.jpg');
-  assertExactCarton('zyrtec-b132-d-24ct', 'Zyrtec', 'zyrtec-b132-d-24ct.jpg');
+  assertBrandMark('zyrtec-b132-d-12ct', 'Zyrtec', 'zyrtec-mark.png');
+  assertBrandMark('zyrtec-b132-d-24ct', 'Zyrtec', 'zyrtec-mark.png');
   assertExactCarton('zyrtec-b132-10mg-45ct', 'Zyrtec', 'zyrtec-b132-10mg-45ct.jpg');
   assertExactCarton('zyrtec-b132-10mg-90ct', 'Zyrtec', 'zyrtec-b132-10mg-90ct.jpg');
   assertExactCarton('zyrtec-b132-10mg-120ct', 'Zyrtec', 'zyrtec-b132-10mg-120ct.jpg');
