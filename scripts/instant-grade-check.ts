@@ -269,6 +269,30 @@ const cleaned = searchCardTitle({
 });
 if (cleaned !== 'Extra Strength Acetaminophen') throw new Error(`search title ${cleaned}`);
 if (searchCardTitle({ productName: 'Major', brand: 'Major' }) !== 'Major') throw new Error('search title fallback');
+const allergySoftgels = searchCardTitle({
+  brand: 'A+Health',
+  productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg Dye-Free, 65 Softgels',
+  form: 'softgel',
+});
+if (!allergySoftgels.includes('Allergy Relief') || /[,.\-–—/·(]$/.test(allergySoftgels)) {
+  throw new Error(`allergy softgels ${allergySoftgels}`);
+}
+const allergyTablets = searchCardTitle({
+  brand: 'A+Health',
+  productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg, 400 Tablets',
+  form: 'film-coated tablet',
+});
+if (!allergyTablets.includes('Allergy Relief') || /[,.\-–—/·(]$/.test(allergyTablets)) {
+  throw new Error(`allergy tablets ${allergyTablets}`);
+}
+const wholeFoods = searchCardTitle({
+  brand: '365 Whole Foods Market',
+  productName: '365 Whole Foods Market Cetirizine HCl 10 mg Dye-Free Softgels',
+  form: 'softgel',
+});
+if (wholeFoods.includes('365') || /[,.\-–—/·(]$/.test(wholeFoods) || /softgels?$/i.test(wholeFoods)) {
+  throw new Error(`whole foods ${wholeFoods}`);
+}
 const forms: Array<[string, string]> = [
   ['capsule', 'Capsules'],
   ['caplet', 'Caplets'],

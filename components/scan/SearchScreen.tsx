@@ -19,7 +19,8 @@ import { collapseSearchTiles } from '@/lib/scan-preview/searchTileCollapse';
 import {
   FORM_BUCKETS,
   formBucket,
-  searchCardMeta,
+  formChipLabel,
+  searchCardLine,
   searchCardTitle,
   type FormBucket,
 } from '@/lib/scan-preview/searchDisplay';
@@ -149,6 +150,7 @@ export default function SearchScreen({
   const chipRowRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [barcodeHit, setBarcodeHit] = useState<RatingRecord | null>(null);
+  const [formOpen, setFormOpen] = useState(false);
   const normalized = query.trim().toLowerCase();
   const barcodeQuery = /^\d{8,14}$/.test(query.trim()) ? query.trim() : '';
 
@@ -222,6 +224,7 @@ export default function SearchScreen({
       selectedForms: [],
       listScrollTop: 0,
     });
+    setFormOpen(false);
   }
 
   function toggleForm(bucket: FormBucket) {
@@ -287,18 +290,6 @@ export default function SearchScreen({
       overflow: 'hidden',
     }}>
       <style>{CHIP_SCROLL}</style>
-      <div style={{
-        fontSize: '0.64rem',
-        fontWeight: 700,
-        letterSpacing: '0.06em',
-        textTransform: 'uppercase',
-        color: '#7a8a78',
-        marginBottom: '0.7rem',
-        flexShrink: 0,
-      }}>
-        Draft · unverified
-      </div>
-
       <input
         type="search"
         value={query}
@@ -409,7 +400,7 @@ export default function SearchScreen({
             </div>
           )}
 
-          {categoryOn && (
+          {(categoryOn || formChoices.length > 0) && (
             <div
               aria-label="Grade"
               style={{
@@ -417,9 +408,11 @@ export default function SearchScreen({
                 gap: 6,
                 marginTop: '0.55rem',
                 flexShrink: 0,
+                alignItems: 'center',
+                flexWrap: 'wrap',
               }}
             >
-              {VERDICT_FILTERS.map((verdict) => {
+              {categoryOn && VERDICT_FILTERS.map((verdict) => {
                 const active = selectedVerdicts.includes(verdict);
                 const color = VERDICT_COLORS[verdict];
                 return (
@@ -445,21 +438,97 @@ export default function SearchScreen({
                   </button>
                 );
               })}
+              {formChoices.length > 0 && (
+                <div style={{
+                  marginLeft: 'auto',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  background: visibleForms.length > 0 ? BRAND_GREEN : '#fff',
+                  color: visibleForms.length > 0 ? '#fff' : '#3a433e',
+                  border: `1px solid ${visibleForms.length > 0 ? BRAND_GREEN : '#d1d5db'}`,
+                  borderRadius: 999,
+                  overflow: 'hidden',
+                  flexShrink: 0,
+                }}>
+                  <button
+                    type="button"
+                    aria-expanded={formOpen}
+                    onClick={() => setFormOpen((open) => !open)}
+                    style={{
+                      background: 'transparent',
+                      color: 'inherit',
+                      border: 0,
+                      padding: '0.22rem 0.55rem',
+                      fontSize: '0.68rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      fontFamily: 'inherit',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {visibleForms.length === 0
+                      ? 'Form ▾'
+                      : visibleForms.length === 1
+                        ? formChipLabel(visibleForms[0])
+                        : `Form (${visibleForms.length})`}
+                  </button>
+                  {visibleForms.length > 0 && (
+                    <button
+                      type="button"
+                      aria-label="Clear form filter"
+                      onClick={() => {
+                        onStateChange({ selectedForms: [], listScrollTop: 0 });
+                        setFormOpen(false);
+                      }}
+                      style={{
+                        background: 'transparent',
+                        color: 'inherit',
+                        border: 0,
+                        padding: '0.22rem 0.5rem 0.22rem 0',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        fontFamily: 'inherit',
+                      }}
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           )}
-
-          {!showTiles && formChoices.length > 0 && (
-            <div
-              className="kyr-chip-scroll"
-              aria-label="Form"
-              style={{
-                display: 'flex',
-                gap: 6,
-                overflowX: 'auto',
-                marginTop: '0.55rem',
-                flexShrink: 0,
-              }}
-            >
+          {formOpen && formChoices.length > 0 && (
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 6,
+              marginTop: 8,
+              padding: '0.55rem',
+              background: '#fff',
+              border: '1px solid #e5dfd4',
+              borderRadius: 12,
+            }}>
+              <button
+                type="button"
+                onClick={() => {
+                  onStateChange({ selectedForms: [], listScrollTop: 0 });
+                  setFormOpen(false);
+                }}
+                style={{
+                  background: visibleForms.length === 0 ? BRAND_GREEN : '#fff',
+                  color: visibleForms.length === 0 ? '#fff' : '#3a433e',
+                  border: `1px solid ${visibleForms.length === 0 ? BRAND_GREEN : '#d1d5db'}`,
+                  borderRadius: 999,
+                  padding: '0.22rem 0.55rem',
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  fontFamily: 'inherit',
+                }}
+              >
+                All forms
+              </button>
               {formChoices.map((bucket) => {
                 const active = visibleForms.includes(bucket);
                 return (
@@ -469,17 +538,15 @@ export default function SearchScreen({
                     aria-pressed={active}
                     onClick={() => toggleForm(bucket)}
                     style={{
-                      flexShrink: 0,
                       background: active ? BRAND_GREEN : '#fff',
-                      color: active ? '#fff' : BRAND_GREEN,
-                      border: `1px solid ${BRAND_GREEN}`,
+                      color: active ? '#fff' : '#3a433e',
+                      border: `1px solid ${active ? BRAND_GREEN : '#d1d5db'}`,
                       borderRadius: 999,
-                      padding: '0.28rem 0.65rem',
-                      fontSize: '0.72rem',
+                      padding: '0.22rem 0.55rem',
+                      fontSize: '0.68rem',
                       fontWeight: 700,
                       cursor: 'pointer',
                       fontFamily: 'inherit',
-                      whiteSpace: 'nowrap',
                     }}
                   >
                     {bucket}
@@ -510,47 +577,47 @@ export default function SearchScreen({
                       alignItems: 'center',
                       gap: 12,
                       width: '100%',
-                      minHeight: 72,
+                      height: 'auto',
                       boxSizing: 'border-box',
                       background: '#fff',
                       border: '1px solid #ece7de',
                       borderRadius: 12,
-                      padding: '1rem 0.9rem',
+                      padding: '12px 14px',
                       textAlign: 'left',
                       cursor: 'pointer',
                       fontFamily: 'inherit',
+                      overflow: 'hidden',
                     }}
                   >
                     <SearchThumb productName={record.productName} image={rowImage(record)} />
-                    <div style={{ flex: 1, minWidth: 0, padding: '0.15rem 0' }}>
+                    <div style={{ flex: '1 1 auto', minWidth: 0, overflow: 'hidden' }}>
                       <div style={{
-                        fontSize: '0.95rem',
+                        fontSize: '15px',
                         fontWeight: 700,
                         color: '#1a2e27',
-                        lineHeight: 1.3,
+                        lineHeight: 1.25,
                         letterSpacing: '-0.01em',
                         display: '-webkit-box',
                         WebkitLineClamp: 2,
                         WebkitBoxOrient: 'vertical',
                         overflow: 'hidden',
+                        maxHeight: '2.5em',
+                        wordBreak: 'break-word',
                       }}>
                         {searchCardTitle(record)}
                       </div>
-                      {record.brand ? (
+                      {searchCardLine(record) ? (
                         <div style={{
-                          fontSize: '0.78rem',
+                          fontSize: '13px',
                           color: '#6b756f',
                           marginTop: 4,
+                          lineHeight: 1.3,
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
                           whiteSpace: 'nowrap',
+                          maxHeight: '1.3em',
                         }}>
-                          {record.brand}
-                        </div>
-                      ) : null}
-                      {searchCardMeta(record) ? (
-                        <div style={{ fontSize: '0.75rem', color: '#6b756f', marginTop: 3 }}>
-                          {searchCardMeta(record)}
+                          {searchCardLine(record)}
                         </div>
                       ) : null}
                     </div>

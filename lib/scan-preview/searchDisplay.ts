@@ -24,15 +24,6 @@ const META_LABEL: Record<FormBucket, string> = {
   Other: 'Other',
 };
 
-function words(value: string): string[] {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-}
-
 export function formBucket(form: string | undefined): FormBucket {
   const text = (form ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
   if (!text) return 'Other';
@@ -52,6 +43,10 @@ export function formBucket(form: string | undefined): FormBucket {
   return 'Other';
 }
 
+export function formChipLabel(bucket: FormBucket): string {
+  return META_LABEL[bucket];
+}
+
 export function formMetaLabel(form: string | undefined): string {
   const bucket = formBucket(form);
   if (bucket === 'Other') {
@@ -61,32 +56,52 @@ export function formMetaLabel(form: string | undefined): string {
   return META_LABEL[bucket];
 }
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function stripTrailingPunctuation(value: string): string {
+  return value.replace(/[\s,.\-–—/·(]+$/g, '').trim();
+}
+
 function stripLeadingBrand(title: string, brand: string): string {
-  const brandWords = words(brand);
-  const titleWords = words(title);
-  if (brandWords.length === 0 || titleWords.length <= brandWords.length) return title;
-  const matches = brandWords.every((word, index) => titleWords[index] === word);
-  if (!matches) return title;
-  const rest = title.trim().split(/\s+/).slice(brandWords.length).join(' ').replace(/^[\s,.:;\-–—]+/, '').trim();
-  return rest;
+  const trimmedBrand = brand.trim();
+  if (!trimmedBrand) return title;
+  const pattern = new RegExp(`^${escapeRegExp(trimmedBrand)}[\\s,.:;\\-–—/]*`, 'i');
+  if (!pattern.test(title)) return title;
+  const rest = stripTrailingPunctuation(title.replace(pattern, ''));
+  return rest || title;
 }
 
 function tameHeadline(title: string): string {
   let text = title.replace(/\(([^)]*)\)/g, (full, inner: string) => (
     inner.length > 22 || inner.includes(',') ? ' ' : full
   ));
-  text = text
-    .replace(/\b\d[\d,]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?)\b/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return text;
+  text = text.replace(/,?\s*\b\d[\d,]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?)\b/gi, ' ');
+  return stripTrailingPunctuation(text.replace(/\s+/g, ' ').trim());
 }
 
-export function searchCardTitle(record: Pick<RatingRecord, 'productName' | 'brand'>): string {
+function stripTrailingForm(title: string, formLabel: string): string {
+  const label = formLabel.trim();
+  if (!label || label.toLowerCase() === 'other') return title;
+  const pattern = new RegExp(`\\s+${escapeRegExp(label)}s?$`, 'i');
+  const next = stripTrailingPunctuation(title.replace(pattern, ''));
+  return next || title;
+}
+
+export function searchCardTitle(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>): string {
   const original = record.productName.replace(/\s+/g, ' ').trim();
   const stripped = stripLeadingBrand(original, record.brand);
   const tamed = tameHeadline(stripped || original);
-  return tamed || original;
+  const withoutForm = stripTrailingForm(tamed || original, formMetaLabel(record.form));
+  return withoutForm || original;
+}
+
+export function searchCardLine(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>): string {
+  const brand = record.brand.replace(/\s+/g, ' ').trim();
+  const meta = searchCardMeta(record);
+  if (brand && meta) return `${brand} · ${meta}`;
+  return brand || meta;
 }
 
 export function searchCardMeta(record: Pick<RatingRecord, 'productName' | 'form'>): string {
