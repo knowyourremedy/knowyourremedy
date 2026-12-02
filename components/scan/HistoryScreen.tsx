@@ -13,8 +13,6 @@ import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import { buildHistoryList, historyRemovalTargets, historyResult, remoteHistoryIds, type HistoryRow, type ResultFilter } from '@/lib/scan/historyList';
 import { supabase } from '@/lib/supabase';
 import {
-  clearPreviewViewed,
-  clearPreviouslyScanned,
   removePreviewViewedIds,
   removePreviouslyScannedIds,
   toggleSavedScanId,
@@ -24,7 +22,7 @@ import {
 import { searchRowLines } from '@/lib/scan-preview/searchDisplay';
 import { instantGradePhotoNote, instantGradeRecord } from '@/lib/scan/instantGradeRecord';
 import { InstantGradeResult, ungradedCardText } from './InstantGradeFlow';
-import HistoryRemoveButton from './HistoryRemoveButton';
+import HistoryCheckbox from './HistoryCheckbox';
 import MemoryProductRow from './MemoryProductRow';
 import PostScanProductScreen from './PostScanProductScreen';
 
@@ -61,8 +59,8 @@ export default function HistoryScreen({
   const [filter, setFilter] = useState<ResultFilter | null>(null);
   const [upgrades, setUpgrades] = useState<ReadonlyMap<string, RatingRecord | null>>(() => new Map());
   const [openScan, setOpenScan] = useState<PreviouslyScannedItem | null>(null);
-  const [removeMode, setRemoveMode] = useState(false);
-  const [confirmClear, setConfirmClear] = useState(false);
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(() => new Set());
 
   useEffect(() => {
     let cancelled = false;
@@ -106,38 +104,77 @@ export default function HistoryScreen({
     [findRecord, scanned, upgrades, viewed],
   );
   const visible = filter ? rows.filter((row) => historyResult(row) === filter) : rows;
-  const removing = removeMode && rows.length > 0;
+  const selecting = selectMode && rows.length > 0;
+  const selectedVisible = visible.filter((row) => selectedIds.has(historyRowKey(row)));
+  const allVisibleSelected = visible.length > 0 && selectedVisible.length === visible.length;
 
-  function exitRemove() {
-    setRemoveMode(false);
-    setConfirmClear(false);
+  function exitSelect() {
+    setSelectMode(false);
+    setSelectedIds(new Set());
   }
 
-  async function syncRemote(ids: readonly string[] | 'all') {
+  function toggleSelected(row: HistoryRow) {
+    const key = historyRowKey(row);
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  }
+
+  function toggleAllVisible() {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (allVisibleSelected) {
+        for (const row of visible) next.delete(historyRowKey(row));
+      } else {
+        for (const row of visible) next.add(historyRowKey(row));
+      }
+      return next;
+    });
+  }
+
+  function changeFilter(next: ResultFilter | null) {
+    setFilter(next);
+    if (selecting) setSelectedIds(new Set());
+  }
+
+  async function syncRemote(ids: readonly string[]) {
+    if (ids.length === 0) return;
     const { data } = await supabase.auth.getSession();
     const token = data.session?.access_token;
     if (!token) return;
     await deleteRemoteScanHistory(token, ids);
   }
 
-  function removeRow(row: HistoryRow) {
+  function removalFor(row: HistoryRow) {
     const found = historyRemovalTargets(row, viewed, scanned, findRecord, upgrades);
-    const targets = found.viewedIds.length === 0 && found.scanIds.length === 0
-      ? (row.kind === 'product'
-        ? { viewedIds: [row.record.id], scanIds: [] }
-        : { viewedIds: [], scanIds: [row.item.id] })
-      : found;
-    removePreviewViewedIds(targets.viewedIds);
-    removePreviouslyScannedIds(targets.scanIds);
-    void syncRemote(remoteHistoryIds(targets.viewedIds, targets.scanIds));
-    if (rows.length <= 1) exitRemove();
+    if (found.viewedIds.length === 0 && found.scanIds.length === 0) {
+      return row.kind === 'product'
+        ? { viewedIds: [row.record.id], scanIds: [] as string[] }
+        : { viewedIds: [] as string[], scanIds: [row.item.id] };
+    }
+    return found;
   }
 
-  function clearAll() {
-    clearPreviewViewed();
-    clearPreviouslyScanned();
-    void syncRemote('all');
-    exitRemove();
+  function deleteSelected() {
+    if (selectedVisible.length === 0) return;
+    const viewedIds: string[] = [];
+    const scanIds: string[] = [];
+    for (const row of selectedVisible) {
+      const targets = removalFor(row);
+      for (const id of targets.viewedIds) {
+        if (!viewedIds.includes(id)) viewedIds.push(id);
+      }
+      for (const id of targets.scanIds) {
+        if (!scanIds.includes(id)) scanIds.push(id);
+      }
+    }
+    removePreviewViewedIds(viewedIds);
+    removePreviouslyScannedIds(scanIds);
+    void syncRemote(remoteHistoryIds(viewedIds, scanIds));
+    exitSelect();
   }
 
   const gradedRecord = openScan?.verdict ? instantGradeRecord(openScan) : null;
@@ -192,8 +229,8 @@ export default function HistoryScreen({
     }}>
       <style>{`
         .kyr-history-filters::-webkit-scrollbar { display: none; }
-        .kyr-history-remove { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 180ms ease; }
-        .kyr-history-remove.open { grid-template-rows: 1fr; }
+        .kyr-history-select { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 180ms ease; }
+        .kyr-history-select.open { grid-template-rows: 1fr; }
       `}</style>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <h1 style={{
@@ -210,11 +247,11 @@ export default function HistoryScreen({
         {rows.length > 0 ? (
           <button
             type="button"
-            aria-label={removing ? 'Done removing history' : 'Remove history'}
-            aria-pressed={removing}
+            aria-label={selecting ? 'Cancel selecting history' : 'Select history to delete'}
+            aria-pressed={selecting}
             onClick={() => {
-              if (removing) exitRemove();
-              else setRemoveMode(true);
+              if (selecting) exitSelect();
+              else setSelectMode(true);
             }}
             style={{
               flexShrink: 0,
@@ -226,7 +263,7 @@ export default function HistoryScreen({
               background: 'transparent',
               border: 'none',
               borderRadius: 999,
-              color: removing ? GREEN : '#8a8478',
+              color: selecting ? GREEN : '#8a8478',
               cursor: 'pointer',
               padding: 0,
             }}
@@ -240,34 +277,42 @@ export default function HistoryScreen({
         ) : null}
       </div>
       <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />
-      <div className={removing ? 'kyr-history-remove open' : 'kyr-history-remove'}>
+      <div className={selecting ? 'kyr-history-select open' : 'kyr-history-select'}>
         <div style={{ overflow: 'hidden' }}>
-          {removing ? (
+          {selecting ? (
             <div style={{
               display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
-              justifyContent: 'flex-end',
               gap: 8,
-              margin: '0 0 0.7rem',
-              padding: confirmClear ? '0.5rem 0.65rem' : '0.28rem 0.2rem 0.28rem 0.65rem',
-              background: '#f3efe6',
+              margin: '0 0 0.75rem',
+              padding: '0.45rem',
+              background: '#fff',
               border: '1px solid #e4ddd2',
-              borderRadius: 10,
+              borderRadius: 12,
             }}>
-              {confirmClear ? (
-                <>
-                  <p style={{ margin: 0, flex: 1, minWidth: 0, color: '#3a433e', fontSize: '0.8rem', lineHeight: 1.35 }}>
-                    Clear all scan history? Items saved in your Cabinet stay untouched.
-                  </p>
-                  <button type="button" onClick={() => setConfirmClear(false)} style={quietButton}>Cancel</button>
-                  <button type="button" onClick={clearAll} style={clearButton}>Clear all</button>
-                </>
-              ) : (
-                <>
-                  <button type="button" onClick={() => setConfirmClear(true)} style={quietButton}>Clear all</button>
-                  <button type="button" onClick={exitRemove} style={doneButton}>Done</button>
-                </>
-              )}
+              <button
+                type="button"
+                onClick={toggleAllVisible}
+                disabled={visible.length === 0}
+                style={barButton}
+              >
+                {allVisibleSelected ? 'Deselect all' : 'Select all'}
+              </button>
+              <button type="button" onClick={exitSelect} style={barButton}>Cancel</button>
+              <button
+                type="button"
+                onClick={deleteSelected}
+                disabled={selectedVisible.length === 0}
+                style={{
+                  ...dangerButton,
+                  marginLeft: 'auto',
+                  opacity: selectedVisible.length === 0 ? 0.4 : 1,
+                  cursor: selectedVisible.length === 0 ? 'not-allowed' : 'pointer',
+                }}
+              >
+                {selectedVisible.length > 0 ? `Delete (${selectedVisible.length})` : 'Delete'}
+              </button>
             </div>
           ) : null}
         </div>
@@ -309,7 +354,7 @@ export default function HistoryScreen({
               key={chip.id}
               type="button"
               aria-pressed={selected}
-              onClick={() => setFilter(selected ? null : chip.id)}
+              onClick={() => changeFilter(selected ? null : chip.id)}
               style={{
                 background: selected ? chip.color : '#fff',
                 color: selected ? chip.selectedText : chip.color,
@@ -357,8 +402,10 @@ export default function HistoryScreen({
             front={row.front}
             lines={searchRowLines(row.record)}
             saved={cabinetIds.includes(row.record.id)}
-            onToggleSaved={removing ? undefined : () => onToggleCabinet(row.record.id)}
-            onRemove={removing ? () => removeRow(row) : undefined}
+            onToggleSaved={selecting ? undefined : () => onToggleCabinet(row.record.id)}
+            selecting={selecting}
+            selected={selectedIds.has(historyRowKey(row))}
+            onSelect={selecting ? () => toggleSelected(row) : undefined}
             onOpen={() => onOpenProduct(row.record.id)}
           />
         ) : (
@@ -369,7 +416,9 @@ export default function HistoryScreen({
             shortCantGrade
             onOpen={() => setOpenScan(row.item)}
             onToggle={() => toggleSavedScanId(row.item.id)}
-            onRemove={removing ? () => removeRow(row) : undefined}
+            selecting={selecting}
+            selected={selectedIds.has(historyRowKey(row))}
+            onSelect={selecting ? () => toggleSelected(row) : undefined}
           />
         ))}
       </div>
@@ -377,31 +426,33 @@ export default function HistoryScreen({
   );
 }
 
-const quietButton = {
+function historyRowKey(row: HistoryRow): string {
+  return row.kind === 'product' ? `product:${row.record.id}` : `scan:${row.item.id}`;
+}
+
+const barButton = {
   flexShrink: 0,
-  background: 'transparent',
-  color: '#5c574e',
-  border: '1px solid #e4ddd2',
+  background: '#fff',
+  color: '#2d4a3e',
+  border: '1px solid #d9d1c3',
   borderRadius: 999,
-  padding: '0.32rem 0.7rem',
-  fontSize: '0.78rem',
-  fontWeight: 650,
+  padding: '0.45rem 0.75rem',
+  fontSize: '0.84rem',
+  fontWeight: 700,
   fontFamily: 'inherit',
   cursor: 'pointer',
 } as const;
 
-const doneButton = {
-  ...quietButton,
-  background: GREEN,
+const dangerButton = {
+  flexShrink: 0,
+  background: '#c0392b',
   color: '#fff',
-  border: '1px solid transparent',
-} as const;
-
-const clearButton = {
-  ...quietButton,
-  background: '#fff',
-  color: '#8a3b32',
-  border: '1px solid #e7cfc8',
+  border: '1px solid #c0392b',
+  borderRadius: 999,
+  padding: '0.45rem 0.85rem',
+  fontSize: '0.84rem',
+  fontWeight: 700,
+  fontFamily: 'inherit',
 } as const;
 
 export function ScannedCard({
@@ -410,24 +461,31 @@ export function ScannedCard({
   onToggle,
   shortCantGrade = false,
   onOpen,
-  onRemove,
+  selecting = false,
+  selected = false,
+  onSelect,
 }: {
   item: PreviouslyScannedItem;
   saved: boolean;
   onToggle: () => void;
   shortCantGrade?: boolean;
   onOpen?: () => void;
-  onRemove?: () => void;
+  selecting?: boolean;
+  selected?: boolean;
+  onSelect?: () => void;
 }) {
   return (
     <article
-      onClick={onOpen}
+      onClick={() => {
+        if (selecting && onSelect) onSelect();
+        else onOpen?.();
+      }}
       style={{
         display: 'flex',
         gap: 10,
         alignItems: 'center',
-        background: '#fff',
-        border: '1px solid #e8e0d0',
+        background: selected ? '#f3f7f4' : '#fff',
+        border: `1px solid ${selected ? '#c9d9cf' : '#e8e0d0'}`,
         borderRadius: 12,
         padding: '0.7rem',
         cursor: onOpen ? 'pointer' : undefined,
@@ -466,7 +524,7 @@ export function ScannedCard({
           </p>
         )}
       </div>
-      {onRemove ? <HistoryRemoveButton onRemove={onRemove} /> : (
+      {selecting && onSelect ? <HistoryCheckbox checked={selected} onToggle={onSelect} /> : (
         <button
           type="button"
           aria-label={saved ? 'Remove from cabinet' : 'Save to cabinet'}

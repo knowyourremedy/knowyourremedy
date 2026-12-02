@@ -6,7 +6,7 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { ProductImage, RatingRecord } from '@/lib/ratingRecord';
 import { previewOverlayImage } from '@/lib/scan-preview/previewClient';
-import HistoryRemoveButton from './HistoryRemoveButton';
+import HistoryCheckbox from './HistoryCheckbox';
 
 const BRAND_GREEN = '#2d4a3e';
 const HAIRLINE = '#ece7de';
@@ -72,7 +72,9 @@ export default function MemoryProductRow({
   onOpen,
   onUnsave,
   onToggleSaved,
-  onRemove,
+  selecting = false,
+  selected = false,
+  onSelect,
   saved = false,
   lines,
   front,
@@ -81,7 +83,9 @@ export default function MemoryProductRow({
   onOpen: () => void;
   onUnsave?: () => void;
   onToggleSaved?: () => void;
-  onRemove?: () => void;
+  selecting?: boolean;
+  selected?: boolean;
+  onSelect?: () => void;
   saved?: boolean;
   lines?: { title: string; detail: string };
   front?: string;
@@ -96,14 +100,17 @@ export default function MemoryProductRow({
       width: '100%',
       minHeight: 76,
       boxSizing: 'border-box',
-      background: '#fff',
-      border: `1px solid ${HAIRLINE}`,
+      background: selected ? '#f3f7f4' : '#fff',
+      border: `1px solid ${selected ? '#c9d9cf' : HAIRLINE}`,
       borderRadius: 14,
       padding: '0.7rem 0.7rem 0.7rem 0.8rem',
     }}>
       <button
         type="button"
-        onClick={onOpen}
+        onClick={() => {
+          if (selecting && onSelect) onSelect();
+          else onOpen();
+        }}
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -167,8 +174,8 @@ export default function MemoryProductRow({
           {VERDICT_LABELS[record.verdict]}
         </span>
       </button>
-      {onRemove ? <HistoryRemoveButton onRemove={onRemove} /> : null}
-      {onToggleSaved && !onRemove && (
+      {selecting && onSelect ? <HistoryCheckbox checked={selected} onToggle={onSelect} /> : null}
+      {onToggleSaved && !selecting && (
         <button
           type="button"
           aria-label={saved ? 'Remove from Cabinet' : 'Save to Cabinet'}
