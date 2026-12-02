@@ -3042,6 +3042,29 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b405-vitamin-e-1000-iu-with-added-natural-d-alpha': brandMark('sundown-mark.png'),
   // CholestHealth, 120 softgels. No pack photo.
   'sundown-b405-cholesthealth': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 5:30 AM PT batch 2.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official Sundown badge. Per-id only. Not a text tile. Not a letter.
+  // Calcium 500 mg plus vitamin D, 120 tablets. No pack photo. Not the 600 mg bottle.
+  'sundown-b405-calcium-500-mg-plus-vitamin-d': brandMark('sundown-mark.png'),
+  // Naturalist Ginkgo Biloba 60 mg, 75 tablets. Retail bottles are the 100-count.
+  // The 75-count file is a flat label scan.
+  'sundown-b405-ginkgo-biloba-60-mg': brandMark('sundown-mark.png'),
+  // High Potency B6 100 mg, 75 tablets. The bottle photo is a 3-pack.
+  // The single-unit file is a flat label scan.
+  'sundown-b405-high-potency-b6-100-mg': brandMark('sundown-mark.png'),
+  // C & E Complex, 50 softgels. No pack photo large enough to read the front.
+  'sundown-b405-c-and-e-complex': brandMark('sundown-mark.png'),
+  // 100% Natural Vitamin E 400 IU, 205 softgels. The only image is a flat label.
+  'sundown-b405-100-natural-vitamin-e-400-iu': brandMark('sundown-mark.png'),
+  // Naturalist Potassium 99 mg, 60 caplets. The only image is an unfolded label.
+  // Not the 100-caplet bottle.
+  'sundown-b405-potassium-99-mg': brandMark('sundown-mark.png'),
+  // Calcium Citrate plus vitamin D3, 60 caplets. The only image is a flat label.
+  // A 60-tablet "Calcium Citrate +D" bottle is a different pack.
+  'sundown-b405-calcium-citrate-plus-vitamin-d3': brandMark('sundown-mark.png'),
+  // Mega Energy, 60 tablets. The only image is a flat label.
+  'sundown-b405-mega-energy': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20405,6 +20428,34 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Vitamin E 1,000 IU with natural d-alpha. The bottle prints 55 softgels and 10% more free.
   // Not the 50-count row.
   'sundown-b405-vitamin-e-1000-iu-with-added-natural-d-alpha-29583': catalogShot('sundown-b405-vitamin-e-1000-iu-with-added-natural-d-alpha-29583.jpg'),
+  // Vitamins night run 2026-12-02 5:30 AM PT batch 2.
+  // Exact fronts. Sibling counts and strengths do not share a file.
+  // Q-Sorb Co Q-10 100 mg. The bottle prints 75 softgels. Not the 30-count row.
+  'sundown-b405-q-sorb-co-q-10-100-mg': catalogShot('sundown-b405-q-sorb-co-q-10-100-mg.jpg'),
+  // Highest potency beta-carotene 25,000 IU. The bottle prints 100 softgels.
+  'sundown-b405-beta-carotene-25-000-iu': catalogShot('sundown-b405-beta-carotene-25-000-iu.jpg'),
+  // B12 gummies, 500 mcg. The bottle prints Sundown Naturals, gluten-free,
+  // raspberry, mixed berry, and orange, 50 gummies. Not the Clean Nutrition bottle.
+  'sundown-b405-b12-gummies-500-mcg-175037': catalogShot('sundown-b405-b12-gummies-500-mcg-175037.jpg'),
+  // Q-Sorb Co Q-10 75 mg. The bottle prints 30 softgels. Not the 50 mg or 100 mg rows.
+  'sundown-b405-q-sorb-co-q-10-75-mg': catalogShot('sundown-b405-q-sorb-co-q-10-75-mg.jpg'),
+  // Preservative-free vitamin E 400 IU, dl-alpha. The bottle prints 250 softgels.
+  // Not the 60-count folic-acid bottle. Not the 100-count 180 mg bottle.
+  'sundown-b405-vitamin-e-400-iu-30456': catalogShot('sundown-b405-vitamin-e-400-iu-30456.jpg'),
+  // High Potency B Super Maxi Complex. The bottle prints 200 caplets.
+  'sundown-b405-high-potency-super-b-maxi-complex': catalogShot('sundown-b405-high-potency-super-b-maxi-complex.jpg'),
+  // Selenium 200 mcg. The bottle prints 50 softgels.
+  'sundown-b405-selenium-200-mcg': catalogShot('sundown-b405-selenium-200-mcg.jpg'),
+  // Organic flaxseed oil 1,200 mg. The bottle prints 60 softgels. Not the 1,000 mg row.
+  'sundown-b405-flaxseed-oil-1200-mg': catalogShot('sundown-b405-flaxseed-oil-1200-mg.jpg'),
+  // Saw Palmetto Xtra 160 mg. The bottle prints 60 softgels. Not the 450 mg rows.
+  'sundown-b405-saw-palmetto-xtra-160-mg': catalogShot('sundown-b405-saw-palmetto-xtra-160-mg.jpg'),
+  // Triple Magnesium 500 mg. The bottle prints 120 coated caplets. Not the 180.
+  'sundown-b405-triple-magnesium-500-mg': catalogShot('sundown-b405-triple-magnesium-500-mg.jpg'),
+  // L-Lysine 1,000 mg. The bottle prints 100 caplets. Not the 500 mg row.
+  'sundown-b405-l-lysine-1000-mg': catalogShot('sundown-b405-l-lysine-1000-mg.jpg'),
+  // Super Potency Vitamin E 1,000 IU. The bottle prints 50 softgels. Not the 55-count bonus.
+  'sundown-b405-super-potency-vitamin-e-1000-iu': catalogShot('sundown-b405-super-potency-vitamin-e-1000-iu.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
