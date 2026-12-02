@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import InstallAppBanner from '@/components/account/InstallAppBanner'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
 import { clearLocalAccountData } from '@/lib/scan-preview/previewClient'
@@ -237,6 +238,9 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
           </div>
         )}
 
+        <InstallAppBanner />
+
+        {!isAdmin && profile?.plan_status !== 'founding_free' ? (
         <div className="mb-8 p-5 bg-[#f4f1ea] border border-[#d9d4c5] rounded-xl">
           <p className="text-sm text-[#1a1a1a] leading-relaxed">
             Early member rate: $10/year — locked in as long as you stay subscribed.
@@ -276,6 +280,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
             </button>
           )}
         </div>
+        ) : null}
 
         {/* Family profiles section */}
         <section className="mb-10">
