@@ -3020,6 +3020,28 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b405-lutein-vision-45-mg-blend': brandMark('sundown-mark.png'),
   // High Potency Vitamin D3 1,000 IU, 300 softgels. No pack photo. Not the 2,000 IU 300.
   'sundown-b405-high-potency-vitamin-d3-1000-iu': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 5:30 AM PT batch 1.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official Sundown badge. Per-id only. Not a text tile. Not a letter.
+  // Preservative Free Vitamin E 400 IU with natural d-alpha, 100 softgels.
+  // The 100-count natural bottle is a different UPC. The bonus front is 150.
+  'sundown-b405-preservative-free-vitamin-e-400-iu-with-natural-d-alpha': brandMark('sundown-mark.png'),
+  // Naturalist Melatonin 3 mg, 60 tablets. No barcode. The upright 3 mg / 60
+  // bottle is the current Clean Nutrition vegetarian pack, not this row.
+  'sundown-b405-melatonin-3-mg': brandMark('sundown-mark.png'),
+  // Naturalist Melatonin 300 mcg, 75 tablets. The only 300 mcg bottle is 120.
+  'sundown-b405-melatonin-300-mcg': brandMark('sundown-mark.png'),
+  // C 1000 mg plus natural rose hips, 50 caplets. No pack photo. Not the 100.
+  'sundown-b405-c-1000-mg-plus-natural-rose-hips': brandMark('sundown-mark.png'),
+  // Naturalist L-Lysine 500 mg, 60 tablets. No pack photo. Not the 100-count.
+  'sundown-b405-l-lysine-500-mg': brandMark('sundown-mark.png'),
+  // Vegetarian Formula Biotin 1,000 mcg, 60 tablets. No pack photo.
+  'sundown-b405-vegetarian-formula-biotin-1000-mcg': brandMark('sundown-mark.png'),
+  // Vitamin E 1,000 IU with natural d-alpha, 50 softgels. The 55-count bonus
+  // bottle is another row. No separate 50-count front.
+  'sundown-b405-vitamin-e-1000-iu-with-added-natural-d-alpha': brandMark('sundown-mark.png'),
+  // CholestHealth, 120 softgels. No pack photo.
+  'sundown-b405-cholesthealth': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20355,6 +20377,34 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b405-maximum-strength-d3-5000-iu': catalogShot('sundown-b405-maximum-strength-d3-5000-iu.jpg'),
   // Chewable Acidophilus with Lactis, natural strawberry. The bottle prints 100 wafers.
   'sundown-b405-chewable-acidophilus-with-lactis-natural-strawberry-flavor': catalogShot('sundown-b405-chewable-acidophilus-with-lactis-natural-strawberry-flavor.jpg'),
+  // Vitamins night run 2026-12-02 5:30 AM PT batch 1.
+  // Exact fronts. Sibling counts and strengths do not share a file.
+  // Vitamin E 400 IU. The bottle prints 60 softgels and folic acid with B-6 and B-12.
+  // Not the 100-count 180 mg bottle. Not the 250-count row.
+  'sundown-b405-vitamin-e-400-iu': catalogShot('sundown-b405-vitamin-e-400-iu.jpg'),
+  // Q-Sorb Co Q-10 50 mg. The bottle prints 30 softgels. Not the 75 mg or 100 mg rows.
+  'sundown-b405-q-sorb-co-q-10-50-mg': catalogShot('sundown-b405-q-sorb-co-q-10-50-mg.jpg'),
+  // Lycopene. The bottle prints 60 softgels.
+  'sundown-b405-lycopene': catalogShot('sundown-b405-lycopene.jpg'),
+  // Niacin 250 mg time release. The bottle prints 90 capsules.
+  'sundown-b405-niacin-250-mg-time-release': catalogShot('sundown-b405-niacin-250-mg-time-release.jpg'),
+  // Green Tea. The bottle prints 1,500 mg per serving and 120 capsules.
+  'sundown-b405-green-tea': catalogShot('sundown-b405-green-tea.jpg'),
+  // Liquid-filled calcium plus vitamin D3. The bottle prints Calcium 900 and 90 softgels.
+  'sundown-b405-liquid-filled-calcium-plus-vitamin-d3': catalogShot('sundown-b405-liquid-filled-calcium-plus-vitamin-d3.jpg'),
+  // Co Q-10 100 mg. The bottle prints 30 softgels. Not the 75-count row.
+  'sundown-b405-co-q-10-100-mg': catalogShot('sundown-b405-co-q-10-100-mg.jpg'),
+  // Calcium 600 mg plus vitamin D3. The bottle prints 60 tablets. Not the 120.
+  'sundown-b405-calcium-600-mg-plus-vitamin-d3': catalogShot('sundown-b405-calcium-600-mg-plus-vitamin-d3.jpg'),
+  // Essential Magnesium 250 mg. The bottle prints 100 caplets. Not a 500 mg bottle.
+  'sundown-b405-essential-magnesium-250-mg': catalogShot('sundown-b405-essential-magnesium-250-mg.jpg'),
+  // Complete Daily with Iron. The bottle prints 90 caplets.
+  'sundown-b405-complete-daily-with-iron': catalogShot('sundown-b405-complete-daily-with-iron.jpg'),
+  // Chelated Calcium and Magnesium. The bottle prints 100 tablets.
+  'sundown-b405-chelated-calcium-and-magnesium': catalogShot('sundown-b405-chelated-calcium-and-magnesium.jpg'),
+  // Vitamin E 1,000 IU with natural d-alpha. The bottle prints 55 softgels and 10% more free.
+  // Not the 50-count row.
+  'sundown-b405-vitamin-e-1000-iu-with-added-natural-d-alpha-29583': catalogShot('sundown-b405-vitamin-e-1000-iu-with-added-natural-d-alpha-29583.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
