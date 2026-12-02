@@ -2923,6 +2923,18 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // New Life Hair With Copper, 50 tablets. The retrieved New Life Hair
   // face is the silica formula, not copper.
   'sundown-b403-new-life-hair-with-copper': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 1:45 AM PT batch 2.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official badge. Per-id only. Not a text tile. Not a letter.
+  // Acidophilus Xtra row is 120 caplets. The 60-count bottle is a different row.
+  'sundown-b403-probiotic-acidophilus-xtra-5662': brandMark('sundown-mark.png'),
+  // Red Wine Extract, 50 capsules. No pack photo retrieved.
+  'sundown-b403-red-wine-extract': brandMark('sundown-mark.png'),
+  // Saw Palmetto 160 mg, 60 softgels. The retrieved Xtra face adds B6 and zinc.
+  'sundown-b403-saw-palmetto-160-mg': brandMark('sundown-mark.png'),
+  // Super Snooze Melatonin, 90 capsules, no UPC. Do not reuse the Formula
+  // carton or the Herbal Blend carton.
+  'sundown-b403-super-snooze-melatonin': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20126,6 +20138,40 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b403-potassium-99-mg': catalogShot('sundown-b403-potassium-99-mg.jpg'),
   // Probiotic Acidophilus Xtra. The bottle prints 60 caplets. Not the 120-count row.
   'sundown-b403-probiotic-acidophilus-xtra': catalogShot('sundown-b403-probiotic-acidophilus-xtra.jpg'),
+  // Vitamins night run 2026-12-02 1:45 AM PT batch 2.
+  // Exact fronts. Sibling counts do not share a file.
+  // Prostate Health. The bottle prints 75 capsules.
+  'sundown-b403-prostate-health': catalogShot('sundown-b403-prostate-health.jpg'),
+  // Raspberry Ketones 100 mg. The bottle prints 60 capsules.
+  'sundown-b403-raspberry-ketones-100-mg': catalogShot('sundown-b403-raspberry-ketones-100-mg.jpg'),
+  // Red Krill Oil 1000 mg. The bottle prints 60 softgels.
+  'sundown-b403-red-krill-oil-1000-mg': catalogShot('sundown-b403-red-krill-oil-1000-mg.jpg'),
+  // Salmon Oil 1000 mg. The bottle prints 120 softgels.
+  'sundown-b403-salmon-oil-1000-mg': catalogShot('sundown-b403-salmon-oil-1000-mg.jpg'),
+  // Saw Palmetto 450 mg. The bottle prints 100 capsules. Not the 250-count row.
+  'sundown-b403-saw-palmetto-450-mg': catalogShot('sundown-b403-saw-palmetto-450-mg.jpg'),
+  // Saw Palmetto for Him 450 mg. The bottle prints 250 capsules.
+  'sundown-b403-saw-palmetto-for-him-450-mg': catalogShot('sundown-b403-saw-palmetto-for-him-450-mg.jpg'),
+  // Standardized Milk Thistle 240 mg. The bottle prints 250 capsules. Not the 60-count row.
+  'sundown-b403-standardized-milk-thistle-240-mg': catalogShot('sundown-b403-standardized-milk-thistle-240-mg.jpg'),
+  // Stress Saver. The bottle prints 60 capsules.
+  'sundown-b403-stress-saver': catalogShot('sundown-b403-stress-saver.jpg'),
+  // Stress Support. The carton prints Ayurvedic Balance Stress Support, 90 capsules.
+  'sundown-b403-stress-support': catalogShot('sundown-b403-stress-support.jpg'),
+  // Super Snooze Melatonin Formula. The carton prints 90 capsules. Not the Herbal Blend box.
+  'sundown-b403-super-snooze-melatonin-formula': catalogShot('sundown-b403-super-snooze-melatonin-formula.jpg'),
+  // Super Snooze with 5 mg melatonin plus herbal blend. The carton prints 90 capsules.
+  'sundown-b403-super-snooze-melatonin-with-herbal-blend': catalogShot('sundown-b403-super-snooze-melatonin-with-herbal-blend.jpg'),
+  // Triple Omega 3-6-9. The bottle prints 60 softgels. Not the 200-count row.
+  'sundown-b403-triple-omega-3-6-9': catalogShot('sundown-b403-triple-omega-3-6-9.jpg'),
+  // True Tranquility Valerian Root 530 mg. The bottle prints 100 capsules.
+  'sundown-b403-true-tranquility-valerian-root-530-mg': catalogShot('sundown-b403-true-tranquility-valerian-root-530-mg.jpg'),
+  // Turmeric 500 mg. The bottle prints 140 capsules. Not the 90-count row.
+  'sundown-b403-turmeric-500-mg-2639': catalogShot('sundown-b403-turmeric-500-mg-2639.jpg'),
+  // Ultra Digest. The carton prints 60 capsules.
+  'sundown-b403-ultra-digest': catalogShot('sundown-b403-ultra-digest.jpg'),
+  // Ultra Soya Lecithin 1200 mg. The bottle prints 100 softgels.
+  'sundown-b403-ultra-soya-lecithin-1200-mg': catalogShot('sundown-b403-ultra-soya-lecithin-1200-mg.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
