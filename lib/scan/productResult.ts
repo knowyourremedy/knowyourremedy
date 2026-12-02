@@ -12,10 +12,9 @@ export function cleanPassSummary(input: {
   return `All ${input.clearedCount} inactive ${noun} Cleared — no Caution or Avoid additives found.`;
 }
 
-/** Open the active list on a short page. */
-export function activesStartOpen(activeCount: number, inactiveCount: number): boolean {
-  if (activeCount <= 0) return false;
-  return inactiveCount <= 5 || activeCount <= 5;
+/** Active ingredients start collapsed on every product. A tap still opens the list. */
+export function activesStartOpen(): boolean {
+  return false;
 }
 
 export type InactiveGroupKind = 'high' | 'limited' | 'cleared';

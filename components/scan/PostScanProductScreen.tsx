@@ -25,6 +25,7 @@ import {
   type MatchedCleanAlternative,
 } from '@/lib/scan-preview/previewClient';
 import { packSizeLine, packsOnSearchTile } from '@/lib/scan-preview/searchTileCollapse';
+import { stripLeadingBrand } from '@/lib/scan/displayName';
 import { activesStartOpen, defaultOpenInactiveGroups, postScanInactiveBuckets, type InactiveGroupKind } from '@/lib/scan/productResult';
 import InstantGradeMasterPublish, { type InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 
@@ -378,6 +379,15 @@ function IngredientRow({
   );
 }
 
+const BRAND_EYEBROW = {
+  fontSize: '0.7rem',
+  fontWeight: 600,
+  letterSpacing: '0.07em',
+  textTransform: 'uppercase' as const,
+  color: '#4a6b5d',
+  marginBottom: 3,
+};
+
 function AlternativeCard({
   item,
   onOpen,
@@ -388,6 +398,8 @@ function AlternativeCard({
   peeking?: boolean;
 }) {
   const alt = item.record;
+  const title = stripLeadingBrand(alt.productName, alt.brand);
+  const image = previewOverlayImage(alt) ?? alt.productImage;
   return (
     <button
       type="button"
@@ -406,13 +418,24 @@ function AlternativeCard({
       }}
     >
       <ProductTile
-        productName={alt.productName}
-        image={previewOverlayImage(alt) ?? alt.productImage}
+        productName={title}
+        image={image}
         compact
       />
-      <div style={{ fontSize: '0.78rem', color: '#6b756f', marginTop: 10 }}>
-        {alt.brand}
-      </div>
+      {alt.brand.trim() ? (
+        <div style={{ ...BRAND_EYEBROW, marginTop: 10 }}>{alt.brand.trim()}</div>
+      ) : null}
+      {hasTileImage(image) ? (
+        <div style={{
+          fontWeight: 700,
+          color: '#1a2e27',
+          fontSize: '0.92rem',
+          lineHeight: 1.25,
+          marginTop: alt.brand.trim() ? 0 : 10,
+        }}>
+          {title}
+        </div>
+      ) : null}
       <div style={{ marginTop: 10 }}>
         <span style={{
           display: 'inline-block',
@@ -596,10 +619,10 @@ function ActiveRow({
   );
 }
 
-function ActivesBlock({ record, inactiveCount }: { record: RatingRecord; inactiveCount: number }) {
+function ActivesBlock({ record }: { record: RatingRecord }) {
   const actives = record.activeIngredients;
   const count = actives.length;
-  const [open, setOpen] = useState(() => activesStartOpen(count, inactiveCount));
+  const [open, setOpen] = useState(() => activesStartOpen());
   if (count === 0) return null;
   const flaggedIndex = flaggedActiveIndex(record);
 
@@ -1228,6 +1251,9 @@ export default function PostScanProductScreen({
               onAddPhoto={() => showToast(PHOTO_REVIEW_TOAST)}
             />
             <div style={{ flex: 1, minWidth: 0, paddingTop: 2 }}>
+              {record.brand.trim() ? (
+                <div style={BRAND_EYEBROW}>{record.brand.trim()}</div>
+              ) : null}
               <h1 style={{
                 fontFamily: 'var(--font-playfair), Georgia, serif',
                 fontSize: '1.05rem',
@@ -1237,12 +1263,9 @@ export default function PostScanProductScreen({
                 letterSpacing: '-0.02em',
                 margin: 0,
               }}>
-                {record.productName}
+                {stripLeadingBrand(record.productName, record.brand)}
               </h1>
-              <div style={{ fontSize: '0.8rem', color: '#5a635e', marginTop: 4 }}>
-                {record.brand}
-              </div>
-              <ActivesBlock key={`actives-${record.id}`} record={record} inactiveCount={inactives.length} />
+              <ActivesBlock key={`actives-${record.id}`} record={record} />
               <SizesRow packs={sizePacks} />
             </div>
           </div>
