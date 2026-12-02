@@ -1,0 +1,21 @@
+import { adminClient, requireMaster } from '@/lib/supabase/serverAuth';
+
+export async function GET(request: Request) {
+  const master = await requireMaster(request);
+  if (master instanceof Response) return master;
+  const admin = adminClient();
+  if (!admin) return Response.json({ error: 'Counts are unavailable until the server key is set.' }, { status: 503 });
+  const [tally, tokens, feedback] = await Promise.all([
+    admin.from('instant_grade_tally').select('id', { count: 'exact', head: true }).eq('status', 'new'),
+    admin.from('unlocked_token_queue').select('id', { count: 'exact', head: true }).eq('status', 'open'),
+    admin.from('user_feedback').select('id', { count: 'exact', head: true }).eq('status', 'new'),
+  ]);
+  if (tally.error || tokens.error || feedback.error) {
+    return Response.json({ error: 'Counts are not ready yet.' }, { status: 503 });
+  }
+  return Response.json({
+    tally: tally.count ?? 0,
+    tokens: tokens.count ?? 0,
+    feedback: feedback.count ?? 0,
+  });
+}

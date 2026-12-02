@@ -75,6 +75,7 @@ export default function MasterInvitesPage() {
   const [tally, setTally] = useState<TallyRow[]>([]);
   const [tokens, setTokens] = useState<TokenRow[]>([]);
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
+  const [counts, setCounts] = useState({ tally: 0, tokens: 0, feedback: 0 });
 
   async function load() {
     const access = await token();
@@ -88,7 +89,10 @@ export default function MasterInvitesPage() {
       setGate('denied');
       return;
     }
-    const list = await fetch('/api/master/invites', { headers: { Authorization: `Bearer ${access}` } });
+    const [list, countsRes] = await Promise.all([
+      fetch('/api/master/invites', { headers: { Authorization: `Bearer ${access}` } }),
+      fetch('/api/master/counts', { headers: { Authorization: `Bearer ${access}` } }),
+    ]);
     const body = await list.json() as { invites?: Invite[]; error?: string };
     if (!list.ok) {
       setError(body.error || 'Invite list is not ready yet.');
@@ -96,7 +100,20 @@ export default function MasterInvitesPage() {
       return;
     }
     setInvites(body.invites ?? []);
+    if (countsRes.ok) {
+      const open = await countsRes.json() as { tally?: number; tokens?: number; feedback?: number };
+      setCounts({ tally: open.tally ?? 0, tokens: open.tokens ?? 0, feedback: open.feedback ?? 0 });
+    }
     setGate('ready');
+  }
+
+  async function refreshCounts() {
+    const access = await token();
+    if (!access) return;
+    const res = await fetch('/api/master/counts', { headers: { Authorization: `Bearer ${access}` } });
+    if (!res.ok) return;
+    const open = await res.json() as { tally?: number; tokens?: number; feedback?: number };
+    setCounts({ tally: open.tally ?? 0, tokens: open.tokens ?? 0, feedback: open.feedback ?? 0 });
   }
 
   useEffect(() => { void load(); }, []);
@@ -142,9 +159,15 @@ export default function MasterInvitesPage() {
     return body.rows ?? [];
   }
 
-  async function setStatus(path: string, id: string, status: string, reload: () => Promise<void>) {
+  async function setStatus(path: string, id: string, previous: string, status: string, reload: () => Promise<void>) {
     const access = await token();
     if (!access) return;
+    const key = path.endsWith('/tokens') ? 'tokens' : path.endsWith('/feedback') ? 'feedback' : 'tally';
+    const openStatus = key === 'tokens' ? 'open' : 'new';
+    const delta = (status === openStatus ? 1 : 0) - (previous === openStatus ? 1 : 0);
+    if (delta !== 0) {
+      setCounts((current) => ({ ...current, [key]: Math.max(0, current[key] + delta) }));
+    }
     const res = await fetch(path, {
       method: 'POST',
       headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
@@ -153,9 +176,11 @@ export default function MasterInvitesPage() {
     if (!res.ok) {
       const body = await res.json() as { error?: string };
       setError(body.error || 'Could not update that row.');
+      await refreshCounts();
       return;
     }
     await reload();
+    await refreshCounts();
   }
 
   async function revoke(id: string) {
@@ -172,6 +197,22 @@ export default function MasterInvitesPage() {
       return;
     }
     await load();
+  }
+
+  async function removeInvite(id: string) {
+    const access = await token();
+    if (!access) return;
+    const res = await fetch('/api/master/invites', {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    });
+    if (!res.ok) {
+      const body = await res.json() as { error?: string };
+      setError(body.error || 'Could not delete that invite.');
+      return;
+    }
+    setInvites((rows) => rows.filter((row) => row.id !== id));
   }
 
   if (gate === 'checking') return <AppShell active="master"><BrandLoadingScreen fill /></AppShell>;
@@ -192,11 +233,11 @@ export default function MasterInvitesPage() {
         <h1 className="font-serif text-2xl mb-3">Master</h1>
         <div className="grid grid-cols-2 gap-2 mb-4">
           {([
-            ['invites', 'Invites'],
-            ['tally', 'Instant Grade Tally'],
-            ['tokens', 'Unlocked Tokens'],
-            ['feedback', 'Feedback'],
-          ] as const).map(([key, labelText]) => (
+            ['invites', 'Invites', invites.filter((row) => row.status === 'used').length, false],
+            ['tally', 'Instant Grade Tally', counts.tally, true],
+            ['tokens', 'Unlocked Tokens', counts.tokens, true],
+            ['feedback', 'Feedback', counts.feedback, true],
+          ] as const).map(([key, labelText, count, alert]) => (
             <button
               key={key}
               type="button"
@@ -207,9 +248,17 @@ export default function MasterInvitesPage() {
                 if (key === 'tokens') void loadQueue('/api/master/tokens', tokenFilter).then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
                 if (key === 'feedback') void loadQueue('/api/master/feedback', feedbackFilter).then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
               }}
-              className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold leading-tight ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d4d1c5] text-[#3a3a3a]'}`}
+              className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold leading-tight inline-flex flex-col items-center justify-center gap-1 ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d4d1c5] text-[#3a3a3a]'}`}
             >
-              {labelText}
+              <span className="inline-flex items-center gap-1.5">
+                {labelText}
+                {alert && count > 0 ? (
+                  <span className={`min-w-5 px-1.5 rounded-full text-[11px] leading-5 font-bold ${tab === key ? 'bg-white text-[#2d4a3e]' : 'bg-[#2d4a3e] text-white'}`}>{count}</span>
+                ) : null}
+              </span>
+              {!alert && count > 0 ? (
+                <span className={`text-[11px] font-medium ${tab === key ? 'text-white/75' : 'text-[#6b756f]'}`}>{count} used</span>
+              ) : null}
             </button>
           ))}
         </div>
@@ -243,13 +292,27 @@ export default function MasterInvitesPage() {
           ) : null}
         </form>
         {error ? <p className="text-sm text-[#8a2a1f] mb-4">{error}</p> : null}
+        <p className="text-sm mb-4">
+          <span className="font-semibold">{invites.filter((row) => row.status === 'unused').length} unused</span>
+          <span className="text-[#5c665f]"> · {invites.filter((row) => row.status === 'used').length} used · {invites.filter((row) => row.status === 'revoked').length} revoked</span>
+        </p>
         <ul className="space-y-3">
           {invites.map((invite) => (
-            <li key={invite.id} className="bg-white border border-[#e5e3dc] rounded-xl p-4 text-sm">
-              <p className="font-semibold">{invite.label || 'Untitled invite'}</p>
-              <p className="text-[#5c665f] mt-1">
-                {invite.status === 'unused' ? 'Unused' : invite.status === 'revoked' ? 'Revoked' : `Used by ${invite.used_by_email || 'a tester'}${invite.used_at ? ` on ${new Date(invite.used_at).toLocaleDateString()}` : ''}`}
-              </p>
+            <li key={invite.id} className={`bg-white border rounded-xl p-4 text-sm ${invite.status === 'used' ? 'border-[#2d4a3e]' : 'border-[#e5e3dc]'}`}>
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-semibold">{invite.label || 'Untitled invite'}</p>
+                <span className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${invite.status === 'used' ? 'bg-[#2d4a3e] text-white' : invite.status === 'revoked' ? 'bg-[#f3e6e2] text-[#8a3b32]' : 'bg-[#f4f1ea] text-[#5c574e]'}`}>
+                  {invite.status === 'used' ? 'Used' : invite.status === 'revoked' ? 'Revoked' : 'Unused'}
+                </span>
+              </div>
+              {invite.status === 'used' ? (
+                <p className="text-[#1a1a1a] mt-2">
+                  Redeemed by {invite.used_by_email || 'a tester'}
+                  {invite.used_at ? ` · ${new Date(invite.used_at).toLocaleString()}` : ''}
+                </p>
+              ) : (
+                <p className="text-[#5c665f] mt-2">{invite.status === 'revoked' ? 'This link can no longer be used.' : 'Still available.'}</p>
+              )}
               {invite.status === 'unused' ? (
                 <div className="flex gap-4 mt-2">
                   <button type="button" className="text-[#2d4a3e] underline" onClick={() => void copy(invite.link, invite.id)}>
@@ -257,6 +320,9 @@ export default function MasterInvitesPage() {
                   </button>
                   <button type="button" className="text-[#8a2a1f] underline" onClick={() => void revoke(invite.id)}>Revoke</button>
                 </div>
+              ) : null}
+              {invite.status === 'revoked' ? (
+                <button type="button" className="mt-2 text-[#8a2a1f] underline" onClick={() => void removeInvite(invite.id)}>Delete</button>
               ) : null}
             </li>
           ))}
@@ -277,7 +343,7 @@ export default function MasterInvitesPage() {
               <li key={row.id} className="bg-white border border-[#e5e3dc] rounded-xl p-4 text-sm">
                 <p className="font-semibold">{row.product_name}</p>
                 <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'} · {row.barcode || 'No barcode'} · {row.last_verdict || 'ungraded'} · {row.scan_count} scans</p>
-                <StatusButtons current={row.status} options={['new', 'added', 'ignored']} onPick={(status) => void setStatus('/api/master/tally', row.id, status, async () => {
+                <StatusButtons current={row.status} options={['new', 'added', 'ignored']} onPick={(status) => void setStatus('/api/master/tally', row.id, row.status, status, async () => {
                   const rows = await loadQueue('/api/master/tally', tallyFilter);
                   if (rows) setTally(rows as TallyRow[]);
                 })} />
@@ -300,7 +366,7 @@ export default function MasterInvitesPage() {
                 <p className="font-semibold">{row.raw_token}</p>
                 <p className="text-[#5c665f] mt-1">{row.hit_count} hits</p>
                 <p className="text-[#5c665f] mt-1">{(row.sample_products ?? []).map((item) => [item.brand_name, item.product_name, item.barcode].filter(Boolean).join(' · ')).join(' | ') || 'No sample yet'}</p>
-                <StatusButtons current={row.status} options={['open', 'locked', 'ignored']} onPick={(status) => void setStatus('/api/master/tokens', row.id, status, async () => {
+                <StatusButtons current={row.status} options={['open', 'locked', 'ignored']} onPick={(status) => void setStatus('/api/master/tokens', row.id, row.status, status, async () => {
                   const rows = await loadQueue('/api/master/tokens', tokenFilter);
                   if (rows) setTokens(rows as TokenRow[]);
                 })} />
@@ -323,7 +389,7 @@ export default function MasterInvitesPage() {
                 <p className="font-semibold capitalize">{row.category} · {row.user_email || 'No email'}</p>
                 <p className="text-[#5c665f] mt-1">{new Date(row.created_at).toLocaleString()}</p>
                 <p className="mt-2 whitespace-pre-wrap">{row.message}</p>
-                <StatusButtons current={row.status} options={['new', 'resolved']} onPick={(status) => void setStatus('/api/master/feedback', row.id, status, async () => {
+                <StatusButtons current={row.status} options={['new', 'resolved']} onPick={(status) => void setStatus('/api/master/feedback', row.id, row.status, status, async () => {
                   const rows = await loadQueue('/api/master/feedback', feedbackFilter);
                   if (rows) setFeedback(rows as FeedbackRow[]);
                 })} />
