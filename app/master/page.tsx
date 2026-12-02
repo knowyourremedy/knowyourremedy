@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { AppShell } from '@/components/app/AppChrome';
 import { supabase } from '@/lib/supabase';
 
 type Invite = {
@@ -172,21 +173,23 @@ export default function MasterInvitesPage() {
     await load();
   }
 
-  if (gate === 'checking') return <main className="min-h-screen bg-[#faf7f2]" />;
+  if (gate === 'checking') return <AppShell active="master"><div className="px-4 py-6 text-sm text-[#5c665f]">Loading…</div></AppShell>;
   if (gate === 'denied') {
     return (
-      <main className="min-h-screen bg-[#faf7f2] px-6 py-16 text-[#1a1a1a]">
-        <p>This page is for the admin account.</p>
-        <Link href="/account" className="text-[#2d4a3e] underline">Sign in</Link>
-      </main>
+      <AppShell active="master">
+        <div className="px-4 py-6 text-[#1a1a1a]">
+          <p>This page is for the admin account.</p>
+          <Link href="/account" className="text-[#2d4a3e] underline">Sign in</Link>
+        </div>
+      </AppShell>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#faf7f2] text-[#1a1a1a]">
-      <div className="max-w-xl mx-auto px-6 pt-16 pb-16 sm:pt-20">
-        <h1 className="font-serif text-3xl mb-6">Master</h1>
-        <div className="relative z-0 flex flex-wrap gap-2 mb-6">
+    <AppShell active="master">
+      <div className="px-4 pt-4 pb-6 text-[#1a1a1a]">
+        <h1 className="font-serif text-2xl mb-3">Master</h1>
+        <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
           {([
             ['invites', 'Invites'],
             ['tally', 'Instant Grade Tally'],
@@ -203,7 +206,7 @@ export default function MasterInvitesPage() {
                 if (key === 'tokens') void loadQueue('/api/master/tokens', tokenFilter).then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
                 if (key === 'feedback') void loadQueue('/api/master/feedback', feedbackFilter).then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
               }}
-              className={`px-3 py-1.5 rounded-full text-sm font-semibold ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d4d1c5] text-[#3a3a3a]'}`}
+              className={`shrink-0 px-3 py-2 rounded-full text-sm font-semibold ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d4d1c5] text-[#3a3a3a]'}`}
             >
               {labelText}
             </button>
@@ -226,7 +229,7 @@ export default function MasterInvitesPage() {
             placeholder="Mom"
             className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm mb-3"
           />
-          <button type="submit" className="px-4 py-2.5 bg-[#2d4a3e] text-white text-sm font-semibold rounded-md">
+          <button type="submit" className="w-full px-4 py-3 bg-[#2d4a3e] text-white text-sm font-semibold rounded-md">
             Create invite link
           </button>
           {fresh ? (
@@ -327,9 +330,9 @@ export default function MasterInvitesPage() {
             ))}
           </QueuePanel>
         ) : null}
-        <p className="mt-8 text-sm"><Link href="/master/compare-readers" className="text-[#2d4a3e] underline">Compare readers</Link></p>
+        <p className="mt-6 text-sm"><Link href="/master/compare-readers" className="text-[#2d4a3e] underline">Compare readers</Link></p>
       </div>
-    </main>
+    </AppShell>
   );
 }
 

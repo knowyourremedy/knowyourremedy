@@ -18,12 +18,16 @@ export default async function HomePage({
   const initialBarcode = typeof barcodeRaw === 'string'
     ? barcodeRaw
     : Array.isArray(barcodeRaw) ? barcodeRaw[0] : undefined;
+  const tabRaw = params.tab;
+  const tab = typeof tabRaw === 'string' ? tabRaw : Array.isArray(tabRaw) ? tabRaw[0] : '';
+  const initialTab = tab === 'history' || tab === 'search' || tab === 'cabinet' ? tab : 'home';
 
   return (
     <ScannerAuthGate>
       <ScanPreviewApp
         initialBarcode={initialBarcode}
         initialMaster={isMaster(null)}
+        initialTab={initialTab}
       />
     </ScannerAuthGate>
   );

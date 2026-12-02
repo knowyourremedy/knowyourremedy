@@ -22,9 +22,15 @@ export default function Nav() {
     }
   }, [])
 
-  if (pathname === '/' || pathname === '/scan-preview' || pathname.startsWith('/scan-preview/')) {
-    return <style>{'body { padding-bottom: 0 !important; }'}</style>
-  }
+  const appRoute = pathname === '/'
+    || pathname === '/help'
+    || pathname === '/account'
+    || pathname === '/terms'
+    || pathname === '/privacy'
+    || pathname.startsWith('/scan-preview')
+    || pathname.startsWith('/master')
+    || pathname.startsWith('/invite');
+  if (appRoute) return null;
 
   return (
     <nav style={{

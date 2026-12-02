@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { AppShell } from '@/components/app/AppChrome'
 import AuthForm from '@/components/AuthForm'
 import AccountDashboard from '@/components/AccountDashboard'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
@@ -135,16 +136,16 @@ export default function AccountPage() {
 
   if (screen === 'loading') {
     return (
-      <main className="min-h-screen bg-[#faf7f2]">
+      <AppShell>
         <BrandLoadingScreen />
-      </main>
+      </AppShell>
     )
   }
 
   if (screen === 'recovery') {
     return (
-      <main className="min-h-screen bg-[#fafaf7]">
-        <div className="max-w-md mx-auto px-6 py-12 sm:py-20">
+      <AppShell>
+        <div className="px-4 py-6">
           <div className="bg-white rounded-xl border border-[#e5e3dc] shadow-sm p-8">
             <h1 className="text-2xl font-serif text-[#1a1a1a] mb-2">Set a new password</h1>
             <p className="text-sm text-[#6b6b6b] mb-6">Choose a password with at least 8 characters.</p>
@@ -180,14 +181,14 @@ export default function AccountPage() {
             </form>
           </div>
         </div>
-      </main>
+      </AppShell>
     )
   }
 
   if (screen === 'invalid') {
     return (
-      <main className="min-h-screen bg-[#fafaf7]">
-        <div className="max-w-md mx-auto px-6 py-12 sm:py-20">
+      <AppShell>
+        <div className="px-4 py-6">
           <div className="bg-white rounded-xl border border-[#e5e3dc] shadow-sm p-8">
             <h1 className="text-2xl font-serif text-[#1a1a1a] mb-2">That reset link is no longer valid</h1>
             <p className="text-sm text-[#3a3a3a] leading-relaxed mb-6">
@@ -207,20 +208,26 @@ export default function AccountPage() {
             </button>
           </div>
         </div>
-      </main>
+      </AppShell>
     )
   }
 
   if (user) {
     return (
+      <AppShell>
       <AccountDashboard
         userId={user.id}
         userEmail={user.email}
         emailVerified={user.emailVerified}
         notice={notice}
       />
+      </AppShell>
     )
   }
 
-  return <AuthForm initialMode={loginFirst ? 'login' : 'signup'} />
+  return (
+    <AppShell>
+      <AuthForm initialMode={loginFirst ? 'login' : 'signup'} showBackLink={false} />
+    </AppShell>
+  )
 }
