@@ -162,7 +162,7 @@ function OakFrame({ children }: { children: ReactNode }) {
       maxWidth: '100%',
       boxSizing: 'border-box',
       padding: RAIL,
-      filter: 'drop-shadow(0 10px 16px rgba(70,42,18,0.18))',
+      filter: 'drop-shadow(0 14px 18px rgba(36,22,10,0.22))',
     }}>
       <GrainRail vertical={false} style={{
         position: 'absolute',
@@ -292,11 +292,13 @@ function itemKey(item: CabinetShelfItem): string {
 function ShelfBay({
   shelf,
   dimmed,
+  scrollMarginTop,
   onOpenProduct,
   onOpenScan,
 }: {
   shelf: CabinetShelf;
   dimmed: boolean;
+  scrollMarginTop: number;
   onOpenProduct: (id: string) => void;
   onOpenScan: (scan: PreviouslyScannedItem) => void;
 }) {
@@ -320,8 +322,9 @@ function ShelfBay({
           id={rowIndex === 0 ? shelf.id : undefined}
           style={{
             position: 'relative',
-            scrollMarginTop: 12,
+            scrollMarginTop,
             background: 'radial-gradient(ellipse at 50% 38%, #f7f0e4 0%, #efe6d5 56%, #e5d8c3 100%)',
+            boxShadow: 'inset 0 16px 18px -10px rgba(26,14,4,0.38), inset 12px 0 14px -10px rgba(26,14,4,0.28), inset -12px 0 14px -10px rgba(26,14,4,0.28)',
           }}
         >
           <BrassHinge side="left" />
@@ -524,7 +527,7 @@ export default function CabinetScreen({
       minHeight: '100%',
       width: '100%',
       maxWidth: '100%',
-      overflowX: 'hidden',
+      overflowX: 'clip',
       padding: '0.95rem 0.55rem 6.75rem',
       boxSizing: 'border-box',
       fontFamily: 'var(--font-inter), sans-serif',
@@ -547,7 +550,16 @@ export default function CabinetScreen({
       </h1>
       <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />
       {showJump ? (
-        <div style={{ marginBottom: 12 }}>
+        <div style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 40,
+          marginBottom: 12,
+          padding: '0.4rem 0 0.45rem',
+          background: '#f7f4ee',
+          borderBottom: '1px solid #e4ddd2',
+          boxShadow: '0 6px 10px rgba(36,22,10,0.06)',
+        }}>
           <div
             className="kyr-cabinet-jump"
             style={{
@@ -652,6 +664,7 @@ export default function CabinetScreen({
                   key={shelf.id}
                   shelf={shelf}
                   dimmed={activeId != null && activeId !== shelf.id}
+                  scrollMarginTop={showJump ? 72 : 12}
                   onOpenProduct={onOpenProduct}
                   onOpenScan={setOpenScan}
                 />

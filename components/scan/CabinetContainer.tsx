@@ -24,7 +24,7 @@ const SRC: Record<ContainerShape, string> = {
 
 const ZONE: Record<ContainerShape, CSSProperties> = {
   bottle: { top: '31%', left: '16%', width: '68%', height: '42%' },
-  dropper: { top: '44%', left: '28%', width: '44%', height: '36%' },
+  dropper: { top: '42%', left: '20%', width: '60%', height: '38%' },
   jar: { top: '28%', left: '18%', width: '64%', height: '44%' },
   box: { top: '14%', left: '12%', width: '76%', height: '38%' },
   spray: { top: '46%', left: '26%', width: '48%', height: '34%' },
@@ -50,16 +50,17 @@ const EDGE_FADE = 'linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, tra
 const PELLET_INK = '#1A4E8A';
 
 function brandStyle(text: string, narrow: boolean): CSSProperties {
-  const count = Math.max(text.replace(/\s+/g, '').length, 1);
-  const width = narrow ? 30 : 64;
-  const oneLineSize = width / (count * 0.58);
-  const canSplit = /[\s-]/.test(text);
-  if (!canSplit || (count <= 10 && oneLineSize >= 7.5)) {
-    const size = Math.max(6, Math.min(narrow ? 8.5 : 10, oneLineSize));
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  const longest = words.reduce((max, word) => Math.max(max, word.replace(/[^A-Za-z0-9+]/g, '').length), 1);
+  const inner = narrow ? 42 : 62;
+  const fitted = Math.max(5.5, Math.min(narrow ? 8 : 10, inner / (longest * 0.62)));
+  const fontSize = `${Math.round(fitted * 10) / 10}px`;
+  const hyphenatedName = text.includes('-') && text.replace(/[^A-Za-z0-9]/g, '').length > 10;
+  if (words.length < 2 && !hyphenatedName) {
     return {
       ...oneLine,
       textOverflow: 'clip',
-      fontSize: `${Math.round(size * 10) / 10}px`,
+      fontSize,
     };
   }
   return {
@@ -75,7 +76,7 @@ function brandStyle(text: string, narrow: boolean): CSSProperties {
     textAlign: 'center',
     lineHeight: 1.05,
     flexShrink: 0,
-    fontSize: narrow ? '6px' : '6.5px',
+    fontSize,
   };
 }
 

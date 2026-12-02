@@ -424,7 +424,7 @@ export default function ScanPreviewApp({
           <div style={{
             flex: 1,
             overflow: !productOpen && tab === 'search' ? 'hidden' : 'auto',
-            overflowX: 'hidden',
+            overflowX: 'clip',
             minHeight: 0,
             width: '100%',
             maxWidth: '100%',
