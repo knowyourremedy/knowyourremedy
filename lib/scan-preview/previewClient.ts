@@ -3122,6 +3122,20 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b403-vision-guard-ishield': brandMark('sundown-mark.png'),
   // Biotin 7500 mcg, 75 tablets. No UPC and no pack photo retrieved.
   'sundown-b403-biotin-7500-mcg': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 7:20 AM PT batch 2.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official Sundown badge. Per-id only. Not a text tile. Not a letter.
+  // Alpha-Lipoic Acid 50 mg, 50 caplets. UPC lookup had no pack photo.
+  'sundown-b403-alpha-lipoic-acid-50-mg': brandMark('sundown-mark.png'),
+  // Gelatin 650 mg, 100 capsules. No pack photo. A 600 mg listing is the wrong strength.
+  'sundown-b403-gelatin-650-mg': brandMark('sundown-mark.png'),
+  // Fortified Pycnogenol Complex, 45 tablets. No verified front retrieved.
+  'sundown-b403-fortified-pycnogenol-complex': brandMark('sundown-mark.png'),
+  // Chromium Xtra 400 mcg, 50 tablets. The only file was an unreadable thumbnail.
+  'sundown-b403-chromium-xtra-400-mcg': brandMark('sundown-mark.png'),
+  // Double Strength Cod Liver Oil with vitamin D3, 100 softgels.
+  // The upright 100-count bottle does not print vitamin D3. Do not glue it.
+  'sundown-b403-double-strength-cod-liver-oil-with-vitamin-d3': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20596,6 +20610,38 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b403-cinnamon-1000-mg': catalogShot('sundown-b403-cinnamon-1000-mg.jpg'),
   // B12 500 mcg. The bottle prints 200 tablets.
   'sundown-b403-b12-500-mcg': catalogShot('sundown-b403-b12-500-mcg.jpg'),
+  // Vitamins night run 2026-12-02 7:20 AM PT batch 2.
+  // Exact fronts. Sibling counts and strengths do not share a file.
+  // Co Q-10 100 mg. The bottle prints 40 softgels. Not the 100-count bottle.
+  'sundown-b403-co-q-10-100-mg-5532': catalogShot('sundown-b403-co-q-10-100-mg-5532.jpg'),
+  // B12 1,000 mcg, timed release. The bottle prints 120 tablets. Not the 60-count bottle.
+  'sundown-b403-b12-1000-mcg-5457': catalogShot('sundown-b403-b12-1000-mcg-5457.jpg'),
+  // Fish Oil 1,000 mg, 300 mg omega-3. The bottle prints 200 softgels. Not the 72-count.
+  'sundown-b403-fish-oil-1000-mg-3040': catalogShot('sundown-b403-fish-oil-1000-mg-3040.jpg'),
+  // Dissolvable B12 5,000 mcg, cherry. The bottle prints 90 microlozenges.
+  'sundown-b403-dissolvable-b12-5000-mcg-cherry-flavored': catalogShot('sundown-b403-dissolvable-b12-5000-mcg-cherry-flavored.jpg'),
+  // Eye-Guard Lutein 20 mg. The bottle prints 30 softgels.
+  'sundown-b403-eye-guard-lutein-20-mg': catalogShot('sundown-b403-eye-guard-lutein-20-mg.jpg'),
+  // Alpha Lipoic Acid 600 mg. The bottle prints 60 capsules. Not the 50 mg caplets.
+  'sundown-b403-alpha-lipoic-acid-600-mg': catalogShot('sundown-b403-alpha-lipoic-acid-600-mg.jpg'),
+  // Vitamin C 500 mg. The bottle prints 100 tablets.
+  'sundown-b403-vitamin-c-500-mg': catalogShot('sundown-b403-vitamin-c-500-mg.jpg'),
+  // Sundown Kids Honey Soothers daytime cough syrup, Buzzin' Berry. The bottle prints 4 oz.
+  'sundown-b403-honey-soothers-daytime-cough-syrup-buzzin-berry': catalogShot('sundown-b403-honey-soothers-daytime-cough-syrup-buzzin-berry.jpg'),
+  // Extra Strength Fish Oil 1,200 mg. The bottle prints 200 softgels. Not the 100-count.
+  'sundown-b403-extra-strength-fish-oil-1200-mg': catalogShot('sundown-b403-extra-strength-fish-oil-1200-mg.jpg'),
+  // Cascara Sagrada 450 mg. The bottle prints 100 capsules.
+  'sundown-b403-cascara-sagrada-450-mg': catalogShot('sundown-b403-cascara-sagrada-450-mg.jpg'),
+  // Horny Goat Weed with Maca. The bottle prints 60 capsules.
+  'sundown-b403-horny-goat-weed-with-maca': catalogShot('sundown-b403-horny-goat-weed-with-maca.jpg'),
+  // Cinnamon 500 mg. The bottle prints 100 capsules. Not the 1,000 mg bottle.
+  'sundown-b403-cinnamon-500-mg': catalogShot('sundown-b403-cinnamon-500-mg.jpg'),
+  // Immune Health with echinacea and goldenseal. The bottle prints 75 capsules.
+  'sundown-b403-immune-health': catalogShot('sundown-b403-immune-health.jpg'),
+  // African Mango 2,400 mg with green tea. The bottle prints 120 capsules.
+  'sundown-b403-african-mango-2400-mg-with-green-tea': catalogShot('sundown-b403-african-mango-2400-mg-with-green-tea.jpg'),
+  // High Potency B100 Complex. The bottle prints 60 caplets.
+  'sundown-b403-b100-complex': catalogShot('sundown-b403-b100-complex.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
