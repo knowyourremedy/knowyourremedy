@@ -2,6 +2,10 @@
 
 const RING = `
 @keyframes kyr-load-spin { to { transform: rotate(360deg); } }
+@keyframes kyr-load-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.94); opacity: 0.78; }
+}
 .kyr-load-ring {
   position: absolute;
   inset: 0;
@@ -9,6 +13,9 @@ const RING = `
   border: 3px solid #e4efe8;
   border-top-color: #2d4a3e;
   animation: kyr-load-spin 0.9s linear infinite;
+}
+.kyr-load-mark {
+  animation: kyr-load-pulse 1.5s ease-in-out infinite;
 }
 `;
 
@@ -42,6 +49,7 @@ export default function BrandLoadingScreen({
             alt="Know Your Remedy"
             width={534}
             height={541}
+            className="kyr-load-mark"
             style={{
               position: 'absolute',
               inset: fill ? 8 : 18,

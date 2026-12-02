@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { AppShell } from '@/components/app/AppChrome';
+import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import { supabase } from '@/lib/supabase';
 
 type Invite = {
@@ -173,7 +174,7 @@ export default function MasterInvitesPage() {
     await load();
   }
 
-  if (gate === 'checking') return <AppShell active="master"><div className="px-4 py-6 text-sm text-[#5c665f]">Loading…</div></AppShell>;
+  if (gate === 'checking') return <AppShell active="master"><BrandLoadingScreen fill /></AppShell>;
   if (gate === 'denied') {
     return (
       <AppShell active="master">
@@ -189,7 +190,7 @@ export default function MasterInvitesPage() {
     <AppShell active="master">
       <div className="px-4 pt-4 pb-6 text-[#1a1a1a]">
         <h1 className="font-serif text-2xl mb-3">Master</h1>
-        <div className="flex gap-2 mb-4 overflow-x-auto pb-1">
+        <div className="grid grid-cols-2 gap-2 mb-4">
           {([
             ['invites', 'Invites'],
             ['tally', 'Instant Grade Tally'],
@@ -206,7 +207,7 @@ export default function MasterInvitesPage() {
                 if (key === 'tokens') void loadQueue('/api/master/tokens', tokenFilter).then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
                 if (key === 'feedback') void loadQueue('/api/master/feedback', feedbackFilter).then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
               }}
-              className={`shrink-0 px-3 py-2 rounded-full text-sm font-semibold ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d4d1c5] text-[#3a3a3a]'}`}
+              className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold leading-tight ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d4d1c5] text-[#3a3a3a]'}`}
             >
               {labelText}
             </button>
