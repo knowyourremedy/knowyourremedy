@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { Playfair_Display, Inter } from 'next/font/google'
 import './globals.css'
 import Nav from '@/components/Nav'
-import QuickNav from '@/components/QuickNav'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -31,7 +30,6 @@ export default function RootLayout({
      <body style={{
         margin: 0,
         padding: 0,
-        paddingBottom: '60px',
         backgroundColor: '#faf7f2',
         fontFamily: 'var(--font-inter), sans-serif',
         color: '#2d2d2d',
@@ -39,7 +37,6 @@ export default function RootLayout({
       }}>
         <Nav />
         {children}
-        <QuickNav />
       </body>
     </html>
   )

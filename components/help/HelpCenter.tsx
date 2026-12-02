@@ -25,8 +25,8 @@ const FAQS: { q: string; a: string }[] = [
     a: 'Signed out, Cabinet and History stay in this browser. Signed in, they load from your account and each save or scan is written there, including items already on this device. Signing out does not erase the browser copy.',
   },
   {
-    q: 'What is a founding invite, and what does the membership cost?',
-    a: 'A one-time invite from the admin grants founding access at no charge for as long as the account stays open and follows the Terms. The public paid price, when billing is on, is Early member rate: $10/year — locked in as long as you stay subscribed, with a 7-day free trial. You can cancel anytime.',
+    q: 'What does membership cost?',
+    a: 'Early member rate: $10/year — locked in as long as you stay subscribed. It starts with a 7-day free trial. You can cancel anytime.',
   },
   {
     q: 'How do I reset my password?',
