@@ -28,6 +28,8 @@ import {
   type PreviouslyScannedItem,
 } from '@/lib/scan-preview/previewClient';
 import { useSearchIndex } from '@/lib/search/useSearchIndex';
+import { startAccountSync } from '@/lib/account/syncCabinetHistory';
+import { supabase } from '@/lib/supabase';
 import CabinetScreen from './CabinetScreen';
 import HistoryScreen from './HistoryScreen';
 import PostScanProductScreen from './PostScanProductScreen';
@@ -378,6 +380,26 @@ export default function ScanPreviewApp({
     const observer = new ResizeObserver(apply);
     observer.observe(nav);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    let stop = () => {};
+    let cancelled = false;
+    const begin = (token: string | undefined) => {
+      stop();
+      stop = token ? startAccountSync(token) : () => {};
+    };
+    void supabase.auth.getSession().then(({ data }) => {
+      if (!cancelled) begin(data.session?.access_token);
+    });
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!cancelled) begin(session?.access_token);
+    });
+    return () => {
+      cancelled = true;
+      stop();
+      authListener.subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {

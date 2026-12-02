@@ -22603,6 +22603,27 @@ export function loadStarredScans(): PreviouslyScannedItem[] {
   return hydrateStarredScans(readStarredRaw(), loadSavedScanIds(), loadPreviouslyScanned());
 }
 
+/** Replace the local cabinet and history mirror after a signed-in merge. */
+export function replaceAccountMirror(state: {
+  cabinetIds: string[];
+  viewed: ViewedEntry[];
+  scanned: PreviouslyScannedItem[];
+  savedScanIds: string[];
+  starred: PreviouslyScannedItem[];
+}): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(PREVIEW_CABINET_KEY, JSON.stringify(state.cabinetIds));
+  window.localStorage.setItem(PREVIEW_VIEWED_KEY, JSON.stringify(storedViewed(state.viewed)));
+  window.localStorage.setItem(PREVIOUSLY_SCANNED_KEY, JSON.stringify(state.scanned));
+  window.localStorage.setItem(SAVED_SCANS_KEY, JSON.stringify(state.savedScanIds));
+  window.localStorage.setItem(STARRED_SCANS_KEY, JSON.stringify(state.starred));
+  emitCabinetChange();
+  emitViewedChange();
+  emitScannedChange();
+  emitSavedScanChange();
+  emitStarredChange();
+}
+
 export function ensureStarredScansStored(): void {
   if (typeof window === 'undefined') return;
   const raw = readStarredRaw();

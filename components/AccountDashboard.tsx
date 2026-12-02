@@ -13,6 +13,7 @@ type Profile = {
   terms_agreed_at: string | null
   privacy_agreed_at: string | null
   subscription_tier: 'free' | 'premium' | null
+  plan_status?: 'founding_free' | 'trial' | 'active' | 'expired' | null
   selected_tier_at_signup: 'free' | 'premium' | null
   subscription_started_at: string | null
   created_at: string
@@ -43,6 +44,8 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
   const [showAddProfile, setShowAddProfile] = useState(false)
   const [showVerifyBanner, setShowVerifyBanner] = useState(!emailVerified)
   const [cancelPrompt, setCancelPrompt] = useState(false)
+  const [isAdmin, setIsAdmin] = useState(false)
+  const [inviteNote, setInviteNote] = useState('')
 
   useEffect(() => {
     const loadData = async () => {
@@ -53,8 +56,49 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
         supabase.from('family_profiles').select('*').eq('user_id', userId).order('created_at', { ascending: true }),
       ])
 
-      if (profileRes.data) setProfile(profileRes.data)
+      const current = profileRes.data as Profile | null
+      if (current) setProfile(current)
       if (familyRes.data) setFamilyProfiles(familyRes.data)
+      const { data: sessionData } = await supabase.auth.getSession()
+      const access = sessionData.session?.access_token
+      if (access) {
+        const gate = await fetch('/api/master', { headers: { Authorization: `Bearer ${access}` } })
+        const body = await gate.json() as { master?: boolean }
+        setIsAdmin(Boolean(body.master))
+        const { data: userRes } = await supabase.auth.getUser()
+        const accepted = userRes.user?.user_metadata?.terms_accepted_at
+        if (typeof accepted === 'string') {
+          await fetch('/api/account/accept-terms', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ termsAcceptedAt: accepted }),
+          })
+        }
+        const invite = new URLSearchParams(window.location.search).get('invite')?.trim()
+        if (invite && current?.plan_status !== 'founding_free') {
+          const check = await fetch(`/api/invites/validate?token=${encodeURIComponent(invite)}`)
+          const status = await check.json() as { status?: string }
+          if (status.status === 'valid') {
+            const redeemed = await fetch('/api/invites/redeem', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ token: invite, termsAcceptedAt: typeof accepted === 'string' ? accepted : undefined }),
+            })
+            if (redeemed.ok) {
+              const refreshed = await supabase.from('profiles').select('*').eq('id', userId).single()
+              if (refreshed.data) setProfile(refreshed.data)
+            } else if (redeemed.status === 409) {
+              setInviteNote('That invite has already been used or was revoked.')
+            }
+          } else if (status.status === 'used') {
+            setInviteNote('That invite has already been used.')
+          } else if (status.status === 'revoked') {
+            setInviteNote('That invite was revoked.')
+          } else if (status.status === 'missing') {
+            setInviteNote('That invite was not found.')
+          }
+        }
+      }
 
       setLoading(false)
     }
@@ -109,8 +153,13 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
             Welcome back
           </h1>
           <p className="text-sm text-[#6b6b6b]">
-            {userEmail} · Member since {memberSince}
+            {userEmail}
+            {memberSince ? ` · Member since ${memberSince}` : ''}
           </p>
+          <p className="mt-3 inline-flex text-sm font-semibold text-[#1f5132] bg-[#e8f3ec] border border-[#b8d9c2] rounded-full px-3 py-1">
+            {isAdmin ? 'Admin' : profile?.plan_status === 'founding_free' ? 'Founding Member · Free for life' : 'Early member · 7-day free trial'}
+          </p>
+          {inviteNote ? <p className="mt-2 text-sm text-[#a04545]">{inviteNote}</p> : null}
         </div>
 
         {/* Email verification banner */}
@@ -144,10 +193,10 @@ export default function AccountDashboard({ userId, userEmail, emailVerified }: A
 
         <div className="mb-8 p-5 bg-[#f4f1ea] border border-[#d9d4c5] rounded-xl">
           <p className="text-sm text-[#1a1a1a] leading-relaxed">
-            Today’s price is $10/year. Lock it in for as long as you remain subscribed.
+            Early member rate: $10/year — locked in as long as you stay subscribed.
           </p>
           <p className="text-sm text-[#3a3a3a] leading-relaxed mt-2">
-            The trial is active until billing is wired.
+            7-day free trial. Cancel anytime. Billing will use the Apple App Store and Google Play when the native apps launch.
           </p>
           {cancelPrompt ? (
             <div className="mt-4">
