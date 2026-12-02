@@ -1,7 +1,7 @@
 'use client';
 
 import type { CSSProperties } from 'react';
-import type { ContainerShape } from '@/lib/scan/cabinetShelves';
+import { brandBandColor, type ContainerShape } from '@/lib/scan/cabinetShelves';
 
 const SRC: Record<ContainerShape, string> = {
   bottle: '/cabinet/container-bottle.webp',
@@ -36,14 +36,10 @@ const ZONE: Record<ContainerShape, CSSProperties> = {
 };
 
 const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube', 'pellet-tube']);
-const PAPER = new Set<ContainerShape>(['dropper', 'liquid-amber']);
-const GLASS = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-green']);
+const PAPER = new Set<ContainerShape>(['dropper']);
+const GLASS = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-green', 'liquid-amber']);
 const PAPER_FACE = 'linear-gradient(90deg, #e3dacb 0%, #efe8dc 14%, #f8f4ec 28%, #f8f4ec 72%, #efe8dc 86%, #e3dacb 100%)';
 const CURVE_SHADE = 'linear-gradient(90deg, rgba(31,28,24,0.20) 0%, rgba(31,28,24,0.07) 14%, rgba(255,255,255,0.16) 32%, rgba(255,255,255,0) 52%, rgba(31,28,24,0.08) 86%, rgba(31,28,24,0.18) 100%)';
-const PELLET_INK = '#1A4E8A';
-const INK = '#1f1c18';
-const INK_SOFT = '#4a443c';
-const BLISTER_INK = '#1a1815';
 
 function brandStyle(text: string, narrow: boolean): CSSProperties {
   const words = text.trim().split(/\s+/).filter(Boolean);
@@ -163,8 +159,11 @@ export default function CabinetContainer({
     : '';
   const fittedSubtitle = subtitle ? subtitleFont(subtitle, tight, blister) : null;
   const lightInk = glass;
-  const typeColor = blister ? BLISTER_INK : lightInk ? 'rgba(255,252,246,0.96)' : INK;
-  const softColor = blister ? '#3f3830' : lightInk ? 'rgba(255,248,236,0.82)' : INK_SOFT;
+  const brandColor = brandBandColor(brand);
+  const typeColor = lightInk ? 'rgba(255,252,246,0.96)' : '#1f2421';
+  const brandTypeColor = lightInk ? '#f8f4ec' : brandColor;
+  const softColor = lightInk ? 'rgba(255,248,236,0.82)' : '#4b554e';
+  const ruleColor = lightInk ? 'rgba(255,248,236,0.55)' : `${brandColor}66`;
   const pelletRemedy = brandLine.trim();
   const pelletSize = pelletRemedy.replace(/\s+/g, '').length <= 7
     ? '11px'
@@ -232,7 +231,7 @@ export default function CabinetContainer({
               gap: 2,
             }}>
               <span style={{
-                color: PELLET_INK,
+                color: brandColor,
                 fontSize: '5.5px',
                 fontWeight: 700,
                 letterSpacing: '0.04em',
@@ -246,7 +245,7 @@ export default function CabinetContainer({
               </span>
               {pelletRemedy.toLowerCase() !== (eyebrow || brand).trim().toLowerCase() ? (
                 <span style={{
-                  color: PELLET_INK,
+                  color: '#1f2421',
                   fontSize: pelletSize,
                   fontWeight: 700,
                   letterSpacing: '0.06em',
@@ -278,12 +277,12 @@ export default function CabinetContainer({
               borderRadius: paper || blister ? 2 : 0,
               backgroundImage: paper ? PAPER_FACE : 'none',
               backgroundColor: blister ? 'rgba(252, 249, 243, 0.96)' : 'transparent',
-              borderTop: blister ? '1px solid rgba(45, 74, 62, 0.55)' : 'none',
-              borderBottom: blister ? '1px solid rgba(74, 84, 92, 0.42)' : 'none',
+              borderTop: blister ? `1px solid ${brandColor}73` : 'none',
+              borderBottom: blister ? `1px solid ${brandColor}66` : 'none',
               boxShadow: blister ? '0 1px 4px rgba(24, 16, 8, 0.22)' : 'none',
             }}>
               <span style={{
-                color: typeColor,
+                color: brandTypeColor,
                 fontWeight: blister ? 750 : 650,
                 textTransform: 'uppercase',
                 ...brandLook,
@@ -294,7 +293,7 @@ export default function CabinetContainer({
                 <span style={{
                   width: '70%',
                   height: 1,
-                  background: lightInk ? 'rgba(255,248,236,0.55)' : 'rgba(31,28,24,0.28)',
+                  background: ruleColor,
                   flexShrink: 0,
                 }} />
               ) : null}
