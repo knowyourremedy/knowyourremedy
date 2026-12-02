@@ -391,6 +391,19 @@ if (cabinetDetailLine({ productName: 'Acetaminophen 500 mg caplets', form: 'capl
 if (cabinetDetailLine({ productName: 'Pepto-Bismol Chewables', form: 'chewable' }) !== 'Chewables') {
   throw new Error('detail form');
 }
+const aloLabel = cabinetShelfLabels([{
+  brand: 'Professional Formulas',
+  productName: 'A-L-O Liquid Drops (2 FL. OZ. (59 mL))',
+  form: 'drops',
+}]);
+if (aloLabel[0].brand !== 'Professional Formulas') throw new Error(`alo brand ${aloLabel[0].brand}`);
+if (!aloLabel[0].subtitle?.includes('A-L-O')) throw new Error(`alo line ${aloLabel[0].subtitle}`);
+const codeLabels = cabinetShelfLabels([
+  { brand: 'Solgar', productName: 'B-12 1000 mcg', form: 'tablet' },
+  { brand: 'Solgar', productName: 'CoQ-10 100 mg', form: 'softgel' },
+]);
+if (!codeLabels[0].subtitle?.includes('B-12')) throw new Error(`b12 ${codeLabels[0].subtitle}`);
+if (!codeLabels[1].subtitle?.includes('CoQ-10')) throw new Error(`coq ${codeLabels[1].subtitle}`);
 const starredScan = {
   id: 'scan-allergy',
   upc: '111111111111',

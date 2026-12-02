@@ -202,8 +202,7 @@ export function cabinetBrandLabel(brand: string): string {
   const normalized = normalizeCabinetBrand(trimmed);
   if (!trimmed) return '';
   if (normalized === '365' || normalized.startsWith('365 ')) return '365';
-  if (trimmed.length <= 16) return trimmed;
-  return trimmed.split(' ')[0] ?? trimmed;
+  return trimmed;
 }
 
 export type ContainerShapeInput = string | {
@@ -540,11 +539,20 @@ function productFace(item: ShelfLabelInput): ProductFace {
       'nighttime', 'night', 'nite', 'daytime', 'day', 'daily', 'fast', 'acting', 'compare', 'to',
       'dietary', 'supplement', 'ndc', 'medicine', 'multi', 'symptom', 'soothing', 'plus',
     ]);
-    const word = text.replace(/[^a-z0-9+]+/g, ' ').split(/\s+/).find((token) => {
-      if (!token || skip.has(token) || DOSE_WORDS.has(token) || /^\d/.test(token)) return false;
+    const codes = [...item.productName.matchAll(/\b(?:[A-Za-z]-){2,}[A-Za-z]\b|\b[A-Za-z]{1,4}-\d{1,3}\b/g)].map((match) => match[0]);
+    const coded = text.replace(/\b(?:[a-z]-){2,}[a-z]\b|\b[a-z]{1,4}-\d{1,3}\b/gi, (match) => match.replace(/-/g, '\u0001'));
+    const word = coded.replace(/[^a-z0-9+\u0001]+/g, ' ').split(/\s+/).find((token) => {
+      const plain = token.replace(/\u0001/g, '');
+      if (!plain || skip.has(plain) || DOSE_WORDS.has(plain) || /^\d/.test(plain)) return false;
       return true;
     });
-    line = word ? titleCaseWords(word) : form;
+    if (word) {
+      const restored = word.replace(/\u0001/g, '-');
+      const original = codes.find((code) => code.toLowerCase() === restored);
+      line = original ?? titleCaseWords(restored);
+    } else {
+      line = form;
+    }
   }
   if (line.toLowerCase() === 'chewable') line = 'Chewables';
   return {
