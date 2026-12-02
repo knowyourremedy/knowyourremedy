@@ -111,11 +111,21 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
   };
 }
 
-async function savePrivateInbox(photos: Photos, upc: string, verdict: Verdict | null, lines: string[] | null, headers: HeadersInit) {
+async function savePrivateInbox(
+  photos: Photos,
+  upc: string,
+  verdict: Verdict | null,
+  lines: string[] | null,
+  headers: HeadersInit,
+  meta: { brand: string; productName: string; unknown: string[] },
+) {
   const body = new FormData();
   body.set('upc', upc);
   body.set('verdict', verdict ?? '');
   body.set('inactiveLines', (lines ?? []).join('\n'));
+  body.set('brand', meta.brand);
+  body.set('productName', meta.productName);
+  body.set('unknownTokens', meta.unknown.join('\n'));
   body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
   body.set('ingredients', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
   if (photos.facts) body.set('facts', dataUrlToFile(photos.facts, 'facts.jpg'));
@@ -182,6 +192,7 @@ export default function InstantGradeFlow({
     let readIdentity: LabelIdentity | null = null;
     let readFields: LabelFields | null = null;
     let title = '';
+    let unknownTokens: string[] = [];
     const headers = await authHeader().catch(() => null);
     const thumb = await compressFrontThumbnail(next.front).catch(() => next.front);
     try {
@@ -223,6 +234,7 @@ export default function InstantGradeFlow({
             inactiveLines: read.inactiveLines,
           };
           const result = instantGradeFromLines(read.inactiveLines, read.unclear);
+          unknownTokens = result.unknown;
           if (result.graded && result.verdict) {
             graded = result.verdict;
             nextPanel = instantGradePanel(result.flags);
@@ -264,7 +276,11 @@ export default function InstantGradeFlow({
     });
     if (headers) {
       try {
-        await savePrivateInbox(next, upc, graded, lines, headers);
+        await savePrivateInbox(next, upc, graded, lines, headers, {
+          brand: readFields?.brand ?? '',
+          productName: readFields?.productName || title,
+          unknown: unknownTokens,
+        });
       } catch (err) {
         console.error('instant grade inbox failed', err instanceof Error ? err.message : 'unknown');
       }

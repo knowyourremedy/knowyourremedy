@@ -36,6 +36,90 @@ function linesOf(value: FormDataEntryValue | null): string[] {
   return value.split(/\r?\n/).map((line) => line.trim()).filter((line) => line.length > 0);
 }
 
+function squash(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function mergeSamples(
+  current: unknown,
+  sample: { product_name: string; brand_name: string; barcode: string },
+): { product_name: string; brand_name: string; barcode: string }[] {
+  const prior = Array.isArray(current)
+    ? current.flatMap((item) => {
+      if (!item || typeof item !== 'object') return [];
+      const row = item as { product_name?: unknown; brand_name?: unknown; barcode?: unknown };
+      const product_name = typeof row.product_name === 'string' ? row.product_name : '';
+      const brand_name = typeof row.brand_name === 'string' ? row.brand_name : '';
+      const barcode = typeof row.barcode === 'string' ? row.barcode : '';
+      return product_name ? [{ product_name, brand_name, barcode }] : [];
+    })
+    : [];
+  const key = `${sample.barcode}|${sample.product_name}`;
+  const next = [sample, ...prior.filter((item) => `${item.barcode}|${item.product_name}` !== key)];
+  return next.slice(0, 5);
+}
+
+async function logInstantGrade(
+  admin: NonNullable<ReturnType<typeof adminClient>>,
+  input: { barcode: string; brand: string; productName: string; verdict: string | null; unknown: string[] },
+) {
+  const barcode = input.barcode.replace(/\s+/g, '').trim();
+  const digits = barcode.replace(/\D/g, '');
+  const productName = input.productName.trim() || 'Unknown product';
+  const brand = input.brand.trim();
+  const dedupe = digits.length >= 8 ? `upc:${digits}` : `name:${squash(brand)}|${squash(productName)}`;
+  const lastVerdict = input.verdict && VERDICTS.has(input.verdict) ? input.verdict : 'ungraded';
+  const now = new Date().toISOString();
+  const existing = await admin.from('instant_grade_tally').select('id, scan_count').eq('dedupe_key', dedupe).maybeSingle();
+  if (!existing.error) {
+    if (existing.data) {
+      await admin.from('instant_grade_tally').update({
+        scan_count: existing.data.scan_count + 1,
+        last_seen_at: now,
+        last_verdict: lastVerdict,
+        product_name: productName,
+        brand_name: brand || null,
+        barcode: barcode || null,
+      }).eq('id', existing.data.id);
+    } else {
+      await admin.from('instant_grade_tally').insert({
+        dedupe_key: dedupe,
+        barcode: barcode || null,
+        product_name: productName,
+        brand_name: brand || null,
+        last_verdict: lastVerdict,
+        scan_count: 1,
+      });
+    }
+  }
+  const sample = { product_name: productName, brand_name: brand, barcode };
+  const seen = new Set<string>();
+  for (const raw of input.unknown) {
+    const normalized = squash(raw);
+    if (!normalized || seen.has(normalized)) continue;
+    seen.add(normalized);
+    if (seen.size > 30) break;
+    const row = await admin.from('unlocked_token_queue').select('id, hit_count, sample_products').eq('normalized_token', normalized).maybeSingle();
+    if (row.error) continue;
+    const samples = mergeSamples(row.data?.sample_products, sample);
+    if (row.data) {
+      await admin.from('unlocked_token_queue').update({
+        hit_count: row.data.hit_count + 1,
+        raw_token: raw.trim(),
+        last_seen_at: now,
+        sample_products: samples,
+      }).eq('id', row.data.id);
+    } else {
+      await admin.from('unlocked_token_queue').insert({
+        normalized_token: normalized,
+        raw_token: raw.trim(),
+        hit_count: 1,
+        sample_products: samples,
+      });
+    }
+  }
+}
+
 export async function POST(request: Request) {
   const userId = await signedInUserId(request);
   if (!userId) {
@@ -55,11 +139,19 @@ export async function POST(request: Request) {
   const verdictRaw = String(form.get('verdict') ?? '').trim();
   const verdict = VERDICTS.has(verdictRaw) ? verdictRaw : null;
   const inactiveLines = linesOf(form.get('inactiveLines'));
+  const brand = String(form.get('brand') ?? '').trim();
+  const productName = String(form.get('productName') ?? '').trim();
+  const unknown = linesOf(form.get('unknownTokens'));
   const front = form.get('front');
   const ingredients = form.get('ingredients');
   const facts = form.get('facts');
   if (!upc || !(front instanceof File) || !(ingredients instanceof File)) {
     return Response.json({ ok: false, error: 'The front and ingredients photos are required.' }, { status: 400 });
+  }
+  try {
+    await logInstantGrade(admin, { barcode: upc, brand, productName, verdict, unknown });
+  } catch (err) {
+    console.error('instant grade queue log failed', err instanceof Error ? err.message : 'unknown');
   }
 
   const id = crypto.randomUUID();

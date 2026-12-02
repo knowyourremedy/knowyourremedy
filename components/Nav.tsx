@@ -60,6 +60,7 @@ export default function Nav() {
         {[
           { label: 'Clean Picks', href: '/clean-picks' },
           { label: 'Oil Library', href: '/oils' },
+          { label: '? Help', href: '/help' },
         ].map((link) => (
           <a key={link.href} href={link.href} style={{
             color: '#4a6741',
@@ -154,6 +155,7 @@ export default function Nav() {
           {[
             { label: 'Clean Picks', href: '/clean-picks' },
             { label: 'Oil Library', href: '/oils' },
+            { label: '? Help', href: '/help' },
           ].map((link) => (
             <a key={link.href} href={link.href} style={{
               color: '#2d4a3e',
