@@ -462,12 +462,23 @@ function ShelfBay({
   );
 }
 
-function EmptyBay() {
+function EmptyBay({ children, openHeight = 92 }: { children?: ReactNode; openHeight?: number }) {
   return (
     <section style={{ position: 'relative' }}>
       <BrassHinge side="left" />
       <BrassHinge side="right" />
-      <div style={{ height: 92 }} />
+      <div style={{
+        height: openHeight,
+        position: 'relative',
+        zIndex: 8,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: children ? '0.7rem 0.85rem' : 0,
+        boxSizing: 'border-box',
+      }}>
+        {children}
+      </div>
       <ShelfLip />
     </section>
   );
@@ -652,49 +663,44 @@ export default function CabinetScreen({
       ) : null}
       <OakFrame>
           {shelves.length === 0 ? (
-            <div style={{ position: 'relative', minHeight: 460 }}>
-              <div style={{ padding: '1.4rem 0.85rem 0.35rem' }}>
-                <EmptyBay />
-                <EmptyBay />
-                <EmptyBay />
-              </div>
-              <div style={{
-                position: 'absolute',
-                left: '50%',
-                top: '46%',
-                transform: 'translate(-50%, -50%)',
-                width: 'min(18.5rem, 86%)',
-                boxSizing: 'border-box',
-                background: 'rgba(250, 247, 242, 0.94)',
-                border: '1px solid rgba(90, 60, 30, 0.16)',
-                boxShadow: '0 10px 24px rgba(62, 38, 16, 0.16)',
-                borderRadius: 16,
-                padding: '1.15rem 1.15rem',
-                textAlign: 'center',
-                color: '#1c1917',
-                fontSize: '0.98rem',
-                fontWeight: 600,
-                lineHeight: 1.5,
-              }}>
-                Tap{' '}
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  aria-label="star"
-                  role="img"
-                  style={{ display: 'inline-block', verticalAlign: '-0.2em' }}
-                >
-                  <path
-                    d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
-                    fill="#1b4332"
-                    stroke="#1b4332"
-                    strokeWidth="1.4"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                {' '}on any product to save it to your cabinet.
-              </div>
+            <div style={{ padding: '0.85rem 0.7rem 0.35rem' }}>
+              <EmptyBay />
+              <EmptyBay openHeight={156}>
+                <div style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  background: 'rgba(250, 247, 242, 0.96)',
+                  border: '1px solid rgba(90, 60, 30, 0.16)',
+                  boxShadow: '0 10px 24px rgba(62, 38, 16, 0.16)',
+                  borderRadius: 16,
+                  padding: '0.95rem 1rem',
+                  textAlign: 'center',
+                  color: '#1c1917',
+                  fontSize: '0.98rem',
+                  fontWeight: 600,
+                  lineHeight: 1.45,
+                }}>
+                  Tap{' '}
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    aria-label="star"
+                    role="img"
+                    style={{ display: 'inline-block', verticalAlign: '-0.2em' }}
+                  >
+                    <path
+                      d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
+                      fill="#1b4332"
+                      stroke="#1b4332"
+                      strokeWidth="1.4"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  {' '}on any remedy to save it to your cabinet.
+                </div>
+              </EmptyBay>
+              <EmptyBay />
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column' }}>
