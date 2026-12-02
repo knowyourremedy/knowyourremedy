@@ -1,3 +1,4 @@
+import { AppShell } from '@/components/app/AppChrome'
 import LegalPageLayout from '@/components/LegalPageLayout'
 
 export const metadata = {
@@ -7,6 +8,7 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
+    <AppShell>
     <LegalPageLayout title="Privacy Policy" lastUpdated="December 1, 2026">
 
       <p>
@@ -105,5 +107,6 @@ export default function PrivacyPage() {
       </p>
 
     </LegalPageLayout>
+    </AppShell>
   )
 }

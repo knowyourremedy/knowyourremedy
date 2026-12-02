@@ -37,6 +37,7 @@ import ScanCamera from './ScanCamera';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import ScannerStage from './ScannerStage';
 import SearchScreen, { EMPTY_SEARCH_STATE, type SearchViewState } from './SearchScreen';
+import { AppTabBar } from '@/components/app/AppChrome';
 import { ScanMissScreen } from './ScanMissScreen';
 import PhotoSubmitScreen from './PhotoSubmitScreen';
 import InstantGradeFlow from './InstantGradeFlow';
@@ -50,6 +51,7 @@ type ChromeTab = 'home' | 'history' | 'search' | 'cabinet';
 type Props = {
   initialBarcode?: string;
   initialMaster?: boolean;
+  initialTab?: ChromeTab;
 };
 
 function recordsForIds(
@@ -65,46 +67,6 @@ function recordsForIds(
     records.push(record);
   }
   return records;
-}
-
-function TabIcon({ tab }: { tab: ChromeTab }) {
-  const stroke = 'currentColor';
-  if (tab === 'home') {
-    return (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M8 5H6.2A1.2 1.2 0 0 0 5 6.2V8" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M16 5h1.8A1.2 1.2 0 0 1 19 6.2V8" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M19 16v1.8a1.2 1.2 0 0 1-1.2 1.2H16" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M8 19H6.2A1.2 1.2 0 0 1 5 17.8V16" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M5.5 12h13" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (tab === 'history') {
-    return (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="7.2" stroke={stroke} strokeWidth="1.6" />
-        <path d="M12 8.2V12l2.6 1.8" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  if (tab === 'search') {
-    return (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="11" cy="11" r="6.2" stroke={stroke} strokeWidth="1.6" />
-        <path d="M15.8 15.8L20 20" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="4.2" y="4.8" width="15.6" height="15.2" rx="1.4" stroke={stroke} strokeWidth="1.6" />
-      <path d="M12 4.8v15.2" stroke={stroke} strokeWidth="1.6" />
-      <path d="M4.2 8.6h15.6" stroke={stroke} strokeWidth="1.6" />
-      <circle cx="9.8" cy="14.2" r="0.75" fill={stroke} />
-      <circle cx="14.2" cy="14.2" r="0.75" fill={stroke} />
-    </svg>
-  );
 }
 
 function stripPreviewId() {
@@ -141,10 +103,11 @@ async function readMasterFlag(): Promise<boolean> {
 export default function ScanPreviewApp({
   initialBarcode,
   initialMaster = false,
+  initialTab = 'home',
 }: Props) {
   const catalog = useSearchIndex();
   const [selectedId, setSelectedId] = useState('');
-  const [tab, setTab] = useState<ChromeTab>('home');
+  const [tab, setTab] = useState<ChromeTab>(initialTab);
   const [productOpen, setProductOpen] = useState(Boolean(initialBarcode));
   const [toast, setToast] = useState<string | null>(null);
   const [searchState, setSearchState] = useState<SearchViewState>(EMPTY_SEARCH_STATE);
@@ -684,82 +647,9 @@ export default function ScanPreviewApp({
             </div>
           )}
 
-          {!cameraOpen ? <nav
-            aria-label="Preview app"
-            style={{
-              display: 'flex',
-              borderTop: '1px solid #e8e0d0',
-              background: '#fff',
-              flexShrink: 0,
-              position: 'relative',
-              zIndex: 2,
-              paddingBottom: 'env(safe-area-inset-bottom)',
-            }}
-          >
-            {([
-              ['home', 'Scan'],
-              ['history', 'History'],
-              ['search', 'Search'],
-              ['cabinet', 'Cabinet'],
-            ] as const).map(([key, label]) => {
-              const active = tab === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => goTab(key)}
-                  aria-current={active ? 'page' : undefined}
-                  style={{
-                    flex: 1,
-                    background: 'none',
-                    border: 'none',
-                    padding: '0.65rem 0.2rem 0.75rem',
-                    minHeight: 56,
-                    cursor: 'pointer',
-                    color: active ? BRAND_GREEN : '#8a938e',
-                    fontFamily: 'inherit',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    gap: 3,
-                  }}
-                >
-                  <TabIcon tab={key} />
-                  <span style={{
-                    fontSize: '0.68rem',
-                    fontWeight: active ? 700 : 500,
-                    letterSpacing: '0.01em',
-                  }}>
-                    {label}
-                  </span>
-                </button>
-              );
-            })}
-            {isMasterUser ? (
-              <a
-                href="/master"
-                style={{
-                  flex: 1,
-                  background: 'none',
-                  padding: '0.65rem 0.2rem 0.75rem',
-                  minHeight: 56,
-                  color: '#8a938e',
-                  fontFamily: 'inherit',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: 3,
-                  textDecoration: 'none',
-                }}
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="7.2" stroke="currentColor" strokeWidth="1.6" />
-                  <path d="M12 8.5v3.8l2.2 1.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
-                <span style={{ fontSize: '0.68rem', fontWeight: 500 }}>Master</span>
-              </a>
-            ) : null}
-          </nav> : null}
+          {!cameraOpen ? (
+            <AppTabBar active={tab} isMaster={isMasterUser} onSelect={goTab} />
+          ) : null}
         </div>
       </div>
     </main>

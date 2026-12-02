@@ -1,3 +1,4 @@
+import { AppShell } from '@/components/app/AppChrome';
 import HelpCenter from '@/components/help/HelpCenter';
 
 export const metadata = {
@@ -6,5 +7,5 @@ export const metadata = {
 };
 
 export default function HelpPage() {
-  return <HelpCenter />;
+  return <AppShell><HelpCenter /></AppShell>;
 }
