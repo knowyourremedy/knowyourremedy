@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
+import { stripInviteParam } from '@/lib/account/inviteUrl'
 import { clearLocalAccountData } from '@/lib/scan-preview/previewClient'
 import { supabase } from '@/lib/supabase'
 
@@ -87,27 +88,29 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
           })
         }
         const invite = new URLSearchParams(window.location.search).get('invite')?.trim()
-        if (invite && current?.plan_status !== 'founding_free') {
-          const check = await fetch(`/api/invites/validate?token=${encodeURIComponent(invite)}`)
-          const status = await check.json() as { status?: string }
-          if (status.status === 'valid') {
-            const redeemed = await fetch('/api/invites/redeem', {
-              method: 'POST',
-              headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
-              body: JSON.stringify({ token: invite, termsAcceptedAt: typeof accepted === 'string' ? accepted : undefined }),
-            })
-            if (redeemed.ok) {
-              const refreshed = await supabase.from('profiles').select('*').eq('id', userId).single()
-              if (refreshed.data) setProfile(refreshed.data)
-            } else if (redeemed.status === 409) {
-              setInviteNote('That invite has already been used or was revoked.')
-            }
-          } else if (status.status === 'used') {
-            setInviteNote('That invite has already been used.')
-          } else if (status.status === 'revoked') {
+        if (invite && current?.plan_status === 'founding_free') {
+          stripInviteParam()
+        } else if (invite) {
+          const redeemed = await fetch('/api/invites/redeem', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: invite, termsAcceptedAt: typeof accepted === 'string' ? accepted : undefined }),
+          })
+          const result = await redeemed.json().catch(() => ({})) as { status?: string; error?: string }
+          if (redeemed.ok) {
+            const refreshed = await supabase.from('profiles').select('*').eq('id', userId).single()
+            if (refreshed.data) setProfile(refreshed.data as Profile)
+            stripInviteParam()
+          } else if (result.status === 'revoked') {
             setInviteNote('That invite was revoked.')
-          } else if (status.status === 'missing') {
+          } else if (result.status === 'missing') {
             setInviteNote('That invite was not found.')
+          } else if (result.status === 'used' || redeemed.status === 409) {
+            setInviteNote(result.status === 'rejected'
+              ? 'That invite has already been used or was revoked.'
+              : 'That invite has already been used.')
+          } else if (result.error) {
+            setInviteNote(result.error)
           }
         }
       }
