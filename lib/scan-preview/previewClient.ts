@@ -2907,6 +2907,22 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b403-vitamin-c-1000-mg-5052': brandMark('sundown-mark.png'),
   // Co Q-10 200 mg, 40 softgels. No matching front.
   'sundown-b403-co-q-10-200-mg': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 1:45 AM PT batch 1.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official badge from the current US bottle. Per-id only so other
+  // Sundown rows stay letters. Not a text tile. Not a letter.
+  // Lecithin Granules is 14 oz. No bottle photo, only flat label scans.
+  'sundown-b403-lecithin-granules': brandMark('sundown-mark.png'),
+  // Melatonin 10 mg, 90 capsules. No UPC and no separate front.
+  // Do not reuse the other 90-capsule Melatonin 10 mg bottle.
+  'sundown-b403-melatonin-10-mg-212077': brandMark('sundown-mark.png'),
+  // Mindful Wellness, 90 capsules. Retrieved listings had no image.
+  'sundown-b403-mindful-wellness': brandMark('sundown-mark.png'),
+  // Natural Shark Cartilage, 50 capsules. No pack photo retrieved.
+  'sundown-b403-natural-shark-cartilage': brandMark('sundown-mark.png'),
+  // New Life Hair With Copper, 50 tablets. The retrieved New Life Hair
+  // face is the silica formula, not copper.
+  'sundown-b403-new-life-hair-with-copper': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20078,6 +20094,38 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b403-biotin-1000-mcg': catalogShot('sundown-b403-biotin-1000-mcg.jpg'),
   // Calcium 600 mg plus D3. The bottle prints 120 coated tablets.
   'sundown-b403-calcium-600-mg-plus-vitamin-d3': catalogShot('sundown-b403-calcium-600-mg-plus-vitamin-d3.jpg'),
+  // Vitamins night run 2026-12-02 1:45 AM PT batch 1.
+  // Exact fronts. Sibling counts do not share a file.
+  // L-Lysine 500 mg. The bottle prints 100 tablets.
+  'sundown-b403-l-lysine-500-mg': catalogShot('sundown-b403-l-lysine-500-mg.jpg'),
+  // Lutein 6 mg. The bottle prints 30 softgels. Not the 60-count row.
+  'sundown-b403-lutein-6-mg': catalogShot('sundown-b403-lutein-6-mg.jpg'),
+  // Lutein 6 mg. The bottle prints 60 softgels. Not the 30-count row.
+  'sundown-b403-lutein-6-mg-3156': catalogShot('sundown-b403-lutein-6-mg-3156.jpg'),
+  // Mega Chromium Picolinate 800 mcg. The bottle prints 60 tablets.
+  'sundown-b403-mega-chromium-picolinate-800-mcg': catalogShot('sundown-b403-mega-chromium-picolinate-800-mcg.jpg'),
+  // Melatonin 3 mg. The bottle prints 60 tablets. Not the 120 or 240.
+  'sundown-b403-melatonin-3-mg': catalogShot('sundown-b403-melatonin-3-mg.jpg'),
+  // Melatonin 3 mg. The bottle prints 120 tablets. Not the 60 or 240.
+  'sundown-b403-melatonin-3-mg-6785': catalogShot('sundown-b403-melatonin-3-mg-6785.jpg'),
+  // Melatonin 3 mg. The bottle prints 240 tablets (120 more free). Not the 60 or 120.
+  'sundown-b403-melatonin-3-mg-6808': catalogShot('sundown-b403-melatonin-3-mg-6808.jpg'),
+  // Melatonin 300 mcg. The bottle prints 120 tablets.
+  'sundown-b403-melatonin-300-mcg': catalogShot('sundown-b403-melatonin-300-mcg.jpg'),
+  // MSM 500 mg. The bottle prints 120 capsules.
+  'sundown-b403-msm-500-mg': catalogShot('sundown-b403-msm-500-mg.jpg'),
+  // Multi-Source Potassium. The bottle prints 90 tablets.
+  'sundown-b403-multi-source-potassium': catalogShot('sundown-b403-multi-source-potassium.jpg'),
+  // Niacin 500 mg time released. The bottle prints 60 caplets. Not the 200-count row.
+  'sundown-b403-niacin-500-mg-time-released': catalogShot('sundown-b403-niacin-500-mg-time-released.jpg'),
+  // Niacin inositol hexanicotinate 500 mg. The bottle prints 50 capsules.
+  'sundown-b403-niacin-inositol-hexanicotinate-500-mg': catalogShot('sundown-b403-niacin-inositol-hexanicotinate-500-mg.jpg'),
+  // Perfect Iron. The bottle prints 200 tablets.
+  'sundown-b403-perfect-iron': catalogShot('sundown-b403-perfect-iron.jpg'),
+  // Potassium 99 mg. The front prints potassium gluconate 595 mg and 100 caplets. Same UPC.
+  'sundown-b403-potassium-99-mg': catalogShot('sundown-b403-potassium-99-mg.jpg'),
+  // Probiotic Acidophilus Xtra. The bottle prints 60 caplets. Not the 120-count row.
+  'sundown-b403-probiotic-acidophilus-xtra': catalogShot('sundown-b403-probiotic-acidophilus-xtra.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
