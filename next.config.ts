@@ -15,33 +15,58 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/remedies',
-        destination: '/clean-picks',
-        permanent: true,
+        destination: '/',
+        permanent: false,
       },
       {
         source: '/remedies/:slug',
-        destination: '/clean-picks',
-        permanent: true,
+        destination: '/',
+        permanent: false,
       },
       {
         source: '/conditions',
-        destination: '/clean-picks',
-        permanent: true,
+        destination: '/',
+        permanent: false,
       },
       {
         source: '/conditions/:slug',
-        destination: '/clean-picks',
-        permanent: true,
+        destination: '/',
+        permanent: false,
       },
       {
         source: '/brands',
-        destination: '/clean-picks',
-        permanent: true,
+        destination: '/',
+        permanent: false,
       },
       {
         source: '/brands/:slug',
-        destination: '/clean-picks/:slug',
-        permanent: true,
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/about',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/clean-picks',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/clean-picks/:path*',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/oils',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/oils/:path*',
+        destination: '/',
+        permanent: false,
       },
       {
         source: '/app',

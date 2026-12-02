@@ -22900,11 +22900,25 @@ export function rememberPreviewViewedId(id: string): ViewedEntry[] {
     { id, at: new Date().toISOString() },
     ...loadPreviewViewed().filter((entry) => entry.id !== id),
   ].slice(0, PREVIEW_VIEWED_CAP);
-  if (typeof window !== 'undefined') {
-    window.localStorage.setItem(PREVIEW_VIEWED_KEY, JSON.stringify(storedViewed(next)));
-  }
-  emitViewedChange();
+  writePreviewViewed(next);
   return next;
+}
+
+function writePreviewViewed(entries: ViewedEntry[]) {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(PREVIEW_VIEWED_KEY, JSON.stringify(storedViewed(entries)));
+  emitViewedChange();
+}
+
+export function removePreviewViewedIds(ids: readonly string[]): ViewedEntry[] {
+  const drop = new Set(ids);
+  const next = loadPreviewViewed().filter((entry) => !drop.has(entry.id));
+  writePreviewViewed(next);
+  return next;
+}
+
+export function clearPreviewViewed(): void {
+  writePreviewViewed([]);
 }
 
 /** Instant-grade results. Separate from Previously viewed. Not a catalog id. */
@@ -23053,6 +23067,23 @@ export function rememberPreviouslyScanned(item: PreviouslyScannedItem): Previous
   return next;
 }
 
+function writePreviouslyScanned(items: PreviouslyScannedItem[]) {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(PREVIOUSLY_SCANNED_KEY, JSON.stringify(items));
+  emitScannedChange();
+}
+
+export function removePreviouslyScannedIds(ids: readonly string[]): PreviouslyScannedItem[] {
+  const drop = new Set(ids);
+  const next = loadPreviouslyScanned().filter((item) => !drop.has(item.id));
+  writePreviouslyScanned(next);
+  return next;
+}
+
+export function clearPreviouslyScanned(): void {
+  writePreviouslyScanned([]);
+}
+
 /** Cabinet stars for Previously scanned items. Not catalog ids. */
 export const SAVED_SCANS_KEY = 'kyr-previously-scanned-cabinet';
 
@@ -23182,6 +23213,21 @@ export function replaceAccountMirror(state: {
   window.localStorage.setItem(PREVIOUSLY_SCANNED_KEY, JSON.stringify(state.scanned));
   window.localStorage.setItem(SAVED_SCANS_KEY, JSON.stringify(state.savedScanIds));
   window.localStorage.setItem(STARRED_SCANS_KEY, JSON.stringify(state.starred));
+  emitCabinetChange();
+  emitViewedChange();
+  emitScannedChange();
+  emitSavedScanChange();
+  emitStarredChange();
+}
+
+/** Drops this browser's cabinet and history after the account itself is deleted. */
+export function clearLocalAccountData(): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.removeItem(PREVIEW_CABINET_KEY);
+  window.localStorage.removeItem(PREVIEW_VIEWED_KEY);
+  window.localStorage.removeItem(PREVIOUSLY_SCANNED_KEY);
+  window.localStorage.removeItem(SAVED_SCANS_KEY);
+  window.localStorage.removeItem(STARRED_SCANS_KEY);
   emitCabinetChange();
   emitViewedChange();
   emitScannedChange();

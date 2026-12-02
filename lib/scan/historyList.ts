@@ -161,3 +161,61 @@ export function historyResult(row: HistoryRow): Verdict | 'cant' {
   if (row.kind === 'product') return row.record.verdict;
   return row.item.verdict ?? 'cant';
 }
+
+/** Local rows that collapsed into this visible History card. Cabinet stars stay. */
+export function historyRemovalTargets(
+  row: HistoryRow,
+  viewed: readonly ViewedEntry[],
+  scanned: readonly PreviouslyScannedItem[],
+  find: (id: string) => RatingRecord | undefined,
+  upgrades: ReadonlyMap<string, RatingRecord | null>,
+): { viewedIds: string[]; scanIds: string[] } {
+  type Source = { viewedId?: string; scanId?: string; keys: string[] };
+  const sources: Source[] = [];
+  for (const entry of viewed) {
+    const record = find(entry.id);
+    if (!record || isParkedBrowseRecord(record)) continue;
+    sources.push({
+      viewedId: entry.id,
+      keys: rowKeys({ kind: 'product', record, legacyIndex: 0 }),
+    });
+  }
+  for (const item of scanned) {
+    const upgraded = item.verdict === null ? upgrades.get(item.id) : undefined;
+    if (upgraded) {
+      sources.push({
+        scanId: item.id,
+        keys: rowKeys({ kind: 'product', record: upgraded, legacyIndex: -1, front: item.front }),
+      });
+      continue;
+    }
+    sources.push({ scanId: item.id, keys: rowKeys({ kind: 'scan', item }) });
+  }
+
+  const keys = new Set(rowKeys(row));
+  const chosen = new Set<number>();
+  let grew = true;
+  while (grew) {
+    grew = false;
+    sources.forEach((source, index) => {
+      if (chosen.has(index)) return;
+      if (!source.keys.some((key) => keys.has(key))) return;
+      chosen.add(index);
+      for (const key of source.keys) keys.add(key);
+      grew = true;
+    });
+  }
+
+  const viewedIds: string[] = [];
+  const scanIds: string[] = [];
+  sources.forEach((source, index) => {
+    if (!chosen.has(index)) return;
+    if (source.viewedId && !viewedIds.includes(source.viewedId)) viewedIds.push(source.viewedId);
+    if (source.scanId && !scanIds.includes(source.scanId)) scanIds.push(source.scanId);
+  });
+  return { viewedIds, scanIds };
+}
+
+export function remoteHistoryIds(viewedIds: readonly string[], scanIds: readonly string[]): string[] {
+  return [...viewedIds.map((id) => `viewed:${id}`), ...scanIds];
+}

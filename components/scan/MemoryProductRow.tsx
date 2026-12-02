@@ -6,6 +6,7 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { ProductImage, RatingRecord } from '@/lib/ratingRecord';
 import { previewOverlayImage } from '@/lib/scan-preview/previewClient';
+import HistoryRemoveButton from './HistoryRemoveButton';
 
 const BRAND_GREEN = '#2d4a3e';
 const HAIRLINE = '#ece7de';
@@ -71,6 +72,7 @@ export default function MemoryProductRow({
   onOpen,
   onUnsave,
   onToggleSaved,
+  onRemove,
   saved = false,
   lines,
   front,
@@ -79,6 +81,7 @@ export default function MemoryProductRow({
   onOpen: () => void;
   onUnsave?: () => void;
   onToggleSaved?: () => void;
+  onRemove?: () => void;
   saved?: boolean;
   lines?: { title: string; detail: string };
   front?: string;
@@ -164,7 +167,8 @@ export default function MemoryProductRow({
           {VERDICT_LABELS[record.verdict]}
         </span>
       </button>
-      {onToggleSaved && (
+      {onRemove ? <HistoryRemoveButton onRemove={onRemove} /> : null}
+      {onToggleSaved && !onRemove && (
         <button
           type="button"
           aria-label={saved ? 'Remove from Cabinet' : 'Save to Cabinet'}

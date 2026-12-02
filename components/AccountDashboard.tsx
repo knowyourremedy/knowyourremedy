@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
+import { clearLocalAccountData } from '@/lib/scan-preview/previewClient'
 import { supabase } from '@/lib/supabase'
 
 type Profile = {
@@ -53,6 +54,10 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
   const [passwordSaving, setPasswordSaving] = useState(false)
   const [passwordError, setPasswordError] = useState('')
   const [passwordSaved, setPasswordSaved] = useState('')
+  const [deleteOpen, setDeleteOpen] = useState(false)
+  const [deleteText, setDeleteText] = useState('')
+  const [deleteError, setDeleteError] = useState('')
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     const loadData = async () => {
@@ -114,6 +119,31 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
   }, [userId])
 
   const handleLogOut = async () => {
+    await supabase.auth.signOut()
+    window.location.href = '/'
+  }
+
+  const handleDeleteAccount = async () => {
+    if (deleteText.trim().toUpperCase() !== 'DELETE' || deleting) return
+    setDeleteError('')
+    setDeleting(true)
+    const { data } = await supabase.auth.getSession()
+    const token = data.session?.access_token
+    if (!token) {
+      setDeleting(false)
+      setDeleteError('Sign in again, then try deleting the account.')
+      return
+    }
+    const response = await fetch('/api/account/delete', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    if (!response.ok) {
+      setDeleting(false)
+      setDeleteError('Account could not be deleted. Nothing was removed.')
+      return
+    }
+    clearLocalAccountData()
     await supabase.auth.signOut()
     window.location.href = '/'
   }
@@ -391,10 +421,6 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
               ) : null}
             </div>
 
-            <button className="w-full px-4 py-3 text-left text-sm text-[#c0392b] hover:bg-[#fdecea] transition-colors">
-              Delete account
-            </button>
-
           </div>
 
           <button
@@ -403,6 +429,62 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
           >
             Log out
           </button>
+        </section>
+
+        <section className="mt-12 pt-8 border-t border-[#e5e3dc]">
+          <h2 className="text-xl font-serif text-[#1a1a1a] mb-2">Delete account</h2>
+          <p className="text-sm text-[#5c574e] leading-relaxed mb-4 max-w-xl">
+            This permanently deletes your account, profile, saved Cabinet, and scan history. It cannot be undone.
+          </p>
+          {deleteOpen ? (
+            <form
+              className="max-w-md bg-[#faf7f2] border border-[#e5e3dc] rounded-lg p-4"
+              onSubmit={(event) => {
+                event.preventDefault()
+                void handleDeleteAccount()
+              }}
+            >
+              <label className="block text-xs font-semibold text-[#3a3a3a] mb-1.5" htmlFor="delete-confirm">
+                Type DELETE to confirm
+              </label>
+              <input
+                id="delete-confirm"
+                value={deleteText}
+                onChange={(event) => setDeleteText(event.target.value)}
+                autoComplete="off"
+                className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm mb-3 bg-white"
+              />
+              {deleteError ? <p className="text-xs text-[#a04545] mb-3">{deleteError}</p> : null}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeleteOpen(false)
+                    setDeleteText('')
+                    setDeleteError('')
+                  }}
+                  className="px-4 py-2.5 bg-white border border-[#d4d1c5] text-sm font-medium rounded-md"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={deleting || deleteText.trim().toUpperCase() !== 'DELETE'}
+                  className="px-4 py-2.5 bg-[#8a3b32] text-white text-sm font-semibold rounded-md disabled:bg-[#c0bdb1] disabled:cursor-not-allowed"
+                >
+                  {deleting ? 'Deleting...' : 'Delete account'}
+                </button>
+              </div>
+            </form>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setDeleteOpen(true)}
+              className="px-4 py-2.5 bg-white border border-[#e7cfc8] text-[#8a3b32] text-sm font-semibold rounded-md hover:bg-[#fdecea] transition-colors"
+            >
+              Delete account
+            </button>
+          )}
         </section>
 
         {/* Add Profile Modal */}
