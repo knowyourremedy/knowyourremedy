@@ -11,6 +11,7 @@ import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
 import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import { buildHistoryList, historyResult, type ResultFilter } from '@/lib/scan/historyList';
 import { toggleSavedScanId, type PreviouslyScannedItem, type ViewedEntry } from '@/lib/scan-preview/previewClient';
+import { searchRowLines } from '@/lib/scan-preview/searchDisplay';
 import { instantGradePhotoNote, instantGradeRecord } from '@/lib/scan/instantGradeRecord';
 import { InstantGradeResult, ungradedCardText } from './InstantGradeFlow';
 import MemoryProductRow from './MemoryProductRow';
@@ -33,6 +34,8 @@ export default function HistoryScreen({
   scanned,
   catalog,
   savedScanIds,
+  cabinetIds,
+  onToggleCabinet,
   onOpenProduct,
 }: {
   viewed: ViewedEntry[];
@@ -40,6 +43,8 @@ export default function HistoryScreen({
   scanned: PreviouslyScannedItem[];
   catalog: RatingRecord[];
   savedScanIds: string[];
+  cabinetIds: string[];
+  onToggleCabinet: (id: string) => void;
   onOpenProduct: (id: string) => void;
 }) {
   const [filter, setFilter] = useState<ResultFilter | null>(null);
@@ -136,19 +141,36 @@ export default function HistoryScreen({
     <div style={{
       background: CANVAS,
       minHeight: '100%',
-      padding: '1.05rem 0.55rem 5.5rem',
+      padding: '0.95rem 0.55rem 5.5rem',
       fontFamily: 'var(--font-inter), sans-serif',
     }}>
-      <div style={{
-        display: 'flex',
-        flexWrap: 'nowrap',
-        alignItems: 'center',
-        gap: 4,
-        width: '100%',
-        maxWidth: '100%',
-        minWidth: 0,
-        overflow: 'hidden',
+      <style>{'.kyr-history-filters::-webkit-scrollbar { display: none; }'}</style>
+      <h1 style={{
+        margin: 0,
+        color: '#1a2e27',
+        fontFamily: 'var(--font-playfair), Georgia, serif',
+        fontSize: '1.45rem',
+        fontWeight: 650,
+        letterSpacing: '-0.03em',
+        lineHeight: 1.1,
       }}>
+        History
+      </h1>
+      <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />
+      <div
+        className="kyr-history-filters"
+        style={{
+          display: 'flex',
+          flexWrap: 'nowrap',
+          alignItems: 'center',
+          gap: 6,
+          width: '100%',
+          maxWidth: '100%',
+          minWidth: 0,
+          overflowX: 'auto',
+          scrollbarWidth: 'none',
+        }}
+      >
         <span style={{
           display: 'inline-flex',
           alignItems: 'center',
@@ -194,11 +216,33 @@ export default function HistoryScreen({
         })}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: '0.9rem' }}>
+        {rows.length === 0 ? (
+          <div style={{
+            marginTop: '1.4rem',
+            background: 'rgba(250, 247, 242, 0.94)',
+            border: '1px solid rgba(90, 60, 30, 0.16)',
+            boxShadow: '0 10px 24px rgba(62, 38, 16, 0.12)',
+            borderRadius: 16,
+            padding: '1.2rem 1.15rem',
+            textAlign: 'center',
+            color: '#1c1917',
+            fontSize: '0.98rem',
+            fontWeight: 600,
+            lineHeight: 1.5,
+          }}>
+            Your scanned remedies will show up here — tap Scan to check your first bottle.
+          </div>
+        ) : visible.length === 0 ? (
+          <p style={{ margin: '1rem 0 0', color: '#6b756f', fontSize: '0.92rem' }}>Nothing in this filter.</p>
+        ) : null}
         {visible.map((row) => row.kind === 'product' ? (
           <MemoryProductRow
             key={`product-${row.record.id}`}
             record={row.record}
             front={row.front}
+            lines={searchRowLines(row.record)}
+            saved={cabinetIds.includes(row.record.id)}
+            onToggleSaved={() => onToggleCabinet(row.record.id)}
             onOpen={() => onOpenProduct(row.record.id)}
           />
         ) : (

@@ -27,8 +27,9 @@ export default function ScannerStage({
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
+      justifyContent: mode === 'rest' ? 'center' : 'flex-start',
       background: CANVAS,
-      padding: '0.85rem 0.4rem 0.55rem',
+      padding: mode === 'rest' ? '0.35rem 0.4rem' : '0.85rem 0.4rem 0.55rem',
       boxSizing: 'border-box',
     }}>
       <div
@@ -127,20 +128,22 @@ export default function ScannerStage({
               textAlign: 'center',
               pointerEvents: 'none',
             }}>
-              {'"Hover over the barcode."'}
+              Hover over the barcode.
             </p>
             <button
               type="button"
               onClick={onClose}
               style={{
-                background: 'none',
-                border: 'none',
+                background: '#fff',
+                border: `1px solid ${GREEN}`,
+                borderRadius: 999,
                 color: GREEN,
                 fontWeight: 700,
                 fontSize: '1.05rem',
                 fontFamily: 'inherit',
                 cursor: 'pointer',
-                padding: 0,
+                minHeight: 40,
+                padding: '0.4rem 1.15rem',
               }}
             >
               Close

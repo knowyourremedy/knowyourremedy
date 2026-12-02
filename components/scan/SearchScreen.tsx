@@ -23,8 +23,7 @@ import {
   orderBySearchRelevance,
   formBucket,
   formChipLabel,
-  formMetaLabel,
-  searchCardTitle,
+  searchRowLines,
   type FormBucket,
 } from '@/lib/scan-preview/searchDisplay';
 import { SavedScanChip, SearchEmptyMiss } from './ScanMissScreen';
@@ -200,7 +199,7 @@ export default function SearchScreen({
         tile.packs.some((record) => matchesSearchCategory(record, selectedCategory)),
       );
     }
-    if (categoryOn && selectedVerdicts.length > 0) {
+    if (selectedVerdicts.length > 0) {
       rows = rows.filter((tile) =>
         tile.packs.some((record) => selectedVerdicts.includes(record.verdict)),
       );
@@ -328,6 +327,7 @@ export default function SearchScreen({
       : tile.record;
     const color = VERDICT_COLORS[record.verdict];
     const saved = cabinetIds.includes(record.id);
+    const lines = searchRowLines(record);
     return (
       <div
         key={tile.record.id}
@@ -378,9 +378,9 @@ export default function SearchScreen({
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
             }}>
-              {record.brand.trim() || searchCardTitle(record)}
+              {lines.title}
             </div>
-            {record.brand.trim() ? (
+            {lines.detail ? (
               <div style={{
                 fontSize: '0.76rem',
                 fontWeight: 400,
@@ -393,19 +393,7 @@ export default function SearchScreen({
                 wordBreak: 'normal',
                 overflowWrap: 'normal',
               }}>
-                {[searchCardTitle(record), formMetaLabel(record.form)].filter(Boolean).join(' · ')}
-              </div>
-            ) : formMetaLabel(record.form) ? (
-              <div style={{
-                fontSize: '0.76rem',
-                fontWeight: 400,
-                color: '#5c6660',
-                lineHeight: 1.3,
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap',
-              }}>
-                {formMetaLabel(record.form)}
+                {lines.detail}
               </div>
             ) : null}
           </div>
@@ -485,6 +473,18 @@ export default function SearchScreen({
       overflowX: 'hidden',
     }}>
       <style>{CHIP_SCROLL}</style>
+      <h1 style={{
+        margin: 0,
+        color: '#1a2e27',
+        fontFamily: 'var(--font-playfair), Georgia, serif',
+        fontSize: '1.45rem',
+        fontWeight: 650,
+        letterSpacing: '-0.03em',
+        lineHeight: 1.1,
+      }}>
+        Search
+      </h1>
+      <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />
       <input
         type="search"
         value={query}
@@ -525,12 +525,13 @@ export default function SearchScreen({
             marginTop: '0.75rem',
           }}
         >
-          {categories.map((name) => (
+          {categories.map((name, index) => (
             <button
               key={name}
               type="button"
               onClick={() => toggleCategory(name)}
               style={{
+                gridColumn: index === categories.length - 1 && categories.length % 2 === 1 ? '1 / -1' : undefined,
                 background: '#fff',
                 color: '#1a2e27',
                 border: '1px solid #ece7de',
@@ -597,7 +598,7 @@ export default function SearchScreen({
             </div>
           )}
 
-          {(categoryOn || formChoices.length > 0) && (
+          {(categoryOn || normalized.length > 0 || formChoices.length > 0) && (
             <div
               aria-label="Grade"
               style={{
@@ -628,7 +629,7 @@ export default function SearchScreen({
                 </svg>
                 Filter:
               </span>
-              {categoryOn && VERDICT_FILTERS.map((verdict) => {
+              {VERDICT_FILTERS.map((verdict) => {
                 const active = selectedVerdicts.includes(verdict);
                 const color = VERDICT_COLORS[verdict];
                 return (
@@ -654,7 +655,7 @@ export default function SearchScreen({
                   </button>
                 );
               })}
-              {categoryOn && formChoices.length > 0 ? (
+              {formChoices.length > 0 ? (
                 <span aria-hidden="true" style={{ width: 1, height: 16, background: '#ddd6ca', margin: '0 2px', flexShrink: 0 }} />
               ) : null}
               {formChoices.length > 0 && (

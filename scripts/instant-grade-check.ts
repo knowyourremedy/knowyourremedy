@@ -5,7 +5,7 @@ import { instantGradeTitle } from '../lib/scan/labelTitle';
 import { laplacianVariance } from '../lib/scan/sharpestFrame';
 import { retargetStarredScanIds, withoutSameScan } from '../lib/scan/historyDedupe';
 import { buildHistoryList } from '../lib/scan/historyList';
-import { compareSearchCards, compareSearchResults, formBucket, groupSearchByBrand, orderBySearchRelevance, searchCardTitle } from '../lib/scan-preview/searchDisplay';
+import { compareSearchCards, compareSearchResults, formBucket, groupSearchByBrand, orderBySearchRelevance, searchCardTitle, searchRowLines } from '../lib/scan-preview/searchDisplay';
 import { activesStartOpen, cleanPassSummary, defaultOpenInactiveGroups, postScanInactiveBuckets } from '../lib/scan/productResult';
 import {
   INSTANT_GRADE_LEGACY_NOTE,
@@ -296,6 +296,12 @@ const cleaned = searchCardTitle({
 });
 if (cleaned !== 'Extra Strength Acetaminophen') throw new Error(`search title ${cleaned}`);
 if (searchCardTitle({ productName: 'Major', brand: 'Major' }) !== 'Major') throw new Error('search title fallback');
+const capletRow = searchRowLines({ brand: 'A+Health', productName: 'A+Health Allergy Relief Caplets', form: 'caplet' });
+if (/caplets\s·\s*caplets/i.test(`${capletRow.title} · ${capletRow.detail}`)) throw new Error(`caplet row ${capletRow.title} / ${capletRow.detail}`);
+const chewRow = searchRowLines({ brand: 'Pepto', productName: 'Pepto Chewable Tablets', form: 'gummy' });
+if (/gummies/i.test(chewRow.detail)) throw new Error(`chew row ${chewRow.detail}`);
+const liquidRow = searchRowLines({ brand: 'Vicks', productName: 'Vicks NyQuil Liquid', form: 'liquid' });
+if (/liquid\s·\s*liquid/i.test(`${liquidRow.title} · ${liquidRow.detail}`)) throw new Error(`liquid row ${liquidRow.title} / ${liquidRow.detail}`);
 const allergySoftgels = searchCardTitle({
   brand: 'A+Health',
   productName: 'A+Health Allergy Relief Cetirizine HCl 10 mg Dye-Free, 65 Softgels',
