@@ -13,6 +13,10 @@ const FAQS: { q: string; a: string }[] = [
     a: 'The grade looks at excipients such as dyes, preservatives, sweeteners, and other additives. It does not test whether the active ingredient works, and it is not a purity or potency lab test.',
   },
   {
+    q: 'Why are Vitamins and Herbs separate categories?',
+    a: 'In stores they usually sit in the same supplement aisle, so it\u2019s easy to think of them as one group. Vitamins (and minerals) are essential nutrients your body needs every day, like Vitamin D, B12, magnesium, zinc, and multivitamins. Herbs are plant-based remedies used for targeted support, like elderberry, turmeric, ashwagandha, or echinacea. We separate them so it\u2019s easier to browse without sifting through thousands of products\u2014and if you\u2019re not sure which one a product falls under, Search checks every category at once.',
+  },
+  {
     q: 'Where do the reference sources come from?',
     a: 'Panels are read from FDA DailyMed, the NIH Dietary Supplement Label Database, and manufacturer or retailer labels. Ingredient tiers use published sources named in our methodology, including FDA context, EFSA, IARC, the National Toxicology Program, and California Proposition 65. A grade is our consistent reading of those sources, not a regulator’s decision.',
   },
