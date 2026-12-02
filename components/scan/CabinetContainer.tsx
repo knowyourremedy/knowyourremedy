@@ -215,6 +215,7 @@ export default function CabinetContainer({
             objectFit: 'contain',
             display: 'block',
             pointerEvents: 'none',
+            filter: 'drop-shadow(2px 4px 5px rgba(32, 18, 6, 0.24)) sepia(0.06) saturate(1.02)',
           }}
         />
         <span style={{
@@ -452,7 +453,7 @@ export default function CabinetContainer({
         bottom: '0%',
         height: '16%',
         borderRadius: '50%',
-        background: 'radial-gradient(ellipse at center, rgba(36,22,10,0.28), rgba(36,22,10,0) 70%)',
+        background: 'radial-gradient(ellipse at center, rgba(28,16,6,0.42) 0%, rgba(28,16,6,0.14) 55%, transparent 75%)',
         filter: 'blur(1.5px)',
         pointerEvents: 'none',
         zIndex: 0,
