@@ -48,3 +48,21 @@ export async function POST(request: Request) {
     link: `${originOf(request)}/account?invite=${data.token}`,
   });
 }
+
+export async function DELETE(request: Request) {
+  const master = await requireMaster(request);
+  if (master instanceof Response) return master;
+  const admin = adminClient();
+  if (!admin) return Response.json({ error: 'Invites are unavailable until the server key is set.' }, { status: 503 });
+  const body = await request.json().catch(() => ({})) as { id?: string };
+  if (!body.id) return Response.json({ error: 'Missing invite.' }, { status: 400 });
+  const existing = await admin.from('invite_links').select('id, revoked_at').eq('id', body.id).maybeSingle();
+  if (existing.error) return Response.json({ error: 'Could not delete that invite.' }, { status: 503 });
+  if (!existing.data) return Response.json({ error: 'That invite was not found.' }, { status: 404 });
+  if (!existing.data.revoked_at) {
+    return Response.json({ error: 'Only a revoked invite can be deleted.' }, { status: 400 });
+  }
+  const removed = await admin.from('invite_links').delete().eq('id', body.id).not('revoked_at', 'is', null);
+  if (removed.error) return Response.json({ error: 'Could not delete that invite.' }, { status: 503 });
+  return Response.json({ ok: true });
+}
