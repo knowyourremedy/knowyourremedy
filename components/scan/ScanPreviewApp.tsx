@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
+import { normalizeBarcode } from '@/lib/scan/outOfScope';
 import { fetchRatingByBarcode, fetchRatingById } from '@/lib/ratings/supabaseRatings';
 import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import { isParkedBrowseRecord } from '@/lib/scan-preview/parkedBrowseIds';
@@ -117,6 +118,9 @@ export default function ScanPreviewApp({
   const [missCode, setMissCode] = useState<string | null>(null);
   const [photoOpen, setPhotoOpen] = useState(false);
   const [instantOpen, setInstantOpen] = useState(false);
+  const [knownOutOfScope, setKnownOutOfScope] = useState<{ category: string; productName: string; brandName: string } | null>(null);
+  const [scopeOverride, setScopeOverride] = useState(false);
+  const missSerial = useRef(0);
   const [cameraOpen, setCameraOpen] = useState(false);
   const [lookupBusy, setLookupBusy] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
@@ -213,14 +217,45 @@ export default function ScanPreviewApp({
   }, []);
 
   function noteMiss(code: string) {
+    const serial = missSerial.current + 1;
+    missSerial.current = serial;
     console.info('scan miss', { upc: code, at: new Date().toISOString() });
     stripPreviewId();
     setMissCode(code);
+    setKnownOutOfScope(null);
+    setScopeOverride(false);
     setProductOpen(false);
     setCameraOpen(false);
     setInstantOpen(false);
     setLookupBusy(false);
     setTab('home');
+    const digits = normalizeBarcode(code);
+    if (digits.length < 8) return;
+    void (async () => {
+      try {
+        const { data } = await supabase.auth.getSession();
+        const access = data.session?.access_token;
+        if (!access || missSerial.current !== serial) return;
+        const response = await fetch(`/api/out-of-scope?barcode=${encodeURIComponent(digits)}`, {
+          headers: { Authorization: `Bearer ${access}` },
+        });
+        if (!response.ok || missSerial.current !== serial) return;
+        const body = await response.json() as {
+          outOfScope?: boolean;
+          category?: string;
+          productName?: string;
+          brandName?: string;
+        };
+        if (!body.outOfScope || missSerial.current !== serial) return;
+        setKnownOutOfScope({
+          category: body.category ?? '',
+          productName: body.productName ?? '',
+          brandName: body.brandName ?? '',
+        });
+      } catch {
+        // A failed lookup stays on the normal barcode miss.
+      }
+    })();
   }
 
   function lookupBarcode(code: string) {
@@ -256,7 +291,10 @@ export default function ScanPreviewApp({
   }
 
   function openCamera() {
+    missSerial.current += 1;
     stripPreviewId();
+    setKnownOutOfScope(null);
+    setScopeOverride(false);
     setCameraError(null);
     setToast(null);
     setPhotoOpen(false);
@@ -275,8 +313,9 @@ export default function ScanPreviewApp({
     setTab('home');
   }
 
-  function openInstantGrade() {
+  function openInstantGrade(override = false) {
     stripPreviewId();
+    setScopeOverride(override);
     setPhotoOpen(false);
     setProductOpen(false);
     setCameraOpen(false);
@@ -507,7 +546,16 @@ export default function ScanPreviewApp({
                   upc={missCode}
                   catalog={catalog.records}
                   isMaster={isMasterUser}
+                  scopeOverride={scopeOverride}
                   onClose={() => setInstantOpen(false)}
+                  onScanAnother={() => {
+                    setInstantOpen(false);
+                    openCamera();
+                  }}
+                  onSearchCatalog={() => {
+                    setInstantOpen(false);
+                    setTab('search');
+                  }}
                   onOpenProduct={(id) => {
                     selectProduct(id);
                   }}
@@ -516,12 +564,15 @@ export default function ScanPreviewApp({
               ) : missCode ? (
                 <ScanMissScreen
                   isMaster={isMasterUser}
+                  outOfScope={knownOutOfScope}
                   onSearchByName={() => {
                     setPhotoOpen(false);
                     setInstantOpen(false);
                     setTab('search');
                   }}
-                  onInstantGrade={openInstantGrade}
+                  onInstantGrade={() => openInstantGrade(false)}
+                  onScanAnother={openCamera}
+                  onCheckAnyway={() => openInstantGrade(true)}
                 />
               ) : (
                 <ScannerStage
