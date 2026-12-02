@@ -1,7 +1,6 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { KnowYourRemedyWordmark } from '@/components/app/AppChrome';
 
 const CANVAS = '#faf7f2';
 const GREEN = '#2d4a3e';
@@ -33,21 +32,6 @@ export default function ScannerStage({
       padding: mode === 'rest' ? '0.35rem 0.4rem' : '0.85rem 0.4rem 0.55rem',
       boxSizing: 'border-box',
     }}>
-      <div
-        onClick={mode === 'rest' ? onScan : undefined}
-        style={{
-          flexShrink: 0,
-          marginBottom: '0.55rem',
-          fontFamily: 'var(--font-playfair), Georgia, serif',
-          fontSize: 'clamp(1.2rem, 5.2vw, 1.55rem)',
-          letterSpacing: '0.01em',
-          lineHeight: 1.15,
-          textAlign: 'center',
-          cursor: mode === 'rest' ? 'pointer' : 'default',
-        }}
-      >
-        <KnowYourRemedyWordmark size="clamp(1.2rem, 5.2vw, 1.55rem)" />
-      </div>
       <div style={{
         flex: '1 1 auto',
         minHeight: 0,

@@ -31,20 +31,43 @@ export function KnowYourRemedyWordmark({ size = '1.35rem' }: { size?: string }) 
 export function AppHeader() {
   return (
     <header style={{
+      position: 'relative',
       display: 'flex',
       alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: 12,
-      padding: '0.7rem 0.9rem',
+      justifyContent: 'center',
+      height: 46,
+      padding: '0 2.6rem',
       background: CANVAS,
       borderBottom: '1px solid #e8e0d0',
       flexShrink: 0,
     }}>
-      <a href="/" style={{ textDecoration: 'none', minWidth: 0 }}>
-        <KnowYourRemedyWordmark size="1.2rem" />
+      <a href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none' }}>
+        <KnowYourRemedyWordmark size="1.18rem" />
       </a>
-      <a href="/help" style={{ color: GREEN, fontWeight: 700, fontSize: '0.78rem', textDecoration: 'none', flexShrink: 0 }}>
-        ? Help
+      <a
+        href="/help"
+        aria-label="Help"
+        style={{
+          position: 'absolute',
+          right: 10,
+          top: '50%',
+          transform: 'translateY(-50%)',
+          width: 30,
+          height: 30,
+          borderRadius: '50%',
+          border: `1.5px solid ${GREEN}`,
+          color: GREEN,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textDecoration: 'none',
+          fontWeight: 700,
+          fontSize: '0.95rem',
+          lineHeight: 1,
+          background: CANVAS,
+        }}
+      >
+        ?
       </a>
     </header>
   );

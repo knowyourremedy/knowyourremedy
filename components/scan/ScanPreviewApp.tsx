@@ -37,7 +37,7 @@ import ScanCamera from './ScanCamera';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import ScannerStage from './ScannerStage';
 import SearchScreen, { EMPTY_SEARCH_STATE, type SearchViewState } from './SearchScreen';
-import { AppTabBar } from '@/components/app/AppChrome';
+import { AppHeader, AppTabBar } from '@/components/app/AppChrome';
 import { ScanMissScreen } from './ScanMissScreen';
 import PhotoSubmitScreen from './PhotoSubmitScreen';
 import InstantGradeFlow from './InstantGradeFlow';
@@ -415,23 +415,7 @@ export default function ScanPreviewApp({
           flexDirection: 'column',
           position: 'relative',
         }}>
-          {!cameraOpen ? (
-            <a
-              href="/help"
-              style={{
-                position: 'absolute',
-                top: 8,
-                right: 10,
-                zIndex: 7,
-                color: BRAND_GREEN,
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                textDecoration: 'none',
-              }}
-            >
-              ? Help
-            </a>
-          ) : null}
+          {!cameraOpen ? <AppHeader /> : null}
           <div style={{
             flex: 1,
             overflow: cameraOpen || productOpen || tab === 'search' ? 'hidden' : 'auto',
