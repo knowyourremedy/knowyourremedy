@@ -2935,6 +2935,44 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Super Snooze Melatonin, 90 capsules, no UPC. Do not reuse the Formula
   // carton or the Herbal Blend carton.
   'sundown-b403-super-snooze-melatonin': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 3:00 AM PT batch 1.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official Sundown badge. Per-id only so other Sundown rows stay letters.
+  // Not a text tile. Not a letter.
+  // Valerian Root Plus, 60 capsules. The 100-capsule 530 mg bottle is a different product.
+  'sundown-b403-valerian-root-plus': brandMark('sundown-mark.png'),
+  // Honey Soothers Nighttime, 4 oz, no UPC. No upright bottle. Parent Sundown mark.
+  'sundown-b403-honey-soothers-nighttime-cough-syrup-buzzin-berr': brandMark('sundown-mark.png'),
+  // High Potency Vitamin C 500 mg row is 250 tablets. Retrieved titles disagreed
+  // and no file came back. Do not glue another Vitamin C bottle.
+  'sundown-b403-high-potency-vitamin-c-500-mg': brandMark('sundown-mark.png'),
+  // High Potency Vitamin C 1,000 mg row is 100 caplets. The 60-caplet bottle is another row.
+  'sundown-b403-high-potency-vitamin-c-1000-mg-5221': brandMark('sundown-mark.png'),
+  // Vitamin C 500 mg row is 400 tablets. The UPC record had no image.
+  'sundown-b403-vitamin-c-500-mg-5700': brandMark('sundown-mark.png'),
+  // Echinacea Goldenseal Plus, 100 capsules. No pack photo retrieved.
+  'sundown-b403-echinacea-goldenseal-plus': brandMark('sundown-mark.png'),
+  // High Potency B1 100 mg, 100 tablets. No pack photo retrieved.
+  'sundown-b403-high-potency-b1-100-mg': brandMark('sundown-mark.png'),
+  // Gentle Iron 28 mg, 90 capsules. No pack photo retrieved.
+  'sundown-b403-gentle-iron-28-mg': brandMark('sundown-mark.png'),
+  // Amino Acid Complex With Calcium, 100 tablets. The image host refused the file.
+  'sundown-b403-amino-acid-complex-with-calcium': brandMark('sundown-mark.png'),
+  // Concentrated Soy Isoflavones row is 30 tablets. No image. Do not reuse another count.
+  'sundown-b403-concentrated-soy-isoflavones-3059': brandMark('sundown-mark.png'),
+  // Chewable Papaya Enzyme, 90 tablets. The UPC record's only image is a different product.
+  'sundown-b403-chewable-papaya-enzyme': brandMark('sundown-mark.png'),
+  // Biotin 900 mcg, 60 tablets. No image. Do not reuse the 1,000 mcg bottle.
+  'sundown-b403-biotin-900-mcg': brandMark('sundown-mark.png'),
+  // Fish Oil 1,000 mg row is 300 softgels. Image hosts returned nothing.
+  // Do not reuse the 72, 100, 120, or 144 bottles.
+  'sundown-b403-fish-oil-1000-mg-7506': brandMark('sundown-mark.png'),
+  // White Kidney Bean 1,500 mg, 120 capsules. Image hosts returned nothing.
+  'sundown-b403-white-kidney-bean-1500-mg': brandMark('sundown-mark.png'),
+  // Green Coffee Bean 400 mg, 60 capsules. Image hosts returned nothing.
+  'sundown-b403-green-coffee-bean-400-mg-standardized-extract': brandMark('sundown-mark.png'),
+  // Glucomannan Konjac Root 1,000 mg, 90 capsules. No pack photo retrieved.
+  'sundown-b403-glucomannan-konjac-root-1000-mg': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20172,6 +20210,16 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b403-ultra-digest': catalogShot('sundown-b403-ultra-digest.jpg'),
   // Ultra Soya Lecithin 1200 mg. The bottle prints 100 softgels.
   'sundown-b403-ultra-soya-lecithin-1200-mg': catalogShot('sundown-b403-ultra-soya-lecithin-1200-mg.jpg'),
+  // Vitamins night run 2026-12-02 3:00 AM PT batch 1.
+  // Exact fronts. Sibling counts do not share a file.
+  // High Potency Vitamin C 1,000 mg. The bottle prints 60 caplets. Not the 100-count row.
+  'sundown-b403-high-potency-vitamin-c-1000-mg-5148': catalogShot('sundown-b403-high-potency-vitamin-c-1000-mg-5148.jpg'),
+  // Evening Primrose Oil 500 mg. The bottle prints 60 softgels. Not the 1,000 mg row.
+  'sundown-b403-evening-primrose-oil-500-mg': catalogShot('sundown-b403-evening-primrose-oil-500-mg.jpg'),
+  // Calcium 1,000 mg with vitamin D3. The bottle prints 100 tablets.
+  'sundown-b403-calcium-1000-mg-with-vitamin-d3': catalogShot('sundown-b403-calcium-1000-mg-with-vitamin-d3.jpg'),
+  // Effervescent Vitamin C 1,000 mg, natural orange. The box prints 32 packets.
+  'sundown-b403-effervescent-vitamin-c-1000-mg-natural-orange-fl': catalogShot('sundown-b403-effervescent-vitamin-c-1000-mg-natural-orange-fl.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
