@@ -29,6 +29,7 @@ import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient
 import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 import { instantGradePanel, instantGradePhotoNote, instantGradeRecord, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
 import { instantGradeTitle, type LabelTitleInput } from '@/lib/scan/labelTitle';
+import { normalizeBarcode, outOfScopeReason, SCOPE_SENTENCE } from '@/lib/scan/outOfScope';
 import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
 import {
   getSavedScansServerSnapshot,
@@ -78,6 +79,8 @@ function dataUrlToFile(dataUrl: string, name: string): File {
 async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIdentity & LabelTitleInput & {
   inactiveLines: string[];
   unclear: string[];
+  outOfScope: boolean;
+  outOfScopeCategory: string;
 } | null> {
   const body = new FormData();
   body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
@@ -95,6 +98,8 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
       brand?: string;
       form?: string;
       count?: string;
+      outOfScope?: boolean;
+      outOfScopeCategory?: string;
     } | null;
   };
   if (!payload.ok || !payload.read) return null;
@@ -108,6 +113,8 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
     count: typeof read.count === 'string' ? read.count : '',
     inactiveLines: Array.isArray(read.inactiveLines) ? read.inactiveLines.filter((line) => typeof line === 'string') : [],
     unclear: Array.isArray(read.unclear) ? read.unclear.filter((line) => typeof line === 'string') : [],
+    outOfScope: read.outOfScope === true,
+    outOfScopeCategory: typeof read.outOfScopeCategory === 'string' ? read.outOfScopeCategory : '',
   };
 }
 
@@ -152,6 +159,9 @@ export default function InstantGradeFlow({
   onClose,
   onOpenProduct,
   onCatalogMatch,
+  scopeOverride = false,
+  onScanAnother,
+  onSearchCatalog,
 }: {
   upc: string;
   catalog: RatingRecord[];
@@ -159,6 +169,9 @@ export default function InstantGradeFlow({
   onClose: () => void;
   onOpenProduct: (id: string) => void;
   onCatalogMatch: (id: string) => void;
+  scopeOverride?: boolean;
+  onScanAnother?: () => void;
+  onSearchCatalog?: () => void;
 }) {
   const [step, setStep] = useState<Step>('front');
   const [photos, setPhotos] = useState<Photos | null>(null);
@@ -178,6 +191,7 @@ export default function InstantGradeFlow({
   const [labelFields, setLabelFields] = useState<LabelFields | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [outOfScopeCard, setOutOfScopeCard] = useState<{ category: string; productName: string } | null>(null);
   const [retake, setRetake] = useState<null | 'front' | 'ingredients' | 'facts'>(null);
   const [torchOn, setTorchOn] = useState(false);
   const savedJson = useSyncExternalStore(subscribeSavedScans, getSavedScansSnapshot, getSavedScansServerSnapshot);
@@ -199,6 +213,35 @@ export default function InstantGradeFlow({
       if (headers) {
         const read = await readLabel(next, headers);
         if (read) {
+          const digits = normalizeBarcode(upc);
+          if (read.outOfScope) {
+            setOutOfScopeCard({
+              category: read.outOfScopeCategory,
+              productName: read.productName,
+            });
+            setBusy(false);
+            if (digits.length >= 8) {
+              void fetch('/api/out-of-scope', {
+                method: 'POST',
+                headers: { ...headers, 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  barcode: digits,
+                  category: read.outOfScopeCategory || 'other',
+                  productName: read.productName,
+                  brandName: read.brand,
+                }),
+              }).catch(() => undefined);
+            }
+            return;
+          }
+          const readable = Boolean(read.productName || read.inactiveLines.length > 0 || read.actives.length > 0);
+          if (scopeOverride && readable && digits.length >= 8) {
+            void fetch('/api/out-of-scope', {
+              method: 'DELETE',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ barcode: digits }),
+            }).catch(() => undefined);
+          }
           const match = confidentCatalogMatch(catalog, {
             brand: read.brand ?? '',
             productName: read.productName ?? '',
@@ -362,6 +405,24 @@ export default function InstantGradeFlow({
     actives: (labelFields?.actives ?? identity?.actives ?? []).join('\n'),
     inactiveLines: (labelFields?.inactiveLines ?? []).join('\n'),
   } : undefined;
+
+  if (!busy && outOfScopeCard) {
+    return (
+      <div style={{ ...shell, padding: '1.35rem 1.15rem 1.5rem', background: '#faf7f2' }}>
+        <h1 style={{ margin: '0 0 0.55rem', fontSize: '1.35rem', fontWeight: 750, color: '#1a1a1a', lineHeight: 1.25 }}>
+          This item isn&apos;t in our scope.
+        </h1>
+        <p style={{ margin: '0 0 0.75rem', fontSize: '1rem', fontWeight: 650, color: '#2d4a3e', lineHeight: 1.4 }}>
+          {outOfScopeReason(outOfScopeCard.category, outOfScopeCard.productName)}
+        </p>
+        <p style={{ margin: '0 0 1.1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.45 }}>{SCOPE_SENTENCE}</p>
+        <button type="button" onClick={onScanAnother ?? onClose} style={primary}>Scan another item</button>
+        {onSearchCatalog ? (
+          <button type="button" onClick={onSearchCatalog} style={{ ...secondary, marginTop: '0.7rem' }}>Search catalog</button>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div style={shell}>

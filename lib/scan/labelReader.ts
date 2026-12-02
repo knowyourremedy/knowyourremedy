@@ -1,13 +1,18 @@
+import { normalizeOutOfScopeCategory } from '@/lib/scan/outOfScope';
+
 /**
  * Shared label-reader prompt and JSON parse.
  * Live /api/read-label and the master comparison route both use this text.
  */
 
+const SCOPE_RULES =
+  'Set outOfScope true only when the photos clearly show a product outside Know Your Remedy launch scope. Never set outOfScope true for a blurry, dark, cropped, or unreadable photo. In scope, outOfScope false: only US OTC remedies that match Pain & Fever, Cold & Flu, Allergies, Digestive, Sleep, Immune Support, Eye & Ear, or First Aid topicals (hydrocortisone cream, antibiotic ointment, antifungal cream, anti-itch, burn or wound care, pain-relief rubs and gels), plus Vitamins, minerals, Prenatal, and Herbal supplements. Out of scope is true even when the package has a Supplement Facts or Drug Facts panel. Protein powders (whey, casein, plant protein, collagen protein powder), mass gainers, meal-replacement shakes, protein shakes and bars, pre-workouts, energy drinks and shots, and electrolyte or hydration mixes use sports_nutrition. Any Nutrition Facts food, snack, drink, or baby formula uses food_or_beverage. Toothpaste including fluoride toothpaste, toothbrushes, floss, and mouthwash use toothpaste_or_oral_care. Sunscreen, SPF lip balm, antiperspirant, deodorant, anti-dandruff shampoo, acne washes and cleansers, hand sanitizer, soaps, shampoos, cosmetics, and everyday lotions use personal_care_or_cosmetic. Household, cleaning, hardware, and other general merchandise use household. Prescription-only Rx medicines use prescription. Pet or veterinary products use pet. Anything else that is clearly outside those in-scope remedies uses other. When outOfScope is false, outOfScopeCategory is an empty string.';
+
 export const LABEL_READER_SYSTEM =
-  'Read medicine or supplement label photos. Return JSON only. Leave a field empty when it is not visible. Do not guess. Put one inactive ingredient in each inactiveLines item. Do not include footnotes or asterisks. Do not drop words from an ingredient. If a line is blurry or incomplete, put that text in unclear and do not invent the missing word. Do not substitute a similar-looking ingredient. Crospovidone and croscarmellose are different. Do not swap povidone with crospovidone, croscarmellose with cellulose, or stearic acid with a stearate.';
+  `Read medicine or supplement label photos. Return JSON only. Leave a field empty when it is not visible. Do not guess. Put one inactive ingredient in each inactiveLines item. Do not include footnotes or asterisks. Do not drop words from an ingredient. If a line is blurry or incomplete, put that text in unclear and do not invent the missing word. Do not substitute a similar-looking ingredient. Crospovidone and croscarmellose are different. Do not swap povidone with crospovidone, croscarmellose with cellulose, or stearic acid with a stearate. ${SCOPE_RULES}`;
 
 export const LABEL_READER_USER =
-  'The first image is the front. The second is the facts or other-ingredients panel. Return JSON with brand, productName, form, count, category, actives (array of strings), inactiveLines (array of strings, one ingredient each, no footnotes, no asterisks, do not drop words), and unclear (array of strings you could not read clearly). Do not substitute a similar-looking ingredient. Crospovidone and croscarmellose are different. Do not swap povidone with crospovidone, croscarmellose with cellulose, or stearic acid with a stearate.';
+  'The first image is the front. The second is the facts or other-ingredients panel. Return JSON with brand, productName, form, count, category, actives (array of strings), inactiveLines (array of strings, one ingredient each, no footnotes, no asterisks, do not drop words), unclear (array of strings you could not read clearly), outOfScope (boolean, default false), and outOfScopeCategory (one of sports_nutrition, food_or_beverage, toothpaste_or_oral_care, personal_care_or_cosmetic, household, prescription, pet, other, or an empty string when in scope). Do not substitute a similar-looking ingredient. Crospovidone and croscarmellose are different. Do not swap povidone with crospovidone, croscarmellose with cellulose, or stearic acid with a stearate. Never set outOfScope true just because the photo is hard to read.';
 
 export type LabelRead = {
   brand: string;
@@ -18,6 +23,8 @@ export type LabelRead = {
   actives: string[];
   inactiveLines: string[];
   unclear: string[];
+  outOfScope: boolean;
+  outOfScopeCategory: string;
 };
 
 function asString(value: unknown): string {
@@ -41,8 +48,13 @@ export function parseRead(raw: string): LabelRead | null {
       actives: asList(body.actives),
       inactiveLines: asList(body.inactiveLines),
       unclear: asList(body.unclear),
+      outOfScope: body.outOfScope === true || body.outOfScope === 'true',
+      outOfScopeCategory: '',
     };
-    const any = read.brand || read.productName || read.form || read.count || read.category
+    if (read.outOfScope) {
+      read.outOfScopeCategory = normalizeOutOfScopeCategory(body.outOfScopeCategory) || 'other';
+    }
+    const any = read.outOfScope || read.brand || read.productName || read.form || read.count || read.category
       || read.actives.length > 0 || read.inactiveLines.length > 0;
     return any ? read : null;
   } catch {

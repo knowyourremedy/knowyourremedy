@@ -1,6 +1,7 @@
 'use client';
 
 import type { CSSProperties } from 'react';
+import { outOfScopeReason, SCOPE_REMINDER, SCOPE_SENTENCE } from '@/lib/scan/outOfScope';
 
 const GREEN = '#2d4a3e';
 const BLACK = '#111111';
@@ -25,11 +26,33 @@ function Magnifier() {
 export function ScanMissScreen({
   onSearchByName,
   onInstantGrade,
+  onScanAnother,
+  outOfScope,
+  onCheckAnyway,
 }: {
   isMaster?: boolean;
   onSearchByName: () => void;
   onInstantGrade: () => void;
+  onScanAnother?: () => void;
+  outOfScope?: { category: string; productName: string; brandName: string } | null;
+  onCheckAnyway?: () => void;
 }) {
+  if (outOfScope) {
+    const named = [outOfScope.brandName, outOfScope.productName].filter(Boolean).join(' ');
+    return (
+      <div style={screen}>
+        <h1 style={missHeadline}>This item isn&apos;t in Know Your Remedy&apos;s scope.</h1>
+        <p style={accentLine}>{outOfScopeReason(outOfScope.category, named || outOfScope.productName)}</p>
+        <p style={scopeCopy}>{SCOPE_SENTENCE}</p>
+        <button type="button" onClick={onScanAnother} style={instantHero}>Scan another item</button>
+        {onCheckAnyway ? (
+          <button type="button" onClick={onCheckAnyway} style={checkAnyway}>
+            Actually a medicine or supplement? Check label anyway
+          </button>
+        ) : null}
+      </div>
+    );
+  }
   return (
     <div style={screen}>
       <h1 style={missHeadline}>Looks like that barcode isn&apos;t registered in our catalog yet.</h1>
@@ -40,6 +63,7 @@ export function ScanMissScreen({
       <button type="button" onClick={onSearchByName} style={searchSecondary}>
         Search by name
       </button>
+      <p style={scopeReminder}>{SCOPE_REMINDER}</p>
     </div>
   );
 }
@@ -126,6 +150,36 @@ const instantHero: CSSProperties = {
   lineHeight: 1.3,
   cursor: 'pointer',
   boxShadow: '0 10px 24px rgba(45, 74, 62, 0.22)',
+};
+
+const scopeCopy: CSSProperties = {
+  margin: '0 0 1.1rem',
+  fontSize: '0.92rem',
+  color: '#3a433e',
+  lineHeight: 1.45,
+};
+
+const scopeReminder: CSSProperties = {
+  margin: '1rem 0 0',
+  fontSize: '0.78rem',
+  color: GRAY,
+  lineHeight: 1.4,
+  textAlign: 'center',
+};
+
+const checkAnyway: CSSProperties = {
+  width: '100%',
+  margin: '0.15rem 0 0',
+  padding: '0.7rem 0.9rem',
+  background: 'transparent',
+  color: '#5c665f',
+  border: 'none',
+  fontWeight: 600,
+  fontSize: '0.82rem',
+  lineHeight: 1.4,
+  fontFamily: 'inherit',
+  textAlign: 'center',
+  cursor: 'pointer',
 };
 
 const searchSecondary: CSSProperties = {
