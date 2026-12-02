@@ -3009,6 +3009,17 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b404-chewable-c-500-mg-with-rose-hips-natural-orange-flavor': brandMark('sundown-mark.png'),
   // Marvel The Amazing Spider-Man Complete, 60 chewables. No pack photo retrieved.
   'sundown-b405-marvel-the-amazing-spider-man-complete': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 4:15 AM PT batch 2.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official Sundown badge. Per-id only. Not a text tile. Not a letter.
+  // Terrific Tummy Probiotic, 30 tablets. No barcode and no pack photo.
+  'sundown-b405-terrific-tummy-probiotic': brandMark('sundown-mark.png'),
+  // Vitamin E 1,000 IU, 100 softgels. No pack photo. Not the 400 IU row.
+  'sundown-b405-vitamin-e-1000-iu': brandMark('sundown-mark.png'),
+  // Lutein Vision 45 mg blend, 30 softgels. No pack photo retrieved.
+  'sundown-b405-lutein-vision-45-mg-blend': brandMark('sundown-mark.png'),
+  // High Potency Vitamin D3 1,000 IU, 300 softgels. No pack photo. Not the 2,000 IU 300.
+  'sundown-b405-high-potency-vitamin-d3-1000-iu': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20310,6 +20321,40 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b405-relaxation-5-htp-200-mg': catalogShot('sundown-b405-relaxation-5-htp-200-mg.jpg'),
   // Vitamin D3, 125 mcg (5,000 IU). The bottle prints 150 softgels. Not the liquid.
   'sundown-b405-vitamin-d3-125-mcg-5000-iu': catalogShot('sundown-b405-vitamin-d3-125-mcg-5000-iu.jpg'),
+  // Vitamins night run 2026-12-02 4:15 AM PT batch 2.
+  // Exact fronts. Sibling counts and strengths do not share a file.
+  // Multivitamin plus 24 HR Immune Support. The box prints 60 softgels.
+  'sundown-b405-multivitamin-plus-24-hr-immune-support': catalogShot('sundown-b405-multivitamin-plus-24-hr-immune-support.jpg'),
+  // Liquid Melatonin, cherry. The box prints 2 fl oz.
+  'sundown-b405-liquid-melatonin-cherry-flavored': catalogShot('sundown-b405-liquid-melatonin-cherry-flavored.jpg'),
+  // Melatonin gummies, 5 mg, strawberry. The bottle prints 60 gummies. Not the 150.
+  'sundown-b405-melatonin-gummies-5-mg-strawberry-flavored': catalogShot('sundown-b405-melatonin-gummies-5-mg-strawberry-flavored.jpg'),
+  // Vitamin D3, 50 mcg (2,000 IU). The bottle prints 150 softgels. Not the 350.
+  'sundown-b405-vitamin-d3-50-mcg-2000-iu': catalogShot('sundown-b405-vitamin-d3-50-mcg-2000-iu.jpg'),
+  // Melatonin gummies, 5 mg, strawberry. The bottle prints 150 gummies. Not the 60.
+  'sundown-b405-melatonin-gummies-5-mg-strawberry-flavored-212086': catalogShot('sundown-b405-melatonin-gummies-5-mg-strawberry-flavored-212086.jpg'),
+  // Flaxseed Oil, 1,000 mg. The bottle prints 100 softgels.
+  'sundown-b405-organic-flaxseed-oil-1000-mg': catalogShot('sundown-b405-organic-flaxseed-oil-1000-mg.jpg'),
+  // Vitamin D3, 50 mcg (2,000 IU). The bottle prints 350 softgels. Not the 150. Not the 300.
+  'sundown-b405-vitamin-d3-50-mcg-2000-iu-212310': catalogShot('sundown-b405-vitamin-d3-50-mcg-2000-iu-212310.jpg'),
+  // Vitamin D3, 25 mcg (1,000 IU). The bottle prints 400 softgels. Not the 200.
+  'sundown-b405-vitamin-d3-25-mcg-1000-iu-212322': catalogShot('sundown-b405-vitamin-d3-25-mcg-1000-iu-212322.jpg'),
+  // Sublingual Liquid B Complex. The box prints 2 fl oz.
+  'sundown-b405-sublingual-liquid-b-complex': catalogShot('sundown-b405-sublingual-liquid-b-complex.jpg'),
+  // Chewable Vitamin C, 500 mg, natural orange. The bottle prints 100 tablets and rose hips. Not the 180.
+  'sundown-b405-chewable-vitamin-c-500-mg-orange-flavored': catalogShot('sundown-b405-chewable-vitamin-c-500-mg-orange-flavored.jpg'),
+  // Timed Release Vitamin C, 500 mg. The bottle prints 90 capsules.
+  'sundown-b405-timed-release-vitamin-c-500-mg': catalogShot('sundown-b405-timed-release-vitamin-c-500-mg.jpg'),
+  // Odorless Garlic Extract, 1,000 mg. The bottle prints 250 softgels. Not the 100.
+  'sundown-b405-odorless-garlic-extract-1000-mg': catalogShot('sundown-b405-odorless-garlic-extract-1000-mg.jpg'),
+  // Probiotic Balance. The box prints 30 capsules.
+  'sundown-b405-probiotic-balance': catalogShot('sundown-b405-probiotic-balance.jpg'),
+  // Pre-Converted Form Ubiquinol, 100 mg. The bottle prints 30 softgels.
+  'sundown-b405-pre-converted-form-ubiquinol': catalogShot('sundown-b405-pre-converted-form-ubiquinol.jpg'),
+  // Maximum Strength D3, 5,000 IU liquid. The box prints 2 fl oz. Not the 150 softgels.
+  'sundown-b405-maximum-strength-d3-5000-iu': catalogShot('sundown-b405-maximum-strength-d3-5000-iu.jpg'),
+  // Chewable Acidophilus with Lactis, natural strawberry. The bottle prints 100 wafers.
+  'sundown-b405-chewable-acidophilus-with-lactis-natural-strawberry-flavor': catalogShot('sundown-b405-chewable-acidophilus-with-lactis-natural-strawberry-flavor.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
