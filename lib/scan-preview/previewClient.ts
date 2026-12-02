@@ -3087,6 +3087,33 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b405-c-1000-mg': brandMark('sundown-mark.png'),
   // Grape Seed Xtra 50 mg, 60 capsules. No pack photo. Not the plain extract bottle.
   'sundown-b405-grape-seed-xtra-50-mg': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 6:45 AM PT batch 2.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official Sundown badge. Per-id only. Not a text tile. Not a letter.
+  // Naturalist DHEA 25 mg, 100 tablets. The only photo is a shelf shot with other bottles. Not a clean front.
+  'sundown-b405-dhea-25-mg': brandMark('sundown-mark.png'),
+  // Naturalist Chromium Picolinate 200 mcg, 50 tablets. No pack photo.
+  'sundown-b405-chromium-picolinate-200-mcg': brandMark('sundown-mark.png'),
+  // Naturalist Time Release Melatonin 5 mg, 120 tablets. No pack photo.
+  'sundown-b405-time-release-melatonin-5-mg': brandMark('sundown-mark.png'),
+  // Naturalist Selenium 200 mcg, 60 tablets. No pack photo. Not the 50-softgel bottle.
+  'sundown-b405-selenium-200-mcg-64895': brandMark('sundown-mark.png'),
+  // Calcium 1,200 mg plus vitamin D3, 300 softgels. No pack photo.
+  'sundown-b405-calcium-1200-mg-plus-vitamin-d3': brandMark('sundown-mark.png'),
+  // Naturalist Double Strength Glucosamine Chondroitin, 120 caplets. No pack photo.
+  'sundown-b405-double-strength-glucosamine-chondroitin': brandMark('sundown-mark.png'),
+  // Naturalist B12 500 mcg, 75 tablets. No pack photo. Not the 150-count row.
+  'sundown-b405-b12-500-mcg-71875': brandMark('sundown-mark.png'),
+  // Oyster Shell Calcium 500 mg, 120 caplets. No pack photo of this bottle.
+  'sundown-b405-oyster-shell-calcium-500-mg': brandMark('sundown-mark.png'),
+  // Tonalin CLA 1,000 mg, 60 softgels. No pack photo.
+  'sundown-b405-tonalin-1000-mg-cla': brandMark('sundown-mark.png'),
+  // High Potency B Maxi Complex, 60 softgels. No pack photo. Not the caplet bottles.
+  'sundown-b405-high-potency-b-maxi-complex': brandMark('sundown-mark.png'),
+  // Advanced Formula SunVite with biotin, 130 tablets. No pack photo.
+  'sundown-b405-advanced-formula-sunvite-with-biotin': brandMark('sundown-mark.png'),
+  // Phytosterol Complex with beta sitosterol, 100 softgels. No pack photo.
+  'sundown-b405-phytosterol-complex-with-beta-sitosterol': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20502,6 +20529,26 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b405-pure-caffeine-200-mg': catalogShot('sundown-b405-pure-caffeine-200-mg.jpg'),
   // Lutein gummies, fruit punch. The bottle prints 60 gummies.
   'sundown-b405-lutein-vision-delicious-fruit-punch-flavor': catalogShot('sundown-b405-lutein-vision-delicious-fruit-punch-flavor.jpg'),
+  // Vitamins night run 2026-12-02 6:45 AM PT batch 2.
+  // Exact fronts. Sibling counts and strengths do not share a file.
+  // 100% Natural Vitamin E 400 IU with d-alpha. The bottle prints 100 softgels.
+  // Not the 205-count row. Not the 250-count preservative-free bottle.
+  'sundown-b405-100-natural-vitamin-e-400-iu-6022': catalogShot('sundown-b405-100-natural-vitamin-e-400-iu-6022.jpg'),
+  // Melatonin gummies, 5 mg, strawberry. The pouch prints 14 gummies.
+  'sundown-b405-melatonin-5-mg-delicious-strawberry-flavor': catalogShot('sundown-b405-melatonin-5-mg-delicious-strawberry-flavor.jpg'),
+  // Water Pills. The box prints 60 tablets.
+  'sundown-b405-water-pills': catalogShot('sundown-b405-water-pills.jpg'),
+  // Immune Support gummies, cran-raspberry and black cherry. The bottle prints 60 gummies.
+  'sundown-b405-immune-support-gummies-cran-raspberry-and-black-cherry-flavored': catalogShot('sundown-b405-immune-support-gummies-cran-raspberry-and-black-cherry-flavored.jpg'),
+  // Ginseng Xtra. The bottle prints 60 capsules.
+  'sundown-b405-ginseng-xtra': catalogShot('sundown-b405-ginseng-xtra.jpg'),
+  // High Potency B Super Maxi Complex. The bottle prints 90 caplets. Not the 200-count row.
+  'sundown-b405-high-potency-super-b-maxi-complex-30343': catalogShot('sundown-b405-high-potency-super-b-maxi-complex-30343.jpg'),
+  // Q-Sorb Co Q-10 30 mg. The bottle prints 30 softgels plus 6 free. Not the 150 mg bottle.
+  'sundown-b405-q-sorb-co-q-10-30-mg': catalogShot('sundown-b405-q-sorb-co-q-10-30-mg.jpg'),
+  // Preservative-free vitamin E 200 IU, dl-alpha. The bottle prints 150 softgels, 50 more free.
+  // Not the 400 IU bottles.
+  'sundown-b405-vitamin-e-200-iu': catalogShot('sundown-b405-vitamin-e-200-iu.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
