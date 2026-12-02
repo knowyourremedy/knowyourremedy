@@ -161,8 +161,8 @@ function ProductThumb({
           aria-label="Add a photo"
           style={{
             position: 'absolute',
-            right: -5,
-            bottom: -5,
+            right: 6,
+            bottom: 6,
             width: 26,
             height: 26,
             borderRadius: '50%',
@@ -1043,17 +1043,62 @@ export default function PostScanProductScreen({
     cleared: clearedInactives.length,
   });
 
+  const actions = (
+    <div style={{ display: 'flex', gap: 8 }}>
+      <button
+        type="button"
+        onClick={toggleSaved}
+        aria-pressed={saved}
+        style={{
+          flex: 1,
+          minWidth: 0,
+          background: '#fff',
+          color: BRAND_GREEN,
+          border: `1px solid ${BRAND_GREEN}`,
+          borderRadius: 12,
+          padding: '0.72rem 0.6rem',
+          fontWeight: 700,
+          fontSize: '0.82rem',
+          fontFamily: 'inherit',
+          cursor: 'pointer',
+        }}
+      >
+        {saved ? 'Saved in Cabinet ★' : 'Save to Cabinet ☆'}
+      </button>
+      <button
+        type="button"
+        onClick={onScanAnother ?? onBack}
+        style={{
+          flex: 1,
+          minWidth: 0,
+          background: BRAND_GREEN,
+          color: '#fff',
+          border: 'none',
+          borderRadius: 12,
+          padding: '0.72rem 0.6rem',
+          fontWeight: 700,
+          fontSize: '0.82rem',
+          fontFamily: 'inherit',
+          cursor: 'pointer',
+        }}
+      >
+        Scan another
+      </button>
+    </div>
+  );
+
   return (
     <div style={{
       background: CANVAS,
-      minHeight: '100%',
+      height: '100%',
+      minHeight: 0,
       position: 'relative',
       fontFamily: 'var(--font-inter), sans-serif',
     }}>
       {gradeFlash !== 'off' ? (
         <div
           style={{
-            position: 'fixed',
+            position: 'absolute',
             inset: 0,
             zIndex: 40,
             display: 'flex',
@@ -1074,6 +1119,7 @@ export default function PostScanProductScreen({
           {label}
         </div>
       ) : null}
+      <div style={{ height: '100%', minHeight: 0, overflow: 'auto' }}>
       <div style={{
         display: 'grid',
         gridTemplateColumns: '44px 1fr 44px',
@@ -1081,6 +1127,9 @@ export default function PostScanProductScreen({
         columnGap: 10,
         padding: subline ? '0.62rem 0.7rem 0.68rem' : '0.7rem 0.7rem',
         background: color,
+        position: 'sticky',
+        top: 0,
+        zIndex: 6,
       }}>
         {onBack ? (
           <button
@@ -1198,6 +1247,8 @@ export default function PostScanProductScreen({
           </div>
         </div>
 
+        {actions}
+
         {photoNote ? (
           <p style={{
             margin: 0,
@@ -1270,55 +1321,17 @@ export default function PostScanProductScreen({
           />
         )}
 
-        <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
-          <button
-            type="button"
-            onClick={toggleSaved}
-            aria-pressed={saved}
-            style={{
-              flex: 1,
-              minWidth: 0,
-              background: '#fff',
-              color: BRAND_GREEN,
-              border: `1px solid ${BRAND_GREEN}`,
-              borderRadius: 12,
-              padding: '0.72rem 0.6rem',
-              fontWeight: 700,
-              fontSize: '0.82rem',
-              fontFamily: 'inherit',
-              cursor: 'pointer',
-            }}
-          >
-            {saved ? 'Saved in Cabinet ★' : 'Save to Cabinet ☆'}
-          </button>
-          <button
-            type="button"
-            onClick={onScanAnother ?? onBack}
-            style={{
-              flex: 1,
-              minWidth: 0,
-              background: BRAND_GREEN,
-              color: '#fff',
-              border: 'none',
-              borderRadius: 12,
-              padding: '0.72rem 0.6rem',
-              fontWeight: 700,
-              fontSize: '0.82rem',
-              fontFamily: 'inherit',
-              cursor: 'pointer',
-            }}
-          >
-            Scan another
-          </button>
-        </div>
         {masterCapture ? <InstantGradeMasterPublish capture={masterCapture} /> : null}
+      </div>
       </div>
 
       {toast && (
         <div style={{
-          position: 'sticky',
-          bottom: 12,
-          margin: '0 0.9rem',
+          position: 'absolute',
+          left: 16,
+          right: 16,
+          bottom: 16,
+          zIndex: 7,
           background: BRAND_GREEN,
           color: '#fff',
           textAlign: 'center',

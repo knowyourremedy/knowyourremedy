@@ -386,6 +386,16 @@ export default function ScanPreviewApp({
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  const desktopFrame = useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia('(min-width: 431px)');
+      query.addEventListener('change', onChange);
+      return () => query.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia('(min-width: 431px)').matches,
+    () => false,
+  );
+
   return (
     <main style={{
       background: CANVAS,
@@ -394,14 +404,13 @@ export default function ScanPreviewApp({
       boxSizing: 'border-box',
       display: 'flex',
       flexDirection: 'column',
-      padding: '0.65rem 0.5rem 0',
-      paddingBottom: 'max(0.35rem, env(safe-area-inset-bottom))',
+      padding: desktopFrame ? '0.65rem 0.5rem 0' : 0,
       overflow: 'hidden',
       fontFamily: 'var(--font-inter), sans-serif',
     }}>
       <style>{'body { padding-bottom: 0 !important; }'}</style>
       <div style={{
-        maxWidth: 390,
+        maxWidth: desktopFrame ? 430 : '100%',
         margin: '0 auto',
         width: '100%',
         flex: 1,
@@ -411,10 +420,10 @@ export default function ScanPreviewApp({
       }}>
         <div style={{
           background: CANVAS,
-          border: '1px solid #e8e0d0',
-          borderRadius: 16,
+          border: desktopFrame ? '1px solid #e8e0d0' : 'none',
+          borderRadius: desktopFrame ? 16 : 0,
           overflow: 'hidden',
-          boxShadow: '0 8px 24px rgba(45, 74, 62, 0.06)',
+          boxShadow: desktopFrame ? '0 8px 24px rgba(45, 74, 62, 0.06)' : 'none',
           flex: 1,
           minHeight: 0,
           display: 'flex',
@@ -423,7 +432,7 @@ export default function ScanPreviewApp({
         }}>
           <div style={{
             flex: 1,
-            overflow: !productOpen && tab === 'search' ? 'hidden' : 'auto',
+            overflow: cameraOpen || productOpen || tab === 'search' ? 'hidden' : 'auto',
             overflowX: 'clip',
             minHeight: 0,
             width: '100%',
@@ -543,6 +552,8 @@ export default function ScanPreviewApp({
                 scanned={scanned}
                 catalog={catalog.records}
                 savedScanIds={savedScanIds}
+                cabinetIds={cabinetIds}
+                onToggleCabinet={handleToggleSaved}
                 onOpenProduct={selectProduct}
               />
             ) : tab === 'search' ? (
@@ -634,7 +645,7 @@ export default function ScanPreviewApp({
             </div>
           )}
 
-          <nav
+          {!cameraOpen ? <nav
             aria-label="Preview app"
             style={{
               display: 'flex',
@@ -643,6 +654,7 @@ export default function ScanPreviewApp({
               flexShrink: 0,
               position: 'relative',
               zIndex: 2,
+              paddingBottom: 'env(safe-area-inset-bottom)',
             }}
           >
             {([
@@ -684,7 +696,7 @@ export default function ScanPreviewApp({
                 </button>
               );
             })}
-          </nav>
+          </nav> : null}
         </div>
       </div>
     </main>

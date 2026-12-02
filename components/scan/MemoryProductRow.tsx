@@ -70,11 +70,17 @@ export default function MemoryProductRow({
   record,
   onOpen,
   onUnsave,
+  onToggleSaved,
+  saved = false,
+  lines,
   front,
 }: {
   record: RatingRecord;
   onOpen: () => void;
   onUnsave?: () => void;
+  onToggleSaved?: () => void;
+  saved?: boolean;
+  lines?: { title: string; detail: string };
   front?: string;
 }) {
   const color = VERDICT_COLORS[record.verdict];
@@ -132,7 +138,7 @@ export default function MemoryProductRow({
             lineHeight: 1.25,
             letterSpacing: '-0.01em',
           }}>
-            {record.productName}
+            {lines?.title || record.productName}
           </div>
           <div style={{
             fontSize: '0.76rem',
@@ -142,7 +148,7 @@ export default function MemoryProductRow({
             textOverflow: 'ellipsis',
             whiteSpace: 'nowrap',
           }}>
-            {record.brand}
+            {lines?.detail || record.brand}
           </div>
         </div>
         <span style={{
@@ -158,6 +164,40 @@ export default function MemoryProductRow({
           {VERDICT_LABELS[record.verdict]}
         </span>
       </button>
+      {onToggleSaved && (
+        <button
+          type="button"
+          aria-label={saved ? 'Remove from Cabinet' : 'Save to Cabinet'}
+          aria-pressed={saved}
+          onClick={(event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            onToggleSaved();
+          }}
+          style={{
+            flexShrink: 0,
+            width: 36,
+            height: 36,
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
+              fill={saved ? BRAND_GREEN : 'none'}
+              stroke={saved ? BRAND_GREEN : '#9ca39e'}
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      )}
       {onUnsave && (
         <button
           type="button"

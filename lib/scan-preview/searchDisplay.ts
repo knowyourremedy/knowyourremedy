@@ -108,6 +108,21 @@ export function searchCardTitle(record: Pick<RatingRecord, 'productName' | 'bran
   return withoutForm;
 }
 
+const SOLID_FORM = /\b(?:tablets?|caplets?|capsules?|softgels?|gelcaps?|gummies|gummy|chewables?|chews?|lozenges?|pastilles?)\b/i;
+
+/** Product title on line 1. Brand and form on line 2, without repeating the form. */
+export function searchRowLines(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>): { title: string; detail: string } {
+  const title = searchCardTitle(record) || record.productName.replace(/\s+/g, ' ').trim();
+  const brand = record.brand.replace(/\s+/g, ' ').trim();
+  const meta = formMetaLabel(record.form).replace(/\s+/g, ' ').trim();
+  const titleFold = title.toLowerCase();
+  const metaFold = meta.toLowerCase();
+  const already = !meta || metaFold === 'other' || titleFold === metaFold || titleFold.includes(metaFold);
+  const conflict = Boolean(meta) && SOLID_FORM.test(title) && SOLID_FORM.test(meta) && !titleFold.includes(metaFold);
+  const formBit = already || conflict ? '' : meta;
+  return { title, detail: [brand, formBit].filter(Boolean).join(' · ') };
+}
+
 export function searchCardLine(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>): string {
   const brand = record.brand.replace(/\s+/g, ' ').trim();
   const meta = searchCardMeta(record);
