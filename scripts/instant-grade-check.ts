@@ -705,6 +705,50 @@ if (!['#1b4332', '#1e3a5f', '#7c2d12', '#581c87', '#991b1b', '#0f5132'].includes
 for (const [raw, shape] of shapes) {
   if (containerShape(raw) !== shape) throw new Error(`${raw} shape ${containerShape(raw)} expected ${shape}`);
 }
+const cabinetCases: Array<{
+  brand: string;
+  productName: string;
+  form?: string;
+  shape?: string;
+  subtitle?: string;
+  detail?: string;
+}> = [
+  { brand: 'Sudafed', productName: 'Sudafed PE Sinus Congestion 10 mg', form: 'tablet', shape: 'blister', subtitle: 'PE Sinus Congestion', detail: '10 mg' },
+  { brand: 'Advil', productName: 'Advil Dual Action (18 caplets)', form: 'caplet', shape: 'blister', subtitle: 'Dual Action' },
+  { brand: 'NOW', productName: 'NOW L-Arginine 500 mg', form: 'capsule', subtitle: 'L-Arginine' },
+  { brand: "Nature's Way", productName: "Nature's Way St. John's Wort", form: 'capsule', subtitle: "St. John's Wort" },
+  { brand: 'NOW', productName: 'NOW 5-HTP 100 mg', form: 'capsule', subtitle: '5-HTP' },
+  { brand: 'NOW', productName: 'NOW CoQ10 100 mg', form: 'softgel', subtitle: 'CoQ10' },
+  { brand: 'Tylenol', productName: 'Tylenol 8 HR Arthritis', form: 'caplet', subtitle: '8 HR Arthritis' },
+  { brand: 'Tums', productName: 'Tums Ultra 1000 (72 ct)', form: 'chewable tablet', shape: 'bottle' },
+  { brand: 'Herb Pharm', productName: "Herb Pharm Cat's Claw (1 OZ.)", form: 'liquid', shape: 'dropper' },
+  { brand: 'Charlotte\'s Web', productName: 'CBD Hemp Oil Chocolate Mint', form: 'liquid', shape: 'liquid-amber' },
+  { brand: 'Vicks', productName: 'Vicks NyQuil Cold & Flu Nighttime Relief Liquid', form: 'liquid', shape: 'liquid-green' },
+  { brand: 'Pepto-Bismol', productName: 'Pepto Kids Chewables', form: 'chewable', shape: 'blister' },
+  { brand: 'HealthA2Z', productName: 'HealthA2Z Guaifenesin 400 mg', form: 'tablet', shape: 'bottle' },
+  { brand: 'Boiron', productName: 'Boiron Abelmoschus 30C', form: 'pellets', shape: 'pellet-tube' },
+];
+for (const item of cabinetCases) {
+  if (item.shape && containerShape(item) !== item.shape) {
+    throw new Error(`${item.productName} shape ${containerShape(item)} expected ${item.shape}`);
+  }
+  if (item.subtitle) {
+    const subtitle = cabinetShelfLabels([item])[0].subtitle ?? '';
+    if (subtitle !== item.subtitle) throw new Error(`${item.productName} subtitle ${subtitle} expected ${item.subtitle}`);
+  }
+  if (item.detail && cabinetDetailLine(item) !== item.detail) {
+    throw new Error(`${item.productName} detail ${cabinetDetailLine(item)} expected ${item.detail}`);
+  }
+}
+if (containerShape({ brand: 'Store', productName: 'Cough Drops (2 fl oz)', form: 'liquid' }) !== 'dropper') {
+  throw new Error('cough drops liquid is a dropper');
+}
+const claritinD = cabinetDetailLine({
+  productName: 'Claritin-D 12 Hour',
+  form: 'tablet',
+  extra: 'loratadine 5 mg pseudoephedrine 120 mg',
+});
+if (claritinD === '5 mg' || claritinD === '120 mg') throw new Error(`claritin-d detail ${claritinD}`);
 if (brandBandColor('Tylenol') !== '#b91c1c') throw new Error(`tylenol band ${brandBandColor('Tylenol')}`);
 if (brandBandColor('365 Whole Foods Market') !== brandBandColor('365')) throw new Error('365 band');
 if (brandBandColor('A+Health') !== '#0f766e') throw new Error(`a health band ${brandBandColor('A+Health')}`);
