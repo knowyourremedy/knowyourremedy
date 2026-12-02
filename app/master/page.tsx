@@ -184,9 +184,9 @@ export default function MasterInvitesPage() {
 
   return (
     <main className="min-h-screen bg-[#faf7f2] text-[#1a1a1a]">
-      <div className="max-w-xl mx-auto px-6 py-12">
-        <h1 className="font-serif text-3xl mb-4">Master</h1>
-        <div className="flex flex-wrap gap-2 mb-6">
+      <div className="max-w-xl mx-auto px-6 pt-16 pb-16 sm:pt-20">
+        <h1 className="font-serif text-3xl mb-6">Master</h1>
+        <div className="relative z-0 flex flex-wrap gap-2 mb-6">
           {([
             ['invites', 'Invites'],
             ['tally', 'Instant Grade Tally'],
