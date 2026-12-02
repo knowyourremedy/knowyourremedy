@@ -766,6 +766,20 @@ if (containerShape({ id: 'sudafed-pe-sinus', brand: 'Sudafed', productName: 'Sud
 if (brandBandColor('Tylenol') !== '#b91c1c') throw new Error(`tylenol band ${brandBandColor('Tylenol')}`);
 if (brandBandColor('365 Whole Foods Market') !== brandBandColor('365')) throw new Error('365 band');
 if (brandBandColor('A+Health') !== '#0f766e') throw new Error(`a health band ${brandBandColor('A+Health')}`);
+if (brandBandColor('Pepto') !== '#be185d' || brandBandColor('Pepto-Bismol') !== '#be185d') {
+  throw new Error(`pepto band ${brandBandColor('Pepto')}`);
+}
+if (brandBandColor('Sudafed') !== '#b91c1c') throw new Error(`sudafed band ${brandBandColor('Sudafed')}`);
+if (brandBandColor('Allegra') !== '#6d28d9') throw new Error(`allegra band ${brandBandColor('Allegra')}`);
+if (brandBandColor('Boiron') !== '#1d4ed8') throw new Error(`boiron band ${brandBandColor('Boiron')}`);
+const phillipsShelf = cabinetShelfLabels([{
+  brand: "Phillips'",
+  productName: "Phillips' Original Milk of Magnesia",
+  form: 'liquid',
+}]);
+if (/^['’"]/.test(phillipsShelf[0].subtitle ?? "'")) {
+  throw new Error(`phillips apostrophe ${phillipsShelf[0].subtitle}`);
+}
 const acme = brandBandColor('Acme Remedies');
 if (brandBandColor('Acme Remedies') !== acme) throw new Error('brand band not stable');
 if (!APOTHECARY_BANDS.includes(acme as typeof APOTHECARY_BANDS[number])) throw new Error(`acme band ${acme}`);

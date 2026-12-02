@@ -40,14 +40,14 @@ const BRAND_BANDS: Record<string, string> = {
   tylenol: '#b91c1c',
   advil: '#1d4ed8',
   allegra: '#6d28d9',
-  zyrtec: '#0f766e',
-  claritin: '#0284c7',
-  benadryl: '#db2777',
+  zyrtec: '#15803d',
+  claritin: '#1d4ed8',
+  benadryl: '#be185d',
   '365': '#2d4a3e',
   '365 whole foods market': '#2d4a3e',
   thorne: '#a16207',
-  'herb pharm': '#4d5e3c',
-  genexa: '#1e3a5f',
+  'herb pharm': '#166534',
+  genexa: '#0f766e',
   maryruth: '#7e2250',
   maryruths: '#7e2250',
   'nature made': '#1d4e89',
@@ -60,9 +60,9 @@ const BRAND_BANDS: Record<string, string> = {
   megafood: '#9a3412',
   zarbee: '#b45309',
   zarbees: '#b45309',
-  boiron: '#2563eb',
-  hyland: '#0e7490',
-  hylands: '#0e7490',
+  boiron: '#1d4ed8',
+  hyland: '#1e40af',
+  hylands: '#1e40af',
   major: '#b91c1c',
   kirkland: '#991b1b',
   equate: '#1e40af',
@@ -71,11 +71,47 @@ const BRAND_BANDS: Record<string, string> = {
   ahealth: '#0f766e',
   afrin: '#0369a1',
   alavert: '#0284c7',
-  mucinex: '#15803d',
+  mucinex: '#1d4ed8',
   pepto: '#be185d',
   'pepto bismol': '#be185d',
   tums: '#047857',
   culturelle: '#1d4ed8',
+  sudafed: '#b91c1c',
+  motrin: '#c2410c',
+  excedrin: '#15803d',
+  bayer: '#b91c1c',
+  robitussin: '#b91c1c',
+  coricidin: '#b91c1c',
+  aleve: '#1e3a8a',
+  pepcid: '#0369a1',
+  prilosec: '#6d28d9',
+  nexium: '#6d28d9',
+  imodium: '#15803d',
+  dulcolax: '#15803d',
+  'gas x': '#15803d',
+  miralax: '#6d28d9',
+  dramamine: '#1d4ed8',
+  phillips: '#1e3a8a',
+  bach: '#92400e',
+  rescue: '#92400e',
+  healtha2z: '#0369a1',
+  'health a2z': '#0369a1',
+  'professional formulas': '#1e3a8a',
+  'natures way': '#166534',
+  solaray: '#166534',
+  'oregons wild harvest': '#166534',
+  wishgarden: '#166534',
+  'traditional medicinals': '#166534',
+  sambucol: '#6d28d9',
+  'beekeepers naturals': '#b45309',
+  align: '#0369a1',
+  metamucil: '#c2410c',
+  benefiber: '#1d4ed8',
+  vicks: '#15803d',
+  nyquil: '#15803d',
+  dayquil: '#c2410c',
+  zzzquil: '#6d28d9',
+  'alka seltzer': '#1d4ed8',
 };
 
 export const APOTHECARY_BANDS = [
@@ -730,8 +766,8 @@ function sliceFoldedPrefix(name: string, brandFold: string): string {
     else if (folded.length && !folded.endsWith(' ')) folded += ' ';
     index += 1;
   }
-  while (index < name.length && /[\s\-–—/·,]/.test(name[index])) index += 1;
-  return name.slice(index).trim();
+  while (index < name.length && /[\s\-–—/·,'’"]/.test(name[index])) index += 1;
+  return name.slice(index).replace(/^[\s'’"]+/, '').trim();
 }
 
 function stripBrandPrefix(name: string, brand: string): string {
@@ -740,7 +776,7 @@ function stripBrandPrefix(name: string, brand: string): string {
   if (!brandFold) return trimmed;
   if (foldLabel(trimmed).startsWith(brandFold)) return sliceFoldedPrefix(trimmed, brandFold);
   const pattern = brandFold.split(' ').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[^A-Za-z0-9+]+');
-  return trimmed.replace(new RegExp(pattern, 'i'), ' ').replace(/\s+/g, ' ').trim();
+  return trimmed.replace(new RegExp(pattern, 'i'), ' ').replace(/^[\s'’"]+/, '').replace(/\s+/g, ' ').trim();
 }
 
 function presentTitleToken(raw: string): string {
@@ -762,7 +798,7 @@ function presentTitleToken(raw: string): string {
 }
 
 function cleanShelfTitle(item: ShelfLabelInput): string {
-  let name = stripBrandPrefix(item.productName.replace(/\s+/g, ' ').trim(), item.brand);
+  let name = stripBrandPrefix(item.productName.replace(/\s+/g, ' ').trim(), item.brand).replace(/^[\s'’"]+/, '');
   name = name.replace(/\bNDC\b\s*[\d-]+/gi, ' ');
   const sizeParen = /\s*\([^)]*(?:\d|oz|fl|ml|mg|mcg|iu|ct|count|ndc|fp)[^)]*\)/gi;
   for (let pass = 0; pass < 3; pass += 1) {
@@ -774,7 +810,7 @@ function cleanShelfTitle(item: ShelfLabelInput): string {
   name = name.replace(/,?\s*\b\d[\d,]*(?:\.\d+)?\s*(?:fl\.?\s*)?oz\.?\b/gi, ' ');
   name = name.replace(/,?\s*\b\d[\d,]*(?:\.\d+)?\s*(?:fl\.?\s*)?(?:oz|ml|mg|mcg|µg|iu|g|ct|count|capsules?|tablets?|softgels?|caplets?|chewables?|lozenges?|gummies|liquicaps?)\b/gi, ' ');
   name = name.replace(/\b(?:extra strength|maximum strength|dye-free|dye free|fast-acting|fast acting|daily)\b/gi, ' ');
-  name = name.replace(/\s+/g, ' ').trim().replace(/^[\s,.\-–—/·]+|[\s,.\-–—/·]+$/g, '');
+  name = name.replace(/\s+/g, ' ').trim().replace(/^[\s'’",.\-–—/·]+|[\s,.\-–—/·]+$/g, '');
   const tokens = name.split(/\s+/).filter(Boolean);
   const fillers = new Set(['the', 'and', 'with', 'for', 'a', 'of']);
   let words = tokens.filter((token) => !fillers.has(token.toLowerCase()));
