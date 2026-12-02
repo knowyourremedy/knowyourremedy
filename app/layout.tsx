@@ -19,12 +19,12 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  applicationName: 'Know Your Remedy',
+  applicationName: 'KnowYourRemedy',
   title: 'KnowYourRemedy — From the shelf to the root and everything in between',
   description: 'Clean ratings for everyday medicines, supplements, and remedies — plus essential oil safety. Honest always. No agenda.',
   appleWebApp: {
     capable: true,
-    title: 'KYR',
+    title: 'KnowYourRemedy',
     statusBarStyle: 'default',
   },
 }
