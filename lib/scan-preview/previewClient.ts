@@ -2973,6 +2973,29 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b403-green-coffee-bean-400-mg-standardized-extract': brandMark('sundown-mark.png'),
   // Glucomannan Konjac Root 1,000 mg, 90 capsules. No pack photo retrieved.
   'sundown-b403-glucomannan-konjac-root-1000-mg': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 3:00 AM PT batch 2.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official Sundown badge. Per-id only. Not a text tile. Not a letter.
+  // Folic Acid 400 mcg row is 250 tablets. The only listing is a 4-pack.
+  'sundown-b403-folic-acid-400-mcg': brandMark('sundown-mark.png'),
+  // B100 Complex With Folic Acid row is 60 caplets. The listing is a 2-pack.
+  'sundown-b403-high-potency-b100-complex-with-folic-acid': brandMark('sundown-mark.png'),
+  // Iron Free Daily Multiple 50+, 90 caplets. No pack photo retrieved.
+  'sundown-b403-iron-free-daily-multiple-50': brandMark('sundown-mark.png'),
+  // Echinacea 400 mg row is 250 capsules. No pack photo retrieved.
+  'sundown-b403-echinacea-400-mg': brandMark('sundown-mark.png'),
+  // Echinacea Plus, 100 capsules. No pack photo retrieved.
+  'sundown-b403-echinacea-plus': brandMark('sundown-mark.png'),
+  // High Potency B and C Complex, 100 tablets. No pack photo retrieved.
+  'sundown-b403-high-potency-b-and-c-complex': brandMark('sundown-mark.png'),
+  // Hydrolyzed Collagen, 120 caplets. No pack photo retrieved.
+  'sundown-b403-hydrolyzed-collagen': brandMark('sundown-mark.png'),
+  // Korean Ginseng 100 mg row is 60 capsules. No pack photo retrieved.
+  'sundown-b404-korean-ginseng-100-mg': brandMark('sundown-mark.png'),
+  // Mega Potency Green Tea, 90 capsules. The image host returned nothing.
+  'sundown-b404-mega-potency-green-tea': brandMark('sundown-mark.png'),
+  // Milk Thistle 175 mg, 60 capsules. No pack photo retrieved.
+  'sundown-b404-milk-thistle-175-mg': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20220,6 +20243,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b403-calcium-1000-mg-with-vitamin-d3': catalogShot('sundown-b403-calcium-1000-mg-with-vitamin-d3.jpg'),
   // Effervescent Vitamin C 1,000 mg, natural orange. The box prints 32 packets.
   'sundown-b403-effervescent-vitamin-c-1000-mg-natural-orange-fl': catalogShot('sundown-b403-effervescent-vitamin-c-1000-mg-natural-orange-fl.jpg'),
+  // Vitamins night run 2026-12-02 3:00 AM PT batch 2.
+  // Exact fronts. Sibling counts and strengths do not share a file.
+  // B6 100 mg. The bottle prints 100 tablets. Not the other B6 rows.
+  'sundown-b403-b6-100-mg-5719': catalogShot('sundown-b403-b6-100-mg-5719.jpg'),
+  // Chromium Picolinate 200 mcg. The bottle prints 100 tablets.
+  'sundown-b403-chromium-picolinate-200-mcg': catalogShot('sundown-b403-chromium-picolinate-200-mcg.jpg'),
+  // High Potency Biotin 1,000 mcg. The bottle prints 60 tablets. Not the other biotin rows.
+  'sundown-b403-high-potency-biotin-1000-mcg': catalogShot('sundown-b403-high-potency-biotin-1000-mcg.jpg'),
+  // Ginkgo Biloba 60 mg. The bottle prints 200 tablets. Not the 100-count row.
+  'sundown-b404-ginkgo-biloba-60-mg': catalogShot('sundown-b404-ginkgo-biloba-60-mg.jpg'),
+  // Feeling Positive St. John's Wort 300 mg. The bottle prints 150 capsules.
+  'sundown-b404-feeling-positive-st-john-s-wort-300-mg': catalogShot('sundown-b404-feeling-positive-st-john-s-wort-300-mg.jpg'),
+  // L-Carnitine 500 mg. The bottle prints 30 coated tablets.
+  'sundown-b404-l-carnitine-500-mg': catalogShot('sundown-b404-l-carnitine-500-mg.jpg'),
+  // Melatonin 5 mg. The bottle prints 90 tablets.
+  'sundown-b404-melatonin-5-mg': catalogShot('sundown-b404-melatonin-5-mg.jpg'),
+  // B Complex. The bottle prints 100 tablets.
+  'sundown-b404-b-complex': catalogShot('sundown-b404-b-complex.jpg'),
+  // Ginkgo Biloba 60 mg. The bottle prints 100 tablets. Not the 200-count row.
+  'sundown-b404-ginkgo-biloba-60-mg-240583': catalogShot('sundown-b404-ginkgo-biloba-60-mg-240583.jpg'),
+  // Glucosamine 1,000 and MSM 1,500 mg. The bottle prints 90 tablets.
+  'sundown-b404-glucosamine-1000-and-msm-1500-mg-complex': catalogShot('sundown-b404-glucosamine-1000-and-msm-1500-mg-complex.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
