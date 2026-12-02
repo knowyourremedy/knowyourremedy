@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { stripInviteParam } from '@/lib/account/inviteUrl'
 import { supabase } from '@/lib/supabase'
 
 type Mode = 'signup' | 'login'
@@ -136,12 +137,14 @@ export default function AuthForm({ showBackLink = true, initialMode = 'signup' }
             headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
             body: JSON.stringify({ termsAcceptedAt }),
           })
-          if (inviteState === 'valid' && inviteToken.trim()) {
-            await fetch('/api/invites/redeem', {
+          const token = inviteToken.trim()
+          if (token) {
+            const redeemed = await fetch('/api/invites/redeem', {
               method: 'POST',
               headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
-              body: JSON.stringify({ token: inviteToken.trim(), termsAcceptedAt }),
+              body: JSON.stringify({ token, termsAcceptedAt }),
             })
+            if (redeemed.ok) stripInviteParam()
           }
         }
       }
