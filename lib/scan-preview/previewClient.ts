@@ -2996,6 +2996,19 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b404-mega-potency-green-tea': brandMark('sundown-mark.png'),
   // Milk Thistle 175 mg, 60 capsules. No pack photo retrieved.
   'sundown-b404-milk-thistle-175-mg': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 4:15 AM PT batch 1.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official Sundown badge. Per-id only. Not a text tile. Not a letter.
+  // Zinc Lozenges plus Vitamin C row is 50 lozenges. The only listing is a 4-pack.
+  'sundown-b404-zinc-lozenges-plus-vitamin-c': brandMark('sundown-mark.png'),
+  // Korean Ginseng row is 130 capsules. No pack photo retrieved. Not the 60-capsule row.
+  'sundown-b404-korean-ginseng': brandMark('sundown-mark.png'),
+  // Advanced Double Strength Glucosamine Chondroitin, 72 caplets. No pack photo retrieved.
+  'sundown-b404-advanced-double-strength-glucosamine-chondroitin': brandMark('sundown-mark.png'),
+  // Chewable C 500 mg with rose hips, natural orange, 180 tablets. The 100-count bottle is another row.
+  'sundown-b404-chewable-c-500-mg-with-rose-hips-natural-orange-flavor': brandMark('sundown-mark.png'),
+  // Marvel The Amazing Spider-Man Complete, 60 chewables. No pack photo retrieved.
+  'sundown-b405-marvel-the-amazing-spider-man-complete': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20265,6 +20278,38 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b404-ginkgo-biloba-60-mg-240583': catalogShot('sundown-b404-ginkgo-biloba-60-mg-240583.jpg'),
   // Glucosamine 1,000 and MSM 1,500 mg. The bottle prints 90 tablets.
   'sundown-b404-glucosamine-1000-and-msm-1500-mg-complex': catalogShot('sundown-b404-glucosamine-1000-and-msm-1500-mg-complex.jpg'),
+  // Vitamins night run 2026-12-02 4:15 AM PT batch 1.
+  // Exact fronts. Sibling counts and strengths do not share a file.
+  // St. John's Wort. The bottle prints 300 mg and 72 capsules.
+  'sundown-b404-st-john-s-wort': catalogShot('sundown-b404-st-john-s-wort.jpg'),
+  // Milk Thistle. The bottle prints 175 mg and 130 capsules. Not the 60-capsule row.
+  'sundown-b404-milk-thistle': catalogShot('sundown-b404-milk-thistle.jpg'),
+  // Vitamin D3 gummies, 50 mcg (2,000 IU). The bottle prints 150 gummies. Not the 90.
+  'sundown-b405-vitamin-d3-gummies-50-mcg-2000-iu': catalogShot('sundown-b405-vitamin-d3-gummies-50-mcg-2000-iu.jpg'),
+  // B12 gummies, 500 mcg. The bottle prints 50 gummies.
+  'sundown-b405-b12-gummies-500-mcg': catalogShot('sundown-b405-b12-gummies-500-mcg.jpg'),
+  // Co Q-10 gummies, 200 mg, peach mango. The bottle prints 50 gummies.
+  'sundown-b405-co-q-10-gummies-200-mg-peach-mango-flavored': catalogShot('sundown-b405-co-q-10-gummies-200-mg-peach-mango-flavored.jpg'),
+  // Odorless Garlic. The bottle prints 100 softgels. Not the 250-softgel extract.
+  'sundown-b405-odorless-garlic': catalogShot('sundown-b405-odorless-garlic.jpg'),
+  // Vitamin D3 gummies, 50 mcg. The bottle prints 90 gummies. Not the 150.
+  'sundown-b405-vitamin-d3-gummies-50-mcg': catalogShot('sundown-b405-vitamin-d3-gummies-50-mcg.jpg'),
+  // Glucosamine Chondroitin. The bottle prints 180 caplets. Not the 120.
+  'sundown-b405-glucosamine-chondroitin': catalogShot('sundown-b405-glucosamine-chondroitin.jpg'),
+  // Maximum Strength CLA, 1,500 mg. The bottle prints 90 softgels.
+  'sundown-b405-maximum-strength-cla-1500-mg': catalogShot('sundown-b405-maximum-strength-cla-1500-mg.jpg'),
+  // Cranberry Concentrate for Her. The bottle prints 150 softgels.
+  'sundown-b405-cranberry-concentrate-for-her': catalogShot('sundown-b405-cranberry-concentrate-for-her.jpg'),
+  // Glucosamine Chondroitin. The bottle prints 120 caplets. Not the 180. Not the bonus pack.
+  'sundown-b405-glucosamine-chondroitin-277483': catalogShot('sundown-b405-glucosamine-chondroitin-277483.jpg'),
+  // Vitamin D3, 25 mcg (1,000 IU). The bottle prints 200 softgels. Not the 400.
+  'sundown-b405-vitamin-d3-25-mcg-1000-iu': catalogShot('sundown-b405-vitamin-d3-25-mcg-1000-iu.jpg'),
+  // Vitamin E, 180 mg (400 IU). The bottle prints 100 softgels. Not the 1,000 IU row.
+  'sundown-b405-vitamin-e-180-mg-400-iu': catalogShot('sundown-b405-vitamin-e-180-mg-400-iu.jpg'),
+  // Relaxation 5-HTP, 200 mg. The bottle prints 30 capsules.
+  'sundown-b405-relaxation-5-htp-200-mg': catalogShot('sundown-b405-relaxation-5-htp-200-mg.jpg'),
+  // Vitamin D3, 125 mcg (5,000 IU). The bottle prints 150 softgels. Not the liquid.
+  'sundown-b405-vitamin-d3-125-mcg-5000-iu': catalogShot('sundown-b405-vitamin-d3-125-mcg-5000-iu.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
