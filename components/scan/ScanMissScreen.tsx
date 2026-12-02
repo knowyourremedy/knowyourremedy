@@ -22,56 +22,11 @@ function Magnifier() {
   );
 }
 
-function MasterExtras() {
-  return (
-    <div style={{ marginTop: '1.1rem' }}>
-      <div style={{
-        display: 'inline-block',
-        background: GREEN,
-        color: '#fff',
-        borderRadius: 999,
-        padding: '0.2rem 0.65rem',
-        fontSize: '0.72rem',
-        fontWeight: 700,
-        letterSpacing: '0.04em',
-        textTransform: 'uppercase',
-        marginBottom: '0.65rem',
-      }}>
-        Master
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <button type="button" disabled aria-disabled="true" style={disabledButton}>
-          Publish provisional grade
-        </button>
-        <button type="button" disabled aria-disabled="true" style={disabledButton}>
-          Force-save to inbox
-        </button>
-      </div>
-      <p style={{ margin: '0.45rem 0 0', fontSize: '0.75rem', color: GRAY, lineHeight: 1.4 }}>
-        Publish is not wired. No live write.
-      </p>
-    </div>
-  );
-}
-
-const disabledButton: CSSProperties = {
-  background: '#f3f1ec',
-  color: '#8a918c',
-  border: '1px solid #e0dbd2',
-  borderRadius: 999,
-  padding: '0.7rem 0.9rem',
-  fontSize: '0.86rem',
-  fontWeight: 700,
-  fontFamily: 'inherit',
-  cursor: 'not-allowed',
-};
-
 export function ScanMissScreen({
-  isMaster,
   onSearchByName,
   onInstantGrade,
 }: {
-  isMaster: boolean;
+  isMaster?: boolean;
   onSearchByName: () => void;
   onInstantGrade: () => void;
 }) {
@@ -85,16 +40,14 @@ export function ScanMissScreen({
       <button type="button" onClick={onSearchByName} style={searchSecondary}>
         Search by name
       </button>
-      {isMaster ? <MasterExtras /> : null}
     </div>
   );
 }
 
 export function SearchEmptyMiss({
-  isMaster,
   onAddPhotos,
 }: {
-  isMaster: boolean;
+  isMaster?: boolean;
   onAddPhotos: () => void;
 }) {
   return (
@@ -106,7 +59,6 @@ export function SearchEmptyMiss({
       <button type="button" onClick={onAddPhotos} style={primaryButton}>
         Add photos of this bottle
       </button>
-      {isMaster ? <MasterExtras /> : null}
     </div>
   );
 }
