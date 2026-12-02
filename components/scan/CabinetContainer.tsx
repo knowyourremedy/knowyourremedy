@@ -38,25 +38,34 @@ const ZONE: Record<ContainerShape, CSSProperties> = {
 const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube', 'pellet-tube']);
 const PAPER = new Set<ContainerShape>(['dropper', 'liquid-amber']);
 const GLASS = new Set<ContainerShape>(['liquid', 'liquid-pink', 'liquid-green']);
-const CURVED = new Set<ContainerShape>(['bottle', 'jar', 'dropper', 'tube', 'spray', 'liquid', 'liquid-pink', 'liquid-amber', 'liquid-green', 'tub']);
 const PAPER_FACE = 'linear-gradient(90deg, #e3dacb 0%, #efe8dc 14%, #f8f4ec 28%, #f8f4ec 72%, #efe8dc 86%, #e3dacb 100%)';
 const CURVE_SHADE = 'linear-gradient(90deg, rgba(31,28,24,0.20) 0%, rgba(31,28,24,0.07) 14%, rgba(255,255,255,0.16) 32%, rgba(255,255,255,0) 52%, rgba(31,28,24,0.08) 86%, rgba(31,28,24,0.18) 100%)';
 const PELLET_INK = '#1A4E8A';
 const INK = '#1f1c18';
 const INK_SOFT = '#4a443c';
+const BLISTER_INK = '#1a1815';
 
 function brandStyle(text: string, narrow: boolean): CSSProperties {
   const words = text.trim().split(/\s+/).filter(Boolean);
   const longest = words.reduce((max, word) => Math.max(max, word.replace(/[^A-Za-z0-9+]/g, '').length), 1);
-  const inner = narrow ? 28 : 56;
-  const fitted = Math.max(4.6, Math.min(narrow ? 7.2 : 9.5, inner / (longest * 0.56)));
-  const fontSize = `${Math.round(fitted * 10) / 10}px`;
+  // Inter 700 caps: HEALTHA2Z is 6.12em, PROFESSIONAL is 7.71em. Size from the
+  // longest word in container-query units so the last letter stays inside the zone.
+  const tracking = longest >= 10 ? -0.03 : longest >= 8 ? -0.012 : narrow ? 0.01 : 0.03;
+  const em = longest * 0.68 + Math.max(0, longest - 1) * tracking;
+  const fitted = 82 / Math.max(em, 1);
+  const fontSize = `${Math.round(Math.min(narrow ? 16 : 14.2, fitted) * 10) / 10}cqw`;
   const hyphenatedName = text.includes('-') && text.replace(/[^A-Za-z0-9]/g, '').length > 10;
+  const shared: CSSProperties = {
+    fontSize,
+    letterSpacing: `${tracking}em`,
+    boxSizing: 'border-box',
+    padding: 0,
+  };
   if (words.length < 2 && !hyphenatedName) {
     return {
       ...oneLine,
       textOverflow: 'clip',
-      fontSize,
+      ...shared,
     };
   }
   return {
@@ -72,7 +81,7 @@ function brandStyle(text: string, narrow: boolean): CSSProperties {
     textAlign: 'center',
     lineHeight: 1.05,
     flexShrink: 0,
-    fontSize,
+    ...shared,
   };
 }
 
@@ -124,7 +133,7 @@ export default function CabinetContainer({
   const tight = NARROW.has(shape);
   const paper = PAPER.has(shape);
   const glass = GLASS.has(shape);
-  const curved = CURVED.has(shape);
+  const blister = shape === 'blister';
   const brandLook = brandStyle(brandLine, tight);
   const detailText = detail && detail.trim() && detail.trim().toLowerCase() !== (subtitle ?? '').trim().toLowerCase()
     && !(subtitle ?? '').toLowerCase().includes(detail.trim().toLowerCase())
@@ -132,8 +141,8 @@ export default function CabinetContainer({
     : '';
   const subtitleSize = tight ? '7px' : '8px';
   const lightInk = glass;
-  const typeColor = lightInk ? 'rgba(255,252,246,0.96)' : INK;
-  const softColor = lightInk ? 'rgba(255,248,236,0.82)' : INK_SOFT;
+  const typeColor = blister ? BLISTER_INK : lightInk ? 'rgba(255,252,246,0.96)' : INK;
+  const softColor = blister ? '#3f3830' : lightInk ? 'rgba(255,248,236,0.82)' : INK_SOFT;
   const pelletRemedy = brandLine.trim();
   const pelletSize = pelletRemedy.replace(/\s+/g, '').length <= 7
     ? '11px'
@@ -184,9 +193,10 @@ export default function CabinetContainer({
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'stretch',
-          justifyContent: 'stretch',
+          justifyContent: 'center',
           pointerEvents: 'none',
           background: 'transparent',
+          containerType: 'inline-size',
         }}>
           {shape === 'pellet-tube' ? (
             <span style={{
@@ -233,26 +243,27 @@ export default function CabinetContainer({
             <span style={{
               width: '100%',
               maxWidth: '100%',
-              height: '100%',
+              height: blister ? 'auto' : '100%',
               boxSizing: 'border-box',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
               gap: 1,
-              padding: tight ? '3px 2px' : '4px 3px',
+              padding: blister ? '4px 6%' : '3px 4%',
               overflow: 'hidden',
               position: 'relative',
-              borderRadius: paper ? 2 : 0,
+              borderRadius: paper || blister ? 2 : 0,
               backgroundImage: paper ? PAPER_FACE : 'none',
-              backgroundColor: 'transparent',
+              backgroundColor: blister ? 'rgba(252, 249, 243, 0.96)' : 'transparent',
+              borderTop: blister ? '1px solid rgba(45, 74, 62, 0.55)' : 'none',
+              borderBottom: blister ? '1px solid rgba(74, 84, 92, 0.42)' : 'none',
+              boxShadow: blister ? '0 1px 4px rgba(24, 16, 8, 0.22)' : 'none',
             }}>
               <span style={{
                 color: typeColor,
-                fontWeight: 650,
-                letterSpacing: tight ? '0.02em' : '0.06em',
+                fontWeight: blister ? 750 : 650,
                 textTransform: 'uppercase',
-                padding: '0 1px',
                 ...brandLook,
               }}>
                 {brandLine}
@@ -285,7 +296,7 @@ export default function CabinetContainer({
                   {detailText}
                 </span>
               ) : null}
-              {curved ? (
+              {paper ? (
                 <span aria-hidden="true" style={{
                   position: 'absolute',
                   inset: 0,
