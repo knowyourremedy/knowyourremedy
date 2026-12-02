@@ -77,10 +77,10 @@ export function ScanMissScreen({
 }) {
   return (
     <div style={screen}>
-      <p style={missLine}>We can grade this bottle from the label in your hand.</p>
+      <h1 style={missHeadline}>Looks like that barcode isn&apos;t registered in our catalog yet.</h1>
+      <p style={accentLine}>Not a problem, though.</p>
       <button type="button" onClick={onInstantGrade} style={instantHero}>
-        <span style={heroTitle}>Not in our catalog yet — grade it right now</span>
-        <span style={heroSub}>Snap the inactive ingredients label for an Instant Grade</span>
+        Tap here for an Instant Grade
       </button>
       <button type="button" onClick={onSearchByName} style={searchSecondary}>
         Search by name
@@ -142,43 +142,38 @@ const screen: CSSProperties = {
   boxSizing: 'border-box',
 };
 
-const missLine: CSSProperties = {
-  margin: '0 0 0.85rem',
-  fontSize: '0.95rem',
-  fontWeight: 500,
-  color: '#3a433e',
-  lineHeight: 1.45,
+const missHeadline: CSSProperties = {
+  margin: '0 0 0.35rem',
+  fontSize: '1.25rem',
+  fontWeight: 800,
+  color: BLACK,
+  lineHeight: 1.25,
+  fontFamily: 'var(--font-inter), sans-serif',
+};
+
+const accentLine: CSSProperties = {
+  margin: '0 0 1rem',
+  fontSize: '1rem',
+  fontWeight: 700,
+  color: GREEN,
+  lineHeight: 1.35,
 };
 
 const instantHero: CSSProperties = {
   width: '100%',
   margin: '0 0 0.85rem',
-  padding: '1.25rem 1.15rem',
+  padding: '1.15rem 1.1rem',
   background: GREEN,
   color: '#fff',
   border: 'none',
   borderRadius: 18,
   fontFamily: 'inherit',
-  textAlign: 'left',
+  textAlign: 'center',
+  fontWeight: 800,
+  fontSize: '1.15rem',
+  lineHeight: 1.3,
   cursor: 'pointer',
   boxShadow: '0 10px 24px rgba(45, 74, 62, 0.22)',
-};
-
-const heroTitle: CSSProperties = {
-  display: 'block',
-  fontSize: '1.28rem',
-  fontWeight: 800,
-  lineHeight: 1.25,
-  letterSpacing: '-0.01em',
-};
-
-const heroSub: CSSProperties = {
-  display: 'block',
-  marginTop: '0.45rem',
-  fontSize: '0.95rem',
-  fontWeight: 500,
-  lineHeight: 1.4,
-  color: 'rgba(255,255,255,0.92)',
 };
 
 const searchSecondary: CSSProperties = {
