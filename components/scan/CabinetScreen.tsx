@@ -24,7 +24,7 @@ import CabinetContainer from './CabinetContainer';
 const BRAND_GREEN = '#2d4a3e';
 const CANVAS = '#faf7f2';
 const DOOR_MS = 1000;
-const LIP = 20;
+const LIP = 21;
 
 function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -109,21 +109,28 @@ function ShelfLip() {
       position: 'relative',
       zIndex: 5,
       height: LIP,
-      backgroundImage: `linear-gradient(180deg, rgba(255,228,196,0.28), rgba(70,40,16,0.22)), url(${OAK_H})`,
-      backgroundRepeat: 'repeat-x',
-      backgroundSize: 'auto 100%',
-      backgroundPosition: 'center',
-      boxShadow: 'inset 0 1px 0 rgba(255,228,196,0.55)',
     }}>
+      <div style={{
+        height: 5,
+        backgroundImage: `linear-gradient(180deg, rgba(255,236,214,0.55), rgba(255,236,214,0.05)), url(${OAK_H})`,
+        backgroundRepeat: 'repeat-x',
+        backgroundSize: 'auto 100%',
+        boxShadow: 'inset 0 1px 0 rgba(255,244,226,0.85)',
+      }} />
+      <div style={{
+        height: LIP - 5,
+        backgroundImage: `linear-gradient(180deg, rgba(40,22,8,0.18), rgba(40,22,8,0.34)), url(${OAK_H})`,
+        backgroundRepeat: 'repeat-x',
+        backgroundSize: 'auto 100%',
+      }} />
       <span style={{
         position: 'absolute',
         left: 0,
         right: 0,
         top: '100%',
-        height: 26,
-        background: 'linear-gradient(180deg, rgba(28,16,6,0.30), rgba(28,16,6,0))',
+        height: 28,
+        background: 'linear-gradient(180deg, rgba(26,14,4,0.34), rgba(26,14,4,0))',
         pointerEvents: 'none',
-        zIndex: 1,
       }} />
     </div>
   );
@@ -192,8 +199,8 @@ function OakFrame({ children }: { children: ReactNode }) {
       <div style={{
         position: 'relative',
         overflow: 'hidden',
-        background: '#efe7d8',
-        boxShadow: 'inset 0 26px 22px -8px rgba(28,16,6,0.30), inset 16px 0 18px -8px rgba(28,16,6,0.16), inset -16px 0 18px -8px rgba(28,16,6,0.16)',
+        background: '#efe6d5',
+        boxShadow: 'inset 0 0 0 3px rgba(62,36,14,0.34), inset 0 28px 22px -6px rgba(26,14,4,0.34), inset 16px 0 18px -6px rgba(26,14,4,0.2), inset -16px 0 18px -6px rgba(26,14,4,0.2)',
       }}>
         {children}
       </div>
@@ -209,34 +216,43 @@ function BrassHinge({ side }: { side: 'left' | 'right' }) {
       top: '54%',
       transform: 'translateY(-50%)',
       [side]: 0,
-      width: 13,
-      height: 36,
+      width: 16,
+      height: 40,
       zIndex: 4,
       pointerEvents: 'none',
+      filter: left ? 'drop-shadow(2px 2px 2px rgba(26,14,4,0.28))' : 'drop-shadow(-2px 2px 2px rgba(26,14,4,0.28))',
     }}>
       <span style={{
         position: 'absolute',
-        top: 3,
-        bottom: 3,
-        [left ? 'left' : 'right']: -1,
-        width: 5,
-        borderRadius: 3,
-        background: 'linear-gradient(90deg, #947648, #b89b6a 48%, #947648)',
-        boxShadow: left ? '2px 1px 3px rgba(36,22,10,0.28)' : '-2px 1px 3px rgba(36,22,10,0.28)',
+        top: 2,
+        bottom: 2,
+        left: 0,
+        width: 7,
+        borderRadius: '1px 0 0 1px',
+        background: 'linear-gradient(90deg, #947648, #d8c091 70%, #b89b6a)',
       }} />
       <span style={{
         position: 'absolute',
-        top: 7,
-        bottom: 7,
-        [left ? 'left' : 'right']: 3,
-        width: 8,
-        borderRadius: 1.5,
-        background: 'linear-gradient(180deg, #b89b6a, #947648 55%, #b89b6a)',
-        boxShadow: '0 1px 2px rgba(36,22,10,0.3)',
-      }}>
-        <span style={{ position: 'absolute', top: 3, left: 2.5, width: 3, height: 3, borderRadius: '50%', background: '#5a4218' }} />
-        <span style={{ position: 'absolute', bottom: 3, left: 2.5, width: 3, height: 3, borderRadius: '50%', background: '#5a4218' }} />
-      </span>
+        top: 1,
+        bottom: 1,
+        left: 6.5,
+        width: 3,
+        borderRadius: 2,
+        background: 'linear-gradient(90deg, #6d5430, #b89b6a 55%, #6d5430)',
+      }} />
+      <span style={{
+        position: 'absolute',
+        top: 2,
+        bottom: 2,
+        right: 0,
+        width: 7,
+        borderRadius: '0 1px 1px 0',
+        background: 'linear-gradient(90deg, #b89b6a, #d8c091 30%, #947648)',
+      }} />
+      <span style={{ position: 'absolute', top: 7, left: 2, width: 2.5, height: 2.5, borderRadius: '50%', background: '#5c4524', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)' }} />
+      <span style={{ position: 'absolute', bottom: 7, left: 2, width: 2.5, height: 2.5, borderRadius: '50%', background: '#5c4524', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)' }} />
+      <span style={{ position: 'absolute', top: 7, right: 2, width: 2.5, height: 2.5, borderRadius: '50%', background: '#5c4524', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)' }} />
+      <span style={{ position: 'absolute', bottom: 7, right: 2, width: 2.5, height: 2.5, borderRadius: '50%', background: '#5c4524', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.35)' }} />
     </span>
   );
 }
@@ -245,23 +261,24 @@ function VerdictMark({ verdict }: { verdict: 'clean' | 'caution' | 'avoid' | nul
   if (verdict === 'clean') {
     return (
       <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 19c8-1 13-8 14-15-7 1-14 6-14 15z" fill="none" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
-        <path d="M9 15c2-2 4-4 7-6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+        <path d="M4.5 13.5C6 8 10 4.5 19 3.2 17.2 10 13.5 16.5 6.2 19.2 5.2 16.8 4.6 15 4.5 13.5z" fill="#fff" />
+        <path d="M8.2 13.6c1.6-1.5 3.4-2.8 6.4-3.8" fill="none" stroke="#3a6343" strokeWidth="1.3" strokeLinecap="round" />
       </svg>
     );
   }
   if (verdict === 'caution') {
     return (
       <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3.2l6.5 2.6v5.7c0 4.2-2.7 7-6.5 8.7-3.8-1.7-6.5-4.5-6.5-8.7V5.8L12 3.2z" fill="none" stroke="#b08a3e" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M12 2.6l7.2 2.9v6.4c0 4.7-3.1 7.8-7.2 9.5-4.1-1.7-7.2-4.8-7.2-9.5V5.5L12 2.6z" fill="#c6932b" />
+        <path d="M8.3 12.2l2.4 2.4 5-5.1" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
   if (verdict === 'avoid') {
     return (
       <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="8" fill="none" stroke="#9f2222" strokeWidth="2" />
-        <path d="M9 9l6 6M15 9l-6 6" fill="none" stroke="#9f2222" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="12" cy="12" r="8.4" fill="#c93b33" />
+        <path d="M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
       </svg>
     );
   }
@@ -274,10 +291,12 @@ function itemKey(item: CabinetShelfItem): string {
 
 function ShelfBay({
   shelf,
+  dimmed,
   onOpenProduct,
   onOpenScan,
 }: {
   shelf: CabinetShelf;
+  dimmed: boolean;
   onOpenProduct: (id: string) => void;
   onOpenScan: (scan: PreviouslyScannedItem) => void;
 }) {
@@ -294,12 +313,16 @@ function ShelfBay({
     : { ...cabinetScanFace(item.scan), verdict: item.scan.verdict, extra: '' });
   const labels = cabinetShelfLabels(faces);
   return (
-    <div>
+    <div style={{ opacity: dimmed ? 0.36 : 1, transition: 'opacity 220ms ease' }}>
       {rows.map((row, rowIndex) => (
         <section
           key={`${shelf.id}-${rowIndex}`}
           id={rowIndex === 0 ? shelf.id : undefined}
-          style={{ position: 'relative', scrollMarginTop: 12 }}
+          style={{
+            position: 'relative',
+            scrollMarginTop: 12,
+            background: 'radial-gradient(ellipse at 50% 38%, #f7f0e4 0%, #efe6d5 56%, #e5d8c3 100%)',
+          }}
         >
           <BrassHinge side="left" />
           <BrassHinge side="right" />
@@ -376,7 +399,7 @@ function ShelfBay({
                     color: verdict.color,
                     border: `1px solid ${verdict.border}`,
                     borderRadius: 999,
-                    boxShadow: '0 2px 5px rgba(24, 14, 4, 0.35)',
+                    boxShadow: '0 2px 6px rgba(24, 14, 4, 0.38)',
                     padding: '0.12rem 0.38rem',
                     fontSize: '0.62rem',
                     fontWeight: 700,
@@ -427,8 +450,8 @@ export default function CabinetScreen({
   const [activeShelf, setActiveShelf] = useState<string | null>(null);
   const [openScan, setOpenScan] = useState<PreviouslyScannedItem | null>(null);
   const shelves = useMemo(() => buildCabinetShelves(saved, savedScans), [saved, savedScans]);
-  const showJump = cabinetJumpBarVisible(cabinetShelfRowCount(shelves));
-  const activeId = shelves.some((shelf) => shelf.id === activeShelf) ? activeShelf : shelves[0]?.id ?? null;
+  const showJump = shelves.length >= 2 || cabinetJumpBarVisible(cabinetShelfRowCount(shelves));
+  const activeId = shelves.some((shelf) => shelf.id === activeShelf) ? activeShelf : null;
 
   useEffect(() => {
     ensureStarredScansStored();
@@ -546,6 +569,10 @@ export default function CabinetScreen({
                   type="button"
                   aria-current={selected ? 'true' : undefined}
                   onClick={() => {
+                    if (activeId === shelf.id) {
+                      setActiveShelf(null);
+                      return;
+                    }
                     setActiveShelf(shelf.id);
                     document.getElementById(shelf.id)?.scrollIntoView({
                       behavior: reduced ? 'auto' : 'smooth',
@@ -624,6 +651,7 @@ export default function CabinetScreen({
                 <ShelfBay
                   key={shelf.id}
                   shelf={shelf}
+                  dimmed={activeId != null && activeId !== shelf.id}
                   onOpenProduct={onOpenProduct}
                   onOpenScan={setOpenScan}
                 />

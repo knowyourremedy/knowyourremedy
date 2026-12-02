@@ -724,9 +724,9 @@ export function cabinetScanFace(scan: PreviouslyScannedItem): { brand: string; p
 }
 
 export function cabinetVerdictStyle(verdict: Verdict | null): { label: string; background: string; color: string; border: string } {
-  if (verdict === 'clean') return { label: VERDICT_LABELS.clean, background: '#2d4a3e', color: '#fff', border: 'transparent' };
-  if (verdict === 'caution') return { label: VERDICT_LABELS.caution, background: '#f6eedb', color: '#4a3b1f', border: '#dec99a' };
-  if (verdict === 'avoid') return { label: VERDICT_LABELS.avoid, background: '#fdf4f4', color: '#9f2222', border: '#e8c2c2' };
+  if (verdict === 'clean') return { label: VERDICT_LABELS.clean, background: '#3a6343', color: '#fff', border: 'transparent' };
+  if (verdict === 'caution') return { label: VERDICT_LABELS.caution, background: '#f7edd6', color: '#4a3b1f', border: '#e6d3a8' };
+  if (verdict === 'avoid') return { label: VERDICT_LABELS.avoid, background: '#fdf3f2', color: '#8f2a24', border: '#f0d0cc' };
   return { label: "Can't grade", background: '#f4f1ea', color: '#5a635e', border: '#e2dcd0' };
 }
 
