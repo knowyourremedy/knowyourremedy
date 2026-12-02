@@ -62,6 +62,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
 
   useEffect(() => {
     const loadData = async () => {
+      const invite = new URLSearchParams(window.location.search).get('invite')?.trim()
       setLoading(true)
 
       const [profileRes, familyRes] = await Promise.all([
@@ -87,7 +88,6 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
             body: JSON.stringify({ termsAcceptedAt: accepted }),
           })
         }
-        const invite = new URLSearchParams(window.location.search).get('invite')?.trim()
         if (invite && current?.plan_status === 'founding_free') {
           stripInviteParam()
         } else if (invite) {
