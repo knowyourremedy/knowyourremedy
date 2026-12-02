@@ -6,16 +6,21 @@ import { supabase } from '@/lib/supabase'
 
 type Mode = 'signup' | 'login'
 
-export default function AuthForm({ showBackLink = true }: { showBackLink?: boolean } = {}) {
-  const [mode, setMode] = useState<Mode>('signup')
+export default function AuthForm({ showBackLink = true, initialMode = 'signup' }: { showBackLink?: boolean; initialMode?: Mode } = {}) {
+  const [mode, setMode] = useState<Mode>(initialMode)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [dateOfBirth, setDateOfBirth] = useState('')
   const [isGuardian, setIsGuardian] = useState(false)
   const [agreedToTerms, setAgreedToTerms] = useState(false)
-  const [inviteToken, setInviteToken] = useState('')
-  const [inviteState, setInviteState] = useState<'idle' | 'valid' | 'used' | 'revoked' | 'missing' | 'checking'>('idle')
+  const [inviteToken, setInviteToken] = useState(() => {
+    if (typeof window === 'undefined') return ''
+    return new URLSearchParams(window.location.search).get('invite')?.trim() ?? ''
+  })
+  const [checkedInvite, setCheckedInvite] = useState('')
+  const [inviteResult, setInviteResult] = useState<'valid' | 'used' | 'revoked' | 'missing'>('missing')
   const [loading, setLoading] = useState(false)
+  const [resetSending, setResetSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
 
@@ -45,29 +50,27 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
     !loading
 
   const canSubmitLogin = isValidEmail && password.length > 0 && !loading
-
-  useEffect(() => {
-    const fromUrl = new URLSearchParams(window.location.search).get('invite')?.trim() ?? ''
-    if (fromUrl) setInviteToken(fromUrl)
-  }, [])
+  const inviteTokenTrimmed = inviteToken.trim()
+  const inviteState: 'idle' | 'valid' | 'used' | 'revoked' | 'missing' | 'checking' =
+    !inviteTokenTrimmed ? 'idle' : checkedInvite === inviteTokenTrimmed ? inviteResult : 'checking'
 
   useEffect(() => {
     const token = inviteToken.trim()
-    if (!token) {
-      setInviteState('idle')
-      return
-    }
-    setInviteState('checking')
+    if (!token) return
     const timer = window.setTimeout(() => {
       void fetch(`/api/invites/validate?token=${encodeURIComponent(token)}`)
         .then((res) => res.json())
         .then((body: { status?: string }) => {
-          if (body.status === 'valid') setInviteState('valid')
-          else if (body.status === 'used') setInviteState('used')
-          else if (body.status === 'revoked') setInviteState('revoked')
-          else setInviteState('missing')
+          if (body.status === 'valid') setInviteResult('valid')
+          else if (body.status === 'used') setInviteResult('used')
+          else if (body.status === 'revoked') setInviteResult('revoked')
+          else setInviteResult('missing')
+          setCheckedInvite(token)
         })
-        .catch(() => setInviteState('missing'))
+        .catch(() => {
+          setInviteResult('missing')
+          setCheckedInvite(token)
+        })
     }, 250)
     return () => window.clearTimeout(timer)
   }, [inviteToken])
@@ -154,6 +157,26 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
       setError(message)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleForgotPassword = async () => {
+    setError(null)
+    setSuccessMessage(null)
+    const trimmed = email.trim()
+    if (!trimmed) {
+      setError('Enter your email above first, then click Forgot password.')
+      return
+    }
+    setResetSending(true)
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(trimmed, {
+        redirectTo: `${window.location.origin}/account?reset=1`,
+      })
+      if (resetError) setError(resetError.message)
+      else setSuccessMessage('Password reset email sent. Check your inbox.')
+    } finally {
+      setResetSending(false)
     }
   }
 
@@ -391,23 +414,11 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
                 <div className="text-center pt-2">
                   <button
                     type="button"
-                    onClick={async () => {
-                      if (!email) {
-                        setError('Enter your email above first, then click Forgot password.')
-                        return
-                      }
-                      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
-                        redirectTo: `${window.location.origin}/account`,
-                      })
-                      if (resetError) {
-                        setError(resetError.message)
-                      } else {
-                        setSuccessMessage('Password reset email sent. Check your inbox.')
-                      }
-                    }}
-                    className="text-xs text-[#2d4a3e] underline hover:text-[#1f3329]"
+                    onClick={() => { void handleForgotPassword() }}
+                    disabled={resetSending}
+                    className="text-xs text-[#2d4a3e] underline hover:text-[#1f3329] disabled:text-[#9a9a9a] disabled:no-underline disabled:cursor-not-allowed"
                   >
-                    Forgot your password?
+                    {resetSending ? 'Sending reset email...' : 'Forgot your password?'}
                   </button>
                 </div>
               )}
