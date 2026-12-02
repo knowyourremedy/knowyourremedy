@@ -2,161 +2,106 @@ import LegalPageLayout from '@/components/LegalPageLayout'
 
 export const metadata = {
   title: 'Privacy Policy | KnowYourRemedy',
-  description: 'Privacy Policy for KnowYourRemedy.com — how we collect, use, and protect your information.',
+  description: 'Privacy Policy for Know Your Remedy — what the scanner collects, what stays on your device, and how to reach us.',
 }
 
 export default function PrivacyPage() {
   return (
-    <LegalPageLayout title="Privacy Policy" lastUpdated="May 19, 2026">
+    <LegalPageLayout title="Privacy Policy" lastUpdated="December 1, 2026">
 
       <p>
-        KnowYourRemedy.com (&ldquo;KnowYourRemedy,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) respects your privacy. This Privacy Policy explains what information we collect, how we use it, who we share it with, and the choices you have. By using our website, mobile applications, or any services we offer (collectively, the &ldquo;Services&rdquo;), you agree to the practices described in this Policy.
+        This Privacy Policy explains what Know Your Remedy (&ldquo;Know Your Remedy,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects when you use KnowYourRemedy.com, the barcode scanner, search, Medicine Cabinet, Scan History, Instant Grade, and accounts (the &ldquo;Services&rdquo;), and how we use it. If you do not agree, do not use the Services.
       </p>
 
-      <h2>1. Information We Collect</h2>
-
-      <h3>Information you provide to us</h3>
+      <h2>1. Information you provide</h2>
       <p>
         When you create an account, we collect:
       </p>
       <ul>
-        <li>Email address</li>
-        <li>Password (stored in encrypted form — we never see or store your actual password in readable form)</li>
-        <li>Date of birth (used to verify you are 18 or older, or that you are an adult creating an account on behalf of a minor)</li>
-        <li>Your agreement to our Terms of Service, including the version agreed to and the timestamp</li>
+        <li>Your email address</li>
+        <li>Your password, stored by Supabase Auth in hashed form. We do not keep a readable copy of your password</li>
+        <li>Your date of birth, which the signup form uses to apply the rule that an account holder must be 18 or older</li>
+        <li>The time you accept the Terms of Service and this Privacy Policy (<em>terms_accepted_at</em>, and the related agreement timestamps on your profile)</li>
+        <li>Whether a single-use founding invite was redeemed on the account, and the membership status that follows from it</li>
       </ul>
       <p>
-        When you create a family profile, we collect:
+        If you save products, we store your Medicine Cabinet (the products you star) and your Scan History (barcodes and products you scanned, the result we showed, and a thumbnail of a bottle photo when that scan has one).
+      </p>
+      <p>
+        If you add a family profile on the account page, we store the name, date of birth, relationship, notes, and weight you choose to type. That profile is a note on your adult account. We do not use it to calculate a dose, we do not keep a dose log, and we do not share it with a caregiver.
+      </p>
+      <p>
+        If you submit a bottle photo for Instant Grade or catalog review, we store that photo. Please do not include faces, prescriptions, insurance cards, or other personal documents in a product photo.
+      </p>
+
+      <h2>2. What stays on this device, and what syncs</h2>
+      <p>
+        When you are signed out, Medicine Cabinet and Scan History stay in local storage in that browser. They are not sent to our database. Clearing the browser&rsquo;s site data deletes that local copy.
+      </p>
+      <p>
+        When you are signed in, Cabinet and History load from your account and each save, unsave, and scan is written to your account so the lists can follow you to another signed-in browser. On sign-in we also merge the items already stored in that browser into your account, matched by product or barcode, so a scan from before you signed in is not dropped. If the account tables are unavailable, the app keeps using the browser copy.
+      </p>
+
+      <h2>3. Camera and photo processing</h2>
+      <p>
+        The camera is used only while you scan a barcode or take a product photo. We do not record or upload a camera video stream. Barcode decoding runs in the browser on your device.
+      </p>
+      <p>
+        When you submit bottle photos for Instant Grade, those images are sent over HTTPS to automated vision processors so the label text and inactive ingredients can be read. The live processor is <strong>xAI</strong>. <strong>OpenAI</strong> is the fallback when the xAI read does not return. The photos are also stored in our private review inbox so we can check the read against the catalog. They are not a public gallery. Automated reading can misread small type, glare, a curved bottle, or a cropped ingredient list. An Instant Grade is for that scan, and you should compare it with the bottle in your hand.
+      </p>
+
+      <h2>4. Technical data and cookies</h2>
+      <p>
+        Our host and database keep ordinary server logs: IP address, browser and device type, and basic request diagnostics, used to run and protect the Services. We use strictly necessary cookies and local storage to keep you signed in and to remember Cabinet and History on that device.
+      </p>
+      <p>
+        We do not use third-party advertising cookies, and we do not sell personal information. You can block cookies in the browser. Sign-in and saved lists may then stop working.
+      </p>
+
+      <h2>5. How we use information, and who processes it</h2>
+      <p>
+        We use this information to run the scanner and your account, to read labels you submit, to keep Cabinet and History available when you are signed in, to apply a founding invite, to answer a correction or privacy request, and to enforce our Terms.
+      </p>
+      <p>
+        The processors that actually handle personal information are:
       </p>
       <ul>
-        <li>The name (or nickname) of the family member</li>
-        <li>Their date of birth or age</li>
-        <li>Their weight (used to calculate accurate dosing)</li>
-        <li>Optional notes you choose to add</li>
+        <li><strong>Supabase</strong> &mdash; account authentication, the database (with row-level security so a signed-in person reads and writes their own Cabinet and History), and private storage for review-inbox photos</li>
+        <li><strong>Vercel</strong> &mdash; web hosting and the logs that come with hosting</li>
+        <li><strong>xAI</strong> and <strong>OpenAI</strong> &mdash; reading label text from Instant Grade photos, with OpenAI only as the fallback</li>
+        <li><strong>Apple App Store</strong> and <strong>Google Play</strong> &mdash; only if you later subscribe in a native app. They bill and manage that subscription under their own policies. This website does not charge a card during the soft launch</li>
       </ul>
       <p>
-        When you log a dose, save a favorite remedy, or use other premium features, we collect:
-      </p>
-      <ul>
-        <li>The medication, supplement, oil, or remedy you logged</li>
-        <li>The dose amount and time</li>
-        <li>Any notes you add to that log</li>
-      </ul>
-
-      <h3>Information collected automatically</h3>
-      <p>
-        When you use the Services, we automatically collect certain technical information:
-      </p>
-      <ul>
-        <li>Device type, operating system, and browser</li>
-        <li>IP address (used for security and general location, not stored long-term)</li>
-        <li>Pages visited and features used (used to improve the Services)</li>
-        <li>Approximate location based on IP (city/region only — never your exact location)</li>
-      </ul>
-      <p>
-        We use cookies and similar technologies for authentication, security, and remembering your preferences. You can disable cookies in your browser settings, but some features of the Services may not work properly.
+        Account email, such as a confirmation or password reset, is sent through Supabase Auth. We do not sell or share your personal information for cross-context behavioral advertising. We may disclose information if the law, a subpoena, or a court requires it, or if we reasonably believe disclosure is needed to protect the rights, safety, or security of Know Your Remedy, our users, or the public. If we sell or transfer the Services, account information may transfer with them, and we will post a notice on the site.
       </p>
 
-      <h2>2. How We Use Your Information</h2>
+      <h2>6. Children</h2>
       <p>
-        We use the information we collect to:
-      </p>
-      <ul>
-        <li>Provide, maintain, and improve the Services</li>
-        <li>Calculate accurate doses for the people in your family profiles</li>
-        <li>Send dose reminders, refill reminders, and other notifications you have enabled</li>
-        <li>Authenticate your account and protect it from unauthorized access</li>
-        <li>Communicate with you about updates, new features, and important changes to the Services or to these policies</li>
-        <li>Comply with legal obligations and enforce our Terms of Service</li>
-      </ul>
-
-      <h2>3. Children&rsquo;s Privacy (COPPA Compliance)</h2>
-      <p>
-        KnowYourRemedy is not directed at children under 13 years of age, and we do not knowingly collect personal information directly from children under 13.
-      </p>
-      <p>
-        <strong>Family profiles for minors are different.</strong> Parents and legal guardians may create family profiles for children of any age within their own adult account. In these cases:
-      </p>
-      <ul>
-        <li>The information is provided by the parent or guardian, not by the child</li>
-        <li>The parent or guardian is the account holder and controls all the data</li>
-        <li>The parent or guardian may delete the child&rsquo;s profile at any time</li>
-        <li>We do not market to minors and do not display advertising to family profiles</li>
-      </ul>
-      <p>
-        If you believe a child has created their own account in violation of our Terms, please contact us at <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a> and we will promptly delete the account.
+        The Services are for adults 18 and older. They are not directed to children under 13, and we do not knowingly let a child under 13 create an account. If you believe a child has an account, email <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a> and we will delete it.
       </p>
 
-      <h2>4. How We Share Your Information</h2>
+      <h2>7. Security and retention</h2>
       <p>
-        <strong>We do not sell your personal information.</strong> We do not rent your information to advertisers. We do not share your individual health data, dose logs, or family profile information with third parties for marketing purposes.
+        Pages are served over HTTPS. Passwords are hashed by Supabase Auth. Row-level security limits Cabinet and History rows to the signed-in account that owns them. Review-inbox photos sit in private storage that is not a public catalog.
       </p>
       <p>
-        We share information only in the following limited circumstances:
-      </p>
-      <ul>
-        <li><strong>Service providers:</strong> We use trusted third-party services to operate the Services, including Supabase (database and authentication), Vercel (hosting), and our email service provider. These providers process information only on our behalf and under strict confidentiality obligations.</li>
-        <li><strong>Affiliate links:</strong> When you click an affiliate link on our Services (such as a link to iHerb, Amazon, Vitacost, Thrive Market, or Plant Therapy), the destination retailer collects its own information according to its own privacy policy. We do not share your account information with these retailers.</li>
-        <li><strong>Caregiver sharing (premium feature):</strong> If you choose to share a family profile with a caregiver, that caregiver will see the information you explicitly share. This sharing is at your direction and can be revoked at any time.</li>
-        <li><strong>Legal compliance:</strong> We may disclose information if required by law, subpoena, or court order, or if we believe disclosure is necessary to protect the rights, property, or safety of KnowYourRemedy, our users, or the public.</li>
-        <li><strong>Business transfers:</strong> If KnowYourRemedy is acquired, merged, or sells assets, your information may be transferred as part of that transaction. We will notify you before this happens.</li>
-      </ul>
-
-      <h2>5. Data Security</h2>
-      <p>
-        We use industry-standard security measures to protect your information, including:
-      </p>
-      <ul>
-        <li>Encrypted password storage (we never store passwords in readable form)</li>
-        <li>Encrypted connections (HTTPS) on every page of the Services</li>
-        <li>Row-level security on all database tables — users can only access their own data</li>
-        <li>Regular security audits of our infrastructure</li>
-      </ul>
-      <p>
-        However, no system is 100% secure. We cannot guarantee absolute security of your information.
+        We keep account information while the account is open. If you email <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a> and ask us to delete the account, we delete the personal information we hold for it within 30 days, except for records we must keep to comply with law, resolve a dispute, or prevent fraud. Local Cabinet and History on a signed-out browser stay on that device until you clear site data. No method of storage or transmission is perfectly secure.
       </p>
 
-      <h2>6. Your Rights and Choices</h2>
+      <h2>8. Your privacy rights</h2>
       <p>
-        You have the following rights regarding your information:
+        Depending on where you live, including under the California Consumer Privacy Act and California Privacy Rights Act, and under similar laws in other U.S. states, you may have the right to know and access the personal information we hold, to correct it, to delete it, to receive a portable copy, and not to be discriminated against for exercising those rights. We do not sell personal information and we do not share it for cross-context behavioral advertising, so there is no sale or share to opt out of.
       </p>
-      <ul>
-        <li><strong>Access:</strong> View all the information we have associated with your account by visiting your account page</li>
-        <li><strong>Update:</strong> Correct or update any information at any time</li>
-        <li><strong>Delete:</strong> Delete your account and all associated data at any time from your account page, or by emailing us</li>
-        <li><strong>Export:</strong> Request a copy of your data in a portable format</li>
-        <li><strong>Opt out of marketing:</strong> Unsubscribe from any marketing email using the link at the bottom of the email</li>
-      </ul>
       <p>
-        Residents of California, Colorado, Connecticut, Utah, Virginia, and other states with comprehensive privacy laws have additional rights under those laws, including the right to know what information is collected and to opt out of certain processing. To exercise these rights, email us at <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a>.
+        Email <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a> to exercise a request. We may need to confirm that the request comes from the account holder. You may use an authorized agent where your state allows it, with proof of authorization. If we deny a request, you may appeal by replying to that email.
       </p>
 
-      <h2>7. Data Retention</h2>
+      <h2>9. Changes and contact</h2>
       <p>
-        We retain your account information for as long as your account is active. If you delete your account, we permanently delete your personal information within 30 days, except where retention is required by law or for legitimate business purposes (such as fraud prevention or financial records).
+        We may update this Policy. The &ldquo;Last updated&rdquo; date shows the latest revision. If a change is material, we will post the new Policy and, when we have your email, send a notice. Continued use after the update means you accept the revised Policy.
       </p>
       <p>
-        Dose logs and family profile information are deleted along with the account.
-      </p>
-
-      <h2>8. International Users</h2>
-      <p>
-        KnowYourRemedy is operated from the United States. If you access the Services from outside the United States, you understand that your information will be transferred to, stored, and processed in the United States, which may have different data protection laws than your country.
-      </p>
-
-      <h2>9. Third-Party Links</h2>
-      <p>
-        The Services contain links to third-party websites, including affiliate retailers. We are not responsible for the privacy practices of those sites. We encourage you to review their privacy policies before providing any information.
-      </p>
-
-      <h2>10. Changes to This Privacy Policy</h2>
-      <p>
-        We may update this Policy from time to time. The &ldquo;Last updated&rdquo; date at the top of this page reflects the most recent revision. Material changes will be communicated to registered users by email and through a notice on the Services. Continued use of the Services after an update constitutes acceptance of the revised Policy.
-      </p>
-
-      <h2>11. Contact Us</h2>
-      <p>
-        Questions about this Privacy Policy or about your personal information? Email us at <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a>.
+        Privacy questions and deletion requests: <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a>.
       </p>
 
     </LegalPageLayout>
