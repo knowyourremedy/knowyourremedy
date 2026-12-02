@@ -3114,6 +3114,14 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b405-advanced-formula-sunvite-with-biotin': brandMark('sundown-mark.png'),
   // Phytosterol Complex with beta sitosterol, 100 softgels. No pack photo.
   'sundown-b405-phytosterol-complex-with-beta-sitosterol': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 7:20 AM PT batch 1.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official Sundown badge. Per-id only. Not a text tile. Not a letter.
+  // Vision Guard iShield, 60 softgels. No UPC on the row. The carton
+  // that prints 60 softgels is the barcoded sibling. Do not glue it here.
+  'sundown-b403-vision-guard-ishield': brandMark('sundown-mark.png'),
+  // Biotin 7500 mcg, 75 tablets. No UPC and no pack photo retrieved.
+  'sundown-b403-biotin-7500-mcg': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20549,6 +20557,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Preservative-free vitamin E 200 IU, dl-alpha. The bottle prints 150 softgels, 50 more free.
   // Not the 400 IU bottles.
   'sundown-b405-vitamin-e-200-iu': catalogShot('sundown-b405-vitamin-e-200-iu.jpg'),
+  // Vitamins night run 2026-12-02 7:20 AM PT batch 1.
+  // Exact fronts. Sibling counts and strengths do not share a file.
+  // Calcium 1,200 mg plus vitamin D3. The bottle prints 170 softgels. Not the 300-count row.
+  'sundown-b403-calcium-1200-mg-plus-vitamin-d3-4389': catalogShot('sundown-b403-calcium-1200-mg-plus-vitamin-d3-4389.jpg'),
+  // Biotin 10,000 mcg. The bottle prints 120 capsules.
+  'sundown-b403-biotin-10-000-mcg': catalogShot('sundown-b403-biotin-10-000-mcg.jpg'),
+  // Fish Oil 1,200 mg. The bottle prints 100 softgels. Not the extra-strength 200-count.
+  'sundown-b403-fish-oil-1200-mg': catalogShot('sundown-b403-fish-oil-1200-mg.jpg'),
+  // Fish Oil 1,000 mg, 300 mg omega-3. The bottle prints 72 softgels. Not the 200-count.
+  'sundown-b403-fish-oil-1000-mg-300-mg-omega-3': catalogShot('sundown-b403-fish-oil-1000-mg-300-mg-omega-3.jpg'),
+  // B12 1,000 mcg. The bottle prints 60 tablets. Not the 120-count timed-release bottle.
+  'sundown-b403-b12-1000-mcg': catalogShot('sundown-b403-b12-1000-mcg.jpg'),
+  // Garcinia Cambogia. The bottle prints 90 capsules.
+  'sundown-b403-garcinia-cambogia': catalogShot('sundown-b403-garcinia-cambogia.jpg'),
+  // Co Q-10 100 mg. The bottle prints 100 softgels. Not the 40-count bottle.
+  'sundown-b403-co-q-10-100-mg': catalogShot('sundown-b403-co-q-10-100-mg.jpg'),
+  // B6 100 mg. The bottle prints 150 tablets. Not the 50 mg bottle.
+  'sundown-b403-b6-100-mg': catalogShot('sundown-b403-b6-100-mg.jpg'),
+  // Folate 666 mcg DFE (400 mcg folic acid). The bottle prints 350 tablets.
+  'sundown-b403-folate-666-mcg-dfe-400-mcg-folic-acid': catalogShot('sundown-b403-folate-666-mcg-dfe-400-mcg-folic-acid.jpg'),
+  // Biotin 5,000 mcg. The bottle prints 60 capsules. Not the 10,000 mcg bottle.
+  'sundown-b403-biotin-5000-mcg': catalogShot('sundown-b403-biotin-5000-mcg.jpg'),
+  // B12 1,500 mcg. The bottle prints timed release, 60 tablets.
+  'sundown-b403-b12-1500-mcg': catalogShot('sundown-b403-b12-1500-mcg.jpg'),
+  // DHEA 50 mg. The bottle prints 60 tablets. Not a 3-pack.
+  'sundown-b403-dhea-50-mg': catalogShot('sundown-b403-dhea-50-mg.jpg'),
+  // Complete Omega. The bottle prints 90 softgels.
+  'sundown-b403-complete-omega': catalogShot('sundown-b403-complete-omega.jpg'),
+  // Essential Zinc 50 mg. The bottle prints 100 caplets.
+  'sundown-b403-essential-zinc-50-mg': catalogShot('sundown-b403-essential-zinc-50-mg.jpg'),
+  // Vision Guard iShield. The carton prints 60 softgels. UPC 030768763848.
+  // Not the no-UPC row.
+  'sundown-b403-vision-guard-ishield-3848': catalogShot('sundown-b403-vision-guard-ishield-3848.jpg'),
+  // B6 50 mg. The bottle prints 150 tablets. Not the 100 mg bottle.
+  'sundown-b403-b6-50-mg': catalogShot('sundown-b403-b6-50-mg.jpg'),
+  // Cinnamon 1,000 mg. The bottle prints 200 capsules. Not the 500 mg bottle.
+  'sundown-b403-cinnamon-1000-mg': catalogShot('sundown-b403-cinnamon-1000-mg.jpg'),
+  // B12 500 mcg. The bottle prints 200 tablets.
+  'sundown-b403-b12-500-mcg': catalogShot('sundown-b403-b12-500-mcg.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
