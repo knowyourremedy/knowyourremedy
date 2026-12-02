@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Know Your Remedy',
-    short_name: 'KYR',
+    name: 'KnowYourRemedy',
+    short_name: 'KnowYourRemedy',
     start_url: '/',
     display: 'standalone',
     background_color: '#faf7f2',
