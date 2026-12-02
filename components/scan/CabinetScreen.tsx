@@ -295,12 +295,14 @@ function ShelfBay({
   scrollMarginTop,
   onOpenProduct,
   onOpenScan,
+  onUnsave,
 }: {
   shelf: CabinetShelf;
   dimmed: boolean;
   scrollMarginTop: number;
   onOpenProduct: (id: string) => void;
   onOpenScan: (scan: PreviouslyScannedItem) => void;
+  onUnsave: (id: string) => void;
 }) {
   const rows: CabinetShelfItem[][] = [];
   for (let index = 0; index < shelf.items.length; index += 3) rows.push(shelf.items.slice(index, index + 3));
@@ -388,6 +390,42 @@ function ShelfBay({
                       else onOpenScan(item.scan);
                     }}
                   />
+                  <button
+                    type="button"
+                    aria-label={`Remove ${face.productName || face.brand} from cabinet`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      const id = item.kind === 'product' ? item.record.id : item.scan.id;
+                      if (item.kind === 'scan') toggleSavedScanId(id);
+                      onUnsave(id);
+                    }}
+                    style={{
+                      position: 'absolute',
+                      top: 2,
+                      right: 2,
+                      zIndex: 8,
+                      width: 36,
+                      height: 36,
+                      padding: 0,
+                      border: 'none',
+                      background: 'transparent',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
+                        fill={BRAND_GREEN}
+                        stroke={BRAND_GREEN}
+                        strokeWidth="1.6"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
                   <span style={{
                     position: 'absolute',
                     left: '50%',
@@ -668,6 +706,7 @@ export default function CabinetScreen({
                   scrollMarginTop={showJump ? 72 : 12}
                   onOpenProduct={onOpenProduct}
                   onOpenScan={setOpenScan}
+                  onUnsave={onUnsave}
                 />
               ))}
             </div>
