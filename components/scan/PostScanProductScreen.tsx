@@ -9,6 +9,7 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { ActiveIngredient, ActiveSafetyFlag, ProductImage, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import { fetchRatingById } from '@/lib/ratings/supabaseRatings';
+import { orderShownAlternatives } from '@/lib/retailChainCoverage';
 import {
   ingredientWhy,
   PENDING_DAILYMED_REVIEW,
@@ -882,13 +883,13 @@ function AlternativesBlock({
     [findRecord, record, resolved],
   );
   const matches = useMemo(() => {
-    if (stored.pendingIds.length > 0) return stored.shown;
+    if (stored.pendingIds.length > 0) return orderShownAlternatives(stored.shown);
     const needed = stored.shown.length >= 5 ? 0 : 5 - stored.shown.length;
     const already = new Set(stored.shown.map((item) => item.record.id));
-    return [
+    return orderShownAlternatives([
       ...stored.shown,
       ...fallbackProductAlternatives(record, catalog, already, needed),
-    ].slice(0, 5);
+    ]).slice(0, 5);
   }, [catalog, record, stored]);
   const waiting = stored.pendingIds.length > 0 && matches.length === 0;
   if (waiting) return null;

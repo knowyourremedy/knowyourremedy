@@ -311,6 +311,14 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
               </span>
             </div>
 
+            {isAdmin ? (
+              <a href="/master" className="block w-full px-4 py-3 text-sm font-semibold text-[#2d4a3e] hover:bg-[#fafaf7]">
+                Master Admin
+              </a>
+            ) : null}
+            <a href="/help" className="block w-full px-4 py-3 text-sm text-[#1a1a1a] hover:bg-[#fafaf7]">
+              Help
+            </a>
             <div>
               <button
                 type="button"

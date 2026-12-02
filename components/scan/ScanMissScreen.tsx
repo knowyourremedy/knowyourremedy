@@ -77,13 +77,13 @@ export function ScanMissScreen({
 }) {
   return (
     <div style={screen}>
-      <h1 style={missHeading}>Not in our database yet</h1>
-      <p style={optionsLine}>You have 2 options.</p>
-      <button type="button" onClick={onSearchByName} style={equalOption}>
-        Tap to search by name
+      <p style={missLine}>We can grade this bottle from the label in your hand.</p>
+      <button type="button" onClick={onInstantGrade} style={instantHero}>
+        <span style={heroTitle}>Not in our catalog yet — grade it right now</span>
+        <span style={heroSub}>Snap the inactive ingredients label for an Instant Grade</span>
       </button>
-      <button type="button" onClick={onInstantGrade} style={equalOption}>
-        Tap for an instant grade
+      <button type="button" onClick={onSearchByName} style={searchSecondary}>
+        Search by name
       </button>
       {isMaster ? <MasterExtras /> : null}
     </div>
@@ -142,33 +142,55 @@ const screen: CSSProperties = {
   boxSizing: 'border-box',
 };
 
-const missHeading: CSSProperties = {
-  margin: '0 0 0.4rem',
-  fontSize: '1.35rem',
-  fontWeight: 700,
-  color: BLACK,
-  lineHeight: 1.25,
-  fontFamily: 'var(--font-inter), sans-serif',
+const missLine: CSSProperties = {
+  margin: '0 0 0.85rem',
+  fontSize: '0.95rem',
+  fontWeight: 500,
+  color: '#3a433e',
+  lineHeight: 1.45,
 };
 
-const optionsLine: CSSProperties = {
-  margin: '0 0 0.9rem',
-  fontSize: '1rem',
-  fontWeight: 600,
-  color: BLACK,
-  lineHeight: 1.4,
-};
-
-const equalOption: CSSProperties = {
+const instantHero: CSSProperties = {
   width: '100%',
-  margin: '0 0 0.75rem',
-  padding: '0.95rem 1rem',
+  margin: '0 0 0.85rem',
+  padding: '1.25rem 1.15rem',
   background: GREEN,
   color: '#fff',
-  border: `2px solid ${GREEN}`,
-  borderRadius: 16,
-  fontWeight: 700,
-  fontSize: '1.05rem',
+  border: 'none',
+  borderRadius: 18,
+  fontFamily: 'inherit',
+  textAlign: 'left',
+  cursor: 'pointer',
+  boxShadow: '0 10px 24px rgba(45, 74, 62, 0.22)',
+};
+
+const heroTitle: CSSProperties = {
+  display: 'block',
+  fontSize: '1.28rem',
+  fontWeight: 800,
+  lineHeight: 1.25,
+  letterSpacing: '-0.01em',
+};
+
+const heroSub: CSSProperties = {
+  display: 'block',
+  marginTop: '0.45rem',
+  fontSize: '0.95rem',
+  fontWeight: 500,
+  lineHeight: 1.4,
+  color: 'rgba(255,255,255,0.92)',
+};
+
+const searchSecondary: CSSProperties = {
+  width: '100%',
+  margin: '0 0 0.35rem',
+  padding: '0.85rem 1rem',
+  background: '#fff',
+  color: GREEN,
+  border: '1px solid #d9d3c7',
+  borderRadius: 14,
+  fontWeight: 600,
+  fontSize: '0.95rem',
   lineHeight: 1.35,
   fontFamily: 'inherit',
   textAlign: 'center',

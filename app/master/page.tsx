@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 
@@ -14,6 +14,46 @@ type Invite = {
   used_at: string | null;
 };
 
+type Tab = 'invites' | 'tally' | 'tokens' | 'feedback';
+
+type TallyRow = {
+  id: string;
+  barcode: string | null;
+  product_name: string;
+  brand_name: string | null;
+  last_verdict: string | null;
+  scan_count: number;
+  status: 'new' | 'added' | 'ignored';
+};
+
+type TokenRow = {
+  id: string;
+  raw_token: string;
+  hit_count: number;
+  sample_products: { product_name?: string; brand_name?: string; barcode?: string }[];
+  status: 'open' | 'locked' | 'ignored';
+};
+
+type FeedbackRow = {
+  id: string;
+  user_email: string | null;
+  category: string;
+  message: string;
+  status: 'new' | 'resolved';
+  created_at: string;
+};
+
+function downloadCsv(name: string, header: string[], rows: string[][]) {
+  const lines = [header, ...rows].map((row) => row.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(','));
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 async function token(): Promise<string | null> {
   const { data } = await supabase.auth.getSession();
   return data.session?.access_token ?? null;
@@ -26,6 +66,13 @@ export default function MasterInvitesPage() {
   const [fresh, setFresh] = useState('');
   const [error, setError] = useState('');
   const [copied, setCopied] = useState('');
+  const [tab, setTab] = useState<Tab>('invites');
+  const [tallyFilter, setTallyFilter] = useState('');
+  const [tokenFilter, setTokenFilter] = useState('');
+  const [feedbackFilter, setFeedbackFilter] = useState('');
+  const [tally, setTally] = useState<TallyRow[]>([]);
+  const [tokens, setTokens] = useState<TokenRow[]>([]);
+  const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
 
   async function load() {
     const access = await token();
@@ -80,6 +127,35 @@ export default function MasterInvitesPage() {
     }
   }
 
+  async function loadQueue(path: string, filter: string) {
+    const access = await token();
+    if (!access) return null;
+    const query = filter ? `?status=${encodeURIComponent(filter)}` : '';
+    const res = await fetch(`${path}${query}`, { headers: { Authorization: `Bearer ${access}` } });
+    const body = await res.json() as { rows?: unknown[]; error?: string };
+    if (!res.ok) {
+      setError(body.error || 'That list is not ready yet.');
+      return null;
+    }
+    return body.rows ?? [];
+  }
+
+  async function setStatus(path: string, id: string, status: string, reload: () => Promise<void>) {
+    const access = await token();
+    if (!access) return;
+    const res = await fetch(path, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, status }),
+    });
+    if (!res.ok) {
+      const body = await res.json() as { error?: string };
+      setError(body.error || 'Could not update that row.');
+      return;
+    }
+    await reload();
+  }
+
   async function revoke(id: string) {
     const access = await token();
     if (!access) return;
@@ -109,7 +185,34 @@ export default function MasterInvitesPage() {
   return (
     <main className="min-h-screen bg-[#faf7f2] text-[#1a1a1a]">
       <div className="max-w-xl mx-auto px-6 py-12">
-        <h1 className="font-serif text-3xl mb-2">Invite links</h1>
+        <h1 className="font-serif text-3xl mb-4">Master</h1>
+        <div className="flex flex-wrap gap-2 mb-6">
+          {([
+            ['invites', 'Invites'],
+            ['tally', 'Instant Grade Tally'],
+            ['tokens', 'Unlocked Tokens'],
+            ['feedback', 'Feedback'],
+          ] as const).map(([key, labelText]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => {
+                setTab(key);
+                setError('');
+                if (key === 'tally') void loadQueue('/api/master/tally', tallyFilter).then((rows) => { if (rows) setTally(rows as TallyRow[]); });
+                if (key === 'tokens') void loadQueue('/api/master/tokens', tokenFilter).then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
+                if (key === 'feedback') void loadQueue('/api/master/feedback', feedbackFilter).then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
+              }}
+              className={`px-3 py-1.5 rounded-full text-sm font-semibold ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d4d1c5] text-[#3a3a3a]'}`}
+            >
+              {labelText}
+            </button>
+          ))}
+        </div>
+        {error && tab !== 'invites' ? <p className="text-sm text-[#8a2a1f] mb-4">{error}</p> : null}
+        {tab !== 'invites' ? null : (
+        <>
+        <h2 className="font-serif text-2xl mb-2">Invite links</h2>
         <p className="text-sm text-[#5c665f] mb-6">One-time founding tester links. Each link works once.</p>
         <form
           className="bg-white border border-[#e5e3dc] rounded-xl p-5 mb-6"
@@ -154,8 +257,118 @@ export default function MasterInvitesPage() {
             </li>
           ))}
         </ul>
+        </>
+        )}
+        {tab === 'tally' ? (
+          <QueuePanel
+            filter={tallyFilter}
+            filters={['', 'new', 'added', 'ignored']}
+            onFilter={(value) => {
+              setTallyFilter(value);
+              void loadQueue('/api/master/tally', value).then((rows) => { if (rows) setTally(rows as TallyRow[]); });
+            }}
+            onExport={() => downloadCsv('instant-grade-tally.csv', ['product', 'brand', 'barcode', 'verdict', 'scans', 'status'], tally.map((row) => [row.product_name, row.brand_name ?? '', row.barcode ?? '', row.last_verdict ?? '', String(row.scan_count), row.status]))}
+          >
+            {tally.map((row) => (
+              <li key={row.id} className="bg-white border border-[#e5e3dc] rounded-xl p-4 text-sm">
+                <p className="font-semibold">{row.product_name}</p>
+                <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'} · {row.barcode || 'No barcode'} · {row.last_verdict || 'ungraded'} · {row.scan_count} scans</p>
+                <StatusButtons current={row.status} options={['new', 'added', 'ignored']} onPick={(status) => void setStatus('/api/master/tally', row.id, status, async () => {
+                  const rows = await loadQueue('/api/master/tally', tallyFilter);
+                  if (rows) setTally(rows as TallyRow[]);
+                })} />
+              </li>
+            ))}
+          </QueuePanel>
+        ) : null}
+        {tab === 'tokens' ? (
+          <QueuePanel
+            filter={tokenFilter}
+            filters={['', 'open', 'locked', 'ignored']}
+            onFilter={(value) => {
+              setTokenFilter(value);
+              void loadQueue('/api/master/tokens', value).then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
+            }}
+            onExport={() => downloadCsv('unlocked-tokens.csv', ['token', 'hits', 'status', 'samples'], tokens.map((row) => [row.raw_token, String(row.hit_count), row.status, (row.sample_products ?? []).map((item) => item.product_name || '').join('; ')]))}
+          >
+            {tokens.map((row) => (
+              <li key={row.id} className="bg-white border border-[#e5e3dc] rounded-xl p-4 text-sm">
+                <p className="font-semibold">{row.raw_token}</p>
+                <p className="text-[#5c665f] mt-1">{row.hit_count} hits</p>
+                <p className="text-[#5c665f] mt-1">{(row.sample_products ?? []).map((item) => [item.brand_name, item.product_name, item.barcode].filter(Boolean).join(' · ')).join(' | ') || 'No sample yet'}</p>
+                <StatusButtons current={row.status} options={['open', 'locked', 'ignored']} onPick={(status) => void setStatus('/api/master/tokens', row.id, status, async () => {
+                  const rows = await loadQueue('/api/master/tokens', tokenFilter);
+                  if (rows) setTokens(rows as TokenRow[]);
+                })} />
+              </li>
+            ))}
+          </QueuePanel>
+        ) : null}
+        {tab === 'feedback' ? (
+          <QueuePanel
+            filter={feedbackFilter}
+            filters={['', 'new', 'resolved']}
+            onFilter={(value) => {
+              setFeedbackFilter(value);
+              void loadQueue('/api/master/feedback', value).then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
+            }}
+            onExport={() => downloadCsv('feedback.csv', ['when', 'category', 'email', 'status', 'message'], feedback.map((row) => [row.created_at, row.category, row.user_email ?? '', row.status, row.message]))}
+          >
+            {feedback.map((row) => (
+              <li key={row.id} className="bg-white border border-[#e5e3dc] rounded-xl p-4 text-sm">
+                <p className="font-semibold capitalize">{row.category} · {row.user_email || 'No email'}</p>
+                <p className="text-[#5c665f] mt-1">{new Date(row.created_at).toLocaleString()}</p>
+                <p className="mt-2 whitespace-pre-wrap">{row.message}</p>
+                <StatusButtons current={row.status} options={['new', 'resolved']} onPick={(status) => void setStatus('/api/master/feedback', row.id, status, async () => {
+                  const rows = await loadQueue('/api/master/feedback', feedbackFilter);
+                  if (rows) setFeedback(rows as FeedbackRow[]);
+                })} />
+              </li>
+            ))}
+          </QueuePanel>
+        ) : null}
         <p className="mt-8 text-sm"><Link href="/master/compare-readers" className="text-[#2d4a3e] underline">Compare readers</Link></p>
       </div>
     </main>
+  );
+}
+
+function QueuePanel({
+  filter,
+  filters,
+  onFilter,
+  onExport,
+  children,
+}: {
+  filter: string;
+  filters: string[];
+  onFilter: (value: string) => void;
+  onExport: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      <div className="flex flex-wrap gap-2 mb-4">
+        {filters.map((value) => (
+          <button key={value || 'all'} type="button" onClick={() => onFilter(value)} className={`px-3 py-1 rounded-full text-xs font-semibold ${filter === value ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d4d1c5]'}`}>
+            {value ? value[0].toUpperCase() + value.slice(1) : 'All'}
+          </button>
+        ))}
+        <button type="button" onClick={onExport} className="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#d4d1c5]">Export CSV</button>
+      </div>
+      <ul className="space-y-3">{children}</ul>
+    </div>
+  );
+}
+
+function StatusButtons({ current, options, onPick }: { current: string; options: string[]; onPick: (status: string) => void }) {
+  return (
+    <div className="flex flex-wrap gap-2 mt-3">
+      {options.map((status) => (
+        <button key={status} type="button" onClick={() => onPick(status)} className={`px-2.5 py-1 rounded-full text-xs font-semibold ${current === status ? 'bg-[#2d4a3e] text-white' : 'bg-[#f4f1ea] text-[#3a3a3a]'}`}>
+          {status[0].toUpperCase() + status.slice(1)}
+        </button>
+      ))}
+    </div>
   );
 }

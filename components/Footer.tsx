@@ -57,6 +57,7 @@ export default function Footer() {
               {[
                 { label: 'Clean Picks', href: '/clean-picks' },
                 { label: 'Oil Library', href: '/oils' },
+                { label: 'Help', href: '/help' },
               ].map((link) => (
                 <a key={link.href} href={link.href} style={{
                   fontFamily: 'var(--font-inter), sans-serif',

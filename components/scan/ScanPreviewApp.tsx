@@ -452,6 +452,23 @@ export default function ScanPreviewApp({
           flexDirection: 'column',
           position: 'relative',
         }}>
+          {!cameraOpen ? (
+            <a
+              href="/help"
+              style={{
+                position: 'absolute',
+                top: 8,
+                right: 10,
+                zIndex: 7,
+                color: BRAND_GREEN,
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                textDecoration: 'none',
+              }}
+            >
+              ? Help
+            </a>
+          ) : null}
           <div style={{
             flex: 1,
             overflow: cameraOpen || productOpen || tab === 'search' ? 'hidden' : 'auto',
@@ -718,6 +735,30 @@ export default function ScanPreviewApp({
                 </button>
               );
             })}
+            {isMasterUser ? (
+              <a
+                href="/master"
+                style={{
+                  flex: 1,
+                  background: 'none',
+                  padding: '0.65rem 0.2rem 0.75rem',
+                  minHeight: 56,
+                  color: '#8a938e',
+                  fontFamily: 'inherit',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 3,
+                  textDecoration: 'none',
+                }}
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="7.2" stroke="currentColor" strokeWidth="1.6" />
+                  <path d="M12 8.5v3.8l2.2 1.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+                <span style={{ fontSize: '0.68rem', fontWeight: 500 }}>Master</span>
+              </a>
+            ) : null}
           </nav> : null}
         </div>
       </div>

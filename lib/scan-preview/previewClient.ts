@@ -1,4 +1,5 @@
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import { chainCount } from '@/lib/retailChainCoverage';
 import { retargetStarredScanIds, withoutSameScan } from '@/lib/scan/historyDedupe';
 import { readInstantGradePanel, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
 import type { LabelIdentity } from '@/lib/scan/similarCatalog';
@@ -22730,8 +22731,15 @@ export function fallbackProductAlternatives(
     if (row.verdict === 'clean') clean.push(row);
     else if (row.verdict === 'caution') usable.push(row);
   }
+  const widerFirst = (rows: RatingRecord[]) => rows
+    .map((row, index) => ({ row, index }))
+    .sort((a, b) => {
+      const coverage = chainCount(b.row.brand) - chainCount(a.row.brand);
+      return coverage !== 0 ? coverage : a.index - b.index;
+    })
+    .map(({ row }) => row);
   const out: MatchedCleanAlternative[] = [];
-  for (const row of [...clean, ...usable]) {
+  for (const row of [...widerFirst(clean), ...widerFirst(usable)]) {
     if (out.length >= needed) break;
     out.push({ record: row, rankReason: '' });
   }
@@ -22760,6 +22768,8 @@ export function matchCleanAlternativesFrom(
   return matched
     .map((item, index) => ({ item, index }))
     .sort((a, b) => {
+      const coverage = chainCount(b.item.record.brand) - chainCount(a.item.record.brand);
+      if (coverage !== 0) return coverage;
       if (scanned.audience === 'kids') {
         const kidsA = a.item.record.audience === 'kids' ? 0 : 1;
         const kidsB = b.item.record.audience === 'kids' ? 0 : 1;
