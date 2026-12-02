@@ -106,10 +106,32 @@ const twoLine: CSSProperties = {
   WebkitBoxOrient: 'vertical',
   overflow: 'hidden',
   wordBreak: 'normal',
-  overflowWrap: 'break-word',
+  overflowWrap: 'normal',
   textAlign: 'center',
   lineHeight: 1.15,
 };
+
+function subtitleFont(text: string, tight: boolean, blister: boolean): { block: string; word: (token: string) => string } {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  const inner = blister ? 86 : 92;
+  const chars = words.reduce((sum, word) => sum + word.length, 0);
+  const lineEm = (Math.max(chars, 1) * 0.6) / (2 * 0.9);
+  const fitCqw = inner / Math.max(lineEm, 0.1);
+  const cap = tight ? 7 : 8;
+  return {
+    block: `max(5px, min(${cap}px, ${fitCqw.toFixed(2)}cqw))`,
+    word: (token: string) => {
+      const wordCqw = inner / Math.max(token.length * 0.6, 0.1);
+      return `max(4.5px, min(${cap}px, ${Math.min(fitCqw, wordCqw).toFixed(2)}cqw))`;
+    },
+  };
+}
+
+function detailFont(text: string, blister: boolean): string {
+  const inner = blister ? 86 : 92;
+  const detailCqw = inner / Math.max(text.replace(/\s+/g, '').length * 0.62, 1);
+  return `max(4.5px, min(6.5px, ${detailCqw.toFixed(2)}cqw))`;
+}
 
 export default function CabinetContainer({
   shape,
@@ -139,7 +161,7 @@ export default function CabinetContainer({
     && !(subtitle ?? '').toLowerCase().includes(detail.trim().toLowerCase())
     ? detail.trim()
     : '';
-  const subtitleSize = tight ? '7px' : '8px';
+  const fittedSubtitle = subtitle ? subtitleFont(subtitle, tight, blister) : null;
   const lightInk = glass;
   const typeColor = blister ? BLISTER_INK : lightInk ? 'rgba(255,252,246,0.96)' : INK;
   const softColor = blister ? '#3f3830' : lightInk ? 'rgba(255,248,236,0.82)' : INK_SOFT;
@@ -276,22 +298,28 @@ export default function CabinetContainer({
                   flexShrink: 0,
                 }} />
               ) : null}
-              {subtitle ? (
+              {subtitle && fittedSubtitle ? (
                 <span style={{
                   color: typeColor,
-                  fontSize: subtitleSize,
+                  fontSize: fittedSubtitle.block,
                   fontWeight: 750,
                   ...twoLine,
                 }}>
-                  {subtitle}
+                  {subtitle.trim().split(/\s+/).map((word, index) => (
+                    <span key={`${word}-${index}`} style={{ fontSize: fittedSubtitle.word(word) }}>
+                      {index ? ' ' : ''}{word}
+                    </span>
+                  ))}
                 </span>
               ) : null}
               {detailText ? (
                 <span style={{
                   color: softColor,
-                  fontSize: '6.5px',
                   fontWeight: 600,
                   ...oneLine,
+                  fontSize: detailFont(detailText, blister),
+                  textOverflow: 'clip',
+                  overflowWrap: 'normal',
                 }}>
                   {detailText}
                 </span>
