@@ -355,6 +355,7 @@ function ShelfBay({
               const face = faces[index];
               const verdict = cabinetVerdictStyle(face.verdict);
               const shape = containerShape({
+                id: item.kind === 'product' ? item.record.id : undefined,
                 form: face.form,
                 productName: face.productName,
                 brand: face.brand,

@@ -397,7 +397,9 @@ const aloLabel = cabinetShelfLabels([{
   form: 'drops',
 }]);
 if (aloLabel[0].brand !== 'Professional Formulas') throw new Error(`alo brand ${aloLabel[0].brand}`);
-if (!aloLabel[0].subtitle?.includes('A-L-O')) throw new Error(`alo line ${aloLabel[0].subtitle}`);
+if (aloLabel[0].subtitle !== 'A-L-O Liquid Drops' || aloLabel[0].subtitle.includes(')')) {
+  throw new Error(`alo line ${aloLabel[0].subtitle}`);
+}
 const codeLabels = cabinetShelfLabels([
   { brand: 'Solgar', productName: 'B-12 1000 mcg', form: 'tablet' },
   { brand: 'Solgar', productName: 'CoQ-10 100 mg', form: 'softgel' },
@@ -749,6 +751,18 @@ const claritinD = cabinetDetailLine({
   extra: 'loratadine 5 mg pseudoephedrine 120 mg',
 });
 if (claritinD === '5 mg' || claritinD === '120 mg') throw new Error(`claritin-d detail ${claritinD}`);
+if (containerShape({ id: 'bach-b297-pastilles-lemon-50', brand: 'Bach', productName: 'Bach Rescue Pastilles Lemon', form: 'lozenge' }) !== 'box') {
+  throw new Error('bach pastilles override');
+}
+if (containerShape({ brand: 'Bach', productName: 'Bach Rescue Pastilles Lemon 50 g', form: 'lozenge' }) !== 'box') {
+  throw new Error('bach pastilles rule');
+}
+if (containerShape({ brand: 'NatureWise', productName: 'NatureWise Vitamin D3 5000 IU 30 softgels', form: 'softgel' }) !== 'bottle') {
+  throw new Error('supplement small count stays a bottle');
+}
+if (containerShape({ id: 'sudafed-pe-sinus', brand: 'Sudafed', productName: 'Sudafed PE Sinus Congestion', form: 'tablet' }) !== 'blister') {
+  throw new Error('sudafed stays a blister');
+}
 if (brandBandColor('Tylenol') !== '#b91c1c') throw new Error(`tylenol band ${brandBandColor('Tylenol')}`);
 if (brandBandColor('365 Whole Foods Market') !== brandBandColor('365')) throw new Error('365 band');
 if (brandBandColor('A+Health') !== '#0f766e') throw new Error(`a health band ${brandBandColor('A+Health')}`);

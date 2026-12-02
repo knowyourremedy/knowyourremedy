@@ -3,6 +3,7 @@ import { VERDICT_LABELS } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { displayCategoryForRecord, type PreviouslyScannedItem } from '@/lib/scan-preview/previewClient';
 import { searchCardTitle } from '@/lib/scan-preview/searchDisplay';
+import { CABINET_CONTAINER_OVERRIDES } from '@/lib/scan/cabinetContainerOverrides';
 
 export { hydrateStarredScans } from '@/lib/scan-preview/previewClient';
 
@@ -206,6 +207,7 @@ export function cabinetBrandLabel(brand: string): string {
 }
 
 export type ContainerShapeInput = string | {
+  id?: string;
   form?: string;
   productName?: string;
   brand?: string;
@@ -297,20 +299,52 @@ function isKnownBlisterOtc(brand: string, name: string): boolean {
 function chewShape(brand: string, name: string): ContainerShape {
   const text = `${brand} ${name}`;
   if (/\bpepto\b/.test(text) && /\b(?:kids?|chew)/.test(text)) return 'blister';
-  if (isBottledLine(brand, name)) return 'bottle';
+  if (isBottledLine(brand, name) || isSupplement(brand, name)) return 'bottle';
   const count = packCount(name);
   if (count != null && count >= 60) return 'bottle';
   return 'blister';
+}
+
+const SUPPLEMENT_BRANDS = [
+  'naturewise', 'nature wise', 'nutricost', 'nature s bounty', 'natures bounty',
+  'spring valley', 'springvalley', 'prevagen', 'megared', 'mega red', 'schiff', 'neuriva',
+  'rainbow light', 'one a day', 'flintstones', 'airborne', 'centrum', 'vitafusion',
+  'olly', 'smarty pants', 'smartypants', 'ritual', 'hum nutrition', 'garden of life',
+];
+
+function isSupplement(brand: string, name: string): boolean {
+  if (isKnownBlisterOtc(brand, name)) return false;
+  const text = `${brand} ${name}`;
+  if (SUPPLEMENT_BRANDS.some((phrase) => mentions(text, phrase) || text.startsWith(phrase))) return true;
+  return /\b(?:vitamins?|multivitamins?|probiotics?|supplements?|omega|coq10|coq 10|collagen)\b/.test(text);
+}
+
+function isOtcDrug(brand: string, name: string): boolean {
+  if (isKnownBlisterOtc(brand, name)) return true;
+  const text = `${brand} ${name}`;
+  return /\b(?:acetaminophen|ibuprofen|naproxen|aspirin|loratadine|cetirizine|fexofenadine|diphenhydramine|doxylamine|guaifenesin|dextromethorphan|phenylephrine|pseudoephedrine|loperamide|famotidine|omeprazole|esomeprazole|levocetirizine|bisacodyl|docusate|meclizine|dimenhydrinate|chlorpheniramine|nicotine)\b/.test(text)
+    || /\b(?:tylenol|advil|motrin|aleve|sudafed|mucinex|benadryl|claritin|zyrtec|allegra|pepcid|prilosec|nexium|imodium|excedrin|alka seltzer|dramamine|nyquil|dayquil|theraflu|dulcolax|pepto)\b/.test(text);
 }
 
 function oralSolid(brand: string, name: string): ContainerShape {
   const count = packCount(name);
   if (count != null && count >= 60) return 'bottle';
   const known = isKnownBlisterOtc(brand, name);
+  if (isSupplement(brand, name) && !known) return 'bottle';
   if (isBottledLine(brand, name) && !known) return 'bottle';
   if (known) return 'blister';
-  if (count != null && count <= 48) return 'blister';
+  if (count != null && count <= 48 && isOtcDrug(brand, name)) return 'blister';
   return 'bottle';
+}
+
+function retailRule(brand: string, name: string): ContainerShape | null {
+  const text = `${brand} ${name}`;
+  if (/\bbach\b/.test(text) && /\bpastilles?\b/.test(text)) return 'box';
+  if (/\bbach\b/.test(text) && (/\brescue pearls?\b/.test(text) || /\bsleep (?:liquid )?melts?\b/.test(text))) return 'blister';
+  if (/\bboiron\b/.test(text) && /\bcamilia\b/.test(text)) return 'box';
+  if (/\bboiron\b/.test(text) && /\bcoldcalm\b/.test(text) && /\b(?:baby|kids?)\b/.test(text)) return 'box';
+  if (/\bboiron\b/.test(text) && /\bsleepcalm\b/.test(text) && /\bkids?\b/.test(text)) return 'box';
+  return null;
 }
 
 function liquidColor(text: string): ContainerShape {
@@ -400,10 +434,16 @@ function shapeFromText(brand: string, name: string, text: string): ContainerShap
   return 'bottle';
 }
 
-/** Form decides the container. The product name only refines that form. */
+/** Form decides the container. A verified id or retail rule wins first. */
 export function containerShape(input: ContainerShapeInput): ContainerShape {
+  if (input && typeof input !== 'string' && input.id) {
+    const override = CABINET_CONTAINER_OVERRIDES[input.id];
+    if (override) return override;
+  }
   const fields = readContainerFields(input);
   if (!fields.text) return 'bottle';
+  const retail = retailRule(fields.brand, fields.name);
+  if (retail) return retail;
   if (fields.form) {
     const fromForm = shapeFromForm(fields.form, fields.name, fields.brand);
     if (fromForm) return fromForm;
@@ -671,7 +711,7 @@ const LONE_TITLE_WORDS = new Set([
   'vitamin', 'kids', 'organic', 'women', 'men', 'super', 'high', 'dual', 'ultra', 'advanced',
   'formula', 'extra', 'be', 'hr', 'at', 'original', 'maximum', 'daily', 'plus',
 ]);
-const TITLE_FORM_NOISE = /^(?:tablets?|capsules?|caplets?|softgels?|gelcaps?|liquigels?|liqui-gels?|liquicaps?|chewables?|lozenges?|gummies|gummy|drops?|liquids?|syrups?|powders?|creams?|pellets?|ointments?|sprays?|mists?|gels?)$/i;
+const TITLE_FORM_NOISE = /^(?:tablets?|capsules?|caplets?|softgels?|gelcaps?|liquigels?|liqui-gels?|liquicaps?|chewables?|lozenges?|gummies|gummy|syrups?|powders?|creams?|pellets?|ointments?|sprays?|mists?|gels?)$/i;
 
 function foldLabel(value: string): string {
   return value.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9+]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -724,8 +764,13 @@ function presentTitleToken(raw: string): string {
 function cleanShelfTitle(item: ShelfLabelInput): string {
   let name = stripBrandPrefix(item.productName.replace(/\s+/g, ' ').trim(), item.brand);
   name = name.replace(/\bNDC\b\s*[\d-]+/gi, ' ');
-  name = name.replace(/\s*\([^)]*(?:\d|oz|fl|ml|mg|mcg|iu|ct|count|ndc|fp)[^)]*\)/gi, ' ');
-  name = name.replace(/\s*\([^)]*(?:\d|oz|fl|ml|mg|mcg|iu|ct|count|ndc|fp)[^)]*\)/gi, ' ');
+  const sizeParen = /\s*\([^)]*(?:\d|oz|fl|ml|mg|mcg|iu|ct|count|ndc|fp)[^)]*\)/gi;
+  for (let pass = 0; pass < 3; pass += 1) {
+    const next = name.replace(sizeParen, ' ');
+    if (next === name) break;
+    name = next;
+  }
+  name = name.replace(/\s*\)+\s*$/g, '');
   name = name.replace(/,?\s*\b\d[\d,]*(?:\.\d+)?\s*(?:fl\.?\s*)?oz\.?\b/gi, ' ');
   name = name.replace(/,?\s*\b\d[\d,]*(?:\.\d+)?\s*(?:fl\.?\s*)?(?:oz|ml|mg|mcg|µg|iu|g|ct|count|capsules?|tablets?|softgels?|caplets?|chewables?|lozenges?|gummies|liquicaps?)\b/gi, ' ');
   name = name.replace(/\b(?:extra strength|maximum strength|dye-free|dye free|fast-acting|fast acting|daily)\b/gi, ' ');
