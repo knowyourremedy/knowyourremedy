@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { AppShell } from '@/components/app/AppChrome';
 import { supabase } from '@/lib/supabase';
 
 type Row = {
@@ -214,13 +215,14 @@ export default function CompareReadersPage() {
   }
 
   if (gate === 'checking') {
-    return <main style={pageStyle}><p>Checking sign-in…</p></main>;
+    return <AppShell active="master"><main style={pageStyle}><p>Checking sign-in…</p></main></AppShell>;
   }
   if (gate === 'denied') {
-    return <main style={pageStyle}><p>Master sign-in required</p></main>;
+    return <AppShell active="master"><main style={pageStyle}><p>Master sign-in required</p></main></AppShell>;
   }
 
   return (
+    <AppShell active="master">
     <main style={pageStyle}>
       <h1 style={{ fontFamily: 'var(--font-playfair), serif', fontWeight: 500, fontSize: '1.8rem' }}>
         Label reader comparison
@@ -302,6 +304,7 @@ export default function CompareReadersPage() {
         </section>
       ))}
     </main>
+    </AppShell>
   );
 }
 
@@ -320,7 +323,7 @@ function Pill({ label, on }: { label: string; on: boolean }) {
   );
 }
 
-const pageStyle = { maxWidth: '980px', margin: '0 auto', padding: '1.5rem 1rem 4rem' };
+const pageStyle = { padding: '0.35rem 0.75rem 2.5rem' };
 const primaryButton = {
   background: '#2d4a3e',
   color: '#fff',

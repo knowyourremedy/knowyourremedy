@@ -55,8 +55,6 @@ export default function Footer() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {[
-                { label: 'Clean Picks', href: '/clean-picks' },
-                { label: 'Oil Library', href: '/oils' },
                 { label: 'Help', href: '/help' },
               ].map((link) => (
                 <a key={link.href} href={link.href} style={{

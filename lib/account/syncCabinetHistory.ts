@@ -179,3 +179,18 @@ export function startAccountSync(token: string): () => void {
     cleanup();
   };
 }
+
+/** Removes this user's scan-history rows. Cabinet rows are left alone. */
+export async function deleteRemoteScanHistory(token: string, scanIds: readonly string[] | 'all'): Promise<void> {
+  if (scanIds !== 'all' && scanIds.length === 0) return;
+  const client = userClient(token);
+  if (!client) return;
+  const { data } = await client.auth.getUser(token);
+  const userId = data.user?.id;
+  if (!userId) return;
+  if (scanIds === 'all') {
+    await client.from('user_scan_history').delete().eq('user_id', userId);
+    return;
+  }
+  await client.from('user_scan_history').delete().eq('user_id', userId).in('scan_id', [...scanIds]);
+}

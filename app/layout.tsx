@@ -1,7 +1,6 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Playfair_Display, Inter } from 'next/font/google'
 import './globals.css'
-import Nav from '@/components/Nav'
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -15,9 +14,19 @@ const inter = Inter({
   display: 'swap',
 })
 
+export const viewport: Viewport = {
+  themeColor: '#2d4a3e',
+}
+
 export const metadata: Metadata = {
+  applicationName: 'Know Your Remedy',
   title: 'KnowYourRemedy — From the shelf to the root and everything in between',
   description: 'Clean ratings for everyday medicines, supplements, and remedies — plus essential oil safety. Honest always. No agenda.',
+  appleWebApp: {
+    capable: true,
+    title: 'KYR',
+    statusBarStyle: 'default',
+  },
 }
 
 export default function RootLayout({
@@ -35,7 +44,6 @@ export default function RootLayout({
         color: '#2d2d2d',
         lineHeight: '1.6'
       }}>
-        <Nav />
         {children}
       </body>
     </html>
