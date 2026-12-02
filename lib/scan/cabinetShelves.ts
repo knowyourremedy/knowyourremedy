@@ -211,57 +211,204 @@ export type ContainerShapeInput = string | {
   brand?: string;
 } | undefined;
 
-function containerHaystack(input: ContainerShapeInput): string {
-  const raw = typeof input === 'string'
-    ? input
-    : `${input?.brand ?? ''} ${input?.productName ?? ''} ${input?.form ?? ''}`;
-  return raw.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+function containerNorm(value: string | undefined): string {
+  return (value ?? '')
+    .toLowerCase()
+    .replace(/(\d)\.(\d)/g, '$1#$2')
+    .replace(/[^a-z0-9+#]+/g, ' ')
+    .replace(/#/g, '.')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
-/** Form decides the container. Brand color only chooses among liquids. */
-export function containerShape(input: ContainerShapeInput): ContainerShape {
-  const text = containerHaystack(input);
-  if (!text) return 'bottle';
-  if (/\b(?:nasal sprays?|nasal mists?|saline mists?|saline sprays?|throat sprays?|sprays?|mists?)\b/.test(text)) {
-    return 'spray';
+function readContainerFields(input: ContainerShapeInput): { form: string; name: string; brand: string; text: string } {
+  if (typeof input === 'string' || !input) {
+    const text = containerNorm(typeof input === 'string' ? input : '');
+    return { form: '', name: text, brand: '', text };
   }
-  if (/\bvapo ?rub\b/.test(text)) return 'tube';
-  const topicalOrLiquid = /\b(?:creams?|ointments?|gels?|balms?|lotions?|pastes?|salves?|liquids?|syrups?|sprays?)\b/.test(text);
-  if (!topicalOrLiquid && /\b(?:pellets?|globules?)\b/.test(text)) return 'pellet-tube';
-  const gummy = /\b(?:gummies|gummy)\b/.test(text);
-  if (!gummy && /\b(?:chewables?|lozenges?|cough drops?|rapid melts?|meltaways?|orally disintegrating|\bodt\b|blisters?)\b/.test(text)) {
-    return 'blister';
+  const form = containerNorm(input.form);
+  const brand = containerNorm(input.brand);
+  const name = containerNorm(`${input.brand ?? ''} ${input.productName ?? ''}`);
+  const text = containerNorm(`${input.brand ?? ''} ${input.productName ?? ''} ${input.form ?? ''}`);
+  return { form, name, brand, text };
+}
+
+function mentions(text: string, phrase: string): boolean {
+  return new RegExp(`\\b${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(text);
+}
+
+const BOTTLED_LINES = [
+  'tums', 'metamucil', 'solaray', 'planetary herbals', 'culturelle', 'nature s way',
+  'nature made', 'nature s truth', 'solgar', 'garden of life', 'nordic naturals', 'jarrow',
+  'thorne', 'doctor s best', 'life extension', 'sports research', 'megafood', 'new chapter',
+  'gaia herbs', 'herb pharm', 'sundown', 'nature s answer', 'irwin naturals', 'emerald labs',
+  'vital proteins', 'barlean s', 'barleans', 'mason natural', '21st century', 'kyolic', 'flora',
+  'renew life', 'neocell', 'cymbiotika', 'professional formulas', 'healtha2z', 'health a2z',
+  'a+health', 'amazon basics', 'kirkland', 'equate', 'basic care', 'good sense', 'goodsense',
+  '365',
+];
+
+function isBottledLine(brand: string, name: string): boolean {
+  if (brand === 'now' || brand.startsWith('now ') || name.startsWith('now ')) return true;
+  if (brand === 'flora' || brand.startsWith('flora ') || name.startsWith('flora ')) return true;
+  return BOTTLED_LINES.some((phrase) => mentions(brand, phrase) || mentions(name, phrase));
+}
+
+function packCount(text: string): number | null {
+  const match = text.match(/\b(\d[\d,]*)\s*(?:ct|count|caplets?|tablets?|capsules?|softgels?|gelcaps?|liquicaps?|liqui caps?|liquigels?|liqui gels?|chewables?|lozenges?|gummies)\b/);
+  if (!match) return null;
+  const count = Number(match[1].replace(/,/g, ''));
+  return Number.isFinite(count) ? count : null;
+}
+
+function volumeOunces(text: string): number | null {
+  const ounces = text.match(/\b(\d+(?:\.\d+)?)\s*(?:fl\s*)?oz\b/);
+  if (ounces) return Number(ounces[1]);
+  const ml = text.match(/\b(\d+(?:\.\d+)?)\s*ml\b/);
+  if (ml) return Number(ml[1]) / 29.5735;
+  return null;
+}
+
+function isNamedSyrup(text: string): boolean {
+  return /\b(?:nyquil|dayquil|robitussin|pepto|phillips|elderberry syrup|cough syrup)\b/.test(text)
+    || /\bmilk of magnesia\b/.test(text);
+}
+
+function isSmallDropper(text: string): boolean {
+  if (/\b(?:tinctures?|herbal extracts?|liquid drops?|droppers?)\b/.test(text)) return true;
+  const ounces = volumeOunces(text);
+  if (ounces == null || ounces < 0.3 || ounces > 2.05) return false;
+  return !isNamedSyrup(text);
+}
+
+function isKnownBlisterOtc(brand: string, name: string): boolean {
+  const text = `${brand} ${name}`;
+  if (/\bsudafed\b/.test(text)) return true;
+  if (/\b(?:dayquil|nyquil)\b/.test(text) && /\b(?:liquicaps?|liqui caps?|liquigels?|liqui gels?|liquid gels?|gelcaps?|softgels?|capsules?)\b/.test(text)) {
+    return true;
   }
-  if (/\b(?:packets?|sachets?|strips?|effervescent)\b/.test(text)) return 'box';
-  if (/\b(?:eye drops?|ear drops?|liquid drops?|drops?|tinctures?|droppers?|essential oils?)\b/.test(text)) {
-    return 'dropper';
+  if (/\balka seltzer\b/.test(text)) return true;
+  if (/\b(?:imodium|allegra|claritin|zyrtec|benadryl|dulcolax|mucinex|pepcid|excedrin)\b/.test(text)) return true;
+  if (/\badvil\b/.test(text) && /\bdual action\b/.test(text)) return true;
+  if (/\b(?:odts?|orally disintegrating|meltaways?|dissolve tablets?|dissolving tablets?)\b/.test(text)) return true;
+  return false;
+}
+
+function chewShape(brand: string, name: string): ContainerShape {
+  const text = `${brand} ${name}`;
+  if (/\bpepto\b/.test(text) && /\b(?:kids?|chew)/.test(text)) return 'blister';
+  if (isBottledLine(brand, name)) return 'bottle';
+  const count = packCount(name);
+  if (count != null && count >= 60) return 'bottle';
+  return 'blister';
+}
+
+function oralSolid(brand: string, name: string): ContainerShape {
+  const count = packCount(name);
+  if (count != null && count >= 60) return 'bottle';
+  const known = isKnownBlisterOtc(brand, name);
+  if (isBottledLine(brand, name) && !known) return 'bottle';
+  if (known) return 'blister';
+  if (count != null && count <= 48) return 'blister';
+  return 'bottle';
+}
+
+function liquidColor(text: string): ContainerShape {
+  if (/\bpepto\b/.test(text) || /\bbismuth subsalicylate\b/.test(text)) return 'liquid-pink';
+  if (/\bphillips\b/.test(text) || /\bmilk of magnesia\b/.test(text) || /\bmagnesium hydroxide\b/.test(text)) {
+    return 'liquid';
   }
-  if (/\b(?:capsules?|tablets?|caplets?|softgels?|gelcaps?|liquid gels?|pills?)\b/.test(text)) {
-    return 'bottle';
+  if (/\bdayquil\b/.test(text) && !/\bnyquil\b/.test(text)) return 'liquid-amber';
+  const nightFlu = /\b(?:nighttime|nite)\b/.test(text) && /\b(?:cold|flu)\b/.test(text);
+  const vicksLiquid = /\bvicks\b/.test(text) && !/\b(?:sinex|vaporub|vapo rub)\b/.test(text);
+  if (/\bnyquil\b/.test(text) || nightFlu || vicksLiquid || /\bchlorophyll\b/.test(text) || /\bmint green\b/.test(text)) {
+    return 'liquid-green';
   }
-  if (/\b(?:powders?|drink mix|collagen|electrolyte powders?)\b/.test(text)) return 'tub';
-  if (/\b(?:creams?|ointments?|gels?|balms?|lotions?|pastes?|salves?)\b/.test(text)) return 'tube';
-  if (/\b(?:lozenges?|patches?|gums?|teas?|packets?|pouches?|strips?|chocolates?|wafers?|suppositories|boxes?)\b/.test(text)) {
-    return 'box';
-  }
-  if (/\b(?:gummies|gummy)\b/.test(text)) return 'jar';
-  const oral = /\b(?:liquids?|suspensions?|syrups?|elixirs?|oral solutions?|tonics?)\b/.test(text)
+  return 'liquid-amber';
+}
+
+function isOralLiquid(text: string): boolean {
+  return /\b(?:liquids?|suspensions?|syrups?|elixirs?|oral solutions?|tonics?|oils?)\b/.test(text)
     || /\bmilk of magnesia\b/.test(text)
     || /\bmagnesium hydroxide\b/.test(text);
-  if (oral) {
-    if (/\bpepto\b/.test(text) || /\bbismuth subsalicylate\b/.test(text)) return 'liquid-pink';
-    if (/\bphillips\b/.test(text) || /\bmilk of magnesia\b/.test(text) || /\bmagnesium hydroxide\b/.test(text)) {
-      return 'liquid';
-    }
-    if (/\bdayquil\b/.test(text) && !/\bnyquil\b/.test(text)) return 'liquid-amber';
-    const nightFlu = /\b(?:nighttime|nite)\b/.test(text) && /\b(?:cold|flu)\b/.test(text);
-    const vicksLiquid = /\bvicks\b/.test(text) && !/\b(?:sinex|vaporub|vapo rub)\b/.test(text);
-    if (/\bnyquil\b/.test(text) || nightFlu || vicksLiquid || /\bchlorophyll\b/.test(text) || /\bmint green\b/.test(text)) {
-      return 'liquid-green';
-    }
-    return 'liquid-amber';
+}
+
+function shapeFromForm(form: string, name: string, brand: string): ContainerShape | null {
+  const text = `${brand} ${name}`;
+  if (/\b(?:sprays?|mists?|nasal|throat)\b/.test(form)) return 'spray';
+  if (/\bvapo ?rub\b/.test(form) || /\bvapo ?rub\b/.test(text)) return 'tube';
+  if (/\b(?:pellets?|globules?)\b/.test(form)) return 'pellet-tube';
+  if (/\b(?:gummies|gummy)\b/.test(form)) return 'jar';
+  if (/\b(?:packets?|sachets?|strips?|effervescent|teas?|patches?|gums?|wafers?|suppositories|chocolates?|boxes?)\b/.test(form)) {
+    return 'box';
+  }
+  if (/\b(?:powders?|drink mix|collagen)\b/.test(form)) return 'tub';
+  if (/\b(?:creams?|ointments?|balms?|lotions?|pastes?|salves?|toothpastes?)\b/.test(form) || form === 'gel' || form === 'topical gel') {
+    return 'tube';
+  }
+  if (/\b(?:cough drops?|lozenges?|chewables?|rapid melts?|meltaways?|orally disintegrating|odts?|blisters?)\b/.test(form)) {
+    if (isSmallDropper(text) && /\bcough drops?\b/.test(form)) return 'dropper';
+    return chewShape(brand, name);
+  }
+  if (/\b(?:eye drops?|ear drops?|liquid drops?|drops?|tinctures?|droppers?|essential oils?)\b/.test(form)) return 'dropper';
+  if (/\b(?:softgels?|gelcaps?|liquid gels?|liquicaps?|liquigels?|capsules?|tablets?|caplets?|pills?)\b/.test(form)) {
+    return oralSolid(brand, name);
+  }
+  if (isOralLiquid(form) || form === 'oil') {
+    if (/\bessential oils?\b/.test(text) || isSmallDropper(`${form} ${text}`)) return 'dropper';
+    return liquidColor(text);
+  }
+  if (/\bboiron\b/.test(text) && !/\b(?:creams?|gels?|ointments?|syrups?|liquids?|meltaways?|sprays?)\b/.test(`${form} ${text}`)) {
+    return 'pellet-tube';
+  }
+  return null;
+}
+
+function shapeFromText(brand: string, name: string, text: string): ContainerShape {
+  if (/\b(?:nasal sprays?|nasal mists?|saline mists?|saline sprays?|throat sprays?|sprays?|mists?)\b/.test(text)) return 'spray';
+  if (/\bvapo ?rub\b/.test(text)) return 'tube';
+  if (/\bboiron\b/.test(text) && !/\b(?:creams?|gels?|ointments?|syrups?|liquids?|meltaways?|sprays?)\b/.test(text)) {
+    return 'pellet-tube';
+  }
+  const topicalOrLiquid = /\b(?:creams?|ointments?|gels?|balms?|lotions?|pastes?|salves?|liquids?|syrups?|sprays?)\b/.test(text);
+  if (!topicalOrLiquid && /\b(?:pellets?|globules?)\b/.test(text)) return 'pellet-tube';
+  if (isSmallDropper(text) && !/\b(?:tablets?|capsules?|caplets?|softgels?|creams?|sprays?|gummies|gummy)\b/.test(text)) {
+    return 'dropper';
+  }
+  const gummy = /\b(?:gummies|gummy)\b/.test(text);
+  if (!gummy && /\b(?:chewables?|lozenges?|cough drops?|rapid melts?|meltaways?|orally disintegrating|\bodt\b|blisters?)\b/.test(text)) {
+    return chewShape(brand, name);
+  }
+  if (/\bpepto\b/.test(text) && /\bkids?\b/.test(text)) return 'blister';
+  if (/\b(?:packets?|sachets?|strips?|effervescent)\b/.test(text)) return 'box';
+  if (/\b(?:eye drops?|ear drops?|liquid drops?|drops?|tinctures?|droppers?|essential oils?)\b/.test(text) && !/\bcough drops?\b/.test(text)) {
+    return 'dropper';
+  }
+  if (/\b(?:capsules?|tablets?|caplets?|softgels?|gelcaps?|liquid gels?|liquicaps?|liquigels?|pills?)\b/.test(text)) {
+    return oralSolid(brand, name);
+  }
+  if (/\b(?:powders?|drink mix|collagen|electrolyte powders?)\b/.test(text)) return 'tub';
+  if (/\b(?:creams?|ointments?|gels?|balms?|lotions?|pastes?|salves?|toothpastes?)\b/.test(text)) return 'tube';
+  if (!/\b(?:liquids?|syrups?)\b/.test(text) && /\b(?:patches?|gums?|teas?|packets?|pouches?|chocolates?|wafers?|suppositories|boxes?)\b/.test(text)) {
+    return 'box';
+  }
+  if (gummy) return 'jar';
+  if (isOralLiquid(text)) {
+    if ((/\bessential oils?\b/.test(text) || isSmallDropper(text)) && !isNamedSyrup(text)) return 'dropper';
+    return liquidColor(text);
   }
   return 'bottle';
+}
+
+/** Form decides the container. The product name only refines that form. */
+export function containerShape(input: ContainerShapeInput): ContainerShape {
+  const fields = readContainerFields(input);
+  if (!fields.text) return 'bottle';
+  if (fields.form) {
+    const fromForm = shapeFromForm(fields.form, fields.name, fields.brand);
+    if (fromForm) return fromForm;
+  }
+  return shapeFromText(fields.brand, fields.name, fields.text);
 }
 
 const LABEL_FILLER = /\b(?:original|extra strength|maximum strength|daily|dye[-\s]?free|fast[-\s]?acting)\b/gi;
@@ -520,8 +667,88 @@ function matchesPhrase(text: string, phrase: string): boolean {
   return new RegExp(`\\b${phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text);
 }
 
+const LONE_TITLE_WORDS = new Set([
+  'vitamin', 'kids', 'organic', 'women', 'men', 'super', 'high', 'dual', 'ultra', 'advanced',
+  'formula', 'extra', 'be', 'hr', 'at', 'original', 'maximum', 'daily', 'plus',
+]);
+const TITLE_FORM_NOISE = /^(?:tablets?|capsules?|caplets?|softgels?|gelcaps?|liquigels?|liqui-gels?|liquicaps?|chewables?|lozenges?|gummies|gummy|drops?|liquids?|syrups?|powders?|creams?|pellets?|ointments?|sprays?|mists?|gels?)$/i;
+
+function foldLabel(value: string): string {
+  return value.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9+]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function sliceFoldedPrefix(name: string, brandFold: string): string {
+  let folded = '';
+  let index = 0;
+  while (index < name.length && folded.length < brandFold.length) {
+    const lower = name[index].toLowerCase();
+    if (lower === "'" || lower === '’') {
+      index += 1;
+      continue;
+    }
+    if (/[a-z0-9+]/.test(lower)) folded += lower;
+    else if (folded.length && !folded.endsWith(' ')) folded += ' ';
+    index += 1;
+  }
+  while (index < name.length && /[\s\-–—/·,]/.test(name[index])) index += 1;
+  return name.slice(index).trim();
+}
+
+function stripBrandPrefix(name: string, brand: string): string {
+  const brandFold = foldLabel(brand);
+  const trimmed = name.trim();
+  if (!brandFold) return trimmed;
+  if (foldLabel(trimmed).startsWith(brandFold)) return sliceFoldedPrefix(trimmed, brandFold);
+  const pattern = brandFold.split(' ').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[^A-Za-z0-9+]+');
+  return trimmed.replace(new RegExp(pattern, 'i'), ' ').replace(/\s+/g, ' ').trim();
+}
+
+function presentTitleToken(raw: string): string {
+  if (/^(?:[A-Za-z]-){2,}[A-Za-z]$/.test(raw) || /^[A-Za-z]{1,4}-\d{1,3}$/.test(raw)) return raw;
+  if (/^coq-?10$/i.test(raw)) return /-/.test(raw) ? 'CoQ-10' : 'CoQ10';
+  if (/^5-htp$/i.test(raw)) return '5-HTP';
+  if (/^omega-3$/i.test(raw)) return 'Omega-3';
+  if (/^[ld]-[a-z]/i.test(raw)) {
+    const [prefix, rest] = raw.split('-');
+    return `${prefix.toUpperCase()}-${rest.charAt(0).toUpperCase()}${rest.slice(1).toLowerCase()}`;
+  }
+  if (/^(?:pe|dm|pm|am|er|xr|sr|cr|dr|hbp|at|xl|max|otc)$/i.test(raw)) return raw.toUpperCase();
+  if (/^hr$/i.test(raw)) return 'HR';
+  if (/^d3$/i.test(raw)) return 'D3';
+  if (/^b12$/i.test(raw)) return 'B12';
+  if (/^st\.?$/i.test(raw)) return 'St.';
+  if (!/[a-z]/i.test(raw)) return raw;
+  return raw.charAt(0).toUpperCase() + raw.slice(1);
+}
+
+function cleanShelfTitle(item: ShelfLabelInput): string {
+  let name = stripBrandPrefix(item.productName.replace(/\s+/g, ' ').trim(), item.brand);
+  name = name.replace(/\bNDC\b\s*[\d-]+/gi, ' ');
+  name = name.replace(/\s*\([^)]*(?:\d|oz|fl|ml|mg|mcg|iu|ct|count|ndc|fp)[^)]*\)/gi, ' ');
+  name = name.replace(/\s*\([^)]*(?:\d|oz|fl|ml|mg|mcg|iu|ct|count|ndc|fp)[^)]*\)/gi, ' ');
+  name = name.replace(/,?\s*\b\d[\d,]*(?:\.\d+)?\s*(?:fl\.?\s*)?oz\.?\b/gi, ' ');
+  name = name.replace(/,?\s*\b\d[\d,]*(?:\.\d+)?\s*(?:fl\.?\s*)?(?:oz|ml|mg|mcg|µg|iu|g|ct|count|capsules?|tablets?|softgels?|caplets?|chewables?|lozenges?|gummies|liquicaps?)\b/gi, ' ');
+  name = name.replace(/\b(?:extra strength|maximum strength|dye-free|dye free|fast-acting|fast acting|daily)\b/gi, ' ');
+  name = name.replace(/\s+/g, ' ').trim().replace(/^[\s,.\-–—/·]+|[\s,.\-–—/·]+$/g, '');
+  const tokens = name.split(/\s+/).filter(Boolean);
+  const fillers = new Set(['the', 'and', 'with', 'for', 'a', 'of']);
+  let words = tokens.filter((token) => !fillers.has(token.toLowerCase()));
+  while (words.length > 1 && TITLE_FORM_NOISE.test(words[words.length - 1])) words = words.slice(0, -1);
+  if (words.length === 1 && LONE_TITLE_WORDS.has(words[0].toLowerCase()) && tokens.length > 1) {
+    words = tokens.filter((token) => !fillers.has(token.toLowerCase()));
+  }
+  const shown: string[] = [];
+  for (const token of words) {
+    const next = shown.length ? `${shown.join(' ')} ${presentTitleToken(token)}` : presentTitleToken(token);
+    if (shown.length && next.length > 28) break;
+    shown.push(presentTitleToken(token));
+  }
+  return shown.join(' ');
+}
+
 function productFace(item: ShelfLabelInput): ProductFace {
   const text = `${item.productName} ${item.form ?? ''}`.toLowerCase();
+  const cleaned = cleanShelfTitle(item);
   const lineHit = PRODUCT_LINES.find(([phrase]) => matchesPhrase(text, phrase));
   const variantHit = NAMED_VARIANTS.find(([phrase, label]) => {
     if (lineHit && label.toLowerCase() === lineHit[1].toLowerCase()) return false;
@@ -531,29 +758,10 @@ function productFace(item: ShelfLabelInput): ProductFace {
   const activeHit = KNOWN_ACTIVES.find(([phrase]) => matchesPhrase(text, phrase));
   const form = cabinetLabelFooter(item.form, item.productName);
   const strength = text.match(/\b(\d[\d,]*)\s*iu\b/i);
-  let line = lineHit?.[1] ?? activeHit?.[1] ?? '';
-  if (!line) {
-    const brandWords = new Set(item.brand.toLowerCase().split(/[^a-z0-9+]+/).filter(Boolean));
-    const skip = new Set([
-      ...brandWords, 'allergy', 'relief', 'pain', 'cold', 'flu', 'and', 'the', 'with', 'for',
-      'nighttime', 'night', 'nite', 'daytime', 'day', 'daily', 'fast', 'acting', 'compare', 'to',
-      'dietary', 'supplement', 'ndc', 'medicine', 'multi', 'symptom', 'soothing', 'plus',
-    ]);
-    const codes = [...item.productName.matchAll(/\b(?:[A-Za-z]-){2,}[A-Za-z]\b|\b[A-Za-z]{1,4}-\d{1,3}\b/g)].map((match) => match[0]);
-    const coded = text.replace(/\b(?:[a-z]-){2,}[a-z]\b|\b[a-z]{1,4}-\d{1,3}\b/gi, (match) => match.replace(/-/g, '\u0001'));
-    const word = coded.replace(/[^a-z0-9+\u0001]+/g, ' ').split(/\s+/).find((token) => {
-      const plain = token.replace(/\u0001/g, '');
-      if (!plain || skip.has(plain) || DOSE_WORDS.has(plain) || /^\d/.test(plain)) return false;
-      return true;
-    });
-    if (word) {
-      const restored = word.replace(/\u0001/g, '-');
-      const original = codes.find((code) => code.toLowerCase() === restored);
-      line = original ?? titleCaseWords(restored);
-    } else {
-      line = form;
-    }
-  }
+  let line = lineHit?.[1] ?? activeHit?.[1] ?? cleaned;
+  if (!line) line = form;
+  if (foldLabel(line) === foldLabel(item.brand) && cleaned && foldLabel(cleaned) !== foldLabel(item.brand)) line = cleaned;
+  if (foldLabel(line) === foldLabel(item.brand) && form) line = form;
   if (line.toLowerCase() === 'chewable') line = 'Chewables';
   return {
     line,
@@ -678,11 +886,13 @@ export function cabinetJumpBarVisible(rowCount: number): boolean {
   return rowCount >= 4;
 }
 
-/** Strength, then form or count, only when the record already says it. */
+/** Strength from the product name, then one active strength, then form or count. */
 export function cabinetDetailLine(input: { productName: string; form?: string; extra?: string }): string {
-  const text = `${input.extra ?? ''} ${input.form ?? ''} ${input.productName}`;
-  const strength = text.match(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|iu|ml|%)\b/i);
-  if (strength) return strength[0].replace(/\s+/g, ' ');
+  const named = input.productName.match(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|iu)\b/i)
+    ?? input.productName.match(/\b\d+(?:\.\d+)?\s*(?:g|ml|%)\b/i);
+  if (named) return named[0].replace(/\s+/g, ' ');
+  const extras = [...`${input.extra ?? ''}`.matchAll(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|g|iu|ml|%)\b/gi)];
+  if (extras.length === 1) return extras[0][0].replace(/\s+/g, ' ');
   return cabinetLabelFooter(input.form, input.productName);
 }
 
