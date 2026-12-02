@@ -274,7 +274,7 @@ export default function Home() {
             color: '#ffffff',
             marginBottom: '2rem'
           }}>
-            Today’s price is $10/year. Lock it in for as long as you remain subscribed.
+            Early member rate: $10/year — locked in as long as you stay subscribed.
           </h2>
           <a href="/account" style={{
             display: 'inline-block',

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 
@@ -13,6 +13,8 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
   const [dateOfBirth, setDateOfBirth] = useState('')
   const [isGuardian, setIsGuardian] = useState(false)
   const [agreedToTerms, setAgreedToTerms] = useState(false)
+  const [inviteToken, setInviteToken] = useState('')
+  const [inviteState, setInviteState] = useState<'idle' | 'valid' | 'used' | 'revoked' | 'missing' | 'checking'>('idle')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
@@ -44,6 +46,32 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
 
   const canSubmitLogin = isValidEmail && password.length > 0 && !loading
 
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get('invite')?.trim() ?? ''
+    if (fromUrl) setInviteToken(fromUrl)
+  }, [])
+
+  useEffect(() => {
+    const token = inviteToken.trim()
+    if (!token) {
+      setInviteState('idle')
+      return
+    }
+    setInviteState('checking')
+    const timer = window.setTimeout(() => {
+      void fetch(`/api/invites/validate?token=${encodeURIComponent(token)}`)
+        .then((res) => res.json())
+        .then((body: { status?: string }) => {
+          if (body.status === 'valid') setInviteState('valid')
+          else if (body.status === 'used') setInviteState('used')
+          else if (body.status === 'revoked') setInviteState('revoked')
+          else setInviteState('missing')
+        })
+        .catch(() => setInviteState('missing'))
+    }, 250)
+    return () => window.clearTimeout(timer)
+  }, [inviteToken])
+
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
@@ -51,9 +79,11 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
     setLoading(true)
 
     try {
+      const termsAcceptedAt = new Date().toISOString()
       const { data, error: signUpError } = await supabase.auth.signUp({
         email,
         password,
+        options: { data: { terms_accepted_at: termsAcceptedAt, invite_token: inviteToken.trim() || null } },
       })
 
       if (signUpError) throw signUpError
@@ -95,6 +125,21 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
 
         if (profileError) {
           console.error('❌ Profile update error:', profileError)
+        }
+        const access = data.session?.access_token
+        if (access) {
+          await fetch('/api/account/accept-terms', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ termsAcceptedAt }),
+          })
+          if (inviteState === 'valid' && inviteToken.trim()) {
+            await fetch('/api/invites/redeem', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ token: inviteToken.trim(), termsAcceptedAt }),
+            })
+          }
         }
       }
 
@@ -191,7 +236,7 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
             </div>
 
             {mode === 'signup' && (
-              <p className="text-base font-semibold text-[#1a1a1a] mb-6 px-4 py-3 bg-[#f4f1ea] border-2 border-[#2d4a3e] rounded-md leading-snug">Today’s price is $10/year. Lock it in for as long as you remain subscribed.</p>
+              <p className="text-base font-semibold text-[#1a1a1a] mb-6 px-4 py-3 bg-[#f4f1ea] border-2 border-[#2d4a3e] rounded-md leading-snug">Early member rate: $10/year — locked in as long as you stay subscribed. 7-day free trial. Cancel anytime.</p>
             )}
 
             {/* Error message */}
@@ -284,7 +329,25 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
                     </div>
                   )}
 
-                  {/* ToS + Privacy checkbox */}
+                  <div>
+                    <label htmlFor="invite" className="block text-xs font-semibold text-[#3a3a3a] mb-1.5 uppercase tracking-wide">
+                      Have an invite code?
+                    </label>
+                    <input
+                      id="invite"
+                      value={inviteToken}
+                      onChange={(e) => setInviteToken(e.target.value)}
+                      className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
+                      placeholder="Optional"
+                    />
+                    {inviteState === 'valid' ? (
+                      <p className="mt-2 text-sm font-semibold text-[#1f5132] bg-[#e8f3ec] border border-[#b8d9c2] rounded-md px-3 py-2">Founding Tester Invite — Free for life</p>
+                    ) : null}
+                    {inviteState === 'used' ? <p className="text-xs text-[#a04545] mt-1">That invite has already been used.</p> : null}
+                    {inviteState === 'revoked' ? <p className="text-xs text-[#a04545] mt-1">That invite was revoked.</p> : null}
+                    {inviteState === 'missing' ? <p className="text-xs text-[#a04545] mt-1">That invite was not found.</p> : null}
+                  </div>
+
                   <div className="pt-2">
                     <label className="flex items-start gap-2 cursor-pointer">
                       <input
@@ -294,17 +357,20 @@ export default function AuthForm({ showBackLink = true }: { showBackLink?: boole
                         className="mt-0.5 w-4 h-4 accent-[#2d4a3e]"
                       />
                       <span className="text-xs text-[#3a3a3a] leading-relaxed">
-                        I am 18 years of age or older, or a parent/legal guardian creating this account on behalf of a minor. I have read and agree to the{' '}
-                        <Link href="/terms" target="_blank" className="text-[#2d4a3e] underline hover:text-[#1f3329]">
-                          Terms of Service
+                        I agree to the{' '}
+                        <Link href="/terms" target="_blank" rel="noopener noreferrer" className="text-[#2d4a3e] underline hover:text-[#1f3329]">
+                          Terms & Conditions
                         </Link>
                         {' '}and{' '}
-                        <Link href="/privacy" target="_blank" className="text-[#2d4a3e] underline hover:text-[#1f3329]">
+                        <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#2d4a3e] underline hover:text-[#1f3329]">
                           Privacy Policy
                         </Link>
                         .
                       </span>
                     </label>
+                    {!agreedToTerms ? (
+                      <p className="text-xs text-[#a04545] mt-2">Check the box to agree to the Terms & Conditions and Privacy Policy before creating an account.</p>
+                    ) : null}
                   </div>
                 </>
               )}

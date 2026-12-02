@@ -77,7 +77,7 @@ export default function TermsPage() {
 
       <h2>8. Accounts and Premium Subscriptions</h2>
       <p>
-        Free accounts include one family profile, basic dose tracking, and access to all remedy pages, the dosage calculator, the interaction checker, and pregnancy safety indicators.
+        Early member rate: $10/year — locked in as long as you stay subscribed. The trial is 7 days. You can cancel anytime.
       </p>
       <p>
         Premium subscriptions are billed at <strong>$10 per year</strong>. Anyone who signs up locks in the current subscription price ($10/year) for as long as they stay subscribed. If they cancel and later sign up again, they pay whatever the price is at that new signup.
