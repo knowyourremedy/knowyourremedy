@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Playfair_Display, Inter } from 'next/font/google'
+import UpdateAvailableBanner from '@/components/UpdateAvailableBanner'
 import './globals.css'
 
 const playfair = Playfair_Display({
@@ -44,6 +45,7 @@ export default function RootLayout({
         color: '#2d2d2d',
         lineHeight: '1.6'
       }}>
+        <UpdateAvailableBanner />
         {children}
       </body>
     </html>
