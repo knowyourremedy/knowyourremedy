@@ -3065,6 +3065,28 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b405-calcium-citrate-plus-vitamin-d3': brandMark('sundown-mark.png'),
   // Mega Energy, 60 tablets. The only image is a flat label.
   'sundown-b405-mega-energy': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-02 6:45 AM PT batch 1.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official Sundown badge. Per-id only. Not a text tile. Not a letter.
+  // Naturalist B12 500 mcg, 150 tablets. No pack photo. Not the 75-count row.
+  'sundown-b405-b12-500-mcg': brandMark('sundown-mark.png'),
+  // B12 gummies 500 mcg. No UPC on the label record. No pack photo.
+  // Not the 50-count raspberry, mixed berry, and orange bottle.
+  'sundown-b405-b12-gummies-500-mcg-73200': brandMark('sundown-mark.png'),
+  // Acetyl L-Carnitine 250 mg, 30 capsules. No pack photo.
+  'sundown-b405-acetyl-l-carnitine-250-mg': brandMark('sundown-mark.png'),
+  // Alpha Lipoic Acid 100 mg, 60 capsules. No pack photo. Not the 600 mg bottle.
+  'sundown-b405-alpha-lipoic-acid-100-mg': brandMark('sundown-mark.png'),
+  // Triple Strength L-Carnitine 1500 mg, watermelon, 16 fl oz. No pack photo.
+  'sundown-b405-triple-strength-l-carnitine-1500-mg-watermelon-flavor': brandMark('sundown-mark.png'),
+  // Grape Seed Extract 50 mg, 60 capsules. No pack photo. Not the Xtra bottle.
+  'sundown-b405-grape-seed-extract-50-mg': brandMark('sundown-mark.png'),
+  // Naturalist Calcium 600 + D, 60 tablets. No pack photo. Not the 600 mg Naturals bottle.
+  'sundown-b405-calcium-600-d': brandMark('sundown-mark.png'),
+  // Naturalist C 1000 mg, 100 caplets. No pack photo.
+  'sundown-b405-c-1000-mg': brandMark('sundown-mark.png'),
+  // Grape Seed Xtra 50 mg, 60 capsules. No pack photo. Not the plain extract bottle.
+  'sundown-b405-grape-seed-xtra-50-mg': brandMark('sundown-mark.png'),
   // Allergies photo audit. DailyMed dielines, and the only alavert.com
   // D-12 face prints 24 tablets. Not the 12. Citrus 20 and Fresh Mint
   // have no upright front that matches the count. Official wordmark.
@@ -20456,6 +20478,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b405-l-lysine-1000-mg': catalogShot('sundown-b405-l-lysine-1000-mg.jpg'),
   // Super Potency Vitamin E 1,000 IU. The bottle prints 50 softgels. Not the 55-count bonus.
   'sundown-b405-super-potency-vitamin-e-1000-iu': catalogShot('sundown-b405-super-potency-vitamin-e-1000-iu.jpg'),
+  // Vitamins night run 2026-12-02 6:45 AM PT batch 1.
+  // Exact fronts. Sibling counts and strengths do not share a file.
+  // Vitamin D with vitamin A and D3, 400 IU. The bottle prints 100 softgels.
+  'sundown-b405-vitamin-d3-with-vitamin-a-400-iu': catalogShot('sundown-b405-vitamin-d3-with-vitamin-a-400-iu.jpg'),
+  // Kids Vitamin C+ gummies, Fantastic Orange, Mickey Mouse. The bottle prints 60 gummies.
+  'sundown-b405-kids-vitamin-c-gummies-disney-mickey-mouse-fantastic-orange-flavor': catalogShot('sundown-b405-kids-vitamin-c-gummies-disney-mickey-mouse-fantastic-orange-flavor.jpg'),
+  // Fish Oil 1,200 mg with vitamin D3 1,000 IU. The bottle prints 150 softgels.
+  'sundown-b405-fish-oil-1200-mg-vitamin-d3-1000-iu': catalogShot('sundown-b405-fish-oil-1200-mg-vitamin-d3-1000-iu.jpg'),
+  // Coconut Oil 1,000 mg. The bottle prints 120 softgels.
+  'sundown-b405-coconut-oil-1000-mg': catalogShot('sundown-b405-coconut-oil-1000-mg.jpg'),
+  // Natural Papaya Enzyme. The bottle prints 100 tablets.
+  'sundown-b405-natural-papaya-enzyme': catalogShot('sundown-b405-natural-papaya-enzyme.jpg'),
+  // Co Q-10 150 mg. The bottle prints 30 softgels. Not the 30 mg, 50 mg, 75 mg, or 100 mg rows.
+  'sundown-b405-q-sorb-co-q-10-150-mg': catalogShot('sundown-b405-q-sorb-co-q-10-150-mg.jpg'),
+  // Natural Garlic 1,500 mg. The bottle prints 100 softgels.
+  'sundown-b405-natural-garlic-1500-mg': catalogShot('sundown-b405-natural-garlic-1500-mg.jpg'),
+  // Vitamins To Go, specially formulated for men. The box prints 30 packets. Not the women's box.
+  'sundown-b405-vitamins-to-go-specially-formulated-for-men': catalogShot('sundown-b405-vitamins-to-go-specially-formulated-for-men.jpg'),
+  // Red Yeast Rice 600 mg. The bottle prints 60 capsules.
+  'sundown-b405-red-yeast-rice-600-mg': catalogShot('sundown-b405-red-yeast-rice-600-mg.jpg'),
+  // Pure Caffeine 200 mg. The bottle prints 100 beadlet capsules.
+  'sundown-b405-pure-caffeine-200-mg': catalogShot('sundown-b405-pure-caffeine-200-mg.jpg'),
+  // Lutein gummies, fruit punch. The bottle prints 60 gummies.
+  'sundown-b405-lutein-vision-delicious-fruit-punch-flavor': catalogShot('sundown-b405-lutein-vision-delicious-fruit-punch-flavor.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
