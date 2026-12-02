@@ -16,6 +16,7 @@ import {
   type CabinetShelfItem,
 } from '@/lib/scan/cabinetShelves';
 import { ensureStarredScansStored, toggleSavedScanId, type PreviouslyScannedItem } from '@/lib/scan-preview/previewClient';
+import { stripLeadingBrand } from '@/lib/scan/displayName';
 import { instantGradePhotoNote, instantGradeRecord } from '@/lib/scan/instantGradeRecord';
 import { InstantGradeResult } from './InstantGradeFlow';
 import PostScanProductScreen from './PostScanProductScreen';
@@ -368,6 +369,11 @@ function ShelfBay({
                 form: face.form,
                 extra: face.extra,
               });
+              const shownName = stripLeadingBrand(face.productName, face.brand);
+              const brandName = face.brand.trim();
+              const accessibleName = !brandName || shownName.toLowerCase() === brandName.toLowerCase()
+                ? (shownName || brandName)
+                : `${brandName} ${shownName}`.trim();
               return (
                 <div key={itemKey(item)} style={{
                   minWidth: 0,
@@ -384,7 +390,7 @@ function ShelfBay({
                     eyebrow={pellet?.eyebrow}
                     subtitle={labels[index].subtitle}
                     detail={pellet ? null : detail}
-                    label={`${face.brand} ${face.productName}`.trim()}
+                    label={accessibleName}
                     onOpen={() => {
                       if (item.kind === 'product') onOpenProduct(item.record.id);
                       else onOpenScan(item.scan);

@@ -6,6 +6,7 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { ProductImage, RatingRecord } from '@/lib/ratingRecord';
 import { previewOverlayImage } from '@/lib/scan-preview/previewClient';
+import { stripLeadingBrand } from '@/lib/scan/displayName';
 import HistoryCheckbox from './HistoryCheckbox';
 
 const BRAND_GREEN = '#2d4a3e';
@@ -148,7 +149,7 @@ export default function MemoryProductRow({
             lineHeight: 1.25,
             letterSpacing: '-0.01em',
           }}>
-            {lines?.title || record.productName}
+            {lines?.title || stripLeadingBrand(record.productName, record.brand)}
           </div>
           <div style={{
             fontSize: '0.76rem',

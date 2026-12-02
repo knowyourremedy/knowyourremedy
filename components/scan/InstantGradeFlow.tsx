@@ -28,6 +28,7 @@ import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence, type ConfirmCandidate } from '@/lib/scan/instantGrade';
 import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 import { instantGradePanel, instantGradePhotoNote, instantGradeRecord, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
+import { stripLeadingBrand } from '@/lib/scan/displayName';
 import { instantGradeTitle, type LabelTitleInput } from '@/lib/scan/labelTitle';
 import { normalizeBarcode, outOfScopeReason, SCOPE_SENTENCE } from '@/lib/scan/outOfScope';
 import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
@@ -693,7 +694,7 @@ export function InstantGradeResult({
                 onClick={() => onOpenProduct(record.id)}
                 style={similarButton}
               >
-                <div style={{ fontWeight: 700, color: '#1a2e27' }}>{record.productName}</div>
+                <div style={{ fontWeight: 700, color: '#1a2e27' }}>{stripLeadingBrand(record.productName, record.brand)}</div>
                 <div style={{ fontSize: '0.8rem', color: '#5a635e', marginTop: 2 }}>{record.brand}</div>
                 <div style={{
                   display: 'inline-block',

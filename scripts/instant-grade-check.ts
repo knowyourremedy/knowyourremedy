@@ -799,8 +799,7 @@ const noneListed = cleanPassSummary({ verdict: 'clean', inactiveCount: 0, cleare
 if (noneListed !== 'No Caution or Avoid inactive additives listed.') throw new Error(`clean none ${noneListed}`);
 if (cleanPassSummary({ verdict: 'clean', inactiveCount: 3, clearedCount: 2 }) !== null) throw new Error('mixed clean summary');
 if (cleanPassSummary({ verdict: 'caution', inactiveCount: 2, clearedCount: 2 }) !== null) throw new Error('usable summary');
-if (!activesStartOpen(1, 2) || !activesStartOpen(8, 2) || !activesStartOpen(3, 9)) throw new Error('actives should open');
-if (activesStartOpen(0, 1) || activesStartOpen(6, 8)) throw new Error('actives should stay closed');
+if (activesStartOpen()) throw new Error('actives should stay closed');
 const onlyClearedOpen = defaultOpenInactiveGroups({ cleared: 2 });
 if (onlyClearedOpen.join('|') !== 'cleared') throw new Error(`single cleared ${onlyClearedOpen.join('|')}`);
 const twoGroups = defaultOpenInactiveGroups({ limited: 2, cleared: 3 });

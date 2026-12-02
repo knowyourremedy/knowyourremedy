@@ -3,6 +3,7 @@ import { VERDICT_LABELS } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { displayCategoryForRecord, type PreviouslyScannedItem } from '@/lib/scan-preview/previewClient';
 import { searchCardTitle } from '@/lib/scan-preview/searchDisplay';
+import { stripLeadingBrand } from '@/lib/scan/displayName';
 import { CABINET_CONTAINER_OVERRIDES } from '@/lib/scan/cabinetContainerOverrides';
 
 export { hydrateStarredScans } from '@/lib/scan-preview/previewClient';
@@ -770,13 +771,23 @@ function sliceFoldedPrefix(name: string, brandFold: string): string {
   return name.slice(index).replace(/^[\s'’"]+/, '').trim();
 }
 
+function readableRemainder(value: string): boolean {
+  return value.replace(/[^0-9A-Za-z]/g, '').length >= 2;
+}
+
 function stripBrandPrefix(name: string, brand: string): string {
-  const brandFold = foldLabel(brand);
   const trimmed = name.trim();
+  const leading = stripLeadingBrand(trimmed, brand);
+  if (leading !== trimmed) return leading;
+  const brandFold = foldLabel(brand);
   if (!brandFold) return trimmed;
-  if (foldLabel(trimmed).startsWith(brandFold)) return sliceFoldedPrefix(trimmed, brandFold);
+  if (foldLabel(trimmed).startsWith(brandFold)) {
+    const sliced = sliceFoldedPrefix(trimmed, brandFold);
+    return readableRemainder(sliced) ? sliced : trimmed;
+  }
   const pattern = brandFold.split(' ').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[^A-Za-z0-9+]+');
-  return trimmed.replace(new RegExp(pattern, 'i'), ' ').replace(/^[\s'’"]+/, '').replace(/\s+/g, ' ').trim();
+  const replaced = trimmed.replace(new RegExp(pattern, 'i'), ' ').replace(/^[\s'’"]+/, '').replace(/\s+/g, ' ').trim();
+  return readableRemainder(replaced) ? replaced : trimmed;
 }
 
 function presentTitleToken(raw: string): string {

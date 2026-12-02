@@ -1,4 +1,5 @@
 import type { RatingRecord } from '@/lib/ratingRecord';
+import { stripLeadingBrand as stripSharedBrand } from '@/lib/scan/displayName';
 
 export const FORM_BUCKETS = [
   'Capsules',
@@ -65,6 +66,8 @@ function stripTrailingPunctuation(value: string): string {
 }
 
 function stripLeadingBrand(title: string, brand: string): string {
+  const shared = stripSharedBrand(title, brand);
+  if (shared !== title.trim()) return shared;
   const brandWords = brand.trim().split(/[^A-Za-z0-9+]+/).filter(Boolean);
   if (brandWords.length === 0) return title;
   let rest = title.trim();
@@ -74,7 +77,9 @@ function stripLeadingBrand(title: string, brand: string): string {
     rest = rest.replace(pattern, '').replace(/^[\s,.:;&\-–—/·]+/, '');
   }
   const cleaned = rest.replace(/^[\s,.:;&\-–—/·]+/, '').trim();
-  return cleaned || title;
+  const alphanumeric = cleaned.replace(/[^0-9A-Za-z]/g, '');
+  if (alphanumeric.length < 2) return title.trim();
+  return cleaned;
 }
 
 function tameHeadline(title: string): string {
