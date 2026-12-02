@@ -42,18 +42,18 @@ export default function AuthForm({ showBackLink = true, initialMode = 'signup' }
   const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
   const isValidPassword = password.length >= 8
 
+  const canSubmitLogin = isValidEmail && password.length > 0 && !loading
+  const inviteTokenTrimmed = inviteToken.trim()
+  const inviteState: 'idle' | 'valid' | 'used' | 'revoked' | 'missing' | 'checking' =
+    !inviteTokenTrimmed ? 'idle' : checkedInvite === inviteTokenTrimmed ? inviteResult : 'checking'
   const canSubmitSignup =
     isValidEmail &&
     isValidPassword &&
     dateOfBirth !== '' &&
     (isMinor ? isGuardian : true) &&
     agreedToTerms &&
+    inviteState === 'valid' &&
     !loading
-
-  const canSubmitLogin = isValidEmail && password.length > 0 && !loading
-  const inviteTokenTrimmed = inviteToken.trim()
-  const inviteState: 'idle' | 'valid' | 'used' | 'revoked' | 'missing' | 'checking' =
-    !inviteTokenTrimmed ? 'idle' : checkedInvite === inviteTokenTrimmed ? inviteResult : 'checking'
 
   useEffect(() => {
     const token = inviteToken.trim()
@@ -83,6 +83,24 @@ export default function AuthForm({ showBackLink = true, initialMode = 'signup' }
     setLoading(true)
 
     try {
+      const token = inviteToken.trim()
+      if (!token) {
+        setError('An invite code is required to sign up right now.')
+        return
+      }
+      const check = await fetch(`/api/invites/validate?token=${encodeURIComponent(token)}`)
+      const statusBody = await check.json().catch(() => ({})) as { status?: string }
+      if (statusBody.status !== 'valid') {
+        const status = statusBody.status === 'used' || statusBody.status === 'revoked' ? statusBody.status : 'missing'
+        setInviteResult(status)
+        setCheckedInvite(token)
+        setError(status === 'used'
+          ? 'That invite has already been used.'
+          : status === 'revoked'
+            ? 'That invite was revoked.'
+            : 'That invite was not found.')
+        return
+      }
       const termsAcceptedAt = new Date().toISOString()
       const { data, error: signUpError } = await supabase.auth.signUp({
         email,
@@ -262,7 +280,7 @@ export default function AuthForm({ showBackLink = true, initialMode = 'signup' }
             </div>
 
             {mode === 'signup' && (
-              <p className="text-base font-semibold text-[#1a1a1a] mb-6 px-4 py-3 bg-[#f4f1ea] border-2 border-[#2d4a3e] rounded-md leading-snug">Early member rate: $10/year — locked in as long as you stay subscribed. 7-day free trial. Cancel anytime.</p>
+              <p className="text-sm text-[#1a1a1a] mb-6 px-4 py-3 bg-[#f4f1ea] border border-[#d9d4c5] rounded-md leading-relaxed">KnowYourRemedy is currently invite-only for founding testers. Use your invite link or enter your invite code below to create an account.</p>
             )}
 
             {/* Error message */}
@@ -357,15 +375,19 @@ export default function AuthForm({ showBackLink = true, initialMode = 'signup' }
 
                   <div>
                     <label htmlFor="invite" className="block text-xs font-semibold text-[#3a3a3a] mb-1.5 uppercase tracking-wide">
-                      Have an invite code?
+                      Founding invite code
                     </label>
                     <input
                       id="invite"
                       value={inviteToken}
                       onChange={(e) => setInviteToken(e.target.value)}
                       className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
-                      placeholder="Optional"
+                      placeholder="Required — enter your invite code"
+                      required
                     />
+                    {inviteState === 'idle' ? (
+                      <p className="text-xs text-[#6b6b6b] mt-1">An invite code is required to sign up right now.</p>
+                    ) : null}
                     {inviteState === 'valid' ? (
                       <p className="mt-2 text-sm font-semibold text-[#1f5132] bg-[#e8f3ec] border border-[#b8d9c2] rounded-md px-3 py-2">Founding Tester Invite — Free for life</p>
                     ) : null}
