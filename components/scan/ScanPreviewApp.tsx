@@ -37,7 +37,8 @@ import PostScanProductScreen from './PostScanProductScreen';
 import ScanCamera from './ScanCamera';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import ScannerStage from './ScannerStage';
-import SearchScreen, { EMPTY_SEARCH_STATE, type SearchViewState } from './SearchScreen';
+import SearchScreen, { type SearchViewState } from './SearchScreen';
+import { replaceViewUrl, sanitizeCategory, type ViewUrlState } from '@/lib/scan/viewUrl';
 import { AppHeader, AppTabBar } from '@/components/app/AppChrome';
 import { ScanMissScreen } from './ScanMissScreen';
 import PhotoSubmitScreen from './PhotoSubmitScreen';
@@ -52,7 +53,7 @@ type ChromeTab = 'home' | 'history' | 'search' | 'cabinet';
 type Props = {
   initialBarcode?: string;
   initialMaster?: boolean;
-  initialTab?: ChromeTab;
+  initialView?: ViewUrlState;
 };
 
 function recordsForIds(
@@ -104,14 +105,21 @@ async function readMasterFlag(): Promise<boolean> {
 export default function ScanPreviewApp({
   initialBarcode,
   initialMaster = false,
-  initialTab = 'home',
+  initialView,
 }: Props) {
   const catalog = useSearchIndex();
-  const [selectedId, setSelectedId] = useState('');
-  const [tab, setTab] = useState<ChromeTab>(initialTab);
-  const [productOpen, setProductOpen] = useState(Boolean(initialBarcode));
+  const start = initialView;
+  const [selectedId, setSelectedId] = useState(start?.item ?? '');
+  const [tab, setTab] = useState<ChromeTab>(start?.tab ?? 'home');
+  const [productOpen, setProductOpen] = useState(Boolean(start?.item) || Boolean(initialBarcode));
   const [toast, setToast] = useState<string | null>(null);
-  const [searchState, setSearchState] = useState<SearchViewState>(EMPTY_SEARCH_STATE);
+  const [searchState, setSearchState] = useState<SearchViewState>({
+    query: start?.tab === 'search' ? start.query : '',
+    selectedCategory: start?.tab === 'search' ? start.category : null,
+    selectedVerdicts: start?.tab === 'search' ? start.verdicts : [],
+    selectedForms: start?.tab === 'search' ? start.forms : [],
+    listScrollTop: 0,
+  });
   const [cabinetLandKey, setCabinetLandKey] = useState(0);
   const [extra, setExtra] = useState<ReadonlyMap<string, RatingRecord>>(() => new Map());
   const [isMasterUser, setIsMasterUser] = useState(initialMaster);
@@ -185,6 +193,45 @@ export default function ScanPreviewApp({
   useEffect(() => {
     stripPreviewId();
   }, []);
+
+  useEffect(() => {
+    replaceViewUrl({
+      tab,
+      query: searchState.query,
+      category: searchState.selectedCategory,
+      verdicts: searchState.selectedVerdicts,
+      forms: searchState.selectedForms ?? [],
+      item: productOpen && selectedId ? selectedId : null,
+    });
+  }, [tab, searchState, productOpen, selectedId]);
+
+  useEffect(() => {
+    const category = sanitizeCategory(searchState.selectedCategory, catalog.categories);
+    if (category === searchState.selectedCategory) return;
+    setSearchState((current) => ({ ...current, selectedCategory: category }));
+  }, [catalog.categories, searchState.selectedCategory]);
+
+  useEffect(() => {
+    if (!productOpen || !selectedId || extra.has(selectedId)) return;
+    const listed = catalog.byId.get(selectedId);
+    if (listed) {
+      remember(listed);
+      return;
+    }
+    if (catalog.status === 'loading') return;
+    let cancelled = false;
+    fetchRatingById(selectedId).then((result) => {
+      if (cancelled) return;
+      if (!result.ok || !result.record) {
+        setProductMissing(true);
+        return;
+      }
+      remember(result.record);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [productOpen, selectedId, catalog.byId, catalog.status, extra]);
 
   useEffect(() => {
     const code = initialBarcode?.trim();
