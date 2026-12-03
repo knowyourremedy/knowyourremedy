@@ -5,6 +5,8 @@ import Link from 'next/link'
 import InstallAppBanner from '@/components/account/InstallAppBanner'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
+import { clearFamilySession, noteFamilyProfileDeleted, refreshFamily } from '@/lib/account/familyStore'
+import { deleteProfileCabinet } from '@/lib/account/syncCabinetHistory'
 import { clearLocalAccountData } from '@/lib/scan-preview/previewClient'
 import { supabase } from '@/lib/supabase'
 
@@ -123,6 +125,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
   }, [userId])
 
   const handleLogOut = async () => {
+    clearFamilySession(userId)
     await supabase.auth.signOut()
     window.location.href = '/'
   }
@@ -148,6 +151,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
       return
     }
     clearLocalAccountData()
+    clearFamilySession(userId)
     await supabase.auth.signOut()
     window.location.href = '/'
   }
@@ -509,6 +513,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
                 .order('created_at', { ascending: true })
                 .then(({ data }) => {
                   if (data) setFamilyProfiles(data)
+                  void refreshFamily(userId)
                 })
             }}
           />
@@ -532,7 +537,11 @@ function FamilyProfileCard({ profile, onUpdate }: { profile: FamilyProfile; onUp
 
   const handleDelete = async () => {
     if (!confirm(`Delete profile for ${profile.name}? This cannot be undone.`)) return
+    const { data } = await supabase.auth.getSession()
+    const token = data.session?.access_token
+    if (token) await deleteProfileCabinet(token, profile.id)
     await supabase.from('family_profiles').delete().eq('id', profile.id)
+    noteFamilyProfileDeleted(profile.id)
     onUpdate()
   }
 

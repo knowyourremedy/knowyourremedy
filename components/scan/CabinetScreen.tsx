@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import {
   buildCabinetShelves,
@@ -497,14 +497,25 @@ export default function CabinetScreen({
   catalog,
   onOpenProduct,
   onUnsave,
+  profileName,
+  profileIds = [],
+  activeProfileId,
+  onSwitchProfile,
 }: {
   saved: RatingRecord[];
   savedScans: PreviouslyScannedItem[];
   catalog: RatingRecord[];
   onOpenProduct: (id: string) => void;
   onUnsave: (id: string) => void;
+  profileName?: string | null;
+  profileIds?: string[];
+  activeProfileId?: string | null;
+  onSwitchProfile?: (direction: 1 | -1) => void;
 }) {
   const reduced = useReducedMotion();
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const canSwipe = profileIds.length >= 2 && Boolean(onSwitchProfile);
+  const title = profileName?.trim() ? `${profileName.trim()}'s Cabinet` : 'My Cabinet';
   const [doors, setDoors] = useState(true);
   const [activeShelf, setActiveShelf] = useState<string | null>(null);
   const [openScan, setOpenScan] = useState<PreviouslyScannedItem | null>(null);
@@ -578,7 +589,8 @@ export default function CabinetScreen({
   }
 
   return (
-    <div style={{
+    <div
+      style={{
       background: CANVAS,
       minHeight: '100%',
       width: '100%',
@@ -588,7 +600,19 @@ export default function CabinetScreen({
       boxSizing: 'border-box',
       fontFamily: 'var(--font-inter), sans-serif',
       position: 'relative',
-    }}>
+      }}
+      onPointerDown={canSwipe ? (event) => { swipe.current = { x: event.clientX, y: event.clientY }; } : undefined}
+      onPointerUp={canSwipe ? (event) => {
+        const start = swipe.current;
+        swipe.current = null;
+        if (!start || !onSwitchProfile) return;
+        const dx = event.clientX - start.x;
+        const dy = event.clientY - start.y;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+        onSwitchProfile(dx < 0 ? 1 : -1);
+      } : undefined}
+      onPointerCancel={canSwipe ? () => { swipe.current = null; } : undefined}
+    >
       <style>{`
         .kyr-shelf-scroll::-webkit-scrollbar { display: none; }
         .kyr-cabinet-jump::-webkit-scrollbar { display: none; }
@@ -602,8 +626,20 @@ export default function CabinetScreen({
         letterSpacing: '-0.03em',
         lineHeight: 1.1,
       }}>
-        My Cabinet
+        {title}
       </h1>
+      {profileIds.length >= 2 ? (
+        <div aria-hidden="true" style={{ display: 'flex', gap: 6, marginTop: 8 }}>
+          {profileIds.map((id) => (
+            <span key={id} style={{
+              width: 6,
+              height: 6,
+              borderRadius: '50%',
+              background: id === activeProfileId ? BRAND_GREEN : '#d5ccb9',
+            }} />
+          ))}
+        </div>
+      ) : null}
       <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />
       {showJump ? (
         <div style={{

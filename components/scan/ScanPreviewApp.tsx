@@ -29,7 +29,10 @@ import {
   type PreviouslyScannedItem,
 } from '@/lib/scan-preview/previewClient';
 import { useSearchIndex } from '@/lib/search/useSearchIndex';
-import { startAccountSync } from '@/lib/account/syncCabinetHistory';
+import { useFamilyProfiles, WhoChecking } from '@/components/account/FamilyProfileControls';
+import { nextProfileId, pickerNeeded, sameCabinetScope } from '@/lib/account/familyCabinet';
+import { chooseFamilyProfile, familyScope, readCabinetScope, writeCabinetScope } from '@/lib/account/familyStore';
+import { startAccountSync, swapCabinetScope } from '@/lib/account/syncCabinetHistory';
 import { supabase } from '@/lib/supabase';
 import CabinetScreen from './CabinetScreen';
 import HistoryScreen from './HistoryScreen';
@@ -111,6 +114,9 @@ export default function ScanPreviewApp({
   const start = initialView;
   const [selectedId, setSelectedId] = useState(start?.item ?? '');
   const [tab, setTab] = useState<ChromeTab>(start?.tab ?? 'home');
+  const family = useFamilyProfiles();
+  const [accessToken, setAccessToken] = useState<string | null>(null);
+  const cabinetScopeRef = useRef<ReturnType<typeof familyScope> | null>(null);
   const [productOpen, setProductOpen] = useState(Boolean(start?.item) || Boolean(initialBarcode));
   const [toast, setToast] = useState<string | null>(null);
   const [searchState, setSearchState] = useState<SearchViewState>({
@@ -432,24 +438,46 @@ export default function ScanPreviewApp({
   }, []);
 
   useEffect(() => {
-    let stop = () => {};
     let cancelled = false;
-    const begin = (token: string | undefined) => {
-      stop();
-      stop = token ? startAccountSync(token) : () => {};
+    const apply = (token: string | null) => {
+      if (!cancelled) setAccessToken(token);
     };
-    void supabase.auth.getSession().then(({ data }) => {
-      if (!cancelled) begin(data.session?.access_token);
-    });
+    void supabase.auth.getSession().then(({ data }) => apply(data.session?.access_token ?? null));
     const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!cancelled) begin(session?.access_token);
+      apply(session?.access_token ?? null);
     });
     return () => {
       cancelled = true;
-      stop();
       authListener.subscription.unsubscribe();
     };
   }, []);
+
+  const profileKey = family.profiles.map((profile) => `${profile.id}:${profile.created_at}`).join('|');
+  const needsProfilePick = family.ready && pickerNeeded(family.profiles.length, family.activeId);
+  const holdForProfiles = Boolean(accessToken) && !family.ready;
+
+  useEffect(() => {
+    if (!accessToken || !family.ready || needsProfilePick) return;
+    const scope = familyScope(family);
+    const previous = cabinetScopeRef.current;
+    let stop = () => {};
+    let cancelled = false;
+    void (async () => {
+      if (previous && !sameCabinetScope(previous, scope)) {
+        await swapCabinetScope(accessToken, previous, scope);
+      }
+      if (cancelled) return;
+      cabinetScopeRef.current = scope;
+      const remembered = readCabinetScope(family.userId);
+      const mergeLocal = remembered ? sameCabinetScope(remembered, scope) : scope.legacyOwner;
+      writeCabinetScope(family.userId, scope);
+      stop = startAccountSync(accessToken, scope, mergeLocal);
+    })();
+    return () => {
+      cancelled = true;
+      stop();
+    };
+  }, [accessToken, family, family.ready, family.activeId, family.userId, needsProfilePick, profileKey]);
 
   useEffect(() => {
     if (!toast) return;
@@ -514,7 +542,11 @@ export default function ScanPreviewApp({
             flexDirection: 'column',
             position: 'relative',
           }}>
-            {cameraOpen && (
+            {holdForProfiles ? (
+              <BrandLoadingScreen fill />
+            ) : needsProfilePick ? (
+              <WhoChecking profiles={family.profiles} />
+            ) : cameraOpen && (
               <ScannerStage
                 mode="camera"
                 onScan={openCamera}
@@ -535,7 +567,7 @@ export default function ScanPreviewApp({
                 )}
               />
             )}
-            {productOpen && fullRecord && !cameraOpen && (
+            {productOpen && fullRecord && !cameraOpen && !needsProfilePick && !holdForProfiles && (
               <PostScanProductScreen
                 key={fullRecord.id}
                 record={fullRecord}
@@ -556,10 +588,10 @@ export default function ScanPreviewApp({
                 }}
               />
             )}
-            {lookupBusy && !cameraOpen && !productOpen && (
+            {lookupBusy && !cameraOpen && !productOpen && !needsProfilePick && !holdForProfiles && (
               <BrandLoadingScreen fill />
             )}
-            {productOpen && !fullRecord && !cameraOpen && (
+            {productOpen && !fullRecord && !cameraOpen && !needsProfilePick && !holdForProfiles && (
               productMissing ? (
                 <div style={{ padding: '1.25rem 1.1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
                   This product is not in the catalog.
@@ -574,7 +606,7 @@ export default function ScanPreviewApp({
             )}
             <div
               style={{
-                display: productOpen || cameraOpen || lookupBusy ? 'none' : 'flex',
+                display: productOpen || cameraOpen || lookupBusy || needsProfilePick || holdForProfiles ? 'none' : 'flex',
                 flex: 1,
                 minHeight: 0,
                 height: '100%',
@@ -663,6 +695,13 @@ export default function ScanPreviewApp({
                 saved={cabinetRecords}
                 savedScans={savedScans}
                 catalog={catalog.records}
+                profileName={family.profiles.find((profile) => profile.id === family.activeId)?.name ?? null}
+                profileIds={family.profiles.map((profile) => profile.id)}
+                activeProfileId={family.activeId}
+                onSwitchProfile={(direction) => {
+                  if (!family.activeId) return;
+                  chooseFamilyProfile(nextProfileId(family.profiles.map((profile) => profile.id), family.activeId, direction));
+                }}
                 onOpenProduct={selectProduct}
                 onUnsave={(id) => {
                   if (cabinetIds.includes(id)) handleToggleSaved(id);
@@ -673,7 +712,7 @@ export default function ScanPreviewApp({
             </div>
           </div>
 
-          {(tab === 'history' || tab === 'cabinet') && !productOpen && !cameraOpen && !photoOpen && !instantOpen && (
+          {(tab === 'history' || tab === 'cabinet') && !needsProfilePick && !holdForProfiles && !productOpen && !cameraOpen && !photoOpen && !instantOpen && (
             <button
               type="button"
               aria-label="Tap to scan"
@@ -729,7 +768,7 @@ export default function ScanPreviewApp({
             </div>
           )}
 
-          {!cameraOpen ? (
+          {!cameraOpen && !needsProfilePick && !holdForProfiles ? (
             <AppTabBar active={tab} isMaster={isMasterUser} onSelect={goTab} />
           ) : null}
         </div>

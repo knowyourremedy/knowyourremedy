@@ -23231,6 +23231,21 @@ export function loadStarredScans(): PreviouslyScannedItem[] {
   return hydrateStarredScans(readStarredRaw(), loadSavedScanIds(), loadPreviouslyScanned());
 }
 
+/** Replace only the signed-in cabinet mirror. History stays. */
+export function replaceCabinetMirror(state: {
+  cabinetIds: string[];
+  savedScanIds: string[];
+  starred: PreviouslyScannedItem[];
+}): void {
+  if (typeof window === 'undefined') return;
+  window.localStorage.setItem(PREVIEW_CABINET_KEY, JSON.stringify(state.cabinetIds));
+  window.localStorage.setItem(SAVED_SCANS_KEY, JSON.stringify(state.savedScanIds));
+  window.localStorage.setItem(STARRED_SCANS_KEY, JSON.stringify(state.starred));
+  emitCabinetChange();
+  emitSavedScanChange();
+  emitStarredChange();
+}
+
 /** Replace the local cabinet and history mirror after a signed-in merge. */
 export function replaceAccountMirror(state: {
   cabinetIds: string[];
