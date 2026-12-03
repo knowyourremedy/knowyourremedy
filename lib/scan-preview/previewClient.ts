@@ -21984,6 +21984,38 @@ function storedProductPhoto(
   return record.userPhotos?.find(isActualProductPhoto);
 }
 
+export function isBrandLogoImage(image: ProductImage | null | undefined): image is ProductImage {
+  return Boolean(image?.url && /-mark\.(png|jpe?g|webp)$/i.test(image.url));
+}
+
+/** A brand mark assigned to this row, even when a pack photo is what the product row shows. */
+export function assignedBrandLogo(
+  record: Pick<RatingRecord, 'id' | 'brand'> & {
+    productImage?: ProductImage | null;
+    userPhotos?: ProductImage[] | null;
+  },
+): ProductImage | undefined {
+  const stored = [record.productImage, ...(record.userPhotos ?? [])].find(isBrandLogoImage);
+  if (stored) return stored;
+  const fromId = PREVIEW_ID_BRAND_MARK[record.id];
+  if (isBrandLogoImage(fromId)) return fromId;
+  const fromBrand = brandMarkImage(record.brand);
+  return isBrandLogoImage(fromBrand) ? fromBrand : undefined;
+}
+
+/** A real pack photo for this row. Brand marks and letter tiles are not photos. */
+export function catalogProductPhoto(
+  record: Pick<RatingRecord, 'id' | 'formulaId' | 'brand'> & {
+    productImage?: ProductImage | null;
+    userPhotos?: ProductImage[] | null;
+  },
+): ProductImage | undefined {
+  const shown = previewOverlayImage(record);
+  if (isActualProductPhoto(shown)) return shown;
+  if (isActualProductPhoto(record.productImage)) return record.productImage;
+  return record.userPhotos?.find(isActualProductPhoto);
+}
+
 export function previewOverlayImage(
   record: Pick<RatingRecord, 'id' | 'formulaId' | 'brand'> & {
     productImage?: ProductImage | null;
