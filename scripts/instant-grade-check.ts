@@ -804,6 +804,86 @@ const avoidStub = searchIndexEntryToRecord({
 if (presentRatingRecord(avoidStub).verdict !== 'avoid' || withPreviewHonestNote(avoidStub).verdict !== 'avoid') {
   throw new Error('search stub avoid became clean');
 }
+const stackLimited = (name: string) => ({
+  name,
+  riskLevel: 'limited' as const,
+  source: 'Panel; Methodology §5 Limited (test stack).',
+});
+const flonaseStyle = {
+  id: 'flonase-style-stack',
+  productName: 'Flonase Allergy Relief',
+  brand: 'Flonase',
+  category: 'Allergies',
+  form: 'spray',
+  verdict: 'avoid' as const,
+  activeIngredients: [],
+  retailers: [],
+  inactiveIngredients: [
+    stackLimited('Benzalkonium chloride'),
+    stackLimited('Polysorbate 80'),
+    stackLimited('Phenylethyl alcohol'),
+    stackLimited('Microcrystalline cellulose'),
+  ],
+} as RatingRecord;
+if (withPreviewHonestNote(flonaseStyle).verdict !== 'avoid' || presentRatingRecord(flonaseStyle).verdict !== 'avoid') {
+  throw new Error(`3+ limited stack softened ${withPreviewHonestNote(flonaseStyle).verdict}`);
+}
+const cautionStamp = (name: string) => ({
+  name,
+  riskLevel: 'limited' as const,
+  source: `Panel; Methodology §5 Caution (${name} — exact token; locked Sept 24, 2026). Not Avoid.`,
+});
+const lidocainePatch = {
+  id: 'aplushealth-b94-lidocaine-patch',
+  productName: 'A+Health Lidocaine 4% Patch',
+  brand: 'A+Health',
+  category: 'Pain & Fever',
+  form: 'patch',
+  verdict: 'avoid' as const,
+  activeIngredients: [{ name: 'Lidocaine', strength: '4%' }],
+  retailers: [],
+  inactiveIngredients: [
+    cautionStamp('Alicyclic hydrocarbon resin'),
+    cautionStamp('Styrene isoprene'),
+    cautionStamp('Styrene block copolymer'),
+    { name: 'Mineral oil', riskLevel: 'cleared' as const, source: 'Methodology §5 Cleared (paraffin + mineral oil as a topical ointment occlusive). Not an oral oil.' },
+  ],
+} as RatingRecord;
+if (withPreviewHonestNote(lidocainePatch).verdict !== 'caution') {
+  throw new Error(`lidocaine patch ${withPreviewHonestNote(lidocainePatch).verdict}`);
+}
+const oralMineralOil = {
+  id: 'timecap-b106-apap-500-dyefree',
+  productName: 'Timely Acetaminophen caplets 500 mg',
+  brand: 'Timely',
+  category: 'Pain & Fever',
+  form: 'caplet',
+  verdict: 'caution' as const,
+  activeIngredients: [{ name: 'Acetaminophen', strength: '500 mg' }],
+  retailers: [],
+  inactiveIngredients: [
+    { name: 'mineral oil', riskLevel: 'moderate' as const, source: 'Panel; Methodology §5 Caution (paraffin / mineral-oil). Not the topical ointment row.' },
+    { name: 'povidone', riskLevel: 'cleared' as const },
+    { name: 'stearic acid', riskLevel: 'cleared' as const },
+  ],
+} as RatingRecord;
+if (withPreviewHonestNote(oralMineralOil).verdict !== 'caution') {
+  throw new Error(`oral mineral oil ${withPreviewHonestNote(oralMineralOil).verdict}`);
+}
+const topicalMineralOil = {
+  id: 'topical-mineral-oil',
+  productName: 'Healing Ointment',
+  brand: 'Test',
+  category: 'First Aid',
+  form: 'ointment',
+  verdict: 'caution' as const,
+  activeIngredients: [],
+  retailers: [],
+  inactiveIngredients: [{ name: 'Mineral oil', riskLevel: 'moderate' as const, source: 'Panel' }],
+} as RatingRecord;
+if (withPreviewHonestNote(topicalMineralOil).verdict !== 'clean') {
+  throw new Error(`topical mineral oil ${withPreviewHonestNote(topicalMineralOil).verdict}`);
+}
 if (containerShape({ id: 'sudafed-pe-sinus', brand: 'Sudafed', productName: 'Sudafed PE Sinus Congestion', form: 'tablet' }) !== 'blister') {
   throw new Error('sudafed stays a blister');
 }
