@@ -23,7 +23,7 @@ import {
   zoomStops,
   type ZoomRange,
 } from '@/lib/scan/cameraControls';
-import { sharpestFrame } from '@/lib/scan/sharpestFrame';
+import { compressLabelPhoto, sharpestFrame } from '@/lib/scan/sharpestFrame';
 import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence, type ConfirmCandidate } from '@/lib/scan/instantGrade';
 import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
@@ -77,17 +77,36 @@ function dataUrlToFile(dataUrl: string, name: string): File {
   return new File([bytes], name, { type });
 }
 
-async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIdentity & LabelTitleInput & {
-  inactiveLines: string[];
-  unclear: string[];
-  outOfScope: boolean;
-  outOfScopeCategory: string;
-} | null> {
+type ReadOutcome =
+  | { status: 'ok'; read: LabelIdentity & LabelTitleInput & {
+    inactiveLines: string[];
+    unclear: string[];
+    outOfScope: boolean;
+    outOfScopeCategory: string;
+  } }
+  | { status: 'upload' | 'network' | 'empty' };
+
+async function preparedPhotos(photos: Photos): Promise<Photos> {
+  const [front, ingredients, facts] = await Promise.all([
+    compressLabelPhoto(photos.front),
+    compressLabelPhoto(photos.ingredients),
+    photos.facts ? compressLabelPhoto(photos.facts) : Promise.resolve(null),
+  ]);
+  return { front, ingredients, facts };
+}
+
+async function readLabel(photos: Photos, headers: HeadersInit): Promise<ReadOutcome> {
   const body = new FormData();
   body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
   body.set('facts', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
-  const response = await fetch('/api/read-label', { method: 'POST', headers, body });
-  if (!response.ok) return null;
+  let response: Response;
+  try {
+    response = await fetch('/api/read-label', { method: 'POST', headers, body });
+  } catch {
+    return { status: 'network' };
+  }
+  if (response.status === 413 || response.status === 408 || response.status === 504) return { status: 'upload' };
+  if (!response.ok) return { status: 'network' };
   const payload = await response.json() as {
     ok?: boolean;
     read?: {
@@ -103,9 +122,9 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
       outOfScopeCategory?: string;
     } | null;
   };
-  if (!payload.ok || !payload.read) return null;
+  if (!payload.ok || !payload.read) return { status: 'empty' };
   const read = payload.read;
-  return {
+  const parsed = {
     brand: typeof read.brand === 'string' ? read.brand : '',
     productName: typeof read.productName === 'string' ? read.productName : '',
     form: typeof read.form === 'string' ? read.form : '',
@@ -117,6 +136,9 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<LabelIde
     outOfScope: read.outOfScope === true,
     outOfScopeCategory: typeof read.outOfScopeCategory === 'string' ? read.outOfScopeCategory : '',
   };
+  const readable = Boolean(parsed.productName || parsed.inactiveLines.length > 0 || parsed.actives.length > 0 || parsed.outOfScope);
+  if (!readable) return { status: 'empty' };
+  return { status: 'ok', read: parsed };
 }
 
 async function savePrivateInbox(
@@ -193,6 +215,7 @@ export default function InstantGradeFlow({
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [outOfScopeCard, setOutOfScopeCard] = useState<{ category: string; productName: string } | null>(null);
+  const [readMiss, setReadMiss] = useState<null | 'upload' | 'network' | 'empty'>(null);
   const [retake, setRetake] = useState<null | 'front' | 'ingredients' | 'facts'>(null);
   const [torchOn, setTorchOn] = useState(false);
   const savedJson = useSyncExternalStore(subscribeSavedScans, getSavedScansSnapshot, getSavedScansServerSnapshot);
@@ -200,6 +223,8 @@ export default function InstantGradeFlow({
 
   async function submit(next: Photos) {
     setBusy(true);
+    setReadMiss(null);
+    const photosForRead = await preparedPhotos(next).catch(() => next);
     let graded: Verdict | null = null;
     let nextPanel: InstantGradeLine[] = [];
     let blockedLines: string[] = [];
@@ -212,7 +237,15 @@ export default function InstantGradeFlow({
     const thumb = await compressFrontThumbnail(next.front).catch(() => next.front);
     try {
       if (headers) {
-        const read = await readLabel(next, headers);
+        const outcome = await readLabel(photosForRead, headers);
+        if (outcome.status !== 'ok') {
+          setReadMiss(outcome.status);
+          setPhotos(photosForRead);
+          setBusy(false);
+          setStep('result');
+          return;
+        }
+        const read = outcome.read;
         if (read) {
           const digits = normalizeBarcode(upc);
           if (read.outOfScope) {
@@ -257,8 +290,8 @@ export default function InstantGradeFlow({
               at: new Date().toISOString(),
               verdict: match.verdict,
               front: thumb,
-              ingredients: next.ingredients,
-              facts: next.facts,
+              ingredients: photosForRead.ingredients,
+              facts: photosForRead.facts,
               ...(title ? { title } : {}),
             });
             setBusy(false);
@@ -295,12 +328,19 @@ export default function InstantGradeFlow({
           setSourceUnclear([]);
         }
       } else {
-        setConfirmCandidate(null);
-        setSourceLines([]);
-        setSourceUnclear([]);
+        setReadMiss('network');
+        setPhotos(photosForRead);
+        setBusy(false);
+        setStep('result');
+        return;
       }
     } catch (err) {
       console.error('instant grade read failed', err instanceof Error ? err.message : 'unknown');
+      setReadMiss('network');
+      setPhotos(photosForRead);
+      setBusy(false);
+      setStep('result');
+      return;
     }
     const id = `${upc}-${Date.now()}`;
     const at = new Date().toISOString();
@@ -311,8 +351,8 @@ export default function InstantGradeFlow({
       at,
       verdict: graded,
       front: thumb,
-      ingredients: next.ingredients,
-      facts: next.facts,
+      ingredients: photosForRead.ingredients,
+      facts: photosForRead.facts,
       ...(title ? { title } : {}),
       ...(readIdentity ? { identity: readIdentity } : {}),
       ...(nextPanel.length > 0 ? { panel: nextPanel } : {}),
@@ -320,7 +360,7 @@ export default function InstantGradeFlow({
     });
     if (headers) {
       try {
-        await savePrivateInbox(next, upc, graded, lines, headers, {
+        await savePrivateInbox(photosForRead, upc, graded, lines, headers, {
           brand: readFields?.brand ?? '',
           productName: readFields?.productName || title,
           unknown: unknownTokens,
@@ -499,7 +539,42 @@ export default function InstantGradeFlow({
           </button>
         </div>
       ) : null}
-      {!busy && step === 'result' && gradedRecord ? (
+      {!busy && step === 'result' && readMiss ? (
+        <div style={scroll}>
+          <button type="button" onClick={onClose} style={textButton}>Back</button>
+          <div style={resultCard}>
+            {photos?.front ? <img src={photos.front} alt="" style={frontPhoto} /> : null}
+            <h2 style={productTitle}>We couldn&apos;t read this label.</h2>
+            <p style={cant}>
+              {readMiss === 'empty'
+                ? 'The photo may be blurry, or the ingredients panel may be out of the frame.'
+                : 'The photo did not upload. Check your connection, then try again.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setReadMiss(null);
+                setPhotos(null);
+                setStep('front');
+              }}
+              style={primary}
+            >
+              Retake photos
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (photos) void submit(photos);
+              }}
+              style={secondary}
+            >
+              Try again
+            </button>
+          </div>
+        </div>
+      ) : null}
+      {!busy && step === 'result' && !readMiss && gradedRecord ? (
+        <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         <PostScanProductScreen
           key={gradedRecord.id}
           record={gradedRecord}
@@ -514,8 +589,9 @@ export default function InstantGradeFlow({
           onScanAnother={onClose}
           masterCapture={masterCapture}
         />
+        </div>
       ) : null}
-      {!busy && step === 'result' && !gradedRecord ? (
+      {!busy && step === 'result' && !readMiss && !gradedRecord ? (
         <InstantGradeResult
           upc={upc}
           verdict={verdict}
@@ -1001,8 +1077,10 @@ function GradeBadge({ verdict }: { verdict: Verdict }) {
 const shell: CSSProperties = {
   flex: 1,
   minHeight: 0,
+  height: '100%',
   display: 'flex',
   flexDirection: 'column',
+  overflow: 'hidden',
   background: CANVAS,
   fontFamily: 'var(--font-inter), sans-serif',
 };
@@ -1019,7 +1097,8 @@ const scroll: CSSProperties = {
   flex: 1,
   minHeight: 0,
   overflow: 'auto',
-  padding: '0.85rem 0.9rem 1rem',
+  WebkitOverflowScrolling: 'touch',
+  padding: '0.85rem 0.9rem calc(1rem + env(safe-area-inset-bottom))',
 };
 
 const resultCard: CSSProperties = {

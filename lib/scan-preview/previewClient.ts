@@ -22802,6 +22802,43 @@ export function categoriesFromRecords(records: readonly RatingRecord[]): string[
 }
 export const PREVIEW_CABINET_KEY = 'kyr-scan-preview-cabinet';
 
+const memoryStore = new Map<string, string>();
+
+function readLocal(key: string): string | null {
+  if (typeof window === 'undefined') return memoryStore.get(key) ?? null;
+  try {
+    const value = readLocal(key);
+    if (value != null) {
+      memoryStore.set(key, value);
+      return value;
+    }
+    return memoryStore.get(key) ?? null;
+  } catch {
+    return memoryStore.get(key) ?? null;
+  }
+}
+
+function writeLocal(key: string, value: string): boolean {
+  memoryStore.set(key, value);
+  if (typeof window === 'undefined') return true;
+  try {
+    writeLocal(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function removeLocal(key: string): void {
+  memoryStore.delete(key);
+  if (typeof window === 'undefined') return;
+  try {
+    removeLocal(key);
+  } catch {
+    // Restricted storage. The in-memory copy is already gone.
+  }
+}
+
 type CabinetListener = () => void;
 const cabinetListeners = new Set<CabinetListener>();
 
@@ -22812,7 +22849,7 @@ function emitCabinetChange() {
 export function loadPreviewCabinetIds(): string[] {
   if (typeof window === 'undefined') return [];
   try {
-    const raw = window.localStorage.getItem(PREVIEW_CABINET_KEY);
+    const raw = readLocal(PREVIEW_CABINET_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
@@ -22849,7 +22886,7 @@ export function togglePreviewCabinetId(id: string): { ids: string[]; saved: bool
   else current.delete(id);
   const ids = [...current];
   if (typeof window !== 'undefined') {
-    window.localStorage.setItem(PREVIEW_CABINET_KEY, JSON.stringify(ids));
+    writeLocal(PREVIEW_CABINET_KEY, JSON.stringify(ids));
   }
   emitCabinetChange();
   return { ids, saved };
@@ -22894,7 +22931,7 @@ function storedViewed(entries: ViewedEntry[]): Array<string | { id: string; at: 
 export function loadPreviewViewed(): ViewedEntry[] {
   if (typeof window === 'undefined') return [];
   try {
-    const raw = window.localStorage.getItem(PREVIEW_VIEWED_KEY);
+    const raw = readLocal(PREVIEW_VIEWED_KEY);
     if (!raw) return [];
     return readViewed(JSON.parse(raw) as unknown);
   } catch {
@@ -22938,7 +22975,7 @@ export function rememberPreviewViewedId(id: string): ViewedEntry[] {
 
 function writePreviewViewed(entries: ViewedEntry[]) {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(PREVIEW_VIEWED_KEY, JSON.stringify(storedViewed(entries)));
+  writeLocal(PREVIEW_VIEWED_KEY, JSON.stringify(storedViewed(entries)));
   emitViewedChange();
 }
 
@@ -23025,7 +23062,7 @@ function readScannedItem(value: unknown): PreviouslyScannedItem | null {
 export function loadPreviouslyScanned(): PreviouslyScannedItem[] {
   if (typeof window === 'undefined') return [];
   try {
-    const raw = window.localStorage.getItem(PREVIOUSLY_SCANNED_KEY);
+    const raw = readLocal(PREVIOUSLY_SCANNED_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
@@ -23061,7 +23098,7 @@ export function subscribePreviouslyScanned(listener: ScannedListener): () => voi
 
 function writeSavedScanIds(ids: string[]) {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(SAVED_SCANS_KEY, JSON.stringify(ids));
+  writeLocal(SAVED_SCANS_KEY, JSON.stringify(ids));
   emitSavedScanChange();
 }
 
@@ -23087,12 +23124,9 @@ export function rememberPreviouslyScanned(item: PreviouslyScannedItem): Previous
     next.map(clearPhotos),
   ];
   for (const attempt of attempts) {
-    try {
-      window.localStorage.setItem(PREVIOUSLY_SCANNED_KEY, JSON.stringify(attempt));
+    if (writeLocal(PREVIOUSLY_SCANNED_KEY, JSON.stringify(attempt))) {
       emitScannedChange();
       return attempt;
-    } catch {
-      // Quota. The next attempt drops older photos.
     }
   }
   emitScannedChange();
@@ -23101,7 +23135,7 @@ export function rememberPreviouslyScanned(item: PreviouslyScannedItem): Previous
 
 function writePreviouslyScanned(items: PreviouslyScannedItem[]) {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(PREVIOUSLY_SCANNED_KEY, JSON.stringify(items));
+  writeLocal(PREVIOUSLY_SCANNED_KEY, JSON.stringify(items));
   emitScannedChange();
 }
 
@@ -23129,7 +23163,7 @@ function emitSavedScanChange() {
 export function loadSavedScanIds(): string[] {
   if (typeof window === 'undefined') return [];
   try {
-    const raw = window.localStorage.getItem(SAVED_SCANS_KEY);
+    const raw = readLocal(SAVED_SCANS_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : [];
@@ -23166,7 +23200,7 @@ export function toggleSavedScanId(id: string): { ids: string[]; saved: boolean }
     ? [...current.filter((item) => item !== id), id]
     : current.filter((item) => item !== id);
   if (typeof window !== 'undefined') {
-    window.localStorage.setItem(SAVED_SCANS_KEY, JSON.stringify(ids));
+    writeLocal(SAVED_SCANS_KEY, JSON.stringify(ids));
   }
   emitSavedScanChange();
   syncStarredObject(id, saved);
@@ -23186,7 +23220,7 @@ function emitStarredChange() {
 function readStarredRaw(): PreviouslyScannedItem[] {
   if (typeof window === 'undefined') return [];
   try {
-    const raw = window.localStorage.getItem(STARRED_SCANS_KEY);
+    const raw = readLocal(STARRED_SCANS_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
@@ -23202,7 +23236,7 @@ function readStarredRaw(): PreviouslyScannedItem[] {
 function writeStarred(items: PreviouslyScannedItem[]) {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(STARRED_SCANS_KEY, JSON.stringify(items));
+    writeLocal(STARRED_SCANS_KEY, JSON.stringify(items));
   } catch {
     // Quota. The star id is still stored.
   }
@@ -23238,9 +23272,9 @@ export function replaceCabinetMirror(state: {
   starred: PreviouslyScannedItem[];
 }): void {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(PREVIEW_CABINET_KEY, JSON.stringify(state.cabinetIds));
-  window.localStorage.setItem(SAVED_SCANS_KEY, JSON.stringify(state.savedScanIds));
-  window.localStorage.setItem(STARRED_SCANS_KEY, JSON.stringify(state.starred));
+  writeLocal(PREVIEW_CABINET_KEY, JSON.stringify(state.cabinetIds));
+  writeLocal(SAVED_SCANS_KEY, JSON.stringify(state.savedScanIds));
+  writeLocal(STARRED_SCANS_KEY, JSON.stringify(state.starred));
   emitCabinetChange();
   emitSavedScanChange();
   emitStarredChange();
@@ -23255,11 +23289,11 @@ export function replaceAccountMirror(state: {
   starred: PreviouslyScannedItem[];
 }): void {
   if (typeof window === 'undefined') return;
-  window.localStorage.setItem(PREVIEW_CABINET_KEY, JSON.stringify(state.cabinetIds));
-  window.localStorage.setItem(PREVIEW_VIEWED_KEY, JSON.stringify(storedViewed(state.viewed)));
-  window.localStorage.setItem(PREVIOUSLY_SCANNED_KEY, JSON.stringify(state.scanned));
-  window.localStorage.setItem(SAVED_SCANS_KEY, JSON.stringify(state.savedScanIds));
-  window.localStorage.setItem(STARRED_SCANS_KEY, JSON.stringify(state.starred));
+  writeLocal(PREVIEW_CABINET_KEY, JSON.stringify(state.cabinetIds));
+  writeLocal(PREVIEW_VIEWED_KEY, JSON.stringify(storedViewed(state.viewed)));
+  writeLocal(PREVIOUSLY_SCANNED_KEY, JSON.stringify(state.scanned));
+  writeLocal(SAVED_SCANS_KEY, JSON.stringify(state.savedScanIds));
+  writeLocal(STARRED_SCANS_KEY, JSON.stringify(state.starred));
   emitCabinetChange();
   emitViewedChange();
   emitScannedChange();
@@ -23270,11 +23304,11 @@ export function replaceAccountMirror(state: {
 /** Drops this browser's cabinet and history after the account itself is deleted. */
 export function clearLocalAccountData(): void {
   if (typeof window === 'undefined') return;
-  window.localStorage.removeItem(PREVIEW_CABINET_KEY);
-  window.localStorage.removeItem(PREVIEW_VIEWED_KEY);
-  window.localStorage.removeItem(PREVIOUSLY_SCANNED_KEY);
-  window.localStorage.removeItem(SAVED_SCANS_KEY);
-  window.localStorage.removeItem(STARRED_SCANS_KEY);
+  removeLocal(PREVIEW_CABINET_KEY);
+  removeLocal(PREVIEW_VIEWED_KEY);
+  removeLocal(PREVIOUSLY_SCANNED_KEY);
+  removeLocal(SAVED_SCANS_KEY);
+  removeLocal(STARRED_SCANS_KEY);
   emitCabinetChange();
   emitViewedChange();
   emitScannedChange();

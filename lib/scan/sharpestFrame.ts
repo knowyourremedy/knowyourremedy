@@ -4,6 +4,18 @@
  */
 
 const SCORE_WIDTH = 280;
+export const LABEL_PHOTO_LONG_EDGE = 1600;
+export const LABEL_PHOTO_QUALITY = 0.82;
+
+export function labelPhotoSize(width: number, height: number, longEdge = LABEL_PHOTO_LONG_EDGE): { width: number; height: number } {
+  const edge = Math.max(width, height);
+  if (!edge) return { width: 1, height: 1 };
+  const scale = edge > longEdge ? longEdge / edge : 1;
+  return {
+    width: Math.max(1, Math.round(width * scale)),
+    height: Math.max(1, Math.round(height * scale)),
+  };
+}
 
 function grayAt(data: Uint8ClampedArray, index: number): number {
   const offset = index * 4;
@@ -28,17 +40,29 @@ export function laplacianVariance(data: Uint8ClampedArray, width: number, height
   return sumSq / count - mean * mean;
 }
 
+function deliveryJpeg(video: HTMLVideoElement): string {
+  const size = labelPhotoSize(video.videoWidth, video.videoHeight);
+  const canvas = document.createElement('canvas');
+  canvas.width = size.width;
+  canvas.height = size.height;
+  const context = canvas.getContext('2d');
+  if (!context) return '';
+  context.drawImage(video, 0, 0, size.width, size.height);
+  return canvas.toDataURL('image/jpeg', LABEL_PHOTO_QUALITY);
+}
+
 function frameJpeg(video: HTMLVideoElement, canvas: HTMLCanvasElement): { url: string; score: number } | null {
   if (video.readyState < 2 || video.videoWidth === 0 || video.videoHeight === 0) return null;
   const context = canvas.getContext('2d', { willReadFrequently: true });
   if (!context) return null;
+  const url = deliveryJpeg(video);
+  if (!url) return null;
   const scale = Math.min(1, 480 / video.videoWidth);
   const width = Math.max(1, Math.round(video.videoWidth * scale));
   const height = Math.max(1, Math.round(video.videoHeight * scale));
   canvas.width = width;
   canvas.height = height;
   context.drawImage(video, 0, 0, width, height);
-  const url = canvas.toDataURL('image/jpeg', 0.6);
   const cropWidth = width * 0.56;
   const cropHeight = height * 0.56;
   const scoreWidth = Math.min(SCORE_WIDTH, width);
@@ -79,4 +103,32 @@ export async function sharpestFrame(video: HTMLVideoElement): Promise<string> {
     if (next.score > best.score) best = next;
   }
   return best.url;
+}
+
+/** Shrink a photo that is already captured so an upload stays under the request limit. */
+export function compressLabelPhoto(dataUrl: string): Promise<string> {
+  if (!dataUrl.startsWith('data:image/') || typeof Image === 'undefined') return Promise.resolve(dataUrl);
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => {
+      const size = labelPhotoSize(image.naturalWidth, image.naturalHeight);
+      const alreadyFit = size.width === image.naturalWidth && size.height === image.naturalHeight && dataUrl.length < 1_200_000;
+      if (alreadyFit) {
+        resolve(dataUrl);
+        return;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = size.width;
+      canvas.height = size.height;
+      const context = canvas.getContext('2d');
+      if (!context) {
+        resolve(dataUrl);
+        return;
+      }
+      context.drawImage(image, 0, 0, size.width, size.height);
+      resolve(canvas.toDataURL('image/jpeg', LABEL_PHOTO_QUALITY));
+    };
+    image.onerror = () => resolve(dataUrl);
+    image.src = dataUrl;
+  });
 }

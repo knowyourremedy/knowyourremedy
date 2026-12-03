@@ -25,6 +25,35 @@ export const REAR_CAMERA_VIDEO = {
   height: { ideal: 720 },
 };
 
+/** Barcode scans ask for more pixels. Instant-grade photos stay on REAR_CAMERA_VIDEO. */
+export const BARCODE_CAMERA_VIDEO = {
+  facingMode: { ideal: 'environment' },
+  width: { ideal: 1920 },
+  height: { ideal: 1080 },
+};
+
+/** Center band of a frame, where a bottle barcode sits, kept sharp but smaller than the full photo. */
+export function barcodeStripCrop(width: number, height: number): {
+  sx: number;
+  sy: number;
+  sw: number;
+  sh: number;
+  dw: number;
+  dh: number;
+} {
+  const sw = Math.max(1, Math.round(width * 0.86));
+  const sh = Math.max(1, Math.round(height * 0.36));
+  const scale = Math.min(1, 1280 / sw);
+  return {
+    sx: Math.round((width - sw) / 2),
+    sy: Math.round((height - sh) / 2),
+    sw,
+    sh,
+    dw: Math.max(1, Math.round(sw * scale)),
+    dh: Math.max(1, Math.round(sh * scale)),
+  };
+}
+
 function capabilityBag(track: MediaStreamTrack): TorchCaps & FocusCaps & ExposureCaps & PointCaps & ZoomCaps {
   const read = track.getCapabilities?.();
   if (!read || typeof read !== 'object') return {};

@@ -200,6 +200,6 @@ const heading: CSSProperties = {
 const note: CSSProperties = { margin: '0.4rem 0 0', color: '#5a635e', fontSize: '0.78rem', lineHeight: 1.45 };
 const reasons: CSSProperties = { margin: '0.45rem 0 0', paddingLeft: '1.1rem', color: '#5a635e', fontSize: '0.78rem', lineHeight: 1.4 };
 const labelStyle: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 4, marginTop: '0.65rem', fontSize: '0.75rem', fontWeight: 700, color: GREEN };
-const field: CSSProperties = { font: 'inherit', fontWeight: 500, border: '1px solid #e5dfd4', borderRadius: 10, padding: '0.5rem 0.65rem', color: '#1a2e27' };
+const field: CSSProperties = { font: 'inherit', fontSize: '16px', fontWeight: 500, border: '1px solid #e5dfd4', borderRadius: 10, padding: '0.5rem 0.65rem', color: '#1a2e27' };
 const primary: CSSProperties = { width: '100%', marginTop: '0.85rem', background: GREEN, color: '#fff', border: 'none', borderRadius: 999, padding: '0.72rem 0.9rem', fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' };
 const secondary: CSSProperties = { width: '100%', marginTop: 8, background: 'transparent', color: GREEN, border: `1px solid ${GREEN}`, borderRadius: 999, padding: '0.72rem 0.9rem', fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' };

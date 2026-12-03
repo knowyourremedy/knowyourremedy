@@ -38,7 +38,11 @@ function platformOf(): Platform {
 function installedOrDismissed(): boolean {
   const nav = window.navigator as Navigator & { standalone?: boolean }
   if (window.matchMedia('(display-mode: standalone)').matches || Boolean(nav.standalone)) return true
-  return window.localStorage.getItem(DISMISS_KEY) === '1'
+  try {
+    return window.localStorage.getItem(DISMISS_KEY) === '1'
+  } catch {
+    return false
+  }
 }
 
 let cached: BannerSnap = HIDDEN
@@ -65,7 +69,11 @@ function ensureListeners() {
     emit()
   })
   window.addEventListener('appinstalled', () => {
-    window.localStorage.setItem(DISMISS_KEY, '1')
+    try {
+      window.localStorage.setItem(DISMISS_KEY, '1')
+    } catch {
+      // Private mode can refuse storage. Hide the banner for this page view anyway.
+    }
     deferredPrompt = null
     emit()
   })
@@ -78,7 +86,11 @@ function subscribe(listener: () => void) {
 }
 
 function dismissBanner() {
-  window.localStorage.setItem(DISMISS_KEY, '1')
+  try {
+      window.localStorage.setItem(DISMISS_KEY, '1')
+    } catch {
+      // Private mode can refuse storage. Hide the banner for this page view anyway.
+    }
   emit()
 }
 

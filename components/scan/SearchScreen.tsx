@@ -523,7 +523,7 @@ export default function SearchScreen({
           border: '1px solid #d5ccb9',
           borderRadius: 12,
           padding: '0.72rem 0.9rem',
-          fontSize: '0.92rem',
+          fontSize: '16px',
           color: '#1a2e27',
           fontFamily: 'inherit',
         outline: 'none',

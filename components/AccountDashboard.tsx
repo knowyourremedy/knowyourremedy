@@ -124,6 +124,12 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
     loadData()
   }, [userId])
 
+  useEffect(() => {
+    if (window.location.hash !== '#add-person') return
+    setShowAddProfile(true)
+    document.getElementById('family')?.scrollIntoView({ block: 'start' })
+  }, [])
+
   const handleLogOut = async () => {
     clearFamilySession(userId)
     await supabase.auth.signOut()
@@ -287,18 +293,20 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
         ) : null}
 
         {/* Family profiles section */}
-        <section className="mb-10">
-          <div className="flex items-baseline justify-between mb-4">
+        <section id="family" className="mb-10 scroll-mt-6">
+          <div className="flex items-center justify-between gap-3 mb-3">
             <div>
               <h2 className="text-xl font-serif text-[#1a1a1a]">
                 Family Profiles
               </h2>
+              <p className="text-sm text-[#6b6b6b] mt-1">Add yourself or someone you shop for.</p>
             </div>
             <button
+              type="button"
               onClick={() => setShowAddProfile(true)}
-              className="text-xs px-3 py-2 bg-[#2d4a3e] text-white rounded-md hover:bg-[#1f3329] transition-colors font-medium"
+              className="shrink-0 px-4 py-2.5 bg-[#2d4a3e] text-white rounded-md hover:bg-[#1f3329] transition-colors font-semibold text-base"
             >
-              + Add Profile
+              Add person
             </button>
           </div>
 
@@ -323,6 +331,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
                       .order('created_at', { ascending: true })
                       .then(({ data }) => {
                         if (data) setFamilyProfiles(data)
+                        void refreshFamily(userId)
                       })
                   }}
                 />
@@ -408,7 +417,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
                     onChange={(event) => setNextPassword(event.target.value)}
                     autoComplete="new-password"
                     minLength={8}
-                    className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm mb-3"
+                    className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base mb-3"
                   />
                   <label className="block text-xs font-semibold text-[#3a3a3a] mb-1.5" htmlFor="confirm-password">Confirm password</label>
                   <input
@@ -418,7 +427,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
                     onChange={(event) => setConfirmPassword(event.target.value)}
                     autoComplete="new-password"
                     minLength={8}
-                    className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm mb-3"
+                    className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base mb-3"
                   />
                   {passwordError ? <p className="text-xs text-[#a04545] mb-3">{passwordError}</p> : null}
                   {passwordSaved ? <p className="text-xs font-semibold text-[#1f5132] mb-3">{passwordSaved}</p> : null}
@@ -464,7 +473,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
                 value={deleteText}
                 onChange={(event) => setDeleteText(event.target.value)}
                 autoComplete="off"
-                className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm mb-3 bg-white"
+                className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base mb-3 bg-white"
               />
               {deleteError ? <p className="text-xs text-[#a04545] mb-3">{deleteError}</p> : null}
               <div className="flex items-center gap-2">
@@ -654,7 +663,7 @@ function AddProfileModal({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm focus:outline-none focus:border-[#2d4a3e]"
+              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e]"
               placeholder="e.g. Sarah, Dad, Emma"
               required
             />
@@ -667,7 +676,7 @@ function AddProfileModal({
             <select
               value={relationship}
               onChange={(e) => setRelationship(e.target.value)}
-              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm focus:outline-none focus:border-[#2d4a3e] bg-white"
+              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e] bg-white"
             >
               <option value="">Select...</option>
               <option value="self">Self</option>
@@ -688,7 +697,7 @@ function AddProfileModal({
               value={dob}
               onChange={(e) => setDob(e.target.value)}
               max={new Date().toISOString().split('T')[0]}
-              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm focus:outline-none focus:border-[#2d4a3e]"
+              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e]"
             />
             <p className="text-xs text-[#8b8b8b] mt-1">Helps tailor age-appropriate picks.</p>
           </div>
@@ -702,7 +711,7 @@ function AddProfileModal({
               step="0.1"
               value={weight}
               onChange={(e) => setWeight(e.target.value)}
-              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm focus:outline-none focus:border-[#2d4a3e]"
+              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e]"
               placeholder="e.g. 35"
             />
             <p className="text-xs text-[#8b8b8b] mt-1">Optional.</p>
