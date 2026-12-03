@@ -10,6 +10,7 @@ import type {
   RecordStatus,
 } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import { barcodeLookupKeys, storedBarcodeMatches } from '@/lib/scan/liveCatalog';
 
 const TABLE = 'rating_records';
 const PAGE_SIZE = 1000;
@@ -35,7 +36,11 @@ function ratingsClient(): { client: SupabaseClient } | { error: string } {
   }
   if (!client) {
     try {
-      client = createClient(url, key);
+      client = createClient(url, key, {
+        global: {
+          fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }),
+        },
+      });
     } catch (err) {
       const error = err instanceof Error ? err.message : 'Could not open the ratings database.';
       console.error(error);
@@ -112,18 +117,18 @@ export function mapRatingRow(row: Record<string, unknown>): RatingRecord | null 
   const category = readString(row.category);
   if (!id || !productName || !brand || !category) return null;
   if (!isVerdict(row.verdict)) return null;
-  if (!Array.isArray(row.activeIngredients) || !Array.isArray(row.inactiveIngredients)) return null;
-  if (!Array.isArray(row.retailers)) return null;
 
   const record: RatingRecord = {
     id,
     productName,
     brand,
     category,
-    activeIngredients: row.activeIngredients as ActiveIngredient[],
-    inactiveIngredients: row.inactiveIngredients as IngredientFlag[],
+    activeIngredients: Array.isArray(row.activeIngredients) ? row.activeIngredients as ActiveIngredient[] : [],
+    inactiveIngredients: Array.isArray(row.inactiveIngredients) ? row.inactiveIngredients as IngredientFlag[] : [],
     verdict: row.verdict,
-    retailers: row.retailers.filter((item): item is string => typeof item === 'string'),
+    retailers: Array.isArray(row.retailers)
+      ? row.retailers.filter((item): item is string => typeof item === 'string')
+      : [],
   };
 
   const barcode = readString(row.barcode);
@@ -260,13 +265,9 @@ export async function fetchRatingById(id: string): Promise<RatingOneResult> {
   return { ok: true, record: mapped };
 }
 
-function barcodeTokens(stored: string): string[] {
-  return stored.split(/\s+/).map((token) => token.trim()).filter(Boolean);
-}
-
 export async function fetchRatingByBarcode(code: string): Promise<RatingOneResult> {
-  const trimmed = code.trim();
-  if (!/^\d{8,14}$/.test(trimmed)) {
+  const keys = barcodeLookupKeys(code);
+  if (keys.length === 0) {
     return fail('Barcode lookup needs 8 to 14 digits.');
   }
   const opened = ratingsClient();
@@ -275,13 +276,24 @@ export async function fetchRatingByBarcode(code: string): Promise<RatingOneResul
   const { data, error } = await opened.client
     .from(TABLE)
     .select(LIST_COLUMNS)
-    .ilike('barcode', `%${trimmed}%`)
+    .or(keys.map((key) => `barcode.ilike.%${key}%`).join(','))
     .limit(20);
   if (error) return fail(`rating_records barcode lookup failed: ${error.message}`);
-  const matches = mapRows(data as unknown[] | null).filter((record) =>
-    record.barcode != null && barcodeTokens(record.barcode).includes(trimmed),
-  );
+  const matches = mapRows(data as unknown[] | null).filter((record) => storedBarcodeMatches(record.barcode, keys[0]));
   return { ok: true, record: matches[0] ?? null };
+}
+
+export async function fetchProvisionalRecords(): Promise<RatingListResult> {
+  const opened = ratingsClient();
+  if ('error' in opened) return fail(opened.error);
+  const { data, error } = await opened.client
+    .from(TABLE)
+    .select(LIST_COLUMNS)
+    .eq('recordStatus', 'provisional-pending-review')
+    .order('id', { ascending: true })
+    .limit(200);
+  if (error) return fail(`provisional rating_records read failed: ${error.message}`);
+  return { ok: true, records: mapRows(data as unknown[] | null) };
 }
 
 async function countWhere(

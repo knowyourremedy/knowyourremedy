@@ -10,6 +10,7 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { ProductImage, RatingRecord } from '@/lib/ratingRecord';
 import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
+import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
 import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import {
   matchesSearchCategory,
@@ -178,11 +179,14 @@ export default function SearchScreen({
     let cancelled = false;
     fetchRatingByBarcode(barcodeQuery).then((result) => {
       if (cancelled) return;
-      if (!result.ok) {
-        setBarcodeHit(null);
+      if (result.ok && result.record) {
+        setBarcodeHit(presentRatingRecord(result.record));
         return;
       }
-      setBarcodeHit(result.record ? presentRatingRecord(result.record) : null);
+      fetchLiveProvisional({ barcode: barcodeQuery }).then((rows) => {
+        if (cancelled) return;
+        setBarcodeHit(rows[0] ? presentRatingRecord(rows[0]) : null);
+      });
     });
     return () => {
       cancelled = true;
