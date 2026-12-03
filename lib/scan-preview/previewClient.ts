@@ -20643,6 +20643,49 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b403-african-mango-2400-mg-with-green-tea': catalogShot('sundown-b403-african-mango-2400-mg-with-green-tea.jpg'),
   // High Potency B100 Complex. The bottle prints 60 caplets.
   'sundown-b403-b100-complex': catalogShot('sundown-b403-b100-complex.jpg'),
+  // Vitamins batch 1 — 21st Century. Official fronts from
+  // 21stcenturyvitamins.com, matched to each row barcode.
+  // Sibling counts and strengths do not share a file.
+  // Acidophilus Probiotic Blend. The bottle prints 100 capsules. Not the 150-count.
+  'c21-b475-21339': catalogShot('c21-b475-21339.jpg'),
+  // Acidophilus Probiotic Blend. The bottle prints 150 capsules. Not the 100-count.
+  'c21-b475-22928': catalogShot('c21-b475-22928.jpg'),
+  // Advanced Probiotic. The bottle and carton print 60 capsules.
+  'c21-b478-27505': catalogShot('c21-b478-27505.jpg'),
+  // Alaska Wild Fish Oil Mega Omega-3. The bottle and carton print 90 softgels.
+  'c21-b473-27129': catalogShot('c21-b473-27129.jpg'),
+  // Alpha Lipoic Acid 200 mg. The bottle prints 60 vegetarian capsules.
+  'c21-b472-28072': catalogShot('c21-b472-28072.jpg'),
+  // Antioxidant. The bottle prints 75 tablets.
+  'c21-b474-22667': catalogShot('c21-b474-22667.jpg'),
+  // Arthri-Flex Advantage + Vitamin D. The bottle and carton print 120 tablets.
+  'c21-b477-22623': catalogShot('c21-b477-22623.jpg'),
+  // Arthri-Flex Advantage + Turmeric. The bottle and carton print 90 capsules.
+  'c21-b477-27924': catalogShot('c21-b477-27924.jpg'),
+  // Ashwagandha Extract. The bottle prints 60 vegetarian capsules.
+  'c21-b472-28071': catalogShot('c21-b472-28071.jpg'),
+  // B-50 Complex, prolonged release. The bottle prints 60 tablets. Not the B-100 bottle.
+  'c21-b473-22251': catalogShot('c21-b473-22251.jpg'),
+  // B-100 Complex, prolonged release. The bottle prints 60 tablets. Not the B-50 bottle.
+  'c21-b473-22282': catalogShot('c21-b473-22282.jpg'),
+  // B-Complex plus vitamin C. The bottle prints 100 tablets.
+  'c21-b473-22668': catalogShot('c21-b473-22668.jpg'),
+  // Biotin 10,000 mcg. The bottle prints 120 tablets. Not the 800 mcg or 5,000 mcg bottles.
+  'c21-b472-27757': catalogShot('c21-b472-27757.jpg'),
+  // Biotin 800 mcg. The bottle prints 110 tablets. Not the 10,000 mcg bottle.
+  'c21-b472-22881': catalogShot('c21-b472-22881.jpg'),
+  // Biotin 5,000 mcg. The bottle prints 110 capsules. Not the tablet rows.
+  'c21-b472-27116': catalogShot('c21-b472-27116.jpg'),
+  // Brilliant Brain Performance. The bottle and carton print 30 capsules.
+  'c21-b477-28053': catalogShot('c21-b477-28053.jpg'),
+  // Cal Mag Zinc + D3. The bottle prints 90 tablets.
+  'c21-b472-22263': catalogShot('c21-b472-22263.jpg'),
+  // Calcium 500 + D3. The bottle prints 90 tablets. Not the 400-count. Not the Extra D3 bottle.
+  'c21-b472-27516': catalogShot('c21-b472-27516.jpg'),
+  // Calcium 500 + D3. The bottle prints 400 tablets. Not the 90-count.
+  'c21-b474-27523': catalogShot('c21-b474-27523.jpg'),
+  // Calcium 500 + Extra D3. The bottle prints 90 tablets and 15 mcg D3. Not the 5 mcg D3 bottle.
+  'c21-b472-27519': catalogShot('c21-b472-27519.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
