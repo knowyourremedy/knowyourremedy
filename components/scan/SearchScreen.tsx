@@ -52,10 +52,7 @@ export const EMPTY_SEARCH_STATE: SearchViewState = {
   listScrollTop: 0,
 };
 
-const CHIP_SCROLL = `
-.kyr-chip-scroll { scrollbar-width: none; -ms-overflow-style: none; }
-.kyr-chip-scroll::-webkit-scrollbar { display: none; }
-`;
+const CATEGORY_GREEN = '#274439';
 
 type Props = {
   records: RatingRecord[];
@@ -170,10 +167,10 @@ export default function SearchScreen({
 }: Props) {
   const { query, selectedCategory, selectedVerdicts, listScrollTop } = state;
   const selectedForms = state.selectedForms ?? [];
-  const chipRowRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const [barcodeHit, setBarcodeHit] = useState<RatingRecord | null>(null);
   const [formOpen, setFormOpen] = useState(false);
+  const [categoryOpen, setCategoryOpen] = useState(false);
   const [openBrands, setOpenBrands] = useState<ReadonlySet<string>>(() => new Set());
   const [shownBrands, setShownBrands] = useState<ReadonlySet<string>>(() => new Set());
   const normalized = query.trim().toLowerCase();
@@ -250,6 +247,19 @@ export default function SearchScreen({
       listScrollTop: 0,
     });
     setFormOpen(false);
+    setCategoryOpen(false);
+  }
+
+  function selectCategory(name: string) {
+    if (name !== selectedCategory) {
+      onStateChange({
+        selectedCategory: name,
+        selectedForms: [],
+        listScrollTop: 0,
+      });
+      setFormOpen(false);
+    }
+    setCategoryOpen(false);
   }
 
   function toggleForm(bucket: FormBucket) {
@@ -315,14 +325,6 @@ export default function SearchScreen({
             ? 'No products in this category yet.'
             : 'No matches.'
           : null;
-
-  useEffect(() => {
-    if (showTiles || typeOnly || !selectedCategory) return;
-    const active = chipRowRef.current?.querySelector('[aria-pressed="true"]');
-    if (active instanceof HTMLElement) {
-      active.scrollIntoView({ inline: 'center', block: 'nearest' });
-    }
-  }, [selectedCategory, showTiles, typeOnly]);
 
   useEffect(() => {
     if (!listRef.current || showTiles) return;
@@ -490,7 +492,6 @@ export default function SearchScreen({
       flexDirection: 'column',
       overflowX: 'hidden',
     }}>
-      <style>{CHIP_SCROLL}</style>
       <h1 style={{
         margin: 0,
         color: '#1a2e27',
@@ -506,7 +507,10 @@ export default function SearchScreen({
       <input
         type="search"
         value={query}
-        onChange={(event) => onStateChange({ query: event.target.value, listScrollTop: 0 })}
+        onChange={(event) => {
+          setCategoryOpen(false);
+          onStateChange({ query: event.target.value, listScrollTop: 0 });
+        }}
         placeholder="Brand, product, or barcode"
         aria-label="Brand, product, or barcode"
         style={{
@@ -571,51 +575,110 @@ export default function SearchScreen({
         </div>
       ) : (
         <>
-          {categoryOn && (
-            <div
-              ref={chipRowRef}
-              className="kyr-chip-scroll"
-              aria-label="Use category"
-              style={{
-                display: 'flex',
-                gap: 8,
-                overflowX: 'auto',
-                margin: '0.75rem 0 0',
-                width: '100%',
-                maxWidth: '100%',
-                minWidth: 0,
-                WebkitOverflowScrolling: 'touch',
-                flexShrink: 0,
-              }}
-            >
-              {categories.map((name) => {
-                const active = selectedCategory === name;
-                return (
-                  <button
-                    key={name}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => toggleCategory(name)}
-                    style={{
-                      flexShrink: 0,
-                      background: active ? BRAND_GREEN : '#fff',
-                      color: active ? '#fff' : '#3a433e',
-                      border: `1px solid ${active ? BRAND_GREEN : '#d7cebe'}`,
-                      borderRadius: 999,
-                      padding: '0.38rem 0.78rem',
-                      fontSize: '0.76rem',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      fontFamily: 'inherit',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {name}
-                  </button>
-                );
-              })}
+          {categoryOn && selectedCategory ? (
+            <div style={{ marginTop: '0.75rem', flexShrink: 0 }}>
+              <button
+                type="button"
+                aria-expanded={categoryOpen}
+                onClick={() => setCategoryOpen((open) => !open)}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 12,
+                  background: CATEGORY_GREEN,
+                  border: 'none',
+                  borderRadius: 13,
+                  padding: '11px 15px',
+                  boxShadow: '0 2px 8px rgba(26,46,39,0.14)',
+                  cursor: 'pointer',
+                  fontFamily: 'inherit',
+                  textAlign: 'left',
+                }}
+              >
+                <span style={{ minWidth: 0 }}>
+                  <span style={{
+                    display: 'block',
+                    fontSize: '0.65rem',
+                    letterSpacing: '0.08em',
+                    color: 'rgba(255,255,255,0.74)',
+                    fontWeight: 600,
+                    lineHeight: 1.2,
+                  }}>
+                    CATEGORY
+                  </span>
+                  <span style={{
+                    display: 'block',
+                    marginTop: 2,
+                    fontSize: '1rem',
+                    fontWeight: 700,
+                    color: '#fff',
+                    lineHeight: 1.2,
+                  }}>
+                    {selectedCategory}
+                  </span>
+                </span>
+                <span style={{
+                  flexShrink: 0,
+                  background: 'rgba(255,255,255,0.14)',
+                  border: '1px solid rgba(255,255,255,0.18)',
+                  borderRadius: 999,
+                  padding: '5px 11px',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  color: '#fff',
+                  lineHeight: 1,
+                }}>
+                  {categoryOpen ? 'Close ▴' : `All ${categories.length} ▾`}
+                </span>
+              </button>
+              {categoryOpen ? (
+                <div
+                  role="group"
+                  aria-label="Use category"
+                  style={{
+                    marginTop: 8,
+                    background: '#faf7f2',
+                    border: '1.5px solid #cfc6b6',
+                    borderRadius: 16,
+                    padding: 12,
+                    boxShadow: '0 10px 24px rgba(26,46,39,0.12)',
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: 8,
+                  }}
+                >
+                  {categories.map((name, index) => {
+                    const active = selectedCategory === name;
+                    return (
+                      <button
+                        key={name}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => selectCategory(name)}
+                        style={{
+                          gridColumn: index === categories.length - 1 && categories.length % 2 === 1 ? 'span 2' : undefined,
+                          background: active ? CATEGORY_GREEN : '#fff',
+                          border: `1px solid ${active ? CATEGORY_GREEN : '#dad2c3'}`,
+                          borderRadius: 11,
+                          padding: '10px 10px',
+                          fontSize: '0.82rem',
+                          fontWeight: 600,
+                          color: active ? '#fff' : '#24362f',
+                          cursor: 'pointer',
+                          fontFamily: 'inherit',
+                          textAlign: 'center',
+                        }}
+                      >
+                        {name}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
             </div>
-          )}
+          ) : null}
 
           {(categoryOn || normalized.length > 0 || formChoices.length > 0) && (
             <div
