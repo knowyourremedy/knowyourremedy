@@ -123,6 +123,7 @@ import { applyT310uRow } from '@/lib/scan-preview/t310uRows';
 import { applyT312uRow } from '@/lib/scan-preview/t312uRows';
 import { applyT314uRow } from '@/lib/scan-preview/t314uRows';
 import { applyT315uRow } from '@/lib/scan-preview/t315uRows';
+import { shouldDemoteFalseLimited } from '@/lib/scan-preview/limitedStackEligibility';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
 import { t190uDecision } from '@/lib/scan-preview/t190uHonestNotes';
 import { t192uDecision } from '@/lib/scan-preview/t192uHonestNotes';
@@ -22069,10 +22070,20 @@ function juiceLockSource(source: string | undefined): string {
   return prefix ? `${prefix}; ${FRUIT_VEGETABLE_JUICE_LOCK_SOURCE}` : FRUIT_VEGETABLE_JUICE_LOCK_SOURCE;
 }
 
-function verdictRank(verdict: RatingRecord['verdict']): number {
-  if (verdict === 'avoid') return 2;
-  if (verdict === 'caution') return 1;
-  return 0;
+function demoteCautionLimited(ingredients: IngredientFlag[]): IngredientFlag[] {
+  let changed = false;
+  const next = ingredients.map((ingredient) => {
+    if (!shouldDemoteFalseLimited(ingredient)) return ingredient;
+    changed = true;
+    return { ...ingredient, riskLevel: 'moderate' as const, stackCountExempt: true };
+  });
+  return changed ? next : ingredients;
+}
+
+/** One rollup. An empty list is a search stub or a real clean row, so the stored grade stays. */
+function rolledVerdict(ingredients: readonly IngredientFlag[], record: RatingRecord): RatingRecord['verdict'] {
+  if (ingredients.length === 0) return record.verdict;
+  return computeVerdictFromInactiveIngredients([...ingredients], record.activeSafetyFlag).verdict;
 }
 
 function hydrogenatedOilLockSource(source: string | undefined): string {
@@ -22098,9 +22109,7 @@ function applyHydrogenatedOilLock(record: RatingRecord): RatingRecord {
     };
   });
   if (!flipped) return record;
-  const hasHigh = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'high');
-  const verdict = hasHigh && verdictRank(record.verdict) < 2 ? 'avoid' : record.verdict;
-  return { ...record, inactiveIngredients, verdict };
+  return { ...record, inactiveIngredients, verdict: rolledVerdict(inactiveIngredients, record) };
 }
 
 const T133U_CARNAUBA_LOCK_SOURCE =
@@ -22141,14 +22150,7 @@ export function applyT133uLocks(record: RatingRecord): RatingRecord {
     };
   });
   if (!flipped) return record;
-  const hasHigh = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'high');
-  const hasModerate = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'moderate');
-  const hasLimited = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'limited');
-  let next: RatingRecord['verdict'] = 'clean';
-  if (hasHigh || record.activeSafetyFlag?.cappedAt === 'avoid') next = 'avoid';
-  else if (record.activeSafetyFlag?.cappedAt === 'caution' || hasModerate || hasLimited) next = 'caution';
-  const verdict = verdictRank(next) < verdictRank(record.verdict) ? next : record.verdict;
-  return { ...record, inactiveIngredients, verdict };
+  return { ...record, inactiveIngredients, verdict: rolledVerdict(inactiveIngredients, record) };
 }
 
 function applyFruitVegetableJuiceLock(record: RatingRecord): RatingRecord {
@@ -22164,14 +22166,7 @@ function applyFruitVegetableJuiceLock(record: RatingRecord): RatingRecord {
     };
   });
   if (!flipped) return record;
-  const hasHigh = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'high');
-  const hasModerate = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'moderate');
-  const hasLimited = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'limited');
-  let next: RatingRecord['verdict'] = 'clean';
-  if (hasHigh || record.activeSafetyFlag?.cappedAt === 'avoid') next = 'avoid';
-  else if (record.activeSafetyFlag?.cappedAt === 'caution' || hasModerate || hasLimited) next = 'caution';
-  const verdict = verdictRank(next) < verdictRank(record.verdict) ? next : record.verdict;
-  return { ...record, inactiveIngredients, verdict };
+  return { ...record, inactiveIngredients, verdict: rolledVerdict(inactiveIngredients, record) };
 }
 
 function t111uLockSource(source: string | undefined, lockSource: string): string {
@@ -22204,14 +22199,7 @@ function applyT111uLocks(record: RatingRecord): RatingRecord {
     };
   });
   if (!flipped) return record;
-  const hasHigh = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'high');
-  const hasModerate = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'moderate');
-  const hasLimited = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'limited');
-  let next: RatingRecord['verdict'] = 'clean';
-  if (hasHigh || record.activeSafetyFlag?.cappedAt === 'avoid') next = 'avoid';
-  else if (record.activeSafetyFlag?.cappedAt === 'caution' || hasModerate || hasLimited) next = 'caution';
-  const verdict = verdictRank(next) < verdictRank(record.verdict) ? next : record.verdict;
-  return { ...record, inactiveIngredients, verdict };
+  return { ...record, inactiveIngredients, verdict: rolledVerdict(inactiveIngredients, record) };
 }
 
 function t118uLockSource(source: string | undefined, lockSource: string): string {
@@ -22240,14 +22228,7 @@ export function applyT118uLocks(record: RatingRecord): RatingRecord {
     };
   });
   if (!flipped) return record;
-  const hasHigh = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'high');
-  const hasModerate = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'moderate');
-  const hasLimited = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'limited');
-  let next: RatingRecord['verdict'] = 'clean';
-  if (hasHigh || record.activeSafetyFlag?.cappedAt === 'avoid') next = 'avoid';
-  else if (record.activeSafetyFlag?.cappedAt === 'caution' || hasModerate || hasLimited) next = 'caution';
-  const verdict = verdictRank(next) < verdictRank(record.verdict) ? next : record.verdict;
-  return { ...record, inactiveIngredients, verdict };
+  return { ...record, inactiveIngredients, verdict: rolledVerdict(inactiveIngredients, record) };
 }
 
 function t120uLockSource(source: string | undefined, lockSource: string): string {
@@ -22276,14 +22257,7 @@ export function applyT120uLocks(record: RatingRecord): RatingRecord {
     };
   });
   if (!flipped) return record;
-  const hasHigh = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'high');
-  const hasModerate = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'moderate');
-  const hasLimited = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'limited');
-  let next: RatingRecord['verdict'] = 'clean';
-  if (hasHigh || record.activeSafetyFlag?.cappedAt === 'avoid') next = 'avoid';
-  else if (record.activeSafetyFlag?.cappedAt === 'caution' || hasModerate || hasLimited) next = 'caution';
-  const verdict = verdictRank(next) < verdictRank(record.verdict) ? next : record.verdict;
-  return { ...record, inactiveIngredients, verdict };
+  return { ...record, inactiveIngredients, verdict: rolledVerdict(inactiveIngredients, record) };
 }
 
 function t121uLockSource(source: string | undefined, lockSource: string): string {
@@ -22312,14 +22286,7 @@ export function applyT121uLocks(record: RatingRecord): RatingRecord {
     };
   });
   if (!flipped) return record;
-  const hasHigh = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'high');
-  const hasModerate = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'moderate');
-  const hasLimited = inactiveIngredients.some((ingredient) => ingredient.riskLevel === 'limited');
-  let next: RatingRecord['verdict'] = 'clean';
-  if (hasHigh || record.activeSafetyFlag?.cappedAt === 'avoid') next = 'avoid';
-  else if (record.activeSafetyFlag?.cappedAt === 'caution' || hasModerate || hasLimited) next = 'caution';
-  const verdict = verdictRank(next) < verdictRank(record.verdict) ? next : record.verdict;
-  return { ...record, inactiveIngredients, verdict };
+  return { ...record, inactiveIngredients, verdict: rolledVerdict(inactiveIngredients, record) };
 }
 
 /** Ingredient-only overlay chain (verdict preserved). Used for t135u file rescan. */
@@ -22535,15 +22502,11 @@ export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
     ),
     record,
   )), record), record)), record), record), record));
-  const hasHigh = inactiveIngredients.some((i) => i.riskLevel === 'high');
-  const hasModerate = inactiveIngredients.some((i) => i.riskLevel === 'moderate');
-  const hasLimited = inactiveIngredients.some((i) => i.riskLevel === 'limited');
-  let verdict: RatingRecord['verdict'] = inactiveIngredients.length === 0 ? record.verdict : 'clean';
-  if (inactiveIngredients.length > 0 && (hasHigh || record.activeSafetyFlag?.cappedAt === 'avoid')) verdict = 'avoid';
-  else if (inactiveIngredients.length > 0 && (record.activeSafetyFlag?.cappedAt === 'caution' || hasModerate || hasLimited)) verdict = 'caution';
-  const graded = inactiveIngredients.some((ingredient) => t157uGrade(ingredient.name))
-    ? applyT157uRow({ ...record, inactiveIngredients })
-    : { ...locked, inactiveIngredients, verdict };
+  const gradedIngredients = demoteCautionLimited(inactiveIngredients);
+  const verdict = rolledVerdict(gradedIngredients, record);
+  const graded = gradedIngredients.some((ingredient) => t157uGrade(ingredient.name))
+    ? applyT157uRow({ ...record, inactiveIngredients: gradedIngredients })
+    : { ...locked, inactiveIngredients: gradedIngredients, verdict };
   const withT158Why = applyT158uIngredients(graded.inactiveIngredients);
   const withT160 = withT158Why.some((ingredient) => t160uGrade(ingredient.name))
     ? applyT160uRow({ ...record, inactiveIngredients: withT158Why })

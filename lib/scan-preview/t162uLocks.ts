@@ -69,6 +69,15 @@ function token(name: string): string {
   return name.trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
+/** Methodology clears mineral oil only as a topical ointment occlusive, not on an oral tablet or capsule. */
+function isTopicalMineralOilProduct(record: Pick<RatingRecord, 'form' | 'productName'>): boolean {
+  const text = `${record.form ?? ''} ${record.productName}`.toLowerCase();
+  if (/\b(?:soft[\s-]?gels?|gel[\s-]?caps?|liqui[\s-]?gels?|liquid[\s-]?gels?|capsules?|tablets?|caplets?|pills?|gummies|lozenges?|powders?)\b/.test(text)) {
+    return false;
+  }
+  return /\b(?:creams?|ointments?|lotions?|balms?|salves?|topicals?|patches?|pastes?|gels?)\b/.test(text);
+}
+
 export function t162uGrade(name: string): RiskLevel | undefined {
   if (isT162uClearedName(name)) return 'cleared';
   if (isT162uCautionName(name)) return 'moderate';
@@ -96,9 +105,11 @@ export function applyT162uRow(record: RatingRecord): RatingRecord {
   if (!record.inactiveIngredients.some((ingredient) => t162uGrade(ingredient.name))) return record;
   const before = computeVerdictFromInactiveIngredients(record.inactiveIngredients, record.activeSafetyFlag);
   let changed = false;
+  const topical = isTopicalMineralOilProduct(record);
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
     const grade = t162uGrade(ingredient.name);
     if (!grade) return ingredient;
+    if (grade === 'cleared' && token(ingredient.name) === 'mineral oil' && !topical) return ingredient;
     const why = WHY_AT_LOCK[token(ingredient.name)];
     const nextWhy = why ?? ingredient.why;
     const exempt = grade !== 'limited';
