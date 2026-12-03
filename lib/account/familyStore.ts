@@ -1,3 +1,4 @@
+import { normalizeProfileName } from '@/lib/account/profileName';
 import { supabase } from '@/lib/supabase';
 import {
   activeProfileStorageKey,
@@ -130,6 +131,33 @@ export async function refreshFamily(userId: string | null): Promise<void> {
     return;
   }
   applyProfiles(userId, (data ?? []) as FamilyProfile[]);
+}
+
+export async function saveSelfProfileName(userId: string, rawName: string): Promise<string | null> {
+  const name = normalizeProfileName(rawName);
+  if (!name) return null;
+  const { data, error } = await supabase
+    .from('family_profiles')
+    .insert({ user_id: userId, name, relationship: 'self' })
+    .select('id')
+    .single();
+  if (error || !data?.id) return null;
+  await refreshFamily(userId);
+  chooseFamilyProfile(data.id);
+  return data.id;
+}
+
+export async function renameFamilyProfile(userId: string, profileId: string, rawName: string): Promise<string | null> {
+  const name = normalizeProfileName(rawName);
+  if (!name) return null;
+  const { error } = await supabase
+    .from('family_profiles')
+    .update({ name })
+    .eq('id', profileId)
+    .eq('user_id', userId);
+  if (error) return null;
+  await refreshFamily(userId);
+  return name;
 }
 
 export function chooseFamilyProfile(profileId: string) {

@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { chooseFamilyProfile, getFamilySnapshot, refreshFamily, subscribeFamily, type FamilyProfile } from '@/lib/account/familyStore';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
+import { chooseFamilyProfile, getFamilySnapshot, refreshFamily, saveSelfProfileName, subscribeFamily, type FamilyProfile } from '@/lib/account/familyStore';
 import { profileSubtitle } from '@/lib/account/familyCabinet';
+import { normalizeProfileName, PROFILE_MENU_MAX_HEIGHT, PROFILE_MENU_WIDTH } from '@/lib/account/profileName';
 import { supabase } from '@/lib/supabase';
 
 const GREEN = '#2d4a3e';
@@ -64,12 +66,14 @@ const addPersonLink = {
 export function FamilyProfileMenu() {
   const { ready, userId, profiles, activeId } = useFamilyProfiles();
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const active = profiles.find((profile) => profile.id === activeId);
   if (!ready || !userId) return null;
   const label = active?.name ?? 'You';
   return (
     <div style={{ position: 'absolute', right: 46, top: '50%', transform: 'translateY(-50%)' }}>
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={open}
         aria-label={active ? `Active profile ${active.name}` : 'Profile menu'}
@@ -94,18 +98,7 @@ export function FamilyProfileMenu() {
         <span aria-hidden="true">▾</span>
       </button>
       {open ? (
-        <div style={{
-          position: 'absolute',
-          right: 0,
-          top: 'calc(100% + 6px)',
-          width: 220,
-          background: '#fff',
-          border: '1px solid #dad2c3',
-          borderRadius: 14,
-          boxShadow: '0 10px 24px rgba(26,46,39,0.12)',
-          padding: 8,
-          zIndex: 30,
-        }}>
+        <ProfileMenuPortal anchorRef={buttonRef} onClose={() => setOpen(false)}>
           {profiles.map((profile) => (
             <button
               key={profile.id}
@@ -136,13 +129,150 @@ export function FamilyProfileMenu() {
               {profile.id === activeId ? <span aria-hidden="true" style={{ color: GREEN, fontWeight: 700 }}>✓</span> : null}
             </button>
           ))}
+          {profiles.length === 0 ? (
+            <SetYourNameForm userId={userId} onSaved={() => setOpen(false)} />
+          ) : null}
           <a href="/account#add-person" style={addPersonLink}>+ Add person</a>
           <a href="/account#family" style={{ ...addPersonLink, fontWeight: 650 }}>
-            Manage profiles
+            {profiles.length === 0 ? 'Set your name on Account' : 'Manage profiles'}
           </a>
-        </div>
+        </ProfileMenuPortal>
       ) : null}
     </div>
+  );
+}
+
+function ProfileMenuPortal({
+  anchorRef,
+  onClose,
+  children,
+}: {
+  anchorRef: RefObject<HTMLButtonElement | null>;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState<{ top: number; right: number } | null>(null);
+  useEffect(() => {
+    const place = () => {
+      const node = anchorRef.current;
+      if (!node) return;
+      const rect = node.getBoundingClientRect();
+      setBox({ top: rect.bottom + 6, right: Math.max(12, window.innerWidth - rect.right) });
+    };
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    return () => {
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place, true);
+    };
+  }, [anchorRef]);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (anchorRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [anchorRef, onClose]);
+  if (!box || typeof document === 'undefined') return null;
+  return createPortal(
+    <div
+      ref={panelRef}
+      style={{
+        position: 'fixed',
+        top: box.top,
+        right: box.right,
+        width: PROFILE_MENU_WIDTH,
+        maxHeight: PROFILE_MENU_MAX_HEIGHT,
+        overflowY: 'auto',
+        background: '#fff',
+        border: '1px solid #dad2c3',
+        borderRadius: 14,
+        boxShadow: '0 10px 24px rgba(26,46,39,0.12)',
+        padding: 8,
+        zIndex: 80,
+        boxSizing: 'border-box',
+      }}
+    >
+      {children}
+    </div>,
+    document.body,
+  );
+}
+
+function SetYourNameForm({ userId, onSaved }: { userId: string; onSaved: () => void }) {
+  const [draft, setDraft] = useState('');
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (!normalizeProfileName(draft)) {
+          setError('Use a name or initials, up to 40 characters.');
+          return;
+        }
+        setSaving(true);
+        void saveSelfProfileName(userId, draft).then((id) => {
+          setSaving(false);
+          if (!id) {
+            setError('Could not save that name.');
+            return;
+          }
+          onSaved();
+        });
+      }}
+      style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '4px 8px 8px' }}
+    >
+      <label htmlFor="set-your-name" style={{ color: '#1a2e27', fontSize: '0.78rem', fontWeight: 700 }}>
+        Set your name
+      </label>
+      <input
+        id="set-your-name"
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+        placeholder="Name or initials"
+        autoComplete="nickname"
+        style={{
+          width: '100%',
+          boxSizing: 'border-box',
+          border: '1px solid #dad2c3',
+          borderRadius: 8,
+          padding: '8px 10px',
+          fontSize: 16,
+          fontFamily: 'inherit',
+        }}
+      />
+      {error ? <span style={{ color: '#8a3b32', fontSize: '0.75rem' }}>{error}</span> : null}
+      <button
+        type="submit"
+        disabled={saving}
+        style={{
+          border: 'none',
+          borderRadius: 8,
+          background: GREEN,
+          color: '#fff',
+          fontWeight: 700,
+          fontSize: 16,
+          padding: '8px 10px',
+          fontFamily: 'inherit',
+          cursor: 'pointer',
+        }}
+      >
+        {saving ? 'Saving…' : 'Save name'}
+      </button>
+    </form>
   );
 }
 

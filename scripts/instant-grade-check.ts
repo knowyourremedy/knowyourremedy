@@ -933,6 +933,41 @@ for (const key of Object.keys(INSTANT_LOCKS)) {
   if (!result.graded || result.unknown.length || result.unsettled.length || result.retake) lockedBad += 1;
 }
 if (lockedBad) throw new Error(`${lockedBad} locked tokens did not grade`);
+const lidlKids = instantGradeFromLines([
+  'Glucose syrup',
+  'Sucrose',
+  'Glucose',
+  'Pectin',
+  'Citric acid',
+  'Sodium citrate',
+  'Natural cherry flavor',
+  'Natural strawberry flavor',
+  'Natural orange flavor',
+  'Vegetable oil (with carnauba wax)',
+  'Purple carrot juice concentrate (color)',
+  'Beta-carotene (color)',
+]);
+if (!lidlKids.graded || lidlKids.unknown.length || lidlKids.readFailures.length || lidlKids.unsettled.length) {
+  throw new Error(`lidl kids blocked ${lidlKids.unknown.join('|') || lidlKids.readFailures.join('|')}`);
+}
+if (lidlKids.verdict !== 'avoid') throw new Error(`lidl kids verdict ${lidlKids.verdict}`);
+if (!lidlKids.flags.some((flag) => flag.name === 'Vegetable oil' && flag.riskLevel === 'high')) {
+  throw new Error(`lidl oil ${lidlKids.flags.map((flag) => flag.name).join('|')}`);
+}
+if (!lidlKids.flags.some((flag) => flag.name === 'carnauba wax' && flag.riskLevel === 'cleared')) {
+  throw new Error('lidl wax was dropped');
+}
+for (const flag of lidlKids.flags) {
+  if (flag.riskLevel === 'cleared') continue;
+  const why = ingredientWhy(flag);
+  if (!why.body || !why.sourceName || !PUBLISHED_SOURCE_NAMES.has(why.sourceName)) {
+    throw new Error(`${flag.name} explanation ${why.body} / ${why.sourceName}`);
+  }
+}
+const mysteryGlaze = instantGradeFromLines(['Vegetable oil (with mysterywax999)']);
+if (mysteryGlaze.graded || !mysteryGlaze.unknown.some((token) => /mysterywax999/i.test(token))) {
+  throw new Error(`mystery glaze graded ${mysteryGlaze.graded} unknown ${mysteryGlaze.unknown.join('|')}`);
+}
 
 let parsedPanels = 0;
 let tierCompared = 0;
