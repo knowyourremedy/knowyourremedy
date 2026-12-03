@@ -133,7 +133,7 @@ export default function HelpCenter() {
             id="help-category"
             value={category}
             onChange={(event) => setCategory(event.target.value as (typeof CATEGORIES)[number]['id'])}
-            className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm mb-4 bg-white"
+            className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base mb-4 bg-white"
           >
             {CATEGORIES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
@@ -143,7 +143,7 @@ export default function HelpCenter() {
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm mb-4"
+            className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base mb-4"
           />
           <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" htmlFor="help-message">Message</label>
           <textarea
@@ -151,7 +151,7 @@ export default function HelpCenter() {
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             rows={5}
-            className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm mb-4"
+            className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base mb-4"
           />
           {error ? <p className="text-sm text-[#a04545] mb-3">{error}</p> : null}
           {note ? <p className="text-sm font-semibold text-[#1f5132] mb-3">{note}</p> : null}

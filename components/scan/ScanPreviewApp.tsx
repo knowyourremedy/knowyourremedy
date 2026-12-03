@@ -532,7 +532,7 @@ export default function ScanPreviewApp({
           {!cameraOpen ? <AppHeader /> : null}
           <div style={{
             flex: 1,
-            overflow: cameraOpen || productOpen || tab === 'search' ? 'hidden' : 'auto',
+            overflow: cameraOpen || productOpen || instantOpen || tab === 'search' ? 'hidden' : 'auto',
             overflowX: 'clip',
             minHeight: 0,
             width: '100%',

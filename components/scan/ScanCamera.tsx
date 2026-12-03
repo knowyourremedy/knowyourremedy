@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { BrowserMultiFormatReader } from '@zxing/browser';
+import { BarcodeFormat, DecodeHintType } from '@zxing/library';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import {
-  REAR_CAMERA_VIDEO,
+  BARCODE_CAMERA_VIDEO,
+  barcodeStripCrop,
   applyTorch,
   applyZoom,
   focusAt,
@@ -15,6 +17,53 @@ import {
   zoomStops,
   type ZoomRange,
 } from '@/lib/scan/cameraControls';
+
+const RETAIL_FORMATS = [
+  BarcodeFormat.UPC_A,
+  BarcodeFormat.UPC_E,
+  BarcodeFormat.EAN_13,
+  BarcodeFormat.EAN_8,
+  BarcodeFormat.CODE_128,
+  BarcodeFormat.ITF,
+];
+
+const NATIVE_FORMATS = ['upc_a', 'upc_e', 'ean_13', 'ean_8', 'code_128', 'itf'];
+
+type NativeDetector = { detect: (source: HTMLVideoElement) => Promise<Array<{ rawValue?: string }>> };
+
+function retailDigits(text: string): string | null {
+  const digits = text.replace(/\D/g, '');
+  return /^\d{8,14}$/.test(digits) ? digits : null;
+}
+
+async function nativeOneDDetector(): Promise<NativeDetector | null> {
+  const ctor = (window as unknown as {
+    BarcodeDetector?: {
+      new (options?: { formats?: string[] }): NativeDetector;
+      getSupportedFormats?: () => Promise<string[]>;
+    };
+  }).BarcodeDetector;
+  if (!ctor) return null;
+  try {
+    const supported = ctor.getSupportedFormats ? await ctor.getSupportedFormats() : NATIVE_FORMATS;
+    const formats = NATIVE_FORMATS.filter((format) => supported.includes(format));
+    if (formats.length === 0) return null;
+    return new ctor({ formats });
+  } catch {
+    return null;
+  }
+}
+
+function drawBarcodeStrip(video: HTMLVideoElement, canvas: HTMLCanvasElement): boolean {
+  if (video.readyState < 2 || video.videoWidth === 0 || video.videoHeight === 0) return false;
+  const crop = barcodeStripCrop(video.videoWidth, video.videoHeight);
+  canvas.width = crop.dw;
+  canvas.height = crop.dh;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) return false;
+  context.drawImage(video, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, crop.dw, crop.dh);
+  return true;
+}
 
 const GREEN = '#2d4a3e';
 
@@ -67,9 +116,16 @@ export default function ScanCamera({
     const videoEl = videoRef.current;
     if (!videoEl) return;
     const video: HTMLVideoElement = videoEl;
-    const reader = new BrowserMultiFormatReader();
+    const hints = new Map<DecodeHintType, unknown>();
+    hints.set(DecodeHintType.POSSIBLE_FORMATS, RETAIL_FORMATS);
+    hints.set(DecodeHintType.TRY_HARDER, true);
+    const reader = new BrowserMultiFormatReader(hints, { delayBetweenScanAttempts: 100 });
+    const strip = document.createElement('canvas');
     let stopped = false;
     let stopCamera: (() => void) | undefined;
+    let stream: MediaStream | null = null;
+    let detector: NativeDetector | null = null;
+    let detecting = false;
     let focused = false;
     let pollsArmed = false;
     let rafId = 0;
@@ -153,21 +209,59 @@ export default function ScanCamera({
     video.addEventListener('loadeddata', onMedia);
     video.addEventListener('playing', onMedia);
 
-    reader.decodeFromConstraints(
-      { video: REAR_CAMERA_VIDEO, audio: false },
-      video,
-      (result) => {
-        if (stopped || !result) return;
-        const digits = result.getText().replace(/\D/g, '');
-        if (!/^\d{8,14}$/.test(digits)) return;
-        stopped = true;
-        stopCamera?.();
-        onCodeRef.current(digits);
-      },
-    ).then((controls) => {
-      stopCamera = () => controls.stop();
-      if (!stopped) bindTrack(true);
-      if (stopped) controls.stop();
+    const accept = (text: string) => {
+      const digits = retailDigits(text);
+      if (!digits || stopped) return false;
+      stopped = true;
+      stopCamera?.();
+      onCodeRef.current(digits);
+      return true;
+    };
+
+    const scanFrame = () => {
+      if (stopped || video.readyState < 2) return;
+      if (detector && !detecting) {
+        detecting = true;
+        void detector.detect(video).then((hits) => {
+          if (stopped) return;
+          for (const hit of hits) {
+            if (hit.rawValue && accept(hit.rawValue)) return;
+          }
+        }).catch(() => {
+          detector = null;
+        }).finally(() => {
+          detecting = false;
+        });
+      }
+      if (!drawBarcodeStrip(video, strip)) return;
+      try {
+        const result = reader.decodeFromCanvas(strip);
+        accept(result.getText());
+      } catch {
+        // This frame has no retail barcode yet.
+      }
+    };
+
+    const timer = window.setInterval(scanFrame, 100);
+    stopCamera = () => {
+      window.clearInterval(timer);
+      stream?.getTracks().forEach((track) => track.stop());
+      stream = null;
+    };
+
+    void nativeOneDDetector().then((next) => {
+      if (!stopped) detector = next;
+    });
+
+    navigator.mediaDevices.getUserMedia({ video: BARCODE_CAMERA_VIDEO, audio: false }).then((next) => {
+      if (stopped) {
+        next.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      stream = next;
+      video.srcObject = next;
+      void video.play().catch(() => undefined);
+      bindTrack(true);
     }).catch((err) => {
       if (stopped) return;
       console.error('camera failed', err instanceof Error ? err.message : 'unknown');

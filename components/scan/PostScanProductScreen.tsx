@@ -1119,8 +1119,11 @@ export default function PostScanProductScreen({
   return (
     <div style={{
       background: CANVAS,
+      flex: 1,
       height: '100%',
       minHeight: 0,
+      display: 'flex',
+      flexDirection: 'column',
       position: 'relative',
       fontFamily: 'var(--font-inter), sans-serif',
     }}>
@@ -1148,7 +1151,7 @@ export default function PostScanProductScreen({
           {label}
         </div>
       ) : null}
-      <div style={{ height: '100%', minHeight: 0, overflow: 'auto' }}>
+      <div style={{ flex: 1, minHeight: 0, overflow: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: 'env(safe-area-inset-bottom)' }}>
       <div style={{
         display: 'grid',
         gridTemplateColumns: '44px 1fr 44px',

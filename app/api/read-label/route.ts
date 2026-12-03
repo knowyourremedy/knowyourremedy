@@ -114,11 +114,19 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: 'Sign in to read a label.' }, { status: 401 });
   }
 
-  const form = await request.formData();
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    return Response.json({ ok: false, error: 'upload' }, { status: 413 });
+  }
   const front = form.get('front');
   const facts = form.get('facts');
   if (!(front instanceof File) || !(facts instanceof File)) {
     return Response.json({ ok: true, read: null });
+  }
+  if (front.size > 2_000_000 || facts.size > 2_000_000) {
+    return Response.json({ ok: false, error: 'upload' }, { status: 413 });
   }
 
   const messages = labelReaderMessages(await dataUrl(front), await dataUrl(facts));

@@ -600,8 +600,15 @@ export default function CabinetScreen({
       boxSizing: 'border-box',
       fontFamily: 'var(--font-inter), sans-serif',
       position: 'relative',
+      touchAction: canSwipe ? 'pan-y' : undefined,
       }}
-      onPointerDown={canSwipe ? (event) => { swipe.current = { x: event.clientX, y: event.clientY }; } : undefined}
+      onPointerDown={canSwipe ? (event) => {
+        if (event.clientX <= 28) {
+          swipe.current = null;
+          return;
+        }
+        swipe.current = { x: event.clientX, y: event.clientY };
+      } : undefined}
       onPointerUp={canSwipe ? (event) => {
         const start = swipe.current;
         swipe.current = null;

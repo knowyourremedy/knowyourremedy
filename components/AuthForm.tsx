@@ -321,7 +321,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
+                  className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
                   placeholder="you@example.com"
                   autoComplete="email"
                   required
@@ -338,7 +338,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
+                  className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
                   placeholder={mode === 'signup' ? 'At least 8 characters' : 'Your password'}
                   autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
                   required
@@ -362,7 +362,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
                       value={dateOfBirth}
                       onChange={(e) => setDateOfBirth(e.target.value)}
                       max={new Date().toISOString().split('T')[0]}
-                      className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
+                      className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
                       required
                     />
                   </div>
@@ -392,7 +392,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
                       id="invite"
                       value={inviteToken}
                       onChange={(e) => setInviteToken(e.target.value)}
-                      className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
+                      className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
                       placeholder="Required — enter your invite code"
                       required
                     />

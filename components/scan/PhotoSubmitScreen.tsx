@@ -233,7 +233,7 @@ function Field({
 const title: CSSProperties = { margin: '0.4rem 0 0.35rem', fontSize: '1.05rem', color: '#111', lineHeight: 1.3 };
 const note: CSSProperties = { margin: '0.35rem 0 0', color: '#5a635e', fontSize: '0.84rem', lineHeight: 1.45 };
 const labelStyle: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 4, marginTop: '0.7rem', fontSize: '0.78rem', fontWeight: 700, color: '#2d4a3e' };
-const field: CSSProperties = { font: 'inherit', fontWeight: 500, border: '1px solid #e5dfd4', borderRadius: 10, padding: '0.55rem 0.7rem' };
+const field: CSSProperties = { font: 'inherit', fontSize: '16px', fontWeight: 500, border: '1px solid #e5dfd4', borderRadius: 10, padding: '0.55rem 0.7rem' };
 const primary: CSSProperties = { width: '100%', marginTop: '0.9rem', background: GREEN, color: '#fff', border: 'none', borderRadius: 999, padding: '0.75rem 0.9rem', fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' };
 const secondary: CSSProperties = { width: '100%', marginTop: 8, background: 'transparent', color: GREEN, border: `1px solid ${GREEN}`, borderRadius: 999, padding: '0.75rem 0.9rem', fontWeight: 700, fontFamily: 'inherit', cursor: 'pointer' };
 const textButton: CSSProperties = { background: 'none', border: 'none', color: GREEN, fontWeight: 700, padding: 0, fontFamily: 'inherit', cursor: 'pointer' };

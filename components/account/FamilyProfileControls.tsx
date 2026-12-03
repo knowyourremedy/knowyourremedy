@@ -52,17 +52,27 @@ export function useFamilyProfiles() {
   return state;
 }
 
+const addPersonLink = {
+  display: 'block',
+  padding: '8px',
+  color: GREEN,
+  fontSize: '16px',
+  fontWeight: 700,
+  textDecoration: 'none',
+} as const;
+
 export function FamilyProfileMenu() {
-  const { profiles, activeId } = useFamilyProfiles();
+  const { ready, userId, profiles, activeId } = useFamilyProfiles();
   const [open, setOpen] = useState(false);
   const active = profiles.find((profile) => profile.id === activeId);
-  if (!active) return null;
+  if (!ready || !userId) return null;
+  const label = active?.name ?? 'You';
   return (
     <div style={{ position: 'absolute', right: 46, top: '50%', transform: 'translateY(-50%)' }}>
       <button
         type="button"
         aria-expanded={open}
-        aria-label={`Active profile ${active.name}`}
+        aria-label={active ? `Active profile ${active.name}` : 'Profile menu'}
         onClick={() => setOpen((value) => !value)}
         style={{
           display: 'inline-flex',
@@ -80,7 +90,7 @@ export function FamilyProfileMenu() {
           fontFamily: 'inherit',
         }}
       >
-        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{active.name}</span>
+        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</span>
         <span aria-hidden="true">▾</span>
       </button>
       {open ? (
@@ -126,7 +136,8 @@ export function FamilyProfileMenu() {
               {profile.id === activeId ? <span aria-hidden="true" style={{ color: GREEN, fontWeight: 700 }}>✓</span> : null}
             </button>
           ))}
-          <a href="/account" style={{ display: 'block', padding: '8px', color: GREEN, fontSize: '0.8rem', fontWeight: 700 }}>
+          <a href="/account#add-person" style={addPersonLink}>+ Add person</a>
+          <a href="/account#family" style={{ ...addPersonLink, fontWeight: 650 }}>
             Manage profiles
           </a>
         </div>
@@ -148,7 +159,7 @@ export function WhoChecking({ profiles }: { profiles: FamilyProfile[] }) {
       minHeight: 0,
       overflow: 'auto',
       background: STONE,
-      padding: '1.4rem 1.1rem 2rem',
+      padding: '1.4rem 1.1rem calc(2rem + env(safe-area-inset-bottom))',
     }}>
       <h1 style={{ margin: '0 0 0.35rem', color: '#1a2e27', fontSize: '1.55rem', letterSpacing: '-0.03em' }}>
         Who&apos;s checking today?
@@ -185,8 +196,8 @@ export function WhoChecking({ profiles }: { profiles: FamilyProfile[] }) {
           </button>
         ))}
       </div>
-      <a href="/account" style={{ display: 'inline-block', marginTop: 16, color: GREEN, fontWeight: 700, fontSize: '0.9rem' }}>
-        Manage profiles
+      <a href="/account#add-person" style={{ display: 'inline-block', marginTop: 16, color: GREEN, fontWeight: 700, fontSize: '16px' }}>
+        Add person
       </a>
     </div>
   );

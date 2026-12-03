@@ -32,7 +32,7 @@ export default function ScannerAuthGate({ children }: { children: ReactNode }) {
 
   if (!ready) {
     return (
-      <main style={{ minHeight: '100vh', background: '#faf7f2' }}>
+      <main style={{ minHeight: '100dvh', background: '#faf7f2', paddingTop: 'env(safe-area-inset-top)' }}>
         <BrandLoadingScreen />
       </main>
     );
