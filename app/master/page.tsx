@@ -232,7 +232,7 @@ export default function MasterInvitesPage() {
 
   return (
     <AppShell active="master">
-      <div className="min-h-full bg-[#f1ece2] px-4 pt-4 pb-6 text-[#1a1a1a]">
+      <div className="min-h-full min-w-0 max-w-full overflow-x-clip bg-[#f1ece2] px-4 pt-4 pb-6 text-[#1a1a1a] [overflow-wrap:anywhere]">
         <h1 className="font-serif text-2xl mb-3">Master</h1>
         <div className="grid grid-cols-2 gap-2 mb-4">
           {([
@@ -251,7 +251,7 @@ export default function MasterInvitesPage() {
                 if (key === 'tokens') void loadQueue('/api/master/tokens', tokenFilter).then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
                 if (key === 'feedback') void loadQueue('/api/master/feedback', feedbackFilter).then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
               }}
-              className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold leading-tight inline-flex flex-col items-center justify-center gap-1 ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] text-[#3a3a3a]'}`}
+              className={`w-full min-w-0 min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold leading-tight inline-flex flex-col items-center justify-center gap-1 ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] text-[#3a3a3a]'}`}
             >
               <span className="inline-flex items-center gap-1.5">
                 {labelText}
@@ -346,7 +346,7 @@ export default function MasterInvitesPage() {
               <li key={row.id} className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm">
                 <p className="font-semibold">{row.product_name}</p>
                 <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'} · {row.barcode || 'No barcode'} · {row.last_verdict || 'ungraded'} · {row.scan_count} scans</p>
-                <button type="button" onClick={() => setReviewRow(row)} className="mt-3 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2d4a3e] text-white">
+                <button type="button" onClick={() => setReviewRow(row)} className="mt-3 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D4ED8] text-white">
                   {row.status === 'added' ? 'Review' : 'Review & Add'}
                 </button>
                 <StatusButtons current={row.status} options={['new', 'added', 'ignored']} onPick={(status) => void setStatus('/api/master/tally', row.id, row.status, status, async () => {
