@@ -10,7 +10,8 @@ import { stripLeadingBrand } from '@/lib/scan/displayName';
 import HistoryCheckbox from './HistoryCheckbox';
 
 const BRAND_GREEN = '#2d4a3e';
-const HAIRLINE = '#ece7de';
+const HAIRLINE = '#dad2c3';
+const CARD_SHADOW = '0 2px 8px rgba(26,46,39,0.065)';
 const THUMB = 52;
 
 function rowImage(record: RatingRecord): ProductImage | undefined {
@@ -103,6 +104,7 @@ export default function MemoryProductRow({
       boxSizing: 'border-box',
       background: selected ? '#f3f7f4' : '#fff',
       border: `1px solid ${selected ? '#c9d9cf' : HAIRLINE}`,
+      boxShadow: CARD_SHADOW,
       borderRadius: 14,
       padding: '0.7rem 0.7rem 0.7rem 0.8rem',
     }}>

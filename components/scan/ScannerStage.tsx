@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 
-const CANVAS = '#faf7f2';
+const CANVAS = '#f1ece2';
 const GREEN = '#2d4a3e';
 
 export default function ScannerStage({

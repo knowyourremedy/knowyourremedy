@@ -31,7 +31,9 @@ import InstantGradeMasterPublish, { type InstantGradeMasterCapture } from './Ins
 
 const BRAND_GREEN = '#2d4a3e';
 const BLUE_B = '#4a6781';
-const CANVAS = '#faf7f2';
+const CANVAS = '#f1ece2';
+const CARD_BORDER = '#dad2c3';
+const CARD_SHADOW = '0 2px 8px rgba(26,46,39,0.065)';
 const HAIRLINE = '#ece7de';
 const THUMB = 88;
 const PHOTO_REVIEW_TOAST = 'Photo review coming soon.';
@@ -409,7 +411,8 @@ function AlternativeCard({
         width: peeking ? undefined : '100%',
         scrollSnapAlign: peeking ? 'start' : undefined,
         background: '#fff',
-        border: `1px solid ${HAIRLINE}`,
+        border: `1px solid ${CARD_BORDER}`,
+        boxShadow: CARD_SHADOW,
         borderRadius: 14,
         padding: '0.9rem',
         textAlign: 'left',
@@ -487,7 +490,8 @@ function HonestNote({ note }: { note: string }) {
           gap: 8,
           width: '100%',
           background: '#ffffff',
-          border: `1px solid ${HAIRLINE}`,
+          border: `1px solid ${CARD_BORDER}`,
+          boxShadow: CARD_SHADOW,
           borderLeft: `6px solid ${BRAND_GREEN}`,
           borderRadius: 12,
           padding: '1.3rem 1.35rem',
@@ -512,7 +516,8 @@ function HonestNote({ note }: { note: string }) {
           margin: '0.45rem 0 0',
           padding: '1.25rem 1.35rem',
           background: '#ffffff',
-          border: `1px solid ${HAIRLINE}`,
+          border: `1px solid ${CARD_BORDER}`,
+          boxShadow: CARD_SHADOW,
           borderLeft: `6px solid ${BRAND_GREEN}`,
           borderRadius: 12,
           fontSize: '0.8rem',
@@ -1239,9 +1244,9 @@ export default function PostScanProductScreen({
       <div style={{ padding: '0.7rem 0.9rem 1.4rem', background: CANVAS, display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{
           background: '#fff',
-          border: '1px solid #ece7de',
+          border: `1px solid ${CARD_BORDER}`,
           borderRadius: 16,
-          boxShadow: '0 2px 8px rgba(26,46,39,0.04)',
+          boxShadow: CARD_SHADOW,
           padding: '0.85rem',
         }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
@@ -1302,9 +1307,9 @@ export default function PostScanProductScreen({
           key={`inactives-${record.id}`}
           style={{
             background: '#fff',
-            border: '1px solid #ece7de',
+            border: `1px solid ${CARD_BORDER}`,
             borderRadius: 16,
-            boxShadow: '0 2px 8px rgba(26,46,39,0.04)',
+            boxShadow: CARD_SHADOW,
             padding: '0.35rem 0.85rem 0.5rem',
           }}
         >

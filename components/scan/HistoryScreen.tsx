@@ -26,7 +26,7 @@ import HistoryCheckbox from './HistoryCheckbox';
 import MemoryProductRow from './MemoryProductRow';
 import PostScanProductScreen from './PostScanProductScreen';
 
-const CANVAS = '#faf7f2';
+const CANVAS = '#f1ece2';
 const GREEN = '#2d4a3e';
 export const HISTORY_CANT_GRADE = "Can't grade";
 
@@ -487,7 +487,8 @@ export function ScannedCard({
         gap: 10,
         alignItems: 'center',
         background: selected ? '#f3f7f4' : '#fff',
-        border: `1px solid ${selected ? '#c9d9cf' : '#e8e0d0'}`,
+        border: `1px solid ${selected ? '#c9d9cf' : '#dad2c3'}`,
+        boxShadow: '0 2px 8px rgba(26,46,39,0.065)',
         borderRadius: 12,
         padding: '0.7rem',
         cursor: onOpen ? 'pointer' : undefined,
