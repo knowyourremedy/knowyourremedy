@@ -5,7 +5,8 @@ import Link from 'next/link'
 import InstallAppBanner from '@/components/account/InstallAppBanner'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
-import { clearFamilySession, noteFamilyProfileDeleted, refreshFamily } from '@/lib/account/familyStore'
+import { clearFamilySession, noteFamilyProfileDeleted, refreshFamily, renameFamilyProfile, saveSelfProfileName } from '@/lib/account/familyStore'
+import { normalizeProfileName } from '@/lib/account/profileName'
 import { deleteProfileCabinet } from '@/lib/account/syncCabinetHistory'
 import { clearLocalAccountData } from '@/lib/scan-preview/previewClient'
 import { supabase } from '@/lib/supabase'
@@ -187,8 +188,8 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
   }
 
   return (
-    <main className="min-h-screen bg-[#fafaf7]">
-      <div className="max-w-4xl mx-auto px-6 py-10 sm:py-14">
+    <main className="bg-[#fafaf7] overflow-x-clip">
+      <div className="max-w-4xl mx-auto w-full box-border px-4 sm:px-6 py-8 pb-12">
 
         {/* Back link */}
         <Link
@@ -293,13 +294,13 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
         ) : null}
 
         {/* Family profiles section */}
-        <section id="family" className="mb-10 scroll-mt-6">
-          <div className="flex items-center justify-between gap-3 mb-3">
-            <div>
+        <section id="family" className="mb-10 scroll-mt-24">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div className="min-w-0">
               <h2 className="text-xl font-serif text-[#1a1a1a]">
                 Family Profiles
               </h2>
-              <p className="text-sm text-[#6b6b6b] mt-1">Add yourself or someone you shop for.</p>
+              <p className="text-sm text-[#6b6b6b] mt-1">Add yourself or someone you shop for. Use Edit name for a preferred name or initials.</p>
             </div>
             <button
               type="button"
@@ -311,17 +312,22 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
           </div>
 
           {familyProfiles.length === 0 ? (
-            <div className="p-6 bg-white border border-dashed border-[#d9d4c5] rounded-lg text-center">
-              <p className="text-sm text-[#6b6b6b] mb-1">No profiles yet</p>
-              <p className="text-xs text-[#8b8b8b]">
-                Add yourself or a family member to keep their clean picks and preferences in one place.
-              </p>
-            </div>
+            <SetYourNameCard userId={userId} onSaved={() => {
+              supabase
+                .from('family_profiles')
+                .select('*')
+                .eq('user_id', userId)
+                .order('created_at', { ascending: true })
+                .then(({ data }) => {
+                  if (data) setFamilyProfiles(data)
+                })
+            }} />
           ) : (
             <div className="grid sm:grid-cols-2 gap-3">
               {familyProfiles.map((fp) => (
                 <FamilyProfileCard
                   key={fp.id}
+                  userId={userId}
                   profile={fp}
                   onUpdate={() => {
                     supabase
@@ -537,8 +543,59 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
 // FamilyProfileCard — displays a single family member
 // ===========================================================================
 
-function FamilyProfileCard({ profile, onUpdate }: { profile: FamilyProfile; onUpdate: () => void }) {
+function SetYourNameCard({ userId, onSaved }: { userId: string; onSaved: () => void }) {
+  const [draft, setDraft] = useState('')
+  const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+  return (
+    <form
+      className="p-4 bg-white border border-dashed border-[#d9d4c5] rounded-lg"
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (!normalizeProfileName(draft)) {
+          setError('Use a name or initials, up to 40 characters.')
+          return
+        }
+        setSaving(true)
+        void saveSelfProfileName(userId, draft).then((id) => {
+          setSaving(false)
+          if (!id) {
+            setError('Could not save that name.')
+            return
+          }
+          onSaved()
+        })
+      }}
+    >
+      <p className="text-sm text-[#1a1a1a] font-medium">Set your name</p>
+      <p className="text-xs text-[#6b6b6b] mt-1 mb-3">This replaces “You” on the header. Your cabinet stays with this profile.</p>
+      <input
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+        placeholder="Name or initials"
+        autoComplete="nickname"
+        className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md focus:outline-none focus:border-[#2d4a3e]"
+        style={{ fontSize: 16 }}
+      />
+      {error ? <p className="text-xs text-[#8a3b32] mt-2">{error}</p> : null}
+      <button
+        type="submit"
+        disabled={saving}
+        className="mt-3 px-4 py-2.5 bg-[#2d4a3e] text-white rounded-md font-semibold disabled:opacity-60"
+        style={{ fontSize: 16 }}
+      >
+        {saving ? 'Saving...' : 'Save name'}
+      </button>
+    </form>
+  )
+}
+
+function FamilyProfileCard({ userId, profile, onUpdate }: { userId: string; profile: FamilyProfile; onUpdate: () => void }) {
   const [showMenu, setShowMenu] = useState(false)
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState(profile.name)
+  const [nameError, setNameError] = useState('')
+  const [savingName, setSavingName] = useState(false)
 
   const age = profile.date_of_birth
     ? Math.floor((new Date().getTime() - new Date(profile.date_of_birth).getTime()) / (1000 * 60 * 60 * 24 * 365.25))
@@ -558,7 +615,55 @@ function FamilyProfileCard({ profile, onUpdate }: { profile: FamilyProfile; onUp
     <div className="bg-white border border-[#e5e3dc] rounded-lg p-4 relative">
       <div className="flex items-start justify-between mb-2">
         <div>
-          <p className="text-base font-medium text-[#1a1a1a]">{profile.name}</p>
+          {editing ? (
+            <form
+              onSubmit={(event) => {
+                event.preventDefault()
+                if (!normalizeProfileName(draft)) {
+                  setNameError('Use a name or initials, up to 40 characters.')
+                  return
+                }
+                setSavingName(true)
+                void renameFamilyProfile(userId, profile.id, draft).then((saved) => {
+                  setSavingName(false)
+                  if (!saved) {
+                    setNameError('Could not save that name.')
+                    return
+                  }
+                  setEditing(false)
+                  setShowMenu(false)
+                  onUpdate()
+                })
+              }}
+            >
+              <input
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                aria-label={`Name for ${profile.name}`}
+                className="w-full px-2 py-1.5 border border-[#d4d1c5] rounded-md"
+                style={{ fontSize: 16 }}
+              />
+              <div className="flex gap-2 mt-2">
+                <button type="submit" disabled={savingName} className="text-xs font-semibold text-white bg-[#2d4a3e] rounded px-2 py-1">
+                  Save
+                </button>
+                <button
+                  type="button"
+                  className="text-xs text-[#6b6b6b]"
+                  onClick={() => {
+                    setEditing(false)
+                    setDraft(profile.name)
+                    setNameError('')
+                  }}
+                >
+                  Cancel
+                </button>
+              </div>
+              {nameError ? <p className="text-xs text-[#8a3b32] mt-1">{nameError}</p> : null}
+            </form>
+          ) : (
+            <p className="text-base font-medium text-[#1a1a1a]">{profile.name}</p>
+          )}
           {profile.relationship && (
             <p className="text-xs text-[#6b6b6b] capitalize">{profile.relationship}</p>
           )}
@@ -581,6 +686,17 @@ function FamilyProfileCard({ profile, onUpdate }: { profile: FamilyProfile; onUp
 
       {showMenu && (
         <div className="absolute top-10 right-3 bg-white border border-[#e5e3dc] rounded-md shadow-md z-10 min-w-[120px]">
+          <button
+            onClick={() => {
+              setDraft(profile.name)
+              setNameError('')
+              setEditing(true)
+              setShowMenu(false)
+            }}
+            className="w-full px-3 py-2 text-left text-xs text-[#2d4a3e] hover:bg-[#f3f7f4] transition-colors"
+          >
+            Edit name
+          </button>
           <button
             onClick={handleDelete}
             className="w-full px-3 py-2 text-left text-xs text-[#c0392b] hover:bg-[#fdecea] transition-colors"

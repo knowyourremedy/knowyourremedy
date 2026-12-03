@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import { FamilyProfileMenu } from '@/components/account/FamilyProfileControls';
+import { HEADER_CONTENT_ROW_PX } from '@/lib/account/profileName';
 import { supabase } from '@/lib/supabase';
 
 const GREEN = '#2d4a3e';
@@ -33,45 +34,52 @@ export function AppHeader() {
   return (
     <header style={{
       position: 'relative',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      height: 'calc(46px + env(safe-area-inset-top))',
-      padding: 'env(safe-area-inset-top) 2.6rem 0',
+      zIndex: 40,
       boxSizing: 'border-box',
       background: CANVAS,
       borderBottom: '1px solid #e1dace',
       flexShrink: 0,
+      paddingTop: 'env(safe-area-inset-top)',
     }}>
-      <a href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none' }}>
-        <KnowYourRemedyWordmark size="1.18rem" />
-      </a>
-      <FamilyProfileMenu />
-      <a
-        href="/help"
-        aria-label="Help"
-        style={{
-          position: 'absolute',
-          right: 10,
-          top: '50%',
-          transform: 'translateY(-50%)',
-          width: 30,
-          height: 30,
-          borderRadius: '50%',
-          border: `1.5px solid ${GREEN}`,
-          color: GREEN,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          textDecoration: 'none',
-          fontWeight: 700,
-          fontSize: '0.95rem',
-          lineHeight: 1,
-          background: CANVAS,
-        }}
-      >
-        ?
-      </a>
+      <div style={{
+        position: 'relative',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: HEADER_CONTENT_ROW_PX,
+        padding: '0 2.6rem',
+        boxSizing: 'border-box',
+      }}>
+        <a href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none' }}>
+          <KnowYourRemedyWordmark size="1.18rem" />
+        </a>
+        <FamilyProfileMenu />
+        <a
+          href="/help"
+          aria-label="Help"
+          style={{
+            position: 'absolute',
+            right: 10,
+            top: '50%',
+            transform: 'translateY(-50%)',
+            width: 30,
+            height: 30,
+            borderRadius: '50%',
+            border: `1.5px solid ${GREEN}`,
+            color: GREEN,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            textDecoration: 'none',
+            fontWeight: 700,
+            fontSize: '0.95rem',
+            lineHeight: 1,
+            background: CANVAS,
+          }}
+        >
+          ?
+        </a>
+      </div>
     </header>
   );
 }

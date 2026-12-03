@@ -199,11 +199,30 @@ function explodeList(line: string): string[] {
   return line.split(',').map((part) => part.trim()).filter(Boolean);
 }
 
+/**
+ * Split a glaze or coating phrase only when every piece is already a locked ingredient.
+ * An unknown piece stays inside the original line so the grade stays blocked.
+ */
+export function splitLockedCompound(line: string): string[] | null {
+  const match = line.trim().match(/^(.+?)\s*\(\s*(?:with|contains)\s+([^)]+)\)\s*$/i);
+  if (!match) return null;
+  const base = match[1].trim().replace(/[,:;]+$/g, '').trim();
+  const inner = match[2]
+    .split(/\s*,\s*|\s+\band\b\s+/i)
+    .map((part) => part.replace(/^(?:and|with)\s+/i, '').trim())
+    .filter(Boolean);
+  if (!base || inner.length === 0) return null;
+  const pieces = [base, ...inner];
+  if (pieces.some((piece) => classify(piece, false).kind !== 'locked')) return null;
+  return pieces;
+}
+
 function prepare(lines: string[]): string[] {
   const split = lines
     .map(withoutFootnote)
     .flatMap(explodeList)
     .map(withoutFootnote)
+    .flatMap((line) => splitLockedCompound(line) ?? [line])
     .filter((line) => !isFootnote(line));
   const joined: string[] = [];
   for (let index = 0; index < split.length; index += 1) {
