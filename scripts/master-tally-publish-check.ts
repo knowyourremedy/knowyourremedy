@@ -73,5 +73,20 @@ const fallback = tallyToPublishRequest(null, { brandName: 'Store', productName: 
 if (fallback.brand !== 'Store' || fallback.productName !== 'Old scan' || fallback.upc !== '012345678905') {
   throw new Error('missing payload did not use the tally row');
 }
+const olderRow = tallyToPublishRequest(null, {
+  brand_name: 'Lidl',
+  product_name: 'Kids Gummy Vitamins',
+  barcode: '0850042367926',
+});
+if (olderRow.brand !== 'Lidl' || olderRow.productName !== 'Kids Gummy Vitamins' || olderRow.upc !== '0850042367926') {
+  throw new Error(`older tally row did not prefill ${JSON.stringify(olderRow)}`);
+}
+const blankPayload = tallyToPublishRequest(
+  tallyPayloadFromCapture({ barcode: '0850042367926', brandName: '', productName: '   ' }),
+  { brand_name: 'Lidl', product_name: 'Kids Gummy Vitamins', barcode: '0850042367926' },
+);
+if (blankPayload.brand !== 'Lidl' || blankPayload.productName !== 'Kids Gummy Vitamins' || blankPayload.upc !== '0850042367926') {
+  throw new Error(`empty payload names did not use the tally row ${JSON.stringify(blankPayload)}`);
+}
 
 console.log('master tally publish checks ok');

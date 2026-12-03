@@ -158,16 +158,26 @@ export type TallyPublishRequest = {
   inactiveLines: string;
 };
 
+function named(value: string | null | undefined): string {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
 export function tallyToPublishRequest(
   payload: TallyPayload | null,
-  fallback: { brandName?: string | null; productName?: string | null; barcode?: string | null },
+  fallback: {
+    brandName?: string | null;
+    productName?: string | null;
+    barcode?: string | null;
+    brand_name?: string | null;
+    product_name?: string | null;
+  },
 ): TallyPublishRequest {
   const source = payload ?? tallyPayloadFromCapture({});
   const facts = source.facts.length > 0 ? source.facts : (source.strength ? [source.strength] : []);
   return {
-    upc: (source.barcode || fallback.barcode || '').replace(/\s+/g, ''),
-    brand: source.brandName || fallback.brandName || '',
-    productName: source.productName || fallback.productName || '',
+    upc: (named(source.barcode) || named(fallback.barcode)).replace(/\s+/g, ''),
+    brand: named(source.brandName) || named(fallback.brandName) || named(fallback.brand_name),
+    productName: named(source.productName) || named(fallback.productName) || named(fallback.product_name),
     category: source.suggestedCategory,
     form: source.dosageForm,
     packCount: source.packCount,

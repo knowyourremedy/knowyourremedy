@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { supabase } from '@/lib/supabase';
 import { instantGradeFromLines } from '@/lib/scan/instantGrade';
 import { upcCheckDigitOk } from '@/lib/scan/reviewGate';
@@ -54,6 +55,7 @@ export default function TallyReviewSheet({
 }) {
   const payload = parseTallyPayload(row.latest_payload);
   const seed = tallyToPublishRequest(payload, row);
+  const [mounted, setMounted] = useState(false);
   const [brand, setBrand] = useState(seed.brand);
   const [productName, setProductName] = useState(seed.productName);
   const [barcode, setBarcode] = useState(seed.upc);
@@ -143,18 +145,30 @@ export default function TallyReviewSheet({
     ? [category, ...TALLY_CATEGORIES]
     : [...TALLY_CATEGORIES];
 
-  return (
+  useEffect(() => { setMounted(true); }, []);
+  if (!mounted) return null;
+
+  return createPortal(
     <div
       role="presentation"
       onClick={onClose}
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 80,
+        zIndex: 100,
+        boxSizing: 'border-box',
+        width: '100%',
+        maxWidth: '100%',
+        height: '100%',
+        overflow: 'hidden',
         background: 'rgba(26,46,39,0.45)',
         display: 'flex',
         alignItems: 'flex-end',
         justifyContent: 'center',
+        paddingTop: 'env(safe-area-inset-top)',
+        paddingRight: 'env(safe-area-inset-right)',
+        paddingBottom: 'env(safe-area-inset-bottom)',
+        paddingLeft: 'env(safe-area-inset-left)',
       }}
     >
       <div
@@ -163,17 +177,19 @@ export default function TallyReviewSheet({
         onClick={(event) => event.stopPropagation()}
         style={{
           width: 'min(520px, 100%)',
-          maxHeight: '100dvh',
+          maxWidth: '100%',
+          minWidth: 0,
+          maxHeight: '100%',
           overflowY: 'auto',
-          overflowX: 'clip',
+          overflowX: 'hidden',
           boxSizing: 'border-box',
           background: '#fff',
           borderRadius: '16px 16px 0 0',
-          padding: 'calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))',
+          padding: '12px 16px 16px',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center' }}>
-          <h2 style={{ margin: 0, fontSize: '1.05rem', color: '#1a2e27' }}>Review & add</h2>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, alignItems: 'center', minWidth: 0 }}>
+          <h2 style={{ margin: 0, minWidth: 0, fontSize: '1.05rem', color: '#1a2e27' }}>Review & add</h2>
           <button type="button" onClick={onClose} style={textButton}>Close</button>
         </div>
         {!payload ? (
@@ -210,7 +226,8 @@ export default function TallyReviewSheet({
         )}
         {note ? <p style={hint}>{note}</p> : null}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -237,8 +254,8 @@ function Field({
   );
 }
 
-const labelStyle = { display: 'flex', flexDirection: 'column', gap: 4, marginTop: 12, fontSize: '0.78rem', fontWeight: 700, color: GREEN } as const;
-const field = { font: 'inherit', fontSize: 16, fontWeight: 500, border: '1px solid #e5dfd4', borderRadius: 10, padding: '0.5rem 0.65rem', color: '#1a2e27', width: '100%', boxSizing: 'border-box' } as const;
-const hint = { margin: '0.65rem 0 0', color: '#5c665f', fontSize: '0.82rem', lineHeight: 1.4 } as const;
-const primary = { width: '100%', marginTop: 14, background: GREEN, color: '#fff', border: 'none', borderRadius: 999, padding: '0.75rem 0.9rem', fontWeight: 700, fontSize: 16, fontFamily: 'inherit' } as const;
-const textButton = { border: 'none', background: 'transparent', color: GREEN, fontWeight: 700, fontSize: 16, fontFamily: 'inherit' } as const;
+const labelStyle = { display: 'flex', flexDirection: 'column', gap: 4, marginTop: 12, minWidth: 0, maxWidth: '100%', fontSize: '0.78rem', fontWeight: 700, color: GREEN } as const;
+const field = { font: 'inherit', fontSize: 16, fontWeight: 500, border: '1px solid #e5dfd4', borderRadius: 10, padding: '0.5rem 0.65rem', color: '#1a2e27', width: '100%', maxWidth: '100%', minWidth: 0, boxSizing: 'border-box' } as const;
+const hint = { margin: '0.65rem 0 0', color: '#5c665f', fontSize: '0.82rem', lineHeight: 1.4, overflowWrap: 'anywhere' } as const;
+const primary = { width: '100%', maxWidth: '100%', marginTop: 14, background: GREEN, color: '#fff', border: 'none', borderRadius: 999, padding: '0.75rem 0.9rem', fontWeight: 700, fontSize: 16, fontFamily: 'inherit' } as const;
+const textButton = { flex: '0 0 auto', border: 'none', background: 'transparent', color: GREEN, fontWeight: 700, fontSize: 16, fontFamily: 'inherit' } as const;
