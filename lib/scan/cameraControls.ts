@@ -32,8 +32,8 @@ export const BARCODE_CAMERA_VIDEO = {
   height: { ideal: 1080 },
 };
 
-/** Center band of a frame, where a bottle barcode sits, kept sharp but smaller than the full photo. */
-export function barcodeStripCrop(width: number, height: number): {
+/** Square center of a frame, large enough for a barcode held sideways, scaled so the long edge stays readable. */
+export function barcodeCenterCrop(width: number, height: number): {
   sx: number;
   sy: number;
   sw: number;
@@ -41,9 +41,11 @@ export function barcodeStripCrop(width: number, height: number): {
   dw: number;
   dh: number;
 } {
-  const sw = Math.max(1, Math.round(width * 0.86));
-  const sh = Math.max(1, Math.round(height * 0.36));
-  const scale = Math.min(1, 1280 / sw);
+  const side = Math.max(1, Math.round(Math.min(width, height) * 0.8));
+  const sw = Math.min(width, side);
+  const sh = Math.min(height, side);
+  const longEdge = Math.max(sw, sh);
+  const scale = longEdge > 960 ? 960 / longEdge : 1;
   return {
     sx: Math.round((width - sw) / 2),
     sy: Math.round((height - sh) / 2),

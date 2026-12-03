@@ -6,7 +6,7 @@ import { BarcodeFormat, DecodeHintType } from '@zxing/library';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import {
   BARCODE_CAMERA_VIDEO,
-  barcodeStripCrop,
+  barcodeCenterCrop,
   applyTorch,
   applyZoom,
   focusAt,
@@ -17,6 +17,7 @@ import {
   zoomStops,
   type ZoomRange,
 } from '@/lib/scan/cameraControls';
+import { readWasmBarcode, warmWasmBarcode } from '@/lib/scan/wasmBarcode';
 
 const RETAIL_FORMATS = [
   BarcodeFormat.UPC_A,
@@ -54,15 +55,15 @@ async function nativeOneDDetector(): Promise<NativeDetector | null> {
   }
 }
 
-function drawBarcodeStrip(video: HTMLVideoElement, canvas: HTMLCanvasElement): boolean {
-  if (video.readyState < 2 || video.videoWidth === 0 || video.videoHeight === 0) return false;
-  const crop = barcodeStripCrop(video.videoWidth, video.videoHeight);
-  canvas.width = crop.dw;
-  canvas.height = crop.dh;
+function drawCenterSquare(video: HTMLVideoElement, canvas: HTMLCanvasElement): ImageData | null {
+  if (video.readyState < 2 || video.videoWidth === 0 || video.videoHeight === 0) return null;
+  const crop = barcodeCenterCrop(video.videoWidth, video.videoHeight);
+  if (canvas.width !== crop.dw) canvas.width = crop.dw;
+  if (canvas.height !== crop.dh) canvas.height = crop.dh;
   const context = canvas.getContext('2d', { willReadFrequently: true });
-  if (!context) return false;
+  if (!context) return null;
   context.drawImage(video, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, crop.dw, crop.dh);
-  return true;
+  return context.getImageData(0, 0, canvas.width, canvas.height);
 }
 
 const GREEN = '#2d4a3e';
@@ -116,16 +117,16 @@ export default function ScanCamera({
     const videoEl = videoRef.current;
     if (!videoEl) return;
     const video: HTMLVideoElement = videoEl;
-    const hints = new Map<DecodeHintType, unknown>();
-    hints.set(DecodeHintType.POSSIBLE_FORMATS, RETAIL_FORMATS);
-    hints.set(DecodeHintType.TRY_HARDER, true);
-    const reader = new BrowserMultiFormatReader(hints, { delayBetweenScanAttempts: 100 });
-    const strip = document.createElement('canvas');
+    const frame = document.createElement('canvas');
     let stopped = false;
     let stopCamera: (() => void) | undefined;
     let stream: MediaStream | null = null;
     let detector: NativeDetector | null = null;
-    let detecting = false;
+    let reader: 'pending' | 'native' | 'wasm' | 'js' = 'pending';
+    let inFlight = false;
+    let jsReader: BrowserMultiFormatReader | null = null;
+    const nativeCtor = (window as unknown as { BarcodeDetector?: unknown }).BarcodeDetector;
+    if (typeof nativeCtor !== 'function') void warmWasmBarcode();
     let focused = false;
     let pollsArmed = false;
     let rafId = 0;
@@ -219,38 +220,62 @@ export default function ScanCamera({
     };
 
     const scanFrame = () => {
-      if (stopped || video.readyState < 2) return;
-      if (detector && !detecting) {
-        detecting = true;
+      if (stopped || reader === 'pending' || video.readyState < 2 || inFlight) return;
+      if (reader === 'native' && detector) {
+        inFlight = true;
         void detector.detect(video).then((hits) => {
           if (stopped) return;
           for (const hit of hits) {
             if (hit.rawValue && accept(hit.rawValue)) return;
           }
         }).catch(() => {
-          detector = null;
+          // Stay on the native reader. A missed frame is not a reason to switch engines.
         }).finally(() => {
-          detecting = false;
+          inFlight = false;
         });
+        return;
       }
-      if (!drawBarcodeStrip(video, strip)) return;
+      const image = drawCenterSquare(video, frame);
+      if (!image) return;
+      if (reader === 'wasm') {
+        inFlight = true;
+        void readWasmBarcode(image).then((text) => {
+          if (text) accept(text);
+        }).catch(() => {
+          reader = 'js';
+        }).finally(() => {
+          inFlight = false;
+        });
+        return;
+      }
+      if (!jsReader) {
+        const hints = new Map<DecodeHintType, unknown>();
+        hints.set(DecodeHintType.POSSIBLE_FORMATS, RETAIL_FORMATS);
+        hints.set(DecodeHintType.TRY_HARDER, true);
+        jsReader = new BrowserMultiFormatReader(hints, { delayBetweenScanAttempts: 100 });
+      }
       try {
-        const result = reader.decodeFromCanvas(strip);
-        accept(result.getText());
+        accept(jsReader.decodeFromCanvas(frame).getText());
       } catch {
         // This frame has no retail barcode yet.
       }
     };
 
-    const timer = window.setInterval(scanFrame, 100);
+    const timer = window.setInterval(scanFrame, 110);
     stopCamera = () => {
       window.clearInterval(timer);
       stream?.getTracks().forEach((track) => track.stop());
       stream = null;
     };
 
-    void nativeOneDDetector().then((next) => {
-      if (!stopped) detector = next;
+    void nativeOneDDetector().then(async (next) => {
+      if (stopped) return;
+      if (next) {
+        detector = next;
+        reader = 'native';
+        return;
+      }
+      reader = await warmWasmBarcode() ? 'wasm' : 'js';
     });
 
     navigator.mediaDevices.getUserMedia({ video: BARCODE_CAMERA_VIDEO, audio: false }).then((next) => {
