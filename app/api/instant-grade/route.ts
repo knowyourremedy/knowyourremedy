@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { mergeTallyPayload, tallyPayloadFromCapture, type TallyPayload } from '@/lib/scan/tallyPayload';
 
 /**
  * Private inbox write for one instant grade.
@@ -59,9 +60,13 @@ function mergeSamples(
   return next.slice(0, 5);
 }
 
+function payloadColumnMissing(message: string): boolean {
+  return /latest_payload/i.test(message);
+}
+
 async function logInstantGrade(
   admin: NonNullable<ReturnType<typeof adminClient>>,
-  input: { barcode: string; brand: string; productName: string; verdict: string | null; unknown: string[] },
+  input: { barcode: string; brand: string; productName: string; verdict: string | null; unknown: string[]; payload: TallyPayload },
 ) {
   const barcode = input.barcode.replace(/\s+/g, '').trim();
   const digits = barcode.replace(/\D/g, '');
@@ -70,26 +75,35 @@ async function logInstantGrade(
   const dedupe = digits.length >= 8 ? `upc:${digits}` : `name:${squash(brand)}|${squash(productName)}`;
   const lastVerdict = input.verdict && VERDICTS.has(input.verdict) ? input.verdict : 'ungraded';
   const now = new Date().toISOString();
-  const existing = await admin.from('instant_grade_tally').select('id, scan_count').eq('dedupe_key', dedupe).maybeSingle();
+  const withPayload = await admin.from('instant_grade_tally').select('id, scan_count, latest_payload').eq('dedupe_key', dedupe).maybeSingle();
+  const payloadColumn = !withPayload.error || !payloadColumnMissing(withPayload.error.message);
+  const existing = withPayload.error && payloadColumnMissing(withPayload.error.message)
+    ? await admin.from('instant_grade_tally').select('id, scan_count').eq('dedupe_key', dedupe).maybeSingle()
+    : withPayload;
   if (!existing.error) {
+    const merged = mergeTallyPayload(withPayload.data?.latest_payload, input.payload);
+    const patch: Record<string, unknown> = {
+      scan_count: (existing.data?.scan_count ?? 0) + 1,
+      last_seen_at: now,
+      last_verdict: lastVerdict,
+      product_name: productName,
+      brand_name: brand || null,
+      barcode: barcode || null,
+    };
+    if (payloadColumn) patch.latest_payload = merged;
     if (existing.data) {
-      await admin.from('instant_grade_tally').update({
-        scan_count: existing.data.scan_count + 1,
-        last_seen_at: now,
-        last_verdict: lastVerdict,
-        product_name: productName,
-        brand_name: brand || null,
-        barcode: barcode || null,
-      }).eq('id', existing.data.id);
+      const updated = await admin.from('instant_grade_tally').update(patch).eq('id', existing.data.id);
+      if (updated.error && payloadColumnMissing(updated.error.message)) {
+        delete patch.latest_payload;
+        await admin.from('instant_grade_tally').update(patch).eq('id', existing.data.id);
+      }
     } else {
-      await admin.from('instant_grade_tally').insert({
-        dedupe_key: dedupe,
-        barcode: barcode || null,
-        product_name: productName,
-        brand_name: brand || null,
-        last_verdict: lastVerdict,
-        scan_count: 1,
-      });
+      const inserted = await admin.from('instant_grade_tally').insert({ dedupe_key: dedupe, ...patch, scan_count: 1 });
+      if (inserted.error && payloadColumnMissing(inserted.error.message)) {
+        const rest = { ...patch };
+        delete rest.latest_payload;
+        await admin.from('instant_grade_tally').insert({ dedupe_key: dedupe, ...rest, scan_count: 1 });
+      }
     }
   }
   const sample = { product_name: productName, brand_name: brand, barcode };
@@ -142,6 +156,20 @@ export async function POST(request: Request) {
   const brand = String(form.get('brand') ?? '').trim();
   const productName = String(form.get('productName') ?? '').trim();
   const unknown = linesOf(form.get('unknownTokens'));
+  const payload = tallyPayloadFromCapture({
+    brandName: brand,
+    productName,
+    barcode: upc,
+    dosageForm: String(form.get('form') ?? ''),
+    packCount: String(form.get('packCount') ?? ''),
+    strength: String(form.get('strength') ?? ''),
+    facts: linesOf(form.get('factsLines')),
+    inactiveIngredients: inactiveLines,
+    suggestedCategory: String(form.get('category') ?? ''),
+    verdict,
+    blocked: linesOf(form.get('blockedTokens')),
+    front: String(form.get('frontThumb') ?? ''),
+  });
   const front = form.get('front');
   const ingredients = form.get('ingredients');
   const facts = form.get('facts');
@@ -149,7 +177,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: 'The front and ingredients photos are required.' }, { status: 400 });
   }
   try {
-    await logInstantGrade(admin, { barcode: upc, brand, productName, verdict, unknown });
+    await logInstantGrade(admin, { barcode: upc, brand, productName, verdict, unknown, payload });
   } catch (err) {
     console.error('instant grade queue log failed', err instanceof Error ? err.message : 'unknown');
   }

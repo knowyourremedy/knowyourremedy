@@ -147,7 +147,18 @@ async function savePrivateInbox(
   verdict: Verdict | null,
   lines: string[] | null,
   headers: HeadersInit,
-  meta: { brand: string; productName: string; unknown: string[] },
+  meta: {
+    brand: string;
+    productName: string;
+    unknown: string[];
+    blocked: string[];
+    form: string;
+    packCount: string;
+    category: string;
+    facts: string[];
+    strength: string;
+    frontThumb: string;
+  },
 ) {
   const body = new FormData();
   body.set('upc', upc);
@@ -156,6 +167,13 @@ async function savePrivateInbox(
   body.set('brand', meta.brand);
   body.set('productName', meta.productName);
   body.set('unknownTokens', meta.unknown.join('\n'));
+  body.set('blockedTokens', meta.blocked.join('\n'));
+  body.set('form', meta.form);
+  body.set('packCount', meta.packCount);
+  body.set('category', meta.category);
+  body.set('factsLines', meta.facts.join('\n'));
+  body.set('strength', meta.strength);
+  body.set('frontThumb', meta.frontThumb);
   body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
   body.set('ingredients', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
   if (photos.facts) body.set('facts', dataUrlToFile(photos.facts, 'facts.jpg'));
@@ -233,6 +251,7 @@ export default function InstantGradeFlow({
     let readFields: LabelFields | null = null;
     let title = '';
     let unknownTokens: string[] = [];
+    let blockedTokens: string[] = [];
     const headers = await authHeader().catch(() => null);
     const thumb = await compressFrontThumbnail(next.front).catch(() => next.front);
     try {
@@ -312,6 +331,7 @@ export default function InstantGradeFlow({
           };
           const result = instantGradeFromLines(read.inactiveLines, read.unclear);
           unknownTokens = result.unknown;
+          blockedTokens = [...result.readFailures, ...result.unknown, ...result.unsettled];
           if (result.graded && result.verdict) {
             graded = result.verdict;
             nextPanel = instantGradePanel(result.flags);
@@ -364,6 +384,13 @@ export default function InstantGradeFlow({
           brand: readFields?.brand ?? '',
           productName: readFields?.productName || title,
           unknown: unknownTokens,
+          blocked: blockedTokens,
+          form: readFields?.form ?? '',
+          packCount: readFields?.count ?? '',
+          category: readFields?.category ?? '',
+          facts: readFields?.actives ?? [],
+          strength: readFields?.actives?.[0] ?? '',
+          frontThumb: thumb,
         });
       } catch (err) {
         console.error('instant grade inbox failed', err instanceof Error ? err.message : 'unknown');
