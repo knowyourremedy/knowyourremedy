@@ -15,6 +15,7 @@ import {
   matchesSearchCategory,
   previewOverlayImage,
 } from '@/lib/scan-preview/previewClient';
+import { brandThumbKey, canonicalBrandThumbnails } from '@/lib/scan-preview/brandThumbnail';
 import { collapseSearchTiles, type SearchTile } from '@/lib/scan-preview/searchTileCollapse';
 import {
   FORM_BUCKETS,
@@ -289,6 +290,7 @@ export default function SearchScreen({
     const ordered = orderBySearchRelevance(faces, normalized).map((face) => face.tile);
     return typeOnly ? ordered.slice(0, TYPE_ONLY_VISIBLE_CAP) : ordered;
   }, [filteredResults, normalized, selectedVerdicts, typeOnly]);
+  const brandThumbs = useMemo(() => canonicalBrandThumbnails(drafts), [drafts]);
   const brandBrowse = normalized.length === 0 && !showTiles;
   const brandGroups = useMemo(() => {
     if (!brandBrowse || !filteredResults) return [];
@@ -872,7 +874,7 @@ export default function SearchScreen({
                 const open = openBrands.has(group.brand);
                 const count = group.tiles.length;
                 const shown = shownBrands.has(group.brand) ? group.tiles : group.tiles.slice(0, TYPE_ONLY_VISIBLE_CAP);
-                const image = rowImage(group.tiles[0].record);
+                const image = brandThumbs.get(brandThumbKey(group.brand));
                 const letter = group.brand.trim().charAt(0).toUpperCase() || '?';
                 return (
                   <div key={group.brand} style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%', minWidth: 0 }}>
