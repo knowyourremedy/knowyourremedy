@@ -1,5 +1,12 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
+  keyInCabinetScope,
+  parseCabinetKey,
+  rawKeysInScope,
+  remoteKeysForRaw,
+  type CabinetScope,
+} from '@/lib/account/familyCabinet';
+import {
   loadPreviewCabinetIds,
   loadPreviewViewed,
   loadPreviouslyScanned,
@@ -7,6 +14,7 @@ import {
   loadStarredScans,
   PREVIOUSLY_SCANNED_CAP,
   replaceAccountMirror,
+  replaceCabinetMirror,
   subscribePreviewCabinet,
   subscribePreviewViewed,
   subscribePreviouslyScanned,
@@ -35,7 +43,53 @@ function userClient(token: string): SupabaseClient | null {
 type CabinetRow = { item_key: string; kind: string; payload: PreviouslyScannedItem | { id?: string } | null };
 type HistoryRow = { scan_id: string; upc: string; scanned_at: string; payload: PreviouslyScannedItem & { kind?: string; id?: string; at?: string } };
 
-export function startAccountSync(token: string): () => void {
+const OPEN_SCOPE: CabinetScope = { profileId: null, legacyOwner: true };
+
+function cabinetRows(userId: string, scope: CabinetScope) {
+  const products = loadPreviewCabinetIds();
+  const starred = loadStarredScans();
+  const saved = new Set(loadSavedScanIds());
+  const stamp = new Date().toISOString();
+  const rows: { user_id: string; item_key: string; kind: string; payload: object; updated_at: string }[] = [];
+  const add = (rawKey: string, kind: string, payload: object, updatedAt: string) => {
+    const body = scope.profileId ? { ...payload, profileId: scope.profileId } : payload;
+    for (const itemKey of remoteKeysForRaw(rawKey, scope)) {
+      rows.push({ user_id: userId, item_key: itemKey, kind, payload: body, updated_at: updatedAt });
+    }
+  };
+  for (const id of products) add(id, 'product', { id }, stamp);
+  for (const id of saved) {
+    const item = starred.find((scan) => scan.id === id);
+    add(id, 'scan', item ?? { id }, item?.at ?? stamp);
+  }
+  return rows;
+}
+
+async function writeCabinet(
+  client: SupabaseClient,
+  userId: string,
+  scope: CabinetScope,
+): Promise<boolean> {
+  const cabinet = cabinetRows(userId, scope);
+  if (cabinet.length > 0) {
+    const cabinetWrite = await client.from('user_cabinet_items').upsert(cabinet, { onConflict: 'user_id,item_key' });
+    if (cabinetWrite.error) return false;
+  }
+  const existing = await client.from('user_cabinet_items').select('item_key').eq('user_id', userId);
+  if (existing.error) return false;
+  const keep = new Set(cabinet.map((row) => row.item_key));
+  const drop = (existing.data ?? [])
+    .map((row) => row.item_key)
+    .filter((key) => keyInCabinetScope(key, scope) && !keep.has(key));
+  if (drop.length > 0) await client.from('user_cabinet_items').delete().eq('user_id', userId).in('item_key', drop);
+  return true;
+}
+
+export function startAccountSync(
+  token: string,
+  scope: CabinetScope = OPEN_SCOPE,
+  mergeLocal = scope.profileId === null || scope.legacyOwner,
+): () => void {
   const client = userClient(token);
   if (!client) return () => {};
   let stopped = false;
@@ -46,28 +100,8 @@ export function startAccountSync(token: string): () => void {
 
   const push = async (userId: string) => {
     if (!remoteReady || applying || stopped) return;
-    const products = loadPreviewCabinetIds();
-    const starred = loadStarredScans();
-    const saved = new Set(loadSavedScanIds());
-    const cabinet = [
-      ...products.map((id) => ({
-        user_id: userId,
-        item_key: id,
-        kind: 'product',
-        payload: { id },
-        updated_at: new Date().toISOString(),
-      })),
-      ...[...saved].map((id) => {
-        const item = starred.find((scan) => scan.id === id);
-        return {
-          user_id: userId,
-          item_key: id,
-          kind: 'scan',
-          payload: item ?? { id },
-          updated_at: item?.at ?? new Date().toISOString(),
-        };
-      }),
-    ];
+    const wrote = await writeCabinet(client, userId, scope);
+    if (!wrote) return;
     const history = [
       ...loadPreviouslyScanned().map((item) => ({
         user_id: userId,
@@ -84,16 +118,6 @@ export function startAccountSync(token: string): () => void {
         payload: { kind: 'viewed', id: entry.id, at: entry.at },
       })),
     ];
-    if (cabinet.length === 0) {
-      await client.from('user_cabinet_items').delete().eq('user_id', userId);
-    } else {
-      const cabinetWrite = await client.from('user_cabinet_items').upsert(cabinet, { onConflict: 'user_id,item_key' });
-      if (cabinetWrite.error) return;
-      const existing = await client.from('user_cabinet_items').select('item_key').eq('user_id', userId);
-      const keep = new Set(cabinet.map((row) => row.item_key));
-      const drop = (existing.data ?? []).map((row) => row.item_key).filter((key) => !keep.has(key));
-      if (drop.length > 0) await client.from('user_cabinet_items').delete().eq('user_id', userId).in('item_key', drop);
-    }
     if (history.length === 0) {
       await client.from('user_scan_history').delete().eq('user_id', userId);
     } else {
@@ -127,16 +151,20 @@ export function startAccountSync(token: string): () => void {
 
     const remoteCabinet = (cabinetRes.data ?? []) as CabinetRow[];
     const remoteHistory = (historyRes.data ?? []) as HistoryRow[];
-    const productIds = new Set(loadPreviewCabinetIds());
-    const savedIds = new Set(loadSavedScanIds());
-    const starred = new Map(loadStarredScans().map((item) => [item.id, item]));
+    const scopedKeys = rawKeysInScope(remoteCabinet.map((row) => row.item_key), scope);
+    const productIds = new Set(mergeLocal ? loadPreviewCabinetIds() : []);
+    const savedIds = new Set(mergeLocal ? loadSavedScanIds() : []);
+    const starred = new Map((mergeLocal ? loadStarredScans() : []).map((item) => [item.id, item]));
+    const allowed = new Set(scopedKeys);
     for (const row of remoteCabinet) {
-      if (row.kind === 'product') productIds.add(row.item_key);
+      const rawKey = rawKeysInScope([row.item_key], scope)[0];
+      if (!rawKey || !allowed.has(rawKey)) continue;
+      if (row.kind === 'product') productIds.add(rawKey);
       if (row.kind === 'scan') {
-        savedIds.add(row.item_key);
+        savedIds.add(rawKey);
         const payload = row.payload;
         if (payload && typeof payload === 'object' && 'upc' in payload && payload.upc) {
-          starred.set(row.item_key, payload as PreviouslyScannedItem);
+          starred.set(rawKey, payload as PreviouslyScannedItem);
         }
       }
     }
@@ -178,6 +206,55 @@ export function startAccountSync(token: string): () => void {
     window.clearTimeout(timer);
     cleanup();
   };
+}
+
+function cabinetFromRows(rows: CabinetRow[], scope: CabinetScope) {
+  const productIds = new Set<string>();
+  const savedIds = new Set<string>();
+  const starred = new Map<string, PreviouslyScannedItem>();
+  for (const row of rows) {
+    const rawKey = rawKeysInScope([row.item_key], scope)[0];
+    if (!rawKey) continue;
+    if (row.kind === 'product') productIds.add(rawKey);
+    if (row.kind === 'scan') {
+      savedIds.add(rawKey);
+      const payload = row.payload;
+      if (payload && typeof payload === 'object' && 'upc' in payload && payload.upc) {
+        starred.set(rawKey, payload as PreviouslyScannedItem);
+      }
+    }
+  }
+  return {
+    cabinetIds: [...productIds],
+    savedScanIds: [...savedIds],
+    starred: [...starred.values()],
+  };
+}
+
+/** Save the cabinet on screen under `from`, then load `to` into this browser. */
+export async function swapCabinetScope(token: string, from: CabinetScope, to: CabinetScope): Promise<void> {
+  const client = userClient(token);
+  if (!client) return;
+  const { data } = await client.auth.getUser(token);
+  const userId = data.user?.id;
+  if (!userId) return;
+  await writeCabinet(client, userId, from);
+  const cabinetRes = await client.from('user_cabinet_items').select('item_key, kind, payload').eq('user_id', userId);
+  if (cabinetRes.error) return;
+  replaceCabinetMirror(cabinetFromRows((cabinetRes.data ?? []) as CabinetRow[], to));
+}
+
+export async function deleteProfileCabinet(token: string, profileId: string): Promise<void> {
+  const client = userClient(token);
+  if (!client) return;
+  const { data: userData } = await client.auth.getUser(token);
+  const userId = userData.user?.id;
+  if (!userId) return;
+  const existing = await client.from('user_cabinet_items').select('item_key').eq('user_id', userId);
+  const drop = (existing.data ?? [])
+    .map((row) => row.item_key)
+    .filter((key) => parseCabinetKey(key).profileId === profileId);
+  if (drop.length > 0) await client.from('user_cabinet_items').delete().eq('user_id', userId).in('item_key', drop);
 }
 
 /** Removes this user's scan-history rows. Cabinet rows are left alone. */

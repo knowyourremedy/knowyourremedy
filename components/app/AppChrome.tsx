@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { FamilyProfileMenu } from '@/components/account/FamilyProfileControls';
 import { supabase } from '@/lib/supabase';
 
 const GREEN = '#2d4a3e';
@@ -44,6 +45,7 @@ export function AppHeader() {
       <a href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none' }}>
         <KnowYourRemedyWordmark size="1.18rem" />
       </a>
+      <FamilyProfileMenu />
       <a
         href="/help"
         aria-label="Help"

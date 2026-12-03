@@ -1,0 +1,151 @@
+import { supabase } from '@/lib/supabase';
+import {
+  activeProfileStorageKey,
+  cabinetScopeFor,
+  resolveActiveProfileId,
+  type CabinetScope,
+  type FamilyProfileRow,
+} from '@/lib/account/familyCabinet';
+
+export type FamilyProfile = FamilyProfileRow & {
+  user_id?: string;
+  weight_lbs?: number | null;
+  notes?: string | null;
+};
+
+type Snapshot = {
+  ready: boolean;
+  userId: string | null;
+  profiles: FamilyProfile[];
+  activeId: string | null;
+};
+
+const EMPTY: Snapshot = { ready: false, userId: null, profiles: [], activeId: null };
+let snapshot: Snapshot = EMPTY;
+const listeners = new Set<() => void>();
+
+function emit() {
+  listeners.forEach((listener) => listener());
+}
+
+function readStored(userId: string): string | null {
+  try {
+    return window.sessionStorage.getItem(activeProfileStorageKey(userId));
+  } catch {
+    return null;
+  }
+}
+
+function writeStored(userId: string, profileId: string | null) {
+  try {
+    const key = activeProfileStorageKey(userId);
+    if (profileId) window.sessionStorage.setItem(key, profileId);
+    else window.sessionStorage.removeItem(key);
+  } catch {
+    // Private mode can block session storage. The picker can ask again.
+  }
+}
+
+function cabinetScopeStorageKey(userId: string): string {
+  return `kyr_cabinet_scope:${userId}`;
+}
+
+export function readCabinetScope(userId: string | null): CabinetScope | null {
+  if (!userId || typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(cabinetScopeStorageKey(userId));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as CabinetScope;
+    if (typeof parsed?.legacyOwner !== 'boolean') return null;
+    return { profileId: parsed.profileId ?? null, legacyOwner: parsed.legacyOwner };
+  } catch {
+    return null;
+  }
+}
+
+export function writeCabinetScope(userId: string | null, scope: CabinetScope) {
+  if (!userId || typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(cabinetScopeStorageKey(userId), JSON.stringify(scope));
+  } catch {
+    // Ignore storage failures.
+  }
+}
+
+export function clearFamilySession(userId?: string | null) {
+  try {
+    const dropKey = (key: string) => window.sessionStorage.removeItem(key);
+    if (userId) {
+      dropKey(activeProfileStorageKey(userId));
+      dropKey(cabinetScopeStorageKey(userId));
+    } else {
+      const drop: string[] = [];
+      for (let index = 0; index < window.sessionStorage.length; index += 1) {
+        const key = window.sessionStorage.key(index);
+        if (key?.startsWith('kyr_active_family_profile:') || key?.startsWith('kyr_cabinet_scope:')) drop.push(key);
+      }
+      drop.forEach(dropKey);
+    }
+  } catch {
+    // Ignore storage failures.
+  }
+  snapshot = { ...EMPTY, ready: true };
+  emit();
+}
+
+function applyProfiles(userId: string, profiles: FamilyProfile[]) {
+  const stored = readStored(userId);
+  const activeId = resolveActiveProfileId(profiles, stored);
+  writeStored(userId, activeId);
+  snapshot = { ready: true, userId, profiles, activeId };
+  emit();
+}
+
+export function getFamilySnapshot(): Snapshot {
+  return snapshot;
+}
+
+export function subscribeFamily(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function familyScope(state: Snapshot = snapshot): CabinetScope {
+  return cabinetScopeFor(state.profiles, state.activeId);
+}
+
+export async function refreshFamily(userId: string | null): Promise<void> {
+  if (!userId) {
+    clearFamilySession(snapshot.userId);
+    return;
+  }
+  const { data, error } = await supabase
+    .from('family_profiles')
+    .select('id, name, created_at, date_of_birth, relationship, is_pregnant')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: true });
+  if (error) {
+    snapshot = { ready: true, userId, profiles: [], activeId: null };
+    emit();
+    return;
+  }
+  applyProfiles(userId, (data ?? []) as FamilyProfile[]);
+}
+
+export function chooseFamilyProfile(profileId: string) {
+  if (!snapshot.userId) return;
+  if (!snapshot.profiles.some((profile) => profile.id === profileId)) return;
+  writeStored(snapshot.userId, profileId);
+  snapshot = { ...snapshot, activeId: profileId };
+  emit();
+}
+
+export function noteFamilyProfileDeleted(profileId: string) {
+  const profiles = snapshot.profiles.filter((profile) => profile.id !== profileId);
+  const activeId = snapshot.activeId === profileId
+    ? resolveActiveProfileId(profiles, null)
+    : snapshot.activeId;
+  if (snapshot.userId) writeStored(snapshot.userId, activeId);
+  snapshot = { ...snapshot, profiles, activeId };
+  emit();
+}
