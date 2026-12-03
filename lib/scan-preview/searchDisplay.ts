@@ -202,6 +202,116 @@ export function brandStartsWithQuery(brand: string, query: string): boolean {
   return brandLower === q || brandLower.startsWith(q);
 }
 
+/** First paint of collapsed brand rows on a typed search. The rest sit behind Show more brands. */
+export const SEARCH_BRAND_ROW_CAP = 40;
+
+export type SearchResultMode = 'category-tiles' | 'brand-browse' | 'brand-first' | 'barcode';
+
+/** How Search lays out a query. Brand browse is the empty query with a category. */
+export function searchResultMode(query: string, categorySelected: boolean): SearchResultMode {
+  const trimmed = query.trim();
+  if (/^\d{8,14}$/.test(trimmed)) return 'barcode';
+  if (!trimmed) return categorySelected ? 'brand-browse' : 'category-tiles';
+  return 'brand-first';
+}
+
+export type BrandMatchTier = 0 | 1 | 2;
+
+function foldSearchText(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9+]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** A typed search matches when every word is in the brand or product name. A barcode stays an exact code. */
+export function matchesSearchQuery(
+  record: Pick<RatingRecord, 'productName' | 'brand'> & { barcode?: string },
+  query: string,
+): boolean {
+  const trimmed = query.trim().toLowerCase();
+  if (!trimmed) return true;
+  if (/^\d{8,14}$/.test(trimmed)) {
+    const haystack = `${record.productName} ${record.brand}`.toLowerCase();
+    if (haystack.includes(trimmed)) return true;
+    return (record.barcode ?? '').split(/\s+/).includes(trimmed);
+  }
+  const haystack = foldSearchText(`${record.productName} ${record.brand}`);
+  const words = foldSearchText(trimmed).split(' ').filter(Boolean);
+  return words.length > 0 && words.every((word) => haystack.includes(word));
+}
+
+/**
+ * How a brand name matches the whole typed query.
+ * 0: the brand starts with the query. 1: a brand word starts with it. 2: the brand contains it.
+ * A longer query than the brand, such as a brand plus a product, does not match.
+ * A barcode does not match. One or two letters match only as a prefix, not as a letter hiding inside a name.
+ */
+export function brandMatchTier(brand: string, query: string): BrandMatchTier | null {
+  const trimmed = query.trim();
+  if (!trimmed || /^\d{8,14}$/.test(trimmed)) return null;
+  const foldedQuery = foldSearchText(trimmed);
+  const foldedBrand = foldSearchText(brand);
+  if (!foldedQuery || !foldedBrand) return null;
+  if (foldedBrand === foldedQuery || foldedBrand.startsWith(foldedQuery)) return 0;
+  const compactBrand = foldedBrand.replace(/ /g, '');
+  const compactQuery = foldedQuery.replace(/ /g, '');
+  const spaced = foldedQuery.includes(' ') || foldedBrand.includes(' ');
+  if (spaced && compactQuery.length >= 3 && (compactBrand === compactQuery || compactBrand.startsWith(compactQuery))) {
+    return 0;
+  }
+  const words = foldedBrand.split(' ').filter((word) => word.length > 1);
+  if (!foldedQuery.includes(' ') && words.some((word) => word.startsWith(foldedQuery))) return 1;
+  if (foldedQuery.length >= 3 && (foldedBrand.includes(foldedQuery) || compactBrand.includes(compactQuery))) return 2;
+  return null;
+}
+
+export type BrandMatchedGroup<T> = {
+  brand: string;
+  tier: BrandMatchTier;
+  items: T[];
+};
+
+/**
+ * Split a typed search into matching brand groups and the other product hits.
+ * Every matching brand is returned. Callers cap the rows they paint.
+ */
+export function partitionSearchByBrandMatch<T extends Pick<RatingRecord, 'id' | 'brand' | 'productName' | 'form'>>(
+  items: readonly T[],
+  query: string,
+): { brandGroups: BrandMatchedGroup<T>[]; products: T[] } {
+  const seen = new Set<string>();
+  const groups = new Map<string, BrandMatchedGroup<T>>();
+  const products: T[] = [];
+  for (const item of items) {
+    if (seen.has(item.id)) continue;
+    seen.add(item.id);
+    const tier = brandMatchTier(item.brand, query);
+    if (tier == null) {
+      products.push(item);
+      continue;
+    }
+    const key = item.brand.replace(/\s+/g, ' ').trim().toLocaleLowerCase() || 'other';
+    const group = groups.get(key) ?? { brand: item.brand.replace(/\s+/g, ' ').trim() || 'Other', tier, items: [] };
+    if (tier < group.tier) group.tier = tier;
+    group.items.push(item);
+    groups.set(key, group);
+  }
+  const brandGroups = [...groups.values()].sort((a, b) => {
+    if (a.tier !== b.tier) return a.tier - b.tier;
+    return a.brand.localeCompare(b.brand, undefined, { sensitivity: 'base', numeric: true });
+  });
+  for (const group of brandGroups) {
+    group.items.sort((a, b) =>
+      searchCardTitle(a).localeCompare(searchCardTitle(b), undefined, { sensitivity: 'base', numeric: true }),
+    );
+  }
+  products.sort((a, b) => compareSearchResults(a, b, query));
+  return { brandGroups, products };
+}
+
 /** Brand-prefix hits stay ahead of description matches, then each group sorts by relevance and A–Z. */
 export function orderBySearchRelevance<T extends Pick<RatingRecord, 'id' | 'productName' | 'brand' | 'form'>>(
   items: readonly T[],

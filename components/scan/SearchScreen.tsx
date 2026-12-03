@@ -19,11 +19,15 @@ import { brandThumbKey, canonicalBrandThumbnails } from '@/lib/scan-preview/bran
 import { collapseSearchTiles, type SearchTile } from '@/lib/scan-preview/searchTileCollapse';
 import {
   FORM_BUCKETS,
+  SEARCH_BRAND_ROW_CAP,
   compareSearchResults,
   groupSearchByBrand,
   orderBySearchRelevance,
   formBucket,
   formChipLabel,
+  matchesSearchQuery,
+  partitionSearchByBrandMatch,
+  searchResultMode,
   searchRowLines,
   type FormBucket,
 } from '@/lib/scan-preview/searchDisplay';
@@ -69,18 +73,6 @@ type Props = {
   cabinetIds?: readonly string[];
   onToggleCabinet?: (id: string) => void;
 };
-
-function barcodeTokens(barcode: string | undefined): string[] {
-  if (!barcode) return [];
-  return barcode.split(/\s+/).map((token) => token.trim()).filter(Boolean);
-}
-
-function matchesQuery(record: RatingRecord, query: string): boolean {
-  if (!query) return true;
-  const haystack = `${record.productName} ${record.brand}`.toLowerCase();
-  if (haystack.includes(query)) return true;
-  return /^\d{8,14}$/.test(query) && barcodeTokens(record.barcode).includes(query);
-}
 
 function BrandChevron({ open }: { open: boolean }) {
   return (
@@ -174,6 +166,7 @@ export default function SearchScreen({
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [openBrands, setOpenBrands] = useState<ReadonlySet<string>>(() => new Set());
   const [shownBrands, setShownBrands] = useState<ReadonlySet<string>>(() => new Set());
+  const [brandsExpanded, setBrandsExpanded] = useState(false);
   const normalized = query.trim().toLowerCase();
   const barcodeQuery = /^\d{8,14}$/.test(query.trim()) ? query.trim() : '';
 
@@ -221,7 +214,7 @@ export default function SearchScreen({
     }
     if (normalized) {
       rows = rows.filter((tile) =>
-        tile.packs.some((record) => matchesQuery(record, normalized)),
+        tile.packs.some((record) => matchesSearchQuery(record, normalized)),
       );
     }
     return rows;
@@ -277,8 +270,11 @@ export default function SearchScreen({
     onStateChange({ selectedVerdicts: next, listScrollTop: 0 });
   }
 
+  const resultMode = searchResultMode(query, categoryOn);
+  const brandBrowse = resultMode === 'brand-browse';
+  const typedBrandFirst = resultMode === 'brand-first';
   const visibleResults = useMemo(() => {
-    if (!filteredResults) return filteredResults;
+    if (!filteredResults || brandBrowse || typedBrandFirst) return null;
     const faces = filteredResults.map((tile) => {
       const packs = selectedVerdicts.length > 0
         ? tile.packs.filter((pack) => selectedVerdicts.includes(pack.verdict))
@@ -289,9 +285,8 @@ export default function SearchScreen({
     });
     const ordered = orderBySearchRelevance(faces, normalized).map((face) => face.tile);
     return typeOnly ? ordered.slice(0, TYPE_ONLY_VISIBLE_CAP) : ordered;
-  }, [filteredResults, normalized, selectedVerdicts, typeOnly]);
+  }, [brandBrowse, filteredResults, normalized, selectedVerdicts, typeOnly, typedBrandFirst]);
   const brandThumbs = useMemo(() => canonicalBrandThumbnails(drafts), [drafts]);
-  const brandBrowse = normalized.length === 0 && !showTiles;
   const brandGroups = useMemo(() => {
     if (!brandBrowse || !filteredResults) return [];
     return groupSearchByBrand(filteredResults.map((tile) => ({
@@ -305,14 +300,43 @@ export default function SearchScreen({
       tiles: group.items.map((item) => item.tile),
     }));
   }, [brandBrowse, filteredResults]);
+  const typedLayout = useMemo(() => {
+    if (!typedBrandFirst || !filteredResults) return null;
+    const faces = filteredResults.map((tile) => {
+      const packs = selectedVerdicts.length > 0
+        ? tile.packs.filter((pack) => selectedVerdicts.includes(pack.verdict))
+        : tile.packs;
+      const pool = packs.length > 0 ? packs : [tile.record];
+      const best = [...pool].sort((a, b) => compareSearchResults(a, b, normalized))[0];
+      return { id: tile.record.id, brand: best.brand, productName: best.productName, form: best.form, tile };
+    });
+    const part = partitionSearchByBrandMatch(faces, normalized);
+    return {
+      brandGroups: part.brandGroups.map((group) => ({
+        brand: group.brand,
+        tiles: group.items.map((item) => item.tile),
+      })),
+      products: part.products.slice(0, TYPE_ONLY_VISIBLE_CAP).map((item) => item.tile),
+      productTotal: part.products.length,
+    };
+  }, [filteredResults, normalized, selectedVerdicts, typedBrandFirst]);
+  const shownTypedGroups = typedLayout
+    ? (brandsExpanded ? typedLayout.brandGroups : typedLayout.brandGroups.slice(0, SEARCH_BRAND_ROW_CAP))
+    : [];
+  const listGroups = brandBrowse ? brandGroups : shownTypedGroups;
+  const listProducts = brandBrowse ? [] : typedBrandFirst ? (typedLayout?.products ?? []) : (visibleResults ?? []);
   const showNarrowCue = Boolean(
-    normalized.length > 0 && typeOnly && filteredResults && filteredResults.length > TYPE_ONLY_VISIBLE_CAP,
+    typedBrandFirst && typedLayout && (
+      typedLayout.productTotal > TYPE_ONLY_VISIBLE_CAP
+      || (!brandsExpanded && typedLayout.brandGroups.length > SEARCH_BRAND_ROW_CAP)
+    ),
   );
   const filterKey = `${selectedCategory ?? ''}|${selectedVerdicts.join(',')}|${selectedForms.join(',')}|${normalized}`;
 
   useEffect(() => {
     setOpenBrands(new Set());
     setShownBrands(new Set());
+    setBrandsExpanded(false);
   }, [filterKey]);
 
   const missEmpty = Boolean(
@@ -893,13 +917,13 @@ export default function SearchScreen({
             </div>
           )}
 
-          {visibleResults && visibleResults.length > 0 && (
+          {(listGroups.length > 0 || listProducts.length > 0) && (
             <div
               ref={listRef}
               onScroll={(event) => onStateChange({ listScrollTop: event.currentTarget.scrollTop })}
               style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: '0.9rem', flex: 1, minHeight: 0, minWidth: 0, width: '100%', overflowY: 'auto', overflowX: 'hidden' }}
             >
-              {brandBrowse ? brandGroups.map((group) => {
+              {listGroups.map((group) => {
                 const open = openBrands.has(group.brand);
                 const count = group.tiles.length;
                 const shown = shownBrands.has(group.brand) ? group.tiles : group.tiles.slice(0, TYPE_ONLY_VISIBLE_CAP);
@@ -998,7 +1022,27 @@ export default function SearchScreen({
                     ) : null}
                   </div>
                 );
-              }) : visibleResults?.map((tile) => productCard(tile, false))}
+              })}
+              {typedBrandFirst && typedLayout && !brandsExpanded && typedLayout.brandGroups.length > SEARCH_BRAND_ROW_CAP ? (
+                <button
+                  type="button"
+                  onClick={() => setBrandsExpanded(true)}
+                  style={{
+                    alignSelf: 'flex-start',
+                    border: 'none',
+                    background: 'transparent',
+                    color: BRAND_GREEN,
+                    fontWeight: 700,
+                    fontSize: '0.82rem',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    padding: '0.15rem 0.2rem',
+                  }}
+                >
+                  Show more brands
+                </button>
+              ) : null}
+              {listProducts.map((tile) => productCard(tile, false))}
             </div>
           )}
 
