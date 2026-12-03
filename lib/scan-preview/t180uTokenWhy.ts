@@ -5,7 +5,7 @@ const WHY: Record<string, string> = {
   "carob": "Carob is a food ingredient from the carob pod used as a flavor or filler. It is a processed plant material.",
   "menthol": "Menthol is a cooling compound derived from mint or synthesized. On an inactive list it is not the primary drug.",
   "bamboo extract": "Bamboo extract is a plant-derived silica source used as a flow agent. It is a concentrated extract rather than whole bamboo.",
-  "corn syrup": "Corn syrup is a sweetener made by processing corn starch. It is a refined carbohydrate permitted by the FDA as a food additive.",
+  "corn syrup": "Corn syrup is a refined glucose syrup made from corn starch. The World Health Organization and clinical nutrition reviews link added refined syrups to rapid blood-sugar spikes and metabolic strain.",
   "simethicone": "Simethicone is a silicone-based anti-gas agent. On an other-ingredients line it is not the labeled active drug.",
   "sorbitol sorbitan solution": "Sorbitol sorbitan solution is an emulsifier blend. It is a processed form of sugar alcohols used to stabilize mixtures.",
   "alcohol denat.": "Alcohol denat. is denatured alcohol used as a solvent. It is processed ethanol with additives that make it unfit for drinking.",
