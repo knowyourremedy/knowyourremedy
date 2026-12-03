@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { supabase } from '@/lib/supabase';
-import { instantGradeFromLines } from '@/lib/scan/instantGrade';
+import { gradeInactiveLines, inactiveGradeBlocksPublish } from '@/lib/scan/instantGrade';
 import { upcCheckDigitOk } from '@/lib/scan/reviewGate';
 import {
   TALLY_CATEGORIES,
@@ -67,7 +67,7 @@ export default function TallyReviewSheet({
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [added, setAdded] = useState(row.status === 'added');
-  const preview = useMemo(() => instantGradeFromLines(linesOf(lines)), [lines]);
+  const preview = useMemo(() => gradeInactiveLines(linesOf(lines)), [lines]);
   const missing = [
     !brand.trim() ? 'Brand' : '',
     !productName.trim() ? 'Product name' : '',
@@ -78,7 +78,7 @@ export default function TallyReviewSheet({
     !category.trim() ? 'Category' : '',
     linesOf(lines).length === 0 ? 'Inactive ingredients' : '',
   ].filter(Boolean);
-  const blocked = !preview.graded || preview.unknown.length > 0 || preview.readFailures.length > 0 || preview.unsettled.length > 0;
+  const blocked = inactiveGradeBlocksPublish(preview);
   const blockNote = missing.length > 0
     ? `Still needed: ${missing.join(', ')}.`
     : blocked

@@ -194,9 +194,41 @@ function classify(raw: string, unclear: boolean): Classified {
   return { kind: 'unknown', text: raw.trim() };
 }
 
+function splitCommasOutsideParens(line: string): string[] {
+  const parts: string[] = [];
+  let current = '';
+  let depth = 0;
+  for (const char of line) {
+    if (char === '(') depth += 1;
+    else if (char === ')') depth = Math.max(0, depth - 1);
+    if (char === ',' && depth === 0) {
+      const piece = current.trim();
+      if (piece) parts.push(piece);
+      current = '';
+      continue;
+    }
+    current += char;
+  }
+  const tail = current.trim();
+  if (tail) parts.push(tail);
+  return parts;
+}
+
 function explodeList(line: string): string[] {
-  if (line.includes('(') || !line.includes(',')) return [line];
-  return line.split(',').map((part) => part.trim()).filter(Boolean);
+  if (!line.includes(',')) return [line];
+  if (classify(line, false).kind === 'locked') return [line];
+  const parts = splitCommasOutsideParens(line);
+  return parts.length > 1 ? parts : [line];
+}
+
+/** Newlines, then the same comma and lock splits Instant Grade uses. */
+export function gradeInactiveLines(lines: readonly string[]): InstantGradeResult {
+  const flat = lines.flatMap((line) => line.split(/\r?\n/)).map((line) => line.trim()).filter(Boolean);
+  return instantGradeFromLines(flat);
+}
+
+export function inactiveGradeBlocksPublish(grade: Pick<InstantGradeResult, 'graded' | 'unknown' | 'unsettled' | 'readFailures'>): boolean {
+  return !grade.graded || grade.unknown.length > 0 || grade.unsettled.length > 0 || grade.readFailures.length > 0;
 }
 
 /**

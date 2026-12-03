@@ -2,11 +2,11 @@
  * §11 verify gate for a photo submission. Fail closed.
  * The UPC check is the same GS1 weighting already used for 12-digit codes
  * in the rating drafts (rightmost data digit times 3).
- * Inactive lines match only through the existing exact-set lock checks.
+ * Inactive lines use the same locked resolver as Instant Grade.
  */
 
 import type { IngredientFlag } from '@/lib/ratingRecord';
-import { exactLockedInactive } from '@/lib/scan/exactLockedInactive';
+import { gradeInactiveLines, inactiveGradeBlocksPublish } from '@/lib/scan/instantGrade';
 
 export type ReviewGateInput = {
   upc: string;
@@ -70,11 +70,13 @@ export function reviewGate(input: ReviewGateInput): ReviewGate {
   if (photosRequired || input.frontBytes > 0) photoOk(input.frontBytes, input.frontType, 'Front', reasons);
   if (photosRequired || input.factsBytes > 0) photoOk(input.factsBytes, input.factsType, 'Facts', reasons);
   if (input.inactiveLines.length === 0) reasons.push('No inactive lines were confirmed');
-  for (const line of input.inactiveLines) {
-    const match = exactLockedInactive(line);
-    if (match.matched) inactiveIngredients.push(match.flag);
-    else if (match.conflict) reasons.push(`Inactive line matches more than one lock grade: ${line}`);
-    else reasons.push(`Inactive line is not an exact locked token: ${line}`);
+  const grade = gradeInactiveLines(input.inactiveLines);
+  if (input.inactiveLines.length > 0 && inactiveGradeBlocksPublish(grade)) {
+    const blocked = [...grade.unknown, ...grade.unsettled, ...grade.readFailures];
+    if (blocked.length === 0) reasons.push('No inactive lines were confirmed');
+    for (const line of blocked) reasons.push(`Inactive line is not an exact locked token: ${line}`);
+  } else if (grade.graded) {
+    inactiveIngredients.push(...grade.flags);
   }
   if (input.verifiedConflict) reasons.push('Barcode conflicts with a verified row');
   return { pass: reasons.length === 0, reasons, inactiveIngredients };

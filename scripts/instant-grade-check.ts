@@ -964,6 +964,21 @@ for (const flag of lidlKids.flags) {
     throw new Error(`${flag.name} explanation ${why.body} / ${why.sourceName}`);
   }
 }
+const commaClean = instantGradeFromLines(['Gelatin, Glycerin, Purified water']);
+if (!commaClean.graded || commaClean.verdict !== 'clean' || commaClean.flags.length !== 3) {
+  throw new Error(`comma clean ${commaClean.verdict} ${commaClean.flags.map((flag) => flag.name).join('|')}`);
+}
+const commaCompound = instantGradeFromLines(['Gelatin, Vegetable oil (with carnauba wax)']);
+if (!commaCompound.graded || commaCompound.verdict !== 'avoid') {
+  throw new Error(`comma compound ${commaCompound.verdict} ${commaCompound.unknown.join('|')}`);
+}
+if (!commaCompound.flags.some((flag) => flag.name === 'Vegetable oil' && flag.riskLevel === 'high')) {
+  throw new Error('comma compound did not keep vegetable oil');
+}
+const namedColor = instantGradeFromLines(['Black Carrot, Concentrate (Color)']);
+if (!namedColor.graded || namedColor.flags.length !== 1 || namedColor.flags[0].riskLevel !== 'cleared') {
+  throw new Error(`named color split ${namedColor.flags.map((flag) => flag.name).join('|')}`);
+}
 const mysteryGlaze = instantGradeFromLines(['Vegetable oil (with mysterywax999)']);
 if (mysteryGlaze.graded || !mysteryGlaze.unknown.some((token) => /mysterywax999/i.test(token))) {
   throw new Error(`mystery glaze graded ${mysteryGlaze.graded} unknown ${mysteryGlaze.unknown.join('|')}`);

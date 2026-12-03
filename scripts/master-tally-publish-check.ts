@@ -1,3 +1,5 @@
+import { gradeInactiveLines } from '../lib/scan/instantGrade';
+import { reviewGate, type ReviewGateInput } from '../lib/scan/reviewGate';
 import {
   TALLY_FRONT_CAP,
   mergeTallyPayload,
@@ -88,5 +90,77 @@ const blankPayload = tallyToPublishRequest(
 if (blankPayload.brand !== 'Lidl' || blankPayload.productName !== 'Kids Gummy Vitamins' || blankPayload.upc !== '0850042367926') {
   throw new Error(`empty payload names did not use the tally row ${JSON.stringify(blankPayload)}`);
 }
+
+function publishReady(lines: string[], extra: Partial<ReviewGateInput> = {}) {
+  return reviewGate({
+    upc: '041100580986',
+    brand: 'Lidl',
+    productName: 'Kids Gummy Vitamins',
+    category: 'Vitamins',
+    form: 'gummy',
+    packCount: '60',
+    inactiveLines: lines,
+    frontBytes: 0,
+    factsBytes: 0,
+    frontType: '',
+    factsType: '',
+    photosRequired: false,
+    verifiedConflict: false,
+    ...extra,
+  });
+}
+
+function flagKey(flags: { name: string; riskLevel: string }[]): string {
+  return flags.map((flag) => `${flag.name}:${flag.riskLevel}`).join('|');
+}
+
+const commaLines = ['Gelatin, Glycerin, Purified water'];
+const commaGrade = gradeInactiveLines(commaLines);
+const commaGate = publishReady(commaLines);
+if (!commaGrade.graded || commaGrade.verdict !== 'clean' || commaGrade.flags.length !== 3) {
+  throw new Error(`comma preview ${commaGrade.verdict} ${flagKey(commaGrade.flags)}`);
+}
+if (!commaGate.pass || flagKey(commaGate.inactiveIngredients) !== flagKey(commaGrade.flags)) {
+  throw new Error(`comma gate ${commaGate.reasons.join('; ')} ${flagKey(commaGate.inactiveIngredients)}`);
+}
+if (!commaGate.inactiveIngredients.every((flag) => flag.riskLevel === 'cleared')) {
+  throw new Error('comma line was not three cleared locks');
+}
+
+const lidlLines = [
+  'Sucrose',
+  'Pectin',
+  'Vegetable oil (with carnauba wax)',
+  'Purple carrot juice concentrate (color)',
+  'Beta-carotene (color)',
+];
+const lidlGrade = gradeInactiveLines(lidlLines);
+const lidlGate = publishReady(lidlLines);
+if (!lidlGrade.graded || lidlGrade.verdict !== 'avoid') {
+  throw new Error(`lidl preview ${lidlGrade.verdict} ${lidlGrade.unknown.join('|')}`);
+}
+if (!lidlGate.pass || flagKey(lidlGate.inactiveIngredients) !== flagKey(lidlGrade.flags)) {
+  throw new Error(`lidl gate ${lidlGate.reasons.join('; ')} ${flagKey(lidlGate.inactiveIngredients)}`);
+}
+if (!lidlGate.inactiveIngredients.some((flag) => flag.name === 'Vegetable oil' && flag.riskLevel === 'high')) {
+  throw new Error('lidl gate dropped vegetable oil');
+}
+if (!lidlGate.inactiveIngredients.some((flag) => flag.name === 'carnauba wax' && flag.riskLevel === 'cleared')) {
+  throw new Error('lidl gate dropped carnauba wax');
+}
+
+const unknownGate = publishReady(['Gelatin, mysterywax999']);
+if (unknownGate.pass || unknownGate.inactiveIngredients.length > 0) {
+  throw new Error('unknown ingredient was published');
+}
+if (!unknownGate.reasons.some((reason) => reason.includes('mysterywax999'))) {
+  throw new Error(`unknown reason missing ${unknownGate.reasons.join('; ')}`);
+}
+const glazeGate = publishReady(['Vegetable oil (with mysterywax999)']);
+if (glazeGate.pass) throw new Error('unknown glaze piece was published');
+const conflictGate = publishReady(['Gelatin'], { verifiedConflict: true });
+if (conflictGate.pass) throw new Error('verified barcode conflict was published');
+const missingBrand = publishReady(['Gelatin'], { brand: ' ' });
+if (missingBrand.pass) throw new Error('missing brand was published');
 
 console.log('master tally publish checks ok');
