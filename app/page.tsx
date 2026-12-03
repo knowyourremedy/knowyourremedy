@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import ScanPreviewApp from '@/components/scan/ScanPreviewApp';
 import ScannerAuthGate from '@/components/scan/ScannerAuthGate';
 import { isMaster } from '@/lib/auth/master';
+import { parseViewSearch } from '@/lib/scan/viewUrl';
 
 export const metadata: Metadata = {
   title: 'KnowYourRemedy',
@@ -18,16 +19,18 @@ export default async function HomePage({
   const initialBarcode = typeof barcodeRaw === 'string'
     ? barcodeRaw
     : Array.isArray(barcodeRaw) ? barcodeRaw[0] : undefined;
-  const tabRaw = params.tab;
-  const tab = typeof tabRaw === 'string' ? tabRaw : Array.isArray(tabRaw) ? tabRaw[0] : '';
-  const initialTab = tab === 'history' || tab === 'search' || tab === 'cabinet' ? tab : 'home';
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (typeof value === 'string') query.set(key, value);
+    else if (Array.isArray(value) && value[0]) query.set(key, value[0]);
+  }
 
   return (
     <ScannerAuthGate>
       <ScanPreviewApp
         initialBarcode={initialBarcode}
         initialMaster={isMaster(null)}
-        initialTab={initialTab}
+        initialView={parseViewSearch(query.toString())}
       />
     </ScannerAuthGate>
   );
