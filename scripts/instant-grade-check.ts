@@ -766,6 +766,22 @@ if (containerShape({ brand: 'Bach', productName: 'Bach Rescue Pastilles Lemon 50
 if (containerShape({ brand: 'NatureWise', productName: 'NatureWise Vitamin D3 5000 IU 30 softgels', form: 'softgel' }) !== 'bottle') {
   throw new Error('supplement small count stays a bottle');
 }
+const omegaXl = {
+  brand: 'OmegaXL',
+  productName: 'OmegaXL Joint & Muscle Support 60 Soft Gels',
+  form: '',
+};
+if (containerShape(omegaXl) !== 'bottle') throw new Error(`omegaxl shape ${containerShape(omegaXl)}`);
+const omegaLabel = cabinetLabelParts(omegaXl);
+if (omegaLabel.footer !== 'Softgels' || /\bGel\b/.test(omegaLabel.title)) {
+  throw new Error(`omegaxl gel label ${omegaLabel.title} / ${omegaLabel.footer}`);
+}
+if (cabinetDetailLine({ productName: omegaXl.productName, form: '' }) === 'Gel') {
+  throw new Error('omegaxl detail is Gel');
+}
+if (containerShape({ brand: 'Store', productName: 'Fish Oil 60 liquid-gels', form: 'liquid gels' }) !== 'bottle') {
+  throw new Error('liquid gels stay a bottle');
+}
 if (containerShape({ id: 'sudafed-pe-sinus', brand: 'Sudafed', productName: 'Sudafed PE Sinus Congestion', form: 'tablet' }) !== 'blister') {
   throw new Error('sudafed stays a blister');
 }

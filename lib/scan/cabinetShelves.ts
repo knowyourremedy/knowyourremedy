@@ -293,8 +293,19 @@ function isBottledLine(brand: string, name: string): boolean {
   return BOTTLED_LINES.some((phrase) => mentions(brand, phrase) || mentions(name, phrase));
 }
 
+const ORAL_GEL = String.raw`soft[\s-]?gels?|gel[\s-]?caps?|liqui[\s-]?gels?|liquid[\s-]?gels?|liqui[\s-]?caps?`;
+const ORAL_SOLID = String.raw`${ORAL_GEL}|capsules?|tablets?|caplets?|pills?`;
+
+function hasOralSolid(text: string): boolean {
+  return new RegExp(`\\b(?:${ORAL_SOLID})\\b`, 'i').test(text);
+}
+
+function hasOralGel(text: string): boolean {
+  return new RegExp(`\\b(?:${ORAL_GEL})\\b`, 'i').test(text);
+}
+
 function packCount(text: string): number | null {
-  const match = text.match(/\b(\d[\d,]*)\s*(?:ct|count|caplets?|tablets?|capsules?|softgels?|gelcaps?|liquicaps?|liqui caps?|liquigels?|liqui gels?|chewables?|lozenges?|gummies)\b/);
+  const match = text.match(new RegExp(`\\b(\\d[\\d,]*)\\s*(?:ct|count|caplets?|tablets?|capsules?|${ORAL_GEL}|chewables?|lozenges?|gummies)\\b`, 'i'));
   if (!match) return null;
   const count = Number(match[1].replace(/,/g, ''));
   return Number.isFinite(count) ? count : null;
@@ -323,7 +334,7 @@ function isSmallDropper(text: string): boolean {
 function isKnownBlisterOtc(brand: string, name: string): boolean {
   const text = `${brand} ${name}`;
   if (/\bsudafed\b/.test(text)) return true;
-  if (/\b(?:dayquil|nyquil)\b/.test(text) && /\b(?:liquicaps?|liqui caps?|liquigels?|liqui gels?|liquid gels?|gelcaps?|softgels?|capsules?)\b/.test(text)) {
+  if (/\b(?:dayquil|nyquil)\b/.test(text) && (hasOralGel(text) || /\bcapsules?\b/.test(text))) {
     return true;
   }
   if (/\balka seltzer\b/.test(text)) return true;
@@ -422,7 +433,7 @@ function shapeFromForm(form: string, name: string, brand: string): ContainerShap
     return chewShape(brand, name);
   }
   if (/\b(?:eye drops?|ear drops?|liquid drops?|drops?|tinctures?|droppers?|essential oils?)\b/.test(form)) return 'dropper';
-  if (/\b(?:softgels?|gelcaps?|liquid gels?|liquicaps?|liquigels?|capsules?|tablets?|caplets?|pills?)\b/.test(form)) {
+  if (hasOralSolid(form)) {
     return oralSolid(brand, name);
   }
   if (isOralLiquid(form) || form === 'oil') {
@@ -441,9 +452,9 @@ function shapeFromText(brand: string, name: string, text: string): ContainerShap
   if (/\bboiron\b/.test(text) && !/\b(?:creams?|gels?|ointments?|syrups?|liquids?|meltaways?|sprays?)\b/.test(text)) {
     return 'pellet-tube';
   }
-  const topicalOrLiquid = /\b(?:creams?|ointments?|gels?|balms?|lotions?|pastes?|salves?|liquids?|syrups?|sprays?)\b/.test(text);
+  const topicalOrLiquid = !hasOralSolid(text) && /\b(?:creams?|ointments?|gels?|balms?|lotions?|pastes?|salves?|liquids?|syrups?|sprays?)\b/.test(text);
   if (!topicalOrLiquid && /\b(?:pellets?|globules?)\b/.test(text)) return 'pellet-tube';
-  if (isSmallDropper(text) && !/\b(?:tablets?|capsules?|caplets?|softgels?|creams?|sprays?|gummies|gummy)\b/.test(text)) {
+  if (isSmallDropper(text) && !hasOralSolid(text) && !/\b(?:creams?|sprays?|gummies|gummy)\b/.test(text)) {
     return 'dropper';
   }
   const gummy = /\b(?:gummies|gummy)\b/.test(text);
@@ -455,7 +466,7 @@ function shapeFromText(brand: string, name: string, text: string): ContainerShap
   if (/\b(?:eye drops?|ear drops?|liquid drops?|drops?|tinctures?|droppers?|essential oils?)\b/.test(text) && !/\bcough drops?\b/.test(text)) {
     return 'dropper';
   }
-  if (/\b(?:capsules?|tablets?|caplets?|softgels?|gelcaps?|liquid gels?|liquicaps?|liquigels?|pills?)\b/.test(text)) {
+  if (hasOralSolid(text)) {
     return oralSolid(brand, name);
   }
   if (/\b(?:powders?|drink mix|collagen|electrolyte powders?)\b/.test(text)) return 'tub';
@@ -508,7 +519,8 @@ export function cabinetLabelParts(input: { productName: string; brand: string; f
     form: input.form,
   });
   title = title.replace(/\s*\([^)]*(?:\d|oz|fl|ml|mg|mcg|ct|count)[^)]*\)/gi, ' ');
-  title = title.replace(/,?\s*\b\d[\d,]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|chewables?)\b/gi, ' ');
+  title = title.replace(new RegExp(`,?\\s*\\b\\d[\\d,]*\\s*(?:ct|count|capsules?|tablets?|${ORAL_GEL}|gummies|caplets?|chewables?)\\b`, 'gi'), ' ');
+  title = title.replace(new RegExp(`\\b(?:${ORAL_GEL})\\b`, 'gi'), ' ');
   title = title.replace(LABEL_FILLER, ' ');
   title = title.replace(/\s+/g, ' ').trim().replace(/^['’\s,.\-–—/·]+/, '').replace(/[\s,.\-–—/·]+$/g, '');
   title = dropTrailingIngredientStrength(title);
@@ -628,12 +640,13 @@ function shelfProfile(item: ShelfLabelInput): ShelfProfile {
   }
   rest = rest.replace(CATEGORY_WORDS, ' ');
   rest = rest.replace(/\b\d+(?:\.\d+)?\s*(?:mg|mcg|ml|g|oz|iu)\b/gi, ' ');
-  rest = rest.replace(/,?\s*\b\d[\d,]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|chewables?)\b/gi, ' ');
+  rest = rest.replace(new RegExp(`,?\\s*\\b\\d[\\d,]*\\s*(?:ct|count|capsules?|tablets?|${ORAL_GEL}|gummies|caplets?|chewables?)\\b`, 'gi'), ' ');
+  rest = rest.replace(new RegExp(`\\b(?:${ORAL_GEL})\\b`, 'gi'), ' ');
   const core = rest.split(/\s+/).map((word) => word.replace(/^['’.,]+|['’.,]+$/g, '')).find((word) => {
     const key = word.toLowerCase();
     return Boolean(key) && !DOSE_WORDS.has(key) && !/^\d+$/.test(key);
   }) ?? '';
-  const count = item.productName.match(/\b(\d[\d,]*)\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?)\b/i);
+  const count = item.productName.match(new RegExp(`\\b(\\d[\\d,]*)\\s*(?:ct|count|capsules?|tablets?|${ORAL_GEL}|gummies|caplets?)\\b`, 'i'));
   return {
     core,
     modifier: found[0] ?? '',
@@ -819,7 +832,8 @@ function cleanShelfTitle(item: ShelfLabelInput): string {
   }
   name = name.replace(/\s*\)+\s*$/g, '');
   name = name.replace(/,?\s*\b\d[\d,]*(?:\.\d+)?\s*(?:fl\.?\s*)?oz\.?\b/gi, ' ');
-  name = name.replace(/,?\s*\b\d[\d,]*(?:\.\d+)?\s*(?:fl\.?\s*)?(?:oz|ml|mg|mcg|µg|iu|g|ct|count|capsules?|tablets?|softgels?|caplets?|chewables?|lozenges?|gummies|liquicaps?)\b/gi, ' ');
+  name = name.replace(new RegExp(`,?\\s*\\b\\d[\\d,]*(?:\\.\\d+)?\\s*(?:fl\\.?\\s*)?(?:oz|ml|mg|mcg|µg|iu|g|ct|count|capsules?|tablets?|${ORAL_GEL}|caplets?|chewables?|lozenges?|gummies)\\b`, 'gi'), ' ');
+  name = name.replace(new RegExp(`\\b(?:${ORAL_GEL})\\b`, 'gi'), ' ');
   name = name.replace(/\b(?:extra strength|maximum strength|dye-free|dye free|fast-acting|fast acting|daily)\b/gi, ' ');
   name = name.replace(/\s+/g, ' ').trim().replace(/^[\s'’",.\-–—/·]+|[\s,.\-–—/·]+$/g, '');
   const tokens = name.split(/\s+/).filter(Boolean);
@@ -941,7 +955,7 @@ function cabinetLabelFooter(form: string | undefined, productName: string): stri
   if (/\bnasal sprays?\b/.test(text)) return 'Nasal Spray';
   if (/\bthroat sprays?\b/.test(text)) return 'Throat Spray';
   if (/\bsyrups?\b/.test(text)) return 'Syrup';
-  if (/\bsoftgels?\b/.test(text)) return 'Softgels';
+  if (hasOralGel(text)) return 'Softgels';
   if (/\bcaplets?\b/.test(text)) return 'Caplets';
   if (/\bchewables?\b/.test(text)) return 'Chewables';
   if (/\blozenges?\b/.test(text)) return 'Lozenges';
