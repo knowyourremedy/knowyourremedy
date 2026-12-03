@@ -1137,7 +1137,7 @@ export default function PostScanProductScreen({
             alignItems: 'center',
             justifyContent: 'center',
             background: color,
-            color: '#fff',
+            color: typeColor,
             fontSize: '2.5rem',
             fontWeight: 800,
             letterSpacing: '-0.03em',

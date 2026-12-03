@@ -569,6 +569,7 @@ export default function SearchScreen({
                 fontFamily: 'inherit',
                 lineHeight: 1.25,
                 minHeight: 88,
+                touchAction: 'manipulation',
               }}
             >
               {name}
@@ -579,12 +580,14 @@ export default function SearchScreen({
         <>
           {categoryOn && selectedCategory ? (
             <div style={{ marginTop: '0.75rem', flexShrink: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'stretch', gap: 8, touchAction: 'manipulation' }}>
               <button
                 type="button"
                 aria-expanded={categoryOpen}
                 onClick={() => setCategoryOpen((open) => !open)}
                 style={{
-                  width: '100%',
+                  flex: 1,
+                  minWidth: 0,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -597,6 +600,7 @@ export default function SearchScreen({
                   cursor: 'pointer',
                   fontFamily: 'inherit',
                   textAlign: 'left',
+                  touchAction: 'manipulation',
                 }}
               >
                 <span style={{ minWidth: 0 }}>
@@ -635,6 +639,30 @@ export default function SearchScreen({
                   {categoryOpen ? 'Close ▴' : `All ${categories.length} ▾`}
                 </span>
               </button>
+              <button
+                type="button"
+                aria-label="Clear category"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  toggleCategory(selectedCategory);
+                }}
+                style={{
+                  flexShrink: 0,
+                  width: 46,
+                  background: CATEGORY_GREEN,
+                  color: '#fff',
+                  border: 'none',
+                  borderRadius: 13,
+                  fontSize: '1.15rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  fontFamily: 'inherit',
+                  touchAction: 'manipulation',
+                }}
+              >
+                ✕
+              </button>
+              </div>
               {categoryOpen ? (
                 <div
                   role="group"
@@ -658,7 +686,7 @@ export default function SearchScreen({
                         key={name}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => selectCategory(name)}
+                        onClick={() => (active ? toggleCategory(name) : selectCategory(name))}
                         style={{
                           gridColumn: index === categories.length - 1 && categories.length % 2 === 1 ? 'span 2' : undefined,
                           background: active ? CATEGORY_GREEN : '#fff',
@@ -671,6 +699,7 @@ export default function SearchScreen({
                           cursor: 'pointer',
                           fontFamily: 'inherit',
                           textAlign: 'center',
+                          touchAction: 'manipulation',
                         }}
                       >
                         {name}

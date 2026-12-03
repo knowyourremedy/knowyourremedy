@@ -34,7 +34,12 @@ export function searchIndexEntryToRecord(entry: SearchIndexEntry): RatingRecord 
     activeIngredients,
     inactiveIngredients: [],
     retailers: [],
+    searchIndexStub: true,
   };
+}
+
+export function isSearchIndexStub(record: { searchIndexStub?: boolean }): boolean {
+  return record.searchIndexStub === true;
 }
 
 export async function fetchSearchIndex(): Promise<

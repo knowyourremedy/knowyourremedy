@@ -41,7 +41,8 @@ import ScanCamera from './ScanCamera';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import ScannerStage from './ScannerStage';
 import SearchScreen, { type SearchViewState } from './SearchScreen';
-import { replaceViewUrl, sanitizeCategory, type ViewUrlState } from '@/lib/scan/viewUrl';
+import { parseViewSearch, pushViewUrl, replaceViewUrl, sanitizeCategory, type ViewUrlState } from '@/lib/scan/viewUrl';
+import { isSearchIndexStub } from '@/lib/search/searchIndex';
 import { AppHeader, AppTabBar } from '@/components/app/AppChrome';
 import { ScanMissScreen } from './ScanMissScreen';
 import PhotoSubmitScreen from './PhotoSubmitScreen';
@@ -191,7 +192,8 @@ export default function ScanPreviewApp({
     return findListed(id);
   }
 
-  const fullRecord = selectedId ? extra.get(selectedId) : undefined;
+  const storedRecord = selectedId ? extra.get(selectedId) : undefined;
+  const fullRecord = storedRecord && !isSearchIndexStub(storedRecord) ? storedRecord : undefined;
   const cabinetRecords = useMemo(
     () => recordsForIds(cabinetIds, (id) => extra.get(id) ?? catalog.byId.get(id)),
     [cabinetIds, catalog.byId, extra],
@@ -200,15 +202,50 @@ export default function ScanPreviewApp({
     stripPreviewId();
   }, []);
 
+  const categoryCursor = useRef(searchState.selectedCategory);
+
   useEffect(() => {
-    replaceViewUrl({
+    const onPop = () => {
+      const parsed = parseViewSearch(window.location.search);
+      categoryCursor.current = parsed.category;
+      setTab(parsed.tab);
+      setSearchState((current) => ({
+        ...current,
+        query: parsed.query,
+        selectedCategory: parsed.category,
+        selectedVerdicts: parsed.verdicts,
+        selectedForms: parsed.forms,
+        listScrollTop: 0,
+      }));
+      if (parsed.item) {
+        setSelectedId(parsed.item);
+        setProductMissing(false);
+        setProductOpen(true);
+      } else {
+        setProductOpen(false);
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  useEffect(() => {
+    const view = {
       tab,
       query: searchState.query,
       category: searchState.selectedCategory,
       verdicts: searchState.selectedVerdicts,
       forms: searchState.selectedForms ?? [],
       item: productOpen && selectedId ? selectedId : null,
-    });
+    };
+    const previous = categoryCursor.current;
+    const next = searchState.selectedCategory;
+    categoryCursor.current = next;
+    if (tab === 'search' && !previous && next) {
+      pushViewUrl(view);
+      return;
+    }
+    replaceViewUrl(view);
   }, [tab, searchState, productOpen, selectedId]);
 
   useEffect(() => {
@@ -218,12 +255,9 @@ export default function ScanPreviewApp({
   }, [catalog.categories, searchState.selectedCategory]);
 
   useEffect(() => {
-    if (!productOpen || !selectedId || extra.has(selectedId)) return;
-    const listed = catalog.byId.get(selectedId);
-    if (listed) {
-      remember(listed);
-      return;
-    }
+    if (!productOpen || !selectedId) return;
+    const cached = extra.get(selectedId);
+    if (cached && !isSearchIndexStub(cached)) return;
     if (catalog.status === 'loading') return;
     let cancelled = false;
     fetchRatingById(selectedId).then((result) => {
@@ -237,7 +271,7 @@ export default function ScanPreviewApp({
     return () => {
       cancelled = true;
     };
-  }, [productOpen, selectedId, catalog.byId, catalog.status, extra]);
+  }, [productOpen, selectedId, catalog.status, extra]);
 
   useEffect(() => {
     const code = initialBarcode?.trim();
@@ -393,7 +427,8 @@ export default function ScanPreviewApp({
     setProductOpen(true);
     setProductMissing(false);
     setCameraOpen(false);
-    if (extra.has(id)) return;
+    const cached = extra.get(id);
+    if (cached && !isSearchIndexStub(cached)) return;
     fetchRatingById(id).then((result) => {
       if (!result.ok || !result.record) {
         setProductMissing(true);
