@@ -6,6 +6,8 @@ import type { RatingRecord } from '@/lib/ratingRecord';
 import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import { normalizeBarcode } from '@/lib/scan/outOfScope';
 import { fetchRatingByBarcode, fetchRatingById } from '@/lib/ratings/supabaseRatings';
+import { storedBarcodeMatches } from '@/lib/scan/liveCatalog';
+import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
 import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import { isParkedBrowseRecord } from '@/lib/scan-preview/parkedBrowseIds';
 import {
@@ -279,14 +281,23 @@ export default function ScanPreviewApp({
     let cancelled = false;
     fetchRatingByBarcode(code).then((result) => {
       if (cancelled) return;
-      if (!result.ok) return;
-      if (!result.record) {
-        noteMiss(code);
+      if (result.ok && result.record) {
+        remember(result.record);
+        setSelectedId(result.record.id);
+        setProductOpen(true);
         return;
       }
-      remember(result.record);
-      setSelectedId(result.record.id);
-      setProductOpen(true);
+      fetchLiveProvisional({ barcode: code }).then((rows) => {
+        if (cancelled) return;
+        const hit = rows.find((row) => storedBarcodeMatches(row.barcode, code));
+        if (!hit) {
+          if (result.ok) noteMiss(code);
+          return;
+        }
+        remember(hit);
+        setSelectedId(hit.id);
+        setProductOpen(true);
+      });
     });
     return () => {
       cancelled = true;
@@ -352,7 +363,18 @@ export default function ScanPreviewApp({
     const tryNext = (index: number) => {
       const candidate = candidates[index];
       if (!candidate) {
-        noteMiss(candidates[0]);
+        fetchLiveProvisional().then((rows) => {
+          const hit = rows.find((row) => candidates.some((code) => storedBarcodeMatches(row.barcode, code)));
+          if (!hit) {
+            noteMiss(candidates[0]);
+            return;
+          }
+          setLookupBusy(false);
+          setMissCode(null);
+          setCameraError(null);
+          remember(hit);
+          selectProduct(hit.id);
+        });
         return;
       }
       fetchRatingByBarcode(candidate).then((result) => {
@@ -427,14 +449,21 @@ export default function ScanPreviewApp({
     setProductOpen(true);
     setProductMissing(false);
     setCameraOpen(false);
-    const cached = extra.get(id);
-    if (cached && !isSearchIndexStub(cached)) return;
+    const listed = findListed(id);
+    if (listed && !isSearchIndexStub(listed)) {
+      remember(listed);
+      return;
+    }
     fetchRatingById(id).then((result) => {
-      if (!result.ok || !result.record) {
-        setProductMissing(true);
+      if (result.ok && result.record) {
+        remember(result.record);
         return;
       }
-      remember(result.record);
+      fetchLiveProvisional({ id }).then((rows) => {
+        const row = rows.find((item) => item.id === id);
+        if (row) remember(row);
+        else setProductMissing(true);
+      });
     });
   }
 

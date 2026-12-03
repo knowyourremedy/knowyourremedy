@@ -8,6 +8,8 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
+import { storedBarcodeMatches } from '@/lib/scan/liveCatalog';
+import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
 import { deleteRemoteScanHistory } from '@/lib/account/syncCabinetHistory';
 import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import { buildHistoryList, historyRemovalTargets, historyResult, remoteHistoryIds, type HistoryRow, type ResultFilter } from '@/lib/scan/historyList';
@@ -79,7 +81,9 @@ export default function HistoryScreen({
       const tryNext = (index: number) => {
         const candidate = candidates[index];
         if (!candidate) {
-          finish(null);
+          fetchLiveProvisional({ barcode: item.upc }).then((rows) => {
+            finish(rows.find((row) => storedBarcodeMatches(row.barcode, item.upc)) ?? null);
+          }).catch(() => finish(null));
           return;
         }
         fetchRatingByBarcode(candidate).then((result) => {

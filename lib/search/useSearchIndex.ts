@@ -2,8 +2,11 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
+import { mergeProvisionalRecords } from '@/lib/scan/liveCatalog';
 import { categoriesFromRecords } from '@/lib/scan-preview/previewClient';
+import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import { fetchSearchIndex } from '@/lib/search/searchIndex';
+import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
 
 export type SearchIndexStatus = 'loading' | 'ready' | 'error';
 
@@ -17,6 +20,7 @@ export function useSearchIndex(): {
   const [status, setStatus] = useState<SearchIndexStatus>('loading');
   const [error, setError] = useState<string | null>(null);
   const [records, setRecords] = useState<RatingRecord[]>([]);
+  const [live, setLive] = useState<RatingRecord[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -42,16 +46,38 @@ export function useSearchIndex(): {
     };
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    const load = () => {
+      fetchLiveProvisional().then((rows) => {
+        if (!cancelled) setLive(rows.map(presentRatingRecord));
+      });
+    };
+    load();
+    const onShow = () => {
+      if (document.visibilityState === 'visible') load();
+    };
+    document.addEventListener('visibilitychange', onShow);
+    window.addEventListener('focus', load);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onShow);
+      window.removeEventListener('focus', load);
+    };
+  }, []);
+
+  const merged = useMemo(() => mergeProvisionalRecords(records, live), [records, live]);
+
   const byId = useMemo(() => {
     const map = new Map<string, RatingRecord>();
-    for (const record of records) {
+    for (const record of merged) {
       map.set(record.id, record);
       if (record.formulaId && !map.has(record.formulaId)) map.set(record.formulaId, record);
     }
     return map;
-  }, [records]);
+  }, [merged]);
 
-  const categories = useMemo(() => categoriesFromRecords(records), [records]);
+  const categories = useMemo(() => categoriesFromRecords(merged), [merged]);
 
-  return { status, error, records, byId, categories };
+  return { status, error, records: merged, byId, categories };
 }

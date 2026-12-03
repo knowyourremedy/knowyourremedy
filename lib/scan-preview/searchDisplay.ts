@@ -1,4 +1,5 @@
 import type { RatingRecord } from '@/lib/ratingRecord';
+import { storedBarcodeMatches } from '@/lib/scan/liveCatalog';
 import { stripLeadingBrand as stripSharedBrand } from '@/lib/scan/displayName';
 
 export const FORM_BUCKETS = [
@@ -236,7 +237,7 @@ export function matchesSearchQuery(
   if (/^\d{8,14}$/.test(trimmed)) {
     const haystack = `${record.productName} ${record.brand}`.toLowerCase();
     if (haystack.includes(trimmed)) return true;
-    return (record.barcode ?? '').split(/\s+/).includes(trimmed);
+    return storedBarcodeMatches(record.barcode, trimmed);
   }
   const haystack = foldSearchText(`${record.productName} ${record.brand}`);
   const words = foldSearchText(trimmed).split(' ').filter(Boolean);
