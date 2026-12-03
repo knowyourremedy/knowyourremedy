@@ -6,8 +6,9 @@ const DISMISS_KEY = 'kyr_update_dismissed_version';
 const MIN_GAP_MS = 30_000;
 const VISIBLE_POLL_MS = 5 * 60 * 1000;
 
-const GREEN = '#2d4a3e';
-const CREAM = '#faf7f2';
+const ROYAL = '#1D4ED8';
+const ROYAL_EDGE = '#1E3A8A';
+const WHITE = '#ffffff';
 
 type VersionPayload = { version?: unknown };
 
@@ -124,10 +125,13 @@ export default function UpdateAvailableBanner() {
         left: 0,
         right: 0,
         zIndex: 1200,
-        background: GREEN,
-        color: CREAM,
+        background: ROYAL,
+        color: WHITE,
         paddingTop: 'env(safe-area-inset-top)',
-        boxShadow: '0 1px 0 rgba(28, 25, 23, 0.18)',
+        paddingLeft: 'env(safe-area-inset-left)',
+        paddingRight: 'env(safe-area-inset-right)',
+        borderBottom: `1px solid ${ROYAL_EDGE}`,
+        boxShadow: '0 4px 14px rgba(29, 78, 216, 0.32)',
       }}
     >
       <div style={{
@@ -148,8 +152,9 @@ export default function UpdateAvailableBanner() {
           type="button"
           onClick={refresh}
           style={{
-            background: CREAM,
-            color: GREEN,
+            background: WHITE,
+            color: ROYAL,
+            boxShadow: '0 1px 2px rgba(15, 23, 42, 0.18)',
             border: 'none',
             borderRadius: 999,
             padding: '5px 11px',
@@ -176,7 +181,7 @@ export default function UpdateAvailableBanner() {
             height: 32,
             background: 'transparent',
             border: 'none',
-            color: 'rgba(250, 247, 242, 0.72)',
+            color: WHITE,
             fontSize: '1.15rem',
             lineHeight: 1,
             cursor: 'pointer',
