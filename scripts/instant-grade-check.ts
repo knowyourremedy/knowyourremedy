@@ -1189,6 +1189,68 @@ for (const file of readdirSync('lib/rating-drafts')) {
   }
 }
 
+const PERMISSION_COPY = /\bGRAS\b|permitted by the FDA|permits it/i;
+const sourcedWhys = [
+  'alcohol',
+  'maltodextrin',
+  'modified cellulose gum',
+  'hydroxypropyl cellulose',
+  'calcium silicate',
+  'corn syrup',
+  'dextrin',
+  'polydextrose',
+  'stevia leaf extract',
+  'propylene glycol',
+  'edetate disodium',
+];
+for (const name of sourcedWhys) {
+  const shown = ingredientWhy(withPreviewHonestNote({
+    id: `why-${name.replace(/\s+/g, '-')}`,
+    productName: 'Why check',
+    brand: 'Check',
+    category: 'Vitamins',
+    form: 'tablet',
+    verdict: 'caution',
+    activeIngredients: [],
+    retailers: [],
+    inactiveIngredients: [{ name, riskLevel: 'limited', source: 'Panel' }],
+  } as RatingRecord).inactiveIngredients[0]);
+  if (PERMISSION_COPY.test(shown.body)) throw new Error(`${name} still sounds permitted: ${shown.body}`);
+}
+const sorbateWhy = ingredientWhy(withPreviewHonestNote({
+  id: 'why-potassium-sorbate',
+  productName: 'Why check',
+  brand: 'Check',
+  category: 'Vitamins',
+  form: 'liquid',
+  verdict: 'caution',
+  activeIngredients: [],
+  retailers: [],
+  inactiveIngredients: [{ name: 'potassium sorbate', riskLevel: 'moderate', source: 'Panel' }],
+} as RatingRecord).inactiveIngredients[0]);
+if (/benzene/i.test(sorbateWhy.body) || PERMISSION_COPY.test(sorbateWhy.body)) {
+  throw new Error(`potassium sorbate copy ${sorbateWhy.body}`);
+}
+const sorbateFallback = ingredientWhy({ name: 'potassium sorbate', riskLevel: 'moderate' });
+if (/benzene/i.test(sorbateFallback.body)) throw new Error(`potassium sorbate fallback ${sorbateFallback.body}`);
+const camiliaAlcohol = ingredientWhy(withPreviewHonestNote({
+  id: 'boiron-camilia',
+  productName: 'Boiron Camilia Original Liquid Doses',
+  brand: 'Boiron',
+  category: 'Pain & Fever',
+  form: 'liquid doses',
+  verdict: 'caution',
+  activeIngredients: [],
+  retailers: [],
+  inactiveIngredients: [{ name: 'Alcohol', riskLevel: 'limited', source: 'DailyMed' }],
+} as RatingRecord).inactiveIngredients[0]);
+if (camiliaAlcohol.sourceName !== 'U.S. Food and Drug Administration') {
+  throw new Error(`camilia alcohol source ${camiliaAlcohol.sourceName}`);
+}
+if (!/American Academy of Pediatrics/.test(camiliaAlcohol.body) || !/Food and Drug Administration/.test(camiliaAlcohol.body)) {
+  throw new Error(`camilia alcohol why ${camiliaAlcohol.body}`);
+}
+
 console.log('consumer explainers', JSON.stringify({
   scrubbedExplainers,
   methodologyReplaced,

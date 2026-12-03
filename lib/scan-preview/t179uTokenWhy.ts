@@ -2,13 +2,13 @@ import type { IngredientFlag, RatingRecord } from '../ratingRecord';
 
 const WHY: Record<string, string> = {
   "flavor": "Flavor is an unnamed blend of flavor compounds. The label does not disclose the solvents or carriers inside the mixture (FDA 21 CFR 101.22 does not require full component disclosure for flavors).",
-  "alcohol": "Alcohol is a solvent used to carry other ingredients in liquid products. It is a processed form of ethanol permitted by the FDA as a solvent in certain formulations.",
+  "alcohol": "Alcohol is a solvent used to carry ingredients in liquid formulas. The American Academy of Pediatrics and the U.S. Food and Drug Administration caution against unnecessary ethanol in oral liquids, especially for infants and children, because higher doses can cause sedation, low blood sugar, and toxicity.",
   "flavors": "Flavors is an unnamed blend of flavor compounds. The label does not disclose the solvents or carriers inside the mixture (FDA 21 CFR 101.22 does not require full component disclosure for flavors).",
   "natural and artificial flavors": "Natural and artificial flavors is a mixture of flavor compounds that may include both plant-derived and synthetic parts. The label does not list every component (FDA 21 CFR 101.22 does not require full component disclosure).",
   "medium chain triglycerides": "Medium chain triglycerides are a processed fraction of fats, often from coconut or palm, used as a softgel fill or carrier. They are more refined than whole oils.",
   "pharmaceutical ink": "Pharmaceutical ink is printing ink applied to tablets or capsules. The label rarely lists every pigment or solvent in the ink (FDA labeling rules for inactive ingredients do not require full ink composition disclosure).",
   "fructose": "Fructose is a simple sugar used as a sweetener. Excess free fructose is associated with metabolic effects; the FDA has noted concerns with high free-fructose intakes in its guidance on added sugars.",
-  "dextrin": "Dextrin is a starch breakdown product used as a filler or binder. It is a processed form of starch permitted by the FDA as a food additive.",
+  "dextrin": "Dextrin is a processed starch-breakdown filler. Nutrition reviews and European Food Safety Authority carbohydrate reviews note that refined dextrins have a high glycemic impact compared with whole-food starches.",
   "carob": "Carob is a food ingredient from the carob pod used as a flavor or filler. It is a processed plant material.",
   "menthol": "Menthol is a cooling compound derived from mint or synthesized. On an inactive list it is not the primary drug.",
   "bamboo extract": "Bamboo extract is a plant-derived silica source used as a flow agent. It is a concentrated extract rather than whole bamboo.",

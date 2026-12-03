@@ -800,7 +800,7 @@ function t48uWhy(name: string): string {
 function t45uWhy(name: string): string {
   const n = norm(name);
   const shared =
-    'Locked Caution (t45u). Methodology §5 synthetic preservatives (sodium benzoate, potassium sorbate): on its own the risk is low, and benzoate plus vitamin C can form a trace of benzene. It is a zero-point Caution cap and does not count toward the three-or-more Limited stack.';
+    'Potassium sorbate is a synthetic preservative. The European Food Safety Authority sets an acceptable daily intake, and some people have skin or mucous-membrane sensitivity. It is a zero-point Caution cap and does not count toward the three-or-more Limited stack.';
   if (n === 'postassium sorbate as preservative') {
     return close(
       `${name.trim()} is the exact printed string. ${shared} It is the misspelled printed form of potassium sorbate. The parenthesis is part of this one token. It is not a different substance.`,
@@ -2587,7 +2587,14 @@ export function plainIngredientWhy(ingredient: IngredientFlag): string | null {
     return close('Sorbic acid is a preservative in the same limited family as caprylyl glycol.', level);
   }
 
-  if (/sodium benzoate|potassium benzoate|potassium sorbate|benzoic acid/.test(n)) {
+  if (n === 'potassium sorbate') {
+    return close(
+      'Potassium sorbate is a synthetic preservative. The European Food Safety Authority sets an acceptable daily intake, and some people have skin or mucous-membrane sensitivity.',
+      level,
+    );
+  }
+
+  if (/sodium benzoate|potassium benzoate|benzoic acid/.test(n)) {
     return close(
       'This is a preservative. On its own the risk is low. Benzoate plus vitamin C can form a trace of benzene.',
       level,

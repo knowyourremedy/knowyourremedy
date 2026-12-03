@@ -1,18 +1,18 @@
 import type { IngredientFlag, RatingRecord } from '../ratingRecord';
 
 const WHY: Record<string, string> = {
-  "modified cellulose gum": "Modified cellulose gum is a chemically processed form of cellulose used as a thickener or binder. It differs from unmodified cellulose fiber; the FDA lists carboxymethyl cellulose as GRAS but the modified form is more processed.",
+  "modified cellulose gum": "Modified cellulose gum is a chemically modified cellulose binder and emulsifier. The European Food Safety Authority and clinical and animal gut studies have raised questions about gut-barrier irritation and microbiome shifts with regular intake.",
   "mannitol": "Mannitol is a sugar alcohol used as a sweetener or bulking agent. Large amounts commonly cause bloating or loose stools; the FDA notes the laxative effect of sugar alcohols at higher intakes.",
-  "hydroxypropyl cellulose": "Hydroxypropyl cellulose is a chemically modified cellulose derivative used as a binder or coating. It is more processed than simple cellulose; the FDA permits it as an indirect food additive.",
+  "hydroxypropyl cellulose": "Hydroxypropyl cellulose is a chemically modified cellulose binder and coating. The European Food Safety Authority and clinical and animal gut studies have raised questions about gut-barrier irritation and microbiome shifts with regular intake.",
   "flavor": "Flavor is an unnamed blend of flavor compounds. The label does not disclose the solvents or carriers inside the mixture.",
-  "calcium silicate": "Calcium silicate is a mineral powder used as an anti-caking agent. It is a processed silicate form; the FDA lists it as GRAS for anti-caking use.",
+  "calcium silicate": "Calcium silicate is a processed synthetic silicate used as an anti-caking agent. The European Food Safety Authority has noted data gaps around particle and nanoparticle fractions and long-term oral exposure.",
   "alcohol": "Alcohol is a solvent used to carry other ingredients in liquid products. It is a processed form of ethanol.",
   "flavors": "Flavors is an unnamed blend of flavor compounds. The label does not disclose the solvents or carriers inside the mixture.",
   "xylitol": "Xylitol is a sugar alcohol used as a sweetener. Large amounts commonly cause bloating or loose stools; the FDA notes the laxative effect of sugar alcohols at higher intakes.",
   "natural and artificial flavors": "Natural and artificial flavors is a mixture of flavor compounds that may include both plant-derived and synthetic parts. The label does not list every component.",
   "medium chain triglycerides": "Medium chain triglycerides are a processed fraction of fats, often from coconut or palm, used as a softgel fill or carrier. They are more refined than whole oils.",
-  "polydextrose": "Polydextrose is a synthetic polymer of glucose used as a bulk sweetener and fiber. It is highly processed from starch; the FDA lists it as GRAS.",
-  "stevia leaf extract": "Stevia leaf extract is a sweetener concentrated from the stevia plant. It is more refined than whole stevia leaf; the high-purity rebaudioside A form is treated differently under FDA GRAS notices.",
+  "polydextrose": "Polydextrose is a synthetic glucose polymer used as a bulk sweetener and filler. The European Food Safety Authority and clinical reviews note it can cause bloating, gas, and a laxative effect.",
+  "stevia leaf extract": "Stevia leaf extract is a refined stevia concentrate, not whole leaf and not high-purity rebaudioside A. The European Food Safety Authority sets an acceptable daily intake for steviol glycosides and notes that purity varies by extract grade.",
   "pharmaceutical ink": "Pharmaceutical ink is printing ink applied to tablets or capsules. The label rarely lists every pigment or solvent in the ink.",
   "fructose": "Fructose is a simple sugar used as a sweetener. Excess free fructose is associated with metabolic effects; multiple reviews including those from the American Heart Association note this.",
   "dextrin": "Dextrin is a starch breakdown product used as a filler or binder. It is a processed form of starch.",
