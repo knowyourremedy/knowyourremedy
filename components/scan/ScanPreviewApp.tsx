@@ -203,14 +203,10 @@ export default function ScanPreviewApp({
   }, []);
 
   const categoryCursor = useRef(searchState.selectedCategory);
-  const pushedCategory = useRef(false);
-  const skipHistoryWrite = useRef(false);
 
   useEffect(() => {
     const onPop = () => {
       const parsed = parseViewSearch(window.location.search);
-      skipHistoryWrite.current = true;
-      pushedCategory.current = Boolean(parsed.category);
       categoryCursor.current = parsed.category;
       setTab(parsed.tab);
       setSearchState((current) => ({
@@ -245,19 +241,8 @@ export default function ScanPreviewApp({
     const previous = categoryCursor.current;
     const next = searchState.selectedCategory;
     categoryCursor.current = next;
-    if (skipHistoryWrite.current) {
-      skipHistoryWrite.current = false;
-      return;
-    }
     if (tab === 'search' && !previous && next) {
       pushViewUrl(view);
-      pushedCategory.current = true;
-      return;
-    }
-    if (previous && !next && pushedCategory.current) {
-      pushedCategory.current = false;
-      skipHistoryWrite.current = true;
-      window.history.back();
       return;
     }
     replaceViewUrl(view);
