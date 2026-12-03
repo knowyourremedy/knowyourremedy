@@ -29,7 +29,9 @@ import {
 import { SavedScanChip, SearchEmptyMiss } from './ScanMissScreen';
 
 const BRAND_GREEN = '#2d4a3e';
-const CANVAS = '#faf7f2';
+const CANVAS = '#f1ece2';
+const CARD_BORDER = '#dad2c3';
+const CARD_SHADOW = '0 2px 8px rgba(26,46,39,0.065)';
 const THUMB = 48;
 const TYPE_ONLY_VISIBLE_CAP = 35;
 const VERDICT_FILTERS: Verdict[] = ['clean', 'caution', 'avoid'];
@@ -80,6 +82,21 @@ function matchesQuery(record: RatingRecord, query: string): boolean {
   const haystack = `${record.productName} ${record.brand}`.toLowerCase();
   if (haystack.includes(query)) return true;
   return /^\d{8,14}$/.test(query) && barcodeTokens(record.barcode).includes(query);
+}
+
+function BrandChevron({ open }: { open: boolean }) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      style={{ flexShrink: 0, transform: open ? 'rotate(90deg)' : 'none' }}
+    >
+      <path d="M9 6l6 6-6 6" stroke="#4f7264" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }
 
 function rowImage(record: RatingRecord): ProductImage | undefined {
@@ -343,7 +360,8 @@ export default function SearchScreen({
           flexShrink: 0,
           boxSizing: 'border-box',
           background: '#fff',
-          border: '1px solid #ece7de',
+          border: `1px solid ${CARD_BORDER}`,
+          boxShadow: CARD_SHADOW,
           borderRadius: 12,
           padding: '12px 14px',
           marginLeft: indent ? 14 : 0,
@@ -496,7 +514,7 @@ export default function SearchScreen({
           width: '100%',
           boxSizing: 'border-box',
           background: '#fff',
-          border: '1px solid #e5dfd4',
+          border: '1px solid #d5ccb9',
           borderRadius: 12,
           padding: '0.72rem 0.9rem',
           fontSize: '0.92rem',
@@ -534,7 +552,8 @@ export default function SearchScreen({
                 gridColumn: index === categories.length - 1 && categories.length % 2 === 1 ? '1 / -1' : undefined,
                 background: '#fff',
                 color: '#1a2e27',
-                border: '1px solid #ece7de',
+                border: `1px solid ${CARD_BORDER}`,
+                boxShadow: CARD_SHADOW,
                 borderRadius: 14,
                 padding: '0.85rem 0.7rem',
                 fontSize: '0.95rem',
@@ -581,7 +600,7 @@ export default function SearchScreen({
                       flexShrink: 0,
                       background: active ? BRAND_GREEN : '#fff',
                       color: active ? '#fff' : '#3a433e',
-                      border: `1px solid ${active ? BRAND_GREEN : '#e5dfd4'}`,
+                      border: `1px solid ${active ? BRAND_GREEN : '#d7cebe'}`,
                       borderRadius: 999,
                       padding: '0.38rem 0.78rem',
                       fontSize: '0.76rem',
@@ -664,7 +683,7 @@ export default function SearchScreen({
                   alignItems: 'center',
                   background: visibleForms.length > 0 ? BRAND_GREEN : '#f2ede4',
                   color: visibleForms.length > 0 ? '#fff' : BRAND_GREEN,
-                  border: `1px solid ${visibleForms.length > 0 ? BRAND_GREEN : '#2d4a3e40'}`,
+                  border: `1px solid ${visibleForms.length > 0 ? BRAND_GREEN : '#d7cebe'}`,
                   borderRadius: 999,
                   overflow: 'hidden',
                   flexShrink: 0,
@@ -725,7 +744,7 @@ export default function SearchScreen({
               marginTop: 8,
               padding: '0.7rem',
               background: '#fff',
-              border: '1px solid #e5dfd4',
+              border: '1px solid #d5ccb9',
               borderRadius: 12,
               boxShadow: '0 8px 20px rgba(45, 74, 62, 0.08)',
               width: '100%',
@@ -742,7 +761,7 @@ export default function SearchScreen({
                 style={{
                   background: visibleForms.length === 0 ? BRAND_GREEN : '#fff',
                   color: visibleForms.length === 0 ? '#fff' : '#3a433e',
-                  border: `1px solid ${visibleForms.length === 0 ? BRAND_GREEN : '#d1d5db'}`,
+                  border: `1px solid ${visibleForms.length === 0 ? BRAND_GREEN : '#d7cebe'}`,
                   borderRadius: 999,
                   padding: '0.22rem 0.55rem',
                   fontSize: '0.68rem',
@@ -764,7 +783,7 @@ export default function SearchScreen({
                     style={{
                       background: active ? BRAND_GREEN : '#fff',
                       color: active ? '#fff' : '#3a433e',
-                      border: `1px solid ${active ? BRAND_GREEN : '#d1d5db'}`,
+                      border: `1px solid ${active ? BRAND_GREEN : '#d7cebe'}`,
                       borderRadius: 999,
                       padding: '0.22rem 0.55rem',
                       fontSize: '0.68rem',
@@ -806,7 +825,8 @@ export default function SearchScreen({
                         minHeight: 72,
                         boxSizing: 'border-box',
                         background: '#fff',
-                        border: '1px solid #ece7de',
+                        border: `1px solid ${CARD_BORDER}`,
+                        boxShadow: CARD_SHADOW,
                         borderRadius: 12,
                         padding: '12px 14px',
                         cursor: 'pointer',
@@ -849,9 +869,7 @@ export default function SearchScreen({
                           {count === 1 ? '1 product' : `${count} products`}
                         </span>
                       </span>
-                      <span aria-hidden="true" style={{ color: BRAND_GREEN, fontSize: '0.95rem', fontWeight: 700 }}>
-                        {open ? '▾' : '▸'}
-                      </span>
+                      <BrandChevron open={open} />
                     </button>
                     {open ? (
                       <div style={{

@@ -107,7 +107,7 @@ export function SavedScanChip() {
 }
 
 const screen: CSSProperties = {
-  background: '#faf7f2',
+  background: '#f1ece2',
   minHeight: '100%',
   padding: '1.35rem 1.15rem 1.5rem',
   fontFamily: 'var(--font-inter), sans-serif',

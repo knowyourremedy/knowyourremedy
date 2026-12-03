@@ -38,7 +38,7 @@ export function AppHeader() {
       height: 46,
       padding: '0 2.6rem',
       background: CANVAS,
-      borderBottom: '1px solid #e8e0d0',
+      borderBottom: '1px solid #e1dace',
       flexShrink: 0,
     }}>
       <a href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none' }}>

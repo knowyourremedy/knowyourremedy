@@ -219,7 +219,7 @@ export default function MasterInvitesPage() {
   if (gate === 'denied') {
     return (
       <AppShell active="master">
-        <div className="px-4 py-6 text-[#1a1a1a]">
+        <div className="min-h-full bg-[#f1ece2] px-4 py-6 text-[#1a1a1a]">
           <p>This page is for the admin account.</p>
           <Link href="/account" className="text-[#2d4a3e] underline">Sign in</Link>
         </div>
@@ -229,7 +229,7 @@ export default function MasterInvitesPage() {
 
   return (
     <AppShell active="master">
-      <div className="px-4 pt-4 pb-6 text-[#1a1a1a]">
+      <div className="min-h-full bg-[#f1ece2] px-4 pt-4 pb-6 text-[#1a1a1a]">
         <h1 className="font-serif text-2xl mb-3">Master</h1>
         <div className="grid grid-cols-2 gap-2 mb-4">
           {([
@@ -248,7 +248,7 @@ export default function MasterInvitesPage() {
                 if (key === 'tokens') void loadQueue('/api/master/tokens', tokenFilter).then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
                 if (key === 'feedback') void loadQueue('/api/master/feedback', feedbackFilter).then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
               }}
-              className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold leading-tight inline-flex flex-col items-center justify-center gap-1 ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d4d1c5] text-[#3a3a3a]'}`}
+              className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold leading-tight inline-flex flex-col items-center justify-center gap-1 ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] text-[#3a3a3a]'}`}
             >
               <span className="inline-flex items-center gap-1.5">
                 {labelText}
@@ -268,7 +268,7 @@ export default function MasterInvitesPage() {
         <h2 className="font-serif text-2xl mb-2">Invite links</h2>
         <p className="text-sm text-[#5c665f] mb-6">One-time founding tester links. Each link works once.</p>
         <form
-          className="bg-white border border-[#e5e3dc] rounded-xl p-5 mb-6"
+          className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-5 mb-6"
           onSubmit={(event) => { event.preventDefault(); void createInvite(); }}
         >
           <label className="block text-xs font-semibold uppercase tracking-wide mb-1.5" htmlFor="invite-label">Label</label>
@@ -277,7 +277,7 @@ export default function MasterInvitesPage() {
             value={label}
             onChange={(event) => setLabel(event.target.value)}
             placeholder="Mom"
-            className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-sm mb-3"
+            className="w-full px-3 py-2.5 border border-[#d5ccb9] rounded-md text-sm mb-3"
           />
           <button type="submit" className="w-full px-4 py-3 bg-[#2d4a3e] text-white text-sm font-semibold rounded-md">
             Create invite link
@@ -298,7 +298,7 @@ export default function MasterInvitesPage() {
         </p>
         <ul className="space-y-3">
           {invites.map((invite) => (
-            <li key={invite.id} className={`bg-white border rounded-xl p-4 text-sm ${invite.status === 'used' ? 'border-[#2d4a3e]' : 'border-[#e5e3dc]'}`}>
+            <li key={invite.id} className={`bg-white border shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm ${invite.status === 'used' ? 'border-[#2d4a3e]' : 'border-[#dad2c3]'}`}>
               <div className="flex items-start justify-between gap-3">
                 <p className="font-semibold">{invite.label || 'Untitled invite'}</p>
                 <span className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${invite.status === 'used' ? 'bg-[#2d4a3e] text-white' : invite.status === 'revoked' ? 'bg-[#f3e6e2] text-[#8a3b32]' : 'bg-[#f4f1ea] text-[#5c574e]'}`}>
@@ -340,7 +340,7 @@ export default function MasterInvitesPage() {
             onExport={() => downloadCsv('instant-grade-tally.csv', ['product', 'brand', 'barcode', 'verdict', 'scans', 'status'], tally.map((row) => [row.product_name, row.brand_name ?? '', row.barcode ?? '', row.last_verdict ?? '', String(row.scan_count), row.status]))}
           >
             {tally.map((row) => (
-              <li key={row.id} className="bg-white border border-[#e5e3dc] rounded-xl p-4 text-sm">
+              <li key={row.id} className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm">
                 <p className="font-semibold">{row.product_name}</p>
                 <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'} · {row.barcode || 'No barcode'} · {row.last_verdict || 'ungraded'} · {row.scan_count} scans</p>
                 <StatusButtons current={row.status} options={['new', 'added', 'ignored']} onPick={(status) => void setStatus('/api/master/tally', row.id, row.status, status, async () => {
@@ -362,7 +362,7 @@ export default function MasterInvitesPage() {
             onExport={() => downloadCsv('unlocked-tokens.csv', ['token', 'hits', 'status', 'samples'], tokens.map((row) => [row.raw_token, String(row.hit_count), row.status, (row.sample_products ?? []).map((item) => item.product_name || '').join('; ')]))}
           >
             {tokens.map((row) => (
-              <li key={row.id} className="bg-white border border-[#e5e3dc] rounded-xl p-4 text-sm">
+              <li key={row.id} className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm">
                 <p className="font-semibold">{row.raw_token}</p>
                 <p className="text-[#5c665f] mt-1">{row.hit_count} hits</p>
                 <p className="text-[#5c665f] mt-1">{(row.sample_products ?? []).map((item) => [item.brand_name, item.product_name, item.barcode].filter(Boolean).join(' · ')).join(' | ') || 'No sample yet'}</p>
@@ -385,7 +385,7 @@ export default function MasterInvitesPage() {
             onExport={() => downloadCsv('feedback.csv', ['when', 'category', 'email', 'status', 'message'], feedback.map((row) => [row.created_at, row.category, row.user_email ?? '', row.status, row.message]))}
           >
             {feedback.map((row) => (
-              <li key={row.id} className="bg-white border border-[#e5e3dc] rounded-xl p-4 text-sm">
+              <li key={row.id} className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm">
                 <p className="font-semibold capitalize">{row.category} · {row.user_email || 'No email'}</p>
                 <p className="text-[#5c665f] mt-1">{new Date(row.created_at).toLocaleString()}</p>
                 <p className="mt-2 whitespace-pre-wrap">{row.message}</p>
@@ -420,11 +420,11 @@ function QueuePanel({
     <div>
       <div className="flex flex-wrap gap-2 mb-4">
         {filters.map((value) => (
-          <button key={value || 'all'} type="button" onClick={() => onFilter(value)} className={`px-3 py-1 rounded-full text-xs font-semibold ${filter === value ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d4d1c5]'}`}>
+          <button key={value || 'all'} type="button" onClick={() => onFilter(value)} className={`px-3 py-1 rounded-full text-xs font-semibold ${filter === value ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#d7cebe]'}`}>
             {value ? value[0].toUpperCase() + value.slice(1) : 'All'}
           </button>
         ))}
-        <button type="button" onClick={onExport} className="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#d4d1c5]">Export CSV</button>
+        <button type="button" onClick={onExport} className="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#d7cebe]">Export CSV</button>
       </div>
       <ul className="space-y-3">{children}</ul>
     </div>

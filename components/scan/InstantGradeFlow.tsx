@@ -43,7 +43,7 @@ import { supabase } from '@/lib/supabase';
 import PostScanProductScreen from './PostScanProductScreen';
 
 const GREEN = '#2d4a3e';
-const CANVAS = '#faf7f2';
+const CANVAS = '#f1ece2';
 
 const FRONT_DIRECTION = 'Take a clear photo of the front of the bottle or box so we can see the product name and form.';
 const INGREDIENTS_DIRECTION = 'Take a clear photo of the other ingredients or inactive ingredients panel.';
@@ -409,7 +409,7 @@ export default function InstantGradeFlow({
 
   if (!busy && outOfScopeCard) {
     return (
-      <div style={{ ...shell, padding: '1.35rem 1.15rem 1.5rem', background: '#faf7f2' }}>
+      <div style={{ ...shell, padding: '1.35rem 1.15rem 1.5rem', background: '#f1ece2' }}>
         <h1 style={{ margin: '0 0 0.55rem', fontSize: '1.35rem', fontWeight: 750, color: '#1a1a1a', lineHeight: 1.25 }}>
           This item isn&apos;t in our scope.
         </h1>
@@ -1025,10 +1025,10 @@ const scroll: CSSProperties = {
 const resultCard: CSSProperties = {
   marginTop: '0.8rem',
   background: '#fff',
-  border: '1px solid #e5dfd4',
+  border: '1px solid #dad2c3',
   borderRadius: 16,
   padding: '1.1rem 1rem 1.2rem',
-  boxShadow: '0 8px 20px rgba(45, 74, 62, 0.06)',
+  boxShadow: '0 2px 8px rgba(26,46,39,0.065)',
 };
 
 const comparableHeader: CSSProperties = {

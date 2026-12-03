@@ -44,7 +44,7 @@ import PhotoSubmitScreen from './PhotoSubmitScreen';
 import InstantGradeFlow from './InstantGradeFlow';
 
 const BRAND_GREEN = '#2d4a3e';
-const CANVAS = '#faf7f2';
+const CANVAS = '#f1ece2';
 const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in your browser settings and try again.';
 
 type ChromeTab = 'home' | 'history' | 'search' | 'cabinet';
