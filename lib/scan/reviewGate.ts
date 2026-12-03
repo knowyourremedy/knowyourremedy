@@ -21,6 +21,8 @@ export type ReviewGateInput = {
   frontType: string;
   factsType: string;
   verifiedConflict: boolean;
+  /** Master tally review has no second photo. The photo checks still run when a file is attached. */
+  photosRequired?: boolean;
 };
 
 export type ReviewGate = {
@@ -64,8 +66,9 @@ export function reviewGate(input: ReviewGateInput): ReviewGate {
   if (!input.category.trim()) reasons.push('Category is missing');
   if (!input.form.trim()) reasons.push('Form is missing');
   if (!input.packCount.trim()) reasons.push('Count is missing');
-  photoOk(input.frontBytes, input.frontType, 'Front', reasons);
-  photoOk(input.factsBytes, input.factsType, 'Facts', reasons);
+  const photosRequired = input.photosRequired !== false;
+  if (photosRequired || input.frontBytes > 0) photoOk(input.frontBytes, input.frontType, 'Front', reasons);
+  if (photosRequired || input.factsBytes > 0) photoOk(input.factsBytes, input.factsType, 'Facts', reasons);
   if (input.inactiveLines.length === 0) reasons.push('No inactive lines were confirmed');
   for (const line of input.inactiveLines) {
     const match = exactLockedInactive(line);

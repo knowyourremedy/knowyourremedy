@@ -90,7 +90,10 @@ export async function POST(request: Request) {
   const intent = String(form.get('intent') ?? '');
   const front = form.get('front');
   const facts = form.get('facts');
-  if (!(front instanceof File) || !(facts instanceof File)) {
+  const fromTally = master && String(form.get('fromTally') ?? '') === '1';
+  const frontFile = front instanceof File && front.size > 0 ? front : null;
+  const factsFile = facts instanceof File && facts.size > 0 ? facts : null;
+  if (!fromTally && (!frontFile || !factsFile)) {
     return Response.json({ ok: false, error: 'Both photos are required.' }, { status: 400 });
   }
 
@@ -103,32 +106,39 @@ export async function POST(request: Request) {
     form: formName,
     packCount,
     inactiveLines,
-    frontBytes: front.size,
-    factsBytes: facts.size,
-    frontType: front.type,
-    factsType: facts.type,
+    frontBytes: frontFile?.size ?? 0,
+    factsBytes: factsFile?.size ?? 0,
+    frontType: frontFile?.type ?? '',
+    factsType: factsFile?.type ?? '',
+    photosRequired: !fromTally,
     verifiedConflict: conflict === true,
   });
   if (conflict === null) gate.reasons.push('Verified-row check failed, so nothing can go live');
 
   const id = crypto.randomUUID();
-  const frontPath = `${userId}/${id}/front`;
-  const factsPath = `${userId}/${id}/facts`;
-  const frontUpload = await admin.storage.from('review-inbox').upload(frontPath, Buffer.from(await front.arrayBuffer()), {
-    contentType: front.type || 'application/octet-stream',
-    upsert: false,
-  });
-  if (frontUpload.error) {
-    console.error('review inbox front upload failed', frontUpload.error.message);
-    return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
+  let frontPath: string | null = null;
+  let factsPath: string | null = null;
+  if (frontFile) {
+    frontPath = `${userId}/${id}/front`;
+    const frontUpload = await admin.storage.from('review-inbox').upload(frontPath, Buffer.from(await frontFile.arrayBuffer()), {
+      contentType: frontFile.type || 'application/octet-stream',
+      upsert: false,
+    });
+    if (frontUpload.error) {
+      console.error('review inbox front upload failed', frontUpload.error.message);
+      return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
+    }
   }
-  const factsUpload = await admin.storage.from('review-inbox').upload(factsPath, Buffer.from(await facts.arrayBuffer()), {
-    contentType: facts.type || 'application/octet-stream',
-    upsert: false,
-  });
-  if (factsUpload.error) {
-    console.error('review inbox facts upload failed', factsUpload.error.message);
-    return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
+  if (factsFile) {
+    factsPath = `${userId}/${id}/facts`;
+    const factsUpload = await admin.storage.from('review-inbox').upload(factsPath, Buffer.from(await factsFile.arrayBuffer()), {
+      contentType: factsFile.type || 'application/octet-stream',
+      upsert: false,
+    });
+    if (factsUpload.error) {
+      console.error('review inbox facts upload failed', factsUpload.error.message);
+      return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
+    }
   }
 
   const forceInbox = !master || intent === 'inbox';

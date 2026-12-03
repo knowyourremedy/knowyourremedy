@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { AppShell } from '@/components/app/AppChrome';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
+import TallyReviewSheet from '@/components/master/TallyReviewSheet';
 import { supabase } from '@/lib/supabase';
 
 type Invite = {
@@ -26,6 +27,7 @@ type TallyRow = {
   last_verdict: string | null;
   scan_count: number;
   status: 'new' | 'added' | 'ignored';
+  latest_payload?: unknown;
 };
 
 type TokenRow = {
@@ -73,6 +75,7 @@ export default function MasterInvitesPage() {
   const [tokenFilter, setTokenFilter] = useState('');
   const [feedbackFilter, setFeedbackFilter] = useState('');
   const [tally, setTally] = useState<TallyRow[]>([]);
+  const [reviewRow, setReviewRow] = useState<TallyRow | null>(null);
   const [tokens, setTokens] = useState<TokenRow[]>([]);
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [counts, setCounts] = useState({ tally: 0, tokens: 0, feedback: 0 });
@@ -343,6 +346,9 @@ export default function MasterInvitesPage() {
               <li key={row.id} className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm">
                 <p className="font-semibold">{row.product_name}</p>
                 <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'} · {row.barcode || 'No barcode'} · {row.last_verdict || 'ungraded'} · {row.scan_count} scans</p>
+                <button type="button" onClick={() => setReviewRow(row)} className="mt-3 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2d4a3e] text-white">
+                  {row.status === 'added' ? 'Review' : 'Review & Add'}
+                </button>
                 <StatusButtons current={row.status} options={['new', 'added', 'ignored']} onPick={(status) => void setStatus('/api/master/tally', row.id, row.status, status, async () => {
                   const rows = await loadQueue('/api/master/tally', tallyFilter);
                   if (rows) setTally(rows as TallyRow[]);
@@ -398,6 +404,20 @@ export default function MasterInvitesPage() {
           </QueuePanel>
         ) : null}
         <p className="mt-6 text-sm"><Link href="/master/compare-readers" className="text-[#2d4a3e] underline">Compare readers</Link></p>
+        {reviewRow ? (
+          <TallyReviewSheet
+            row={reviewRow}
+            onClose={() => setReviewRow(null)}
+            onAdded={(id) => {
+              setTally((current) => current.flatMap((item) => {
+                if (item.id !== id) return [item];
+                if (tallyFilter === 'new') return [];
+                return [{ ...item, status: 'added' }];
+              }));
+              setCounts((current) => ({ ...current, tally: Math.max(0, current.tally - (reviewRow.status === 'new' ? 1 : 0)) }));
+            }}
+          />
+        ) : null}
       </div>
     </AppShell>
   );
