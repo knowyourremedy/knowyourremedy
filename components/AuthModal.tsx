@@ -33,9 +33,11 @@ export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
         setConfirmSent(true)
       }
     } else {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) {
         setError(error.message)
+      } else if (!data.session) {
+        setError('Sign-in did not start a session. Try again.')
       } else {
         onSuccess()
       }

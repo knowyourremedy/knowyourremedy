@@ -227,7 +227,7 @@ export default function AccountPage() {
 
   return (
     <AppShell>
-      <AuthForm initialMode={loginFirst ? 'login' : 'signup'} showBackLink={false} />
+      <AuthForm showBackLink={false} {...(loginFirst ? { initialMode: 'login' as const } : {})} />
     </AppShell>
   )
 }

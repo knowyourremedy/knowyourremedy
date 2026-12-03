@@ -2,22 +2,20 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { resolveAuthMode, type AuthMode } from '@/lib/account/authMode'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
 import { supabase } from '@/lib/supabase'
 
-type Mode = 'signup' | 'login'
+type Mode = AuthMode
 
-export default function AuthForm({ showBackLink = true, initialMode = 'signup' }: { showBackLink?: boolean; initialMode?: Mode } = {}) {
-  const [mode, setMode] = useState<Mode>(initialMode)
+export default function AuthForm({ showBackLink = true, initialMode }: { showBackLink?: boolean; initialMode?: Mode } = {}) {
+  const [mode, setMode] = useState<Mode>(initialMode ?? 'login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [dateOfBirth, setDateOfBirth] = useState('')
   const [isGuardian, setIsGuardian] = useState(false)
   const [agreedToTerms, setAgreedToTerms] = useState(false)
-  const [inviteToken, setInviteToken] = useState(() => {
-    if (typeof window === 'undefined') return ''
-    return new URLSearchParams(window.location.search).get('invite')?.trim() ?? ''
-  })
+  const [inviteToken, setInviteToken] = useState('')
   const [checkedInvite, setCheckedInvite] = useState('')
   const [inviteResult, setInviteResult] = useState<'valid' | 'used' | 'revoked' | 'missing'>('missing')
   const [loading, setLoading] = useState(false)
@@ -54,6 +52,16 @@ export default function AuthForm({ showBackLink = true, initialMode = 'signup' }
     agreedToTerms &&
     inviteState === 'valid' &&
     !loading
+
+  useEffect(() => {
+    const invite = new URLSearchParams(window.location.search).get('invite')?.trim() ?? ''
+    if (invite) setInviteToken(invite)
+    setMode(resolveAuthMode({
+      initialMode,
+      invite,
+      pathname: window.location.pathname,
+    }))
+  }, [initialMode])
 
   useEffect(() => {
     const token = inviteToken.trim()
@@ -207,14 +215,17 @@ export default function AuthForm({ showBackLink = true, initialMode = 'signup' }
     setLoading(true)
 
     try {
-      const { error: signInError } = await supabase.auth.signInWithPassword({
+      const { data, error: signInError } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
 
       if (signInError) throw signInError
-
-      window.location.reload()
+      if (!data.session) {
+        setError('Sign-in did not start a session. Try again.')
+        return
+      }
+      if (window.location.pathname === '/signup') window.location.assign('/')
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Invalid email or password.'
       setError(message)
