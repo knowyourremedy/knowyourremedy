@@ -22538,9 +22538,9 @@ export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
   const hasHigh = inactiveIngredients.some((i) => i.riskLevel === 'high');
   const hasModerate = inactiveIngredients.some((i) => i.riskLevel === 'moderate');
   const hasLimited = inactiveIngredients.some((i) => i.riskLevel === 'limited');
-  let verdict: RatingRecord['verdict'] = 'clean';
-  if (hasHigh || record.activeSafetyFlag?.cappedAt === 'avoid') verdict = 'avoid';
-  else if (record.activeSafetyFlag?.cappedAt === 'caution' || hasModerate || hasLimited) verdict = 'caution';
+  let verdict: RatingRecord['verdict'] = inactiveIngredients.length === 0 ? record.verdict : 'clean';
+  if (inactiveIngredients.length > 0 && (hasHigh || record.activeSafetyFlag?.cappedAt === 'avoid')) verdict = 'avoid';
+  else if (inactiveIngredients.length > 0 && (record.activeSafetyFlag?.cappedAt === 'caution' || hasModerate || hasLimited)) verdict = 'caution';
   const graded = inactiveIngredients.some((ingredient) => t157uGrade(ingredient.name))
     ? applyT157uRow({ ...record, inactiveIngredients })
     : { ...locked, inactiveIngredients, verdict };

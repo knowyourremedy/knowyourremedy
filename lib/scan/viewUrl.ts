@@ -89,10 +89,19 @@ export function applyViewToSearch(current: string, view: ViewUrlState): string {
   return query ? `?${query}` : '';
 }
 
-export function replaceViewUrl(view: ViewUrlState) {
+function writeViewUrl(view: ViewUrlState, mode: 'replace' | 'push') {
   if (typeof window === 'undefined') return;
   const next = applyViewToSearch(window.location.search, view);
   if (next === window.location.search) return;
   const url = `${window.location.pathname}${next}${window.location.hash}`;
-  window.history.replaceState(window.history.state, '', url);
+  if (mode === 'push') window.history.pushState({ kyrView: true }, '', url);
+  else window.history.replaceState(window.history.state, '', url);
+}
+
+export function replaceViewUrl(view: ViewUrlState) {
+  writeViewUrl(view, 'replace');
+}
+
+export function pushViewUrl(view: ViewUrlState) {
+  writeViewUrl(view, 'push');
 }

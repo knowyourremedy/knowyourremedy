@@ -39,4 +39,28 @@ same('known category', sanitizeCategory('Allergies', ['Allergies', 'Cold & Flu']
 same('unknown category', sanitizeCategory('Not a shelf', ['Allergies']), null);
 same('catalog not ready', sanitizeCategory('Allergies', []), 'Allergies');
 
+const filtered = applyViewToSearch('', {
+  tab: 'search',
+  query: 'tudca',
+  category: 'Liver',
+  verdicts: ['caution'],
+  forms: ['Liquid & Drops'],
+  item: null,
+});
+const cleared = applyViewToSearch(filtered, {
+  tab: 'search',
+  query: 'tudca',
+  category: null,
+  verdicts: [],
+  forms: [],
+  item: null,
+});
+const clearedView = parseViewSearch(cleared);
+if (clearedView.category !== null || clearedView.verdicts.length > 0 || clearedView.forms.length > 0) {
+  throw new Error(`cleared category kept filters ${cleared}`);
+}
+if (cleared.includes('cat=') || cleared.includes('verdict=') || cleared.includes('form=')) {
+  throw new Error(`cleared url kept filters ${cleared}`);
+}
+
 console.log('url state checks ok');

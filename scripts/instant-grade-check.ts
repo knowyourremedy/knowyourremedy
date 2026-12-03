@@ -33,7 +33,9 @@ import type { RatingRecord } from '../lib/ratingRecord';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '../lib/scan/instantLockMap';
 import { ingredientCountsTowardLimitedStack } from '../lib/scan-preview/limitedStackEligibility';
 import { plainIngredientWhy } from '../lib/scan-preview/plainLanguage';
-import { ingredientWhy } from '../lib/scan-preview/previewClient';
+import { ingredientWhy, withPreviewHonestNote } from '../lib/scan-preview/previewClient';
+import { presentRatingRecord } from '../lib/ratings/useRatingCatalog';
+import { searchIndexEntryToRecord } from '../lib/search/searchIndex';
 import { PUBLISHED_SOURCE_NAMES } from '../lib/scan-preview/consumerWhy';
 import type { RiskLevel } from '../lib/ratingRecord';
 
@@ -781,6 +783,26 @@ if (cabinetDetailLine({ productName: omegaXl.productName, form: '' }) === 'Gel')
 }
 if (containerShape({ brand: 'Store', productName: 'Fish Oil 60 liquid-gels', form: 'liquid gels' }) !== 'bottle') {
   throw new Error('liquid gels stay a bottle');
+}
+const tudcaStub = searchIndexEntryToRecord({
+  id: 'cellcore-advanced-tudca',
+  productName: 'CellCore Advanced TUDCA',
+  brand: 'CellCore',
+  category: 'Liver',
+  verdict: 'caution',
+});
+if (presentRatingRecord(tudcaStub).verdict !== 'caution' || withPreviewHonestNote(tudcaStub).verdict !== 'caution') {
+  throw new Error('search stub caution became clean');
+}
+const avoidStub = searchIndexEntryToRecord({
+  id: 'stub-avoid',
+  productName: 'Stub Avoid',
+  brand: 'Brand',
+  category: 'Pain',
+  verdict: 'avoid',
+});
+if (presentRatingRecord(avoidStub).verdict !== 'avoid' || withPreviewHonestNote(avoidStub).verdict !== 'avoid') {
+  throw new Error('search stub avoid became clean');
 }
 if (containerShape({ id: 'sudafed-pe-sinus', brand: 'Sudafed', productName: 'Sudafed PE Sinus Congestion', form: 'tablet' }) !== 'blister') {
   throw new Error('sudafed stays a blister');

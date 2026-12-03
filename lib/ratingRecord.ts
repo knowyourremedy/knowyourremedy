@@ -81,6 +81,8 @@ export type RatingRecord = {
   founderHonestNote?: string;
 
   retailers: string[];
+  /** Search list rows have no ingredient panel. The full row is loaded before a grade is shown. */
+  searchIndexStub?: true;
 
   productImage?: ProductImage;
   userPhotos?: ProductImage[];

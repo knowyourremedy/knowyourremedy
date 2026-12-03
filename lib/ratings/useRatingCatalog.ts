@@ -8,6 +8,7 @@ import {
   withPreviewHonestNote,
 } from '@/lib/scan-preview/previewClient';
 import { fetchAllRatingRecords } from '@/lib/ratings/supabaseRatings';
+import { isSearchIndexStub } from '@/lib/search/searchIndex';
 
 export type RatingCatalogStatus = 'loading' | 'ready' | 'error';
 
@@ -31,7 +32,12 @@ const EMPTY: RatingCatalog = {
 
 export function presentRatingRecord(record: RatingRecord): RatingRecord {
   try {
-    return withPreviewHonestNote(record);
+    const shown = withPreviewHonestNote(record);
+    if (!isSearchIndexStub(record) && record.inactiveIngredients.length > 0) return shown;
+    const verdict = record.verdict;
+    const next = shown.verdict === verdict ? shown : { ...shown, verdict };
+    if (!isSearchIndexStub(record)) return next;
+    return next.searchIndexStub ? next : { ...next, searchIndexStub: true };
   } catch (err) {
     console.error('rating display overlay failed', record.id, err);
     return record;
