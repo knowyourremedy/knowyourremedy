@@ -31,6 +31,8 @@ export type TallyPayload = {
   verdict: TallyVerdict | null;
   blocked: string[];
   front: string | null;
+  /** Storage key of the full-size front file in the review-inbox bucket. The thumbnail stays on `front`. */
+  frontPhotoPath: string | null;
   capturedAt: string;
   source: '' | 'camera' | 'screenshot';
 };
@@ -48,6 +50,7 @@ export type TallyCaptureInput = {
   verdict?: string | null;
   blocked?: readonly string[];
   front?: string | null;
+  frontPhotoPath?: string | null;
   capturedAt?: string;
   source?: string | null;
 };
@@ -89,6 +92,15 @@ export function capTallyFront(front: string | null | undefined): string | null {
   return front;
 }
 
+/** A review-inbox object key. Rejects traversal and empty values. */
+export function tallyFrontStoragePath(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const path = value.trim();
+  if (!path || path.length > 500 || path.includes('..') || path.startsWith('/') || path.includes('\\')) return null;
+  if (!/^[\w./-]+$/.test(path)) return null;
+  return path;
+}
+
 export function tallyPayloadFromCapture(input: TallyCaptureInput, now = new Date().toISOString()): TallyPayload {
   return {
     brandName: text(input.brandName),
@@ -103,6 +115,7 @@ export function tallyPayloadFromCapture(input: TallyCaptureInput, now = new Date
     verdict: verdictOf(input.verdict),
     blocked: lines(input.blocked),
     front: capTallyFront(input.front),
+    frontPhotoPath: tallyFrontStoragePath(input.frontPhotoPath),
     capturedAt: text(input.capturedAt) || now,
     source: sourceOf(input.source),
   };
@@ -124,6 +137,7 @@ export function parseTallyPayload(value: unknown): TallyPayload | null {
     verdict: row.verdict,
     blocked: row.blocked,
     front: row.front,
+    frontPhotoPath: row.frontPhotoPath,
     capturedAt: row.capturedAt,
     source: row.source,
   }, '');
@@ -161,6 +175,7 @@ export function mergeTallyPayload(existing: unknown, next: TallyPayload): TallyP
     verdict: next.inactiveIngredients.length > 0 || next.verdict ? next.verdict : prior.verdict,
     blocked: next.inactiveIngredients.length > 0 ? next.blocked : prior.blocked,
     front: next.front || prior.front,
+    frontPhotoPath: next.frontPhotoPath || prior.frontPhotoPath,
     capturedAt: next.capturedAt || prior.capturedAt,
     source: next.source || prior.source,
   };

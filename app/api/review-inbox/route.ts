@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { isMaster } from '@/lib/auth/master';
 import { reviewGate } from '@/lib/scan/reviewGate';
+import { tallyFrontStoragePath } from '@/lib/scan/tallyPayload';
 import {
   computeVerdictFromInactiveIngredients,
   replaceLimitedStackHonestNote,
@@ -118,7 +119,28 @@ export async function POST(request: Request) {
   const id = crypto.randomUUID();
   let frontPath: string | null = null;
   let factsPath: string | null = null;
-  if (frontFile) {
+  const storedFront = fromTally ? tallyFrontStoragePath(String(form.get('frontPhotoPath') ?? '')) : null;
+  if (storedFront) {
+    frontPath = `${userId}/${id}/front`;
+    const copied = await admin.storage.from('review-inbox').copy(storedFront, frontPath);
+    if (copied.error) {
+      const downloaded = await admin.storage.from('review-inbox').download(storedFront);
+      if (downloaded.error || !downloaded.data) {
+        console.error('tally full front was not copied', copied.error.message);
+        frontPath = null;
+      } else {
+        const uploaded = await admin.storage.from('review-inbox').upload(frontPath, downloaded.data, {
+          contentType: downloaded.data.type || 'image/jpeg',
+          upsert: false,
+        });
+        if (uploaded.error) {
+          console.error('tally full front upload failed', uploaded.error.message);
+          frontPath = null;
+        }
+      }
+    }
+  }
+  if (!frontPath && frontFile) {
     frontPath = `${userId}/${id}/front`;
     const frontUpload = await admin.storage.from('review-inbox').upload(frontPath, Buffer.from(await frontFile.arrayBuffer()), {
       contentType: frontFile.type || 'application/octet-stream',

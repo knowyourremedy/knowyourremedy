@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type CSSProperties, type MouseEvent } from 'react';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import {
   VERDICT_COLORS,
@@ -46,9 +46,9 @@ import PostScanProductScreen from './PostScanProductScreen';
 const GREEN = '#2d4a3e';
 const CANVAS = '#f1ece2';
 
-const FRONT_DIRECTION = 'Take a clear photo of the front of the bottle or box so we can see the product name and form.';
-const INGREDIENTS_DIRECTION = 'Take a clear photo of the other ingredients or inactive ingredients panel.';
-const FACTS_DIRECTION = 'Add a photo of the Supplement Facts panel? (optional)';
+const FRONT_DIRECTION = 'Take a clear photo of the front of the package so we can see the product name and brand.';
+const INGREDIENTS_DIRECTION = 'Take a clear photo of the Other / Inactive ingredients panel — the full ingredient list.';
+const FACTS_DIRECTION = 'Take a clear photo of the Supplement or Drug Facts panel — the facts box.';
 const REVIEW_LINE = 'Instant grade is for this scan only. It will not be added to the public catalog.';
 const FOUND_LINE = 'You can find this in Previously scanned. It will not be added to the public catalog.';
 const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in your browser settings and try again.';
@@ -551,7 +551,7 @@ export default function InstantGradeFlow({
           key={step}
           photoStep={step}
           direction={step === 'front' ? FRONT_DIRECTION : step === 'ingredients' ? INGREDIENTS_DIRECTION : FACTS_DIRECTION}
-          allowSkip={step === 'facts'}
+          allowSkip={false}
           torchOn={torchOn}
           onTorchChange={setTorchOn}
           onBack={onClose}
@@ -573,20 +573,19 @@ export default function InstantGradeFlow({
             }));
             setStep('review');
           }}
-          onSkip={() => setStep('review')}
+          onSkip={() => undefined}
         />
       ) : null}
       {!busy && !retake && step === 'review' && photos ? (
         <div style={scroll}>
           <button type="button" onClick={onClose} style={textButton}>Back</button>
-          <ReviewPhoto src={photos.front} label="Front" onRetake={() => setRetake('front')} />
-          <ReviewPhoto src={photos.ingredients} label="Ingredients" onRetake={() => setRetake('ingredients')} />
+          <ReviewPhoto src={photos.front} label="Front of package" onRetake={() => setRetake('front')} />
+          <ReviewPhoto src={photos.ingredients} label="Other / Inactive ingredients" onRetake={() => setRetake('ingredients')} />
           {photos.facts ? (
             <ReviewPhoto
               src={photos.facts}
-              label="Supplement Facts"
+              label="Supplement or Drug Facts panel"
               onRetake={() => setRetake('facts')}
-              onClear={() => setPhotos((current) => current ? { ...current, facts: null } : current)}
             />
           ) : null}
           <p style={reviewLine}>{REVIEW_LINE}</p>
@@ -616,7 +615,7 @@ export default function InstantGradeFlow({
               onClick={() => {
                 setReadMiss(null);
                 setPhotos(null);
-                setStep('front');
+                setStep(entry === 'screenshots' ? 'upload' : 'front');
               }}
               style={primary}
             >
@@ -670,7 +669,7 @@ export default function InstantGradeFlow({
           saved={saved}
           onToggleSaved={savedId ? () => toggleSavedScanId(savedId) : undefined}
           onBack={onClose}
-          onRetake={() => setStep('ingredients')}
+          onRetake={() => setStep(entry === 'screenshots' ? 'upload' : 'ingredients')}
           onOpenProduct={onOpenProduct}
         />
       ) : null}
@@ -820,7 +819,7 @@ export function InstantGradeResult({
           </button>
         ) : null}
         {!confirmCandidate && showPhotos && photos?.ingredients ? <PhotoFrame src={photos.ingredients} label="Other ingredients" /> : null}
-        {!confirmCandidate && showPhotos && photos?.facts ? <PhotoFrame src={photos.facts} label="Supplement Facts" /> : null}
+        {!confirmCandidate && showPhotos && photos?.facts ? <PhotoFrame src={photos.facts} label="Supplement or Drug Facts panel" /> : null}
         {!confirmCandidate && similar.length > 0 ? (
           <div>
             <p style={comparableHeader}>Here are some comparable options in our database.</p>
@@ -855,6 +854,12 @@ export function InstantGradeResult({
   );
 }
 
+const SCREENSHOT_SLOTS = [
+  { key: 'front', label: 'Front of package', hint: 'Product name and brand' },
+  { key: 'ingredients', label: 'Other / Inactive ingredients', hint: 'The full ingredient list' },
+  { key: 'facts', label: 'Supplement or Drug Facts panel', hint: 'The facts box' },
+] as const;
+
 function ScreenshotUpload({
   onClose,
   onReady,
@@ -863,10 +868,11 @@ function ScreenshotUpload({
   onReady: (photos: Photos) => void;
 }) {
   const [front, setFront] = useState('');
-  const [facts, setFacts] = useState('');
   const [ingredients, setIngredients] = useState('');
+  const [facts, setFacts] = useState('');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const ready = Boolean(front && ingredients && facts);
 
   async function pick(file: File | undefined, set: (value: string) => void) {
     if (!file) return;
@@ -882,22 +888,67 @@ function ScreenshotUpload({
     }
   }
 
+  const values = { front, ingredients, facts };
+  const setters = { front: setFront, ingredients: setIngredients, facts: setFacts };
+
   return (
-    <div style={{ background: CANVAS, minHeight: '100%', padding: '1rem 1rem calc(1rem + env(safe-area-inset-bottom))', boxSizing: 'border-box' }}>
-      <button type="button" onClick={onClose} style={{ border: 'none', background: 'transparent', color: GREEN, fontWeight: 700, fontSize: 16, fontFamily: 'inherit' }}>Back</button>
-      <h1 style={{ margin: '0.6rem 0 0.35rem', fontSize: '1.25rem', color: '#1a2e27' }}>Grade from screenshots</h1>
-      <p style={{ margin: '0 0 0.8rem', color: '#5c665f', fontSize: '0.88rem', lineHeight: 1.4 }}>
-        Zoom in on the ingredients before taking your screenshot for the best read.
+    <div style={{
+      flex: 1,
+      minHeight: 0,
+      overflow: 'auto',
+      WebkitOverflowScrolling: 'touch',
+      background: CANVAS,
+      padding: '16px 16px calc(14px + env(safe-area-inset-bottom))',
+      boxSizing: 'border-box',
+    }}>
+      <button type="button" onClick={onClose} style={screenshotBack}>
+        <ScreenshotChevron />
+        Back
+      </button>
+      <h1 style={{ margin: '10px 0 0', fontSize: '1.25rem', fontWeight: 700, color: '#1a2e27', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
+        Grade from screenshots
+      </h1>
+      <p style={{ margin: '4px 0 0', color: '#5c665f', fontSize: '0.88rem', fontWeight: 500, lineHeight: 1.35 }}>
+        Add all 3 screenshots.
       </p>
-      <UploadSlot label="Front" value={front} onFile={(file) => { void pick(file, setFront); }} />
-      <UploadSlot label="Facts panel" value={facts} onFile={(file) => { void pick(file, setFacts); }} />
-      <UploadSlot label="Other / Inactive ingredients" value={ingredients} onFile={(file) => { void pick(file, setIngredients); }} />
-      {note ? <p style={{ color: '#8a3b32', fontSize: '0.85rem' }}>{note}</p> : null}
+      <div style={zoomTip}>
+        <span style={zoomMark} aria-hidden="true"><ScreenshotMagnifier /></span>
+        <span>Zoom in on the ingredients before you screenshot.</span>
+      </div>
+      <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 18 }}>
+        {SCREENSHOT_SLOTS.map((slot) => (
+          <ScreenshotSlot
+            key={slot.key}
+            label={slot.label}
+            hint={slot.hint}
+            value={values[slot.key]}
+            busy={busy}
+            onFile={(file) => { void pick(file, setters[slot.key]); }}
+            onClear={() => setters[slot.key]('')}
+          />
+        ))}
+      </div>
+      {note ? <p style={{ color: '#8a3b32', fontSize: '0.85rem', margin: '10px 0 0' }}>{note}</p> : null}
       <button
         type="button"
-        disabled={busy || !ingredients}
-        onClick={() => onReady({ front, ingredients, facts: facts || null })}
-        style={{ width: '100%', marginTop: 16, background: GREEN, color: '#fff', border: 'none', borderRadius: 999, padding: '0.85rem', fontWeight: 700, fontSize: 16, fontFamily: 'inherit', opacity: ingredients ? 1 : 0.45 }}
+        disabled={busy || !ready}
+        onClick={() => {
+          if (!front || !ingredients || !facts) return;
+          onReady({ front, ingredients, facts });
+        }}
+        style={{
+          width: '100%',
+          minHeight: 48,
+          marginTop: 14,
+          background: ready && !busy ? GREEN : '#9aaf9c',
+          color: '#fff',
+          border: 'none',
+          borderRadius: 999,
+          fontWeight: 700,
+          fontSize: 16,
+          fontFamily: 'inherit',
+          cursor: ready && !busy ? 'pointer' : 'default',
+        }}
       >
         {busy ? 'Preparing…' : 'Grade these screenshots'}
       </button>
@@ -905,18 +956,328 @@ function ScreenshotUpload({
   );
 }
 
-function UploadSlot({ label, value, onFile }: { label: string; value: string; onFile: (file: File | undefined) => void }) {
+function ScreenshotSlot({
+  label,
+  hint,
+  value,
+  busy,
+  onFile,
+  onClear,
+}: {
+  label: string;
+  hint: string;
+  value: string;
+  busy: boolean;
+  onFile: (file: File | undefined) => void;
+  onClear: () => void;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const lastGesture = useRef(0);
+
+  function claimGesture(): boolean {
+    const now = Date.now();
+    if (now - lastGesture.current < 700) return false;
+    lastGesture.current = now;
+    return true;
+  }
+
+  function openPicker(event?: MouseEvent<HTMLButtonElement>) {
+    event?.preventDefault();
+    event?.stopPropagation();
+    if (busy || !claimGesture()) return;
+    const input = inputRef.current;
+    if (!input) return;
+    input.value = '';
+    input.click();
+  }
+
+  function onChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (file) onFile(file);
+  }
+
   return (
-    <label style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 12, fontSize: '0.82rem', fontWeight: 700, color: GREEN }}>
-      {label}
-      {value ? <img src={value} alt="" style={{ width: '100%', maxHeight: 140, objectFit: 'contain', background: '#fff', borderRadius: 10 }} /> : null}
-      <input
-        type="file"
-        accept="image/*,.heic,.heif"
-        onChange={(event) => onFile(event.target.files?.[0])}
-        style={{ fontSize: 16, fontWeight: 500 }}
-      />
-    </label>
+    <div>
+      <div style={{ margin: '0 0 6px 2px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 18 }}>
+          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: GREEN, whiteSpace: 'nowrap' }}>{label}</span>
+          <span style={requiredChip}>Required</span>
+        </div>
+        <div style={{ marginTop: 3, fontSize: '0.78rem', fontWeight: 500, color: '#5c665f', lineHeight: 1.25, whiteSpace: 'nowrap' }}>{hint}</div>
+      </div>
+      {value ? (
+        <div style={filledTile}>
+          <img src={value} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', background: '#fff' }} />
+          <span aria-hidden="true" style={checkBadge}><ScreenshotCheck /></span>
+          <button
+            type="button"
+            aria-label="Remove photo"
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              if (!claimGesture()) return;
+              onClear();
+            }}
+            style={removeHit}
+          >
+            <span style={removeMark} aria-hidden="true"><ScreenshotX /></span>
+          </button>
+          <button type="button" aria-label="Redo photo" onClick={openPicker} style={redoHit}>
+            <span style={redoPill}>Redo</span>
+          </button>
+          <input
+            ref={inputRef}
+            type="file"
+            accept="image/*,.heic,.heif"
+            onChange={onChange}
+            tabIndex={-1}
+            style={hiddenFile}
+          />
+        </div>
+      ) : (
+        <label style={emptyTile}>
+          <span style={addMark} aria-hidden="true"><ScreenshotImagePlus /></span>
+          <span style={{ fontSize: '0.88rem', fontWeight: 700, color: GREEN }}>Add screenshot</span>
+          <input
+            ref={inputRef}
+            type="file"
+            accept="image/*,.heic,.heif"
+            onChange={onChange}
+            style={coverFile}
+          />
+        </label>
+      )}
+    </div>
+  );
+}
+
+const screenshotBack: CSSProperties = {
+  minHeight: 44,
+  padding: '0 14px 0 8px',
+  background: '#fff',
+  border: '1px solid #dad2c3',
+  borderRadius: 999,
+  color: GREEN,
+  fontSize: '0.95rem',
+  fontWeight: 700,
+  fontFamily: 'inherit',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 2,
+  cursor: 'pointer',
+};
+
+const zoomTip: CSSProperties = {
+  marginTop: 12,
+  padding: '10px 12px',
+  borderRadius: 14,
+  background: '#eff6ff',
+  border: '1px solid #bfdbfe',
+  display: 'flex',
+  alignItems: 'center',
+  gap: 10,
+  color: '#1e3a8a',
+  fontSize: '0.86rem',
+  fontWeight: 650,
+  lineHeight: 1.35,
+};
+
+const zoomMark: CSSProperties = {
+  width: 28,
+  height: 28,
+  borderRadius: '50%',
+  background: '#dbeafe',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flexShrink: 0,
+};
+
+const requiredChip: CSSProperties = {
+  height: 18,
+  padding: '0 7px',
+  borderRadius: 999,
+  background: GREEN,
+  color: '#fff',
+  fontSize: '0.62rem',
+  fontWeight: 700,
+  display: 'inline-flex',
+  alignItems: 'center',
+  flexShrink: 0,
+};
+
+const emptyTile: CSSProperties = {
+  position: 'relative',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 6,
+  width: '100%',
+  minHeight: 110,
+  boxSizing: 'border-box',
+  borderRadius: 16,
+  background: '#faf7f2',
+  border: '2px dashed #7a9e7e',
+  cursor: 'pointer',
+};
+
+const addMark: CSSProperties = {
+  width: 36,
+  height: 36,
+  borderRadius: 12,
+  background: '#e7efe9',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+
+const filledTile: CSSProperties = {
+  position: 'relative',
+  width: '100%',
+  height: 110,
+  minHeight: 110,
+  boxSizing: 'border-box',
+  borderRadius: 16,
+  border: '2px solid #15803d',
+  overflow: 'hidden',
+  background: '#fff',
+};
+
+const checkBadge: CSSProperties = {
+  position: 'absolute',
+  top: 6,
+  left: 6,
+  width: 24,
+  height: 24,
+  borderRadius: '50%',
+  background: '#15803d',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  boxShadow: '0 1px 3px rgba(0,0,0,0.25)',
+};
+
+const removeHit: CSSProperties = {
+  position: 'absolute',
+  top: 0,
+  right: 0,
+  width: 44,
+  height: 44,
+  padding: 0,
+  border: 'none',
+  background: 'transparent',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  cursor: 'pointer',
+};
+
+const removeMark: CSSProperties = {
+  width: 26,
+  height: 26,
+  borderRadius: '50%',
+  background: 'rgba(17,17,17,0.62)',
+  border: '1.5px solid rgba(255,255,255,0.85)',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  boxSizing: 'border-box',
+};
+
+const redoHit: CSSProperties = {
+  position: 'absolute',
+  right: 0,
+  bottom: 0,
+  width: 96,
+  height: 44,
+  padding: 0,
+  border: 'none',
+  background: 'transparent',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  cursor: 'pointer',
+  fontFamily: 'inherit',
+};
+
+const redoPill: CSSProperties = {
+  height: 32,
+  minWidth: 72,
+  padding: '0 14px',
+  boxSizing: 'border-box',
+  borderRadius: 999,
+  border: '1.5px solid #2d4a3e',
+  background: 'rgba(255,255,255,0.96)',
+  color: '#2d4a3e',
+  fontSize: '0.84rem',
+  fontWeight: 700,
+  boxShadow: '0 1px 3px rgba(26,46,39,0.18)',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+
+const hiddenFile: CSSProperties = {
+  position: 'absolute',
+  width: 1,
+  height: 1,
+  opacity: 0,
+  pointerEvents: 'none',
+};
+
+const coverFile: CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  width: '100%',
+  height: '100%',
+  opacity: 0,
+  cursor: 'pointer',
+  fontSize: 16,
+};
+
+function ScreenshotChevron() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M14.5 6L8.5 12l6 6" stroke={GREEN} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ScreenshotMagnifier() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.2" stroke="#1D4ED8" strokeWidth="2.2" />
+      <path d="M16 16.5L20 20.5" stroke="#1D4ED8" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ScreenshotImagePlus() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="5" width="14" height="14" rx="2" stroke={GREEN} strokeWidth="1.8" />
+      <circle cx="8" cy="10" r="1.3" fill={GREEN} />
+      <path d="M4 16.2l3.4-2.6 2.2 1.8 2.4-2.6L17 16.2" stroke={GREEN} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M19 3.5v5M16.5 6h5" stroke={GREEN} strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ScreenshotCheck() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 12.5l4.2 4.2L19 7.5" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ScreenshotX() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+    </svg>
   );
 }
 
@@ -1065,15 +1426,15 @@ function CaptureStep({
   }
 
   const heading = retake
-    ? (photoStep === 'front' ? 'Front of bottle' : photoStep === 'ingredients' ? 'Ingredients list' : 'Supplement Facts')
+    ? (photoStep === 'front' ? 'Front of package' : photoStep === 'ingredients' ? 'Other / Inactive ingredients' : 'Supplement or Drug Facts panel')
     : photoStep === 'front'
-      ? '1. Front of bottle'
+      ? '1. Front of package'
       : photoStep === 'ingredients'
-        ? '2. Ingredients list'
-        : 'Supplement Facts';
+        ? '2. Other / Inactive ingredients'
+        : '3. Supplement or Drug Facts panel';
   const indicator = retake
     ? 'Retake'
-    : photoStep === 'front' ? 'Step 1 of 2' : photoStep === 'ingredients' ? 'Step 2 of 2' : 'Optional';
+    : photoStep === 'front' ? 'Step 1 of 3' : photoStep === 'ingredients' ? 'Step 2 of 3' : 'Step 3 of 3';
   const captured = retake
     ? null
     : photoStep === 'ingredients'

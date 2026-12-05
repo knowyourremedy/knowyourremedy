@@ -108,7 +108,8 @@ export default function TallyReviewSheet({
       body.set('packCount', packCount);
       body.set('actives', actives);
       body.set('inactiveLines', lines);
-      const front = payload?.front ? dataUrlToFile(payload.front, 'front.jpg') : null;
+      if (payload?.frontPhotoPath) body.set('frontPhotoPath', payload.frontPhotoPath);
+      const front = !payload?.frontPhotoPath && payload?.front ? dataUrlToFile(payload.front, 'front.jpg') : null;
       if (front) body.set('front', front);
       const response = await fetch('/api/review-inbox', {
         method: 'POST',
@@ -133,6 +134,7 @@ export default function TallyReviewSheet({
         verdict: preview.verdict,
         blocked: [...preview.unknown, ...preview.readFailures, ...preview.unsettled],
         front: payload?.front,
+        frontPhotoPath: payload?.frontPhotoPath,
         source: payload?.source,
       });
       const statusRes = await fetch('/api/master/tally', {
