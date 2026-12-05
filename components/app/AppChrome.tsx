@@ -22,6 +22,7 @@ export function KnowYourRemedyWordmark({ size = '1.35rem' }: { size?: string }) 
     fontSize: size,
     letterSpacing: '-0.01em',
     lineHeight: 1.1,
+    whiteSpace: 'nowrap',
   } as const;
   return (
     <span style={word}>
@@ -44,45 +45,47 @@ export function AppHeader() {
       paddingTop: 'env(safe-area-inset-top)',
     }}>
       <div style={{
-        position: 'relative',
-        display: 'flex',
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)',
         alignItems: 'center',
-        justifyContent: 'center',
+        columnGap: 4,
         height: HEADER_CONTENT_ROW_PX,
-        padding: '0 2.6rem',
+        padding: '0 4px',
         boxSizing: 'border-box',
+        minWidth: 0,
       }}>
-        <Link href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none' }}>
-          <KnowYourRemedyWordmark size="1.18rem" />
+        <div aria-hidden="true" style={{ minWidth: 0 }} />
+        <Link href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none', justifySelf: 'center', minWidth: 0, maxWidth: '100%' }}>
+          <KnowYourRemedyWordmark size="clamp(0.84rem, 4.15vw, 1.18rem)" />
         </Link>
-        <FamilyProfileMenu />
-        <button
-          type="button"
-          aria-label="Help"
-          onClick={openQuickGuide}
-          style={{
-            position: 'absolute',
-            right: 10,
-            top: '50%',
-            transform: 'translateY(-50%)',
-            width: 30,
-            height: 30,
-            borderRadius: '50%',
-            border: `1.5px solid ${GREEN}`,
-            color: GREEN,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontWeight: 700,
-            fontSize: '0.95rem',
-            lineHeight: 1,
-            background: CANVAS,
-            cursor: 'pointer',
-            fontFamily: 'inherit',
-          }}
-        >
-          ?
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4, minWidth: 0, overflow: 'hidden' }}>
+          <FamilyProfileMenu />
+          <button
+            type="button"
+            aria-label="Help"
+            onClick={openQuickGuide}
+            style={{
+              width: 44,
+              height: 44,
+              flex: '0 0 44px',
+              borderRadius: '50%',
+              border: `1.5px solid ${GREEN}`,
+              color: GREEN,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontWeight: 700,
+              fontSize: '1.05rem',
+              lineHeight: 1,
+              background: CANVAS,
+              cursor: 'pointer',
+              fontFamily: 'inherit',
+              padding: 0,
+            }}
+          >
+            ?
+          </button>
+        </div>
       </div>
     </header>
   );
