@@ -869,6 +869,16 @@ const catalogSearchButton: CSSProperties = {
   cursor: 'pointer',
 };
 
+function InstantGradeInfoIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }}>
+      <circle cx="12" cy="12" r="8.25" stroke="#1D4ED8" strokeWidth="1.8" />
+      <path d="M12 11v5" stroke="#1D4ED8" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="12" cy="8" r="1" fill="#1D4ED8" />
+    </svg>
+  );
+}
+
 function CatalogSearchIcon() {
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1393,15 +1403,23 @@ export default function PostScanProductScreen({
             defaultOpen={openInactiveGroups.includes('cleared')}
           />
           {photoNote ? (
-            <p style={{
+            <div style={{
               margin: '0.65rem 0 0.1rem',
-              fontSize: '0.75rem',
-              lineHeight: 1.45,
-              fontWeight: 400,
-              color: '#6b756f',
+              padding: '0.55rem 0.7rem',
+              borderRadius: 12,
+              background: '#eff6ff',
+              border: '1px solid #bfdbfe',
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: 8,
+              color: '#1e3a8a',
+              fontSize: '0.78rem',
+              fontWeight: 500,
+              lineHeight: 1.35,
             }}>
-              Instant grade based only on the ingredients visible in your photos. If any were cut off, the grade may differ.
-            </p>
+              <InstantGradeInfoIcon />
+              <span>Instant grade based only on the ingredients visible in your photos. If any were cut off, the grade may differ.</span>
+            </div>
           ) : null}
         </div> : null}
 
