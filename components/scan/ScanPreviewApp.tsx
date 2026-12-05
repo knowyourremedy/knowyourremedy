@@ -135,6 +135,7 @@ export default function ScanPreviewApp({
   const [missCode, setMissCode] = useState<string | null>(null);
   const [photoOpen, setPhotoOpen] = useState(false);
   const [instantOpen, setInstantOpen] = useState(false);
+  const [screenshotOpen, setScreenshotOpen] = useState(false);
   const [knownOutOfScope, setKnownOutOfScope] = useState<{ category: string; productName: string; brandName: string } | null>(null);
   const [scopeOverride, setScopeOverride] = useState(false);
   const missSerial = useRef(0);
@@ -596,7 +597,7 @@ export default function ScanPreviewApp({
           {!cameraOpen ? <AppHeader /> : null}
           <div style={{
             flex: 1,
-            overflow: cameraOpen || productOpen || instantOpen || tab === 'search' ? 'hidden' : 'auto',
+            overflow: cameraOpen || productOpen || instantOpen || screenshotOpen || tab === 'search' ? 'hidden' : 'auto',
             overflowX: 'clip',
             minHeight: 0,
             width: '100%',
@@ -684,6 +685,26 @@ export default function ScanPreviewApp({
                   isMaster={isMasterUser}
                   onClose={() => setPhotoOpen(false)}
                 />
+              ) : screenshotOpen ? (
+                <InstantGradeFlow
+                  upc=""
+                  entry="screenshots"
+                  catalog={catalog.records}
+                  isMaster={isMasterUser}
+                  onClose={() => setScreenshotOpen(false)}
+                  onScanAnother={() => {
+                    setScreenshotOpen(false);
+                    openCamera();
+                  }}
+                  onSearchCatalog={() => {
+                    setScreenshotOpen(false);
+                    setTab('search');
+                  }}
+                  onOpenProduct={(id) => {
+                    selectProduct(id);
+                  }}
+                  onCatalogMatch={openCatalogMatch}
+                />
               ) : instantOpen && missCode ? (
                 <InstantGradeFlow
                   upc={missCode}
@@ -721,6 +742,7 @@ export default function ScanPreviewApp({
                 <ScannerStage
                   mode="rest"
                   onScan={openCamera}
+                  onScreenshots={() => setScreenshotOpen(true)}
                   onClose={() => setCameraOpen(false)}
                   cameraError={cameraError}
                 />
@@ -776,7 +798,7 @@ export default function ScanPreviewApp({
             </div>
           </div>
 
-          {(tab === 'history' || tab === 'cabinet') && !needsProfilePick && !holdForProfiles && !productOpen && !cameraOpen && !photoOpen && !instantOpen && (
+          {(tab === 'history' || tab === 'cabinet') && !needsProfilePick && !holdForProfiles && !productOpen && !cameraOpen && !photoOpen && !instantOpen && !screenshotOpen && (
             <button
               type="button"
               aria-label="Tap to scan"

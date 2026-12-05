@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { mergeTallyPayload, tallyPayloadFromCapture, type TallyPayload } from '@/lib/scan/tallyPayload';
+import { mergeTallyPayload, tallyDedupeKey, tallyPayloadFromCapture, type TallyPayload } from '@/lib/scan/tallyPayload';
 
 /**
  * Private inbox write for one instant grade.
@@ -69,10 +69,9 @@ async function logInstantGrade(
   input: { barcode: string; brand: string; productName: string; verdict: string | null; unknown: string[]; payload: TallyPayload },
 ) {
   const barcode = input.barcode.replace(/\s+/g, '').trim();
-  const digits = barcode.replace(/\D/g, '');
   const productName = input.productName.trim() || 'Unknown product';
   const brand = input.brand.trim();
-  const dedupe = digits.length >= 8 ? `upc:${digits}` : `name:${squash(brand)}|${squash(productName)}`;
+  const dedupe = tallyDedupeKey(barcode, brand, productName) ?? `shot:${crypto.randomUUID()}`;
   const lastVerdict = input.verdict && VERDICTS.has(input.verdict) ? input.verdict : 'ungraded';
   const now = new Date().toISOString();
   const withPayload = await admin.from('instant_grade_tally').select('id, scan_count, latest_payload').eq('dedupe_key', dedupe).maybeSingle();
@@ -169,12 +168,14 @@ export async function POST(request: Request) {
     verdict,
     blocked: linesOf(form.get('blockedTokens')),
     front: String(form.get('frontThumb') ?? ''),
+    source: String(form.get('source') ?? ''),
   });
   const front = form.get('front');
   const ingredients = form.get('ingredients');
   const facts = form.get('facts');
-  if (!upc || !(front instanceof File) || !(ingredients instanceof File)) {
-    return Response.json({ ok: false, error: 'The front and ingredients photos are required.' }, { status: 400 });
+  const frontFile = front instanceof File && front.size > 0 ? front : null;
+  if (!(ingredients instanceof File) || ingredients.size === 0) {
+    return Response.json({ ok: false, error: 'The ingredients photo is required.' }, { status: 400 });
   }
   try {
     await logInstantGrade(admin, { barcode: upc, brand, productName, verdict, unknown, payload });
@@ -184,15 +185,18 @@ export async function POST(request: Request) {
 
   const id = crypto.randomUUID();
   const folder = `${userId}/${id}`;
-  const frontPath = `${folder}/front`;
   const ingredientsPath = `${folder}/ingredients`;
-  const frontUpload = await admin.storage.from('review-inbox').upload(frontPath, Buffer.from(await front.arrayBuffer()), {
-    contentType: front.type || 'image/jpeg',
-    upsert: false,
-  });
-  if (frontUpload.error) {
-    console.error('instant grade front upload failed', frontUpload.error.message);
-    return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
+  let frontPath: string | null = null;
+  if (frontFile) {
+    frontPath = `${folder}/front`;
+    const frontUpload = await admin.storage.from('review-inbox').upload(frontPath, Buffer.from(await frontFile.arrayBuffer()), {
+      contentType: frontFile.type || 'image/jpeg',
+      upsert: false,
+    });
+    if (frontUpload.error) {
+      console.error('instant grade front upload failed', frontUpload.error.message);
+      return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
+    }
   }
   const ingredientsUpload = await admin.storage.from('review-inbox').upload(
     ingredientsPath,

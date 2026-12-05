@@ -307,6 +307,11 @@ export default function ScanCamera({
       }
       clearPolls();
       trackRef.current = null;
+      if (video.srcObject instanceof MediaStream) {
+        video.srcObject.getTracks().forEach((track) => track.stop());
+        video.srcObject = null;
+      }
+      video.pause();
       stopCamera?.();
     };
   }, []);

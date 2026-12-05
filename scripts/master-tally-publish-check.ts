@@ -3,6 +3,7 @@ import { reviewGate, type ReviewGateInput } from '../lib/scan/reviewGate';
 import {
   TALLY_FRONT_CAP,
   mergeTallyPayload,
+  tallyDedupeKey,
   tallyPayloadFromCapture,
   tallyStatusAfterPublish,
   tallyToPublishRequest,
@@ -162,5 +163,15 @@ const conflictGate = publishReady(['Gelatin'], { verifiedConflict: true });
 if (conflictGate.pass) throw new Error('verified barcode conflict was published');
 const missingBrand = publishReady(['Gelatin'], { brand: ' ' });
 if (missingBrand.pass) throw new Error('missing brand was published');
+
+const lidlKey = tallyDedupeKey('', 'Lidl', 'Kids Gummy Vitamins');
+const omegaKey = tallyDedupeKey('', 'OMEGA XL', 'JOINT & MUSCLE SUPPORT');
+const blankKey = tallyDedupeKey('', '', '');
+if (!lidlKey || !omegaKey || lidlKey === omegaKey) throw new Error(`screenshot keys ${lidlKey} ${omegaKey}`);
+if (tallyDedupeKey('', ' lidl ', 'Kids Gummy Vitamins') !== lidlKey) throw new Error('name dedupe was not stable');
+if (blankKey !== null) throw new Error('blank screenshot names collapsed to one key');
+if (tallyDedupeKey('0850042367926', 'Lidl', 'Kids') !== 'upc:0850042367926') throw new Error('barcode key changed');
+const shot = tallyPayloadFromCapture({ brandName: 'Lidl', productName: 'Kids', source: 'screenshot' });
+if (shot.source !== 'screenshot') throw new Error('screenshot source was dropped');
 
 console.log('master tally publish checks ok');

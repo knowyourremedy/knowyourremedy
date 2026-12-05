@@ -1,6 +1,7 @@
 'use client';
 
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
+import { hintOff, setHintOff } from '@/lib/account/guideStore';
 import { outOfScopeReason, SCOPE_REMINDER, SCOPE_SENTENCE } from '@/lib/scan/outOfScope';
 
 const GREEN = '#2d4a3e';
@@ -13,6 +14,20 @@ const SEARCH_HELPER = 'Grade is from your label photos and pending verification.
 const PHOTO_TOAST = 'Photo review coming soon.';
 
 export { PHOTO_TOAST };
+
+function BarcodeMissHint() {
+  const [hidden, setHidden] = useState(() => hintOff('barcode-miss'));
+  if (hidden) return null;
+  return (
+    <div style={hintCard}>
+      <p style={hintText}>This product may still be in our system. Different stores and pack sizes use different barcodes. Try Search by name or Instant Grade.</p>
+      <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+        <button type="button" onClick={() => setHidden(true)} style={hintQuiet}>Got it</button>
+        <button type="button" onClick={() => { setHintOff('barcode-miss'); setHidden(true); }} style={hintQuiet}>Don&apos;t show again</button>
+      </div>
+    </div>
+  );
+}
 
 function Magnifier() {
   return (
@@ -55,6 +70,7 @@ export function ScanMissScreen({
   }
   return (
     <div style={screen}>
+      <BarcodeMissHint />
       <h1 style={missHeadline}>Looks like that barcode isn&apos;t registered in our catalog yet.</h1>
       <p style={accentLine}>Not a problem, though.</p>
       <button type="button" onClick={onInstantGrade} style={instantHero}>
@@ -195,6 +211,36 @@ const searchSecondary: CSSProperties = {
   lineHeight: 1.35,
   fontFamily: 'inherit',
   textAlign: 'center',
+  cursor: 'pointer',
+};
+
+const hintCard: CSSProperties = {
+  margin: '0 0 1rem',
+  padding: '0.85rem 0.9rem',
+  background: '#eff6ff',
+  border: '1px solid #1D4ED8',
+  borderRadius: 14,
+  boxSizing: 'border-box',
+};
+
+const hintText: CSSProperties = {
+  margin: 0,
+  color: '#1e3a8a',
+  fontSize: '0.92rem',
+  lineHeight: 1.45,
+  fontWeight: 650,
+};
+
+const hintQuiet: CSSProperties = {
+  flex: 1,
+  minHeight: 40,
+  borderRadius: 999,
+  border: '1px solid #1D4ED8',
+  background: '#fff',
+  color: '#1e3a8a',
+  fontWeight: 700,
+  fontSize: 14,
+  fontFamily: 'inherit',
   cursor: 'pointer',
 };
 

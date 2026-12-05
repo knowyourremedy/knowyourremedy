@@ -32,6 +32,7 @@ export type TallyPayload = {
   blocked: string[];
   front: string | null;
   capturedAt: string;
+  source: '' | 'camera' | 'screenshot';
 };
 
 export type TallyCaptureInput = {
@@ -48,6 +49,7 @@ export type TallyCaptureInput = {
   blocked?: readonly string[];
   front?: string | null;
   capturedAt?: string;
+  source?: string | null;
 };
 
 function text(value: unknown): string {
@@ -61,6 +63,24 @@ function lines(value: unknown): string[] {
 
 function verdictOf(value: unknown): TallyVerdict | null {
   return value === 'clean' || value === 'caution' || value === 'avoid' ? value : null;
+}
+
+function sourceOf(value: unknown): '' | 'camera' | 'screenshot' {
+  return value === 'camera' || value === 'screenshot' ? value : '';
+}
+
+function squashName(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/** Barcode rows share one tally key. Rows with no barcode share a key only when brand and product name match. */
+export function tallyDedupeKey(barcode: string, brand: string, productName: string): string | null {
+  const digits = barcode.replace(/\D/g, '');
+  if (digits.length >= 8) return `upc:${digits}`;
+  const brandKey = squashName(brand);
+  const nameKey = squashName(productName);
+  if (!brandKey && !nameKey) return null;
+  return `name:${brandKey}|${nameKey}`;
 }
 
 export function capTallyFront(front: string | null | undefined): string | null {
@@ -84,6 +104,7 @@ export function tallyPayloadFromCapture(input: TallyCaptureInput, now = new Date
     blocked: lines(input.blocked),
     front: capTallyFront(input.front),
     capturedAt: text(input.capturedAt) || now,
+    source: sourceOf(input.source),
   };
 }
 
@@ -104,6 +125,7 @@ export function parseTallyPayload(value: unknown): TallyPayload | null {
     blocked: row.blocked,
     front: row.front,
     capturedAt: row.capturedAt,
+    source: row.source,
   }, '');
   if (!payload.capturedAt && tallySubstance(payload) === 0) return null;
   return payload;
@@ -140,6 +162,7 @@ export function mergeTallyPayload(existing: unknown, next: TallyPayload): TallyP
     blocked: next.inactiveIngredients.length > 0 ? next.blocked : prior.blocked,
     front: next.front || prior.front,
     capturedAt: next.capturedAt || prior.capturedAt,
+    source: next.source || prior.source,
   };
 }
 

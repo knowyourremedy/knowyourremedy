@@ -24,6 +24,7 @@ import {
   type ZoomRange,
 } from '@/lib/scan/cameraControls';
 import { compressLabelPhoto, sharpestFrame } from '@/lib/scan/sharpestFrame';
+import { fileToOcrJpeg } from '@/lib/scan/prepareUpload';
 import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence, type ConfirmCandidate } from '@/lib/scan/instantGrade';
 import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
@@ -53,7 +54,7 @@ const FOUND_LINE = 'You can find this in Previously scanned. It will not be adde
 const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in your browser settings and try again.';
 const PHOTO_PROMPT = 'Tap to take the picture.';
 
-type Step = 'front' | 'ingredients' | 'facts' | 'review' | 'result';
+type Step = 'upload' | 'front' | 'ingredients' | 'facts' | 'review' | 'result';
 
 type Photos = {
   front: string;
@@ -97,8 +98,10 @@ async function preparedPhotos(photos: Photos): Promise<Photos> {
 
 async function readLabel(photos: Photos, headers: HeadersInit): Promise<ReadOutcome> {
   const body = new FormData();
-  body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
+  const frontShot = photos.front || photos.ingredients;
+  body.set('front', dataUrlToFile(frontShot, 'front.jpg'));
   body.set('facts', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
+  if (photos.facts) body.set('supplement', dataUrlToFile(photos.facts, 'facts.jpg'));
   let response: Response;
   try {
     response = await fetch('/api/read-label', { method: 'POST', headers, body });
@@ -158,6 +161,7 @@ async function savePrivateInbox(
     facts: string[];
     strength: string;
     frontThumb: string;
+    source: 'camera' | 'screenshot';
   },
 ) {
   const body = new FormData();
@@ -174,7 +178,8 @@ async function savePrivateInbox(
   body.set('factsLines', meta.facts.join('\n'));
   body.set('strength', meta.strength);
   body.set('frontThumb', meta.frontThumb);
-  body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
+  body.set('source', meta.source);
+  if (photos.front) body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
   body.set('ingredients', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
   if (photos.facts) body.set('facts', dataUrlToFile(photos.facts, 'facts.jpg'));
   const response = await fetch('/api/instant-grade', { method: 'POST', headers, body });
@@ -203,6 +208,7 @@ export default function InstantGradeFlow({
   scopeOverride = false,
   onScanAnother,
   onSearchCatalog,
+  entry = 'camera',
 }: {
   upc: string;
   catalog: RatingRecord[];
@@ -213,8 +219,9 @@ export default function InstantGradeFlow({
   scopeOverride?: boolean;
   onScanAnother?: () => void;
   onSearchCatalog?: () => void;
+  entry?: 'camera' | 'screenshots';
 }) {
-  const [step, setStep] = useState<Step>('front');
+  const [step, setStep] = useState<Step>(entry === 'screenshots' ? 'upload' : 'front');
   const [photos, setPhotos] = useState<Photos | null>(null);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [blocked, setBlocked] = useState<string[]>([]);
@@ -253,11 +260,31 @@ export default function InstantGradeFlow({
     let unknownTokens: string[] = [];
     let blockedTokens: string[] = [];
     const headers = await authHeader().catch(() => null);
-    const thumb = await compressFrontThumbnail(next.front).catch(() => next.front);
+    const thumbSource = next.front || next.ingredients;
+    const thumb = await compressFrontThumbnail(thumbSource).catch(() => thumbSource);
     try {
       if (headers) {
         const outcome = await readLabel(photosForRead, headers);
         if (outcome.status !== 'ok') {
+          if (entry === 'screenshots') {
+            try {
+              await savePrivateInbox(photosForRead, upc, null, null, headers, {
+                brand: '',
+                productName: '',
+                unknown: [],
+                blocked: [],
+                form: '',
+                packCount: '',
+                category: '',
+                facts: [],
+                strength: '',
+                frontThumb: thumb,
+                source: 'screenshot',
+              });
+            } catch (err) {
+              console.error('screenshot tally was not written', err instanceof Error ? err.message : 'unknown');
+            }
+          }
           setReadMiss(outcome.status);
           setPhotos(photosForRead);
           setBusy(false);
@@ -391,6 +418,7 @@ export default function InstantGradeFlow({
           facts: readFields?.actives ?? [],
           strength: readFields?.actives?.[0] ?? '',
           frontThumb: thumb,
+          source: entry === 'screenshots' ? 'screenshot' : 'camera',
         });
       } catch (err) {
         console.error('instant grade inbox failed', err instanceof Error ? err.message : 'unknown');
@@ -510,6 +538,12 @@ export default function InstantGradeFlow({
             setRetake(null);
           }}
           onSkip={() => setRetake(null)}
+        />
+      ) : null}
+      {!busy && !retake && step === 'upload' ? (
+        <ScreenshotUpload
+          onClose={onClose}
+          onReady={(shot) => { void submit(shot); }}
         />
       ) : null}
       {!busy && !retake && (step === 'front' || step === 'ingredients' || step === 'facts') ? (
@@ -818,6 +852,71 @@ export function InstantGradeResult({
         ) : null}
       </div>
     </div>
+  );
+}
+
+function ScreenshotUpload({
+  onClose,
+  onReady,
+}: {
+  onClose: () => void;
+  onReady: (photos: Photos) => void;
+}) {
+  const [front, setFront] = useState('');
+  const [facts, setFacts] = useState('');
+  const [ingredients, setIngredients] = useState('');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  async function pick(file: File | undefined, set: (value: string) => void) {
+    if (!file) return;
+    setBusy(true);
+    setNote('');
+    try {
+      set(await fileToOcrJpeg(file));
+    } catch (err) {
+      console.error('screenshot prepare failed', err instanceof Error ? err.message : 'unknown');
+      setNote('That photo could not be prepared. Try a JPEG or PNG.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div style={{ background: CANVAS, minHeight: '100%', padding: '1rem 1rem calc(1rem + env(safe-area-inset-bottom))', boxSizing: 'border-box' }}>
+      <button type="button" onClick={onClose} style={{ border: 'none', background: 'transparent', color: GREEN, fontWeight: 700, fontSize: 16, fontFamily: 'inherit' }}>Back</button>
+      <h1 style={{ margin: '0.6rem 0 0.35rem', fontSize: '1.25rem', color: '#1a2e27' }}>Grade from screenshots</h1>
+      <p style={{ margin: '0 0 0.8rem', color: '#5c665f', fontSize: '0.88rem', lineHeight: 1.4 }}>
+        Zoom in on the ingredients before taking your screenshot for the best read.
+      </p>
+      <UploadSlot label="Front" value={front} onFile={(file) => { void pick(file, setFront); }} />
+      <UploadSlot label="Facts panel" value={facts} onFile={(file) => { void pick(file, setFacts); }} />
+      <UploadSlot label="Other / Inactive ingredients" value={ingredients} onFile={(file) => { void pick(file, setIngredients); }} />
+      {note ? <p style={{ color: '#8a3b32', fontSize: '0.85rem' }}>{note}</p> : null}
+      <button
+        type="button"
+        disabled={busy || !ingredients}
+        onClick={() => onReady({ front, ingredients, facts: facts || null })}
+        style={{ width: '100%', marginTop: 16, background: GREEN, color: '#fff', border: 'none', borderRadius: 999, padding: '0.85rem', fontWeight: 700, fontSize: 16, fontFamily: 'inherit', opacity: ingredients ? 1 : 0.45 }}
+      >
+        {busy ? 'Preparing…' : 'Grade these screenshots'}
+      </button>
+    </div>
+  );
+}
+
+function UploadSlot({ label, value, onFile }: { label: string; value: string; onFile: (file: File | undefined) => void }) {
+  return (
+    <label style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 12, fontSize: '0.82rem', fontWeight: 700, color: GREEN }}>
+      {label}
+      {value ? <img src={value} alt="" style={{ width: '100%', maxHeight: 140, objectFit: 'contain', background: '#fff', borderRadius: 10 }} /> : null}
+      <input
+        type="file"
+        accept="image/*,.heic,.heif"
+        onChange={(event) => onFile(event.target.files?.[0])}
+        style={{ fontSize: 16, fontWeight: 500 }}
+      />
+    </label>
   );
 }
 

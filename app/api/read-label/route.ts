@@ -122,14 +122,24 @@ export async function POST(request: Request) {
   }
   const front = form.get('front');
   const facts = form.get('facts');
-  if (!(front instanceof File) || !(facts instanceof File)) {
+  const supplement = form.get('supplement');
+  const frontFile = front instanceof File && front.size > 0 ? front : null;
+  const factsFile = facts instanceof File && facts.size > 0 ? facts : null;
+  const supplementFile = supplement instanceof File && supplement.size > 0 ? supplement : null;
+  const primary = factsFile ?? frontFile;
+  if (!primary) {
     return Response.json({ ok: true, read: null });
   }
-  if (front.size > 2_000_000 || facts.size > 2_000_000) {
+  const files = [frontFile, factsFile, supplementFile].filter((file): file is File => file != null);
+  if (files.some((file) => file.size > 2_000_000)) {
     return Response.json({ ok: false, error: 'upload' }, { status: 413 });
   }
 
-  const messages = labelReaderMessages(await dataUrl(front), await dataUrl(facts));
+  const messages = labelReaderMessages(
+    frontFile ? await dataUrl(frontFile) : '',
+    await dataUrl(primary),
+    supplementFile ? await dataUrl(supplementFile) : '',
+  );
   const xai = process.env.XAI_API_KEY;
   let read: LabelRead | null = null;
   if (xai) {

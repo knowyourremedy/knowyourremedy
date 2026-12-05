@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { resolveAuthMode, type AuthMode } from '@/lib/account/authMode'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
+import { queueGuide } from '@/lib/account/guideStore'
 import { supabase } from '@/lib/supabase'
 
 type Mode = AuthMode
@@ -119,6 +120,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
       if (signUpError) throw signUpError
 
       if (data.user) {
+        queueGuide(`user:${data.user.id}`)
         const now = new Date().toISOString()
 
         // Build the update payload and log it so we can see what's being sent

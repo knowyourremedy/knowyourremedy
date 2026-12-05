@@ -1,16 +1,17 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { supabase } from '@/lib/supabase';
+import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
 import { gradeInactiveLines, inactiveGradeBlocksPublish } from '@/lib/scan/instantGrade';
 import { upcCheckDigitOk } from '@/lib/scan/reviewGate';
 import {
   TALLY_CATEGORIES,
   parseTallyPayload,
+  tallyPayloadFromCapture,
   tallyStatusAfterPublish,
   tallyToPublishRequest,
-  type TallyPayload,
 } from '@/lib/scan/tallyPayload';
 import { VERDICT_LABELS } from '@/lib/clean-picks/verdictLabels';
 
@@ -55,7 +56,7 @@ export default function TallyReviewSheet({
 }) {
   const payload = parseTallyPayload(row.latest_payload);
   const seed = tallyToPublishRequest(payload, row);
-  const [mounted, setMounted] = useState(false);
+  const onCloseRef = useRef(onClose);
   const [brand, setBrand] = useState(seed.brand);
   const [productName, setProductName] = useState(seed.productName);
   const [barcode, setBarcode] = useState(seed.upc);
@@ -120,10 +121,24 @@ export default function TallyReviewSheet({
         setNote(result.error || `This stayed out of the catalog.${reasons}`);
         return;
       }
+      const savedPayload = tallyPayloadFromCapture({
+        brandName: brand,
+        productName,
+        barcode,
+        dosageForm: formName,
+        packCount,
+        facts: actives.split(/\r?\n/),
+        inactiveIngredients: lines.split(/\r?\n/),
+        suggestedCategory: category,
+        verdict: preview.verdict,
+        blocked: [...preview.unknown, ...preview.readFailures, ...preview.unsettled],
+        front: payload?.front,
+        source: payload?.source,
+      });
       const statusRes = await fetch('/api/master/tally', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: row.id, status: 'added' }),
+        body: JSON.stringify({ id: row.id, status: 'added', latest_payload: savedPayload }),
       });
       if (!statusRes.ok) {
         setNote('The catalog row was written, but the tally did not move to Added.');
@@ -145,8 +160,45 @@ export default function TallyReviewSheet({
     ? [category, ...TALLY_CATEGORIES]
     : [...TALLY_CATEGORIES];
 
-  useEffect(() => { setMounted(true); }, []);
-  if (!mounted) return null;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    window.history.pushState({ ...(window.history.state && typeof window.history.state === 'object' ? window.history.state : {}), kyrTallyReview: true }, '');
+    let fromPop = false;
+    const onPop = () => {
+      fromPop = true;
+      onCloseRef.current();
+    };
+    window.addEventListener('popstate', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      const state = window.history.state as { kyrTallyReview?: boolean } | null;
+      if (!fromPop && state?.kyrTallyReview) window.history.back();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (seed.brand && seed.productName && seed.inactiveLines) return;
+    const code = row.barcode?.replace(/\D/g, '') ?? '';
+    if (code.length < 8) return;
+    let cancelled = false;
+    fetchRatingByBarcode(code).then((result) => {
+      if (cancelled || !result.ok || !result.record) return;
+      const record = result.record;
+      setBrand((current) => current || record.brand);
+      setProductName((current) => current || record.productName);
+      setBarcode((current) => current || (record.barcode ?? ''));
+      setFormName((current) => current || record.form || '');
+      setCategory((current) => current || record.category);
+      setActives((current) => current || record.activeIngredients.map((item) => [item.name, item.strength].filter(Boolean).join(' ')).join('\n'));
+      setLines((current) => current || record.inactiveIngredients.map((item) => item.name).join('\n'));
+    });
+    return () => { cancelled = true; };
+  }, [row.id, row.barcode, seed.brand, seed.productName, seed.inactiveLines]);
+
+  if (typeof document === 'undefined') return null;
 
   return createPortal(
     <div
