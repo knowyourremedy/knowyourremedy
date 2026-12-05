@@ -10,14 +10,14 @@ export default function ScannerStage({
   mode,
   onScan,
   onClose,
-  onScreenshots,
+  onSearch,
   camera,
   cameraError,
 }: {
   mode: 'rest' | 'camera';
   onScan: () => void;
   onClose: () => void;
-  onScreenshots?: () => void;
+  onSearch?: () => void;
   camera?: ReactNode;
   cameraError: string | null;
 }) {
@@ -172,17 +172,17 @@ export default function ScannerStage({
               <BarcodeIcon />
               <span style={{ flexShrink: 0 }}>Tap to Scan</span>
             </button>
-            <button
-              type="button"
-              onClick={onScreenshots}
-              style={wideButton(ROYAL)}
-            >
-              <LaptopIcon />
-              Shopping online? Grade from screenshots
+            <button type="button" onClick={onSearch} style={searchCard}>
+              <span style={searchCardTop}>
+                <LaptopIcon />
+                <span style={searchCardTitle}>Shopping online? Search our catalog</span>
+                <SearchCue />
+              </span>
+              <span style={searchCardBottom}>
+                <span style={searchIconSlot}><PhotoIcon color={ROYAL} size={20} /></span>
+                <span style={searchCardSub}>Not there? Grade it from screenshots</span>
+              </span>
             </button>
-            <p style={{ margin: 0, textAlign: 'center', color: '#8a918c', fontSize: '0.78rem', lineHeight: 1.4 }}>
-              Upload the front, facts panel, and ingredients
-            </p>
           </div>
         )}
         {cameraError && mode !== 'camera' ? (
@@ -203,7 +203,7 @@ export default function ScannerStage({
   );
 }
 
-function wideButton(background: string): CSSProperties {
+export function wideButton(background: string): CSSProperties {
   return {
     width: '100%',
     minHeight: 52,
@@ -248,6 +248,82 @@ function BarcodeIcon() {
     </svg>
   );
 }
+
+export function PhotoIcon({ color = '#fff', size = 18 }: { color?: string; size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3.2" y="5" width="17.6" height="14" rx="2.2" stroke={color} strokeWidth="1.8" />
+      <circle cx="8.2" cy="9.4" r="1.45" fill={color} />
+      <path d="M4.2 16.4l4.1-3.3 2.5 2.1 3.1-3.3 5.9 4.5" stroke={color} strokeWidth="1.8" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function SearchCue() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ opacity: 0.85, flexShrink: 0 }}>
+      <circle cx="11" cy="11" r="6.2" stroke="#fff" strokeWidth="1.6" />
+      <path d="M15.8 15.8L20 20" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+const searchCard: CSSProperties = {
+  width: '100%',
+  padding: 0,
+  border: `1.5px solid ${ROYAL}`,
+  borderRadius: 16,
+  overflow: 'hidden',
+  background: '#fff',
+  cursor: 'pointer',
+  fontFamily: 'inherit',
+  textAlign: 'left',
+};
+
+const searchCardTop: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 10,
+  minHeight: 44,
+  padding: '0.65rem 1rem',
+  background: ROYAL,
+  color: '#fff',
+};
+
+const searchCardTitle: CSSProperties = {
+  flex: 1,
+  minWidth: 0,
+  fontSize: '1rem',
+  fontWeight: 750,
+  lineHeight: 1.25,
+  letterSpacing: '-0.02em',
+  whiteSpace: 'nowrap',
+};
+
+const searchCardBottom: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 10,
+  minHeight: 44,
+  padding: '0.65rem 1rem',
+  background: '#fff',
+  color: ROYAL,
+};
+
+const searchIconSlot: CSSProperties = {
+  width: 22,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  flexShrink: 0,
+};
+
+const searchCardSub: CSSProperties = {
+  fontSize: '0.92rem',
+  fontWeight: 700,
+  lineHeight: 1.25,
+  color: ROYAL,
+};
 
 function LaptopIcon() {
   return (

@@ -23413,6 +23413,7 @@ export function fallbackProductAlternatives(
   catalog: RatingRecord[],
   already: ReadonlySet<string>,
   needed: number,
+  cleanOnly = false,
 ): MatchedCleanAlternative[] {
   if (needed <= 0) return [];
   if (scanned.verdict !== 'avoid' && scanned.verdict !== 'caution') return [];
@@ -23426,7 +23427,7 @@ export function fallbackProductAlternatives(
     if (isParkedBrowseRecord(row)) continue;
     if (!ageMatches(scanned, row)) continue;
     if (row.verdict === 'clean') clean.push(row);
-    else if (row.verdict === 'caution') usable.push(row);
+    else if (!cleanOnly && row.verdict === 'caution') usable.push(row);
   }
   const widerFirst = (rows: RatingRecord[]) => rows
     .map((row, index) => ({ row, index }))

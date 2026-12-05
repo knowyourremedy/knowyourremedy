@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { PhotoIcon, wideButton } from '@/components/scan/ScannerStage';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import {
@@ -71,6 +72,7 @@ type Props = {
   missCode?: string | null;
   isMaster?: boolean;
   onAddPhotos?: () => void;
+  onGradeFromScreenshots?: () => void;
   cabinetIds?: readonly string[];
   onToggleCabinet?: (id: string) => void;
 };
@@ -156,6 +158,7 @@ export default function SearchScreen({
   missCode = null,
   isMaster = false,
   onAddPhotos,
+  onGradeFromScreenshots,
   cabinetIds = [],
   onToggleCabinet,
 }: Props) {
@@ -168,6 +171,7 @@ export default function SearchScreen({
   const [openBrands, setOpenBrands] = useState<ReadonlySet<string>>(() => new Set());
   const [shownBrands, setShownBrands] = useState<ReadonlySet<string>>(() => new Set());
   const [brandsExpanded, setBrandsExpanded] = useState(false);
+  const [keyboardInset, setKeyboardInset] = useState(0);
   const normalized = query.trim().toLowerCase();
   const barcodeQuery = /^\d{8,14}$/.test(query.trim()) ? query.trim() : '';
 
@@ -192,6 +196,22 @@ export default function SearchScreen({
       cancelled = true;
     };
   }, [barcodeQuery]);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const update = () => {
+      const covered = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+      setKeyboardInset(covered > 80 ? Math.round(covered) : 0);
+    };
+    viewport.addEventListener('resize', update);
+    viewport.addEventListener('scroll', update);
+    update();
+    return () => {
+      viewport.removeEventListener('resize', update);
+      viewport.removeEventListener('scroll', update);
+    };
+  }, []);
 
   const drafts = useMemo(() => {
     if (!barcodeHit || records.some((record) => record.id === barcodeHit.id)) return records;
@@ -516,7 +536,7 @@ export default function SearchScreen({
       maxWidth: '100%',
       minWidth: 0,
       boxSizing: 'border-box',
-      padding: '1.1rem 1.05rem 1.25rem',
+      padding: `1.1rem 1.05rem calc(1.25rem + ${keyboardInset}px)`,
       fontFamily: 'var(--font-inter), sans-serif',
       display: 'flex',
       flexDirection: 'column',
@@ -559,6 +579,16 @@ export default function SearchScreen({
       }}
     />
       {missCode ? <SavedScanChip /> : null}
+      {showTiles && onGradeFromScreenshots ? (
+        <button
+          type="button"
+          onClick={onGradeFromScreenshots}
+          style={{ ...wideButton('#1D4ED8'), flexShrink: 0, marginTop: '0.45rem', padding: '0.7rem 1rem' }}
+        >
+          <PhotoIcon />
+          Not in our catalog? Grade from screenshots
+        </button>
+      ) : null}
 
       {status !== 'ready' ? (
         <div style={{ marginTop: '1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
@@ -573,8 +603,8 @@ export default function SearchScreen({
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
             gridAutoRows: '1fr',
-            gap: 10,
-            marginTop: '0.75rem',
+            gap: 6,
+            marginTop: '0.4rem',
           }}
         >
           {categories.map((name, index) => (
@@ -596,7 +626,7 @@ export default function SearchScreen({
                 cursor: 'pointer',
                 fontFamily: 'inherit',
                 lineHeight: 1.25,
-                minHeight: 88,
+                minHeight: 80,
                 touchAction: 'manipulation',
               }}
             >
@@ -1066,7 +1096,19 @@ export default function SearchScreen({
             <SearchEmptyMiss isMaster={isMaster} onAddPhotos={onAddPhotos} />
           ) : null}
 
-          {emptyMessage && (
+          {emptyMessage === 'No matches.' && onGradeFromScreenshots ? (
+            <div style={{ margin: '1.15rem 0 0' }}>
+              <p style={{ margin: '0 0 0.85rem', fontSize: '1.05rem', fontWeight: 700, color: '#1a2e27', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
+                Not in our catalog yet.
+              </p>
+              <button type="button" onClick={onGradeFromScreenshots} style={wideButton('#1D4ED8')}>
+                Grade from screenshots
+              </button>
+              <p style={{ margin: '0.55rem 0 0', fontSize: '0.78rem', fontWeight: 500, color: '#6b756f', lineHeight: 1.4 }}>
+                Add 3 screenshots and get an instant grade.
+              </p>
+            </div>
+          ) : emptyMessage ? (
             <p style={{
               fontSize: '0.86rem',
               color: '#6b756f',
@@ -1075,7 +1117,16 @@ export default function SearchScreen({
             }}>
               {emptyMessage}
             </p>
-          )}
+          ) : null}
+
+          {(normalized.length > 0 || categoryOn) && (listGroups.length > 0 || listProducts.length > 0) && onGradeFromScreenshots ? (
+            <div style={{ flexShrink: 0, padding: '10px 0 0', marginTop: 10, background: CANVAS }}>
+              <button type="button" onClick={onGradeFromScreenshots} style={wideButton('#1D4ED8')}>
+                <PhotoIcon />
+                Can&apos;t find it? Grade from screenshots
+              </button>
+            </div>
+          ) : null}
         </>
       )}
     </div>

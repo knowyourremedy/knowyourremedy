@@ -645,7 +645,7 @@ export default function InstantGradeFlow({
           saved={saved}
           onToggleSaved={savedId ? () => toggleSavedScanId(savedId).saved : undefined}
           photoNote={instantGradePhotoNote(gradedScan)}
-          omitAlternatives
+          onSearchCatalog={onSearchCatalog}
           onScanAnother={onClose}
           masterCapture={masterCapture}
         />

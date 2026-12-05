@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import {
   VERDICT_COLORS,
   VERDICT_LABELS,
@@ -51,6 +51,7 @@ type Props = {
   onScanAnother?: () => void;
   photoNote?: string;
   omitAlternatives?: boolean;
+  onSearchCatalog?: () => void;
   masterCapture?: InstantGradeMasterCapture;
 };
 
@@ -848,18 +849,61 @@ function InactiveIngredientsLabel() {
   );
 }
 
+const catalogSearchButton: CSSProperties = {
+  width: '100%',
+  minHeight: 52,
+  marginTop: '1.25rem',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 10,
+  background: '#1D4ED8',
+  color: '#fff',
+  border: 'none',
+  borderRadius: 16,
+  padding: '0.85rem 1rem',
+  fontFamily: 'inherit',
+  fontWeight: 750,
+  fontSize: '1rem',
+  lineHeight: 1.25,
+  cursor: 'pointer',
+};
+
+function InstantGradeInfoIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }}>
+      <circle cx="12" cy="12" r="8.25" stroke="#1D4ED8" strokeWidth="1.8" />
+      <path d="M12 11v5" stroke="#1D4ED8" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="12" cy="8" r="1" fill="#1D4ED8" />
+    </svg>
+  );
+}
+
+function CatalogSearchIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.2" stroke="#fff" strokeWidth="1.6" />
+      <path d="M15.8 15.8L20 20" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function AlternativesBlock({
   record,
   catalog,
   findRecord,
   onOpenProduct,
   onRemember,
+  instantGrade = false,
+  onSearchCatalog,
 }: {
   record: RatingRecord;
   catalog: RatingRecord[];
   findRecord: (id: string) => RatingRecord | undefined;
   onOpenProduct?: (id: string) => void;
   onRemember?: (record: RatingRecord) => void;
+  instantGrade?: boolean;
+  onSearchCatalog?: () => void;
 }) {
   const [showAll, setShowAll] = useState(false);
   const [resolved, setResolved] = useState<ReadonlyMap<string, RatingRecord | null>>(() => new Map());
@@ -916,12 +960,20 @@ function AlternativesBlock({
     const already = new Set(stored.shown.map((item) => item.record.id));
     return orderShownAlternatives([
       ...stored.shown,
-      ...fallbackProductAlternatives(record, catalog, already, needed),
+      ...fallbackProductAlternatives(record, catalog, already, needed, instantGrade),
     ]).slice(0, 5);
   }, [catalog, record, stored]);
   const waiting = stored.pendingIds.length > 0 && matches.length === 0;
   if (waiting) return null;
   if (record.verdict === 'clean' && matches.length === 0) return null;
+  if (instantGrade && matches.length === 0 && onSearchCatalog) {
+    return (
+      <button type="button" onClick={onSearchCatalog} style={catalogSearchButton}>
+        <CatalogSearchIcon />
+        Looking for a cleaner option? Search our catalog
+      </button>
+    );
+  }
   const count = matches.length;
   const header = count === 1 ? '1 clean alternative' : `${count} clean alternatives`;
 
@@ -937,7 +989,12 @@ function AlternativesBlock({
           }}>
             {header}
           </div>
-          <div style={{ width: 28, height: 2, background: '#27ae60', marginBottom: '0.65rem' }} />
+          <div style={{ width: 28, height: 2, background: '#27ae60', marginBottom: instantGrade && record.category ? '0.35rem' : '0.65rem' }} />
+          {instantGrade && record.category ? (
+            <div style={{ fontSize: '0.74rem', fontWeight: 400, color: '#6b756f', lineHeight: 1.35 }}>
+              {`Clean options in ${record.category}`}
+            </div>
+          ) : null}
         </div>
         {count > 0 && (
           <button
@@ -951,7 +1008,10 @@ function AlternativesBlock({
               fontSize: '0.82rem',
               cursor: 'pointer',
               fontFamily: 'inherit',
-              padding: '0.15rem 0 0',
+              minHeight: 44,
+              display: 'flex',
+              alignItems: 'center',
+              padding: '0 4px',
             }}
           >
             {showAll ? 'Hide' : 'See all →'}
@@ -1004,6 +1064,7 @@ export default function PostScanProductScreen({
   onScanAnother,
   photoNote,
   omitAlternatives = false,
+  onSearchCatalog,
   masterCapture,
 }: Props) {
   const [savedLocal, setSavedLocal] = useState(false);
@@ -1313,7 +1374,7 @@ export default function PostScanProductScreen({
             border: `1px solid ${CARD_BORDER}`,
             borderRadius: 16,
             boxShadow: CARD_SHADOW,
-            padding: '0.35rem 0.85rem 0.5rem',
+            padding: photoNote ? '0.35rem 0.85rem 0.75rem' : '0.35rem 0.85rem 0.5rem',
           }}
         >
           <InactiveIngredientsLabel />
@@ -1341,6 +1402,25 @@ export default function PostScanProductScreen({
             ingredients={clearedInactives}
             defaultOpen={openInactiveGroups.includes('cleared')}
           />
+          {photoNote ? (
+            <div style={{
+              margin: '0.65rem 0 0.1rem',
+              padding: '0.55rem 0.7rem',
+              borderRadius: 12,
+              background: '#eff6ff',
+              border: '1px solid #bfdbfe',
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: 8,
+              color: '#1e3a8a',
+              fontSize: '0.78rem',
+              fontWeight: 500,
+              lineHeight: 1.35,
+            }}>
+              <InstantGradeInfoIcon />
+              <span>Instant grade based only on the ingredients visible in your photos. If any were cut off, the grade may differ.</span>
+            </div>
+          ) : null}
         </div> : null}
 
         {!omitAlternatives && (record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
@@ -1350,6 +1430,8 @@ export default function PostScanProductScreen({
             findRecord={findRecord}
             onOpenProduct={onOpenProduct}
             onRemember={onRemember}
+            instantGrade={Boolean(photoNote)}
+            onSearchCatalog={onSearchCatalog}
           />
         )}
 
