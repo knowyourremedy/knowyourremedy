@@ -231,22 +231,35 @@ export function inactiveGradeBlocksPublish(grade: Pick<InstantGradeResult, 'grad
   return !grade.graded || grade.unknown.length > 0 || grade.unsettled.length > 0 || grade.readFailures.length > 0;
 }
 
-/**
- * Split a glaze or coating phrase only when every piece is already a locked ingredient.
- * An unknown piece stays inside the original line so the grade stays blocked.
- */
-export function splitLockedCompound(line: string): string[] | null {
-  const match = line.trim().match(/^(.+?)\s*\(\s*(?:with|contains)\s+([^)]+)\)\s*$/i);
-  if (!match) return null;
-  const base = match[1].trim().replace(/[,:;]+$/g, '').trim();
-  const inner = match[2]
-    .split(/\s*,\s*|\s+\band\b\s+/i)
+function lockedPieces(baseRaw: string, innerParts: string[]): string[] | null {
+  const base = baseRaw.trim().replace(/[,:;]+$/g, '').trim();
+  const inner = innerParts
     .map((part) => part.replace(/^(?:and|with)\s+/i, '').trim())
     .filter(Boolean);
   if (!base || inner.length === 0) return null;
   const pieces = [base, ...inner];
   if (pieces.some((piece) => classify(piece, false).kind !== 'locked')) return null;
   return pieces;
+}
+
+/**
+ * Split a parenthetical only when every piece is already a locked ingredient.
+ * A line that is itself one lock, such as Beta-Carotene (color), stays whole.
+ * An unknown piece stays inside the original line so the grade stays blocked.
+ */
+export function splitLockedCompound(line: string): string[] | null {
+  const trimmed = line.trim();
+  const whole = normalizeIngredient(trimmed);
+  if (whole && INSTANT_LOCKS[whole]) return null;
+
+  const coated = trimmed.match(/^(.+?)\s*\(\s*(?:with|contains)\s+([^)]+)\)\s*$/i);
+  if (coated) {
+    return lockedPieces(coated[1], coated[2].split(/\s*,\s*|\s+\band\b\s+/i));
+  }
+
+  const grouped = trimmed.match(/^(.+?)\s*\(([^)]*)\)\s*$/);
+  if (!grouped) return null;
+  return lockedPieces(grouped[1], splitCommasOutsideParens(grouped[2]));
 }
 
 function prepare(lines: string[]): string[] {
