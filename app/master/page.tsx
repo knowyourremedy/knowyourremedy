@@ -71,9 +71,9 @@ export default function MasterInvitesPage() {
   const [error, setError] = useState('');
   const [copied, setCopied] = useState('');
   const [tab, setTab] = useState<Tab>('invites');
-  const [tallyFilter, setTallyFilter] = useState('');
-  const [tokenFilter, setTokenFilter] = useState('');
-  const [feedbackFilter, setFeedbackFilter] = useState('');
+  const [tallyFilter, setTallyFilter] = useState('new');
+  const [tokenFilter, setTokenFilter] = useState('open');
+  const [feedbackFilter, setFeedbackFilter] = useState('new');
   const [tally, setTally] = useState<TallyRow[]>([]);
   const [reviewRow, setReviewRow] = useState<TallyRow | null>(null);
   const [tokens, setTokens] = useState<TokenRow[]>([]);
@@ -103,6 +103,14 @@ export default function MasterInvitesPage() {
       return;
     }
     setInvites(body.invites ?? []);
+    const [tallyRows, tokenRows, feedbackRows] = await Promise.all([
+      loadQueue('/api/master/tally', 'new'),
+      loadQueue('/api/master/tokens', 'open'),
+      loadQueue('/api/master/feedback', 'new'),
+    ]);
+    if (tallyRows) setTally(tallyRows as TallyRow[]);
+    if (tokenRows) setTokens(tokenRows as TokenRow[]);
+    if (feedbackRows) setFeedback(feedbackRows as FeedbackRow[]);
     if (countsRes.ok) {
       const open = await countsRes.json() as { tally?: number; tokens?: number; feedback?: number };
       setCounts({ tally: open.tally ?? 0, tokens: open.tokens ?? 0, feedback: open.feedback ?? 0 });

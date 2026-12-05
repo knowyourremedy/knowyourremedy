@@ -1,20 +1,23 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 
 const CANVAS = '#f1ece2';
 const GREEN = '#2d4a3e';
+const ROYAL = '#1D4ED8';
 
 export default function ScannerStage({
   mode,
   onScan,
   onClose,
+  onScreenshots,
   camera,
   cameraError,
 }: {
   mode: 'rest' | 'camera';
   onScan: () => void;
   onClose: () => void;
+  onScreenshots?: () => void;
   camera?: ReactNode;
   cameraError: string | null;
 }) {
@@ -45,8 +48,8 @@ export default function ScannerStage({
           data-scanner-frame
           style={{
             width: mode === 'camera'
-              ? 'min(100cqw, calc((100cqh - 5.6rem) * 534 / 541))'
-              : 'min(100cqw, calc((100cqh - 2.6rem) * 534 / 541))',
+              ? 'min(100cqw, calc((100cqh - 1.2rem) * 534 / 541))'
+              : 'min(100cqw, calc((100cqh - 13.5rem) * 534 / 541))',
             aspectRatio: '534 / 541',
             position: 'relative',
             flexShrink: 0,
@@ -55,6 +58,52 @@ export default function ScannerStage({
           {mode === 'camera' ? (
             <>
               {camera}
+              <div style={{
+                position: 'absolute',
+                top: 12,
+                left: 12,
+                right: 12,
+                zIndex: 3,
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: 8,
+                pointerEvents: 'none',
+              }}>
+                <p style={{
+                  margin: 0,
+                  flex: 1,
+                  background: 'rgba(17, 17, 17, 0.72)',
+                  color: '#fff',
+                  borderRadius: 999,
+                  padding: '0.45rem 0.8rem',
+                  fontSize: '0.82rem',
+                  fontWeight: 650,
+                  lineHeight: 1.35,
+                  textAlign: 'center',
+                }}>
+                  Hold the barcode inside the box. It scans automatically.
+                </p>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close camera"
+                  style={{
+                    pointerEvents: 'auto',
+                    width: 36,
+                    height: 36,
+                    flexShrink: 0,
+                    borderRadius: '50%',
+                    border: 'none',
+                    background: 'rgba(17, 17, 17, 0.72)',
+                    color: '#fff',
+                    fontSize: '1.15rem',
+                    lineHeight: 1,
+                    cursor: 'pointer',
+                  }}
+                >
+                  ×
+                </button>
+              </div>
               <img
                 src="/kyr-home-corners.png"
                 alt=""
@@ -100,65 +149,28 @@ export default function ScannerStage({
         textAlign: 'center',
         width: '100%',
       }}>
-        {mode === 'camera' ? (
-          <>
-            <p style={{
-              margin: '0 0 1.15rem',
-              color: GREEN,
-              fontWeight: 700,
-              fontSize: '1.25rem',
-              lineHeight: 1.25,
-              textAlign: 'center',
-              pointerEvents: 'none',
-            }}>
-              Hover over the barcode.
-            </p>
+        {mode === 'camera' ? null : (
+          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 18 }}>
             <button
               type="button"
-              onClick={onClose}
-              style={{
-                background: '#fff',
-                border: `1px solid ${GREEN}`,
-                borderRadius: 999,
-                color: GREEN,
-                fontWeight: 700,
-                fontSize: '1.05rem',
-                fontFamily: 'inherit',
-                cursor: 'pointer',
-                minHeight: 40,
-                padding: '0.4rem 1.15rem',
-              }}
+              onClick={onScan}
+              style={wideButton(GREEN)}
             >
-              Close
+              <BarcodeIcon />
+              Tap to Scan
             </button>
-          </>
-        ) : (
-          <button
-            type="button"
-            onClick={onScan}
-            aria-label="Tap to Scan"
-            style={{
-              width: 102,
-              height: 102,
-              flexShrink: 0,
-              background: GREEN,
-              color: '#fff',
-              border: 'none',
-              borderRadius: '50%',
-              padding: '0 0.5rem',
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontFamily: 'inherit',
-              fontWeight: 700,
-              fontSize: '0.92rem',
-              lineHeight: 1.15,
-              textAlign: 'center',
-            }}
-          >
-            Tap to Scan
-          </button>
+            <button
+              type="button"
+              onClick={onScreenshots}
+              style={wideButton(ROYAL)}
+            >
+              <LaptopIcon />
+              Shopping online? Grade from screenshots
+            </button>
+            <p style={{ margin: 0, textAlign: 'center', color: '#8a918c', fontSize: '0.78rem', lineHeight: 1.4 }}>
+              Upload the front, facts panel, and ingredients
+            </p>
+          </div>
         )}
         {cameraError && mode !== 'camera' ? (
           <p style={{
@@ -175,5 +187,43 @@ export default function ScannerStage({
       </div>
       </div>
     </div>
+  );
+}
+
+function wideButton(background: string): CSSProperties {
+  return {
+    width: '100%',
+    minHeight: 52,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    background,
+    color: '#fff',
+    border: 'none',
+    borderRadius: 16,
+    padding: '0.85rem 1rem',
+    fontFamily: 'inherit',
+    fontWeight: 750,
+    fontSize: '1rem',
+    lineHeight: 1.25,
+    cursor: 'pointer',
+  };
+}
+
+function BarcodeIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 6v12M7 6v12M10 6v12M13 6v8M16 6v12M19 6v12" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function LaptopIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="4" y="5" width="16" height="11" rx="1.5" stroke="#fff" strokeWidth="1.7" />
+      <path d="M2.5 18.5h19" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" />
+    </svg>
   );
 }

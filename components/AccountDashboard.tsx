@@ -6,6 +6,8 @@ import InstallAppBanner from '@/components/account/InstallAppBanner'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
 import { clearFamilySession, noteFamilyProfileDeleted, refreshFamily, renameFamilyProfile, saveSelfProfileName } from '@/lib/account/familyStore'
+import { clearTips, queueGuide } from '@/lib/account/guideStore'
+import { openQuickGuide } from '@/components/app/QuickGuide'
 import { normalizeProfileName } from '@/lib/account/profileName'
 import { deleteProfileCabinet } from '@/lib/account/syncCabinetHistory'
 import { clearLocalAccountData } from '@/lib/scan-preview/previewClient'
@@ -352,6 +354,16 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
           <h2 className="text-xl font-serif text-[#1a1a1a] mb-4">
             Account Settings
           </h2>
+          <button
+            type="button"
+            onClick={() => {
+              clearTips(userId)
+              openQuickGuide()
+            }}
+            className="mb-4 px-4 py-2.5 bg-[#eff6ff] border border-[#1D4ED8] text-[#1e3a8a] text-sm font-semibold rounded-md"
+          >
+            Show tips again
+          </button>
           <div className="bg-white border border-[#e5e3dc] rounded-lg divide-y divide-[#e5e3dc]">
 
             <div className="px-4 py-3 flex items-center justify-between">
@@ -519,7 +531,8 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
           <AddProfileModal
             userId={userId}
             onClose={() => setShowAddProfile(false)}
-            onSaved={() => {
+            onSaved={(profileId) => {
+              if (profileId) queueGuide(`profile:${profileId}`)
               setShowAddProfile(false)
               supabase
                 .from('family_profiles')
@@ -720,7 +733,7 @@ function AddProfileModal({
 }: {
   userId: string
   onClose: () => void
-  onSaved: () => void
+  onSaved: (profileId: string | null) => void
 }) {
   const [name, setName] = useState('')
   const [dob, setDob] = useState('')
@@ -735,7 +748,7 @@ function AddProfileModal({
     setError(null)
     setSaving(true)
 
-    const { error: insertError } = await supabase
+    const { data: inserted, error: insertError } = await supabase
       .from('family_profiles')
       .insert({
         user_id: userId,
@@ -745,13 +758,15 @@ function AddProfileModal({
         relationship: relationship || null,
         is_pregnant: isPregnant,
       })
+      .select('id')
+      .single()
 
     setSaving(false)
 
     if (insertError) {
       setError(insertError.message)
     } else {
-      onSaved()
+      onSaved(typeof inserted?.id === 'string' ? inserted.id : null)
     }
   }
 

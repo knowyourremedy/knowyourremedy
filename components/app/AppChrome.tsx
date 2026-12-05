@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import Link from 'next/link';
 import { FamilyProfileMenu } from '@/components/account/FamilyProfileControls';
+import { openQuickGuide } from '@/components/app/QuickGuide';
 import { HEADER_CONTENT_ROW_PX } from '@/lib/account/profileName';
 import { supabase } from '@/lib/supabase';
 
@@ -50,13 +52,14 @@ export function AppHeader() {
         padding: '0 2.6rem',
         boxSizing: 'border-box',
       }}>
-        <a href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none' }}>
+        <Link href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none' }}>
           <KnowYourRemedyWordmark size="1.18rem" />
-        </a>
+        </Link>
         <FamilyProfileMenu />
-        <a
-          href="/help"
+        <button
+          type="button"
           aria-label="Help"
+          onClick={openQuickGuide}
           style={{
             position: 'absolute',
             right: 10,
@@ -70,15 +73,16 @@ export function AppHeader() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            textDecoration: 'none',
             fontWeight: 700,
             fontSize: '0.95rem',
             lineHeight: 1,
             background: CANVAS,
+            cursor: 'pointer',
+            fontFamily: 'inherit',
           }}
         >
           ?
-        </a>
+        </button>
       </div>
     </header>
   );

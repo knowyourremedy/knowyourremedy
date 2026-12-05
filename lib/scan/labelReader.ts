@@ -12,7 +12,7 @@ export const LABEL_READER_SYSTEM =
   `Read medicine or supplement label photos. Return JSON only. Leave a field empty when it is not visible. Do not guess. Put one inactive ingredient in each inactiveLines item. Do not include footnotes or asterisks. Do not drop words from an ingredient. If a line is blurry or incomplete, put that text in unclear and do not invent the missing word. Do not substitute a similar-looking ingredient. Crospovidone and croscarmellose are different. Do not swap povidone with crospovidone, croscarmellose with cellulose, or stearic acid with a stearate. ${SCOPE_RULES}`;
 
 export const LABEL_READER_USER =
-  'The first image is the front. The second is the facts or other-ingredients panel. Return JSON with brand, productName, form, count, category, actives (array of strings), inactiveLines (array of strings, one ingredient each, no footnotes, no asterisks, do not drop words), unclear (array of strings you could not read clearly), outOfScope (boolean, default false), and outOfScopeCategory (one of sports_nutrition, food_or_beverage, toothpaste_or_oral_care, personal_care_or_cosmetic, household, prescription, pet, other, or an empty string when in scope). Do not substitute a similar-looking ingredient. Crospovidone and croscarmellose are different. Do not swap povidone with crospovidone, croscarmellose with cellulose, or stearic acid with a stearate. Never set outOfScope true just because the photo is hard to read.';
+  'The first image is the front when two or more images are attached. The later images are the facts panel and the other-ingredients panel, in that order when both are present. One image may be only the ingredients panel, or a phone screenshot of a retailer page. Ignore the status bar, browser chrome, price, and buttons, and still read the product name, Supplement Facts, and Other Ingredients wherever they appear. Return JSON with brand, productName, form, count, category, actives (array of strings), inactiveLines (array of strings, one ingredient each, no footnotes, no asterisks, do not drop words), unclear (array of strings you could not read clearly), outOfScope (boolean, default false), and outOfScopeCategory (one of sports_nutrition, food_or_beverage, toothpaste_or_oral_care, personal_care_or_cosmetic, household, prescription, pet, other, or an empty string when in scope). Do not substitute a similar-looking ingredient. Crospovidone and croscarmellose are different. Do not swap povidone with crospovidone, croscarmellose with cellulose, or stearic acid with a stearate. Never set outOfScope true just because the photo is hard to read.';
 
 export type LabelRead = {
   brand: string;
@@ -62,15 +62,17 @@ export function parseRead(raw: string): LabelRead | null {
   }
 }
 
-export function labelReaderMessages(frontUrl: string, ingredientsUrl: string) {
+export function labelReaderMessages(frontUrl: string, ingredientsUrl: string, extraUrl = '') {
+  const images = [frontUrl, ingredientsUrl, extraUrl].filter((url, index, list) => {
+    return (url.startsWith('data:image/') || url.startsWith('http')) && list.indexOf(url) === index;
+  });
   return [
     { role: 'system' as const, content: LABEL_READER_SYSTEM },
     {
       role: 'user' as const,
       content: [
         { type: 'text' as const, text: LABEL_READER_USER },
-        { type: 'image_url' as const, image_url: { url: frontUrl } },
-        { type: 'image_url' as const, image_url: { url: ingredientsUrl } },
+        ...images.map((url) => ({ type: 'image_url' as const, image_url: { url } })),
       ],
     },
   ];

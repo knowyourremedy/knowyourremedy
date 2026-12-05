@@ -28,11 +28,18 @@ export async function POST(request: Request) {
   if (master instanceof Response) return master;
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'The tally is unavailable until the server key is set.' }, { status: 503 });
-  const body = await request.json().catch(() => ({})) as { id?: string; status?: string };
+  const body = await request.json().catch(() => ({})) as { id?: string; status?: string; latest_payload?: unknown };
   if (!body.id || !body.status || !STATUSES.has(body.status)) {
     return Response.json({ error: 'Missing tally update.' }, { status: 400 });
   }
-  const { error } = await admin.from('instant_grade_tally').update({ status: body.status }).eq('id', body.id);
-  if (error) return Response.json({ error: 'Could not update that row.' }, { status: 503 });
+  const patch: Record<string, unknown> = { status: body.status };
+  if (body.latest_payload && typeof body.latest_payload === 'object') patch.latest_payload = body.latest_payload;
+  const updated = await admin.from('instant_grade_tally').update(patch).eq('id', body.id);
+  if (updated.error && /latest_payload/i.test(updated.error.message)) {
+    const retry = await admin.from('instant_grade_tally').update({ status: body.status }).eq('id', body.id);
+    if (retry.error) return Response.json({ error: 'Could not update that row.' }, { status: 503 });
+    return Response.json({ ok: true });
+  }
+  if (updated.error) return Response.json({ error: 'Could not update that row.' }, { status: 503 });
   return Response.json({ ok: true });
 }
