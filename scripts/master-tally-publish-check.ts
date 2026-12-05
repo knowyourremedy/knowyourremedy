@@ -1,9 +1,11 @@
 import { gradeInactiveLines } from '../lib/scan/instantGrade';
+import { INSTANT_GRADE_PHOTO_ERROR, instantGradePhotosReady } from '../lib/scan/instantGradePhotos';
 import { reviewGate, type ReviewGateInput } from '../lib/scan/reviewGate';
 import {
   TALLY_FRONT_CAP,
   mergeTallyPayload,
   tallyDedupeKey,
+  tallyFrontStoragePath,
   tallyPayloadFromCapture,
   tallyStatusAfterPublish,
   tallyToPublishRequest,
@@ -173,5 +175,34 @@ if (blankKey !== null) throw new Error('blank screenshot names collapsed to one 
 if (tallyDedupeKey('0850042367926', 'Lidl', 'Kids') !== 'upc:0850042367926') throw new Error('barcode key changed');
 const shot = tallyPayloadFromCapture({ brandName: 'Lidl', productName: 'Kids', source: 'screenshot' });
 if (shot.source !== 'screenshot') throw new Error('screenshot source was dropped');
+const photo = new File([Uint8Array.from([9])], 'panel.jpg', { type: 'image/jpeg' });
+if (!instantGradePhotosReady(photo, photo, photo)) throw new Error('all three photos were refused');
+if (instantGradePhotosReady(photo, photo, new File([], 'blank.jpg'))) throw new Error('facts was optional');
+if (INSTANT_GRADE_PHOTO_ERROR !== 'Add all 3 photos') throw new Error('400 copy changed');
+const olderFront = tallyPayloadFromCapture({
+  brandName: 'Lidl',
+  productName: 'Kids',
+  front: 'data:image/jpeg;base64,abc',
+  frontPhotoPath: 'user/older/front',
+});
+const latestFront = mergeTallyPayload(olderFront, tallyPayloadFromCapture({
+  brandName: 'Lidl',
+  productName: 'Kids',
+  front: 'data:image/jpeg;base64,abc',
+  frontPhotoPath: 'user/latest/front',
+}));
+if (latestFront.frontPhotoPath !== 'user/latest/front' || latestFront.front !== olderFront.front) {
+  throw new Error('latest full front did not replace the stored path');
+}
+const keptFront = mergeTallyPayload(olderFront, tallyPayloadFromCapture({ brandName: 'Lidl', productName: 'Kids' }));
+if (keptFront.frontPhotoPath !== 'user/older/front' || keptFront.front !== olderFront.front) {
+  throw new Error('a scan without a full photo dropped the stored front');
+}
+if (tallyFrontStoragePath('../secret') !== null || tallyFrontStoragePath('/abs/front') !== null) {
+  throw new Error('unsafe front path was accepted');
+}
+if (tallyPayloadFromCapture({ frontPhotoPath: 'user/ok/front' }).frontPhotoPath !== 'user/ok/front') {
+  throw new Error('full front path was dropped');
+}
 
 console.log('master tally publish checks ok');

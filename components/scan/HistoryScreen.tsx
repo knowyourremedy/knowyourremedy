@@ -505,7 +505,9 @@ export function ScannedCard({
         {item.title ? (
           <div style={{ fontWeight: 700, color: '#1a2e27', lineHeight: 1.3 }}>{item.title}</div>
         ) : null}
-        <div style={{ fontSize: '0.82rem', color: '#5a635e' }}>{item.upc}</div>
+        {item.upc.trim() ? (
+          <div style={{ fontSize: '0.82rem', color: '#5a635e' }}>{item.upc}</div>
+        ) : null}
         {item.verdict ? (
           <div style={{
             display: 'inline-block',

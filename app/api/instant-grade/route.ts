@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
-import { mergeTallyPayload, tallyDedupeKey, tallyPayloadFromCapture, type TallyPayload } from '@/lib/scan/tallyPayload';
+import { INSTANT_GRADE_PHOTO_ERROR, instantGradePhotosReady } from '@/lib/scan/instantGradePhotos';
+import { mergeTallyPayload, parseTallyPayload, tallyDedupeKey, tallyPayloadFromCapture, type TallyPayload } from '@/lib/scan/tallyPayload';
 
 /**
  * Private inbox write for one instant grade.
@@ -67,7 +68,7 @@ function payloadColumnMissing(message: string): boolean {
 async function logInstantGrade(
   admin: NonNullable<ReturnType<typeof adminClient>>,
   input: { barcode: string; brand: string; productName: string; verdict: string | null; unknown: string[]; payload: TallyPayload },
-) {
+): Promise<string | null> {
   const barcode = input.barcode.replace(/\s+/g, '').trim();
   const productName = input.productName.trim() || 'Unknown product';
   const brand = input.brand.trim();
@@ -131,6 +132,39 @@ async function logInstantGrade(
       });
     }
   }
+  return !existing.error ? dedupe : null;
+}
+
+async function attachTallyFrontPath(
+  admin: NonNullable<ReturnType<typeof adminClient>>,
+  dedupe: string,
+  frontPhotoPath: string,
+) {
+  const row = await admin.from('instant_grade_tally').select('id, latest_payload').eq('dedupe_key', dedupe).maybeSingle();
+  if (row.error || !row.data?.id) return;
+  const prior = parseTallyPayload(row.data.latest_payload);
+  const next = tallyPayloadFromCapture({
+    brandName: prior?.brandName,
+    productName: prior?.productName,
+    barcode: prior?.barcode,
+    dosageForm: prior?.dosageForm,
+    packCount: prior?.packCount,
+    strength: prior?.strength,
+    facts: prior?.facts,
+    inactiveIngredients: prior?.inactiveIngredients,
+    suggestedCategory: prior?.suggestedCategory,
+    verdict: prior?.verdict,
+    blocked: prior?.blocked,
+    front: prior?.front,
+    capturedAt: prior?.capturedAt,
+    source: prior?.source,
+    frontPhotoPath,
+  });
+  const merged = mergeTallyPayload(row.data.latest_payload, next);
+  const updated = await admin.from('instant_grade_tally').update({ latest_payload: merged }).eq('id', row.data.id);
+  if (updated.error && !payloadColumnMissing(updated.error.message)) {
+    console.error('tally front path was not saved', updated.error.message);
+  }
 }
 
 export async function POST(request: Request) {
@@ -173,53 +207,50 @@ export async function POST(request: Request) {
   const front = form.get('front');
   const ingredients = form.get('ingredients');
   const facts = form.get('facts');
-  const frontFile = front instanceof File && front.size > 0 ? front : null;
-  if (!(ingredients instanceof File) || ingredients.size === 0) {
-    return Response.json({ ok: false, error: 'The ingredients photo is required.' }, { status: 400 });
+  if (!instantGradePhotosReady(front, ingredients, facts)) {
+    return Response.json({ ok: false, error: INSTANT_GRADE_PHOTO_ERROR }, { status: 400 });
   }
+  const frontFile = front as File;
+  const ingredientsFile = ingredients as File;
+  const factsFile = facts as File;
+  let tallyKey: string | null = null;
   try {
-    await logInstantGrade(admin, { barcode: upc, brand, productName, verdict, unknown, payload });
+    tallyKey = await logInstantGrade(admin, { barcode: upc, brand, productName, verdict, unknown, payload });
   } catch (err) {
     console.error('instant grade queue log failed', err instanceof Error ? err.message : 'unknown');
   }
 
   const id = crypto.randomUUID();
   const folder = `${userId}/${id}`;
+  const frontPath = `${folder}/front`;
   const ingredientsPath = `${folder}/ingredients`;
-  let frontPath: string | null = null;
-  if (frontFile) {
-    frontPath = `${folder}/front`;
-    const frontUpload = await admin.storage.from('review-inbox').upload(frontPath, Buffer.from(await frontFile.arrayBuffer()), {
-      contentType: frontFile.type || 'image/jpeg',
-      upsert: false,
-    });
-    if (frontUpload.error) {
-      console.error('instant grade front upload failed', frontUpload.error.message);
-      return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
-    }
+  const supplementFactsPath = `${folder}/supplement-facts`;
+  const frontUpload = await admin.storage.from('review-inbox').upload(frontPath, Buffer.from(await frontFile.arrayBuffer()), {
+    contentType: frontFile.type || 'image/jpeg',
+    upsert: false,
+  });
+  if (frontUpload.error) {
+    console.error('instant grade front upload failed', frontUpload.error.message);
+    return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
   }
+  if (tallyKey) await attachTallyFrontPath(admin, tallyKey, frontPath);
   const ingredientsUpload = await admin.storage.from('review-inbox').upload(
     ingredientsPath,
-    Buffer.from(await ingredients.arrayBuffer()),
-    { contentType: ingredients.type || 'image/jpeg', upsert: false },
+    Buffer.from(await ingredientsFile.arrayBuffer()),
+    { contentType: ingredientsFile.type || 'image/jpeg', upsert: false },
   );
   if (ingredientsUpload.error) {
     console.error('instant grade ingredients upload failed', ingredientsUpload.error.message);
     return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
   }
-
-  let supplementFactsPath: string | null = null;
-  if (facts instanceof File && facts.size > 0) {
-    supplementFactsPath = `${folder}/supplement-facts`;
-    const factsUpload = await admin.storage.from('review-inbox').upload(
-      supplementFactsPath,
-      Buffer.from(await facts.arrayBuffer()),
-      { contentType: facts.type || 'image/jpeg', upsert: false },
-    );
-    if (factsUpload.error) {
-      console.error('instant grade facts upload failed', factsUpload.error.message);
-      return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
-    }
+  const factsUpload = await admin.storage.from('review-inbox').upload(
+    supplementFactsPath,
+    Buffer.from(await factsFile.arrayBuffer()),
+    { contentType: factsFile.type || 'image/jpeg', upsert: false },
+  );
+  if (factsUpload.error) {
+    console.error('instant grade facts upload failed', factsUpload.error.message);
+    return Response.json({ ok: false, error: 'The photos could not be saved.' }, { status: 500 });
   }
 
   const { error } = await admin.from('review_inbox').insert({

@@ -1,4 +1,5 @@
 import { instantGradeFromLines } from '../lib/scan/instantGrade';
+import { INSTANT_GRADE_PHOTO_ERROR, instantGradePhotosReady } from '../lib/scan/instantGradePhotos';
 import { LABEL_PHOTO_LONG_EDGE } from '../lib/scan/sharpestFrame';
 import { ocrTargetSize } from '../lib/scan/prepareUpload';
 
@@ -22,5 +23,13 @@ const retail = instantGradeFromLines([
   'Vegetable oil (with carnauba wax)',
 ]);
 if (retail.verdict !== 'avoid' || !retail.graded) throw new Error(`retail panel ${retail.verdict}`);
+
+const photo = new File([Uint8Array.from([1, 2, 3])], 'shot.jpg', { type: 'image/jpeg' });
+const empty = new File([], 'empty.jpg', { type: 'image/jpeg' });
+if (!instantGradePhotosReady(photo, photo, photo)) throw new Error('three screenshots were refused');
+if (instantGradePhotosReady(null, photo, photo)) throw new Error('a missing front was accepted');
+if (instantGradePhotosReady(photo, empty, photo)) throw new Error('an empty ingredients file was accepted');
+if (instantGradePhotosReady(photo, photo, null)) throw new Error('a missing facts photo was accepted');
+if (INSTANT_GRADE_PHOTO_ERROR !== 'Add all 3 photos') throw new Error(INSTANT_GRADE_PHOTO_ERROR);
 
 console.log('screenshot grade checks ok');
