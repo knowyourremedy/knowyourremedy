@@ -7,5 +7,7 @@ export function normalizeProfileName(raw: string): string | null {
 }
 
 export const HEADER_CONTENT_ROW_PX = 46;
+/** Below this width the header pill is an initial, so the wordmark stays clear. */
+export const HEADER_COMPACT_NAME_PX = 479;
 export const PROFILE_MENU_MAX_HEIGHT = 'calc(100dvh - 110px - env(safe-area-inset-top) - env(safe-area-inset-bottom))';
 export const PROFILE_MENU_WIDTH = 'min(232px, calc(100vw - 24px))';

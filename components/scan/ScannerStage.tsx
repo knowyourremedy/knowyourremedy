@@ -154,10 +154,23 @@ export default function ScannerStage({
             <button
               type="button"
               onClick={onScan}
-              style={wideButton(GREEN)}
+              style={{
+                ...wideButton(GREEN),
+                boxSizing: 'border-box',
+                height: 84,
+                minHeight: 84,
+                gap: 18,
+                padding: '0 12px',
+                fontWeight: 700,
+                fontSize: 'clamp(1.6rem, 6.5vw, 1.75rem)',
+                lineHeight: 1,
+                whiteSpace: 'nowrap',
+                textSizeAdjust: '100%',
+                WebkitTextSizeAdjust: '100%',
+              }}
             >
               <BarcodeIcon />
-              Tap to Scan
+              <span style={{ flexShrink: 0 }}>Tap to Scan</span>
             </button>
             <button
               type="button"
@@ -211,10 +224,27 @@ function wideButton(background: string): CSSProperties {
   };
 }
 
+const BARCODE_BARS: Array<[number, number]> = [
+  [1.2, 3.2],
+  [5.4, 1.6],
+  [8, 5.8],
+  [14.8, 1.6],
+  [17.4, 3.4],
+  [21.8, 6.8],
+  [29.6, 1.6],
+  [32.2, 5],
+  [38.2, 1.8],
+  [41, 6],
+  [48, 2.8],
+  [51.8, 6.2],
+];
+
 function BarcodeIcon() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4 6v12M7 6v12M10 6v12M13 6v8M16 6v12M19 6v12" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+    <svg viewBox="0 0 60 42" aria-hidden="true" style={{ width: 'clamp(60px, 20vw, 64px)', height: 'clamp(42px, 12vw, 44px)', minWidth: 60, maxWidth: 64, minHeight: 42, maxHeight: 44, flex: '0 0 auto', flexShrink: 0, display: 'block' }}>
+      {BARCODE_BARS.map(([x, width]) => (
+        <rect key={x} x={x} y="1" width={width} height="40" fill="#fff" />
+      ))}
     </svg>
   );
 }

@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { chooseFamilyProfile, getFamilySnapshot, refreshFamily, saveSelfProfileName, subscribeFamily, type FamilyProfile } from '@/lib/account/familyStore';
 import { profileSubtitle } from '@/lib/account/familyCabinet';
-import { normalizeProfileName, PROFILE_MENU_MAX_HEIGHT, PROFILE_MENU_WIDTH } from '@/lib/account/profileName';
+import { HEADER_COMPACT_NAME_PX, normalizeProfileName, PROFILE_MENU_MAX_HEIGHT, PROFILE_MENU_WIDTH } from '@/lib/account/profileName';
 import { supabase } from '@/lib/supabase';
 
 const GREEN = '#2d4a3e';
@@ -63,15 +63,29 @@ const addPersonLink = {
   textDecoration: 'none',
 } as const;
 
+function useCompactHeaderName() {
+  const query = `(max-width: ${HEADER_COMPACT_NAME_PX}px)`;
+  return useSyncExternalStore(
+    (onChange) => {
+      const media = window.matchMedia(query);
+      media.addEventListener('change', onChange);
+      return () => media.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => true,
+  );
+}
+
 export function FamilyProfileMenu() {
   const { ready, userId, profiles, activeId } = useFamilyProfiles();
+  const compact = useCompactHeaderName();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const active = profiles.find((profile) => profile.id === activeId);
   if (!ready || !userId) return null;
   const label = active?.name ?? 'You';
   return (
-    <div style={{ position: 'absolute', right: 46, top: '50%', transform: 'translateY(-50%)' }}>
+    <div style={{ minWidth: 0, maxWidth: compact ? 44 : 'calc(100% - 48px)', flex: '0 1 auto', overflow: 'hidden' }}>
       <button
         ref={buttonRef}
         type="button"
@@ -81,21 +95,30 @@ export function FamilyProfileMenu() {
         style={{
           display: 'inline-flex',
           alignItems: 'center',
+          justifyContent: 'center',
           gap: 4,
-          maxWidth: 108,
+          boxSizing: 'border-box',
+          minWidth: 44,
+          minHeight: 44,
+          maxWidth: '100%',
+          width: compact ? 44 : '100%',
+          height: compact ? 44 : undefined,
+          overflow: 'hidden',
           background: '#fff',
           border: '1px solid #dad2c3',
           borderRadius: 999,
-          padding: '3px 8px',
+          padding: compact ? 0 : '0 10px',
           color: GREEN,
           fontWeight: 700,
-          fontSize: '0.75rem',
+          fontSize: compact ? '0.95rem' : '0.78rem',
           cursor: 'pointer',
           fontFamily: 'inherit',
         }}
       >
-        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</span>
-        <span aria-hidden="true">▾</span>
+        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, maxWidth: compact ? '1.1em' : '11rem' }}>
+          {compact ? monogram(label) : label}
+        </span>
+        <span aria-hidden="true" style={{ flexShrink: 0, fontSize: compact ? '0.7rem' : '0.85rem', lineHeight: 1 }}>▾</span>
       </button>
       {open ? (
         <ProfileMenuPortal anchorRef={buttonRef} onClose={() => setOpen(false)}>
