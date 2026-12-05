@@ -497,6 +497,7 @@ export default function CabinetScreen({
   catalog,
   onOpenProduct,
   onUnsave,
+  onSearchCatalog,
   profileName,
   profileIds = [],
   activeProfileId,
@@ -507,6 +508,7 @@ export default function CabinetScreen({
   catalog: RatingRecord[];
   onOpenProduct: (id: string) => void;
   onUnsave: (id: string) => void;
+  onSearchCatalog?: () => void;
   profileName?: string | null;
   profileIds?: string[];
   activeProfileId?: string | null;
@@ -554,7 +556,7 @@ export default function CabinetScreen({
           return next.saved;
         }}
         photoNote={instantGradePhotoNote(openScan)}
-        omitAlternatives
+        onSearchCatalog={onSearchCatalog}
       />
     );
   }

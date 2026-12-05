@@ -678,32 +678,33 @@ export default function ScanPreviewApp({
                 flexDirection: 'column',
               }}
             >
-            {tab === 'home' ? (
+            {screenshotOpen ? (
+              <InstantGradeFlow
+                upc=""
+                entry="screenshots"
+                catalog={catalog.records}
+                isMaster={isMasterUser}
+                onClose={() => setScreenshotOpen(false)}
+                onScanAnother={() => {
+                  setScreenshotOpen(false);
+                  setTab('home');
+                  openCamera();
+                }}
+                onSearchCatalog={() => {
+                  setScreenshotOpen(false);
+                  setTab('search');
+                }}
+                onOpenProduct={(id) => {
+                  selectProduct(id);
+                }}
+                onCatalogMatch={openCatalogMatch}
+              />
+            ) : tab === 'home' ? (
               photoOpen && missCode ? (
                 <PhotoSubmitScreen
                   upc={missCode}
                   isMaster={isMasterUser}
                   onClose={() => setPhotoOpen(false)}
-                />
-              ) : screenshotOpen ? (
-                <InstantGradeFlow
-                  upc=""
-                  entry="screenshots"
-                  catalog={catalog.records}
-                  isMaster={isMasterUser}
-                  onClose={() => setScreenshotOpen(false)}
-                  onScanAnother={() => {
-                    setScreenshotOpen(false);
-                    openCamera();
-                  }}
-                  onSearchCatalog={() => {
-                    setScreenshotOpen(false);
-                    setTab('search');
-                  }}
-                  onOpenProduct={(id) => {
-                    selectProduct(id);
-                  }}
-                  onCatalogMatch={openCatalogMatch}
                 />
               ) : instantOpen && missCode ? (
                 <InstantGradeFlow
@@ -742,7 +743,7 @@ export default function ScanPreviewApp({
                 <ScannerStage
                   mode="rest"
                   onScan={openCamera}
-                  onScreenshots={() => setScreenshotOpen(true)}
+                  onSearch={() => setTab('search')}
                   onClose={() => setCameraOpen(false)}
                   cameraError={cameraError}
                 />
@@ -757,6 +758,7 @@ export default function ScanPreviewApp({
                 cabinetIds={cabinetIds}
                 onToggleCabinet={handleToggleSaved}
                 onOpenProduct={selectProduct}
+                onSearchCatalog={() => setTab('search')}
               />
             ) : tab === 'search' ? (
               <div style={{ flex: 1, minHeight: 0, height: '100%', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -771,6 +773,7 @@ export default function ScanPreviewApp({
                   missCode={missCode}
                   isMaster={isMasterUser}
                   onAddPhotos={openPhotos}
+                  onGradeFromScreenshots={() => setScreenshotOpen(true)}
                   cabinetIds={cabinetIds}
                   onToggleCabinet={handleToggleSaved}
                 />
@@ -789,6 +792,7 @@ export default function ScanPreviewApp({
                   chooseFamilyProfile(nextProfileId(family.profiles.map((profile) => profile.id), family.activeId, direction));
                 }}
                 onOpenProduct={selectProduct}
+                onSearchCatalog={() => setTab('search')}
                 onUnsave={(id) => {
                   if (cabinetIds.includes(id)) handleToggleSaved(id);
                   setToast('Removed.');
