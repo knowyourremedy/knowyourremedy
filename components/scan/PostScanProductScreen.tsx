@@ -26,6 +26,7 @@ import {
 } from '@/lib/scan-preview/previewClient';
 import { packSizeLine, packsOnSearchTile } from '@/lib/scan-preview/searchTileCollapse';
 import { stripLeadingBrand } from '@/lib/scan/displayName';
+import { catalogHistoryFront } from '@/lib/scan/catalogFrontPhoto';
 import { activesStartOpen, defaultOpenInactiveGroups, postScanInactiveBuckets, type InactiveGroupKind } from '@/lib/scan/productResult';
 import InstantGradeMasterPublish, { type InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 
@@ -1084,8 +1085,8 @@ export default function PostScanProductScreen({
   const [gradeFlash, setGradeFlash] = useState<'on' | 'out' | 'off'>('on');
 
   useEffect(() => {
-    rememberPreviewViewedId(record.id);
-  }, [record.id]);
+    rememberPreviewViewedId(record.id, catalogHistoryFront(record));
+  }, [record]);
 
   useEffect(() => {
     setGradeFlash('on');

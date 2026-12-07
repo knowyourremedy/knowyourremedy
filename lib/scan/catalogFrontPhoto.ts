@@ -23,11 +23,27 @@ export function catalogFrontPublicUrl(supabaseUrl: string, ratingId: string): st
  * Search and the product page show a stored photo only when `verifiedSku` is true.
  * Master publish is the catalog shot for that new barcode, so the flag is true.
  */
+const CATALOG_FRONT_MARKER = `/storage/v1/object/public/${CATALOG_FRONT_BUCKET}/photo-`;
+
+export function isCatalogFrontUrl(url: string | null | undefined): url is string {
+  if (!url) return false;
+  const trimmed = url.trim();
+  return trimmed.startsWith('https://') && trimmed.includes(CATALOG_FRONT_MARKER) && !trimmed.includes('..');
+}
+
 export function catalogFrontProductImage(url: string): ProductImage | null {
   const trimmed = url.trim();
-  const marker = `/storage/v1/object/public/${CATALOG_FRONT_BUCKET}/photo-`;
-  if (!trimmed.startsWith('https://') || !trimmed.includes(marker) || trimmed.includes('..')) return null;
+  if (!isCatalogFrontUrl(trimmed)) return null;
   return { url: trimmed, source: 'catalog', verifiedSku: true };
+}
+
+/** Catalog pack photo for a history or search card. A letter tile and a scan thumb are not this. */
+export function catalogHistoryFront(
+  record: { productImage?: ProductImage | null } | null | undefined,
+): string {
+  const image = record?.productImage;
+  if (!image || image.verifiedSku !== true || image.source !== 'catalog') return '';
+  return isCatalogFrontUrl(image.url) ? image.url : '';
 }
 
 export type PublishedRatingInsert = {

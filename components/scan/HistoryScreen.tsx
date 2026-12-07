@@ -12,9 +12,12 @@ import { storedBarcodeMatches } from '@/lib/scan/liveCatalog';
 import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
 import { deleteRemoteScanHistory } from '@/lib/account/syncCabinetHistory';
 import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
+import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
 import { buildHistoryList, historyRemovalTargets, historyResult, remoteHistoryIds, type HistoryRow, type ResultFilter } from '@/lib/scan/historyList';
 import { supabase } from '@/lib/supabase';
 import {
+  rememberPreviewViewedFront,
+  rememberScannedCatalogFront,
   removePreviewViewedIds,
   removePreviouslyScannedIds,
   toggleSavedScanId,
@@ -109,6 +112,18 @@ export default function HistoryScreen({
     () => buildHistoryList(viewed, scanned, findRecord, upgrades),
     [findRecord, scanned, upgrades, viewed],
   );
+  useEffect(() => {
+    for (const row of rows) {
+      if (row.kind !== 'product' || !isCatalogFrontUrl(row.front)) continue;
+      const entry = viewed.find((item) => item.id === row.record.id);
+      if (entry && entry.front !== row.front) rememberPreviewViewedFront(row.record.id, row.front);
+      for (const item of scanned) {
+        if (item.front === row.front) continue;
+        if (!storedBarcodeMatches(row.record.barcode, item.upc)) continue;
+        rememberScannedCatalogFront(item.id, row.front);
+      }
+    }
+  }, [rows, scanned, viewed]);
   const visible = filter ? rows.filter((row) => historyResult(row) === filter) : rows;
   const selecting = selectMode && rows.length > 0;
   const selectedVisible = visible.filter((row) => selectedIds.has(historyRowKey(row)));

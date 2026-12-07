@@ -1,6 +1,7 @@
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { chainCount } from '@/lib/retailChainCoverage';
 import { retargetStarredScanIds, withoutSameScan } from '@/lib/scan/historyDedupe';
+import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
 import { readInstantGradePanel, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
 import type { LabelIdentity } from '@/lib/scan/similarCatalog';
 import type { IngredientFlag, ProductImage, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
@@ -22907,7 +22908,7 @@ function emitViewedChange() {
   viewedListeners.forEach((listener) => listener());
 }
 
-export type ViewedEntry = { id: string; at?: string };
+export type ViewedEntry = { id: string; at?: string; front?: string };
 
 function readViewed(raw: unknown): ViewedEntry[] {
   if (!Array.isArray(raw)) return [];
@@ -22925,13 +22926,22 @@ function readViewed(raw: unknown): ViewedEntry[] {
     if (!id || seen.has(id)) continue;
     seen.add(id);
     const at = (item as { at?: unknown }).at;
-    out.push({ id, at: typeof at === 'string' && at ? at : undefined });
+    const front = (item as { front?: unknown }).front;
+    out.push({
+      id,
+      at: typeof at === 'string' && at ? at : undefined,
+      ...(typeof front === 'string' && isCatalogFrontUrl(front) ? { front } : {}),
+    });
   }
   return out;
 }
 
-function storedViewed(entries: ViewedEntry[]): Array<string | { id: string; at: string }> {
-  return entries.map((entry) => (entry.at ? { id: entry.id, at: entry.at } : entry.id));
+function storedViewed(entries: ViewedEntry[]): Array<string | { id: string; at?: string; front?: string }> {
+  return entries.map((entry) => {
+    const front = isCatalogFrontUrl(entry.front) ? entry.front : undefined;
+    if (!entry.at && !front) return entry.id;
+    return { id: entry.id, ...(entry.at ? { at: entry.at } : {}), ...(front ? { front } : {}) };
+  });
 }
 
 export function loadPreviewViewed(): ViewedEntry[] {
@@ -22970,11 +22980,25 @@ export function subscribePreviewViewed(listener: ViewedListener): () => void {
   };
 }
 
-export function rememberPreviewViewedId(id: string): ViewedEntry[] {
+export function rememberPreviewViewedId(id: string, front?: string): ViewedEntry[] {
+  const previous = loadPreviewViewed().find((entry) => entry.id === id);
+  const kept = isCatalogFrontUrl(front) ? front : previous?.front;
   const next = [
-    { id, at: new Date().toISOString() },
+    { id, at: new Date().toISOString(), ...(kept ? { front: kept } : {}) },
     ...loadPreviewViewed().filter((entry) => entry.id !== id),
   ].slice(0, PREVIEW_VIEWED_CAP);
+  writePreviewViewed(next);
+  return next;
+}
+
+/** Keep a catalog front on an existing history row without moving it or changing when it was viewed. */
+export function rememberPreviewViewedFront(id: string, front: string): ViewedEntry[] {
+  if (!isCatalogFrontUrl(front)) return loadPreviewViewed();
+  const current = loadPreviewViewed();
+  const index = current.findIndex((entry) => entry.id === id);
+  if (index < 0 || current[index].front === front) return current;
+  const next = current.slice();
+  next[index] = { ...next[index], front };
   writePreviewViewed(next);
   return next;
 }
@@ -23147,6 +23171,18 @@ function writePreviouslyScanned(items: PreviouslyScannedItem[]) {
   if (typeof window === 'undefined') return;
   writeLocal(PREVIOUSLY_SCANNED_KEY, JSON.stringify(items));
   emitScannedChange();
+}
+
+/** Replace a device-scan thumb with the catalog front once that photo is known. */
+export function rememberScannedCatalogFront(id: string, front: string): PreviouslyScannedItem[] {
+  if (!isCatalogFrontUrl(front)) return loadPreviouslyScanned();
+  const current = loadPreviouslyScanned();
+  const index = current.findIndex((item) => item.id === id);
+  if (index < 0 || current[index].front === front) return current;
+  const next = current.slice();
+  next[index] = { ...next[index], front };
+  writePreviouslyScanned(next);
+  return next;
 }
 
 export function removePreviouslyScannedIds(ids: readonly string[]): PreviouslyScannedItem[] {
