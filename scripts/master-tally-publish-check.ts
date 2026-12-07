@@ -1,3 +1,9 @@
+import {
+  catalogFrontObjectPath,
+  catalogFrontProductImage,
+  catalogFrontPublicUrl,
+  publishedRatingInsert,
+} from '../lib/scan/catalogFrontPhoto';
 import { gradeInactiveLines } from '../lib/scan/instantGrade';
 import { INSTANT_GRADE_PHOTO_ERROR, instantGradePhotosReady } from '../lib/scan/instantGradePhotos';
 import { reviewGate, type ReviewGateInput } from '../lib/scan/reviewGate';
@@ -204,5 +210,39 @@ if (tallyFrontStoragePath('../secret') !== null || tallyFrontStoragePath('/abs/f
 if (tallyPayloadFromCapture({ frontPhotoPath: 'user/ok/front' }).frontPhotoPath !== 'user/ok/front') {
   throw new Error('full front path was dropped');
 }
+
+const bComplexId = 'photo-766298018218';
+const publicFront = catalogFrontPublicUrl('https://example.supabase.co/', bComplexId);
+const frontImage = publicFront ? catalogFrontProductImage(publicFront) : null;
+if (catalogFrontObjectPath(bComplexId) !== 'photo-766298018218/front') throw new Error('catalog front path');
+if (publicFront !== 'https://example.supabase.co/storage/v1/object/public/product-photos/photo-766298018218/front') {
+  throw new Error(`catalog front url ${publicFront}`);
+}
+if (!frontImage || frontImage.source !== 'catalog' || frontImage.verifiedSku !== true) {
+  throw new Error('catalog front would stay on the letter tile');
+}
+for (const id of ['aleve-liquid-gels', 'photo-123', '../secret', 'photo-766298018218/front']) {
+  if (catalogFrontObjectPath(id) !== null) throw new Error(`existing or unsafe id got a public path: ${id}`);
+}
+const inserted = publishedRatingInsert({
+  id: bComplexId,
+  productName: 'B-Complex Plus',
+  brand: 'Example',
+  category: 'Vitamins',
+  barcode: '766298018218',
+  form: 'capsule',
+  recordStatus: 'provisional-pending-review',
+  activeIngredients: [],
+  inactiveIngredients: [],
+  verdict: 'clean',
+  honestNote: null,
+  retailers: [],
+  sourcesGeneral: ['Photo submission. This grade is from these photos and is pending verification.'],
+  productImage: frontImage ?? undefined,
+});
+if (inserted.productImage?.url !== publicFront || 'userPhotos' in inserted) {
+  throw new Error('new row did not keep only the public front');
+}
+if (inserted.recordStatus !== 'provisional-pending-review') throw new Error('publish status changed');
 
 console.log('master tally publish checks ok');

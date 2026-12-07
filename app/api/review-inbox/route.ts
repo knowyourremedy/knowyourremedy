@@ -1,7 +1,15 @@
 import { createClient } from '@supabase/supabase-js';
 import { isMaster } from '@/lib/auth/master';
 import { reviewGate } from '@/lib/scan/reviewGate';
+import {
+  CATALOG_FRONT_BUCKET,
+  catalogFrontObjectPath,
+  catalogFrontProductImage,
+  catalogFrontPublicUrl,
+  publishedRatingInsert,
+} from '@/lib/scan/catalogFrontPhoto';
 import { tallyFrontStoragePath } from '@/lib/scan/tallyPayload';
+import type { ProductImage } from '@/lib/ratingRecord';
 import {
   computeVerdictFromInactiveIngredients,
   replaceLimitedStackHonestNote,
@@ -44,6 +52,32 @@ function activesOf(value: FormDataEntryValue | null): { name: string; strength?:
     if (parts.length >= 2 && parts[0] && parts[1]) return { name: parts[0], strength: parts[1] };
     return { name: line };
   });
+}
+
+async function publicCatalogFront(
+  admin: NonNullable<ReturnType<typeof adminClient>>,
+  ratingId: string,
+  frontPath: string,
+): Promise<ProductImage | null> {
+  const objectPath = catalogFrontObjectPath(ratingId);
+  const publicUrl = catalogFrontPublicUrl(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '', ratingId);
+  if (!objectPath || !publicUrl) return null;
+  const downloaded = await admin.storage.from('review-inbox').download(frontPath);
+  if (downloaded.error || !downloaded.data) {
+    console.error('catalog front download failed', downloaded.error?.message ?? 'empty');
+    return null;
+  }
+  const contentType = downloaded.data.type.startsWith('image/') ? downloaded.data.type : 'image/jpeg';
+  const uploaded = await admin.storage.from(CATALOG_FRONT_BUCKET).upload(objectPath, downloaded.data, {
+    contentType,
+    // Only called when this photo-<upc> row does not exist yet. A retry can replace a file left by a failed insert.
+    upsert: true,
+  });
+  if (uploaded.error) {
+    console.error('catalog front upload failed', uploaded.error.message);
+    return null;
+  }
+  return catalogFrontProductImage(publicUrl);
 }
 
 async function verifiedConflict(
@@ -180,28 +214,35 @@ export async function POST(request: Request) {
       const honestNote = rollup.cause === 'limited_stack'
         ? replaceLimitedStackHonestNote(undefined, rollup.limitedStackTokens ?? [])
         : null;
-      const published = await admin.from('rating_records').insert({
-        id: ratingId,
-        productName,
-        brand,
-        category,
-        barcode: upc,
-        form: formName,
-        recordStatus: 'provisional-pending-review',
-        activeIngredients: actives,
-        inactiveIngredients: gate.inactiveIngredients,
-        verdict: rollup.verdict,
-        honestNote,
-        retailers: [],
-        sourcesGeneral: ['Photo submission. This grade is from these photos and is pending verification.'],
-      });
-      if (published.error) {
-        console.error('provisional rating insert failed', published.error.message);
-        gate.reasons.push('The provisional row was not written');
+      const productImage = frontPath ? await publicCatalogFront(admin, ratingId, frontPath) : null;
+      if (frontPath && !productImage) {
+        gate.reasons.push('The front photo could not be published');
         gate.pass = false;
       } else {
-        destination = 'published';
-        verdict = rollup.verdict;
+        const published = await admin.from('rating_records').insert(publishedRatingInsert({
+          id: ratingId,
+          productName,
+          brand,
+          category,
+          barcode: upc,
+          form: formName,
+          recordStatus: 'provisional-pending-review',
+          activeIngredients: actives,
+          inactiveIngredients: gate.inactiveIngredients,
+          verdict: rollup.verdict,
+          honestNote,
+          retailers: [],
+          sourcesGeneral: ['Photo submission. This grade is from these photos and is pending verification.'],
+          ...(productImage ? { productImage } : {}),
+        }));
+        if (published.error) {
+          console.error('provisional rating insert failed', published.error.message);
+          gate.reasons.push('The provisional row was not written');
+          gate.pass = false;
+        } else {
+          destination = 'published';
+          verdict = rollup.verdict;
+        }
       }
     }
   }
