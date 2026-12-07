@@ -3338,6 +3338,33 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b405-magnesium-500-mg': brandMark('sundown-mark.png'),
   'sundown-b405-essential-electrolytes': brandMark('sundown-mark.png'),
   'sundown-b405-natural-cold-pressed-flaxseed-oil-1000-mg': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-07 3:00 AM PT batch 3.
+  // Exact codes are not on sundownnutrition.com. A same-name live
+  // bottle uses a different UPC. No clean upright front. Official mark.
+  // Per-id only. Not a letter. Not a text tile.
+  'sundown-b405-advanced-iron': brandMark('sundown-mark.png'),
+  'sundown-b405-c-500-mg': brandMark('sundown-mark.png'),
+  // Live potassium tablets are UPC 030768004057. Not this code.
+  'sundown-b405-multi-source-potassium': brandMark('sundown-mark.png'),
+  // Live melatonin 5 mg tablets are UPC 030768157456. Not this 3 mg chewable.
+  'sundown-b405-chewable-melatonin-3-mg': brandMark('sundown-mark.png'),
+  'sundown-b405-q-sorb-co-q-10-50-mg-29968': brandMark('sundown-mark.png'),
+  'sundown-b405-natural-oyster-shell-calcium-1000-mg-with-vitamin-d3': brandMark('sundown-mark.png'),
+  'sundown-b405-high-selenium-yeast-selenium-100-mcg': brandMark('sundown-mark.png'),
+  'sundown-b405-ginkgo-biloba-xtra': brandMark('sundown-mark.png'),
+  'sundown-b405-red-yeast-rice-1200-mg': brandMark('sundown-mark.png'),
+  'sundown-b405-astaxanthin-5-mg': brandMark('sundown-mark.png'),
+  'sundown-b405-lutein-plus-bilberry': brandMark('sundown-mark.png'),
+  'sundown-b405-vitamins-to-go-maximum': brandMark('sundown-mark.png'),
+  'sundown-b405-red-yeast-rice': brandMark('sundown-mark.png'),
+  'sundown-b405-vitamin-a-10-000-iu-vitamin-d3-400-iu': brandMark('sundown-mark.png'),
+  'sundown-b405-prenatal-multivitamin': brandMark('sundown-mark.png'),
+  // A 2014 vitamin E 400 IU label is UPC 030768006709. Not this D-alpha code.
+  'sundown-b405-vitamin-e-400-iu-with-added-natural-d-alpha': brandMark('sundown-mark.png'),
+  'sundown-b405-daily-multi': brandMark('sundown-mark.png'),
+  'sundown-b405-super-potency-vitamin-e-1000-iu-6030': brandMark('sundown-mark.png'),
+  'sundown-b405-glucosamine-chondroitin-63394': brandMark('sundown-mark.png'),
+  'sundown-b405-b-complex-with-b-12-sublingual': brandMark('sundown-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page

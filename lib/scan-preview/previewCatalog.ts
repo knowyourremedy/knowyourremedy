@@ -25301,3 +25301,30 @@ function previewCatalogVitaminsNight300Batch2() {
   for (const id of ids) assertBrandMark(id, 'Sundown Naturals', 'sundown-mark.png');
 }
 previewCatalogVitaminsNight300Batch2();
+
+function previewCatalogVitaminsNight300Batch3() {
+  const ids = [
+    'sundown-b405-advanced-iron',
+    'sundown-b405-c-500-mg',
+    'sundown-b405-multi-source-potassium',
+    'sundown-b405-chewable-melatonin-3-mg',
+    'sundown-b405-q-sorb-co-q-10-50-mg-29968',
+    'sundown-b405-natural-oyster-shell-calcium-1000-mg-with-vitamin-d3',
+    'sundown-b405-high-selenium-yeast-selenium-100-mcg',
+    'sundown-b405-ginkgo-biloba-xtra',
+    'sundown-b405-red-yeast-rice-1200-mg',
+    'sundown-b405-astaxanthin-5-mg',
+    'sundown-b405-lutein-plus-bilberry',
+    'sundown-b405-vitamins-to-go-maximum',
+    'sundown-b405-red-yeast-rice',
+    'sundown-b405-vitamin-a-10-000-iu-vitamin-d3-400-iu',
+    'sundown-b405-prenatal-multivitamin',
+    'sundown-b405-vitamin-e-400-iu-with-added-natural-d-alpha',
+    'sundown-b405-daily-multi',
+    'sundown-b405-super-potency-vitamin-e-1000-iu-6030',
+    'sundown-b405-glucosamine-chondroitin-63394',
+    'sundown-b405-b-complex-with-b-12-sublingual',
+  ];
+  for (const id of ids) assertBrandMark(id, 'Sundown Naturals', 'sundown-mark.png');
+}
+previewCatalogVitaminsNight300Batch3();
