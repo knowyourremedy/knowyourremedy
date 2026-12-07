@@ -3753,6 +3753,27 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'focus-factor-b434-energy-berry-12': brandMark('focusfactor-mark.png'),
   'focus-factor-b434-energy-pineapple-12': brandMark('focusfactor-mark.png'),
   'focus-factor-b434-energy-rainbow-12': brandMark('focusfactor-mark.png'),
+  // Vitamins daytime run 2026-12-07 batch 5.
+  // Tried each SKU on the brand site. No clean upright front of that exact count.
+  // Official mark. Per-id only. Not a letter.
+  // focusfactor.com did not load. No clean upright front of the original 12-pack.
+  'focus-factor-b434-energy-original-12': brandMark('focusfactor-mark.png'),
+  // Live 350 mg face is the 130-count. Not the 60 or 120.
+  'megared-b436-krill-350-60': brandMark('megared-mark.png'),
+  'megared-b436-krill-350-120': brandMark('megared-mark.png'),
+  // Live extra-strength face is 90 softgels, not 40 or 80.
+  'megared-b436-extra-500-40': brandMark('megared-mark.png'),
+  'megared-b436-extra-500-80': brandMark('megared-mark.png'),
+  // Ultra page image was the back panel. Not a front.
+  'megared-b436-ultra-1000-30': brandMark('megared-mark.png'),
+  // Live 4in1 500 mg face is the 80-count. Not the 25 or 40.
+  'megared-b436-4in1-500-25': brandMark('megared-mark.png'),
+  'megared-b436-4in1-500-40': brandMark('megared-mark.png'),
+  // Formula 100, 103, and 104 fronts are the 100-count bottles. Not the larger counts.
+  'kyolic-b437-formula-100-200-capsules': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-100-300-capsules': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-103-200-capsules': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-103-300-capsules': brandMark('kyolic-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21361,6 +21382,24 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'preservision-b432-areds3-120': catalogShot('preservision-b432-areds3-120.jpg'),
   // Lion's Mane Plus. The bottle prints 60 veggie caps.
   'focus-factor-b433-lions-mane-plus-60': catalogShot('focus-factor-b433-lions-mane-plus-60.jpg'),
+  // Vitamins daytime run 2026-12-07 batch 5.
+  // Upright fronts. Exact name and count. Sibling counts do not share a file.
+  // Omega-3 Krill Oil 350 mg. The box prints 130 softgels. UPC 020525951267. Not the 60 or 120.
+  'megared-b436-krill-350-130': catalogShot('megared-b436-krill-350-130.jpg'),
+  // Advanced 4in1 500 mg. The box prints 80 softgels. Not the 25 or 40.
+  'megared-b436-4in1-500-80': catalogShot('megared-b436-4in1-500-80.jpg'),
+  // Advanced 4in1 900 mg. The box prints 40 softgels. UPC 020525963994.
+  'megared-b436-4in1-900-40': catalogShot('megared-b436-4in1-900-40.jpg'),
+  // Advanced 6X. The box prints 800 mg and 80 softgels.
+  'megared-b436-6x-800-80': catalogShot('megared-b436-6x-800-80.jpg'),
+  // Advanced CoQ10. The box prints 100 mg and 60 capsules. UPC 020525996794.
+  'megared-b435-advanced-coq10-60': catalogShot('megared-b435-advanced-coq10-60.jpg'),
+  // Formula 100. The bottle prints 100 capsules. UPC 023542100410. Not the 200 or 300.
+  'kyolic-b437-formula-100-100-capsules': catalogShot('kyolic-b437-formula-100-100-capsules.jpg'),
+  // Formula 103. The bottle prints 100 capsules. UPC 023542103411. Not the 200 or 300.
+  'kyolic-b437-formula-103-100-capsules': catalogShot('kyolic-b437-formula-103-100-capsules.jpg'),
+  // Formula 104. The bottle prints 100 capsules.
+  'kyolic-b437-formula-104-100-capsules': catalogShot('kyolic-b437-formula-104-100-capsules.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
