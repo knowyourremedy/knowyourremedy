@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { supabase } from '@/lib/supabase';
 import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
-import { gradeInactiveLines, inactiveGradeBlocksPublish } from '@/lib/scan/instantGrade';
+import { gradeInactiveLines, inactiveGradeBlocksPublish } from '@/lib/scan/gradeRules';
 import { upcCheckDigitOk } from '@/lib/scan/reviewGate';
 import {
   TALLY_CATEGORIES,

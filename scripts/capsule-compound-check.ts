@@ -1,4 +1,4 @@
-import { instantGradeFromLines, splitLockedCompound } from '../lib/scan/instantGrade';
+import { instantGradeFromLines, splitLockedCompound } from '../lib/scan/gradeRules';
 
 function graded(line: string) {
   return instantGradeFromLines([line]);

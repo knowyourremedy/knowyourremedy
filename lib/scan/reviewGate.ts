@@ -6,7 +6,7 @@
  */
 
 import type { IngredientFlag } from '@/lib/ratingRecord';
-import { gradeInactiveLines, inactiveGradeBlocksPublish } from '@/lib/scan/instantGrade';
+import { gradeInactiveLines, inactiveGradeBlocksPublish } from '@/lib/scan/gradeRules';
 
 export type ReviewGateInput = {
   upc: string;

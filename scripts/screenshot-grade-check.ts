@@ -1,4 +1,4 @@
-import { instantGradeFromLines } from '../lib/scan/instantGrade';
+import { instantGradeFromLines } from '../lib/scan/gradeRules';
 import { INSTANT_GRADE_PHOTO_ERROR, instantGradePhotosReady } from '../lib/scan/instantGradePhotos';
 import { LABEL_PHOTO_LONG_EDGE } from '../lib/scan/sharpestFrame';
 import { ocrTargetSize } from '../lib/scan/prepareUpload';
