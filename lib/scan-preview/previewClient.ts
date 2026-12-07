@@ -3313,6 +3313,31 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b403-vitamin-c-500-mg-plus-natural-rose-hips-and-biof': brandMark('sundown-mark.png'),
   'sundown-b403-biotin-7500-mcg-5459': brandMark('sundown-mark.png'),
   'sundown-b403-high-potency-vitamin-c-1000-mg': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-07 3:00 AM PT batch 2.
+  // Exact codes are not on sundownnutrition.com. Current bottles of the
+  // same name use a different UPC or count. A quick search did not turn
+  // up a clean upright front. Official mark. Per-id only. Not a letter.
+  'sundown-b403-ginger-root-550-mg': brandMark('sundown-mark.png'),
+  'sundown-b403-concentrated-whole-food-multivitamin': brandMark('sundown-mark.png'),
+  'sundown-b403-high-potency-vitamin-c-1000-mg-5054': brandMark('sundown-mark.png'),
+  'sundown-b403-b12-500-mcg-5764': brandMark('sundown-mark.png'),
+  'sundown-b403-green-tea-extract-300-mg': brandMark('sundown-mark.png'),
+  'sundown-b403-black-cohosh-540-mg': brandMark('sundown-mark.png'),
+  'sundown-b403-ginkgo-biloba-60-mg': brandMark('sundown-mark.png'),
+  'sundown-b403-energy-support': brandMark('sundown-mark.png'),
+  'sundown-b403-concentrated-soy-isoflavones': brandMark('sundown-mark.png'),
+  'sundown-b403-high-potency-b12-250-mcg': brandMark('sundown-mark.png'),
+  'sundown-b403-evening-primrose-oil-1000-mg': brandMark('sundown-mark.png'),
+  'sundown-b405-prenatal-vitamin-and-mineral-formula': brandMark('sundown-mark.png'),
+  'sundown-b405-vitamins-to-go-specially-formulated-for-women': brandMark('sundown-mark.png'),
+  'sundown-b405-acai': brandMark('sundown-mark.png'),
+  'sundown-b405-advanced-formula-sunvite-active-adult-50': brandMark('sundown-mark.png'),
+  'sundown-b405-daily-multiple-vitamins-with-iron': brandMark('sundown-mark.png'),
+  'sundown-b405-odorless-garlic-56715': brandMark('sundown-mark.png'),
+  // Live magnesium 500 mg bottle is 180 caplets, UPC 030768301736. Not this code.
+  'sundown-b405-magnesium-500-mg': brandMark('sundown-mark.png'),
+  'sundown-b405-essential-electrolytes': brandMark('sundown-mark.png'),
+  'sundown-b405-natural-cold-pressed-flaxseed-oil-1000-mg': brandMark('sundown-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
