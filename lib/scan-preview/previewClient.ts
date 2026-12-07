@@ -3481,6 +3481,50 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b406-complete-multivitamin-gummies-frozen-ii': brandMark('sundown-mark.png'),
   // Princess page lists this as the 60-count. The front file did not come down.
   'sundown-b406-disney-princess-complete-multivitamin-gummies': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-07 5:30 AM PT batch 1.
+  // Tried each SKU on sundownnutrition.com. These codes are not the live
+  // bottle. A quick search did not turn up a clean upright front.
+  // Official mark. Per-id only. Not a letter. Not a text tile.
+  // Brand page 50-count is UPC 030768673680 and 120-count is 030768304171.
+  // Not this 2018 50-count code.
+  'sundown-b406-multivitamin-gummies-174988': brandMark('sundown-mark.png'),
+  // 16 fl oz. No noni page. Tea tree oil is the adjacent code 030768040130.
+  'sundown-b406-noni-liquid': brandMark('sundown-mark.png'),
+  // 60 microlozenges. Not the live 6,000 mcg dissolvable, UPC 030768185657.
+  // The only file was a 2016 label scan.
+  'sundown-b406-b12-5000-mcg': brandMark('sundown-mark.png'),
+  // 90 gummies. No omega-3 and D3 gummy page.
+  'sundown-b406-omega-3-and-vitamin-d3-gummies': brandMark('sundown-mark.png'),
+  // 30 microlozenges. Not the 60-count 6,000 mcg bottle.
+  'sundown-b406-sublingual-b12-5000-mcg': brandMark('sundown-mark.png'),
+  // 125 tablets. Not the essential iron 120-count bottle, UPC 030768412838.
+  'sundown-b406-iron-65-mg': brandMark('sundown-mark.png'),
+  // 100 strawberry wafers. No page.
+  'sundown-b406-chewable-probiotic-acidophilus-with-lactis-natural-strawberry-flavor': brandMark('sundown-mark.png'),
+  // 100 softgels. No vitamin A page.
+  'sundown-b406-vitamin-a-10-000-iu': brandMark('sundown-mark.png'),
+  // 30 stick packs. No page.
+  'sundown-b406-kids-non-gmo-multivitamin-fruit-punch-flavor': brandMark('sundown-mark.png'),
+  // 180 gummies. No Miles from Tomorrowland page.
+  'sundown-b406-kids-complete-multivitamin-disney-junior-miles-from-tomorrowland-gummi-75879': brandMark('sundown-mark.png'),
+  // 180 gummies. No Cars page.
+  'sundown-b406-complete-multivitamin-gummies-cars': brandMark('sundown-mark.png'),
+  // Sundown Kids, 30 gummies. Not the adult 60-count probiotic, UPC 030768742676.
+  'sundown-b406-probiotic-gummies-212219': brandMark('sundown-mark.png'),
+  // 180 gummies. No Incredibles page.
+  'sundown-b406-complete-multivitamin-gummies-incredibles-2': brandMark('sundown-mark.png'),
+  // 30 packets. No page.
+  'sundown-b406-vitamin-essentials': brandMark('sundown-mark.png'),
+  // 100 tablets. Not the odorless garlic softgels, UPC 030768055332.
+  'sundown-b406-garlic': brandMark('sundown-mark.png'),
+  // 180 gummies. Star Wars 60-count is UPC 076460684579. Not this code.
+  'sundown-b406-star-wars-complete-multivitamin-gummies-242661': brandMark('sundown-mark.png'),
+  // 180 gummies. Princess 60-count is 759427684323 and 200-count is 759427800259.
+  'sundown-b406-complete-multivitamin-gummies-princess': brandMark('sundown-mark.png'),
+  // 60 gummies. Not a live men's gummy code. The only file was a label scan.
+  'sundown-b406-men-s-multivitamin-gummies': brandMark('sundown-mark.png'),
+  // 30 softgels. Not a live omega page. The only file was a label scan.
+  'sundown-b406-vegetarian-omega-3-300-mg': brandMark('sundown-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -20914,6 +20958,10 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Brand-site front for UPC 030768742676. The bottle prints Probiotic + Immune
   // Gummies, 60 gummies. Not the Sundown Kids row, which has no barcode.
   'sundown-b406-probiotic-gummies': catalogShot('sundown-b406-probiotic-gummies.jpg'),
+  // Vitamins night run 2026-12-07 5:30 AM PT batch 1.
+  // Marvel Avengers complete gummies. The bottle prints 60 gummies.
+  // UPC 030768684556. Not the 180-count bottle.
+  'sundown-b406-complete-multivitamin-gummies-marvel-242667': catalogShot('sundown-b406-complete-multivitamin-gummies-marvel-242667.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
