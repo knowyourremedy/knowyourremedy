@@ -25274,3 +25274,30 @@ function previewCatalogVitaminsNight300Batch1() {
   assertBrandMark('sundown-b403-high-potency-vitamin-c-1000-mg', 'Sundown Naturals', 'sundown-mark.png');
 }
 previewCatalogVitaminsNight300Batch1();
+
+function previewCatalogVitaminsNight300Batch2() {
+  const ids = [
+    'sundown-b403-ginger-root-550-mg',
+    'sundown-b403-concentrated-whole-food-multivitamin',
+    'sundown-b403-high-potency-vitamin-c-1000-mg-5054',
+    'sundown-b403-b12-500-mcg-5764',
+    'sundown-b403-green-tea-extract-300-mg',
+    'sundown-b403-black-cohosh-540-mg',
+    'sundown-b403-ginkgo-biloba-60-mg',
+    'sundown-b403-energy-support',
+    'sundown-b403-concentrated-soy-isoflavones',
+    'sundown-b403-high-potency-b12-250-mcg',
+    'sundown-b403-evening-primrose-oil-1000-mg',
+    'sundown-b405-prenatal-vitamin-and-mineral-formula',
+    'sundown-b405-vitamins-to-go-specially-formulated-for-women',
+    'sundown-b405-acai',
+    'sundown-b405-advanced-formula-sunvite-active-adult-50',
+    'sundown-b405-daily-multiple-vitamins-with-iron',
+    'sundown-b405-odorless-garlic-56715',
+    'sundown-b405-magnesium-500-mg',
+    'sundown-b405-essential-electrolytes',
+    'sundown-b405-natural-cold-pressed-flaxseed-oil-1000-mg',
+  ];
+  for (const id of ids) assertBrandMark(id, 'Sundown Naturals', 'sundown-mark.png');
+}
+previewCatalogVitaminsNight300Batch2();
