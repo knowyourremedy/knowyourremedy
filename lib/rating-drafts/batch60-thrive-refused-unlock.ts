@@ -1323,7 +1323,7 @@ export const BATCH60_THRIVE_REFUSED_UNLOCK: RatingRecord[] = [
   row({
     id: 'om-lions-mane-powder',
     productName: 'Lion\'s Mane Mushroom Superfood Powder',
-    brand: 'OM',
+    brand: 'OM Mushrooms',
     category: VITAMINS,
     barcode: '892392002096',
     formulaId: 'om-lions-mane-powder',

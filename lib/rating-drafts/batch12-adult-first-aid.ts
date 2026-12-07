@@ -526,7 +526,7 @@ export const BATCH12_ADULT_FIRST_AID: RatingRecord[] = [
   {
     id: CALAMINE_PLAIN,
     productName: 'Calamine Lotion',
-    brand: 'Family Dollar',
+    brand: 'Family Wellness',
     category: FIRST_AID,
     barcode: '032251925559',
     formulaId: CALAMINE_PLAIN,

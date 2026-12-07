@@ -128,6 +128,7 @@ export default function ScanPreviewApp({
     selectedCategory: start?.tab === 'search' ? start.category : null,
     selectedVerdicts: start?.tab === 'search' ? start.verdicts : [],
     selectedForms: start?.tab === 'search' ? start.forms : [],
+    kidsOnly: start?.tab === 'search' ? start.kids : false,
     listScrollTop: 0,
   });
   const [cabinetLandKey, setCabinetLandKey] = useState(0);
@@ -219,6 +220,7 @@ export default function ScanPreviewApp({
         selectedCategory: parsed.category,
         selectedVerdicts: parsed.verdicts,
         selectedForms: parsed.forms,
+        kidsOnly: parsed.kids,
         listScrollTop: 0,
       }));
       if (parsed.item) {
@@ -240,6 +242,7 @@ export default function ScanPreviewApp({
       category: searchState.selectedCategory,
       verdicts: searchState.selectedVerdicts,
       forms: searchState.selectedForms ?? [],
+      kids: searchState.kidsOnly === true,
       item: productOpen && selectedId ? selectedId : null,
     };
     const previous = categoryCursor.current;

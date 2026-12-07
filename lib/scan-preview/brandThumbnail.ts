@@ -1,4 +1,5 @@
 import type { ProductImage, RatingRecord } from '@/lib/ratingRecord';
+import { canonicalBrand } from '@/lib/scan/brandNames';
 import { assignedBrandLogo, catalogProductPhoto } from '@/lib/scan-preview/previewClient';
 
 export type BrandThumbRecord = Pick<RatingRecord, 'id' | 'brand'> & {
@@ -8,7 +9,7 @@ export type BrandThumbRecord = Pick<RatingRecord, 'id' | 'brand'> & {
 };
 
 export function brandThumbKey(brand: string): string {
-  return brand.replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+  return canonicalBrand(brand).replace(/\s+/g, ' ').trim().toLocaleLowerCase();
 }
 
 function byId(a: BrandThumbRecord, b: BrandThumbRecord): number {

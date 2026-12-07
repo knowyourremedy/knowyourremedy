@@ -73,7 +73,7 @@ function gummy(args: {
   return finish({
     id: args.id,
     productName: args.productName,
-    brand: 'Reprise',
+    brand: 'Reprise Health',
     category: 'Vitamins',
     formulaId: args.id,
     form: 'gummy',
@@ -137,7 +137,7 @@ export const BATCH329_KYR6E_T134E: RatingRecord[] = [
   finish({
     id: 'bestie-b329-creatine',
     productName: 'Bestie Creatine (creatine monohydrate)',
-    brand: 'Bestie',
+    brand: 'Bestie Supplements',
     category: 'Vitamins',
     formulaId: 'bestie-b329-creatine',
     form: 'powder',

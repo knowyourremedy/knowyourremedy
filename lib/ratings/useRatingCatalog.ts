@@ -8,6 +8,7 @@ import {
   withPreviewHonestNote,
 } from '@/lib/scan-preview/previewClient';
 import { fetchAllRatingRecords } from '@/lib/ratings/supabaseRatings';
+import { canonicalBrand } from '@/lib/scan/brandNames';
 import { isSearchIndexStub } from '@/lib/search/searchIndex';
 
 export type RatingCatalogStatus = 'loading' | 'ready' | 'error';
@@ -30,9 +31,14 @@ const EMPTY: RatingCatalog = {
   count: 0,
 };
 
+function withCanonicalBrand(record: RatingRecord): RatingRecord {
+  const brand = canonicalBrand(record.brand);
+  return brand === record.brand ? record : { ...record, brand };
+}
+
 export function presentRatingRecord(record: RatingRecord): RatingRecord {
   try {
-    const shown = withPreviewHonestNote(record);
+    const shown = withCanonicalBrand(withPreviewHonestNote(record));
     if (!isSearchIndexStub(record) && record.inactiveIngredients.length > 0) return shown;
     const verdict = record.verdict;
     const next = shown.verdict === verdict ? shown : { ...shown, verdict };
@@ -40,7 +46,7 @@ export function presentRatingRecord(record: RatingRecord): RatingRecord {
     return next.searchIndexStub ? next : { ...next, searchIndexStub: true };
   } catch (err) {
     console.error('rating display overlay failed', record.id, err);
-    return record;
+    return withCanonicalBrand(record);
   }
 }
 

@@ -1,5 +1,6 @@
 import type { ActiveIngredient, Audience, RatingRecord } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import { canonicalBrand } from '@/lib/scan/brandNames';
 
 export type SearchIndexEntry = {
   id: string;
@@ -64,7 +65,7 @@ export async function fetchSearchIndex(): Promise<
       records.push(searchIndexEntryToRecord({
         id: entry.id,
         productName: entry.productName,
-        brand: entry.brand,
+        brand: canonicalBrand(entry.brand),
         category: entry.category,
         verdict: entry.verdict,
         formulaId: typeof entry.formulaId === 'string' ? entry.formulaId : undefined,

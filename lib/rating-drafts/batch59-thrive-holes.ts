@@ -2080,7 +2080,7 @@ export const BATCH59_THRIVE_HOLES: RatingRecord[] = [
   row({
     id: 'trace-magnesium-glycinate',
     productName: 'Magnesium Glycinate Capsules',
-    brand: 'Trace Minerals',
+    brand: 'Trace',
     category: VITAMINS,
     barcode: '878941008153',
     formulaId: 'trace-magnesium-glycinate',
@@ -2107,7 +2107,7 @@ export const BATCH59_THRIVE_HOLES: RatingRecord[] = [
   row({
     id: 'trace-liquid-ionic-d3-k2',
     productName: 'Liquid Ionic D3 & K2',
-    brand: 'Trace Minerals',
+    brand: 'Trace',
     category: VITAMINS,
     barcode: '878941006715',
     formulaId: 'trace-liquid-ionic-d3-k2',
@@ -2130,7 +2130,7 @@ export const BATCH59_THRIVE_HOLES: RatingRecord[] = [
   row({
     id: 'trace-beef-liver',
     productName: 'Beef Liver',
-    brand: 'Trace Minerals',
+    brand: 'Trace',
     category: VITAMINS,
     barcode: '878941007453',
     formulaId: 'trace-beef-liver',
@@ -2152,7 +2152,7 @@ export const BATCH59_THRIVE_HOLES: RatingRecord[] = [
   row({
     id: 'trace-probiotic-55-billion',
     productName: 'Probiotic 55 Billion',
-    brand: 'Trace Minerals',
+    brand: 'Trace',
     category: DIGESTIVE,
     barcode: '878941002120',
     formulaId: 'trace-probiotic-55-billion',
@@ -2175,7 +2175,7 @@ export const BATCH59_THRIVE_HOLES: RatingRecord[] = [
   row({
     id: 'trace-concentrace-drops',
     productName: 'ConcenTrace Trace Mineral Drops',
-    brand: 'Trace Minerals',
+    brand: 'Trace',
     category: VITAMINS,
     barcode: '878941000065',
     formulaId: 'trace-concentrace-drops',
@@ -2196,7 +2196,7 @@ export const BATCH59_THRIVE_HOLES: RatingRecord[] = [
   row({
     id: 'trace-mega-mag',
     productName: 'Mega-Mag Liquid Magnesium',
-    brand: 'Trace Minerals',
+    brand: 'Trace',
     category: VITAMINS,
     barcode: '878941000256',
     formulaId: 'trace-mega-mag',
@@ -2217,7 +2217,7 @@ export const BATCH59_THRIVE_HOLES: RatingRecord[] = [
   row({
     id: 'trace-40000-volts',
     productName: '40,000 Volts Electrolyte Concentrate',
-    brand: 'Trace Minerals',
+    brand: 'Trace',
     category: VITAMINS,
     barcode: '878941001109',
     formulaId: 'trace-40000-volts',
@@ -2241,7 +2241,7 @@ export const BATCH59_THRIVE_HOLES: RatingRecord[] = [
   row({
     id: 'trace-mg-glycinate-orange-dream',
     productName: 'Magnesium Glycinate Powder Orange Dream',
-    brand: 'Trace Minerals',
+    brand: 'Trace',
     category: VITAMINS,
     barcode: '878941008894',
     formulaId: 'trace-mg-glycinate-orange-dream',

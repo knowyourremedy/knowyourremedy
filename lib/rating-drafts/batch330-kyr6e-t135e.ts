@@ -76,7 +76,7 @@ function reprise(args: {
   return finish({
     id: args.id,
     productName: args.productName,
-    brand: 'Reprise',
+    brand: 'Reprise Health',
     category: 'Vitamins',
     formulaId: args.id,
     form: 'gummy',
@@ -110,7 +110,7 @@ function bestie(args: {
   return finish({
     id: args.id,
     productName: args.productName,
-    brand: 'Bestie',
+    brand: 'Bestie Supplements',
     category: 'Vitamins',
     formulaId: args.id,
     form: 'capsule',
@@ -161,7 +161,7 @@ export const BATCH330_KYR6E_T135E: RatingRecord[] = [
   finish({
     id: 'reprise-b330-jujube-45',
     productName: 'Reprise Jujube Seed Gummies (45 gummies)',
-    brand: 'Reprise',
+    brand: 'Reprise Health',
     category: 'Vitamins',
     formulaId: 'reprise-b330-jujube-45',
     form: 'gummy',
@@ -227,7 +227,7 @@ export const BATCH330_KYR6E_T135E: RatingRecord[] = [
   finish({
     id: 'bestie-b330-burn',
     productName: 'Bestie Burn Baby Burn (20 servings)',
-    brand: 'Bestie',
+    brand: 'Bestie Supplements',
     category: 'Vitamins',
     formulaId: 'bestie-b330-burn',
     form: 'powder',

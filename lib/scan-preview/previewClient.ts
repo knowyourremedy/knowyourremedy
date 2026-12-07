@@ -1,6 +1,7 @@
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { chainCount } from '@/lib/retailChainCoverage';
 import { retargetStarredScanIds, withoutSameScan } from '@/lib/scan/historyDedupe';
+import { brandMarkFile, canonicalBrand } from '@/lib/scan/brandNames';
 import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
 import { readInstantGradePanel, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
 import type { LabelIdentity } from '@/lib/scan/similarCatalog';
@@ -3859,7 +3860,9 @@ const PREVIEW_ID_BRAND_TEXT: Record<string, string> = {
 
 function brandMarkImage(brand: string | undefined): ProductImage | undefined {
   if (!brand) return undefined;
-  return PREVIEW_BRAND_MARK[brandKey(brand)];
+  const file = brandMarkFile(canonicalBrand(brand));
+  if (file) return brandMark(file);
+  return PREVIEW_BRAND_MARK[brandKey(canonicalBrand(brand))] ?? PREVIEW_BRAND_MARK[brandKey(brand)];
 }
 
 // Letter tile when there is no exact SKU overlay and no brand-mark file.

@@ -31,7 +31,7 @@ export const BATCH497_KYR6E_T391U: RatingRecord[] = [
   {
     id: 'bestie-b497-glow-up-60',
     productName: 'Glow Up - The Skin, Hair and Gut Bestie',
-    brand: 'Bestie',
+    brand: 'Bestie Supplements',
     category: 'Vitamins',
     formulaId: 'bestie-b497-glow-up-60',
     form: 'capsule',

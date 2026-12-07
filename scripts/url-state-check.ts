@@ -13,6 +13,7 @@ same('parse', parsed, {
   category: 'Allergies',
   verdicts: ['clean', 'caution'],
   forms: ['Liquid & Drops'],
+  kids: false,
   item: 'aleve-liquid-gels',
 });
 
@@ -24,7 +25,7 @@ if (!round.includes('barcode=025866592988') || !round.includes('extra=1')) {
 }
 
 const history = applyViewToSearch(round, { ...parsed, tab: 'history', item: null });
-if (/[?&](cat|q|verdict|form|item)=/.test(history)) throw new Error(`search params stayed ${history}`);
+if (/[?&](cat|q|verdict|form|kids|item)=/.test(history)) throw new Error(`search params stayed ${history}`);
 if (!history.includes('tab=history') || !history.includes('barcode=025866592988')) {
   throw new Error(`history url ${history}`);
 }
@@ -45,6 +46,7 @@ const filtered = applyViewToSearch('', {
   category: 'Liver',
   verdicts: ['caution'],
   forms: ['Liquid & Drops'],
+  kids: true,
   item: null,
 });
 const cleared = applyViewToSearch(filtered, {
@@ -53,14 +55,16 @@ const cleared = applyViewToSearch(filtered, {
   category: null,
   verdicts: [],
   forms: [],
+  kids: false,
   item: null,
 });
 const clearedView = parseViewSearch(cleared);
-if (clearedView.category !== null || clearedView.verdicts.length > 0 || clearedView.forms.length > 0) {
+if (clearedView.category !== null || clearedView.verdicts.length > 0 || clearedView.forms.length > 0 || clearedView.kids) {
   throw new Error(`cleared category kept filters ${cleared}`);
 }
-if (cleared.includes('cat=') || cleared.includes('verdict=') || cleared.includes('form=')) {
+if (cleared.includes('cat=') || cleared.includes('verdict=') || cleared.includes('form=') || cleared.includes('kids=')) {
   throw new Error(`cleared url kept filters ${cleared}`);
 }
+if (!filtered.includes('kids=1')) throw new Error(`kids filter was dropped ${filtered}`);
 
 console.log('url state checks ok');
