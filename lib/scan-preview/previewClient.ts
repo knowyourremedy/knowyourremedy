@@ -3732,6 +3732,27 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'estroven-b429-complete-multi-symptom-60-caplets': brandMark('estroven-mark.png'),
   // Weight Management front does not print a count. The 30 keeps the carton. Not the 60.
   'estroven-b430-weight-management-60-capsules': brandMark('estroven-mark.png'),
+  // Vitamins daytime run 2026-12-07 batch 4.
+  // Tried each SKU on the brand site, then one image search when the exact pack was missing.
+  // Official mark. Per-id only. Not a letter. Not a text tile.
+  // Live AREDS Lutein face is the 120-count. Not the 50.
+  'preservision-b431-areds-lutein-50': brandMark('preservision-mark.png'),
+  // Live chewable face is 60 tablets. This row is 70.
+  'preservision-b432-areds-2-chewables-70': brandMark('preservision-mark.png'),
+  // Original AREDS soft-gel face does not print 60 or 120. Counts do not share a file.
+  'preservision-b432-areds-soft-gels-60': brandMark('preservision-mark.png'),
+  'preservision-b432-areds-soft-gels-120': brandMark('preservision-mark.png'),
+  // focusfactor.com did not load. One search did not turn up a clean upright front of that flavor or count.
+  'focus-factor-b433-shot-extra-pineapple-59ml': brandMark('focusfactor-mark.png'),
+  'focus-factor-b433-shot-extra-peach-mango-59ml': brandMark('focusfactor-mark.png'),
+  'focus-factor-b433-shot-berry-twang-59ml': brandMark('focusfactor-mark.png'),
+  'focus-factor-b433-shot-tropical-punch-59ml': brandMark('focusfactor-mark.png'),
+  'focus-factor-b434-kids-formula-60': brandMark('focusfactor-mark.png'),
+  'focus-factor-b434-kids-formula-150': brandMark('focusfactor-mark.png'),
+  'focus-factor-b434-kids-extra-strength-120': brandMark('focusfactor-mark.png'),
+  'focus-factor-b434-energy-berry-12': brandMark('focusfactor-mark.png'),
+  'focus-factor-b434-energy-pineapple-12': brandMark('focusfactor-mark.png'),
+  'focus-factor-b434-energy-rainbow-12': brandMark('focusfactor-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21326,6 +21347,20 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'estroven-b430-mood-boost-30-caplets': catalogShot('estroven-b430-mood-boost-30-caplets.jpg'),
   // AREDS 2 Formula. The box and bottle print 120 mini soft gels.
   'preservision-b431-areds-2-minigels-120': catalogShot('preservision-b431-areds-2-minigels-120.jpg'),
+  // Vitamins daytime run 2026-12-07 batch 4.
+  // Upright fronts. Exact name and count. Sibling counts do not share a file.
+  // AREDS 2 vegan. The bottle prints 120 soft gels and Certified Vegan. Not the mini gels.
+  'preservision-b431-areds-2-vegan-120': catalogShot('preservision-b431-areds-2-vegan-120.jpg'),
+  // AREDS 2 + CoQ10. The box and bottle print 100 soft gels and CoQ10 100 mg.
+  'preservision-b431-areds-2-coq10-100': catalogShot('preservision-b431-areds-2-coq10-100.jpg'),
+  // AREDS Lutein. The box and bottle print 120 soft gels. Not the 50.
+  'preservision-b431-areds-lutein-120': catalogShot('preservision-b431-areds-lutein-120.jpg'),
+  // AREDS 2 + Multivitamin. The box prints 100 soft gels.
+  'preservision-b432-areds-2-multivitamin-100': catalogShot('preservision-b432-areds-2-multivitamin-100.jpg'),
+  // AREDS3. The box prints 120 soft gels.
+  'preservision-b432-areds3-120': catalogShot('preservision-b432-areds3-120.jpg'),
+  // Lion's Mane Plus. The bottle prints 60 veggie caps.
+  'focus-factor-b433-lions-mane-plus-60': catalogShot('focus-factor-b433-lions-mane-plus-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
