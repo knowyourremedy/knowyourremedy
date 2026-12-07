@@ -3439,6 +3439,48 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b406-complete-multivitamin-gummies-toy-story-4': brandMark('sundown-mark.png'),
   // Live odorless garlic is UPC 030768055332, 250 softgels.
   'sundown-b406-enteric-coated-odor-free-garlic': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-07 4:15 AM PT batch 3.
+  // Tried each SKU on sundownnutrition.com. These codes are not the live
+  // bottle, or the count-specific front did not come down. Official mark.
+  // Per-id only. Not a letter. Not a text tile.
+  // No squeeze packet page for this code.
+  'sundown-b406-omega-squeeze-n-go-natural-orange-flavor': brandMark('sundown-mark.png'),
+  // Not the 5,000 mcg or 6,000 mcg dissolvable B12.
+  'sundown-b406-sublingual-b12-500-mcg-delicious-natural-cherry-flavor': brandMark('sundown-mark.png'),
+  // Live B-complex tablets are UPC 030768006013, 100 count. Not this 50-count.
+  'sundown-b406-b-100-complex': brandMark('sundown-mark.png'),
+  // Live magnesium is 500 mg. Not this 250 mg code.
+  'sundown-b406-magnesium-250-mg': brandMark('sundown-mark.png'),
+  // Live alpha-lipoic acid is 600 mg capsules. Not this 50 mg code.
+  'sundown-b406-alpha-lipoic-acid-50-mg': brandMark('sundown-mark.png'),
+  // No Doc McStuffins page.
+  'sundown-b406-kids-complete-multivitamin-disney-junior-doc-mcstuffins-gummies': brandMark('sundown-mark.png'),
+  // Frozen page lists this as the 200-count. Archived fronts are the 60-count file.
+  'sundown-b406-kids-complete-multivitamin-disney-frozen-gummies': brandMark('sundown-mark.png'),
+  // Princess page lists this as the 200-count. Archived fronts are the 60-count file.
+  'sundown-b406-kids-complete-multivitamin-disney-princess-gummies-76001': brandMark('sundown-mark.png'),
+  // Not the live fish oil bottles.
+  'sundown-b406-odorless-triple-strength-fish-oil-1400-mg': brandMark('sundown-mark.png'),
+  // Not the 120-count multivitamin gummies, UPC 030768304171.
+  'sundown-b406-adult-multivitamin-gummies-with-vitamin-d3': brandMark('sundown-mark.png'),
+  // Not the 50-count calcium gummies, UPC 030768529574.
+  'sundown-b406-calcium-600-mg-vitamin-d3-600-iu-gummies': brandMark('sundown-mark.png'),
+  // Spider-Man page lists this 180-count UPC. The front file did not come down.
+  'sundown-b406-complete-multivitamin-gummies-marvel': brandMark('sundown-mark.png'),
+  // No barcode. Not the biotin-and-collagen raspberry bottle.
+  'sundown-b406-women-s-multivitamin-gummies-with-biotin-raspberry-flavored': brandMark('sundown-mark.png'),
+  // No kids complete multivitamin page for this code.
+  'sundown-b406-kids-complete-multivitamin-gummies': brandMark('sundown-mark.png'),
+  // No assorted-fruit women's gummy page for this code.
+  'sundown-b406-women-s-multivitamin-gummies-assorted-fruit-flavors': brandMark('sundown-mark.png'),
+  // Star Wars page lists this 60-count UPC. The front file did not come down.
+  'sundown-b406-star-wars-complete-multivitamin-gummies': brandMark('sundown-mark.png'),
+  // Frozen page lists this as the 60-count. The front file did not come down.
+  'sundown-b406-disney-frozen-ii-complete-multivitamin-gummies': brandMark('sundown-mark.png'),
+  // Frozen page lists this as the 180-count. Archived fronts are the 60-count file.
+  'sundown-b406-complete-multivitamin-gummies-frozen-ii': brandMark('sundown-mark.png'),
+  // Princess page lists this as the 60-count. The front file did not come down.
+  'sundown-b406-disney-princess-complete-multivitamin-gummies': brandMark('sundown-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -20868,6 +20910,10 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b406-biotin-gummies-1000-mcg': catalogShot('sundown-b406-biotin-gummies-1000-mcg.jpg'),
   // Calcium gummies plus D3. The bottle prints 50 gummies, cherry and peach. UPC 030768529574.
   'sundown-b406-calcium-gummies-plus-vitamin-d3': catalogShot('sundown-b406-calcium-gummies-plus-vitamin-d3.jpg'),
+  // Vitamins night run 2026-12-07 4:15 AM PT batch 3.
+  // Brand-site front for UPC 030768742676. The bottle prints Probiotic + Immune
+  // Gummies, 60 gummies. Not the Sundown Kids row, which has no barcode.
+  'sundown-b406-probiotic-gummies': catalogShot('sundown-b406-probiotic-gummies.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
