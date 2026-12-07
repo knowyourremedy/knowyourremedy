@@ -3691,6 +3691,27 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'barleans-b419-kid-s-omega-burst-dha-fruit-chews-30-chew-s': brandMark('barleans-mark.png'),
   // 5.7 oz chocolate mint, UPC 705875801188. Not on barleans.com.
   'barleans-b419-cbd-hemp-oil-chocolate-mint-5-7-oz-s': brandMark('barleans-mark.png'),
+  // Vitamins daytime run 2026-12-07 batch 2.
+  // Tried each SKU on the brand site, then one image search when the exact pack was missing.
+  // No clean upright front of that exact pack. Official mark.
+  // Per-id only. Not a letter. Not a text tile.
+  // 12 oz, UPC 705875800624. Not on barleans.com. Search did not turn up a clean front.
+  'barleans-b419-antioxidant-blend-12-oz-s': brandMark('barleans-mark.png'),
+  // 12 oz, UPC 705875800631. Not on barleans.com. Search did not turn up a clean front.
+  'barleans-b419-superfruit-blend-12-oz-s': brandMark('barleans-mark.png'),
+  // Balance Support 60 and 90. The live lipoflavonoid.com face is the 30-count only.
+  'lipoflavonoid-b420-balance-support-60-count': brandMark('lipoflavonoid-mark.png'),
+  'lipoflavonoid-b420-balance-support-90-count': brandMark('lipoflavonoid-mark.png'),
+  // Muscle + Heart 60 and 180. slowmag.com shows the 120-count carton only.
+  'slowmag-b422-muscle-heart-60-count': brandMark('slowmag-mark.png'),
+  'slowmag-b422-muscle-heart-180-count': brandMark('slowmag-mark.png'),
+  // Live Organic Protein tubs are 1.25 lb. These rows are 1.5 lb and 1.35 lb.
+  'purelyinspired-b424-organic-protein-decadent-chocolate-1-5-pound': brandMark('purelyinspired-mark.png'),
+  'purelyinspired-b424-organic-protein-french-vanilla-1-35-lb': brandMark('purelyinspired-mark.png'),
+  // Live collagen peptides tub prints 14.46 oz. This row is 1 pound.
+  'purelyinspired-b424-collagen-peptides-1-pound': brandMark('purelyinspired-mark.png'),
+  // Live unflavored greens tub prints 10.75 oz. This row is 8.54 oz.
+  'purelyinspired-b425-organic-greens-unflavored-8-54-ounce': brandMark('purelyinspired-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21237,6 +21258,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Total Omega orange crème. The bottle prints 8 oz / 227 g. UPC 705875000352.
   // Not the 16 oz bottle.
   'barleans-b419-total-omega-orange-creme-227-gram-s': catalogShot('barleans-b419-total-omega-orange-creme-227-gram-s.jpg'),
+  // Vitamins daytime run 2026-12-07 batch 2.
+  // Upright fronts. Exact name and size. Sibling counts do not share a file.
+  // Plant Based Omega-3 blackberry smoothie. The bottle prints 16 oz (1 lb) 454 g and 2,968 mg. UPC 705875000390.
+  // Not the 8 oz swirl.
+  'barleans-b419-plant-based-omega-3-blackberry-smoothie-2-968-mg-16-ounce-s': catalogShot('barleans-b419-plant-based-omega-3-blackberry-smoothie-2-968-mg-16-ounce-s.jpg'),
+  // Ear Ringing. The bottle prints 150 caplets.
+  'lipoflavonoid-b420-ear-ringing-150-count': catalogShot('lipoflavonoid-b420-ear-ringing-150-count.jpg'),
+  // Ear Ringing. The bottle prints 500 caplets. Not the 150.
+  'lipoflavonoid-b420-ear-ringing-500-count': catalogShot('lipoflavonoid-b420-ear-ringing-500-count.jpg'),
+  // Balance Support. The carton and bottle print 30 caplets. UPC 889476513005.
+  // Not the 60 or 90.
+  'lipoflavonoid-b420-balance-support-30-count': catalogShot('lipoflavonoid-b420-balance-support-30-count.jpg'),
+  // Muscle Health + Recovery gummies. The bottle prints 60 gummies. UPC 367618117606.
+  'slowmag-b421-muscle-health-recovery-gummies-60-count': catalogShot('slowmag-b421-muscle-health-recovery-gummies-60-count.jpg'),
+  // Muscle + Heart. The carton prints 120 delayed-release tablets. Not the 60 or 180.
+  'slowmag-b422-muscle-heart-120-count': catalogShot('slowmag-b422-muscle-heart-120-count.jpg'),
+  // 7-Day Cleanse. The box prints 42 capsules.
+  'purelyinspired-b423-7-day-cleanse-42-capsules': catalogShot('purelyinspired-b423-7-day-cleanse-42-capsules.jpg'),
+  // Healthy Beets. The tub prints unflavored, net wt 11.25 oz (313 g). UPC 631656716474.
+  'purelyinspired-b423-healthy-beets-11-25-ounce': catalogShot('purelyinspired-b423-healthy-beets-11-25-ounce.jpg'),
+  // Blue Light. The box prints 30 mini soft gels.
+  'ocuvite-b426-blue-light-30-softgels': catalogShot('ocuvite-b426-blue-light-30-softgels.jpg'),
+  // Eye Performance. The box prints 50 soft gels. Not the Blue Light 30.
+  'ocuvite-b426-eye-performance-50-count': catalogShot('ocuvite-b426-eye-performance-50-count.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
