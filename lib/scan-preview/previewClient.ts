@@ -3601,6 +3601,34 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // 16 oz ginger peach, UPC 705875802208. Not on barleans.com.
   // Not the mango peach fish oil.
   'barleans-b412-plant-based-omega-3-ginger-peach-swirl-16-ounce-s': brandMark('barleans-mark.png'),
+  // Vitamins night run 2026-12-07 6:45 AM PT batch 2.
+  // Tried each SKU on barleans.com, then one image search.
+  // No clean upright front of that exact pack. Official mark.
+  // Per-id only. Not a letter. Not a text tile.
+  // 16 oz pink lemonade, UPC 705875802222. Not on barleans.com.
+  'barleans-b412-plant-based-omega-3-pink-lemonade-swirl-16-ounce-s': brandMark('barleans-mark.png'),
+  // UPC 705875802178 is the live D3 + K2 pink lemonade. Not this plain D3.
+  'barleans-b412-liquid-vitamin-d3-125-mcg-5000-iu-5-6-ounce-s': brandMark('barleans-mark.png'),
+  // No barcode. Live fish oil is Lemon Crème, UPC 705875600040. Not Lemon Zest.
+  'barleans-b412-omega-swirl-fish-oil-lemon-zest-16-oz': brandMark('barleans-mark.png'),
+  // 16 oz mango fusion flax, UPC 705875660044. Not on barleans.com.
+  'barleans-b413-omega-swirl-flax-oil-mango-fusion-16-oz': brandMark('barleans-mark.png'),
+  // 8 oz mango fusion flax, UPC 705875160025. Not the 16 oz bottle.
+  'barleans-b413-omega-swirl-flax-oil-mango-fusion-8-oz': brandMark('barleans-mark.png'),
+  // 30 softgels, UPC 705875802024. Not on barleans.com.
+  'barleans-b413-ideal-cbd-hemp-oil-sofgels-15-mg-30-softgel-s': brandMark('barleans-mark.png'),
+  // 60 softgels, UPC 705875801126. Not the 30-count.
+  'barleans-b413-ideal-cbd-hemp-oil-sofgels-15-mg-60-softgel-s': brandMark('barleans-mark.png'),
+  // 8 oz, UPC 705875000338. The live pomegranate blueberry bottle is 16 oz.
+  'barleans-b413-total-omega-vegan-swirl-pomegranate-blueberry-8-oz': brandMark('barleans-mark.png'),
+  // No barcode. The live 16 oz bottle prints Master Blend. That is a later row.
+  'barleans-b413-total-omega-3-6-9-lemonade-flavor-16-fluid-ounce-s': brandMark('barleans-mark.png'),
+  // 1.5 fl oz mint, UPC 705875801164. Not on barleans.com.
+  'barleans-b413-ideal-cbd-hemp-oil-natural-mint-1-5-fluid-ounce-s': brandMark('barleans-mark.png'),
+  // 60 raspberry gummies, UPC 705875800587. Not on barleans.com.
+  'barleans-b415-probiotic-gummies-raspberry-60-gummie-s': brandMark('barleans-mark.png'),
+  // 12 fl oz, UPC 705875100113. Not on barleans.com.
+  'barleans-b415-omega-twin-with-flax-lignans-12-fluid-ounce-s': brandMark('barleans-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21094,6 +21122,24 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'barleans-b412-stomach-repair-vanilla-chai-flavor-6-35-ounce-s': catalogShot('barleans-b412-stomach-repair-vanilla-chai-flavor-6-35-ounce-s.jpg'),
   // Eye Remedy tangerine smoothie. The bottle prints 16 oz (1 lb) 454 g. UPC 705875600217.
   'barleans-b412-eye-remedy-tangerine-smoothie-16-ounce-s': catalogShot('barleans-b412-eye-remedy-tangerine-smoothie-16-ounce-s.jpg'),
+  // Vitamins night run 2026-12-07 6:45 AM PT batch 2.
+  // Upright fronts from barleans.com. Exact name and size. Sibling sizes do not share a file.
+  // Omega Pals Lipsmackin' Citrus. The bottle prints 8 oz / 227 g. UPC 705875801041.
+  'barleans-b413-omega-pals-lipsmackin-citrus-8-ounce-s': catalogShot('barleans-b413-omega-pals-lipsmackin-citrus-8-ounce-s.jpg'),
+  // Omega Pals Sensational Straw-nana. The bottle prints 8 oz / 227 g. UPC 705875801034.
+  'barleans-b413-omega-pals-sensational-straw-nana-flavor-8-ounce-s': catalogShot('barleans-b413-omega-pals-sensational-straw-nana-flavor-8-ounce-s.jpg'),
+  // Strawberry banana smoothie. The bottle prints 8 oz / 227 g. UPC 705875000291.
+  'barleans-b413-omega-3-strawberry-banana-smoothie-8-ounce-s': catalogShot('barleans-b413-omega-3-strawberry-banana-smoothie-8-ounce-s.jpg'),
+  // Strawberry banana smoothie. The bottle prints 16 oz (1 lb) 454 g. UPC 705875000260.
+  'barleans-b413-omega-3-strawberry-banana-16-ounce-s': catalogShot('barleans-b413-omega-3-strawberry-banana-16-ounce-s.jpg'),
+  // Total Omega pomegranate blueberry. The bottle prints 16 oz (1 lb) 454 g. UPC 705875002776.
+  'barleans-b413-seriously-delicious-total-omega-pomegranate-blueberry-smoothie-16-ounc': catalogShot('barleans-b413-seriously-delicious-total-omega-pomegranate-blueberry-smoothie-16-ounc.jpg'),
+  // Evening primrose oil. The bottle prints 60 softgels. UPC 705875100175.
+  'barleans-b414-evening-primrose-oil-60-softgel-s': catalogShot('barleans-b414-evening-primrose-oil-60-softgel-s.jpg'),
+  // Evening primrose oil. The bottle prints 120 softgels. UPC 705875100182.
+  'barleans-b414-evening-primrose-oil-120-softgel-s': catalogShot('barleans-b414-evening-primrose-oil-120-softgel-s.jpg'),
+  // Nurture Essential Woman. The bottle prints 120 softgels.
+  'barleans-b415-nurture-essential-woman-120-softgel-s': catalogShot('barleans-b415-nurture-essential-woman-120-softgel-s.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
