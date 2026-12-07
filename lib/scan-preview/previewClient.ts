@@ -23012,6 +23012,7 @@ export type PreviouslyScannedItem = {
   identity?: LabelIdentity;
   title?: string;
   panel?: InstantGradeLine[];
+  honestNote?: string;
 };
 
 type ScannedListener = () => void;
@@ -23034,7 +23035,9 @@ function readIdentity(value: unknown): LabelIdentity | undefined {
     return undefined;
   }
   if (!item.actives.every((active) => typeof active === 'string')) return undefined;
-  return { productName: item.productName, category: item.category, actives: item.actives };
+  const identity: LabelIdentity = { productName: item.productName, category: item.category, actives: item.actives };
+  if (typeof item.form === 'string' && item.form.trim()) identity.form = item.form.trim();
+  return identity;
 }
 
 function readScannedItem(value: unknown): PreviouslyScannedItem | null {
@@ -23062,6 +23065,7 @@ function readScannedItem(value: unknown): PreviouslyScannedItem | null {
   if (identity) next.identity = identity;
   if (panel) next.panel = panel;
   if (typeof item.title === 'string' && item.title.trim()) next.title = item.title.trim();
+  if (typeof item.honestNote === 'string' && item.honestNote.trim()) next.honestNote = item.honestNote.trim();
   return next;
 }
 

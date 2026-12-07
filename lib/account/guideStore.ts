@@ -43,14 +43,6 @@ export function markGuideSeen(scope: string) {
   if (read(PENDING) === scope) remove(PENDING);
 }
 
-export function hintOff(id: string): boolean {
-  return read(`${HINT_PREFIX}${id}`) === '1';
-}
-
-export function setHintOff(id: string) {
-  write(`${HINT_PREFIX}${id}`, '1');
-}
-
 export function clearTips(userId: string) {
   try {
     const keys = Object.keys(window.localStorage);
