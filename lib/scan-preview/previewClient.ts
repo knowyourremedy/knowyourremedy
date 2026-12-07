@@ -3629,6 +3629,36 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'barleans-b415-probiotic-gummies-raspberry-60-gummie-s': brandMark('barleans-mark.png'),
   // 12 fl oz, UPC 705875100113. Not on barleans.com.
   'barleans-b415-omega-twin-with-flax-lignans-12-fluid-ounce-s': brandMark('barleans-mark.png'),
+  // Vitamins night run 2026-12-07 6:45 AM PT batch 3.
+  // Tried each SKU on barleans.com, then one image search.
+  // No clean upright front of that exact pack. Official mark.
+  // Per-id only. Not a letter. Not a text tile.
+  // 5.6 oz mixed red berry, UPC 705875660020. Not on barleans.com.
+  'barleans-b416-heart-remedy-omega-swirl-mixed-red-berry-5-6-ounce-s': brandMark('barleans-mark.png'),
+  // 11.2 oz mountain berry, UPC 705875660013. Not on barleans.com.
+  'barleans-b416-joint-remedy-omega-swirl-mountain-berry-11-2-oz': brandMark('barleans-mark.png'),
+  // 5.6 oz lemon drop, UPC 705875802017. Not on barleans.com.
+  'barleans-b416-cbd-hemp-oil-lemon-drop-5-6-oz-s': brandMark('barleans-mark.png'),
+  // 16 oz fresh apple, UPC 705875000468. Not on barleans.com.
+  'barleans-b416-cla-fresh-apple-16-ounce-s': brandMark('barleans-mark.png'),
+  // 12 oz, UPC 705875800617. Not on barleans.com.
+  'barleans-b416-energy-blend-12-oz-s': brandMark('barleans-mark.png'),
+  // 30 softgels, UPC 705875060035. Not on barleans.com.
+  'barleans-b417-joint-remedy-30-softgel-s': brandMark('barleans-mark.png'),
+  // 60 softgels. No barcode. Not on barleans.com.
+  'barleans-b418-joint-relief-60-softgel-s': brandMark('barleans-mark.png'),
+  // 60 softgels. No barcode. Not on barleans.com.
+  'barleans-b418-wild-and-whole-krill-oil-60-softgel-s': brandMark('barleans-mark.png'),
+  // 90 softgels. No barcode. Not on barleans.com.
+  'barleans-b418-wild-and-whole-alaskan-salmon-oil-90-softgel-s': brandMark('barleans-mark.png'),
+  // 180 softgels. No barcode. Not the 90-count.
+  'barleans-b418-alaskan-salmon-oil-180-softgel-s': brandMark('barleans-mark.png'),
+  // 30 softgels, UPC 705875802086. Not on barleans.com.
+  'barleans-b418-cbd-more-25-mg-30-softgel-s': brandMark('barleans-mark.png'),
+  // 1.5 fl oz mint, UPC 705875800952. Not on barleans.com.
+  'barleans-b418-organic-ideal-cbd-10-mg-mint-1-5-fluid-ounce-s': brandMark('barleans-mark.png'),
+  // 8.78 oz berry, UPC 705875300087. Live greens are 8.47 oz natural flavor.
+  'barleans-b418-greens-natural-berry-flavor-8-78-oz': brandMark('barleans-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21140,6 +21170,23 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'barleans-b414-evening-primrose-oil-120-softgel-s': catalogShot('barleans-b414-evening-primrose-oil-120-softgel-s.jpg'),
   // Nurture Essential Woman. The bottle prints 120 softgels.
   'barleans-b415-nurture-essential-woman-120-softgel-s': catalogShot('barleans-b415-nurture-essential-woman-120-softgel-s.jpg'),
+  // Vitamins night run 2026-12-07 6:45 AM PT batch 3.
+  // Upright fronts from barleans.com. Exact name and size. Sibling sizes do not share a file.
+  // Omega Pals Hooty Fruity Tangerine. The bottle prints 8 oz / 227 g. UPC 705875801058.
+  'barleans-b415-omega-pals-hooty-fuity-tangerine-8-ounce-s': catalogShot('barleans-b415-omega-pals-hooty-fuity-tangerine-8-ounce-s.jpg'),
+  // Coconut MCT oil. The bottle prints 16 oz (1 lb) 454 g. UPC 705875000475.
+  'barleans-b416-mct-oil-coconut-16-ounce-s': catalogShot('barleans-b416-mct-oil-coconut-16-ounce-s.jpg'),
+  // Passion pineapple smoothie. The bottle prints 16 oz (1 lb) 454 g. UPC 705875660037.
+  'barleans-b416-high-potency-omega-3-passion-pineapple-smoothie-16-oz-s': catalogShot('barleans-b416-high-potency-omega-3-passion-pineapple-smoothie-16-oz-s.jpg'),
+  // Mango peach smoothie. The bottle prints 8 oz / 227 g. UPC 705875600064.
+  // Not the 16 oz bottle.
+  'barleans-b416-omega-3-mango-peach-smoothie-8-ounce-s': catalogShot('barleans-b416-omega-3-mango-peach-smoothie-8-ounce-s.jpg'),
+  // Fresh Catch Ultra EPA-DHA. The bottle prints orange flavor, 60 softgels. UPC 705875610063.
+  'barleans-b416-fresh-catch-ultra-epa-dha-fish-oil-orange-flavor-60-softgel-s': catalogShot('barleans-b416-fresh-catch-ultra-epa-dha-fish-oil-orange-flavor-60-softgel-s.jpg'),
+  // Master Blend Total Omega 3-6-9 lemonade. The bottle prints 16 fl oz (1 pt) 473 mL. UPC 705875000246.
+  'barleans-b418-master-blend-total-omega-3-6-9-lemonade-flavor-16-fluid-ounce-s': catalogShot('barleans-b418-master-blend-total-omega-3-6-9-lemonade-flavor-16-fluid-ounce-s.jpg'),
+  // Master Blend Total Omega 3-6-9 lemonade. The bottle prints 90 softgels. UPC 705875100205.
+  'barleans-b418-total-omega-3-6-9-lemonade-flavor-90-softgel-s': catalogShot('barleans-b418-total-omega-3-6-9-lemonade-flavor-90-softgel-s.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
