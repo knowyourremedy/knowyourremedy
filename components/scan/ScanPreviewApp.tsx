@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createClient } from '@supabase/supabase-js';
 import type { RatingRecord } from '@/lib/ratingRecord';
+import { touchLastActive } from '@/lib/account/lastActive';
 import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import { normalizeBarcode } from '@/lib/scan/outOfScope';
 import { fetchRatingByBarcode, fetchRatingById } from '@/lib/ratings/supabaseRatings';
@@ -358,6 +359,7 @@ export default function ScanPreviewApp({
   }
 
   function lookupBarcode(code: string) {
+    void touchLastActive();
     const candidates = barcodeCandidates(code);
     if (candidates.length === 0) return;
     setLookupBusy(true);
