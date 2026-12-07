@@ -31,6 +31,8 @@ export type InstantGradeResult = {
   matched: string[];
   flags: IngredientFlag[];
   confirmCandidate: ConfirmCandidate | null;
+  /** Named-inside breakdown. Empty when the line did not need one. */
+  honestNote: string;
 };
 
 const LOCK_KEYS = Object.keys(INSTANT_LOCKS);
@@ -167,6 +169,22 @@ function classify(raw: string, unclear: boolean): Classified {
       },
     };
   }
+  if (!unclear) {
+    const inherited = inheritedTier(key);
+    if (inherited) {
+      return {
+        kind: 'locked',
+        flag: {
+          name: raw.trim(),
+          riskLevel: inherited,
+          source: inherited === 'cleared'
+            ? 'Methodology exact token (instant grade juice or base)'
+            : 'Methodology exact token (instant grade inherited lock)',
+          ...(inherited === 'cleared' || inherited === 'moderate' ? { stackCountExempt: true } : {}),
+        },
+      };
+    }
+  }
   if (unclear || looksUnreadable(key, raw) || fragmentOfLock(key)) {
     return { kind: 'read-failure', text: raw.trim() };
   }
@@ -231,6 +249,130 @@ export function inactiveGradeBlocksPublish(grade: Pick<InstantGradeResult, 'grad
   return !grade.graded || grade.unknown.length > 0 || grade.unsettled.length > 0 || grade.readFailures.length > 0;
 }
 
+const TIER_RANK: Record<RiskLevel, number> = { cleared: 0, limited: 1, moderate: 2, high: 3 };
+
+const NEUTRAL_WORD = new Set(['fruit', 'fruits', 'organic', 'natural', 'pure']);
+
+const VAGUE_BASE = new Set([
+  'oil',
+  'oils',
+  'vegetable oil',
+  'vegetable oils',
+  'color',
+  'colors',
+  'color added',
+  'colors added',
+  'flavor',
+  'flavors',
+  'natural flavor',
+  'natural flavors',
+  'natural color',
+  'natural colors',
+]);
+
+function damningKey(key: string): boolean {
+  return /\b(?:hydrogenated|artificial|partially)\b/.test(key) || key.includes('in lozenges');
+}
+
+function juiceCleared(key: string): boolean {
+  if (/high fructose|\bhfcs\b/.test(key) || damningKey(key)) return false;
+  return /\b(?:fruit|vegetable)s?\b/.test(key) && /\b(?:juice|puree|concentrate|powder)s?\b/.test(key);
+}
+
+/** Drop fruit/organic/natural/pure to a locked base. A damning word stops the guess. */
+function inheritedTier(key: string): RiskLevel | null {
+  if (damningKey(key)) return null;
+  if (juiceCleared(key)) return 'cleared';
+  const dropped = key.split(' ').filter((word) => !NEUTRAL_WORD.has(word)).join(' ');
+  if (!dropped || dropped === key || damningKey(dropped) || INSTANT_UNMATCHED[dropped]) return null;
+  if (INSTANT_LOCKS[dropped]) return INSTANT_LOCKS[dropped];
+  if (juiceCleared(dropped)) return 'cleared';
+  return null;
+}
+
+function worseTier(left: RiskLevel, right: RiskLevel): RiskLevel {
+  return TIER_RANK[left] >= TIER_RANK[right] ? left : right;
+}
+
+function tierLabel(tier: RiskLevel): string {
+  if (tier === 'high') return 'Not clean';
+  if (tier === 'moderate') return 'Usable';
+  if (tier === 'limited') return 'Limited';
+  return 'Cleared';
+}
+
+function splitNamedInside(inner: string): string[] {
+  return inner
+    .split(/\s*,\s*|\s+and\/or\s+|\s+or\s+|\s+and\s+/i)
+    .map((part) => part.replace(/^(?:including|such as|with|and)\s+/i, '').trim())
+    .filter(Boolean);
+}
+
+function namedPieceTier(piece: string, vagueOil: boolean): RiskLevel | null {
+  const key = normalizeIngredient(piece);
+  if (!key || damningKey(key)) return null;
+  if (vagueOil) {
+    if (key === 'soybean oil' || key === 'soy oil') return 'cleared';
+    if (key === 'mct' || key === 'mct oil' || key.startsWith('medium chain triglyceride')) return 'limited';
+  }
+  if (INSTANT_UNMATCHED[key]) return null;
+  if (INSTANT_LOCKS[key]) return INSTANT_LOCKS[key];
+  const graded = classify(piece, false);
+  return graded.kind === 'locked' ? graded.flag.riskLevel : null;
+}
+
+/**
+ * A vague oil or color that names locked items is one ingredient.
+ * The grade is the strongest named item. The generic base lock is not used.
+ */
+function namedInsideFlag(line: string): IngredientFlag | null {
+  const trimmed = line.trim();
+  const whole = normalizeIngredient(trimmed);
+  if (whole && INSTANT_LOCKS[whole]) return null;
+  const grouped = trimmed.match(/^(.+?)\s*\(([^)]*)\)\s*$/);
+  if (!grouped) return null;
+  const inner = grouped[2].trim();
+  if (/^(?:with|contains)\b/i.test(inner)) return null;
+  if (/^(?:used\s+to|used\s+as|added\s+to|added\s+for|to|for|as\s+a|as\s+an|as)\b/i.test(inner)) return null;
+  const base = grouped[1].trim();
+  const baseKey = normalizeIngredient(base);
+  if (!VAGUE_BASE.has(baseKey)) return null;
+  const vagueOil = baseKey === 'oil' || baseKey === 'oils' || baseKey.endsWith(' oil') || baseKey.endsWith(' oils');
+  const pieces = splitNamedInside(inner);
+  if (pieces.length === 0) return null;
+  const named: { name: string; tier: RiskLevel }[] = [];
+  for (const piece of pieces) {
+    const tier = namedPieceTier(piece, vagueOil);
+    if (!tier) return null;
+    named.push({ name: piece, tier });
+  }
+  const worst = named.reduce((tier, piece) => worseTier(tier, piece.tier), 'cleared' as RiskLevel);
+  const breakdown = named.map((piece) => `${piece.name} is ${tierLabel(piece.tier)}`).join('. ');
+  const why = `${trimmed} is one ingredient. ${breakdown}. The line is ${tierLabel(worst)}, the stronger of those. The generic ${base} grade is not used.`;
+  return {
+    name: trimmed,
+    riskLevel: worst,
+    source: 'Methodology exact token (instant grade named inside)',
+    ...(worst === 'cleared' || worst === 'moderate' ? { stackCountExempt: true } : {}),
+    why,
+  };
+}
+
+/** Drop a purpose parenthesis only when the words outside it already grade. */
+function purposeRemainder(line: string): string | null {
+  const trimmed = line.trim();
+  const whole = normalizeIngredient(trimmed);
+  if (whole && INSTANT_LOCKS[whole]) return null;
+  const grouped = trimmed.match(/^(.+?)\s*\(([^)]*)\)\s*$/);
+  if (!grouped) return null;
+  const inner = grouped[2].trim();
+  if (/\bhydrogenated\b|\bfrom shellfish\b/i.test(inner)) return null;
+  if (!/^(?:used\s+to|used\s+as|added\s+to|added\s+for|to|for|as\s+a|as\s+an|as)\b/i.test(inner)) return null;
+  const base = grouped[1].trim();
+  if (!base || classify(base, false).kind !== 'locked') return null;
+  return base;
+}
+
 function lockedPieces(baseRaw: string, innerParts: string[]): string[] | null {
   const base = baseRaw.trim().replace(/[,:;]+$/g, '').trim();
   const inner = innerParts
@@ -262,18 +404,24 @@ export function splitLockedCompound(line: string): string[] | null {
   return lockedPieces(grouped[1], splitCommasOutsideParens(grouped[2]));
 }
 
-function prepare(lines: string[]): string[] {
+function prepare(lines: string[]): Array<string | IngredientFlag> {
   const split = lines
     .map(withoutFootnote)
     .flatMap(explodeList)
     .map(withoutFootnote)
-    .flatMap((line) => splitLockedCompound(line) ?? [line])
-    .filter((line) => !isFootnote(line));
-  const joined: string[] = [];
+    .flatMap((line): Array<string | IngredientFlag> => {
+      const named = namedInsideFlag(line);
+      if (named) return [named];
+      const purpose = purposeRemainder(line);
+      if (purpose) return [purpose];
+      return splitLockedCompound(line) ?? [line];
+    })
+    .filter((line) => typeof line !== 'string' || !isFootnote(line));
+  const joined: Array<string | IngredientFlag> = [];
   for (let index = 0; index < split.length; index += 1) {
     const current = split[index];
     const next = split[index + 1];
-    if (next) {
+    if (typeof current === 'string' && typeof next === 'string') {
       const combo = normalizeIngredient(`${current} ${next}`);
       if (INSTANT_LOCKS[combo]) {
         joined.push(`${current} ${next}`);
@@ -286,6 +434,10 @@ function prepare(lines: string[]): string[] {
   return joined;
 }
 
+function honestNoteFrom(flags: IngredientFlag[]): string {
+  return flags.map((flag) => flag.why?.trim() ?? '').filter(Boolean).join(' ');
+}
+
 export function instantGradeFromLines(lines: string[], unclear: string[] = []): InstantGradeResult {
   const prepared = prepare(lines);
   const locked: IngredientFlag[] = [];
@@ -293,6 +445,10 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
   const unknown: string[] = [];
   const unsettled: string[] = [];
   for (const line of prepared) {
+    if (typeof line !== 'string') {
+      locked.push(line);
+      continue;
+    }
     const result = classify(line, false);
     if (result.kind === 'locked') locked.push(result.flag);
     else if (result.kind === 'read-failure') readFailures.push(result.text);
@@ -304,6 +460,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
   }
   const blocked = [...readFailures, ...unsettled, ...unknown];
   const matched = locked.map((flag) => flag.name);
+  const honestNote = honestNoteFrom(locked);
   const high = locked.some((flag) => flag.riskLevel === 'high');
   if (high) {
     return {
@@ -317,6 +474,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
       matched,
       flags: locked,
       confirmCandidate: confirmFor(readFailures, unknown, unsettled, true),
+      honestNote,
     };
   }
   if (readFailures.length > 0) {
@@ -331,6 +489,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
       matched,
       flags: locked,
       confirmCandidate: confirmFor(readFailures, unknown, unsettled, false),
+      honestNote,
     };
   }
   if (unsettled.length > 0 || unknown.length > 0 || locked.length === 0) {
@@ -345,6 +504,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
       matched,
       flags: locked,
       confirmCandidate: null,
+      honestNote,
     };
   }
   return {
@@ -358,6 +518,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
     matched,
     flags: locked,
     confirmCandidate: null,
+    honestNote,
   };
 }
 

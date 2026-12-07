@@ -10,6 +10,7 @@ export type InstantGradeScan = {
   title?: string;
   identity?: LabelIdentity;
   panel?: InstantGradeLine[];
+  honestNote?: string;
 };
 
 /** Compact graded line stored with a device scan. Names stay short on purpose. */
@@ -92,6 +93,7 @@ export function instantGradeRecord(scan: InstantGradeScan): RatingRecord | null 
       source: PHOTO_SOURCE,
     })),
     verdict: scan.verdict,
+    ...(scan.honestNote ? { honestNote: scan.honestNote } : {}),
     retailers: [],
     productImage: scan.front
       ? { url: scan.front, source: 'user', verifiedSku: false }

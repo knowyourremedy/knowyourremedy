@@ -236,6 +236,7 @@ export default function InstantGradeFlow({
   const [frontThumb, setFrontThumb] = useState('');
   const [panel, setPanel] = useState<InstantGradeLine[]>([]);
   const [identity, setIdentity] = useState<LabelIdentity | null>(null);
+  const [gradeNote, setGradeNote] = useState('');
   const [labelFields, setLabelFields] = useState<LabelFields | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -257,6 +258,7 @@ export default function InstantGradeFlow({
     let readIdentity: LabelIdentity | null = null;
     let readFields: LabelFields | null = null;
     let title = '';
+    let gradeNoteText = '';
     let unknownTokens: string[] = [];
     let blockedTokens: string[] = [];
     const headers = await authHeader().catch(() => null);
@@ -346,7 +348,12 @@ export default function InstantGradeFlow({
           }
           lines = read.inactiveLines;
           title = instantGradeTitle(read);
-          readIdentity = { productName: read.productName, category: read.category, actives: read.actives };
+          readIdentity = {
+            productName: read.productName,
+            category: read.category,
+            actives: read.actives,
+            form: read.form,
+          };
           readFields = {
             brand: read.brand ?? '',
             productName: read.productName,
@@ -362,6 +369,7 @@ export default function InstantGradeFlow({
           if (result.graded && result.verdict) {
             graded = result.verdict;
             nextPanel = instantGradePanel(result.flags);
+            gradeNoteText = result.honestNote;
           } else blockedLines = read.inactiveLines;
           setReadFailures(result.readFailures);
           setUnknown(result.unknown);
@@ -403,6 +411,7 @@ export default function InstantGradeFlow({
       ...(title ? { title } : {}),
       ...(readIdentity ? { identity: readIdentity } : {}),
       ...(nextPanel.length > 0 ? { panel: nextPanel } : {}),
+      ...(gradeNoteText ? { honestNote: gradeNoteText } : {}),
       ...(graded ? {} : { blocked: blockedLines }),
     });
     if (headers) {
@@ -430,6 +439,7 @@ export default function InstantGradeFlow({
     setIdentity(readIdentity);
     setLabelFields(readFields);
     setPanel(nextPanel);
+    setGradeNote(gradeNoteText);
     setBlocked(graded ? [] : blockedLines);
     setVerdict(graded);
     setBusy(false);
@@ -454,6 +464,7 @@ export default function InstantGradeFlow({
       const nextPanel = instantGradePanel(result.flags);
       setVerdict(result.verdict);
       setPanel(nextPanel);
+      setGradeNote(result.honestNote);
       setBlocked([]);
       if (savedId && photos) {
         rememberPreviouslyScanned({
@@ -467,6 +478,7 @@ export default function InstantGradeFlow({
           ...(labelTitle ? { title: labelTitle } : {}),
           ...(identity ? { identity } : {}),
           ...(nextPanel.length > 0 ? { panel: nextPanel } : {}),
+          ...(result.honestNote ? { honestNote: result.honestNote } : {}),
         });
       }
       return;
@@ -487,6 +499,7 @@ export default function InstantGradeFlow({
     ...(labelTitle ? { title: labelTitle } : {}),
     ...(identity ? { identity } : {}),
     ...(panel.length > 0 ? { panel } : {}),
+    ...(gradeNote ? { honestNote: gradeNote } : {}),
   };
   const gradedRecord = verdict && !confirmCandidate ? instantGradeRecord(gradedScan) : null;
   const masterCapture: InstantGradeMasterCapture | undefined = isMaster && photos && gradedRecord ? {
