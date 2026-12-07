@@ -3290,6 +3290,29 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'capzasin-hp-arthritis-cream': brandMark('sanofi-mark.png'),
   'little-remedies-b167-fever-berry-2': brandMark('little-remedies-mark.png'),
   'polysporin-ointment': brandMark('polysporin-mark.png'),
+  // Vitamins night run 2026-12-07 3:00 AM PT batch 1.
+  // Tried each SKU. No clean upright front of that exact pack.
+  // Official marks already on disk. Per-id only. Not a text tile. Not a letter.
+  // Once Daily lists three pack barcodes. Do not glue one count.
+  'sprouts-organic-prenatal-once-daily': brandMark('sprouts-mark.png'),
+  // Whole-food prenatal. sprouts.com has no clean upright front for this UPC.
+  'sprouts-organic-prenatal-whole-food': brandMark('sprouts-mark.png'),
+  // Walmart house brand. Stored gummy code is not the live 90-count UPC.
+  // The iron and 100-count rows have no barcode and no matching front.
+  'springvalley-b246-prenatal-dha-gummy-90': brandMark('springvalley-mark.png'),
+  'springvalley-b273-iron-prenatal-27-250': brandMark('springvalley-mark.png'),
+  'springvalley-b275-prenatal-100': brandMark('springvalley-mark.png'),
+  // These Sundown Naturals codes are not on sundownnutrition.com.
+  // A quick search turned up flat 2014 labels, not upright fronts.
+  'sundown-b403-cranberry-fruit-475-mg': brandMark('sundown-mark.png'),
+  'sundown-b403-complete-women-s': brandMark('sundown-mark.png'),
+  'sundown-b403-cranberry-fruit-475-mg-9003': brandMark('sundown-mark.png'),
+  'sundown-b403-acidophilus': brandMark('sundown-mark.png'),
+  'sundown-b403-hair-skin-and-nails-5804': brandMark('sundown-mark.png'),
+  'sundown-b403-apple-cider-vinegar': brandMark('sundown-mark.png'),
+  'sundown-b403-vitamin-c-500-mg-plus-natural-rose-hips-and-biof': brandMark('sundown-mark.png'),
+  'sundown-b403-biotin-7500-mcg-5459': brandMark('sundown-mark.png'),
+  'sundown-b403-high-potency-vitamin-c-1000-mg': brandMark('sundown-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -20687,6 +20710,20 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'c21-b474-27523': catalogShot('c21-b474-27523.jpg'),
   // Calcium 500 + Extra D3. The bottle prints 90 tablets and 15 mcg D3. Not the 5 mcg D3 bottle.
   'c21-b472-27519': catalogShot('c21-b472-27519.jpg'),
+  // Vitamins night run 2026-12-07 3:00 AM PT batch 1.
+  // Exact fronts from the brand site. Sibling counts do not share a file.
+  // Baby Me Now. The bottle prints 150 tablets. UPC 076280047875.
+  'solaray-b125-076280047875': catalogShot('solaray-b125-076280047875.jpg'),
+  // Once Daily Prenatal. The bottle prints 90 vegcaps. Not the women's multi.
+  'solaray-b126-076280558272': catalogShot('solaray-b126-076280558272.jpg'),
+  // Liposomal Prenatal. The bottle prints 60 vegcaps. UPC 076280968682.
+  'solaray-b129-076280968682': catalogShot('solaray-b129-076280968682.jpg'),
+  // Prenatal One. The bottle prints 150 vegan caplets. Not the 60 or 120.
+  'rainbow-b202-prenatal-one-150': catalogShot('rainbow-b202-prenatal-one-150.jpg'),
+  // Prenatal One. The bottle prints 60 vegan caplets. Not the 120 or 150.
+  'rainbow-b204-prenatal-one-60': catalogShot('rainbow-b204-prenatal-one-60.jpg'),
+  // Prenatal One. The bottle prints 120 vegan caplets. Not the 60 or 150.
+  'rainbow-b204-prenatal-one-120': catalogShot('rainbow-b204-prenatal-one-120.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →

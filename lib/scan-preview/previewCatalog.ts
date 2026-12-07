@@ -25250,3 +25250,27 @@ function previewCatalogPhotoAuditFinal() {
   assertBrandTextTile('365-ibuprofen-200-tio2', '365 Whole Foods Market', '365');
 }
 previewCatalogPhotoAuditFinal();
+
+function previewCatalogVitaminsNight300Batch1() {
+  assertExactCarton('solaray-b125-076280047875', 'Solaray', 'solaray-b125-076280047875.jpg');
+  assertExactCarton('solaray-b126-076280558272', 'Solaray', 'solaray-b126-076280558272.jpg');
+  assertExactCarton('solaray-b129-076280968682', 'Solaray', 'solaray-b129-076280968682.jpg');
+  assertExactCarton('rainbow-b202-prenatal-one-150', 'Rainbow Light', 'rainbow-b202-prenatal-one-150.jpg');
+  assertExactCarton('rainbow-b204-prenatal-one-60', 'Rainbow Light', 'rainbow-b204-prenatal-one-60.jpg');
+  assertExactCarton('rainbow-b204-prenatal-one-120', 'Rainbow Light', 'rainbow-b204-prenatal-one-120.jpg');
+  assertBrandMark('sprouts-organic-prenatal-once-daily', 'Sprouts', 'sprouts-mark.png');
+  assertBrandMark('sprouts-organic-prenatal-whole-food', 'Sprouts', 'sprouts-mark.png');
+  assertBrandMark('springvalley-b246-prenatal-dha-gummy-90', 'Spring Valley', 'springvalley-mark.png');
+  assertBrandMark('springvalley-b273-iron-prenatal-27-250', 'Spring Valley', 'springvalley-mark.png');
+  assertBrandMark('springvalley-b275-prenatal-100', 'Spring Valley', 'springvalley-mark.png');
+  assertBrandMark('sundown-b403-cranberry-fruit-475-mg', 'Sundown Naturals', 'sundown-mark.png');
+  assertBrandMark('sundown-b403-complete-women-s', 'Sundown Naturals', 'sundown-mark.png');
+  assertBrandMark('sundown-b403-cranberry-fruit-475-mg-9003', 'Sundown Naturals', 'sundown-mark.png');
+  assertBrandMark('sundown-b403-acidophilus', 'Sundown Naturals', 'sundown-mark.png');
+  assertBrandMark('sundown-b403-hair-skin-and-nails-5804', 'Sundown Naturals', 'sundown-mark.png');
+  assertBrandMark('sundown-b403-apple-cider-vinegar', 'Sundown Naturals', 'sundown-mark.png');
+  assertBrandMark('sundown-b403-vitamin-c-500-mg-plus-natural-rose-hips-and-biof', 'Sundown Naturals', 'sundown-mark.png');
+  assertBrandMark('sundown-b403-biotin-7500-mcg-5459', 'Sundown Naturals', 'sundown-mark.png');
+  assertBrandMark('sundown-b403-high-potency-vitamin-c-1000-mg', 'Sundown Naturals', 'sundown-mark.png');
+}
+previewCatalogVitaminsNight300Batch1();
