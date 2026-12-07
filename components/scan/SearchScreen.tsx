@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PhotoIcon, wideButton } from '@/components/scan/ScannerStage';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
@@ -34,6 +34,7 @@ import {
   type FormBucket,
 } from '@/lib/scan-preview/searchDisplay';
 import { canonicalBrand, isKidsAudience } from '@/lib/scan/brandNames';
+import { searchKeyboardOpen, searchPaneHeight } from '@/lib/scan/searchKeyboard';
 import { SavedScanChip, SearchEmptyMiss } from './ScanMissScreen';
 
 const BRAND_GREEN = '#2d4a3e';
@@ -169,13 +170,17 @@ export default function SearchScreen({
   const selectedForms = state.selectedForms ?? [];
   const kidsOnly = state.kidsOnly === true;
   const listRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const focusedRef = useRef(false);
   const [barcodeHit, setBarcodeHit] = useState<RatingRecord | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [openBrands, setOpenBrands] = useState<ReadonlySet<string>>(() => new Set());
   const [shownBrands, setShownBrands] = useState<ReadonlySet<string>>(() => new Set());
   const [brandsExpanded, setBrandsExpanded] = useState(false);
-  const [keyboardInset, setKeyboardInset] = useState(0);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+  const [keyboardPane, setKeyboardPane] = useState<number | null>(null);
   const normalized = query.trim().toLowerCase();
   const barcodeQuery = /^\d{8,14}$/.test(query.trim()) ? query.trim() : '';
 
@@ -202,20 +207,59 @@ export default function SearchScreen({
   }, [barcodeQuery]);
 
   useEffect(() => {
-    const viewport = window.visualViewport;
-    if (!viewport) return;
-    const update = () => {
-      const covered = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
-      setKeyboardInset(covered > 80 ? Math.round(covered) : 0);
+    const measure = () => {
+      const viewport = window.visualViewport;
+      const open = searchKeyboardOpen({
+        focused: focusedRef.current,
+        layoutHeight: window.innerHeight,
+        viewportHeight: viewport ? viewport.height : null,
+        viewportOffsetTop: viewport ? viewport.offsetTop : null,
+      });
+      const top = rootRef.current?.getBoundingClientRect().top ?? 0;
+      const pane = open && viewport
+        ? searchPaneHeight(top, viewport.height)
+        : null;
+      setKeyboardOpen((current) => (current === open ? current : open));
+      setKeyboardPane((current) => (current === pane ? current : pane));
     };
-    viewport.addEventListener('resize', update);
-    viewport.addEventListener('scroll', update);
-    update();
+    const onFocus = () => {
+      focusedRef.current = true;
+      const y = window.scrollY;
+      measure();
+      requestAnimationFrame(() => {
+        if (window.scrollY !== y) window.scrollTo(0, y);
+        measure();
+      });
+    };
+    const onBlur = () => {
+      focusedRef.current = false;
+      measure();
+    };
+    const input = inputRef.current;
+    input?.addEventListener('focus', onFocus);
+    input?.addEventListener('blur', onBlur);
+    const viewport = window.visualViewport;
+    viewport?.addEventListener('resize', measure);
+    viewport?.addEventListener('scroll', measure);
+    window.addEventListener('resize', measure);
+    measure();
     return () => {
-      viewport.removeEventListener('resize', update);
-      viewport.removeEventListener('scroll', update);
+      input?.removeEventListener('focus', onFocus);
+      input?.removeEventListener('blur', onBlur);
+      viewport?.removeEventListener('resize', measure);
+      viewport?.removeEventListener('scroll', measure);
+      window.removeEventListener('resize', measure);
     };
   }, []);
+
+  useLayoutEffect(() => {
+    if (!keyboardOpen) return;
+    const viewport = window.visualViewport;
+    const top = rootRef.current?.getBoundingClientRect().top ?? 0;
+    if (!viewport) return;
+    const pane = searchPaneHeight(top, viewport.height);
+    setKeyboardPane((current) => (current === pane ? current : pane));
+  }, [keyboardOpen]);
 
   const drafts = useMemo(() => {
     if (!barcodeHit || records.some((record) => record.id === barcodeHit.id)) return records;
@@ -534,23 +578,26 @@ export default function SearchScreen({
   if (status === 'loading') return <BrandLoadingScreen fill />;
 
   return (
-    <div style={{
+    <div
+      ref={rootRef}
+      style={{
       background: CANVAS,
-      minHeight: '100%',
-      height: '100%',
+      minHeight: keyboardOpen ? 0 : '100%',
+      height: keyboardPane ?? '100%',
+      maxHeight: keyboardPane ?? undefined,
       flex: 1,
       width: '100%',
       maxWidth: '100%',
       minWidth: 0,
       boxSizing: 'border-box',
-      padding: `1.1rem 1.05rem calc(1.25rem + ${keyboardInset}px)`,
+      padding: keyboardOpen ? '0.4rem 1.05rem 0.35rem' : '1.1rem 1.05rem 1.25rem',
       fontFamily: 'var(--font-inter), sans-serif',
       display: 'flex',
       flexDirection: 'column',
       overflowX: 'hidden',
     }}>
       <style>{'.kyr-grade-filters::-webkit-scrollbar{display:none}.kyr-grade-filters{scrollbar-width:none}'}</style>
-      <h1 style={{
+      {keyboardOpen ? null : <h1 style={{
         margin: 0,
         color: '#1a2e27',
         fontFamily: 'var(--font-playfair), Georgia, serif',
@@ -560,9 +607,10 @@ export default function SearchScreen({
         lineHeight: 1.1,
       }}>
         Search
-      </h1>
-      <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />
+      </h1>}
+      {keyboardOpen ? null : <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />}
       <input
+        ref={inputRef}
         type="search"
         value={query}
         onChange={(event) => {
@@ -587,7 +635,7 @@ export default function SearchScreen({
       }}
     />
       {missCode ? <SavedScanChip /> : null}
-      {showTiles && onGradeFromScreenshots ? (
+      {showTiles && onGradeFromScreenshots && !keyboardOpen ? (
         <button
           type="button"
           onClick={onGradeFromScreenshots}
@@ -1113,10 +1161,16 @@ export default function SearchScreen({
                 </button>
               ) : null}
               {listProducts.map((tile) => productCard(tile, false))}
+              {keyboardOpen && onGradeFromScreenshots ? (
+                <button type="button" onClick={onGradeFromScreenshots} style={{ ...wideButton('#1D4ED8'), flexShrink: 0, marginTop: 10 }}>
+                  <PhotoIcon />
+                  Can&apos;t find it? Grade from screenshots
+                </button>
+              ) : null}
             </div>
           )}
 
-          {showNarrowCue && (
+          {showNarrowCue && !keyboardOpen && (
             <p style={{
               fontSize: '0.86rem',
               color: '#6b756f',
@@ -1155,7 +1209,7 @@ export default function SearchScreen({
             </p>
           ) : null}
 
-          {(normalized.length > 0 || categoryOn) && (listGroups.length > 0 || listProducts.length > 0) && onGradeFromScreenshots ? (
+          {!keyboardOpen && (normalized.length > 0 || categoryOn) && (listGroups.length > 0 || listProducts.length > 0) && onGradeFromScreenshots ? (
             <div style={{ flexShrink: 0, padding: '10px 0 0', marginTop: 10, background: CANVAS }}>
               <button type="button" onClick={onGradeFromScreenshots} style={wideButton('#1D4ED8')}>
                 <PhotoIcon />
