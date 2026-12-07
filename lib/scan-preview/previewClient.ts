@@ -3365,6 +3365,41 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b405-super-potency-vitamin-e-1000-iu-6030': brandMark('sundown-mark.png'),
   'sundown-b405-glucosamine-chondroitin-63394': brandMark('sundown-mark.png'),
   'sundown-b405-b-complex-with-b-12-sublingual': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-07 4:15 AM PT batch 1.
+  // Tried each SKU on sundownnutrition.com. These codes are not the live
+  // bottle, or the archived front was a different count. Official mark.
+  // Per-id only. Not a letter. Not a text tile.
+  // Live melatonin 5 mg tablets are UPC 030768157456, 90 count. Not this 200-count.
+  'sundown-b405-extra-strength-melatonin-5-mg': brandMark('sundown-mark.png'),
+  // Live folic acid tablets are UPC 030768040697. Not this 60-caplet code.
+  'sundown-b405-folic-acid-xtra': brandMark('sundown-mark.png'),
+  // No selenium product page on the brand site.
+  'sundown-b405-selenium-xtra-200-mcg': brandMark('sundown-mark.png'),
+  // Live vitamin E 400 IU softgels are UPC 030768032685. Not this 90-count.
+  'sundown-b405-100-natural-vitamin-e-400-iu-6020': brandMark('sundown-mark.png'),
+  // Not the live 400 IU bottle.
+  'sundown-b405-100-natural-vitamin-e-200-iu': brandMark('sundown-mark.png'),
+  // Live vitamin C 500 mg tablets are UPC 030768005177. Not this 300-count.
+  'sundown-b405-c-500-mg-63504': brandMark('sundown-mark.png'),
+  // 75 caplets. Not the rose hips gummy.
+  'sundown-b405-c-500-mg-plus-natural-rose-hips': brandMark('sundown-mark.png'),
+  // Live glucosamine caplets are UPCs 030768037499 and 030768066536.
+  'sundown-b405-triple-strength-glucosamine-chondroitin': brandMark('sundown-mark.png'),
+  // No vitamin A product page.
+  'sundown-b406-vitamin-a-2400-mcg-8000-iu': brandMark('sundown-mark.png'),
+  // Live triple omega 3-6-9 is UPC 030768644277, 200 softgels. Not this 50-count.
+  'sundown-b406-omega-3-6-9': brandMark('sundown-mark.png'),
+  // Brand page lists 120-count UPC 030768304171 beside the 50-count.
+  // The 120 front file did not come down. The 50-count face was not used.
+  'sundown-b406-multivitamin-gummies': brandMark('sundown-mark.png'),
+  // Spider-Man page lists UPC 030768684549. Not this code.
+  'sundown-b406-marvel-the-amazing-spider-man-gummies': brandMark('sundown-mark.png'),
+  // No matching front for this raspberry biotin-collagen code.
+  'sundown-b406-women-s-multi-gummies-with-biotin-and-collagen-raspberry-flavored': brandMark('sundown-mark.png'),
+  // No product page for this raspberry multi code.
+  'sundown-b406-women-s-multi-gummies-raspberry-flavored': brandMark('sundown-mark.png'),
+  // No fiber product page.
+  'sundown-b406-fiber-gummies-with-vitamin-d3': brandMark('sundown-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -20776,6 +20811,18 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'rainbow-b204-prenatal-one-60': catalogShot('rainbow-b204-prenatal-one-60.jpg'),
   // Prenatal One. The bottle prints 120 vegan caplets. Not the 60 or 150.
   'rainbow-b204-prenatal-one-120': catalogShot('rainbow-b204-prenatal-one-120.jpg'),
+  // Vitamins night run 2026-12-07 4:15 AM PT batch 1.
+  // Brand-site fronts. Upright. Exact UPC. Sibling counts do not share a file.
+  // Chewable D3. The bottle prints 120 chewable tablets, strawberry-banana, 25 mcg / 1000 IU.
+  'sundown-b406-chewable-vitamin-d3-25-mcg-1000-iu-strawberry-banana-flavored': catalogShot('sundown-b406-chewable-vitamin-d3-25-mcg-1000-iu-strawberry-banana-flavored.jpg'),
+  // Odor-Less fish oil. The bottle prints 72 coated mini softgels, 1290 mg. UPC 030768186739.
+  'sundown-b406-odor-less-fish-oil-1290-mg': catalogShot('sundown-b406-odor-less-fish-oil-1290-mg.jpg'),
+  // Dissolvable B12. The bottle prints 60 microlozenges, cherry, 6000 mcg. UPC 030768185657.
+  'sundown-b406-dissolvable-b12-6000-mcg-cherry-flavored': catalogShot('sundown-b406-dissolvable-b12-6000-mcg-cherry-flavored.jpg'),
+  // Dissolvable melatonin. The bottle prints 90 microlozenges, cherry, 5 mg. UPC 030768528164.
+  'sundown-b406-dissolvable-melatonin-5-mg-cherry-flavored': catalogShot('sundown-b406-dissolvable-melatonin-5-mg-cherry-flavored.jpg'),
+  // Essential iron. The bottle prints 120 tablets, 65 mg. UPC 030768412838.
+  'sundown-b406-essential-iron-65-mg': catalogShot('sundown-b406-essential-iron-65-mg.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
