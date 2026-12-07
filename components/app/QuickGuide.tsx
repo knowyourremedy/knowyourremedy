@@ -9,20 +9,12 @@ const ROYAL = '#1D4ED8';
 const INK = '#1e3a8a';
 const OPEN_EVENT = 'kyr-open-guide';
 
-const CARDS = [
-  {
-    title: 'Scan or Search',
-    body: 'Scan in-store, or search any product by name.',
-  },
-  {
-    title: 'Instant Grade',
-    body: 'Snap a label in-store, or grade screenshots from Search when shopping online.',
-  },
-  {
-    title: 'Your Cabinet',
-    body: "Save products and tap any ingredient to see why it's flagged.",
-  },
-];
+const PAGES = [
+  { key: 'scan', title: 'Scan', body: 'Scan a barcode in-store for a grade.' },
+  { key: 'history', title: 'History', body: 'Your past scans and pages viewed.' },
+  { key: 'search', title: 'Search', body: 'Look up a product by name.' },
+  { key: 'cabinet', title: 'Cabinet', body: "Save products and tap an ingredient to see why it's flagged." },
+] as const;
 
 export function openQuickGuide() {
   window.dispatchEvent(new Event(OPEN_EVENT));
@@ -30,7 +22,6 @@ export function openQuickGuide() {
 
 export default function QuickGuide() {
   const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(0);
   const dialogRef = useRef<HTMLDivElement>(null);
   const forced = useRef(false);
   const scopeRef = useRef('');
@@ -44,7 +35,6 @@ export default function QuickGuide() {
       const pending = queuedGuide();
       if (pending && !guideSeen(pending)) {
         scopeRef.current = pending;
-        setIndex(0);
         setOpen(true);
       }
     };
@@ -54,7 +44,6 @@ export default function QuickGuide() {
       void supabase.auth.getSession().then(({ data }) => {
         const userId = data.session?.user?.id ?? 'signed-out';
         scopeRef.current = `user:${userId}`;
-        setIndex(0);
         setOpen(true);
       });
     };
@@ -115,8 +104,6 @@ export default function QuickGuide() {
   }
 
   if (!open || typeof document === 'undefined') return null;
-  const card = CARDS[index];
-  const last = index === CARDS.length - 1;
 
   return createPortal(
     <div
@@ -144,6 +131,10 @@ export default function QuickGuide() {
         style={{
           width: 'min(520px, 100%)',
           maxWidth: '100%',
+          maxHeight: '100%',
+          minHeight: 0,
+          overflowY: 'auto',
+          WebkitOverflowScrolling: 'touch',
           boxSizing: 'border-box',
           background: '#eff6ff',
           color: INK,
@@ -153,19 +144,32 @@ export default function QuickGuide() {
         }}
       >
         <p style={{ margin: 0, color: ROYAL, fontWeight: 800, fontSize: '0.78rem', letterSpacing: '0.04em' }}>QUICK GUIDE</p>
-        <h2 style={{ margin: '0.35rem 0 0.4rem', fontSize: '1.25rem' }}>{card.title}</h2>
-        <p style={{ margin: 0, lineHeight: 1.45, fontSize: '1rem' }}>{card.body}</p>
-        <div style={{ display: 'flex', gap: 6, marginTop: 16 }} aria-hidden="true">
-          {CARDS.map((item, dot) => (
-            <span key={item.title} style={{ width: 8, height: 8, borderRadius: 99, background: dot === index ? ROYAL : '#bfdbfe' }} />
+        <h2 style={{ margin: '0.35rem 0 0.85rem', fontSize: '1.35rem', lineHeight: 1.2, fontWeight: 750 }}>What each page is for</h2>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          {PAGES.map((page) => (
+            <div key={page.key} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+              <PageMark kind={page.key} />
+              <div style={{ minWidth: 0 }}>
+                <p style={{ margin: 0, fontWeight: 800, fontSize: '1rem', lineHeight: 1.25 }}>{page.title}</p>
+                <p style={{ margin: '0.15rem 0 0', fontSize: '0.95rem', lineHeight: 1.4 }}>{page.body}</p>
+              </div>
+            </div>
           ))}
         </div>
-        <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
-          <button type="button" onClick={finish} style={quiet}>Skip</button>
-          <button type="button" onClick={() => { if (last) finish(); else setIndex((value) => value + 1); }} style={primary}>
-            {last ? 'Done' : 'Next'}
-          </button>
+        <div style={{
+          marginTop: 16,
+          background: '#fff',
+          border: `1.5px solid ${ROYAL}`,
+          borderRadius: 14,
+          padding: '12px 14px',
+        }}>
+          <p style={{ margin: 0, fontWeight: 800, fontSize: '1rem', lineHeight: 1.3 }}>Not in our catalog?</p>
+          <p style={{ margin: '0.3rem 0 0', fontWeight: 800, fontSize: '1rem', lineHeight: 1.3 }}>You still get an answer.</p>
+          <p style={{ margin: '0.35rem 0 0', fontSize: '0.95rem', lineHeight: 1.4 }}>
+            Snap a label on Scan for an Instant Grade, or grade screenshots from Search — even if we don&apos;t have the product or barcode yet.
+          </p>
         </div>
+        <button type="button" onClick={finish} style={done}>Done</button>
         <a href="/help" style={{ display: 'inline-block', marginTop: 12, color: ROYAL, fontWeight: 700, fontSize: '0.85rem' }}>Help</a>
       </div>
     </div>,
@@ -173,20 +177,47 @@ export default function QuickGuide() {
   );
 }
 
-const quiet = {
-  flex: 1,
-  minHeight: 46,
-  borderRadius: 999,
-  border: `1px solid ${ROYAL}`,
-  background: '#fff',
-  color: INK,
-  fontWeight: 700,
-  fontSize: 16,
-  fontFamily: 'inherit',
-} as const;
+function PageMark({ kind }: { kind: (typeof PAGES)[number]['key'] }) {
+  const stroke = ROYAL;
+  return (
+    <span aria-hidden="true" style={{ flex: '0 0 28px', width: 28, height: 28, color: ROYAL, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      {kind === 'scan' ? (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M8 5H6.2A1.2 1.2 0 0 0 5 6.2V8" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M16 5h1.8A1.2 1.2 0 0 1 19 6.2V8" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M19 16v1.8a1.2 1.2 0 0 1-1.2 1.2H16" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M8 19H6.2A1.2 1.2 0 0 1 5 17.8V16" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M5.5 12h13" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      ) : null}
+      {kind === 'history' ? (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="7.2" stroke={stroke} strokeWidth="1.6" />
+          <path d="M12 8.2V12l2.6 1.8" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ) : null}
+      {kind === 'search' ? (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="11" cy="11" r="6.2" stroke={stroke} strokeWidth="1.6" />
+          <path d="M15.8 15.8L20 20" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      ) : null}
+      {kind === 'cabinet' ? (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="4.2" y="4.8" width="15.6" height="15.2" rx="1.4" stroke={stroke} strokeWidth="1.6" />
+          <path d="M12 4.8v15.2" stroke={stroke} strokeWidth="1.6" />
+          <path d="M4.2 8.6h15.6" stroke={stroke} strokeWidth="1.6" />
+          <circle cx="9.8" cy="14.2" r="0.75" fill={stroke} />
+          <circle cx="14.2" cy="14.2" r="0.75" fill={stroke} />
+        </svg>
+      ) : null}
+    </span>
+  );
+}
 
-const primary = {
-  flex: 1,
+const done = {
+  width: '100%',
+  marginTop: 16,
   minHeight: 46,
   borderRadius: 999,
   border: 'none',
@@ -195,4 +226,5 @@ const primary = {
   fontWeight: 700,
   fontSize: 16,
   fontFamily: 'inherit',
+  cursor: 'pointer',
 } as const;
