@@ -3659,6 +3659,38 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'barleans-b418-organic-ideal-cbd-10-mg-mint-1-5-fluid-ounce-s': brandMark('barleans-mark.png'),
   // 8.78 oz berry, UPC 705875300087. Live greens are 8.47 oz natural flavor.
   'barleans-b418-greens-natural-berry-flavor-8-78-oz': brandMark('barleans-mark.png'),
+  // Vitamins daytime run 2026-12-07 batch 1.
+  // Tried each SKU on barleans.com, then one image search.
+  // No clean upright front of that exact pack. Official mark.
+  // Per-id only. Not a letter. Not a text tile.
+  // 90 softgels lemonade, UPC 705875610032. Not on barleans.com. Label pages only.
+  'barleans-b418-healthy-mom-pregnancy-and-lactation-lemonade-flavor-90-softgel-s': brandMark('barleans-mark.png'),
+  // 60 softgels orange, UPC 705875610018. Not on barleans.com. Not Ideal Omega orange.
+  'barleans-b418-healthy-adult-formula-orange-flavor-60-softgel-s': brandMark('barleans-mark.png'),
+  // 60 softgels lemonade, UPC 705875610025. Not on barleans.com.
+  'barleans-b418-healthy-adult-50-formula-lemonade-flavor-60-softgel-s': brandMark('barleans-mark.png'),
+  // 8 fl oz lemonade. No barcode. Brand site has no cod liver oil. Search did not turn up a clean front.
+  'barleans-b418-fresh-catch-cod-liver-oil-lemondade-flavor-8-fl-oz': brandMark('barleans-mark.png'),
+  // 8 oz, UPC 705875600118. Live pina colada is 16 oz only. Do not use that bottle.
+  'barleans-b418-omega-swirl-pina-colada-8-oz': brandMark('barleans-mark.png'),
+  // 16 oz island fruit, UPC 705875600286. Not on barleans.com.
+  'barleans-b419-coq10-swirl-island-fruit-16-oz': brandMark('barleans-mark.png'),
+  // 90 gummies orange, UPC 705875800686. Not on barleans.com.
+  'barleans-b419-flax-oil-gummies-orange-flavor-90-gummie-s': brandMark('barleans-mark.png'),
+  // 8 oz chocolate mint, UPC 705875000314. Live Essential Woman is 16 oz only.
+  'barleans-b419-omega-swirl-essential-woman-chocolate-mint-8-oz': brandMark('barleans-mark.png'),
+  // 8 oz blackberry, UPC 705875000376. Live blackberry smoothie is 16 oz only.
+  'barleans-b419-omega-swirl-flax-oil-blackberry-8-oz': brandMark('barleans-mark.png'),
+  // 120 softgels, UPC 705875100199. Not on barleans.com. Search did not turn up a clean front.
+  'barleans-b419-omega-man-120-softgel-s': brandMark('barleans-mark.png'),
+  // 8 oz mocha java, UPC 705875000444. Not on barleans.com.
+  'barleans-b419-omega-man-mocha-java-swirl-8-oz': brandMark('barleans-mark.png'),
+  // 90 softgels lemonade, UPC 705875610049. Not on barleans.com.
+  'barleans-b419-ultra-dha-lemonade-flavor-90-softgel-s': brandMark('barleans-mark.png'),
+  // 30 chews, UPC 705875610094. Not on barleans.com. Discontinued chew, no clean front.
+  'barleans-b419-kid-s-omega-burst-dha-fruit-chews-30-chew-s': brandMark('barleans-mark.png'),
+  // 5.7 oz chocolate mint, UPC 705875801188. Not on barleans.com.
+  'barleans-b419-cbd-hemp-oil-chocolate-mint-5-7-oz-s': brandMark('barleans-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21187,6 +21219,24 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'barleans-b418-master-blend-total-omega-3-6-9-lemonade-flavor-16-fluid-ounce-s': catalogShot('barleans-b418-master-blend-total-omega-3-6-9-lemonade-flavor-16-fluid-ounce-s.jpg'),
   // Master Blend Total Omega 3-6-9 lemonade. The bottle prints 90 softgels. UPC 705875100205.
   'barleans-b418-total-omega-3-6-9-lemonade-flavor-90-softgel-s': catalogShot('barleans-b418-total-omega-3-6-9-lemonade-flavor-90-softgel-s.jpg'),
+  // Vitamins daytime run 2026-12-07 batch 1.
+  // Upright fronts. Exact name and size. Sibling sizes do not share a file.
+  // Digestive Seed Blend. The pouch prints 12 oz (340 g). UPC 705875800600.
+  'barleans-b418-digestive-blend-12-ounce-s': catalogShot('barleans-b418-digestive-blend-12-ounce-s.jpg'),
+  // Intestinal Repair Platinum. The tub prints mixed berry, net wt 6.35 oz / 180 g.
+  'barleans-b418-intestinal-repair-mixed-berry-flavor-6-35-ounce-s': catalogShot('barleans-b418-intestinal-repair-mixed-berry-flavor-6-35-ounce-s.jpg'),
+  // Essential Woman chocolate mint. The bottle prints 16 oz (1 lb) 454 g. UPC 705875000284.
+  // Not the 8 oz swirl.
+  'barleans-b419-omega-3-essential-woman-chocolate-mint-16-ounce-s': catalogShot('barleans-b419-omega-3-essential-woman-chocolate-mint-16-ounce-s.jpg'),
+  // Fresh Catch Ultra EPA. The bottle prints lemonade flavor, 60 softgels. UPC 705875610056.
+  // Not the orange Ultra EPA-DHA bottle.
+  'barleans-b419-fresh-catch-ultra-epa-fish-oil-lemonade-flavor-60-softgel-s': catalogShot('barleans-b419-fresh-catch-ultra-epa-fish-oil-lemonade-flavor-60-softgel-s.jpg'),
+  // Total Omega orange crème. The bottle prints 16 oz (1 lb) 454 g. UPC 705875000277.
+  // Not the 8 oz bottle.
+  'barleans-b419-total-omega-orange-creme-16-ounce-s': catalogShot('barleans-b419-total-omega-orange-creme-16-ounce-s.jpg'),
+  // Total Omega orange crème. The bottle prints 8 oz / 227 g. UPC 705875000352.
+  // Not the 16 oz bottle.
+  'barleans-b419-total-omega-orange-creme-227-gram-s': catalogShot('barleans-b419-total-omega-orange-creme-227-gram-s.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
