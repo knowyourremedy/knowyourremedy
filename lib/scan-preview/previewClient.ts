@@ -3806,6 +3806,15 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'kyolic-b438-formula-101-300-capsules': brandMark('kyolic-mark.png'),
   // Formula 102 page shows the 100-capsule front and a 200-tablet front. Not 200 capsules.
   'kyolic-b438-formula-102-200-capsules': brandMark('kyolic-mark.png'),
+  // Vitamins daytime run 2026-12-07 batch 8.
+  // Tried each SKU on kyolic.com. The live front is a different count or form.
+  // Official mark. Per-id only. Not a letter.
+  // Formula 102 tablet front is the 200-count. Not the 100.
+  'kyolic-b438-formula-102-100-tablets': brandMark('kyolic-mark.png'),
+  // Formula 100 page shows the 100-tablet front. Not the 200 tablets.
+  'kyolic-b438-formula-100-200-tablets': brandMark('kyolic-mark.png'),
+  // Formula 101 page shows the 100-tablet front. Not the 200 tablets.
+  'kyolic-b439-formula-101-200-tablets': brandMark('kyolic-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21480,6 +21489,42 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'kyolic-b438-formula-101-100-capsules': catalogShot('kyolic-b438-formula-101-100-capsules.jpg'),
   // Formula 102 capsules. The bottle prints 100 veggie capsules. Not the 200.
   'kyolic-b438-formula-102-100-capsules': catalogShot('kyolic-b438-formula-102-100-capsules.jpg'),
+  // Vitamins daytime run 2026-12-07 batch 8.
+  // Upright fronts. Exact name, form, and count. Sibling counts do not share a file.
+  // Formula 102 tablets. The bottle prints 200 veggie tablets. Not the 100.
+  'kyolic-b438-formula-102-200-tablets': catalogShot('kyolic-b438-formula-102-200-tablets.jpg'),
+  // Formula 100 tablets. The bottle prints 100 tablets. Not the capsules and not the 200.
+  'kyolic-b438-formula-100-100-tablets': catalogShot('kyolic-b438-formula-100-100-tablets.jpg'),
+  // Aged Garlic Extract liquid. The bottle prints 2 fl oz (60 mL). Not the 4 fl oz carton.
+  'kyolic-b438-liquid-2-fl-oz': catalogShot('kyolic-b438-liquid-2-fl-oz.jpg'),
+  // Aged Garlic Extract liquid. The carton prints net 4 fl oz. Not the 2 fl oz bottle.
+  'kyolic-b438-liquid-4-fl-oz': catalogShot('kyolic-b438-liquid-4-fl-oz.jpg'),
+  // Formula 101 tablets. The bottle prints 100 tablets. UPC 023542101318. Not the capsules.
+  'kyolic-b439-formula-101-100-tablets': catalogShot('kyolic-b439-formula-101-100-tablets.jpg'),
+  // Acerola capsules. The bottle prints 120 vegetarian capsules.
+  'flora-b440-acerola-120-capsules': catalogShot('flora-b440-acerola-120-capsules.jpg'),
+  // Ashwagandha KSM-66. The bottle prints 120 capsules.
+  'flora-b440-ashwagandha-120-capsules': catalogShot('flora-b440-ashwagandha-120-capsules.jpg'),
+  // CircuVein. The bottle prints 60 vegetarian capsules. UPC 061998615782.
+  'flora-b440-circuvein-60-capsules': catalogShot('flora-b440-circuvein-60-capsules.jpg'),
+  // Flor-Essence. The bottle prints 17 fl oz (500 mL). Not the 32 oz.
+  'flora-b440-flor-essence-17oz': catalogShot('flora-b440-flor-essence-17oz.jpg'),
+  // Flor-Essence. The bottle prints 32 fl oz (941 mL). Not the 17 oz.
+  'flora-b440-flor-essence-32oz': catalogShot('flora-b440-flor-essence-32oz.jpg'),
+  // Flor-Essence Turkey Tail and Turmeric. The bottle prints 17 fl oz (500 mL). Not the 32 oz.
+  'flora-b440-flor-essence-turkey-17oz': catalogShot('flora-b440-flor-essence-turkey-17oz.jpg'),
+  // Flor-Essence Turkey Tail and Turmeric. The bottle prints 32 fl oz (941 mL). Not the 17 oz.
+  'flora-b440-flor-essence-turkey-32oz': catalogShot('flora-b440-flor-essence-turkey-32oz.jpg'),
+  // Swedish Bitters alcohol-free. The bottle prints 3.4 fl oz (100 mL). Not the 8.5 oz.
+  'flora-b440-swedish-bitters-3-4oz': catalogShot('flora-b440-swedish-bitters-3-4oz.jpg'),
+  // Swedish Bitters alcohol-free. The bottle prints 8.5 fl oz (250 mL). UPC 061998681923. Not the 3.4 oz.
+  'flora-b440-swedish-bitters-8-5oz': catalogShot('flora-b440-swedish-bitters-8-5oz.jpg'),
+  // Pro-Essence. The bottle prints 120 vegetarian capsules. UPC 061998680957.
+  'flora-b440-pro-essence-120-capsules': catalogShot('flora-b440-pro-essence-120-capsules.jpg'),
+  // Daily Maintenance enzymes. The bottle prints 60 vegetarian capsules. Not Urgent Support.
+  'flora-b440-enzyme-daily-60-capsules': catalogShot('flora-b440-enzyme-daily-60-capsules.jpg'),
+  // Urgent Support enzymes. The bottle prints 60 vegetarian capsules. Not Daily Maintenance.
+  'flora-b440-enzyme-urgent-60-capsules': catalogShot('flora-b440-enzyme-urgent-60-capsules.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
