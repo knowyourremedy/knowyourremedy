@@ -2,6 +2,7 @@ import type { RatingRecord } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { isParkedBrowseRecord } from '@/lib/scan-preview/parkedBrowseIds';
 import type { PreviouslyScannedItem, ViewedEntry } from '@/lib/scan-preview/previewClient';
+import { catalogHistoryFront, isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
 import { barcodeDigits, digitsOnly, normalizeHistoryTitle } from '@/lib/scan/historyDedupe';
 
 export type HistoryProduct = {
@@ -35,6 +36,20 @@ function frontOf(row: HistoryRow): string {
   return row.front ?? '';
 }
 
+/** A catalog pack photo wins. Otherwise keep the newer local thumb, then the older one. */
+function preferFront(newer: string, older: string): string {
+  if (isCatalogFrontUrl(newer)) return newer;
+  if (isCatalogFrontUrl(older)) return older;
+  return newer || older;
+}
+
+function productFront(record: RatingRecord, localFront?: string): string | undefined {
+  const catalog = catalogHistoryFront(record);
+  if (catalog) return catalog;
+  if (localFront) return localFront;
+  return undefined;
+}
+
 function rowKeys(row: HistoryRow): string[] {
   if (row.kind === 'product') {
     const keys = [`id:${row.record.id}`];
@@ -50,7 +65,7 @@ function rowKeys(row: HistoryRow): string[] {
 
 function preferHistoryRow(newer: HistoryRow, older: HistoryRow): HistoryRow {
   const at = later(rowAt(newer), rowAt(older));
-  const front = frontOf(newer) || frontOf(older);
+  const front = preferFront(frontOf(newer), frontOf(older));
   const product = newer.kind === 'product' ? newer : older.kind === 'product' ? older : null;
   if (product) {
     return {
@@ -104,9 +119,15 @@ export function buildHistoryList(
     const record = find(entry.id);
     if (!record || isParkedBrowseRecord(record)) continue;
     const already = products.get(record.id);
+    const front = productFront(record, isCatalogFrontUrl(entry.front) ? entry.front : already?.front);
     if (already) {
       const at = later(already.at, entry.at);
-      products.set(record.id, { ...already, at, legacyIndex: at ? -1 : already.legacyIndex });
+      products.set(record.id, {
+        ...already,
+        at,
+        legacyIndex: at ? -1 : already.legacyIndex,
+        front: front || already.front,
+      });
       continue;
     }
     products.set(record.id, {
@@ -114,6 +135,7 @@ export function buildHistoryList(
       record,
       at: entry.at,
       legacyIndex: entry.at ? -1 : legacyIndex,
+      ...(front ? { front } : {}),
     });
     if (!entry.at) legacyIndex += 1;
   }
@@ -130,12 +152,14 @@ export function buildHistoryList(
       continue;
     }
     const existing = products.get(upgraded.id);
+    const front = productFront(upgraded, item.front);
     if (!existing) {
       products.set(upgraded.id, {
         kind: 'product',
         record: upgraded,
         at: item.at,
         legacyIndex: -1,
+        ...(front ? { front } : {}),
       });
       continue;
     }
@@ -144,6 +168,7 @@ export function buildHistoryList(
       ...existing,
       at,
       legacyIndex: at ? -1 : existing.legacyIndex,
+      front: preferFront(front ?? '', existing.front ?? ''),
     });
   }
 

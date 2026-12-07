@@ -6,6 +6,7 @@ import {
   remoteKeysForRaw,
   type CabinetScope,
 } from '@/lib/account/familyCabinet';
+import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
 import {
   loadPreviewCabinetIds,
   loadPreviewViewed,
@@ -115,7 +116,12 @@ export function startAccountSync(
         scan_id: `viewed:${entry.id}`,
         upc: '',
         scanned_at: entry.at ?? new Date().toISOString(),
-        payload: { kind: 'viewed', id: entry.id, at: entry.at },
+        payload: {
+          kind: 'viewed',
+          id: entry.id,
+          at: entry.at,
+          ...(isCatalogFrontUrl(entry.front) ? { front: entry.front } : {}),
+        },
       })),
     ];
     if (history.length === 0) {
@@ -172,10 +178,24 @@ export function startAccountSync(
     const viewed = new Map(loadPreviewViewed().map((entry) => [entry.id, entry]));
     for (const row of remoteHistory) {
       if (row.payload?.kind === 'viewed' && row.payload.id) {
-        viewed.set(row.payload.id, { id: row.payload.id, at: row.payload.at });
+        const previous = viewed.get(row.payload.id);
+        const front = isCatalogFrontUrl(row.payload.front) ? row.payload.front : previous?.front;
+        viewed.set(row.payload.id, {
+          id: row.payload.id,
+          at: row.payload.at ?? previous?.at,
+          ...(front ? { front } : {}),
+        });
         continue;
       }
-      if (row.payload && row.payload.id && row.payload.upc) scanned.set(row.payload.id, row.payload);
+      if (row.payload && row.payload.id && row.payload.upc) {
+        const previous = scanned.get(row.payload.id);
+        const front = isCatalogFrontUrl(row.payload.front)
+          ? row.payload.front
+          : isCatalogFrontUrl(previous?.front)
+            ? previous.front
+            : row.payload.front;
+        scanned.set(row.payload.id, { ...row.payload, front });
+      }
     }
     applying = true;
     replaceAccountMirror({
