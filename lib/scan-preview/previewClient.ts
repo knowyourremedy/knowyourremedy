@@ -3400,6 +3400,45 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b406-women-s-multi-gummies-raspberry-flavored': brandMark('sundown-mark.png'),
   // No fiber product page.
   'sundown-b406-fiber-gummies-with-vitamin-d3': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-07 4:15 AM PT batch 2.
+  // Tried each SKU on sundownnutrition.com. These codes are not the live
+  // bottle, or the count-specific front did not come down. Official mark.
+  // Per-id only. Not a letter. Not a text tile.
+  // No omega-3 gummy page for this code.
+  'sundown-b406-omega-3-gummies': brandMark('sundown-mark.png'),
+  // Live fish oil 1200 mg is UPC 030768168889 (100) and 030768276645 (300).
+  'sundown-b406-odor-less-fish-oil-1200-mg': brandMark('sundown-mark.png'),
+  // No barcode and no water-pills page.
+  'sundown-b406-water-pills': brandMark('sundown-mark.png'),
+  // Avengers page lists this as the 180-count. Archived fronts are the 60-count file.
+  'sundown-b406-complete-multivitamin-marvel-gummies': brandMark('sundown-mark.png'),
+  // No 2,500 mcg dissolvable page. Live dissolvable B12 is 5,000 mcg and 6,000 mcg.
+  'sundown-b406-sublinqual-dots-high-potency-b12-2500-mcg-natural-cherry-flavor': brandMark('sundown-mark.png'),
+  // No Co Q-10 plus red yeast rice page.
+  'sundown-b406-co-q-10-plus-red-yeast-rice': brandMark('sundown-mark.png'),
+  // No menopause-support page.
+  'sundown-b406-maximum-strength-menopause-support': brandMark('sundown-mark.png'),
+  // B12 1,000 mcg page did not return. Not the 6,000 mcg microlozenge.
+  'sundown-b406-b12-1000-mcg': brandMark('sundown-mark.png'),
+  // No barcode. Chocolate and coffee is not another B12 gummy face.
+  'sundown-b406-b12-gummies-1500-mcg-chocolate-and-coffee-flavored': brandMark('sundown-mark.png'),
+  // No Miles from Tomorrowland page.
+  'sundown-b406-kids-complete-multivitamin-disney-junior-miles-from-tomorrowland-gummi': brandMark('sundown-mark.png'),
+  // Not the Avengers UPCs 030768684556, 030768684563, or 030768002749.
+  'sundown-b406-kids-complete-multivitamin-marvel-gummies': brandMark('sundown-mark.png'),
+  'sundown-b406-kids-complete-multivitamin-marvel-gummies-75997': brandMark('sundown-mark.png'),
+  // Princess page lists 0759427684323, 0759427684330, and 0759427800259. Not this code.
+  'sundown-b406-kids-complete-multivitamin-disney-princess-gummies': brandMark('sundown-mark.png'),
+  // No caffeine-free B12 gummy page.
+  'sundown-b406-caffeine-free-b12-gummies-1500-mcg': brandMark('sundown-mark.png'),
+  // Not the live fish oil 1200 mg bottles.
+  'sundown-b406-odorless-omega-3-fish-oil-1200-mg': brandMark('sundown-mark.png'),
+  // Sundown Kids. No barcode. Not the adult probiotic bottle.
+  'sundown-b406-probiotic-immune-gummies': brandMark('sundown-mark.png'),
+  // Toy Story page lists this 180-count UPC. The front file did not come down.
+  'sundown-b406-complete-multivitamin-gummies-toy-story-4': brandMark('sundown-mark.png'),
+  // Live odorless garlic is UPC 030768055332, 250 softgels.
+  'sundown-b406-enteric-coated-odor-free-garlic': brandMark('sundown-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -20823,6 +20862,12 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sundown-b406-dissolvable-melatonin-5-mg-cherry-flavored': catalogShot('sundown-b406-dissolvable-melatonin-5-mg-cherry-flavored.jpg'),
   // Essential iron. The bottle prints 120 tablets, 65 mg. UPC 030768412838.
   'sundown-b406-essential-iron-65-mg': catalogShot('sundown-b406-essential-iron-65-mg.jpg'),
+  // Vitamins night run 2026-12-07 4:15 AM PT batch 2.
+  // Brand-site fronts. Upright. Exact UPC. Sibling counts do not share a file.
+  // Biotin gummies. The bottle prints 130 gummies, 1000 mcg. UPC 030768586157.
+  'sundown-b406-biotin-gummies-1000-mcg': catalogShot('sundown-b406-biotin-gummies-1000-mcg.jpg'),
+  // Calcium gummies plus D3. The bottle prints 50 gummies, cherry and peach. UPC 030768529574.
+  'sundown-b406-calcium-gummies-plus-vitamin-d3': catalogShot('sundown-b406-calcium-gummies-plus-vitamin-d3.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
