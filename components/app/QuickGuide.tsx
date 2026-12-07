@@ -16,7 +16,7 @@ const CARDS = [
   },
   {
     title: 'Instant Grade',
-    body: 'Snap a label, or upload screenshots when shopping online.',
+    body: 'Snap a label in-store, or grade screenshots from Search when shopping online.',
   },
   {
     title: 'Your Cabinet',
