@@ -3525,6 +3525,42 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b406-men-s-multivitamin-gummies': brandMark('sundown-mark.png'),
   // 30 softgels. Not a live omega page. The only file was a label scan.
   'sundown-b406-vegetarian-omega-3-300-mg': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-07 5:30 AM PT batch 2.
+  // Tried each SKU on sundownnutrition.com. These codes are not the live
+  // bottle, or the only file was a flat label. Official mark. Per-id only.
+  // Not a letter. Not a text tile.
+  // 60 gummies. Not the adult Probiotic + Immune bottle, UPC 030768742676.
+  'sundown-b406-probiotic-gummies-63447': brandMark('sundown-mark.png'),
+  // No barcode. The label record is 2 gummies, not a sold count.
+  'sundown-b406-b12': brandMark('sundown-mark.png'),
+  // 150 tablets. Not the 100-count garlic tablets.
+  'sundown-b406-garlic-400-mg': brandMark('sundown-mark.png'),
+  // No barcode. Not the 180-count or 200-count Cars bottles.
+  'sundown-b406-kids-complete-multivitamin-disney-pixar-cars-gummies': brandMark('sundown-mark.png'),
+  // 60 gummies with Co Q-10. Not the plain multivitamin gummies.
+  'sundown-b406-multivitamin-gummies-with-co-q-10': brandMark('sundown-mark.png'),
+  // 200 tablets. Not the 100-caplet calcium magnesium zinc bottle.
+  'sundown-b406-calcium-magnesium-and-zinc': brandMark('sundown-mark.png'),
+  // 180 gummies. No Doc McStuffins page. Not the other Doc McStuffins code.
+  'sundown-b406-kids-complete-multivitamin-disney-junior-doc-mcstuffins-gummies-75902': brandMark('sundown-mark.png'),
+  // 180 gummies. No Mickey Mouse page.
+  'sundown-b406-kids-complete-multivitamin-disney-mickey-mouse-gummies': brandMark('sundown-mark.png'),
+  // 200 gummies. Not the 60-count or 180-count Star Wars bottles.
+  'sundown-b406-kids-complete-multivitamin-star-wars-gummies': brandMark('sundown-mark.png'),
+  // 200 gummies. Not the 180-count Cars bottle.
+  'sundown-b406-kids-complete-multivitamin-disney-pixar-cars-gummies-75999': brandMark('sundown-mark.png'),
+  // 90 orange gummies with rosehips. No product page for UPC 030768533007.
+  'sundown-b407-vitamin-c-gummies-with-rosehips-and-bioflavonoids-orange-flavored': brandMark('sundown-mark.png'),
+  // 30 beads. No page.
+  'sundown-b407-probiotic-acidophilus-beads': brandMark('sundown-mark.png'),
+  // Sundown Organics. No barcode and no organics page. Parent Sundown mark.
+  'sundown-b407-well-men-s-multi': brandMark('sundown-mark.png'),
+  'sundown-b407-good-night-herbal-complex': brandMark('sundown-mark.png'),
+  'sundown-b407-ener-b-b12-1000-mcg': brandMark('sundown-mark.png'),
+  'sundown-b407-respond-immune-complex': brandMark('sundown-mark.png'),
+  'sundown-b407-well-women-s-multi': brandMark('sundown-mark.png'),
+  'sundown-b407-well-adult-multi': brandMark('sundown-mark.png'),
+  'sundown-b407-active-energy-complex': brandMark('sundown-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -20962,6 +20998,11 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Marvel Avengers complete gummies. The bottle prints 60 gummies.
   // UPC 030768684556. Not the 180-count bottle.
   'sundown-b406-complete-multivitamin-gummies-marvel-242667': catalogShot('sundown-b406-complete-multivitamin-gummies-marvel-242667.jpg'),
+  // Vitamins night run 2026-12-07 5:30 AM PT batch 2.
+  // Multivitamin gummies. The bottle prints 50 gummies. UPC 030768673680.
+  // Brand page lists this as the 50-count. Not the 120-count, UPC 030768304171.
+  // Not the 2018 code 030768529567.
+  'sundown-b406-multivitamin-gummies-77109': catalogShot('sundown-b406-multivitamin-gummies-77109.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
