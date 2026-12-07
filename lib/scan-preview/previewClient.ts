@@ -3796,6 +3796,16 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'kyolic-b437-formula-150-90-softgels': brandMark('kyolic-mark.png'),
   'kyolic-b437-formula-150-180-softgels': brandMark('kyolic-mark.png'),
   'kyolic-b437-formula-114-75-capsules': brandMark('kyolic-mark.png'),
+  // Vitamins daytime run 2026-12-07 batch 7.
+  // Tried each SKU on kyolic.com. No solo upright front of that exact count.
+  // Official mark. Per-id only. Not a letter.
+  // Calm Mood page shows the 120 bottle and a two-bottle composite. Not the 60.
+  'kyolic-b437-calm-mood-60-capsules': brandMark('kyolic-mark.png'),
+  // Formula 101 page shows the 100-capsule and 100-tablet fronts. Not 200 or 300 capsules.
+  'kyolic-b438-formula-101-200-capsules': brandMark('kyolic-mark.png'),
+  'kyolic-b438-formula-101-300-capsules': brandMark('kyolic-mark.png'),
+  // Formula 102 page shows the 100-capsule front and a 200-tablet front. Not 200 capsules.
+  'kyolic-b438-formula-102-200-capsules': brandMark('kyolic-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21436,6 +21446,40 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'kyolic-b437-formula-109-80-capsules': catalogShot('kyolic-b437-formula-109-80-capsules.jpg'),
   // Formula 110. The bottle prints 100 capsules. UPC 023542110419.
   'kyolic-b437-formula-110-100-capsules': catalogShot('kyolic-b437-formula-110-100-capsules.jpg'),
+  // Vitamins daytime run 2026-12-07 batch 7.
+  // Upright fronts from kyolic.com. Exact formula and count. Sibling counts do not share a file.
+  // Formula 114. The bottle prints 150 capsules. Not the 75.
+  'kyolic-b437-formula-114-150-capsules': catalogShot('kyolic-b437-formula-114-150-capsules.jpg'),
+  // Reserve. The bottle prints 60 capsules. Not the 120.
+  'kyolic-b437-reserve-60-capsules': catalogShot('kyolic-b437-reserve-60-capsules.jpg'),
+  // Reserve. The bottle prints 120 capsules. Not the 60.
+  'kyolic-b437-reserve-120-capsules': catalogShot('kyolic-b437-reserve-120-capsules.jpg'),
+  // One Per Day. The bottle prints 30 vegan caplets. UPC 023542250634.
+  'kyolic-b437-one-per-day-30-caplets': catalogShot('kyolic-b437-one-per-day-30-caplets.jpg'),
+  // Formula 300 vegan. The bottle prints 120 vegan capsules. Not the 360.
+  'kyolic-b437-formula-300-120-capsules': catalogShot('kyolic-b437-formula-300-120-capsules.jpg'),
+  // Formula 300 vegan. The bottle prints 360 vegan capsules. UPC 023542300940. Not the 120.
+  'kyolic-b437-formula-300-360-capsules': catalogShot('kyolic-b437-formula-300-360-capsules.jpg'),
+  // Calm Mood. The bottle prints 120 vegan capsules. Not the 60.
+  'kyolic-b437-calm-mood-120-capsules': catalogShot('kyolic-b437-calm-mood-120-capsules.jpg'),
+  // Brain Memory. The bottle prints 90 capsules.
+  'kyolic-b437-brain-memory-90-capsules': catalogShot('kyolic-b437-brain-memory-90-capsules.jpg'),
+  // Immune Mushrooms+. The bottle prints 60 vegan capsules. Not the 120.
+  'kyolic-b437-immune-mushrooms-60-capsules': catalogShot('kyolic-b437-immune-mushrooms-60-capsules.jpg'),
+  // Immune Mushrooms+. The bottle prints 120 vegan capsules. Not the 60.
+  'kyolic-b437-immune-mushrooms-120-capsules': catalogShot('kyolic-b437-immune-mushrooms-120-capsules.jpg'),
+  // Smart Mushrooms+. The bottle prints 60 vegan capsules.
+  'kyolic-b437-smart-mushrooms-60-capsules': catalogShot('kyolic-b437-smart-mushrooms-60-capsules.jpg'),
+  // Sleep Mushrooms+. The bottle prints 30 vegan capsules. Not the 60.
+  'kyolic-b437-sleep-mushrooms-30-capsules': catalogShot('kyolic-b437-sleep-mushrooms-30-capsules.jpg'),
+  // Sleep Mushrooms+. The bottle prints 60 vegan capsules. Not the 30.
+  'kyolic-b437-sleep-mushrooms-60-capsules': catalogShot('kyolic-b437-sleep-mushrooms-60-capsules.jpg'),
+  // Brain Focus. The bottle prints 60 vegan caplets. UPC 023542352611.
+  'kyolic-b438-brain-focus-60-caplets': catalogShot('kyolic-b438-brain-focus-60-caplets.jpg'),
+  // Formula 101 capsules. The bottle prints 100 capsules. UPC 023542101417. Not the 200 or 300.
+  'kyolic-b438-formula-101-100-capsules': catalogShot('kyolic-b438-formula-101-100-capsules.jpg'),
+  // Formula 102 capsules. The bottle prints 100 veggie capsules. Not the 200.
+  'kyolic-b438-formula-102-100-capsules': catalogShot('kyolic-b438-formula-102-100-capsules.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
