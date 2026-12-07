@@ -3774,6 +3774,28 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'kyolic-b437-formula-100-300-capsules': brandMark('kyolic-mark.png'),
   'kyolic-b437-formula-103-200-capsules': brandMark('kyolic-mark.png'),
   'kyolic-b437-formula-103-300-capsules': brandMark('kyolic-mark.png'),
+  // Vitamins daytime run 2026-12-07 batch 6.
+  // Tried each SKU on kyolic.com. The live front is a different count, or the page did not load a front.
+  // Official mark. Per-id only. Not a letter.
+  'kyolic-b437-formula-104-200-capsules': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-104-300-capsules': brandMark('kyolic-mark.png'),
+  // Formula 105 face is the 100-count. Not the 200.
+  'kyolic-b437-formula-105-200-capsules': brandMark('kyolic-mark.png'),
+  // Formula 106 face is the 100-count. Not the 200.
+  'kyolic-b437-formula-106-200-capsules': brandMark('kyolic-mark.png'),
+  // Formula 107 face is the 80-count. Not the 240.
+  'kyolic-b437-formula-107-240-capsules': brandMark('kyolic-mark.png'),
+  // Formula 109 face is the 80-count. Not the 160 or 240.
+  'kyolic-b437-formula-109-160-capsules': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-109-240-capsules': brandMark('kyolic-mark.png'),
+  // Formula 112, 111, 150, and 114 pages did not return a clean upright front.
+  'kyolic-b437-formula-112-100-capsules': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-111-50-capsules': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-111-100-capsules': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-111-150-capsules': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-150-90-softgels': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-150-180-softgels': brandMark('kyolic-mark.png'),
+  'kyolic-b437-formula-114-75-capsules': brandMark('kyolic-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21400,6 +21422,20 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'kyolic-b437-formula-103-100-capsules': catalogShot('kyolic-b437-formula-103-100-capsules.jpg'),
   // Formula 104. The bottle prints 100 capsules.
   'kyolic-b437-formula-104-100-capsules': catalogShot('kyolic-b437-formula-104-100-capsules.jpg'),
+  // Vitamins daytime run 2026-12-07 batch 6.
+  // Upright fronts from kyolic.com. Exact formula and count. Sibling counts do not share a file.
+  // Formula 105. The bottle prints 100 capsules. UPC 023542105415. Not the 200.
+  'kyolic-b437-formula-105-100-capsules': catalogShot('kyolic-b437-formula-105-100-capsules.jpg'),
+  // Formula 106. The bottle prints 100 capsules. UPC 023542106412. Not the 200.
+  'kyolic-b437-formula-106-100-capsules': catalogShot('kyolic-b437-formula-106-100-capsules.jpg'),
+  // Formula 107. The bottle prints 80 capsules. UPC 023542107419. Not the 240.
+  'kyolic-b437-formula-107-80-capsules': catalogShot('kyolic-b437-formula-107-80-capsules.jpg'),
+  // Formula 108. The bottle prints 100 capsules. UPC 023542108416.
+  'kyolic-b437-formula-108-100-capsules': catalogShot('kyolic-b437-formula-108-100-capsules.jpg'),
+  // Formula 109. The bottle prints 80 capsules. UPC 023542109413. Not the 160 or 240.
+  'kyolic-b437-formula-109-80-capsules': catalogShot('kyolic-b437-formula-109-80-capsules.jpg'),
+  // Formula 110. The bottle prints 100 capsules. UPC 023542110419.
+  'kyolic-b437-formula-110-100-capsules': catalogShot('kyolic-b437-formula-110-100-capsules.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
