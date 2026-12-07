@@ -21525,6 +21525,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'flora-b440-enzyme-daily-60-capsules': catalogShot('flora-b440-enzyme-daily-60-capsules.jpg'),
   // Urgent Support enzymes. The bottle prints 60 vegetarian capsules. Not Daily Maintenance.
   'flora-b440-enzyme-urgent-60-capsules': catalogShot('flora-b440-enzyme-urgent-60-capsules.jpg'),
+  // Vitamins daytime run 2026-12-07 batch 9.
+  // Upright fronts from florahealth.com. Exact name and count. Sibling counts do not share a file.
+  // Immediate Support. The bottle prints 60 vegetarian capsules. Not the 90.
+  'flora-b440-enzyme-immediate-60-capsules': catalogShot('flora-b440-enzyme-immediate-60-capsules.jpg'),
+  // Immediate Support. The bottle prints 90 vegetarian capsules. UPC 061998613603. Not the 60.
+  'flora-b440-enzyme-immediate-90-capsules': catalogShot('flora-b440-enzyme-immediate-90-capsules.jpg'),
+  // Organic flax oil. The bottle prints 8.5 fl oz (250 mL). UPC 061998679005. Not High Lignan.
+  'flora-b440-flax-oil-8-5oz': catalogShot('flora-b440-flax-oil-8-5oz.jpg'),
+  // Organic flax oil. The bottle prints 17 fl oz (500 mL). UPC 061998679029. Not the 8.5 or 32.
+  'flora-b440-flax-oil-17oz': catalogShot('flora-b440-flax-oil-17oz.jpg'),
+  // Organic flax oil. The bottle prints 32 fl oz (941 mL). UPC 061998678985. Not the 17.
+  'flora-b440-flax-oil-32oz': catalogShot('flora-b440-flax-oil-32oz.jpg'),
+  // Adult's Probiotic. The bottle prints 60 capsules. Not the 120.
+  'flora-b441-adult-probiotic-60-capsules': catalogShot('flora-b441-adult-probiotic-60-capsules.jpg'),
+  // Adult's Probiotic. The bottle prints 120 capsules. Not the 60.
+  'flora-b441-adult-probiotic-120-capsules': catalogShot('flora-b441-adult-probiotic-120-capsules.jpg'),
+  // Advanced Adult's Probiotic. The bottle prints 30 capsules. Not the 60.
+  'flora-b441-advanced-probiotic-30-capsules': catalogShot('flora-b441-advanced-probiotic-30-capsules.jpg'),
+  // Advanced Adult's Probiotic. The bottle prints 60 capsules. Not the 30.
+  'flora-b441-advanced-probiotic-60-capsules': catalogShot('flora-b441-advanced-probiotic-60-capsules.jpg'),
+  // Super 8. The bottle prints 30 capsules. Not the 60.
+  'flora-b441-super-8-30-capsules': catalogShot('flora-b441-super-8-30-capsules.jpg'),
+  // Super 8. The bottle prints 60 capsules. Not the 30.
+  'flora-b441-super-8-60-capsules': catalogShot('flora-b441-super-8-60-capsules.jpg'),
+  // Super Bifido Plus. The bottle prints 30 capsules.
+  'flora-b441-super-bifido-30-capsules': catalogShot('flora-b441-super-bifido-30-capsules.jpg'),
+  // Children's Blend. The bottle prints 60 capsules.
+  'flora-b441-childrens-probiotic-60-capsules': catalogShot('flora-b441-childrens-probiotic-60-capsules.jpg'),
+  // Women's Care. The carton prints 30 vegetarian capsules.
+  'flora-b441-womens-probiotic-30-capsules': catalogShot('flora-b441-womens-probiotic-30-capsules.jpg'),
+  // Toddler's Blend powder. The bottle prints 2.64 oz (75 g).
+  'flora-b441-toddler-probiotic-2-64oz': catalogShot('flora-b441-toddler-probiotic-2-64oz.jpg'),
+  // Grape Seed Extract Plus. The bottle prints 60 vegetarian capsules. UPC 061998613443.
+  'flora-b441-grape-seed-60-capsules': catalogShot('flora-b441-grape-seed-60-capsules.jpg'),
+  // Ferritin+ blister carton. The box prints 30 delayed-release vegan capsules. Not the bottle.
+  'flora-b441-ferritin-30-blister': catalogShot('flora-b441-ferritin-30-blister.jpg'),
+  // Ferritin+ bottle. The label prints 30 delayed-release vegan capsules. Not the 60 or the blister.
+  'flora-b441-ferritin-30-capsules': catalogShot('flora-b441-ferritin-30-capsules.jpg'),
+  // Ferritin+ bottle. The label prints 60 delayed-release vegan capsules. Not the 30.
+  'flora-b441-ferritin-60-capsules': catalogShot('flora-b441-ferritin-60-capsules.jpg'),
+  // High Lignan flax oil. The bottle prints High Lignan and 8.5 fl oz (250 mL). Not the plain flax oil.
+  'flora-b441-high-lignan-flax-8-5oz': catalogShot('flora-b441-high-lignan-flax-8-5oz.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
