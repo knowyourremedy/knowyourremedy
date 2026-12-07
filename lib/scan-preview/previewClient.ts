@@ -3712,6 +3712,26 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'purelyinspired-b424-collagen-peptides-1-pound': brandMark('purelyinspired-mark.png'),
   // Live unflavored greens tub prints 10.75 oz. This row is 8.54 oz.
   'purelyinspired-b425-organic-greens-unflavored-8-54-ounce': brandMark('purelyinspired-mark.png'),
+  // Vitamins daytime run 2026-12-07 batch 3.
+  // Tried each SKU on the brand site. No clean upright front of that exact count.
+  // Official mark. Per-id only. Not a letter. Not a text tile.
+  // schiffvitamins.com daily probiotic face is the 30-count. Not the 60.
+  'digestiveadvantage-b427-daily-probiotic-60-capsules': brandMark('digestiveadvantage-mark.png'),
+  // Intensive Bowel face is the 32-count. Not the 96.
+  'digestiveadvantage-b427-intensive-bowel-support-96-capsules': brandMark('digestiveadvantage-mark.png'),
+  // Gummy face is the 60-count. Not the 80, 90, or 120.
+  'digestiveadvantage-b428-daily-probiotic-gummies-80': brandMark('digestiveadvantage-mark.png'),
+  'digestiveadvantage-b428-daily-probiotic-gummies-90': brandMark('digestiveadvantage-mark.png'),
+  'digestiveadvantage-b428-daily-probiotic-gummies-120': brandMark('digestiveadvantage-mark.png'),
+  // Live enzyme carton is Gas Defense, not Fast Acting Enzymes.
+  'digestiveadvantage-b428-fast-acting-enzymes-32-capsules': brandMark('digestiveadvantage-mark.png'),
+  'digestiveadvantage-b428-fast-acting-enzymes-40-capsules': brandMark('digestiveadvantage-mark.png'),
+  // Lactose face is the 96-count. Not the 32.
+  'digestiveadvantage-b428-lactose-defense-32-capsules': brandMark('digestiveadvantage-mark.png'),
+  // Complete front does not print a count. The 28 keeps the carton. Not the 60.
+  'estroven-b429-complete-multi-symptom-60-caplets': brandMark('estroven-mark.png'),
+  // Weight Management front does not print a count. The 30 keeps the carton. Not the 60.
+  'estroven-b430-weight-management-60-capsules': brandMark('estroven-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21282,6 +21302,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ocuvite-b426-blue-light-30-softgels': catalogShot('ocuvite-b426-blue-light-30-softgels.jpg'),
   // Eye Performance. The box prints 50 soft gels. Not the Blue Light 30.
   'ocuvite-b426-eye-performance-50-count': catalogShot('ocuvite-b426-eye-performance-50-count.jpg'),
+  // Vitamins daytime run 2026-12-07 batch 3.
+  // Upright fronts. Exact name and count. Sibling counts do not share a file.
+  // Daily Probiotic 4 in 1. The box prints 30 capsules. UPC 815066001669.
+  'digestiveadvantage-b427-daily-probiotic-30-capsules': catalogShot('digestiveadvantage-b427-daily-probiotic-30-capsules.jpg'),
+  // Intensive Bowel Support. The box prints 32 capsules. UPC 815066001164. Not the 96.
+  'digestiveadvantage-b427-intensive-bowel-support-32-capsules': catalogShot('digestiveadvantage-b427-intensive-bowel-support-32-capsules.jpg'),
+  // Daily Probiotic gummies. The bottle prints 60 gummies. UPC 020525183675. Not the 80, 90, or 120.
+  'digestiveadvantage-b428-daily-probiotic-gummies-60': catalogShot('digestiveadvantage-b428-daily-probiotic-gummies-60.jpg'),
+  // Lactose Support. The box prints 96 capsules. UPC 020525982254. Not the 32.
+  'digestiveadvantage-b428-lactose-defense-96-capsules': catalogShot('digestiveadvantage-b428-lactose-defense-96-capsules.jpg'),
+  // Complete Multi-Symptom. Upright front. UPC 092961040294 is the 28-count. The face does not print a count.
+  // The 60 does not share this file.
+  'estroven-b429-complete-multi-symptom-28-caplets': catalogShot('estroven-b429-complete-multi-symptom-28-caplets.jpg'),
+  // Complete gummies. The only live count is 30. Mango passion fruit is the flavor on the bottle.
+  'estroven-b430-complete-gummies-30': catalogShot('estroven-b430-complete-gummies-30.jpg'),
+  // Weight Management. UPC 092961040225 is the 30-count. The face does not print a count.
+  // The 60 does not share this file.
+  'estroven-b430-weight-management-30-capsules': catalogShot('estroven-b430-weight-management-30-capsules.jpg'),
+  // Complete + Ashwagandha. The box prints 1 caplet a day and a 2 month supply, the 60-count.
+  'estroven-b430-complete-ashwagandha-60-caplets': catalogShot('estroven-b430-complete-ashwagandha-60-caplets.jpg'),
+  // Mood Boost. UPC 092961013335 is the 30-count.
+  'estroven-b430-mood-boost-30-caplets': catalogShot('estroven-b430-mood-boost-30-caplets.jpg'),
+  // AREDS 2 Formula. The box and bottle print 120 mini soft gels.
+  'preservision-b431-areds-2-minigels-120': catalogShot('preservision-b431-areds-2-minigels-120.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
