@@ -3561,6 +3561,33 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sundown-b407-well-women-s-multi': brandMark('sundown-mark.png'),
   'sundown-b407-well-adult-multi': brandMark('sundown-mark.png'),
   'sundown-b407-active-energy-complex': brandMark('sundown-mark.png'),
+  // Vitamins night run 2026-12-07 5:30 AM PT batch 3.
+  // Tried each SKU on the brand site. No clean upright front of that
+  // exact pack. Official mark. Per-id only. Not a letter. Not a text tile.
+  // Sundown Organics. No barcode and no organics page. Parent Sundown mark.
+  'sundown-b407-sincerely-turmeric-315-mg': brandMark('sundown-mark.png'),
+  'sundown-b407-strong-bones-core-complex': brandMark('sundown-mark.png'),
+  'sundown-b407-positively-pretty-hair-skin-and-nails-complex': brandMark('sundown-mark.png'),
+  'sundown-b407-stress-escape': brandMark('sundown-mark.png'),
+  // 2.5 fl oz. Live vitamin E oil is UPC 030768027933. Not this code.
+  'sundown-b407-e-oil': brandMark('sundown-mark.png'),
+  // 360 marine capsules, UPC 850232005645. The live marine page is powder.
+  // Collagen Peptides capsules are UPC 850232005652. Not this bottle.
+  'vitalproteins-b408-marine-collagen-capsules': brandMark('vital-proteins-mark.png'),
+  // 120 capsules. Not on vitalproteins.com.
+  'vitalproteins-b408-hyaluronic-acid-super-surge': brandMark('vital-proteins-mark.png'),
+  // 60 capsules. Not on vitalproteins.com.
+  'vitalproteins-b408-feeling-zen': brandMark('vital-proteins-mark.png'),
+  // 90 raspberry gummies. Not on vitalproteins.com.
+  'vitalproteins-b409-womens-multi-gummies-raspberry': brandMark('vital-proteins-mark.png'),
+  // 7.41 oz clementine. Not on vitalproteins.com.
+  'vitalproteins-b409-vitality-immune-booster-clementine': brandMark('vital-proteins-mark.png'),
+  // 30 softgels. The mixed-berry powder is a different product.
+  'barleans-b412-heart-remedy-30-softgel-s': brandMark('barleans-mark.png'),
+  // 16 fl oz. No current upright front. Not the 32 oz bottle.
+  'barleans-b412-organic-virgin-coconut-oil-16-fluid-ounce-s': brandMark('barleans-mark.png'),
+  // 32 fl oz. No current upright front. Not the 16 oz bottle.
+  'barleans-b412-organic-virgin-coconut-oil-32-fluid-ounce-s': brandMark('barleans-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21003,6 +21030,23 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Brand page lists this as the 50-count. Not the 120-count, UPC 030768304171.
   // Not the 2018 code 030768529567.
   'sundown-b406-multivitamin-gummies-77109': catalogShot('sundown-b406-multivitamin-gummies-77109.jpg'),
+  // Vitamins night run 2026-12-07 5:30 AM PT batch 3.
+  // Upright fronts. Exact name and count. Sibling sizes do not share a file.
+  // Cartilage collagen. The bottle prints 120 capsules. UPC 850502008932.
+  'vitalproteins-b408-cartilage-collagen-capsules': catalogShot('vitalproteins-b408-cartilage-collagen-capsules.jpg'),
+  // Collagen gummies. The bottle prints Grape, 120 gummies. UPC 850019568769.
+  'vitalproteins-b410-collagen-gummies-grape': catalogShot('vitalproteins-b410-collagen-gummies-grape.jpg'),
+  // Mood Drops Thrive. The bottle prints 1.5 fl oz / 45 mL. UPC 705875802307.
+  'barleans-b411-mood-drops-to-thrive': catalogShot('barleans-b411-mood-drops-to-thrive.jpg'),
+  // Mood Drops Perform. The bottle prints 1.5 fl oz / 45 mL. UPC 705875802284.
+  'barleans-b411-mood-drops-to-perform': catalogShot('barleans-b411-mood-drops-to-perform.jpg'),
+  // Mood Drops De-Stress. The bottle prints 1.5 fl oz / 45 mL. UPC 705875802253.
+  'barleans-b411-mood-drops-to-de-stress': catalogShot('barleans-b411-mood-drops-to-de-stress.jpg'),
+  // Greens Chocolate Silk. The tub prints 9.52 oz / 270 g. UPC 705875300094.
+  'barleans-b412-greens-chocolate-silk-9-52-ounce-s': catalogShot('barleans-b412-greens-chocolate-silk-9-52-ounce-s.jpg'),
+  // Fresh flax oil. The bottle prints 8 fl oz / 236 mL. UPC 705875000017.
+  // Not the 12, 16, or 32 oz bottles.
+  'barleans-b412-fresh-flax-oil-8-fluid-ounce-s': catalogShot('barleans-b412-fresh-flax-oil-8-fluid-ounce-s.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
