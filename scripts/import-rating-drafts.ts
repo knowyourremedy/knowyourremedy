@@ -19,6 +19,7 @@
 import { createClient } from '@supabase/supabase-js';
 import fs from 'fs';
 import path from 'path';
+import { canonicalBrand } from '../lib/scan/brandNames';
 
 const DRAFT_DIR = path.join(process.cwd(), 'lib', 'rating-drafts');
 const CHUNK_BYTES = 800 * 1024;
@@ -489,7 +490,7 @@ function sqlValue(row: MappedRow, column: (typeof COLUMNS)[number]): string {
     case '"productName"':
       return dollarQuote(row.productName);
     case 'brand':
-      return dollarQuote(row.brand);
+      return dollarQuote(canonicalBrand(row.brand));
     case 'category':
       return dollarQuote(row.category);
     case 'barcode':
@@ -561,7 +562,7 @@ function toInsertPayload(row: MappedRow): Record<string, unknown> {
   const payload: Record<string, unknown> = {
     id: row.id,
     productName: row.productName,
-    brand: row.brand,
+    brand: canonicalBrand(row.brand),
     category: row.category,
     barcode: row.barcode,
     formulaId: row.formulaId,

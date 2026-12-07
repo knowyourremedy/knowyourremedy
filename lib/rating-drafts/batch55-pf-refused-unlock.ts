@@ -301,7 +301,7 @@ export const BATCH55_PF_REFUSED_UNLOCK: RatingRecord[] = [
   row({
     id: ID.bcIbu,
     productName: 'Amazon Basic Care Ibuprofen 200 mg (iron oxide yellow, 200-ct)',
-    brand: 'Amazon Basic Care',
+    brand: 'Amazon Basics',
     category: PAIN_FEVER,
     barcode: BATCH55_CATCHUP_BARCODES[ID.bcIbu],
     formulaId: IBU_FORMULA,

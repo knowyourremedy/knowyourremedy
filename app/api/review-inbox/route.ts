@@ -8,6 +8,7 @@ import {
   catalogFrontPublicUrl,
   publishedRatingInsert,
 } from '@/lib/scan/catalogFrontPhoto';
+import { canonicalBrand } from '@/lib/scan/brandNames';
 import { tallyFrontStoragePath } from '@/lib/scan/tallyPayload';
 import type { ProductImage } from '@/lib/ratingRecord';
 import {
@@ -115,7 +116,7 @@ export async function POST(request: Request) {
 
   const form = await request.formData();
   const upc = String(form.get('upc') ?? '').trim();
-  const brand = String(form.get('brand') ?? '').trim();
+  const brand = canonicalBrand(String(form.get('brand') ?? '').trim());
   const productName = String(form.get('productName') ?? '').trim();
   const category = String(form.get('category') ?? '').trim();
   const formName = String(form.get('form') ?? '').trim();

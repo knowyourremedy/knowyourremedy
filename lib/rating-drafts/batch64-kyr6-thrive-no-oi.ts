@@ -300,7 +300,7 @@ export const BATCH64_KYR6_THRIVE_NO_OI: RatingRecord[] = [
   row({
     id: 'om-reishi-powder',
     productName: 'Reishi Mushroom Superfood Powder',
-    brand: 'OM',
+    brand: 'OM Mushrooms',
     category: VITAMINS,
     barcode: '892392002027',
     formulaId: 'om-reishi-powder',
@@ -320,7 +320,7 @@ export const BATCH64_KYR6_THRIVE_NO_OI: RatingRecord[] = [
   row({
     id: 'om-turkey-tail-powder',
     productName: 'Turkey Tail Mushroom Superfood Powder',
-    brand: 'OM',
+    brand: 'OM Mushrooms',
     category: VITAMINS,
     barcode: '892392002041',
     formulaId: 'om-turkey-tail-powder',
@@ -342,7 +342,7 @@ export const BATCH64_KYR6_THRIVE_NO_OI: RatingRecord[] = [
   row({
     id: 'om-master-blend-powder',
     productName: 'Master Blend Mushroom Superfood Powder',
-    brand: 'OM',
+    brand: 'OM Mushrooms',
     category: VITAMINS,
     barcode: '856210008974',
     formulaId: 'om-master-blend-powder',

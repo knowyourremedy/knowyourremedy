@@ -12,6 +12,7 @@ export type ViewUrlState = {
   category: string | null;
   verdicts: Verdict[];
   forms: FormBucket[];
+  kids: boolean;
   item: string | null;
 };
 
@@ -21,6 +22,7 @@ export const EMPTY_VIEW: ViewUrlState = {
   category: null,
   verdicts: [],
   forms: [],
+  kids: false,
   item: null,
 };
 
@@ -52,6 +54,7 @@ export function parseViewSearch(search: string): ViewUrlState {
     category: onSearch ? (params.get('cat')?.trim() || null) : null,
     verdicts: onSearch ? splitList(params.get('verdict')).filter(isVerdict) : [],
     forms: onSearch ? splitList(params.get('form')).filter(isForm) : [],
+    kids: onSearch && params.get('kids') === '1',
     item: params.get('item')?.trim() || null,
   };
 }
@@ -77,11 +80,14 @@ export function applyViewToSearch(current: string, view: ViewUrlState): string {
     else params.delete('verdict');
     if (view.forms.length > 0) params.set('form', view.forms.join(','));
     else params.delete('form');
+    if (view.kids) params.set('kids', '1');
+    else params.delete('kids');
   } else {
     params.delete('cat');
     params.delete('q');
     params.delete('verdict');
     params.delete('form');
+    params.delete('kids');
   }
   if (view.item) params.set('item', view.item);
   else params.delete('item');

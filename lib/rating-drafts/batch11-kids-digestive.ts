@@ -614,7 +614,7 @@ export const BATCH11_KIDS_DIGESTIVE: RatingRecord[] = [
   {
     id: 'pepto-kids',
     productName: 'Pepto Kids',
-    brand: 'Pepto',
+    brand: 'Pepto-Bismol',
     category: DIGESTIVE,
     barcode: '301490039663',
     formulaId: 'pepto-kids',

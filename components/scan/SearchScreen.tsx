@@ -33,6 +33,7 @@ import {
   searchRowLines,
   type FormBucket,
 } from '@/lib/scan-preview/searchDisplay';
+import { canonicalBrand, isKidsAudience } from '@/lib/scan/brandNames';
 import { SavedScanChip, SearchEmptyMiss } from './ScanMissScreen';
 
 const BRAND_GREEN = '#2d4a3e';
@@ -48,6 +49,7 @@ export type SearchViewState = {
   selectedCategory: string | null;
   selectedVerdicts: Verdict[];
   selectedForms?: FormBucket[];
+  kidsOnly?: boolean;
   listScrollTop: number;
 };
 
@@ -56,6 +58,7 @@ export const EMPTY_SEARCH_STATE: SearchViewState = {
   selectedCategory: null,
   selectedVerdicts: [],
   selectedForms: [],
+  kidsOnly: false,
   listScrollTop: 0,
 };
 
@@ -164,6 +167,7 @@ export default function SearchScreen({
 }: Props) {
   const { query, selectedCategory, selectedVerdicts, listScrollTop } = state;
   const selectedForms = state.selectedForms ?? [];
+  const kidsOnly = state.kidsOnly === true;
   const listRef = useRef<HTMLDivElement>(null);
   const [barcodeHit, setBarcodeHit] = useState<RatingRecord | null>(null);
   const [formOpen, setFormOpen] = useState(false);
@@ -217,7 +221,10 @@ export default function SearchScreen({
     if (!barcodeHit || records.some((record) => record.id === barcodeHit.id)) return records;
     return [...records, barcodeHit];
   }, [barcodeHit, records]);
-  const tiles = useMemo(() => collapseSearchTiles(drafts), [drafts]);
+  const tiles = useMemo(
+    () => collapseSearchTiles(kidsOnly ? drafts.filter((record) => isKidsAudience(record.audience)) : drafts),
+    [drafts, kidsOnly],
+  );
   const categoryOn = selectedCategory != null;
   const typeOnly = !categoryOn && normalized.length > 0;
   const showTiles = !categoryOn && normalized.length === 0;
@@ -305,7 +312,7 @@ export default function SearchScreen({
         : tile.packs;
       const pool = packs.length > 0 ? packs : [tile.record];
       const best = [...pool].sort((a, b) => compareSearchResults(a, b, normalized))[0];
-      return { id: tile.record.id, brand: best.brand, productName: best.productName, form: best.form, tile };
+      return { id: tile.record.id, brand: canonicalBrand(best.brand), productName: best.productName, form: best.form, tile };
     });
     const ordered = orderBySearchRelevance(faces, normalized).map((face) => face.tile);
     return typeOnly ? ordered.slice(0, TYPE_ONLY_VISIBLE_CAP) : ordered;
@@ -315,7 +322,7 @@ export default function SearchScreen({
     if (!brandBrowse || !filteredResults) return [];
     return groupSearchByBrand(filteredResults.map((tile) => ({
       id: tile.record.id,
-      brand: tile.record.brand,
+      brand: canonicalBrand(tile.record.brand),
       productName: tile.record.productName,
       form: tile.record.form,
       tile,
@@ -332,7 +339,7 @@ export default function SearchScreen({
         : tile.packs;
       const pool = packs.length > 0 ? packs : [tile.record];
       const best = [...pool].sort((a, b) => compareSearchResults(a, b, normalized))[0];
-      return { id: tile.record.id, brand: best.brand, productName: best.productName, form: best.form, tile };
+      return { id: tile.record.id, brand: canonicalBrand(best.brand), productName: best.productName, form: best.form, tile };
     });
     const part = partitionSearchByBrandMatch(faces, normalized);
     return {
@@ -355,7 +362,7 @@ export default function SearchScreen({
       || (!brandsExpanded && typedLayout.brandGroups.length > SEARCH_BRAND_ROW_CAP)
     ),
   );
-  const filterKey = `${selectedCategory ?? ''}|${selectedVerdicts.join(',')}|${selectedForms.join(',')}|${normalized}`;
+  const filterKey = `${selectedCategory ?? ''}|${selectedVerdicts.join(',')}|${selectedForms.join(',')}|${kidsOnly ? 'kids' : ''}|${normalized}`;
 
   useEffect(() => {
     setOpenBrands(new Set());
@@ -542,6 +549,7 @@ export default function SearchScreen({
       flexDirection: 'column',
       overflowX: 'hidden',
     }}>
+      <style>{'.kyr-grade-filters::-webkit-scrollbar{display:none}.kyr-grade-filters{scrollbar-width:none}'}</style>
       <h1 style={{
         margin: 0,
         color: '#1a2e27',
@@ -771,17 +779,22 @@ export default function SearchScreen({
 
           {(categoryOn || normalized.length > 0 || formChoices.length > 0) && (
             <div
+              className="kyr-grade-filters"
               aria-label="Grade"
               style={{
                 display: 'flex',
-                gap: 6,
+                gap: 4,
                 marginTop: '0.55rem',
+                marginRight: '-1.05rem',
+                paddingRight: '0.35rem',
                 flexShrink: 0,
                 alignItems: 'center',
-                flexWrap: 'wrap',
-                width: '100%',
-                maxWidth: '100%',
+                flexWrap: 'nowrap',
+                width: 'calc(100% + 1.05rem)',
+                maxWidth: 'calc(100% + 1.05rem)',
                 minWidth: 0,
+                overflowX: 'auto',
+                WebkitOverflowScrolling: 'touch',
               }}
             >
               <span style={{
@@ -886,6 +899,29 @@ export default function SearchScreen({
                   )}
                 </div>
               )}
+              <button
+                type="button"
+                aria-pressed={kidsOnly}
+                onClick={() => onStateChange({ kidsOnly: !kidsOnly, listScrollTop: 0 })}
+                style={{
+                  background: kidsOnly ? BRAND_GREEN : '#f2ede4',
+                  color: kidsOnly ? '#fff' : BRAND_GREEN,
+                  border: `1px solid ${kidsOnly ? BRAND_GREEN : '#d7cebe'}`,
+                  borderRadius: 999,
+                  padding: '0 0.55rem',
+                  minHeight: 32,
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  fontFamily: 'var(--font-inter), "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif',
+                  letterSpacing: '0.01em',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                  touchAction: 'manipulation',
+                }}
+              >
+                🧒 Kids
+              </button>
             </div>
           )}
           {formOpen && formChoices.length > 0 && (

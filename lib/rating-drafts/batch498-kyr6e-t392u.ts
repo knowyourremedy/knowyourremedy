@@ -25,7 +25,7 @@ export const BATCH498_KYR6E_T392U: RatingRecord[] = [
   {
     id: "bestie-b498-stacked-cinnamon-swirl",
     productName: "STACKED Grass Fed Whey + Colostrum + Collagen, Cinnamon Swirl",
-    brand: 'Bestie',
+    brand: 'Bestie Supplements',
     category: 'Vitamins',
     formulaId: "bestie-b498-stacked-cinnamon-swirl",
     form: 'powder',
@@ -52,7 +52,7 @@ export const BATCH498_KYR6E_T392U: RatingRecord[] = [
   {
     id: "bestie-b498-stacked-lemon-glow",
     productName: "STACKED Grass Fed Whey + Colostrum + Collagen, Lemon Glow",
-    brand: 'Bestie',
+    brand: 'Bestie Supplements',
     category: 'Vitamins',
     formulaId: "bestie-b498-stacked-lemon-glow",
     form: 'powder',
@@ -80,7 +80,7 @@ export const BATCH498_KYR6E_T392U: RatingRecord[] = [
   {
     id: "bestie-b498-stacked-chocolate",
     productName: "STACKED Grass Fed Whey + Colostrum + Collagen, Chocolate",
-    brand: 'Bestie',
+    brand: 'Bestie Supplements',
     category: 'Vitamins',
     formulaId: "bestie-b498-stacked-chocolate",
     form: 'powder',
@@ -107,7 +107,7 @@ export const BATCH498_KYR6E_T392U: RatingRecord[] = [
   {
     id: "bestie-b498-stacked-orange-creamsicle",
     productName: "STACKED Grass Fed Whey + Colostrum + Collagen, Orange Creamsicle",
-    brand: 'Bestie',
+    brand: 'Bestie Supplements',
     category: 'Vitamins',
     formulaId: "bestie-b498-stacked-orange-creamsicle",
     form: 'powder',
@@ -135,7 +135,7 @@ export const BATCH498_KYR6E_T392U: RatingRecord[] = [
   {
     id: "bestie-b498-stacked-vanilla",
     productName: "STACKED Grass Fed Whey + Colostrum + Collagen, Vanilla",
-    brand: 'Bestie',
+    brand: 'Bestie Supplements',
     category: 'Vitamins',
     formulaId: "bestie-b498-stacked-vanilla",
     form: 'powder',

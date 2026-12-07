@@ -2071,7 +2071,7 @@ export const BATCH4_KIDS_COUGH_COLD: RatingRecord[] = [
   {
     id: 'upup-childrens-multi-cold',
     productName: "up & up Daytime Children's Multi-Symptom Cold",
-    brand: 'up & up',
+    brand: 'up&up',
     category: COLD_FLU,
     barcode: '191907998276',
     formulaId: 'upup-childrens-multi-cold',
