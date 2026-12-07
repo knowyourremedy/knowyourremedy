@@ -4,7 +4,7 @@ import {
   catalogFrontPublicUrl,
   publishedRatingInsert,
 } from '../lib/scan/catalogFrontPhoto';
-import { gradeInactiveLines } from '../lib/scan/instantGrade';
+import { gradeInactiveLines } from '../lib/scan/gradeRules';
 import { INSTANT_GRADE_PHOTO_ERROR, instantGradePhotosReady } from '../lib/scan/instantGradePhotos';
 import { reviewGate, type ReviewGateInput } from '../lib/scan/reviewGate';
 import {

@@ -1,4 +1,4 @@
-import { splitLockedCompound } from '@/lib/scan/instantGrade';
+import { splitLockedCompound } from '@/lib/scan/gradeRules';
 
 export const TALLY_FRONT_CAP = 80 * 1024;
 

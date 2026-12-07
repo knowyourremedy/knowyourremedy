@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { isMaster } from '@/lib/auth/master';
 import { labelReaderMessages, parseRead, type LabelRead } from '@/lib/scan/labelReader';
-import { instantGradeFromLines } from '@/lib/scan/instantGrade';
+import { instantGradeFromLines } from '@/lib/scan/gradeRules';
 
 export const maxDuration = 60;
 

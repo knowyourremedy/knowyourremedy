@@ -11,6 +11,14 @@ if (before !== after) {
   throw new Error('instant lock map differs from a fresh scripts/build-instant-lock-map.ts rebuild');
 }
 
+const rules = readFileSync('lib/scan/gradeRules.ts', 'utf8');
+if (!rules.includes("from '@/lib/scan/instantLockMap'")) {
+  throw new Error('gradeRules must consume the generated instant lock map');
+}
+if (/export const INSTANT_LOCKS/.test(rules)) {
+  throw new Error('gradeRules must not replace the generated lock map');
+}
+
 const unmatched = Object.keys(INSTANT_UNMATCHED);
 if (unmatched.length !== 16) {
   throw new Error(`INSTANT_UNMATCHED allowlist is ${unmatched.length}, expected 16`);
