@@ -26,6 +26,7 @@ import {
 import { compressLabelPhoto, sharpestFrame } from '@/lib/scan/sharpestFrame';
 import { fileToOcrJpeg } from '@/lib/scan/prepareUpload';
 import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
+import { touchLastActive } from '@/lib/account/lastActive';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence, type ConfirmCandidate } from '@/lib/scan/instantGrade';
 import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 import { instantGradePanel, instantGradePhotoNote, instantGradeRecord, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
@@ -399,6 +400,7 @@ export default function InstantGradeFlow({
     }
     const id = `${upc}-${Date.now()}`;
     const at = new Date().toISOString();
+    void touchLastActive();
     setScannedAt(at);
     rememberPreviouslyScanned({
       id,

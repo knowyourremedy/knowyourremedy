@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AppShell } from '@/components/app/AppChrome';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import TallyReviewSheet from '@/components/master/TallyReviewSheet';
+import { lastUsedLine } from '@/lib/account/lastActive';
 import { supabase } from '@/lib/supabase';
 
 type Invite = {
@@ -15,6 +16,7 @@ type Invite = {
   status: 'unused' | 'used' | 'revoked';
   used_by_email: string | null;
   used_at: string | null;
+  last_active_at: string | null;
 };
 
 type Tab = 'invites' | 'tally' | 'tokens' | 'feedback';
@@ -318,8 +320,7 @@ export default function MasterInvitesPage() {
               </div>
               {invite.status === 'used' ? (
                 <p className="text-[#1a1a1a] mt-2">
-                  Redeemed by {invite.used_by_email || 'a tester'}
-                  {invite.used_at ? ` · ${new Date(invite.used_at).toLocaleString()}` : ''}
+                  {lastUsedLine(invite.used_by_email, invite.last_active_at, invite.used_at)}
                 </p>
               ) : (
                 <p className="text-[#5c665f] mt-2">{invite.status === 'revoked' ? 'This link can no longer be used.' : 'Still available.'}</p>

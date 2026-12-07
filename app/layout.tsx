@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Playfair_Display, Inter } from 'next/font/google'
 import UpdateAvailableBanner from '@/components/UpdateAvailableBanner'
+import LastActive from '@/components/app/LastActive'
 import QuickGuide from '@/components/app/QuickGuide'
 import './globals.css'
 
@@ -50,6 +51,7 @@ export default function RootLayout({
         lineHeight: '1.6'
       }}>
         <UpdateAvailableBanner />
+        <LastActive />
         <QuickGuide />
         {children}
       </body>
