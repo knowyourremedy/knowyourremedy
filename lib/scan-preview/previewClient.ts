@@ -3588,6 +3588,19 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'barleans-b412-organic-virgin-coconut-oil-16-fluid-ounce-s': brandMark('barleans-mark.png'),
   // 32 fl oz. No current upright front. Not the 16 oz bottle.
   'barleans-b412-organic-virgin-coconut-oil-32-fluid-ounce-s': brandMark('barleans-mark.png'),
+  // Vitamins night run 2026-12-07 6:45 AM PT batch 1.
+  // Tried each SKU on barleans.com, then one image search.
+  // No clean upright front of that exact pack. Official mark.
+  // Per-id only. Not a letter. Not a text tile.
+  // 16 fl oz, UPC 705875802185. Not on barleans.com.
+  'barleans-b412-vegan-omega-16-fluid-ounce-s': brandMark('barleans-mark.png'),
+  // 30 softgels, UPC 705875801140. Not on barleans.com.
+  'barleans-b412-ideal-cbd-25-mg-30-softgel-s': brandMark('barleans-mark.png'),
+  // 9.52 oz strawberry-kiwi, UPC 705875300100. Not the chocolate silk tub.
+  'barleans-b412-superfruit-greens-strawberry-kiwi-9-52-ounce-s': brandMark('barleans-mark.png'),
+  // 16 oz ginger peach, UPC 705875802208. Not on barleans.com.
+  // Not the mango peach fish oil.
+  'barleans-b412-plant-based-omega-3-ginger-peach-swirl-16-ounce-s': brandMark('barleans-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21047,6 +21060,40 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Fresh flax oil. The bottle prints 8 fl oz / 236 mL. UPC 705875000017.
   // Not the 12, 16, or 32 oz bottles.
   'barleans-b412-fresh-flax-oil-8-fluid-ounce-s': catalogShot('barleans-b412-fresh-flax-oil-8-fluid-ounce-s.jpg'),
+  // Vitamins night run 2026-12-07 6:45 AM PT batch 1.
+  // Upright fronts from barleans.com. Exact name and size. Sibling sizes do not share a file.
+  // Fresh flax oil. The bottle prints 12 fl oz / 355 mL. UPC 705875000024.
+  'barleans-b412-fresh-flax-oil-12-fl-oz': catalogShot('barleans-b412-fresh-flax-oil-12-fl-oz.jpg'),
+  // Fresh flax oil. The bottle prints 16 fl oz (1 pt) 473 mL. UPC 705875000130.
+  'barleans-b412-fresh-flax-oil-16-fl-oz': catalogShot('barleans-b412-fresh-flax-oil-16-fl-oz.jpg'),
+  // Fresh flax oil. The bottle prints 32 fl oz (1 qt) 946 mL. UPC 705875000031.
+  'barleans-b412-fresh-flax-oil-32-fl-oz': catalogShot('barleans-b412-fresh-flax-oil-32-fl-oz.jpg'),
+  // Immune Support, natural olive leaf. The bottle prints 8 oz / 227 g. UPC 705875700030.
+  'barleans-b412-immune-support-natural-olive-leaf-flavor-8-ounce-s': catalogShot('barleans-b412-immune-support-natural-olive-leaf-flavor-8-ounce-s.jpg'),
+  // Immune Support, natural olive leaf. The bottle prints 16 oz / 454 g. UPC 705875700047.
+  'barleans-b412-immune-support-natural-olive-leaf-flavor-16-ounce-s': catalogShot('barleans-b412-immune-support-natural-olive-leaf-flavor-16-ounce-s.jpg'),
+  // Olive leaf complex, peppermint. The bottle prints 8 oz / 227 g. UPC 705875700009.
+  'barleans-b412-olive-leaf-complex-peppermint-flavor-8-ounce-s': catalogShot('barleans-b412-olive-leaf-complex-peppermint-flavor-8-ounce-s.jpg'),
+  // Olive leaf complex, peppermint. The bottle prints 16 oz / 454 g. UPC 705875700016.
+  'barleans-b412-olive-leaf-complex-peppermint-flavor-16-ounce-s': catalogShot('barleans-b412-olive-leaf-complex-peppermint-flavor-16-ounce-s.jpg'),
+  // Essential Woman. The bottle prints Nurture, 12 fl oz / 355 mL. UPC 705875000154.
+  'barleans-b412-essential-woman-12-fluid-ounce-s': catalogShot('barleans-b412-essential-woman-12-fluid-ounce-s.jpg'),
+  // Lignan flax oil. The bottle prints 8 fl oz / 236 mL. UPC 705875000048.
+  'barleans-b412-lignan-flax-oil-8-fluid-ounce-s': catalogShot('barleans-b412-lignan-flax-oil-8-fluid-ounce-s.jpg'),
+  // Lignan flax oil. The bottle prints 12 fl oz / 355 mL. UPC 705875000055.
+  'barleans-b412-lignan-flax-oil-12-fl-oz': catalogShot('barleans-b412-lignan-flax-oil-12-fl-oz.jpg'),
+  // Lignan flax oil. The bottle prints 16 fl oz (1 pt) 473 mL. UPC 705875000161.
+  'barleans-b412-lignan-flax-oil-16-fl-oz': catalogShot('barleans-b412-lignan-flax-oil-16-fl-oz.jpg'),
+  // Lignan flax oil. The bottle prints 32 fl oz (1 qt) 946 mL. UPC 705875000062.
+  'barleans-b412-lignan-flax-oil-32-fl-oz': catalogShot('barleans-b412-lignan-flax-oil-32-fl-oz.jpg'),
+  // Borage oil. The bottle prints 1,000 mg, 60 softgels. UPC 705875100045.
+  'barleans-b412-borage-oil-60-softgel-s': catalogShot('barleans-b412-borage-oil-60-softgel-s.jpg'),
+  // Omega Pals Chirpin' Slurpin' Lemonade. The bottle prints 8 oz / 227 g. UPC 705875600057.
+  'barleans-b412-seriously-delicious-omega-pals-chirpin-slurpin-lemonade-8-ounce-s': catalogShot('barleans-b412-seriously-delicious-omega-pals-chirpin-slurpin-lemonade-8-ounce-s.jpg'),
+  // Stomach Repair vanilla chai. The tub prints 6.35 oz / 180 g.
+  'barleans-b412-stomach-repair-vanilla-chai-flavor-6-35-ounce-s': catalogShot('barleans-b412-stomach-repair-vanilla-chai-flavor-6-35-ounce-s.jpg'),
+  // Eye Remedy tangerine smoothie. The bottle prints 16 oz (1 lb) 454 g. UPC 705875600217.
+  'barleans-b412-eye-remedy-tangerine-smoothie-16-ounce-s': catalogShot('barleans-b412-eye-remedy-tangerine-smoothie-16-ounce-s.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
