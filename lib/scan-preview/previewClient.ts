@@ -22483,6 +22483,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'c21-b475-22871': catalogShot('c21-b475-22871.jpg'),
   // Herbal slimming tea, all natural. Upright 24-bag box. Not peach-apricot.
   'c21-b475-22399': catalogShot('c21-b475-22399.jpg'),
+  // Vitamins night run 2026-12-08 3:00 AM PT batch 2.
+  // Each file is that count, strength, or flavor's own front. Siblings do not share a photo.
+  // Herbal slimming tea, peach-apricot. Upright 24-bag box. Not all natural.
+  'c21-b475-22692': catalogShot('c21-b475-22692.jpg'),
+  // Magnesium 250 mg. The bottle prints 110 tablets. Not the 250-count.
+  'c21-b475-22713': catalogShot('c21-b475-22713.jpg'),
+  // MgO 400. The bottle prints 90 tablets.
+  'c21-b475-27072': catalogShot('c21-b475-27072.jpg'),
+  // Vitamin A 3000 mcg (10,000 IU). The bottle prints 110 softgels.
+  'c21-b475-21464': catalogShot('c21-b475-21464.jpg'),
+  // Zoo Friends multivitamin gummies plus extra C. The bottle prints 60 gummies.
+  'c21-b475-27685': catalogShot('c21-b475-27685.jpg'),
+  // Zoo Friends multi gummies. The bottle prints 60 gummies. Not the plus extra C.
+  'c21-b475-27619': catalogShot('c21-b475-27619.jpg'),
+  // VitaJoy adult multi gummies. The bottle prints 75 gummies. Not the 120.
+  'c21-b475-27617': catalogShot('c21-b475-27617.jpg'),
+  // VitaJoy adult multi gummies. The bottle prints 120 gummies. Not the 75.
+  'c21-b475-27618': catalogShot('c21-b475-27618.jpg'),
+  // Glucosamine chondroitin complex plus MSM. The bottle prints 120 tablets. Not the 80.
+  'c21-b476-27438': catalogShot('c21-b476-27438.jpg'),
+  // Saw palmetto 450 mg. The bottle prints 200 vegetarian capsules. Not the 60.
+  'c21-b476-21689': catalogShot('c21-b476-21689.jpg'),
+  // Selenium 200 mcg. The bottle prints 60 capsules.
+  'c21-b476-21154': catalogShot('c21-b476-21154.jpg'),
+  // Sentry Adults. The bottle prints 300 tablets. Not the 130.
+  'c21-b476-22702': catalogShot('c21-b476-22702.jpg'),
+  // Vitamin B-1 100 mg. The bottle prints 110 tablets.
+  'c21-b476-21151': catalogShot('c21-b476-21151.jpg'),
+  // Healthy Eyes lutein and antioxidants. The bottle prints 60 tablets. Not the capsules.
+  'c21-b476-27452': catalogShot('c21-b476-27452.jpg'),
+  // Coral calcium 1000 mg. The bottle prints 120 capsules.
+  'c21-b477-22777': catalogShot('c21-b477-22777.jpg'),
+  // Cranberry extract. The bottle prints 60 vegetarian capsules. Not the 200.
+  'c21-b477-21324': catalogShot('c21-b477-21324.jpg'),
+  // Cranberry extract. The bottle prints 200 vegetarian capsules. Not the 60.
+  'c21-b477-22906': catalogShot('c21-b477-22906.jpg'),
+  // Daily amino acid. The bottle prints 120 tablets.
+  'c21-b477-22557': catalogShot('c21-b477-22557.jpg'),
+  // Digestive enzymes. The bottle prints 60 capsules.
+  'c21-b477-22556': catalogShot('c21-b477-22556.jpg'),
+  // Estro Support Max plus Energy. The bottle prints 30 tablets.
+  'c21-b477-28023': catalogShot('c21-b477-28023.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
