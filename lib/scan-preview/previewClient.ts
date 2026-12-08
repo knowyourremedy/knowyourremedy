@@ -22398,6 +22398,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'c21-b473-27026': catalogShot('c21-b473-27026.jpg'),
   // Fish oil 1200 mg. The bottle prints 140 softgels. Not the 90.
   'c21-b473-27348': catalogShot('c21-b473-27348.jpg'),
+  // Vitamins night run 2026-12-08 1:45 AM PT batch 3.
+  // Each file is that count, strength, or flavor's own front. Siblings do not share a photo.
+  // Ginseng extract. The bottle prints 60 vegetarian capsules.
+  'c21-b473-21300': catalogShot('c21-b473-21300.jpg'),
+  // Glucosamine chondroitin double strength tablets. The bottle prints 180 tablets. Not the capsules.
+  'c21-b473-22639': catalogShot('c21-b473-22639.jpg'),
+  // Glucosamine chondroitin triple strength. The bottle prints 60 tablets. Not double strength.
+  'c21-b473-22476': catalogShot('c21-b473-22476.jpg'),
+  // Glucosamine Relief 1000 mg. The bottle prints 120 tablets. Not the 500 mg capsules.
+  'c21-b473-22215': catalogShot('c21-b473-22215.jpg'),
+  // Grape seed extract. The bottle prints 60 vegetarian capsules.
+  'c21-b473-21378': catalogShot('c21-b473-21378.jpg'),
+  // Herbal Slimming Tea, green tea. Upright 24-bag box. Not lemon-lime.
+  'c21-b473-22790': catalogShot('c21-b473-22790.jpg'),
+  // Herbal Slimming Tea, lemon-lime. Upright 24-bag box. Not green tea.
+  'c21-b473-22791': catalogShot('c21-b473-22791.jpg'),
+  // MSM 1000 mg. The bottle prints 90 tablets.
+  'c21-b473-21720': catalogShot('c21-b473-21720.jpg'),
+  // One Daily Maximum. The bottle prints 100 tablets. Not Men's Health.
+  'c21-b473-27304': catalogShot('c21-b473-27304.jpg'),
+  // One Daily Men's Health. The bottle prints 100 tablets. Not Maximum.
+  'c21-b473-27305': catalogShot('c21-b473-27305.jpg'),
+  // Sentry Men. The bottle prints 120 tablets. Not Senior and not Women.
+  'c21-b473-22673': catalogShot('c21-b473-22673.jpg'),
+  // Sentry Senior Men's 50+. The bottle prints 100 tablets.
+  'c21-b473-27540': catalogShot('c21-b473-27540.jpg'),
+  // Sentry Women. The bottle prints 120 tablets. Not the men's bottle.
+  'c21-b473-22675': catalogShot('c21-b473-22675.jpg'),
+  // Stress B with Zinc. The bottle prints 66 tablets.
+  'c21-b473-22331': catalogShot('c21-b473-22331.jpg'),
+  // Vitamin B-12 5000 mcg quick dissolve. The bottle prints 110 cherry tablets.
+  'c21-b473-27113': catalogShot('c21-b473-27113.jpg'),
+  // Vitamin C 500 mg with rose hips. The bottle prints 110 tablets. Not plain C 500.
+  'c21-b473-21002': catalogShot('c21-b473-21002.jpg'),
+  // Vitamin K2 100 mcg MK-7. The bottle prints 110 vegetarian capsules.
+  'c21-b473-28067': catalogShot('c21-b473-28067.jpg'),
+  // Calcium 600 + D3 plus minerals. The bottle prints 120 tablets.
+  'c21-b474-27498': catalogShot('c21-b474-27498.jpg'),
+  // Fish oil 1000 mg. The bottle prints 60 softgels. Not the 120 or 300.
+  'c21-b474-21495': catalogShot('c21-b474-21495.jpg'),
+  // Fish oil 1000 mg. The bottle prints 120 softgels. Not the 60.
+  'c21-b474-22872': catalogShot('c21-b474-22872.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
