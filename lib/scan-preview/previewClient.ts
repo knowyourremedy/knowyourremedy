@@ -3925,6 +3925,15 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'cymbiotika-b500-pure-hydration-watermelon': brandMark('cymbiotika-mark.png'),
   'cymbiotika-b500-pure-hydration-lemon-citrus': brandMark('cymbiotika-mark.png'),
   'cymbiotika-b503-coated-silver': brandMark('cymbiotika-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 32. These counts or formulas are not on the current brand shop.
+  'cymbiotika-b503-magnesium-l-threonate': brandMark('cymbiotika-mark.png'),
+  'cymbiotika-b504-b12-12': brandMark('cymbiotika-mark.png'),
+  'cymbiotika-b504-red-yeast-rice': brandMark('cymbiotika-mark.png'),
+  'cymbiotika-b505-longevity-mushrooms': brandMark('cymbiotika-mark.png'),
+  'cymbiotika-b505-inflammatory-health': brandMark('cymbiotika-mark.png'),
+  'cymbiotika-b505-adrenal-super-tonic': brandMark('cymbiotika-mark.png'),
+  // Cordyceps 30. The live bottle is 60 gummies. Not that sibling.
+  'fungies-b506-cordyceps-30': brandMark('fungies-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23243,6 +23252,33 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'cymbiotika-b503-super-greens-30': catalogShot('cymbiotika-b503-super-greens-30.jpg'),
   // Beauty peptide complex. The official hero is the pouch.
   'cymbiotika-b503-beauty-peptide-12': catalogShot('cymbiotika-b503-beauty-peptide-12.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 32. Full-box heroes stay off the 12-count starter photos.
+  // B12 + B6 full box. Not a 12-count.
+  'cymbiotika-b504-b12-28': catalogShot('cymbiotika-b504-b12-28.jpg'),
+  // Irish sea moss full pouch. Not the 12-pack starter.
+  'cymbiotika-b504-irish-sea-moss-26': catalogShot('cymbiotika-b504-irish-sea-moss-26.jpg'),
+  // Irish sea moss 12-pack starter.
+  'cymbiotika-b504-irish-sea-moss-12': catalogShot('cymbiotika-b504-irish-sea-moss-12.jpg'),
+  // Brain complex full pouch. Not the 12-pack starter.
+  'cymbiotika-b505-brain-26': catalogShot('cymbiotika-b505-brain-26.jpg'),
+  // Brain complex 12-pack starter.
+  'cymbiotika-b505-brain-12': catalogShot('cymbiotika-b505-brain-12.jpg'),
+  // Magnesium complex full pouch. Not the 12-pack starter.
+  'cymbiotika-b505-magnesium-28': catalogShot('cymbiotika-b505-magnesium-28.jpg'),
+  // Magnesium complex 12-pack starter.
+  'cymbiotika-b505-magnesium-12': catalogShot('cymbiotika-b505-magnesium-12.jpg'),
+  // ParaX jar.
+  'cymbiotika-b505-parax': catalogShot('cymbiotika-b505-parax.jpg'),
+  // Metabolic health. The jar is the 84-capsule product.
+  'cymbiotika-b505-metabolic-84': catalogShot('cymbiotika-b505-metabolic-84.jpg'),
+  // Lion's mane. The bottle prints 60 gummies.
+  'fungies-b506-lions-mane-60': catalogShot('fungies-b506-lions-mane-60.jpg'),
+  // Lion's mane plus ashwagandha. The bottle prints 45 gummies.
+  'fungies-b506-lions-mane-ashwagandha-45': catalogShot('fungies-b506-lions-mane-ashwagandha-45.jpg'),
+  // Best multi mushroom. The bottle prints 60 gummies. Not the sunflower-oil sibling and not the 30.
+  'fungies-b506-multi-60': catalogShot('fungies-b506-multi-60.jpg'),
+  // Cordyceps. The bottle prints 60 gummies. Not the 30.
+  'fungies-b506-cordyceps-60': catalogShot('fungies-b506-cordyceps-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
