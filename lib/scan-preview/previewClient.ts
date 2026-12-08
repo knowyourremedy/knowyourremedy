@@ -3984,6 +3984,8 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // MassZymes 30 and 250 have no count-specific front. The shared photo prints 120.
   'bioptimizers-b292-masszymes-30': brandMark('bioptimizers-mark.png'),
   'bioptimizers-b292-masszymes-250': brandMark('bioptimizers-mark.png'),
+  // VegZymes had no upright front on the product page.
+  'bioptimizers-b296-vegzymes-120': brandMark('bioptimizers-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23632,6 +23634,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'bioptimizers-b292-masszymes-120': catalogShot('bioptimizers-b292-masszymes-120.jpg'),
   // kApex. The bottle prints 120 veggie caps.
   'bioptimizers-b294-kapex-120': catalogShot('bioptimizers-b294-kapex-120.jpg'),
+  // Daytime run 2026-12-08 batch 42. Digestive.
+  // Microbiome Breakthrough, vegetarian vanilla. Not the chocolate tub.
+  'bioptimizers-b299-microbiome-vanilla-30': catalogShot('bioptimizers-b299-microbiome-vanilla-30.jpg'),
+  // Zand ginger and honey syrup.
+  'zand-b301-ginger-honey-syrup-8': catalogShot('zand-b301-ginger-honey-syrup-8.jpg'),
+  // Akkermansia AKK11.
+  'lifeseasons-b301-akkermansia-akk11': catalogShot('lifeseasons-b301-akkermansia-akk11.jpg'),
+  // Digestivi-T.
+  'lifeseasons-b301-digestivi-t-enzyme-probiotic-support': catalogShot('lifeseasons-b301-digestivi-t-enzyme-probiotic-support.jpg'),
+  // IB Soothe-R.
+  'lifeseasons-b301-ib-soothe-r-irritable-bowel-support': catalogShot('lifeseasons-b301-ib-soothe-r-irritable-bowel-support.jpg'),
+  // Lactobacillus reuteri.
+  'lifeseasons-b301-lactobacillus-reuteri': catalogShot('lifeseasons-b301-lactobacillus-reuteri.jpg'),
+  // LactoSpore.
+  'lifeseasons-b301-lactospore-bacillus-coagulans': catalogShot('lifeseasons-b301-lactospore-bacillus-coagulans.jpg'),
+  // Organic Super Fiber.
+  'touchstone-b392-super-fiber-30': catalogShot('touchstone-b392-super-fiber-30.jpg'),
+  // Para-Shield.
+  'touchstone-b393-para-shield-21': catalogShot('touchstone-b393-para-shield-21.jpg'),
+  // AminoGest. The bottle prints 180 capsules.
+  'energetix-b394-aminogest-180-capsules': catalogShot('energetix-b394-aminogest-180-capsules.jpg'),
+  // Catalyst-7. The bottle prints 180 capsules. Not the 90.
+  'energetix-b394-catalyst-7-180-capsules': catalogShot('energetix-b394-catalyst-7-180-capsules.jpg'),
+  // Catalyst-7. The bottle prints 90 capsules.
+  'energetix-b394-catalyst-7-90-capsules': catalogShot('energetix-b394-catalyst-7-90-capsules.jpg'),
+  // Catalyst-C. The bottle prints 90 capsules.
+  'energetix-b394-catalyst-c-90-capsules': catalogShot('energetix-b394-catalyst-c-90-capsules.jpg'),
+  // Catalyst-U. The bottle prints 90 capsules.
+  'energetix-b394-catalyst-u-90-capsules': catalogShot('energetix-b394-catalyst-u-90-capsules.jpg'),
+  // Colon Clear. The bottle prints 90 capsules.
+  'energetix-b394-colon-clear-90-capsules': catalogShot('energetix-b394-colon-clear-90-capsules.jpg'),
+  // DGL chewable.
+  'energetix-b394-dgl-chewable': catalogShot('energetix-b394-dgl-chewable.jpg'),
+  // Flora 12+. The bottle prints 150 capsules. Not the 60.
+  'energetix-b394-flora-12-150-capsules': catalogShot('energetix-b394-flora-12-150-capsules.jpg'),
+  // Flora 12+. The bottle prints 60 capsules.
+  'energetix-b394-flora-12-60-capsules': catalogShot('energetix-b394-flora-12-60-capsules.jpg'),
+  // Flora Chewable. The bottle prints 60 tablets.
+  'energetix-b394-flora-chewable-60-tablets': catalogShot('energetix-b394-flora-chewable-60-tablets.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
