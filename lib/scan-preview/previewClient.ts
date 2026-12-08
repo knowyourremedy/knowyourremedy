@@ -23164,6 +23164,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sg-b490-non-gmo-super-concentrated-isoflavones-tablets-120': catalogShot('sg-b490-non-gmo-super-concentrated-isoflavones-tablets-120.jpg'),
   // North Atlantic kelp. The bottle prints 250 tablets. UPC 033984015005.
   'sg-b491-north-atlantic-kelp-tablets-250': catalogShot('sg-b491-north-atlantic-kelp-tablets-250.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 30. Sibling counts, strengths, and flavors keep their own fronts.
+  // Menopause relief. The bottle prints 30 tablets. UPC 033984005891.
+  'sg-b491-menopause-relief-tablets-30': catalogShot('sg-b491-menopause-relief-tablets-30.jpg'),
+  // Liquid melatonin 10 mg, natural black cherry. The bottle prints 2 fl oz. UPC 033984503809.
+  'sg-b491-liquid-melatonin-10-mg-natural-black-cherry-flavor-2': catalogShot('sg-b491-liquid-melatonin-10-mg-natural-black-cherry-flavor-2.jpg'),
+  // Probi 20 billion. The box prints 30 vegetable capsules. UPC 033984539242. Not Probi 30.
+  'sg-b491-probi-20-billion-vegetable-capsules-30': catalogShot('sg-b491-probi-20-billion-vegetable-capsules-30.jpg'),
+  // Probi 30 billion. The box prints 30 vegetable capsules. UPC 033984539259. Not Probi 20.
+  'sg-b491-probi-30-billion-vegetable-capsules-30': catalogShot('sg-b491-probi-30-billion-vegetable-capsules-30.jpg'),
+  // Comfort Zone digestive complex. The bottle prints 90 vegetable capsules. UPC 033984512993.
+  'sg-b491-comfort-zone-digestive-complex-vegetable-capsules-90': catalogShot('sg-b491-comfort-zone-digestive-complex-vegetable-capsules-90.jpg'),
+  // Astaxanthin 10 mg. The bottle prints 30 softgels. UPC 033984362048.
+  'sg-b491-astaxanthin-10-mg-softgels-30': catalogShot('sg-b491-astaxanthin-10-mg-softgels-30.jpg'),
+  // Omega 3-6-9 1300 mg. The bottle prints 60 softgels. UPC 033984020276.
+  'sg-b491-solgar-omega-3-6-9-1300-mg-softgels-60': catalogShot('sg-b491-solgar-omega-3-6-9-1300-mg-softgels-60.jpg'),
+  // Advanced antioxidant formula. The bottle prints 120 vegetable capsules. UPC 033984010352.
+  'sg-b492-advanced-antioxidant-formula-vegetable-capsules-120': catalogShot('sg-b492-advanced-antioxidant-formula-vegetable-capsules-120.jpg'),
+  // Bilberry, ginkgo, and eyebright plus lutein. The bottle prints 60 vegetable capsules. UPC 033984003163. Not the formula without lutein.
+  'sg-b492-bilberry-ginkgo-eyebright-complex-plus-lutein-vegetable-capsules-60': catalogShot('sg-b492-bilberry-ginkgo-eyebright-complex-plus-lutein-vegetable-capsules-60.jpg'),
+  // Glow Up. The tub prints 60 veggie capsules.
+  'bestie-b497-glow-up-60': catalogShot('bestie-b497-glow-up-60.jpg'),
+  // STACKED cinnamon swirl. Not the other flavors.
+  'bestie-b498-stacked-cinnamon-swirl': catalogShot('bestie-b498-stacked-cinnamon-swirl.jpg'),
+  // STACKED lemon glow. Not the other flavors.
+  'bestie-b498-stacked-lemon-glow': catalogShot('bestie-b498-stacked-lemon-glow.jpg'),
+  // STACKED chocolate. Not the other flavors.
+  'bestie-b498-stacked-chocolate': catalogShot('bestie-b498-stacked-chocolate.jpg'),
+  // STACKED orange creamsicle. Not the other flavors.
+  'bestie-b498-stacked-orange-creamsicle': catalogShot('bestie-b498-stacked-orange-creamsicle.jpg'),
+  // STACKED vanilla. Not the other flavors.
+  'bestie-b498-stacked-vanilla': catalogShot('bestie-b498-stacked-vanilla.jpg'),
+  // Cymbiotika D3 + K2 + CoQ10 full box. The official hero is the pouch. Not the 12-pack starter.
+  'cymbiotika-b499-d3-k2-coq10-28': catalogShot('cymbiotika-b499-d3-k2-coq10-28.jpg'),
+  // Cymbiotika D3 + K2 + CoQ10 12-pack starter. Not the full-box pouch.
+  'cymbiotika-b499-d3-k2-coq10-12': catalogShot('cymbiotika-b499-d3-k2-coq10-12.jpg'),
+  // Cymbiotika liquid colostrum full box. The official hero is the pouch. Not the 12-pack starter.
+  'cymbiotika-b500-liquid-colostrum-26': catalogShot('cymbiotika-b500-liquid-colostrum-26.jpg'),
+  // Cymbiotika liquid colostrum 12-pack starter. Not the full-box pouch.
+  'cymbiotika-b500-liquid-colostrum-12': catalogShot('cymbiotika-b500-liquid-colostrum-12.jpg'),
+  // Cymbiotika shilajit liquid complex full box. The official hero is the pouch.
+  'cymbiotika-b500-shilajit-liquid-26': catalogShot('cymbiotika-b500-shilajit-liquid-26.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
