@@ -3915,6 +3915,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sg-b488-b-complex-50-vegetable-capsules-100': brandMark('solgar-mark.png'),
   // Extra strength glucosamine chondroitin, 300. The 150 and 75 have their own fronts.
   'sg-b488-extra-strength-glucosamine-chondroitin-complex-tablets-300': brandMark('solgar-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 29. These counts' front files are not on the brand CDN.
+  // DLPA 500 mg, 50. The 100 has its own front.
+  'sg-b489-dlpa-500-mg-vegetable-capsules-50': brandMark('solgar-mark.png'),
+  // Royal jelly 500 mg, 30 softgels. The front file is not on the brand CDN.
+  'sg-b490-royal-jelly-500-softgels-30': brandMark('solgar-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23122,6 +23127,43 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sg-b488-extra-strength-glucosamine-chondroitin-complex-tablets-75': catalogShot('sg-b488-extra-strength-glucosamine-chondroitin-complex-tablets-75.jpg'),
   // Resveratrol 250 mg with red wine extract. The bottle prints 60 softgels. UPC 033984024847. Not the 30.
   'sg-b488-resveratrol-250-mg-with-red-wine-extract-softgels-60': catalogShot('sg-b488-resveratrol-250-mg-with-red-wine-extract-softgels-60.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 29. Each count is its own Solgar front, matched by UPC.
+  // Resveratrol 250 mg with red wine extract. The bottle prints 30 softgels. UPC 033984023369. Not the 60.
+  'sg-b488-resveratrol-250-mg-with-red-wine-extract-softgels-30': catalogShot('sg-b488-resveratrol-250-mg-with-red-wine-extract-softgels-30.jpg'),
+  // B-complex with vitamin C stress formula. The bottle prints 100 tablets. UPC 033984002005. Not the 250.
+  'sg-b489-b-complex-with-vitamin-c-stress-formula-tablets-100': catalogShot('sg-b489-b-complex-with-vitamin-c-stress-formula-tablets-100.jpg'),
+  // B-complex with vitamin C stress formula. The bottle prints 250 tablets. UPC 033984002012. Not the 100.
+  'sg-b489-b-complex-with-vitamin-c-stress-formula-tablets-250': catalogShot('sg-b489-b-complex-with-vitamin-c-stress-formula-tablets-250.jpg'),
+  // DLPA 500 mg. The bottle prints 100 vegetable capsules. UPC 033984010116. Not the 50.
+  'sg-b489-dlpa-500-mg-vegetable-capsules-100': catalogShot('sg-b489-dlpa-500-mg-vegetable-capsules-100.jpg'),
+  // Megasorb B-complex 50. The bottle prints 100 tablets. UPC 033984017511.
+  'sg-b490-megasorb-b-complex-50-tablets-100': catalogShot('sg-b490-megasorb-b-complex-50-tablets-100.jpg'),
+  // Earth Source organic flaxseed oil. The bottle prints 16 fl oz. UPC 033984011328.
+  'sg-b490-earth-source-organic-flaxseed-oil-16': catalogShot('sg-b490-earth-source-organic-flaxseed-oil-16.jpg'),
+  // Reishi, shiitake, and maitake. The bottle prints 50 vegetable capsules. UPC 033984023277.
+  'sg-b490-reishi-shiitake-maitake-mushroom-extract-vegetable-capsules-50': catalogShot('sg-b490-reishi-shiitake-maitake-mushroom-extract-vegetable-capsules-50.jpg'),
+  // Policosanol 20 mg. The bottle prints 100 vegetable capsules. UPC 033984022515.
+  'sg-b490-policosanol-20-mg-vegetable-capsules-100': catalogShot('sg-b490-policosanol-20-mg-vegetable-capsules-100.jpg'),
+  // Glucosamine chondroitin MSM with Ester-C. The bottle prints 180 tablets. UPC 033984012721.
+  'sg-b490-extra-strength-glucosamine-chondroitin-msm-with-ester-c-tablets-180': catalogShot('sg-b490-extra-strength-glucosamine-chondroitin-msm-with-ester-c-tablets-180.jpg'),
+  // L-carnitine 500 mg. The bottle prints 60 tablets. UPC 033984005716.
+  'sg-b490-solgar-l-carnitine-500-mg-tablets-60': catalogShot('sg-b490-solgar-l-carnitine-500-mg-tablets-60.jpg'),
+  // Niacin 500 mg. The bottle prints 100 vegetable capsules. UPC 033984018518. Not the 100 mg tablets.
+  'sg-b490-solgar-niacin-vitamin-b3-500-mg-vegetable-capsules-100': catalogShot('sg-b490-solgar-niacin-vitamin-b3-500-mg-vegetable-capsules-100.jpg'),
+  // Beta glucans. The bottle prints 60 tablets. UPC 033984002357.
+  'sg-b490-beta-glucans-tablets-60': catalogShot('sg-b490-beta-glucans-tablets-60.jpg'),
+  // Ultimate B-C complex. The bottle prints 90 tablets. UPC 033984027725.
+  'sg-b490-ultimate-bc-complex-tablets-90': catalogShot('sg-b490-ultimate-bc-complex-tablets-90.jpg'),
+  // Bilberry, ginkgo, and eyebright. The bottle prints 60 vegetable capsules. UPC 033984003156. Not the plus-lutein sibling.
+  'sg-b490-bilberry-ginkgo-eyebright-complex-vegetable-capsules-60': catalogShot('sg-b490-bilberry-ginkgo-eyebright-complex-vegetable-capsules-60.jpg'),
+  // Full potency super ginkgo. The bottle prints 120 vegetable capsules. UPC 033984039155.
+  'sg-b490-fp-super-ginkgo-vegetable-capsules-120': catalogShot('sg-b490-fp-super-ginkgo-vegetable-capsules-120.jpg'),
+  // Pycnogenol 100 mg. The bottle prints 30 vegetable capsules. UPC 033984023062.
+  'sg-b490-pycnogenol-100-mg-vegetable-capsules-30': catalogShot('sg-b490-pycnogenol-100-mg-vegetable-capsules-30.jpg'),
+  // Non-GMO isoflavones. The bottle prints 120 tablets. UPC 033984014596.
+  'sg-b490-non-gmo-super-concentrated-isoflavones-tablets-120': catalogShot('sg-b490-non-gmo-super-concentrated-isoflavones-tablets-120.jpg'),
+  // North Atlantic kelp. The bottle prints 250 tablets. UPC 033984015005.
+  'sg-b491-north-atlantic-kelp-tablets-250': catalogShot('sg-b491-north-atlantic-kelp-tablets-250.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
