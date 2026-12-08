@@ -3856,6 +3856,16 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Lemon raspberry gummies. The current bottle prints 250 mg per serving, not 200 mg.
   // Official mark. Per-id only. Not a letter.
   'nt-b485-magnesium-200-mg-gummies-delicious-lemon-raspberry-nt18191-60': brandMark('natures-truth-mark.png'),
+  // Vitamins night run 2026-12-08 6:45 AM PT batch 1.
+  // Bonus bottle banner says 30 free. The count line does not print 150.
+  // Official mark. Per-id only. Not a letter.
+  'sg-b487-solgar-magnesium-citrate-tablets-150': brandMark('solgar-mark.png'),
+  // No upright 108-count front. The UPC listing is a 90-count title with no photo.
+  // Official mark. Per-id only. Not a letter.
+  'sg-b487-gentle-iron-vegetable-capsules-108': brandMark('solgar-mark.png'),
+  // Retrieved fronts are Hyaluronic Acid 120 mg, not the collagen complex.
+  // Official mark. Per-id only. Not a letter.
+  'sg-b487-collagen-hyaluronic-acid-complex-tablets-30': brandMark('solgar-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22821,6 +22831,42 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'nt-b485-l-carnitine-1000-mg-nt3765-60': catalogShot('nt-b485-l-carnitine-1000-mg-nt3765-60.jpg'),
   // Berberine 500 mg. The bottle prints 60 capsules.
   'nt-b485-berberine-500-mg-nt16271-60': catalogShot('nt-b485-berberine-500-mg-nt16271-60.jpg'),
+  // Vitamins night run 2026-12-08 6:45 AM PT batch 1.
+  // Each file is that count or strength's own front. Siblings do not share a photo.
+  // Aloe vera 5000 mg. The bottle prints 100 softgels.
+  'nt-b485-aloe-vera-5000-mg-nt2880-100': catalogShot('nt-b485-aloe-vera-5000-mg-nt2880-100.jpg'),
+  // Tribulus terrestris 1000 mg. The bottle prints 100 capsules.
+  'nt-b486-tribulus-terrestris-1000-mg-nt2001-100': catalogShot('nt-b486-tribulus-terrestris-1000-mg-nt2001-100.jpg'),
+  // Norwegian cod liver oil with EPA and DHA. The bottle prints 100 softgels.
+  'nt-b486-norwegian-cod-liver-oil-with-epa-dha-nt1571-100': catalogShot('nt-b486-norwegian-cod-liver-oil-with-epa-dha-nt1571-100.jpg'),
+  // Magnesium citrate. The bottle prints 120 tablets. Not the 60.
+  'sg-b487-solgar-magnesium-citrate-tablets-120': catalogShot('sg-b487-solgar-magnesium-citrate-tablets-120.jpg'),
+  // Magnesium citrate. The bottle prints 60 tablets. Not the 120.
+  'sg-b487-solgar-magnesium-citrate-tablets-60': catalogShot('sg-b487-solgar-magnesium-citrate-tablets-60.jpg'),
+  // Triple strength omega-3 950 mg. The bottle prints 100 softgels.
+  'sg-b487-solgar-triple-strength-omega-3-950-mg-softgels-100': catalogShot('sg-b487-solgar-triple-strength-omega-3-950-mg-softgels-100.jpg'),
+  // Resveratrol 100 mg. The bottle prints 60 vegetable capsules.
+  'sg-b487-resveratrol-100-mg-vegetable-capsules-60': catalogShot('sg-b487-resveratrol-100-mg-vegetable-capsules-60.jpg'),
+  // Alpha lipoic acid 600 mg. The bottle prints 50 tablets.
+  'sg-b487-alpha-lipoic-acid-600-mg-tablets-50': catalogShot('sg-b487-alpha-lipoic-acid-600-mg-tablets-50.jpg'),
+  // Zinc picolinate 22 mg. The bottle prints 100 tablets.
+  'sg-b487-zinc-picolinate-22-mg-tablets-100': catalogShot('sg-b487-zinc-picolinate-22-mg-tablets-100.jpg'),
+  // Gentle iron 25 mg. The bottle prints 180 vegetable capsules. Not the 90.
+  'sg-b487-gentle-iron-vegetable-capsules-180': catalogShot('sg-b487-gentle-iron-vegetable-capsules-180.jpg'),
+  // Gentle iron 25 mg. The bottle prints 90 vegetable capsules. Not the 180.
+  'sg-b487-gentle-iron-vegetable-capsules-90': catalogShot('sg-b487-gentle-iron-vegetable-capsules-90.jpg'),
+  // Magnesium with vitamin B6. The bottle prints 100 tablets. Not the 250.
+  'sg-b487-magnesium-vitamin-b6-tablets-100': catalogShot('sg-b487-magnesium-vitamin-b6-tablets-100.jpg'),
+  // Magnesium with vitamin B6. The bottle prints 250 tablets. Not the 100.
+  'sg-b487-magnesium-vitamin-b6-tablets-250': catalogShot('sg-b487-magnesium-vitamin-b6-tablets-250.jpg'),
+  // Advanced calcium complex. The bottle prints 120 tablets.
+  'sg-b487-advanced-calcium-complex-tablets-120': catalogShot('sg-b487-advanced-calcium-complex-tablets-120.jpg'),
+  // GABA 500 mg. The bottle prints 100 vegetable capsules. Not the 50.
+  'sg-b487-gaba-500-mg-vegetable-capsules-100': catalogShot('sg-b487-gaba-500-mg-vegetable-capsules-100.jpg'),
+  // GABA 500 mg. The bottle prints 50 vegetable capsules. Not the 100.
+  'sg-b487-gaba-500-mg-vegetable-capsules-50': catalogShot('sg-b487-gaba-500-mg-vegetable-capsules-50.jpg'),
+  // Alpha lipoic acid 200 mg. The bottle prints 50 vegetable capsules. Not the 600 mg tablets.
+  'sg-b487-alpha-lipoic-acid-200-mg-vegetable-capsules-50': catalogShot('sg-b487-alpha-lipoic-acid-200-mg-vegetable-capsules-50.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
