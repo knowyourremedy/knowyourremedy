@@ -22229,6 +22229,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'irwin-b467-bloat-away': catalogShot('irwin-b467-bloat-away.jpg'),
   // Testosterone UP Strength & Size. The bottle prints 60 soft-gels.
   'irwin-b468-testosterone-up-strength-size': catalogShot('irwin-b468-testosterone-up-strength-size.jpg'),
+  // Vitamins night run 2026-12-08 12:30 AM PT batch 2.
+  // Mason Natural fronts from masonnatural.com. Each page is one count.
+  'mason-b469-vitamin-c-500-100-tablets': catalogShot('mason-b469-vitamin-c-500-100-tablets.jpg'),
+  // Vitamin E 400 IU (180 mg). The bottle prints 100 softgels.
+  'mason-b469-vitamin-e-400-100-softgels': catalogShot('mason-b469-vitamin-e-400-100-softgels.jpg'),
+  // Lutein 40 mg. The bottle prints 30 softgels.
+  'mason-b470-lutein-40-30-softgels': catalogShot('mason-b470-lutein-40-30-softgels.jpg'),
+  // Magnesium glycinate with BioPerine. The bottle prints 60 veggie caps.
+  'mason-b470-magnesium-glycinate-bioperine-60': catalogShot('mason-b470-magnesium-glycinate-bioperine-60.jpg'),
+  // Folic acid 400 mcg. The bottle prints 100 tablets.
+  'mason-b470-folic-acid-400-100-tablets': catalogShot('mason-b470-folic-acid-400-100-tablets.jpg'),
+  // Magnesium gluconate 550 mg. The bottle prints 100 tablets.
+  'mason-b470-magnesium-gluconate-550-100-tablets': catalogShot('mason-b470-magnesium-gluconate-550-100-tablets.jpg'),
+  // Vein Erect. The bottle prints 80 capsules.
+  'mason-b470-vein-erect-80-capsules': catalogShot('mason-b470-vein-erect-80-capsules.jpg'),
+  // Delayed-release C 500 mg. Not the plain 100-tablet bottle.
+  'mason-b471-delayed-release-c-500-100-caplets': catalogShot('mason-b471-delayed-release-c-500-100-caplets.jpg'),
+  // Calcium, magnesium, and zinc. The bottle prints 100 tablets.
+  'mason-b471-calcium-magnesium-zinc-100-tablets': catalogShot('mason-b471-calcium-magnesium-zinc-100-tablets.jpg'),
+  // Vitamin C 500 mg with rose hips. The bottle prints 90 tablets.
+  'mason-b471-vitamin-c-500-rose-hips-90-tablets': catalogShot('mason-b471-vitamin-c-500-rose-hips-90-tablets.jpg'),
+  // Biotin 10,000 mcg plus keratin. The bottle prints 60 tablets.
+  'mason-b471-biotin-keratin-60-tablets': catalogShot('mason-b471-biotin-keratin-60-tablets.jpg'),
+  // Vitatrum Complete. The bottle prints 150 caplets.
+  'mason-b471-vitatrum-complete-150-caplets': catalogShot('mason-b471-vitatrum-complete-150-caplets.jpg'),
+  // 21st Century fronts from 21stcenturyvitamins.com. Sibling counts stay apart.
+  // Kalos & Splendor biotin gummies. The bottle prints 120 strawberry gummies, 5000 mcg.
+  'c21-b472-27729': catalogShot('c21-b472-27729.jpg'),
+  // Vitamin B-6 100 mg. The bottle prints 110 tablets.
+  'c21-b472-21196': catalogShot('c21-b472-21196.jpg'),
+  // Calcium 1200 mg Plus D3. The bottle prints 90 softgels.
+  'c21-b472-22653': catalogShot('c21-b472-22653.jpg'),
+  // Calcium 500 Plus Extra D3. The 400-tablet bottle, not the 90.
+  'c21-b472-27522': catalogShot('c21-b472-27522.jpg'),
+  // Calcium 600+D3 Plus Minerals chewables. Fruit punch, 75 tablets.
+  'c21-b472-27287': catalogShot('c21-b472-27287.jpg'),
+  // Calcium 600. The 400-tablet bottle, not the 75.
+  'c21-b472-27534': catalogShot('c21-b472-27534.jpg'),
+  // Calcium Citrate Petites +D3. The bottle prints 200 coated tablets.
+  'c21-b472-27709': catalogShot('c21-b472-27709.jpg'),
+  // Calcium Citrate Maximum +D3. The 75-tablet bottle, not 120 or 400.
+  'c21-b472-27492': catalogShot('c21-b472-27492.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
