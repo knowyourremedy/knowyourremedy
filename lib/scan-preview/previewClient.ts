@@ -3897,6 +3897,17 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sg-b487-grape-seed-extract-100-mg-vegetable-capsules-30': brandMark('solgar-mark.png'),
   // L-glutamine 500 mg, 50. The 100 has its own front.
   'sg-b487-solgar-l-glutamine-500-mg-vegetable-capsules-50': brandMark('solgar-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 27. These counts' front files are not on the brand CDN.
+  // L-methionine 500 mg, 60. The 90 has its own front.
+  'sg-b487-l-methionine-500-mg-vegetable-capsules-60': brandMark('solgar-mark.png'),
+  // L-methionine 500 mg, 30. The 90 has its own front.
+  'sg-b487-l-methionine-500-mg-vegetable-capsules-30': brandMark('solgar-mark.png'),
+  // Skin, nails, and hair, 80. The live page lists 60 and 120, and this UPC matches neither.
+  'sg-b488-skin-nails-hair-tablets-80': brandMark('solgar-mark.png'),
+  // Skin, nails, and hair, 120. The UPC is on the page, but its front file is not on the brand CDN.
+  'sg-b488-skin-nails-hair-tablets-120': brandMark('solgar-mark.png'),
+  // Full Spectrum Curcumin, 90. The 30 and 60 boxes have their own fronts.
+  'sg-b488-full-spectrum-curcumin-liquid-extract-softgels-90': brandMark('solgar-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23040,6 +23051,37 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sg-b487-solgar-l-glutamine-500-mg-vegetable-capsules-100': catalogShot('sg-b487-solgar-l-glutamine-500-mg-vegetable-capsules-100.jpg'),
   // Resveratrol 500 mg. The bottle prints 30 vegetable capsules. UPC 033984310452.
   'sg-b487-resveratrol-500-mg-vegetable-capsules-30': catalogShot('sg-b487-resveratrol-500-mg-vegetable-capsules-30.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 27. Each count is its own Solgar front, matched by UPC.
+  // Chelated molybdenum. The bottle prints 100 tablets. UPC 033984007406.
+  'sg-b487-chelated-molybdenum-tablets-100': catalogShot('sg-b487-chelated-molybdenum-tablets-100.jpg'),
+  // Saw palmetto berries. The bottle prints 100 vegetable capsules. UPC 033984040236.
+  'sg-b487-solgar-saw-palmetto-berries-vegetable-capsules-100': catalogShot('sg-b487-solgar-saw-palmetto-berries-vegetable-capsules-100.jpg'),
+  // L-theanine 150 mg. The bottle prints 60 vegetable capsules. UPC 033984027060.
+  'sg-b487-solgar-l-theanine-150-mg-vegetable-capsules-60': catalogShot('sg-b487-solgar-l-theanine-150-mg-vegetable-capsules-60.jpg'),
+  // L-methionine 500 mg. The bottle prints 90 vegetable capsules. UPC 033984017542. Not the 30 or the 60.
+  'sg-b487-l-methionine-500-mg-vegetable-capsules-90': catalogShot('sg-b487-l-methionine-500-mg-vegetable-capsules-90.jpg'),
+  // Choline 350 mg. The bottle prints 100 vegetable capsules. UPC 033984008304.
+  'sg-b487-solgar-choline-350-mg-vegetable-capsules-100': catalogShot('sg-b487-solgar-choline-350-mg-vegetable-capsules-100.jpg'),
+  // BCAA Plus. The bottle prints 100 vegetable capsules. UPC 033984001961.
+  'sg-b487-bcaa-plus-vegetable-capsules-branched-chain-amino-acids-100': catalogShot('sg-b487-bcaa-plus-vegetable-capsules-branched-chain-amino-acids-100.jpg'),
+  // Psyllium husks fiber 500 mg. The bottle prints 200 vegetable capsules. UPC 033984023154.
+  'sg-b487-psyllium-husks-fiber-500-mg-vegetable-capsules-200': catalogShot('sg-b487-psyllium-husks-fiber-500-mg-vegetable-capsules-200.jpg'),
+  // Chromium picolinate 200 mcg. The bottle prints 180 vegetable capsules. UPC 033984008670.
+  'sg-b487-chromium-picolinate-200-mcg-vegetable-capsules-180': catalogShot('sg-b487-chromium-picolinate-200-mcg-vegetable-capsules-180.jpg'),
+  // Citrus bioflavonoid complex 1000 mg. The bottle prints 100 tablets. UPC 033984009202. Not the 250.
+  'sg-b487-citrus-bioflavonoid-complex-1000-mg-tablets-100': catalogShot('sg-b487-citrus-bioflavonoid-complex-1000-mg-tablets-100.jpg'),
+  // Citrus bioflavonoid complex 1000 mg. The bottle prints 250 tablets. UPC 033984009219. Not the 100.
+  'sg-b487-citrus-bioflavonoid-complex-1000-mg-tablets-250': catalogShot('sg-b487-citrus-bioflavonoid-complex-1000-mg-tablets-250.jpg'),
+  // Calcium 600 from oyster shell with vitamin D3. The bottle prints 120 tablets. UPC 033984004160. Not the 240.
+  'sg-b487-calcium-600-tablets-from-oyster-shell-with-vitamin-d3-120': catalogShot('sg-b487-calcium-600-tablets-from-oyster-shell-with-vitamin-d3-120.jpg'),
+  // Calcium 600 from oyster shell with vitamin D3. The bottle prints 240 tablets. UPC 033984004177. Not the 120.
+  'sg-b487-calcium-600-tablets-from-oyster-shell-with-vitamin-d3-240': catalogShot('sg-b487-calcium-600-tablets-from-oyster-shell-with-vitamin-d3-240.jpg'),
+  // Full Spectrum Curcumin. The box prints 30 LiCaps. UPC 033984595972. Not the 60 or the 90.
+  'sg-b488-full-spectrum-curcumin-liquid-extract-softgels-30': catalogShot('sg-b488-full-spectrum-curcumin-liquid-extract-softgels-30.jpg'),
+  // Full Spectrum Curcumin. The box prints 60 LiCaps. UPC 033984547070. Not the 30 or the 90.
+  'sg-b488-full-spectrum-curcumin-liquid-extract-softgels-60': catalogShot('sg-b488-full-spectrum-curcumin-liquid-extract-softgels-60.jpg'),
+  // Megasorb CoQ-10 100 mg. The bottle prints 90 softgels. UPC 033984009141.
+  'sg-b488-megasorb-coq-10-100-mg-softgels-90': catalogShot('sg-b488-megasorb-coq-10-100-mg-softgels-90.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
