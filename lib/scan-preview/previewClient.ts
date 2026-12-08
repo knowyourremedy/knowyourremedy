@@ -22567,6 +22567,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'c21-b477-22452': catalogShot('c21-b477-22452.jpg'),
   // Wellify Men's Energy. The bottle prints 65 tablets. Not Men's 50+.
   'c21-b477-22439': catalogShot('c21-b477-22439.jpg'),
+  // Vitamins night run 2026-12-08 4:15 AM PT batch 1.
+  // Each file is that count, strength, or flavor's own front. Siblings do not share a photo.
+  // Wellify Women's 50+. The bottle prints 65 tablets. Not Women's Energy.
+  'c21-b477-22460': catalogShot('c21-b477-22460.jpg'),
+  // Wellify Women's Energy. The bottle prints 65 tablets. Not Women's 50+.
+  'c21-b477-22443': catalogShot('c21-b477-22443.jpg'),
+  // Calcium 600 + D3. The bottle prints 400 tablets. Not the 75.
+  'c21-b478-27531': catalogShot('c21-b478-27531.jpg'),
+  // DHEA 25 mg. The bottle prints 90 capsules.
+  'c21-b478-21177': catalogShot('c21-b478-21177.jpg'),
+  // Garlic extract. The bottle prints 60 enteric coated tablets.
+  'c21-b478-21840': catalogShot('c21-b478-21840.jpg'),
+  // Glucosamine chondroitin advanced plus 1500 mg MSM. The bottle prints 120 tablets.
+  'c21-b478-27291': catalogShot('c21-b478-27291.jpg'),
+  // Kalos & Splendor advanced hair, skin and nails. The bottle prints 50 tablets. Not the extra strength.
+  'c21-b478-21434': catalogShot('c21-b478-21434.jpg'),
+  // Kalos & Splendor hair, skin and nails extra strength. The carton and bottle print 90 tablets. Not the 50.
+  'c21-b478-27847': catalogShot('c21-b478-27847.jpg'),
+  // Herbal slimming tea, honey lemon. Upright 24-bag box. Not all natural or peach-apricot.
+  'c21-b478-22361': catalogShot('c21-b478-22361.jpg'),
+  // Lutein 10 mg. The bottle prints 60 tablets.
+  'c21-b478-22408': catalogShot('c21-b478-22408.jpg'),
+  // Mega Multi for men. The bottle prints 90 tablets. Not the women's.
+  'c21-b478-22658': catalogShot('c21-b478-22658.jpg'),
+  // Mega Multi for women. The bottle prints 90 tablets. Not the men's.
+  'c21-b478-22659': catalogShot('c21-b478-22659.jpg'),
+  // Melatonin 10 mg extra strength. The bottle prints 120 tablets. Not the gummies.
+  'c21-b478-28028': catalogShot('c21-b478-28028.jpg'),
+  // Norwegian cod liver oil 400 mg. The bottle prints 110 softgels.
+  'c21-b478-21168': catalogShot('c21-b478-21168.jpg'),
+  // Psyllium fiber. The bottle prints 160 capsules.
+  'c21-b478-27024': catalogShot('c21-b478-27024.jpg'),
+  // Red yeast rice 600 mg. The bottle prints 150 vegetarian capsules.
+  'c21-b478-22908': catalogShot('c21-b478-22908.jpg'),
+  // Resveratrol red wine extract. The bottle prints 90 capsules.
+  'c21-b478-27285': catalogShot('c21-b478-27285.jpg'),
+  // Sentry Senior Adults 50+. The bottle prints 125 tablets. Not Sentry Adults.
+  'c21-b478-22390': catalogShot('c21-b478-22390.jpg'),
+  // Sentry Adults. The bottle prints 130 tablets. Not the 300 and not Senior.
+  'c21-b478-22380': catalogShot('c21-b478-22380.jpg'),
+  // VitaJoy B-12 3000 mcg gummies. The bottle prints 90 gummies. Not the melatonin gummies.
+  'c21-b478-28086': catalogShot('c21-b478-28086.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
