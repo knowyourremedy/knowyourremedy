@@ -22356,6 +22356,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'c21-b472-27403': catalogShot('c21-b472-27403.jpg'),
   // Vitamin D3 250 mcg (10,000 IU) rapid release. The bottle prints 110 softgels. Not the tablets.
   'c21-b472-28060': catalogShot('c21-b472-28060.jpg'),
+  // Vitamins night run 2026-12-08 1:45 AM PT batch 2.
+  // Each file is that count and strength's own front. Siblings do not share a photo.
+  // Vitamin D3 250 mcg (10,000 IU). The bottle prints 110 tablets. Not the softgels.
+  'c21-b472-27504': catalogShot('c21-b472-27504.jpg'),
+  // Vitamin D3 25 mcg (1000 IU). The bottle prints 110 tablets. Not the 300 or 500.
+  'c21-b472-27062': catalogShot('c21-b472-27062.jpg'),
+  // Vitamin D3 25 mcg (1000 IU). The bottle prints 300 tablets.
+  'c21-b472-27292': catalogShot('c21-b472-27292.jpg'),
+  // Vitamin D3 25 mcg (1000 IU). The bottle prints 500 tablets. Wider jar than the 300.
+  'c21-b472-27139': catalogShot('c21-b472-27139.jpg'),
+  // Vitamin D3 50 mcg (2000 IU) rapid release. The bottle prints 250 softgels. Not the tablets.
+  'c21-b472-27416': catalogShot('c21-b472-27416.jpg'),
+  // Vitamin D3 50 mcg (2000 IU). The bottle prints 110 tablets.
+  'c21-b472-27111': catalogShot('c21-b472-27111.jpg'),
+  // Vitamin E 180 mg (400 IU). The bottle prints 110 softgels. Not the 250.
+  'c21-b472-21245': catalogShot('c21-b472-21245.jpg'),
+  // Vitamin E 180 mg (400 IU). The bottle prints 250 softgels. Not the 110.
+  'c21-b472-22730': catalogShot('c21-b472-22730.jpg'),
+  // Vitamin E 90 mg (200 IU). The bottle prints 110 softgels. Not the 180 mg.
+  'c21-b472-21302': catalogShot('c21-b472-21302.jpg'),
+  // Zinc 50 mg. The bottle prints 110 tablets. Not zinc citrate.
+  'c21-b472-21393': catalogShot('c21-b472-21393.jpg'),
+  // Zinc citrate 50 mg. The bottle prints 360 tablets.
+  'c21-b472-28032': catalogShot('c21-b472-28032.jpg'),
+  // Co Q-10 400 mg. The bottle prints 30 capsules. Not the 100, 200, or 30 mg.
+  'c21-b472-22822': catalogShot('c21-b472-22822.jpg'),
+  // Melatonin 10 mg quick dissolve, cherry. The bottle prints 120 tablets. Not the 360.
+  'c21-b473-27503': catalogShot('c21-b473-27503.jpg'),
+  // Cinnamon 1000 mg. The bottle prints 120 vegetarian capsules. Not the 2000 mg plus chromium.
+  'c21-b473-27069': catalogShot('c21-b473-27069.jpg'),
+  // Cinnamon 2000 mg plus chromium. The bottle prints 120 vegetarian capsules.
+  'c21-b473-27383': catalogShot('c21-b473-27383.jpg'),
+  // Co Q-10 100 mg. The bottle prints 150 capsules. Not the softgels and not 200 mg.
+  'c21-b473-27434': catalogShot('c21-b473-27434.jpg'),
+  // Co Q-10 200 mg. The bottle prints 120 capsules. Not the 100 mg.
+  'c21-b473-27435': catalogShot('c21-b473-27435.jpg'),
+  // Co Q-10 30 mg. The bottle prints 45 capsules.
+  'c21-b473-21341': catalogShot('c21-b473-21341.jpg'),
+  // Fish oil 1200 mg. The bottle prints 90 softgels. Not the 140 and not the 1000 mg.
+  'c21-b473-27026': catalogShot('c21-b473-27026.jpg'),
+  // Fish oil 1200 mg. The bottle prints 140 softgels. Not the 90.
+  'c21-b473-27348': catalogShot('c21-b473-27348.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
