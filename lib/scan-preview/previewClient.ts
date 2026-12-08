@@ -3949,6 +3949,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'wellmade-real-food-prenatal': brandMark('wellmade-mark.png'),
   // Prenatal DHA. The brand page did not serve this bottle.
   'nordic-prenatal-dha': brandMark('nordic-naturals-mark.png'),
+  // Amazon Elements prenatal gummies. No upright front of this SKU turned up.
+  'amazon-elements-prenatal-dha-d3-gummies': brandMark('amazon-elements-mark.png'),
+  // Prenatal choline. The brand shop did not serve this bottle.
+  'nutricost-nutricost-prenatal-choline-60-capsules': brandMark('nutricost-mark.png'),
+  // Spring Valley prenatal gummies, 190. No upright carton of this count turned up.
+  'springvalley-b233-prenatal-adult-gummy-190': brandMark('springvalley-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23403,6 +23409,41 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ritual-womens-postnatal-multi': catalogShot('ritual-womens-postnatal-multi.jpg'),
   // Postnatal probiotic. The bottle prints 30 count.
   'lovebug-postnatal-probiotic': catalogShot('lovebug-postnatal-probiotic.jpg'),
+  // Daytime run 2026-12-08 batch 36. Prenatal finishes, then Immune Support.
+  // Moringa capsules.
+  'motherlove-moringa': catalogShot('motherlove-moringa.jpg'),
+  // More Milk Moringa. The bottle prints 120 capsules. Not plain moringa and not More Milk Plus.
+  'motherlove-more-milk-moringa': catalogShot('motherlove-more-milk-moringa.jpg'),
+  // More Milk Plus. The bottle prints 60 liquid capsules.
+  'motherlove-more-milk-plus': catalogShot('motherlove-more-milk-plus.jpg'),
+  // Prenatal and postnatal liquid, berry.
+  'maryruth-prenatal-postnatal-liquid': catalogShot('maryruth-prenatal-postnatal-liquid.jpg'),
+  // Advanced Perfect Prenatal. Not the postnatal bottle.
+  'new-chapter-perfect-prenatal': catalogShot('new-chapter-perfect-prenatal.jpg'),
+  // Perfect Postnatal.
+  'new-chapter-perfect-postnatal': catalogShot('new-chapter-perfect-postnatal.jpg'),
+  // Prenatal gels + DHA. The bottle prints 90 softgels. Not the 180.
+  'now-prenatal-gels-dha-90': catalogShot('now-prenatal-gels-dha-90.jpg'),
+  // Prenatal gels + DHA. The bottle prints 180 softgels.
+  'now-prenatal-gels-dha-180': catalogShot('now-prenatal-gels-dha-180.jpg'),
+  // Prenatal Nutrients. The bottle prints 120 tablets.
+  'sg-b491-prenatal-nutrients-tablets-120': catalogShot('sg-b491-prenatal-nutrients-tablets-120.jpg'),
+  // Prenatal DHA. The bottle prints 60 softgels. Not the 180.
+  'rainbow-b205-prenatal-dha-60': catalogShot('rainbow-b205-prenatal-dha-60.jpg'),
+  // Prenatal DHA. The bottle prints 180 softgels.
+  'rainbow-b207-prenatal-dha-180': catalogShot('rainbow-b207-prenatal-dha-180.jpg'),
+  // Counter Attack. The bottle prints 90 caplets. Not the 30.
+  'rainbow-b202-counter-attack-90': catalogShot('rainbow-b202-counter-attack-90.jpg'),
+  // Counter Attack. The bottle prints 30 caplets.
+  'rainbow-b204-counter-attack-30': catalogShot('rainbow-b204-counter-attack-30.jpg'),
+  // Oil of oregano with black seed, 8,000 mg, 90 softgels. Not the 2,000 mg extract.
+  'rainbow-b205-oil-oregano-black-seed-90': catalogShot('rainbow-b205-oil-oregano-black-seed-90.jpg'),
+  // Oil of oregano extract, 2,000 mg, 90 softgels.
+  'rainbow-b205-oil-oregano-2000mg-90': catalogShot('rainbow-b205-oil-oregano-2000mg-90.jpg'),
+  // 10 mushroom gummies. The bottle prints 60 gummies.
+  'rainbow-b205-mushroom-gummies-60': catalogShot('rainbow-b205-mushroom-gummies-60.jpg'),
+  // Quercetin 500 mg. The bottle prints 60 capsules.
+  'natures-bounty-b200-quercetin-500-60': catalogShot('natures-bounty-b200-quercetin-500-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
