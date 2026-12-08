@@ -3844,6 +3844,9 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'irwin-b466-steel-libido-for-women': brandMark('irwin-naturals-mark.png'),
   'irwin-b466-prosta-strong': brandMark('irwin-naturals-mark.png'),
   'irwin-b466-womens-living-green-liquid-gel-multi': brandMark('irwin-naturals-mark.png'),
+  // Vitamins night run 2026-12-08 12:30 AM PT batch 1.
+  // Stored-Fat Belly Burner sells 60 and 100. The row names neither.
+  'irwin-b466-stored-fat-belly-burner': brandMark('irwin-naturals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22187,6 +22190,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'irwin-b466-yohimbe-plus': catalogShot('irwin-b466-yohimbe-plus.jpg'),
   // Deep Tissue Collagen-Pure.
   'irwin-b466-deep-tissue-collagen-pure': catalogShot('irwin-b466-deep-tissue-collagen-pure.jpg'),
+  // Vitamins night run 2026-12-08 12:30 AM PT batch 1. Single-count fronts only.
+  // CLA Lean Body Fat Reduction. The bottle prints 80 soft-gels.
+  'irwin-b466-cla-lean-body-fat-reduction': catalogShot('irwin-b466-cla-lean-body-fat-reduction.jpg'),
+  // Mighty Moringa. The bottle prints 60 soft-gels.
+  'irwin-b466-mighty-moringa': catalogShot('irwin-b466-mighty-moringa.jpg'),
+  // Forskolin Fat-Loss Diet. The bottle prints 60 soft-gels.
+  'irwin-b466-forskolin-fat-loss-diet': catalogShot('irwin-b466-forskolin-fat-loss-diet.jpg'),
+  // Power to Sleep PM Melatonin-Free. Not the melatonin soft-gels or gummies.
+  'irwin-b466-power-to-sleep-pm-melatonin-free': catalogShot('irwin-b466-power-to-sleep-pm-melatonin-free.jpg'),
+  // Extra Strength Colon Flush. The bottle prints 60 soft-gels.
+  'irwin-b466-extra-strength-colon-flush': catalogShot('irwin-b466-extra-strength-colon-flush.jpg'),
+  // Quick Energy RED Liquid-Gel Multi. The bottle prints 72 soft-gels.
+  'irwin-b466-quick-energy-red-liquid-gel-multi': catalogShot('irwin-b466-quick-energy-red-liquid-gel-multi.jpg'),
+  // Healthy-Flow Saw Palmetto. The bottle prints 60 soft-gels.
+  'irwin-b466-healthy-flow-saw-palmetto': catalogShot('irwin-b466-healthy-flow-saw-palmetto.jpg'),
+  // Liver Detox & Blood Refresh. Not the milk thistle or kidney-liver siblings.
+  'irwin-b466-liver-detox-blood-refresh': catalogShot('irwin-b466-liver-detox-blood-refresh.jpg'),
+  // 2-in-1 Kidney & Liver Super Cleanse. The bottle prints 60 soft-gels.
+  'irwin-b466-2-in-1-kidney-liver-super-cleanse': catalogShot('irwin-b466-2-in-1-kidney-liver-super-cleanse.jpg'),
+  // Biotin-6000. The bottle prints 6,000 mcg and 60 soft-gels.
+  'irwin-b466-biotin-6000': catalogShot('irwin-b466-biotin-6000.jpg'),
+  // Magnesium + Whole-Body Balance Gummies. The bottle prints 30 mango orange.
+  'irwin-b467-gummies-magnesium-whole-body-balance': catalogShot('irwin-b467-gummies-magnesium-whole-body-balance.jpg'),
+  // Magnesium + Milk Thistle & Turmeric. The bottle prints 60 soft-gels.
+  'irwin-b467-magnesium-milk-thistle-turmeric': catalogShot('irwin-b467-magnesium-milk-thistle-turmeric.jpg'),
+  // Hair Follicle Stimulator. The bottle prints 60 soft-gels.
+  'irwin-b467-hair-follicle-stimulator': catalogShot('irwin-b467-hair-follicle-stimulator.jpg'),
+  // Beets 4 Cardio. The bottle prints 60 soft-gels.
+  'irwin-b467-beets-4-cardio': catalogShot('irwin-b467-beets-4-cardio.jpg'),
+  // Immuno-Shield All Season Wellness. Not the elderberry sibling.
+  'irwin-b467-immuno-shield-all-season-wellness': catalogShot('irwin-b467-immuno-shield-all-season-wellness.jpg'),
+  // Collagen Beauty. The bottle prints 80 soft-gels.
+  'irwin-b467-collagen-beauty': catalogShot('irwin-b467-collagen-beauty.jpg'),
+  // Active-Cleanse and Probiotics. The bottle prints 60 soft-gels.
+  'irwin-b467-active-cleanse-and-probiotics': catalogShot('irwin-b467-active-cleanse-and-probiotics.jpg'),
+  // Bloat-Away. The bottle prints 60 soft-gels.
+  'irwin-b467-bloat-away': catalogShot('irwin-b467-bloat-away.jpg'),
+  // Testosterone UP Strength & Size. The bottle prints 60 soft-gels.
+  'irwin-b468-testosterone-up-strength-size': catalogShot('irwin-b468-testosterone-up-strength-size.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
