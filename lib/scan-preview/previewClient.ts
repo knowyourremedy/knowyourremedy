@@ -22609,6 +22609,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'c21-b478-22380': catalogShot('c21-b478-22380.jpg'),
   // VitaJoy B-12 3000 mcg gummies. The bottle prints 90 gummies. Not the melatonin gummies.
   'c21-b478-28086': catalogShot('c21-b478-28086.jpg'),
+  // Vitamins night run 2026-12-08 4:15 AM PT batch 2.
+  // Each file is that count, strength, or flavor's own front. Siblings do not share a photo.
+  // VitaJoy melatonin gummies 10 mg. The bottle prints 60 gummies. Not the B-12 gummies and not the tablets.
+  'c21-b478-28037': catalogShot('c21-b478-28037.jpg'),
+  // Vitamin C 1000 mg with rose hips. The bottle prints 110 tablets.
+  'c21-b478-22383': catalogShot('c21-b478-22383.jpg'),
+  // Healthy Eyes Extra. The bottle prints 36 tablets. Not the 60-count Healthy Eyes.
+  'c21-b479-27418': catalogShot('c21-b479-27418.jpg'),
+  // Krill oil 350 mg. The carton and bottle print 60 softgels.
+  'c21-b479-27367': catalogShot('c21-b479-27367.jpg'),
+  // Turmeric extra strength 1000 mg. The bottle prints 60 capsules.
+  'nm-b480-turmeric-extra-strength-1000-mg-capsules-60': catalogShot('nm-b480-turmeric-extra-strength-1000-mg-capsules-60.jpg'),
+  // Magnesium complex with D3 and zinc. The bottle prints 60 capsules.
+  'nm-b480-magnesium-complex-with-d3-and-zinc-60': catalogShot('nm-b480-magnesium-complex-with-d3-and-zinc-60.jpg'),
+  // Vitamin D3 2000 IU softgels. The bottle prints 90 softgels. Not the 1000 IU and not the tablets.
+  'nm-b480-vitamin-d3-50-mcg-2000-iu-softgels-90': catalogShot('nm-b480-vitamin-d3-50-mcg-2000-iu-softgels-90.jpg'),
+  // Flaxseed oil 1000 mg. The bottle prints 100 softgels. Not the 180.
+  'nm-b480-nature-made-flaxseed-oil-1-000-mg-softgels-100': catalogShot('nm-b480-nature-made-flaxseed-oil-1-000-mg-softgels-100.jpg'),
+  // Flaxseed oil 1000 mg. The bottle prints 180 softgels. Not the 100.
+  'nm-b480-nature-made-flaxseed-oil-1-000-mg-softgels-180': catalogShot('nm-b480-nature-made-flaxseed-oil-1-000-mg-softgels-180.jpg'),
+  // Fish oil 1200 mg. The bottle prints 150 softgels. Not the 230.
+  'nm-b480-nature-made-fish-oil-1-200-mg-softgels-150': catalogShot('nm-b480-nature-made-fish-oil-1-200-mg-softgels-150.jpg'),
+  // Fish oil 1200 mg. The bottle prints 230 softgels. Not the 150.
+  'nm-b480-nature-made-fish-oil-1-200-mg-softgels-230': catalogShot('nm-b480-nature-made-fish-oil-1-200-mg-softgels-230.jpg'),
+  // Vitamin D3 1000 IU softgels. The bottle prints 180 softgels. Not the 2000 IU and not the tablets.
+  'nm-b480-vitamin-d3-25-mcg-1000-iu-softgels-180': catalogShot('nm-b480-vitamin-d3-25-mcg-1000-iu-softgels-180.jpg'),
+  // Choline extra strength 800 mg. The bottle prints 60 capsules.
+  'nm-b481-choline-extra-strength-dosage-800-mg-per-3-capsules-60': catalogShot('nm-b481-choline-extra-strength-dosage-800-mg-per-3-capsules-60.jpg'),
+  // Vitamin D3 + K2. The bottle prints 30 softgels.
+  'nm-b481-vitamin-d3-k2-softgels-30': catalogShot('nm-b481-vitamin-d3-k2-softgels-30.jpg'),
+  // Calcium 500 mg with vitamin D3. The bottle prints 130 tablets. Not the 600 mg.
+  'nm-b481-calcium-500-mg-with-vitamin-d3-tablets-130': catalogShot('nm-b481-calcium-500-mg-with-vitamin-d3-tablets-130.jpg'),
+  // SAM-e Complete 400 mg. The carton prints 36 enteric coated tablets. Not the 200 mg.
+  'nm-b481-sam-e-complete-400-mg-tablets-36': catalogShot('nm-b481-sam-e-complete-400-mg-tablets-36.jpg'),
+  // Calcium 600 mg with vitamin D3. The bottle prints 120 tablets. Not the 220.
+  'nm-b481-calcium-600-mg-with-vitamin-d3-tablets-120': catalogShot('nm-b481-calcium-600-mg-with-vitamin-d3-tablets-120.jpg'),
+  // Calcium 600 mg with vitamin D3. The bottle prints 220 tablets. Not the 120.
+  'nm-b481-calcium-600-mg-with-vitamin-d3-tablets-220': catalogShot('nm-b481-calcium-600-mg-with-vitamin-d3-tablets-220.jpg'),
+  // Ashwagandha. The bottle prints 60 capsules.
+  'nm-b481-nature-made-ashwagandha-capsule-60': catalogShot('nm-b481-nature-made-ashwagandha-capsule-60.jpg'),
+  // High absorption magnesium citrate 250 mg. The bottle prints 120 softgels. Not the 250 mg tablets.
+  'nm-b481-nature-made-magnesium-citrate-softgels-250-mg-120': catalogShot('nm-b481-nature-made-magnesium-citrate-softgels-250-mg-120.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
