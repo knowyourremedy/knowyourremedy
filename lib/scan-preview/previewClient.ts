@@ -4026,6 +4026,28 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Beam Dream capsule and powder pages had no upright pack.
   'beam-b319-dream-capsules-60': brandMark('beam-mark.png'),
   'beam-b320-dream-original-30': brandMark('beam-mark.png'),
+  // Dream powder 20 and 30 share one shop image per flavor, and that image does not print the serving count.
+  'beam-b320-dream-original-20': brandMark('beam-mark.png'),
+  'beam-b320-dream-seasalt-30': brandMark('beam-mark.png'),
+  'beam-b320-dream-seasalt-20': brandMark('beam-mark.png'),
+  'beam-b320-dream-brownie-30': brandMark('beam-mark.png'),
+  'beam-b320-dream-brownie-20': brandMark('beam-mark.png'),
+  'beam-b320-dream-cookie-30': brandMark('beam-mark.png'),
+  'beam-b320-dream-cookie-20': brandMark('beam-mark.png'),
+  'beam-b320-dream-melatoninfree-30': brandMark('beam-mark.png'),
+  'beam-b320-dream-peanut-30': brandMark('beam-mark.png'),
+  'beam-b320-dream-peanut-20': brandMark('beam-mark.png'),
+  'beam-b320-dream-salty-20': brandMark('beam-mark.png'),
+  // The brownie 10-pack photo prints 5 sticks. The cinnamon 10-pack page had no front.
+  'beam-b321-dream-cinnamon-10': brandMark('beam-mark.png'),
+  'beam-b321-dream-brownie-10': brandMark('beam-mark.png'),
+  // Nite Nite and Slumber larger counts share the pouch that prints 4.
+  'goodpatch-b332-nite-nite-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-nite-nite-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-nite-nite-40': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-slumber-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-slumber-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-slumber-40': brandMark('goodpatch-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23989,6 +24011,9 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'goodpatch-b308-slumber-4': catalogShot('goodpatch-b308-slumber-4.jpg'),
   // Rescue kids dropper. Daytime stress relief, 10 mL. Not the sleep kids dropper.
   'bach-b317-rescue-kids-dropper-10': catalogShot('bach-b317-rescue-kids-dropper-10.jpg'),
+  // Daytime run 2026-12-08 batch 51. Sleep.
+  // Nite Nite. The pouch prints 4 patches. Not the 16, 28, or 40.
+  'goodpatch-b332-nite-nite-4': catalogShot('goodpatch-b332-nite-nite-4.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
