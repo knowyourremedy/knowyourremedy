@@ -22271,6 +22271,49 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'c21-b472-27709': catalogShot('c21-b472-27709.jpg'),
   // Calcium Citrate Maximum +D3. The 75-tablet bottle, not 120 or 400.
   'c21-b472-27492': catalogShot('c21-b472-27492.jpg'),
+  // Vitamins night run 2026-12-08 12:30 AM PT batch 3.
+  // Each file is that count's own front. Sibling counts do not share a photo.
+  // Calcium Citrate Maximum +D3, 120 tablets.
+  'c21-b472-27493': catalogShot('c21-b472-27493.jpg'),
+  // Calcium Citrate Maximum +D3, 400 tablets. Wider jar than the 75 and 120.
+  'c21-b472-27495': catalogShot('c21-b472-27495.jpg'),
+  // Chromium picolinate 200 mcg. The bottle prints 100 tablets.
+  'c21-b472-21368': catalogShot('c21-b472-21368.jpg'),
+  // Co Q-10 100 mg. The bottle prints 90 softgels. Not the 200 mg.
+  'c21-b472-27413': catalogShot('c21-b472-27413.jpg'),
+  // Co Q-10 200 mg. The bottle prints 90 softgels. Not the 100 mg.
+  'c21-b472-27414': catalogShot('c21-b472-27414.jpg'),
+  // Curcumin 95, 500 mg. The bottle prints 45 vegetarian capsules.
+  'c21-b472-22757': catalogShot('c21-b472-22757.jpg'),
+  // Folic acid 400 mcg. The bottle prints 250 tablets. Not the 800 mcg.
+  'c21-b472-21377': catalogShot('c21-b472-21377.jpg'),
+  // Folic acid 800 mcg. The bottle prints 180 tablets. Not the 400 mcg.
+  'c21-b472-22563': catalogShot('c21-b472-22563.jpg'),
+  // Kalos & Splendor gelatin 600 mg. The bottle prints 100 capsules.
+  // Not the New Look comparison graphic.
+  'c21-b472-22663': catalogShot('c21-b472-22663.jpg'),
+  // Glucosamine chondroitin double strength, 60 capsules.
+  'c21-b472-22301': catalogShot('c21-b472-22301.jpg'),
+  // Glucosamine chondroitin double strength, 150 capsules.
+  'c21-b472-22314': catalogShot('c21-b472-22314.jpg'),
+  // Glucosamine chondroitin double strength, 210 capsules.
+  'c21-b472-22787': catalogShot('c21-b472-22787.jpg'),
+  // Glucosamine chondroitin original strength, 60 capsules. Not double strength.
+  'c21-b472-21472': catalogShot('c21-b472-21472.jpg'),
+  // Glucosamine chondroitin original strength, 120 capsules.
+  'c21-b472-23023': catalogShot('c21-b472-23023.jpg'),
+  // Glucosamine chondroitin original strength, 200 capsules.
+  'c21-b472-21690': catalogShot('c21-b472-21690.jpg'),
+  // Glucosamine Relief 500 mg. The bottle prints 60 capsules.
+  'c21-b472-22564': catalogShot('c21-b472-22564.jpg'),
+  // L-Arginine 1000 mg. The bottle prints 100 tablets.
+  'c21-b472-27086': catalogShot('c21-b472-27086.jpg'),
+  // L-Lysine 1000 mg. The bottle prints 90 tablets.
+  'c21-b472-28063': catalogShot('c21-b472-28063.jpg'),
+  // Lutein 20 mg. The bottle prints 60 softgels.
+  'c21-b472-27073': catalogShot('c21-b472-27073.jpg'),
+  // Melatonin 3 mg. The 90-tablet bottle, not the 200.
+  'c21-b472-21240': catalogShot('c21-b472-21240.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
