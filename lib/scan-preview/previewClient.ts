@@ -22735,6 +22735,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'nt-b483-vitamin-c-1000-mg-plus-rosehips-nt11246-100': catalogShot('nt-b483-vitamin-c-1000-mg-plus-rosehips-nt11246-100.jpg'),
   // Vitamin C 1000 mg plus rose hips timed release. The bottle prints 60 coated caplets.
   'nt-b483-vitamin-c-1000-mg-plus-rose-hips-timed-release-nt1370-60': catalogShot('nt-b483-vitamin-c-1000-mg-plus-rose-hips-timed-release-nt1370-60.jpg'),
+  // Vitamins night run 2026-12-08 5:30 AM PT batch 2.
+  // Each file is that count or strength's own front. Siblings do not share a photo.
+  // Vitamin C 1000 mg plus bioflavonoids and rose hips. The bottle prints 100 capsules.
+  'nt-b483-vitamin-c-1000-mg-plus-bioflavonoids-rose-hips-nt1391-100': catalogShot('nt-b483-vitamin-c-1000-mg-plus-bioflavonoids-rose-hips-nt1391-100.jpg'),
+  // Slow release iron 45 mg. The bottle prints 60 coated tablets.
+  'nt-b483-slow-release-iron-45-mg-nt39743-60': catalogShot('nt-b483-slow-release-iron-45-mg-nt39743-60.jpg'),
+  // Vitamin E 1000 IU (450 mg). The bottle prints 60 softgels.
+  'nt-b483-vitamin-e-1000-iu-450-mg-nt11261-60': catalogShot('nt-b483-vitamin-e-1000-iu-450-mg-nt11261-60.jpg'),
+  // Vitamin D3 2000 IU. The bottle prints 300 softgels. Not the 150.
+  'nt-b483-vitamin-d3-2000-iu-50-mcg-nt7260-300': catalogShot('nt-b483-vitamin-d3-2000-iu-50-mcg-nt7260-300.jpg'),
+  // Vitamin D3 2000 IU. The bottle prints 150 softgels. Not the 300.
+  'nt-b483-vitamin-d3-2000-iu-50-mcg-nt7260-150': catalogShot('nt-b483-vitamin-d3-2000-iu-50-mcg-nt7260-150.jpg'),
+  // Liquid vitamin D3 5000 IU. The bottle prints 2 fl oz.
+  'nt-b483-liquid-vitamin-d3-5000-iu-125-mcg-nt1600-2': catalogShot('nt-b483-liquid-vitamin-d3-5000-iu-125-mcg-nt1600-2.jpg'),
+  // Vitamin D3 1000 IU. The bottle prints 130 softgels. Not the 250.
+  'nt-b483-vitamin-d3-1000-iu-25-mcg-nt1581-130': catalogShot('nt-b483-vitamin-d3-1000-iu-25-mcg-nt1581-130.jpg'),
+  // Vitamin D3 1000 IU. The bottle prints 250 softgels. Not the 130.
+  'nt-b483-vitamin-d3-1000-iu-25-mcg-nt1581-250': catalogShot('nt-b483-vitamin-d3-1000-iu-25-mcg-nt1581-250.jpg'),
+  // Vitamin C 500 mg with rose hips. The bottle prints 110 tablets. Not a 100-count.
+  'nt-b483-vitamin-c-500-mg-with-rose-hips-nt11231-110': catalogShot('nt-b483-vitamin-c-500-mg-with-rose-hips-nt11231-110.jpg'),
+  // Chromium picolinate 1000 mcg. The bottle prints 90 tablets.
+  'nt-b483-chromium-picolinate-1000-mcg-nt1751-90': catalogShot('nt-b483-chromium-picolinate-1000-mcg-nt1751-90.jpg'),
+  // Selenium 200 mcg. The bottle prints 100 tablets.
+  'nt-b483-selenium-200-mcg-nt1851-100': catalogShot('nt-b483-selenium-200-mcg-nt1851-100.jpg'),
+  // Melatonin 10 mg liquid, delicious berry. The bottle prints 2 fl oz.
+  'nt-b483-melatonin-10-mg-liquid-delicious-berry-nt531-2': catalogShot('nt-b483-melatonin-10-mg-liquid-delicious-berry-nt531-2.jpg'),
+  // Lutein 40 mg plus zeaxanthin. The bottle prints 30 softgels.
+  'nt-b483-lutein-40-mg-plus-zeaxanthin-nt510-30': catalogShot('nt-b483-lutein-40-mg-plus-zeaxanthin-nt510-30.jpg'),
+  // Liposomal vitamin C 1650 mg. The bottle prints 60 softgels.
+  'nt-b483-liposomal-vitamin-c-1650-mg-nt18931-60': catalogShot('nt-b483-liposomal-vitamin-c-1650-mg-nt18931-60.jpg'),
+  // L-lysine 500 mg. The bottle prints 130 caplets. Not a 100-count.
+  'nt-b483-l-lysine-500-mg-nt3932-130': catalogShot('nt-b483-l-lysine-500-mg-nt3932-130.jpg'),
+  // Folic acid 800 mcg. The bottle prints 250 tablets.
+  'nt-b483-folic-acid-800-mcg-nt1223-250': catalogShot('nt-b483-folic-acid-800-mcg-nt1223-250.jpg'),
+  // Flaxseed oil 3000 mg. The bottle prints 90 softgels.
+  'nt-b483-flaxseed-oil-3000-mg-nt731-90': catalogShot('nt-b483-flaxseed-oil-3000-mg-nt731-90.jpg'),
+  // Evening primrose oil 2000 mg. The bottle prints 60 softgels.
+  'nt-b483-evening-primrose-oil-2000-mg-nt2190-60': catalogShot('nt-b483-evening-primrose-oil-2000-mg-nt2190-60.jpg'),
+  // Beta carotene 25,000 IU. The bottle prints 100 softgels.
+  'nt-b483-beta-carotene-25000-iu-7500-mcg-nt1491-100': catalogShot('nt-b483-beta-carotene-25000-iu-7500-mcg-nt1491-100.jpg'),
+  // Vitamin B-12 time release 1000 mcg. The bottle prints 75 tablets.
+  'nt-b483-vitamin-b-12-time-release-1000-mcg-nt13171-75': catalogShot('nt-b483-vitamin-b-12-time-release-1000-mcg-nt13171-75.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
