@@ -4010,6 +4010,22 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'bioptimizers-b290-stress-guardian-45': brandMark('bioptimizers-mark.png'),
   // Kids Night raspberry pastilles had no upright tin on the brand site.
   'bach-b291-kids-night-pastilles-raspberry-50': brandMark('bach-mark.png'),
+  // The sleep spray on the brand page prints 7 mL, not 20.
+  'bach-b296-rescue-sleep-spray-20': brandMark('bach-mark.png'),
+  // The remedy spray on the 7 mL page prints 20 mL.
+  'bach-b296-rescue-spray-7': brandMark('bach-mark.png'),
+  // Blueberry gummies photo is a bottle lying on its side.
+  'bach-b297-rescue-plus-sleep-gummies-blueberry-60': brandMark('bach-mark.png'),
+  // Adult calm 50 had no jar that prints 50 pieces.
+  'goodday-b299-calm-50': brandMark('goodday-mark.png'),
+  // Rest-ZZZ pages had no upright bottle.
+  'lifeseasons-b301-rest-zzz-sleep-support': brandMark('lifeseasons-mark.png'),
+  'lifeseasons-b303-rest-zzz-melatonin-free-60': brandMark('lifeseasons-mark.png'),
+  // Nite Owl pouch prints 4 patches. This row is 6.
+  'goodpatch-b308-nite-owl-6': brandMark('goodpatch-mark.png'),
+  // Beam Dream capsule and powder pages had no upright pack.
+  'beam-b319-dream-capsules-60': brandMark('beam-mark.png'),
+  'beam-b320-dream-original-30': brandMark('beam-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23950,6 +23966,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'bach-b295-rescue-dropper-nonalcohol-20': catalogShot('bach-b295-rescue-dropper-nonalcohol-20.jpg'),
   // Rescue Sleep kids dropper. The box prints 10 mL.
   'bach-b295-rescue-sleep-kids-dropper-10': catalogShot('bach-b295-rescue-sleep-kids-dropper-10.jpg'),
+  // Daytime run 2026-12-08 batch 50. Sleep.
+  // Rescue Sleep dropper. The box prints 20 mL.
+  'bach-b296-rescue-sleep-dropper-20': catalogShot('bach-b296-rescue-sleep-dropper-20.jpg'),
+  // Rescue Sleep kids spray. The box prints 20 mL.
+  'bach-b296-rescue-sleep-kids-spray-20': catalogShot('bach-b296-rescue-sleep-kids-spray-20.jpg'),
+  // Rescue kids spray. Daytime stress spray, not the sleep spray.
+  'bach-b296-rescue-kids-spray-20': catalogShot('bach-b296-rescue-kids-spray-20.jpg'),
+  // Rescue Pearls. The carton prints 28 melts.
+  'bach-b297-rescue-pearls-28': catalogShot('bach-b297-rescue-pearls-28.jpg'),
+  // Rescue Sleep liquid melts.
+  'bach-b297-rescue-sleep-melts-28': catalogShot('bach-b297-rescue-sleep-melts-28.jpg'),
+  // Rescue Plus sleep gummies, strawberry. The bottle prints 60.
+  'bach-b297-rescue-plus-sleep-gummies-strawberry-60': catalogShot('bach-b297-rescue-plus-sleep-gummies-strawberry-60.jpg'),
+  // Cheribundi sleep. The jar prints 60 gummies.
+  'cheribundi-b300-sleep-gummies-60': catalogShot('cheribundi-b300-sleep-gummies-60.jpg'),
+  // Super C+ PM. Not the daytime Super C+ bottle.
+  'zand-b303-super-c-pm-60': catalogShot('zand-b303-super-c-pm-60.jpg'),
+  // Dream patches. The pouch prints 4.
+  'goodpatch-b306-dream-4': catalogShot('goodpatch-b306-dream-4.jpg'),
+  // Slumber patches. The pouch prints 4. Not the 16, 28, or 40.
+  'goodpatch-b308-slumber-4': catalogShot('goodpatch-b308-slumber-4.jpg'),
+  // Rescue kids dropper. Daytime stress relief, 10 mL. Not the sleep kids dropper.
+  'bach-b317-rescue-kids-dropper-10': catalogShot('bach-b317-rescue-kids-dropper-10.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
