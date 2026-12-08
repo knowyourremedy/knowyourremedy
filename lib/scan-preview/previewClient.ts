@@ -21865,6 +21865,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'emerald-labs-b450-creatine-powder': catalogShot('emerald-labs-b450-creatine-powder.jpg'),
   // Leaky Gut Health. The tub prints 183 grams (6.45 oz) powder.
   'emerald-labs-b450-leaky-gut': catalogShot('emerald-labs-b450-leaky-gut.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 17. Each count and formula is its own bottle.
+  // PEA+. The bottle prints 60 vegetable capsules. UPC 743650003747.
+  'emerald-labs-b450-pea': catalogShot('emerald-labs-b450-pea.jpg'),
+  // MSM 1000 mg. The bottle prints 200 vegetable capsules. UPC 743650101047.
+  'emerald-labs-b451-msm-1000-200': catalogShot('emerald-labs-b451-msm-1000-200.jpg'),
+  // NAC 600 mg. The bottle prints 60 vegetable capsules. UPC 743650003709.
+  'emerald-labs-b451-nac-60': catalogShot('emerald-labs-b451-nac-60.jpg'),
+  // L-Glutathione Setria 250 mg. The bottle prints 30 capsules. UPC 743650104437.
+  'emerald-labs-b451-glutathione-30': catalogShot('emerald-labs-b451-glutathione-30.jpg'),
+  // DHEA 50 mg. The bottle prints 60 capsules. UPC 743650100163.
+  'emerald-labs-b451-dhea-50-60': catalogShot('emerald-labs-b451-dhea-50-60.jpg'),
+  // Vitamin C as PureWay-C 500 mg. The bottle prints 90 capsules. UPC 743650003556.
+  'emerald-labs-b451-vitamin-c-90': catalogShot('emerald-labs-b451-vitamin-c-90.jpg'),
+  // Olive Leaf 500 mg. The bottle prints 60 capsules. UPC 743650001866.
+  'emerald-labs-b451-olive-leaf-60': catalogShot('emerald-labs-b451-olive-leaf-60.jpg'),
+  // Quercetin Phytosome 250 mg. The bottle prints 60 capsules. UPC 743650003655.
+  'emerald-labs-b451-quercetin-60': catalogShot('emerald-labs-b451-quercetin-60.jpg'),
+  // Maca Root. The bottle prints 60 capsules. UPC 743650002108.
+  'emerald-labs-b452-maca-60': catalogShot('emerald-labs-b452-maca-60.jpg'),
+  // Noni Fruit. The bottle prints 60 capsules. UPC 743650001521.
+  'emerald-labs-b452-noni-60': catalogShot('emerald-labs-b452-noni-60.jpg'),
+  // Goji Berry. The bottle prints 60 capsules. UPC 743650001507.
+  'emerald-labs-b452-goji-60': catalogShot('emerald-labs-b452-goji-60.jpg'),
+  // Resveratrol 250 mg. The bottle prints 30 capsules. UPC 743650002085.
+  'emerald-labs-b452-resveratrol-30': catalogShot('emerald-labs-b452-resveratrol-30.jpg'),
+  // Pomegranate. The bottle prints 60 capsules. UPC 743650001477.
+  'emerald-labs-b452-pomegranate-60': catalogShot('emerald-labs-b452-pomegranate-60.jpg'),
+  // Sea Buckthorn. The bottle prints 60 capsules. UPC 743650002023.
+  'emerald-labs-b452-sea-buckthorn-60': catalogShot('emerald-labs-b452-sea-buckthorn-60.jpg'),
+  // Zinc 25 mg. The bottle prints 90 capsules. UPC 743650003594.
+  'emerald-labs-b452-zinc-90': catalogShot('emerald-labs-b452-zinc-90.jpg'),
+  // Methyl Folate 800 mcg. The bottle prints 60 capsules. UPC 743650003792.
+  'emerald-labs-b452-methyl-folate-60': catalogShot('emerald-labs-b452-methyl-folate-60.jpg'),
+  // Pregnenolone 50 mg. The bottle prints 60 capsules. UPC 743650100224.
+  'emerald-labs-b452-pregnenolone-60': catalogShot('emerald-labs-b452-pregnenolone-60.jpg'),
+  // DHEA 25 mg plus pregnenolone 12.5 mg. The bottle prints 60 capsules. UPC 743650100200.
+  'emerald-labs-b452-dhea-preg-60': catalogShot('emerald-labs-b452-dhea-preg-60.jpg'),
+  // Pregnenolone 25 mg plus DHEA 12.5 mg. The bottle prints 60 capsules. UPC 743650100217.
+  'emerald-labs-b452-preg-dhea-60': catalogShot('emerald-labs-b452-preg-dhea-60.jpg'),
+  // Berberine Phytosome. The bottle prints 60 capsules. UPC 743650003730.
+  'emerald-labs-b452-berberine-60': catalogShot('emerald-labs-b452-berberine-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
