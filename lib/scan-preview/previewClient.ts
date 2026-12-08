@@ -3962,6 +3962,22 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'springvalley-b277-immunity-powder-30': brandMark('springvalley-mark.png'),
   'springvalley-b278-nac-1000-100': brandMark('springvalley-mark.png'),
   'springvalley-b278-quercetin-zinc-60': brandMark('springvalley-mark.png'),
+  // Colostrum liquid. The search turned up the coffee creamer, not this bottle.
+  'lemme-b289-colostrum-liquid': brandMark('lemme-mark.png'),
+  // Supergreens +D. No upright 90-capsule front turned up.
+  'touchstone-b393-supergreens-d-90': brandMark('touchstone-mark.png'),
+  // Digestive Spring Valley rows. No upright front of these exact counts turned up.
+  'springvalley-b270-womens-probiotic-zinc-30': brandMark('springvalley-mark.png'),
+  'springvalley-b270-fiber-gummy-90': brandMark('springvalley-mark.png'),
+  'springvalley-b270-digestive-enzymes-60': brandMark('springvalley-mark.png'),
+  'springvalley-b271-sleep-stress-probiotic-30': brandMark('springvalley-mark.png'),
+  'springvalley-b272-fiber-electrolyte-30': brandMark('springvalley-mark.png'),
+  'springvalley-b272-probiotic-50b-30': brandMark('springvalley-mark.png'),
+  'springvalley-b272-probiotic-10b-30': brandMark('springvalley-mark.png'),
+  'springvalley-b273-skin-probiotic-10b-30': brandMark('springvalley-mark.png'),
+  'springvalley-b273-supergreens-gummy-60': brandMark('springvalley-mark.png'),
+  'springvalley-b274-lemon-charcoal-cleanse-16': brandMark('springvalley-mark.png'),
+  'springvalley-b274-multi-probiotic-fiber-60': brandMark('springvalley-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23521,6 +23537,21 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herbs-b283-ultimateechinacea-1oz': catalogShot('herbs-b283-ultimateechinacea-1oz.jpg'),
   // Lemme Immunity. The bottle prints 60 gummies.
   'lemme-b284-immunity-60': catalogShot('lemme-b284-immunity-60.jpg'),
+  // Daytime run 2026-12-08 batch 39. Immune Support finishes, then Digestive.
+  // Elderberry syrup. The box prints 4 fl oz.
+  'quantum-b285-elderberry-syrup-4': catalogShot('quantum-b285-elderberry-syrup-4.jpg'),
+  // Immune Z liquid. The bottle prints 4 fl oz.
+  'hyalogic-b286-immune-z-4': catalogShot('hyalogic-b286-immune-z-4.jpg'),
+  // SuperLysine+ tablets. The bottle prints 90. Not the 180.
+  'quantum-b290-superlysine-90': catalogShot('quantum-b290-superlysine-90.jpg'),
+  // SuperLysine+ tablets. The bottle prints 180.
+  'quantum-b290-superlysine-180': catalogShot('quantum-b290-superlysine-180.jpg'),
+  // Core Elderberry Blend.
+  'energetix-b394-core-elderberry-blend': catalogShot('energetix-b394-core-elderberry-blend.jpg'),
+  // GALT-immune. The bottle prints 90 capsules.
+  'energetix-b394-galt-immune-90-capsules': catalogShot('energetix-b394-galt-immune-90-capsules.jpg'),
+  // Viru-Chord.
+  'energetix-b394-viru-chord': catalogShot('energetix-b394-viru-chord.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
