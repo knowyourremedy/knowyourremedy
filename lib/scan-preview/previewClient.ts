@@ -3873,6 +3873,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Super GLA 300 mg, 30 softgels. No upright front came back.
   // Official mark. Per-id only. Not a letter. Not the 60.
   'sg-b487-super-gla-300-mg-softgels-30': brandMark('solgar-mark.png'),
+  // Vitamins night run 2026-12-08 6:45 AM PT batch 3.
+  // Vitamin B6 50 mg, 100 tablets. The fronts that turned up say Food Supplement.
+  // Official mark. Per-id only. Not a letter. Not the 25 mg or 100 mg bottles.
+  'sg-b487-vitamin-b6-50-mg-tablets-100': brandMark('solgar-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22912,6 +22916,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sg-b487-chelated-zinc-tablets-100': catalogShot('sg-b487-chelated-zinc-tablets-100.jpg'),
   // Chelated zinc. The bottle prints 250 tablets. Not the 100.
   'sg-b487-chelated-zinc-tablets-250': catalogShot('sg-b487-chelated-zinc-tablets-250.jpg'),
+  // Vitamins night run 2026-12-08 6:45 AM PT batch 3.
+  // Each file is that count, strength, or flavor's own front. Siblings do not share a photo.
+  // Zinc 50 mg. The bottle prints 100 tablets. Not chelated zinc and not zinc picolinate.
+  'sg-b487-zinc-50-mg-tablets-100': catalogShot('sg-b487-zinc-50-mg-tablets-100.jpg'),
+  // Melatonin 10 mg. The bottle prints 60 tablets.
+  'sg-b487-melatonin-10-mg-tablets-60': catalogShot('sg-b487-melatonin-10-mg-tablets-60.jpg'),
+  // Liquid calcium magnesium citrate with vitamin D3, strawberry. The bottle prints 16 fl oz. Not blueberry.
+  'sg-b487-liquid-calcium-magnesium-citrate-vitamin-d3-strawberry-16': catalogShot('sg-b487-liquid-calcium-magnesium-citrate-vitamin-d3-strawberry-16.jpg'),
+  // Glucosamine hyaluronic acid chondroitin MSM, shellfish-free. The bottle prints 60 tablets. Not the 120.
+  'sg-b487-glucosamine-hyaluronic-acid-chondroitin-msm-shellfish-free-tablets-60': catalogShot('sg-b487-glucosamine-hyaluronic-acid-chondroitin-msm-shellfish-free-tablets-60.jpg'),
+  // Glucosamine hyaluronic acid chondroitin MSM, shellfish-free. The bottle prints 120 tablets. Not the 60.
+  'sg-b487-glucosamine-hyaluronic-acid-chondroitin-msm-shellfish-free-tablets-120': catalogShot('sg-b487-glucosamine-hyaluronic-acid-chondroitin-msm-shellfish-free-tablets-120.jpg'),
+  // Calcium magnesium with vitamin D3. The bottle prints 150 tablets. Not the 300.
+  'sg-b487-calcium-magnesium-with-vitamin-d3-tablets-150': catalogShot('sg-b487-calcium-magnesium-with-vitamin-d3-tablets-150.jpg'),
+  // Calcium magnesium with vitamin D3. The bottle prints 300 tablets. Not the 150.
+  'sg-b487-calcium-magnesium-with-vitamin-d3-tablets-300': catalogShot('sg-b487-calcium-magnesium-with-vitamin-d3-tablets-300.jpg'),
+  // Vitamin C 1000 mg. The bottle prints 90 tablets.
+  'sg-b487-solgar-vitamin-c-1000-mg-tablets-90': catalogShot('sg-b487-solgar-vitamin-c-1000-mg-tablets-90.jpg'),
+  // Lutein 20 mg. The bottle prints 60 softgels.
+  'sg-b487-solgar-lutein-20-mg-softgels-60': catalogShot('sg-b487-solgar-lutein-20-mg-softgels-60.jpg'),
+  // Chelated iron. The bottle prints 100 tablets. Not gentle iron.
+  'sg-b487-chelated-iron-tablets-100': catalogShot('sg-b487-chelated-iron-tablets-100.jpg'),
+  // Vitamin B6 25 mg. The bottle prints 100 tablets. Not the 50 mg or 100 mg bottles.
+  'sg-b487-vitamin-b6-25-mg-tablets-100': catalogShot('sg-b487-vitamin-b6-25-mg-tablets-100.jpg'),
+  // L-lysine 1000 mg. The bottle prints 250 tablets. Not the 100.
+  'sg-b487-l-lysine-1000-mg-tablets-250': catalogShot('sg-b487-l-lysine-1000-mg-tablets-250.jpg'),
+  // L-lysine 1000 mg. The bottle prints 100 tablets. Not the 250.
+  'sg-b487-l-lysine-1000-mg-tablets-100': catalogShot('sg-b487-l-lysine-1000-mg-tablets-100.jpg'),
+  // Biotin 300 mcg. The bottle prints 100 tablets. Not the 5000 mcg capsules.
+  'sg-b487-biotin-300-mcg-tablets-100': catalogShot('sg-b487-biotin-300-mcg-tablets-100.jpg'),
+  // Vitamin B6 100 mg tablets. The bottle prints 100 tablets. Not the vegetable capsules.
+  'sg-b487-vitamin-b6-100-mg-tablets-100': catalogShot('sg-b487-vitamin-b6-100-mg-tablets-100.jpg'),
+  // Chelated copper. The bottle prints 100 tablets.
+  'sg-b487-chelated-copper-tablets-100': catalogShot('sg-b487-chelated-copper-tablets-100.jpg'),
+  // Cinnamon alpha lipoic acid. The bottle prints 60 tablets.
+  'sg-b487-cinnamon-alpha-lipoic-acid-tablets-60': catalogShot('sg-b487-cinnamon-alpha-lipoic-acid-tablets-60.jpg'),
+  // Vitamin D3 10 mcg (400 IU). The bottle prints 100 softgels. Not the 250.
+  'sg-b487-vitamin-d3-cholecalciferol-10-mcg-400-iu-softgels-100': catalogShot('sg-b487-vitamin-d3-cholecalciferol-10-mcg-400-iu-softgels-100.jpg'),
+  // Vitamin D3 10 mcg (400 IU). The bottle prints 250 softgels. Not the 100.
+  'sg-b487-vitamin-d3-cholecalciferol-10-mcg-400-iu-softgels-250': catalogShot('sg-b487-vitamin-d3-cholecalciferol-10-mcg-400-iu-softgels-250.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
