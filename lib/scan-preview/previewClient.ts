@@ -4004,6 +4004,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'goodday-b282-kids-calm-8': brandMark('goodday-mark.png'),
   'goodday-b282-kids-calm-80': brandMark('goodday-mark.png'),
   'goodday-b282-kids-sleep-80': brandMark('goodday-mark.png'),
+  // Sleep Immune 2 mg had no clean upright bottle. The page hero is a hand-held ad.
+  'quantum-b284-sleep-immune-2-30': brandMark('quantum-mark.png'),
+  // Stress Guardian 45 has no count-specific bottle. The shared photo prints 90.
+  'bioptimizers-b290-stress-guardian-45': brandMark('bioptimizers-mark.png'),
+  // Kids Night raspberry pastilles had no upright tin on the brand site.
+  'bach-b291-kids-night-pastilles-raspberry-50': brandMark('bach-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23909,6 +23915,41 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herbs-b283-deep-sleep-softgels-120ct': catalogShot('herbs-b283-deep-sleep-softgels-120ct.jpg'),
   // Herbal PM, 1 oz.
   'herbs-b283-herbalpm-1oz': catalogShot('herbs-b283-herbalpm-1oz.jpg'),
+  // Daytime run 2026-12-08 batch 49. Sleep.
+  // Kava Calm softgels, 60.
+  'herbs-b283-kava_calm-60ct': catalogShot('herbs-b283-kava_calm-60ct.jpg'),
+  // Kava Calm liquid, 1 oz.
+  'herbs-b283-kavacalm-1oz': catalogShot('herbs-b283-kavacalm-1oz.jpg'),
+  // Stress ReLeaf liquid, 1 oz. Not the softgels.
+  'herbs-b283-stress-releaf-1oz': catalogShot('herbs-b283-stress-releaf-1oz.jpg'),
+  // Stress ReLeaf softgels, 60.
+  'herbs-b283-stress-releaf-softgels-60ct': catalogShot('herbs-b283-stress-releaf-softgels-60ct.jpg'),
+  // Lemme Relax. The jar prints 30 chews.
+  'lemme-b284-relax-chew-30': catalogShot('lemme-b284-relax-chew-30.jpg'),
+  // Lemme Sleep. The bottle prints 60 gummies.
+  'lemme-b284-sleep-60': catalogShot('lemme-b284-sleep-60.jpg'),
+  // Quantum Sleep. The bottle prints 2 mg. Not the 5 mg.
+  'quantum-b284-sleep-2-30': catalogShot('quantum-b284-sleep-2-30.jpg'),
+  // Quantum Sleep extra strength. The bottle prints 5 mg.
+  'quantum-b284-sleep-5-30': catalogShot('quantum-b284-sleep-5-30.jpg'),
+  // SereniZen gummies.
+  'ridgecrest-b289-serenizen-gummies-60': catalogShot('ridgecrest-b289-serenizen-gummies-60.jpg'),
+  // Sleep Breakthrough capsules.
+  'bioptimizers-b289-sleep-breakthrough-60': catalogShot('bioptimizers-b289-sleep-breakthrough-60.jpg'),
+  // Daily Peace gummies, 30.
+  'herbs-b290-daily-peace-gummies-30': catalogShot('herbs-b290-daily-peace-gummies-30.jpg'),
+  // Deep Sleep gummies, 30. Not the liquid or the softgels.
+  'herbs-b290-deep-sleep-gummies-30': catalogShot('herbs-b290-deep-sleep-gummies-30.jpg'),
+  // Kids sleep with valerian. The jar prints 50 pieces.
+  'goodday-b291-kids-sleep-valerian-50': catalogShot('goodday-b291-kids-sleep-valerian-50.jpg'),
+  // Sleep Breakthrough drink, Blue Berry Dreams. Deep Sleep formula. Not tropical.
+  'bioptimizers-b292-sleep-drink-deep-25': catalogShot('bioptimizers-b292-sleep-drink-deep-25.jpg'),
+  // Sleep Breakthrough drink, Tropical Dreams. Extended Sleep formula.
+  'bioptimizers-b292-sleep-drink-extended-25': catalogShot('bioptimizers-b292-sleep-drink-extended-25.jpg'),
+  // Rescue Remedy non-alcohol dropper. The box prints 20 mL.
+  'bach-b295-rescue-dropper-nonalcohol-20': catalogShot('bach-b295-rescue-dropper-nonalcohol-20.jpg'),
+  // Rescue Sleep kids dropper. The box prints 10 mL.
+  'bach-b295-rescue-sleep-kids-dropper-10': catalogShot('bach-b295-rescue-sleep-kids-dropper-10.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
