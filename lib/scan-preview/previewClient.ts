@@ -3831,6 +3831,15 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Vitamins daytime run 2026-12-08 batch 22.
   // Men's Living Green sells 90 and 120 counts. The row names neither.
   'irwin-b464-mens-living-green-liquid-gel-multi': brandMark('irwin-naturals-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 23. Each of these pages sells more than one count.
+  'irwin-b466-whole-body-turmeric-curcumin-c3-complex': brandMark('irwin-naturals-mark.png'),
+  'irwin-b466-testosterone-up': brandMark('irwin-naturals-mark.png'),
+  'irwin-b466-steel-libido-red': brandMark('irwin-naturals-mark.png'),
+  'irwin-b466-maximum-strength-3-in-1-carb-blocker': brandMark('irwin-naturals-mark.png'),
+  'irwin-b466-longer-stronger-hair-and-nails': brandMark('irwin-naturals-mark.png'),
+  'irwin-b466-power-to-sleep-pm': brandMark('irwin-naturals-mark.png'),
+  'irwin-b466-ginkgo-smart': brandMark('irwin-naturals-mark.png'),
+  'irwin-b466-steel-libido': brandMark('irwin-naturals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22114,6 +22123,31 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'irwin-b464-prosta-strong-red': catalogShot('irwin-b464-prosta-strong-red.jpg'),
   // Vita-C Plus Urgent Rescue.
   'irwin-b464-vita-c-plus-urgent-rescue': catalogShot('irwin-b464-vita-c-plus-urgent-rescue.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 23. Single-count fronts only.
+  // Testosterone-Extra Fat Burner.
+  'irwin-b464-testosterone-extra-fat-burner': catalogShot('irwin-b464-testosterone-extra-fat-burner.jpg'),
+  // Brain Awake RED. Not the non-RED sibling.
+  'irwin-b464-brain-awake-red': catalogShot('irwin-b464-brain-awake-red.jpg'),
+  // Apple Cider Vinegar + Metabolism gummies.
+  'irwin-b465-apple-cider-vinegar-metabolism-gummies': catalogShot('irwin-b465-apple-cider-vinegar-metabolism-gummies.jpg'),
+  // Ashwagandha Healthy Brain Mood & Stress. The bottle prints 60 soft-gels.
+  'irwin-b465-ashwagandha-healthy-brain-mood-stress': catalogShot('irwin-b465-ashwagandha-healthy-brain-mood-stress.jpg'),
+  // Female Balance KSM-66 Ashwagandha + Evening Primrose.
+  'irwin-b465-female-balance-ksm-66-ashwagandha': catalogShot('irwin-b465-female-balance-ksm-66-ashwagandha.jpg'),
+  // Immuno-Shield with Elderberry.
+  'irwin-b465-immuno-shield-elderberry': catalogShot('irwin-b465-immuno-shield-elderberry.jpg'),
+  // Vision Sharp eye health.
+  'irwin-b465-vision-sharp-eye-health': catalogShot('irwin-b465-vision-sharp-eye-health.jpg'),
+  // Pure Defense Mushroom-8.
+  'irwin-b465-pure-defense-mushroom-8': catalogShot('irwin-b465-pure-defense-mushroom-8.jpg'),
+  // Performance Activator Testosterone UP for Men 20+.
+  'irwin-b466-performance-activator-testosterone-up-for-men-20': catalogShot('irwin-b466-performance-activator-testosterone-up-for-men-20.jpg'),
+  // L-Arginine RED.
+  'irwin-b466-l-arginine-red': catalogShot('irwin-b466-l-arginine-red.jpg'),
+  // Power to Sleep PM gummies. Not the soft-gel sizes.
+  'irwin-b466-power-to-sleep-pm-gummies': catalogShot('irwin-b466-power-to-sleep-pm-gummies.jpg'),
+  // Testosterone UP Peak Performance gummies. The bottle prints 30 gummies.
+  'irwin-b466-gummies-testosterone-up-peak-performance-30ct': catalogShot('irwin-b466-gummies-testosterone-up-peak-performance-30ct.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
