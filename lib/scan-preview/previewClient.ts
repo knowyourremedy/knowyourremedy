@@ -23321,6 +23321,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'tinactin-b251-liquid-spray-150g': catalogShot('tinactin-b251-liquid-spray-150g.jpg'),
   // Jock itch powder spray. The can prints jock itch, talc free, 4.6 oz.
   'tinactin-b257-powder-spray-jock': catalogShot('tinactin-b257-powder-spray-jock.jpg'),
+  // Daytime run 2026-12-08 batch 34. First Aid finishes, then Pain & Fever, then Eye & Ear.
+  // Athlete's foot powder spray. The can prints 4.6 oz and talc free. Not the jock-itch can.
+  'tinactin-b257-powder-spray-af': catalogShot('tinactin-b257-powder-spray-af.jpg'),
+  // Bug Itch ReLeaf. The bottle is the 1 oz spray.
+  'herbs-b283-bug-itch-releaf-1oz': catalogShot('herbs-b283-bug-itch-releaf-1oz.jpg'),
+  // Ivy Itch ReLeaf. The bottle is the 1 oz spray. Not Bug Itch.
+  'herbs-b283-ivy-itch-releaf-1oz': catalogShot('herbs-b283-ivy-itch-releaf-1oz.jpg'),
+  // Urinary pain maximum strength. The box is the 24-tablet count.
+  'azo-b248-urinary-pain-max-24': catalogShot('azo-b248-urinary-pain-max-24.jpg'),
+  // Urinary tract defense. The box is the 24-tablet count. Not the pain-relief boxes.
+  'azo-b251-tract-defense-24': catalogShot('azo-b251-tract-defense-24.jpg'),
+  // Urinary pain relief. The box is the 30-tablet count. Not maximum strength.
+  'azo-b257-urinary-pain-30': catalogShot('azo-b257-urinary-pain-30.jpg'),
+  // Inflamma-X.
+  'lifeseasons-b301-inflamma-x-inflammation-support': catalogShot('lifeseasons-b301-inflamma-x-inflammation-support.jpg'),
+  // Mobili-T.
+  'lifeseasons-b301-mobili-t-joint-support': catalogShot('lifeseasons-b301-mobili-t-joint-support.jpg'),
+  // Relieve-R. Not the PM bottle.
+  'lifeseasons-b301-relieve-r-multi-action-relief': catalogShot('lifeseasons-b301-relieve-r-multi-action-relief.jpg'),
+  // Relieve-R PM.
+  'lifeseasons-b301-relieve-r-pm-nighttime-relief': catalogShot('lifeseasons-b301-relieve-r-pm-nighttime-relief.jpg'),
+  // Nerve Relieve-R. The bottle prints 90 veg capsules.
+  'lifeseasons-b303-nerve-relieve-r-90': catalogShot('lifeseasons-b303-nerve-relieve-r-90.jpg'),
+  // Olbas analgesic salve. The box is the 1 oz tube.
+  'olbas-b335-salve-1': catalogShot('olbas-b335-salve-1.jpg'),
+  // BoswelliaZyme Complex. The bottle prints 60 capsules.
+  'energetix-b394-boswelliazyme-complex-60-capsules': catalogShot('energetix-b394-boswelliazyme-complex-60-capsules.jpg'),
+  // Inflamma-Tone.
+  'energetix-b394-inflamma-tone': catalogShot('energetix-b394-inflamma-tone.jpg'),
+  // Eye Health. The bottle and box print 60 capsules.
+  'physicianschoice-b225-eye-health-60': catalogShot('physicianschoice-b225-eye-health-60.jpg'),
+  // See Lutein+. The bottle prints 30 softgels.
+  'quantum-b281-see-lutein-30': catalogShot('quantum-b281-see-lutein-30.jpg'),
+  // EssentialEyes. The bottle prints 120 capsules.
+  'ridgecrest-b282-essentialeyes-120': catalogShot('ridgecrest-b282-essentialeyes-120.jpg'),
+  // HylaVision. The bottle is the 120-capsule count.
+  'hyalogic-b282-hylavision-120': catalogShot('hyalogic-b282-hylavision-120.jpg'),
+  // Mullein garlic ear drops. The bottle is the 1 oz dropper.
+  'herbs-b283-mullein-garlic-ear-drops-1oz': catalogShot('herbs-b283-mullein-garlic-ear-drops-1oz.jpg'),
+  // Digital Blue. The bottle and box print 60 softgels. Not See Lutein.
+  'quantum-b287-digital-blue-60': catalogShot('quantum-b287-digital-blue-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
