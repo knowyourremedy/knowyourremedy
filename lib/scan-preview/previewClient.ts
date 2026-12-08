@@ -23552,6 +23552,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'energetix-b394-galt-immune-90-capsules': catalogShot('energetix-b394-galt-immune-90-capsules.jpg'),
   // Viru-Chord.
   'energetix-b394-viru-chord': catalogShot('energetix-b394-viru-chord.jpg'),
+  // Daytime run 2026-12-08 batch 40. Digestive.
+  // Probiotic multi-enzyme. The bottle prints 200 tablets.
+  'springvalley-b275-probiotic-enzyme-200': catalogShot('springvalley-b275-probiotic-enzyme-200.jpg'),
+  // Probiotic with inulin gummies. The bottle prints 60.
+  'springvalley-b275-probiotic-inulin-gummy-60': catalogShot('springvalley-b275-probiotic-inulin-gummy-60.jpg'),
+  // Reflux Guard. The bottle prints 60 gummies.
+  'springvalley-b275-reflux-gummy-60': catalogShot('springvalley-b275-reflux-gummy-60.jpg'),
+  // Synbiotic gummies. The bottle prints 60.
+  'springvalley-b276-synbiotic-gummy-60': catalogShot('springvalley-b276-synbiotic-gummy-60.jpg'),
+  // Period support probiotic. The box prints 30 capsules.
+  'springvalley-b277-period-probiotic-30': catalogShot('springvalley-b277-period-probiotic-30.jpg'),
+  // Women's probiotic capsules. The box prints 30. Not the 60 and not the gummies.
+  'springvalley-b277-womens-probiotic-30': catalogShot('springvalley-b277-womens-probiotic-30.jpg'),
+  // Women's probiotic capsules. The box prints 60.
+  'springvalley-b277-womens-probiotic-60': catalogShot('springvalley-b277-womens-probiotic-60.jpg'),
+  // Women's probiotic gummies. The bottle prints 60 gummies.
+  'springvalley-b277-probiotic-cranberry-gummy-60': catalogShot('springvalley-b277-probiotic-cranberry-gummy-60.jpg'),
+  // Lemme Metabolism. Akkermansia capsules.
+  'lemme-b280-metabolism-30': catalogShot('lemme-b280-metabolism-30.jpg'),
+  // Cognibiotics.
+  'bioptimizers-b281-cognibiotics-60': catalogShot('bioptimizers-b281-cognibiotics-60.jpg'),
+  // Herbal Power Flush.
+  'bioptimizers-b281-herbal-flush-90': catalogShot('bioptimizers-b281-herbal-flush-90.jpg'),
+  // Para Guardian.
+  'bioptimizers-b281-para-guardian-90': catalogShot('bioptimizers-b281-para-guardian-90.jpg'),
+  // Gluten Guardian.
+  'bioptimizers-b281-gluten-guardian-90': catalogShot('bioptimizers-b281-gluten-guardian-90.jpg'),
+  // HCL Breakthrough.
+  'bioptimizers-b281-hcl-90': catalogShot('bioptimizers-b281-hcl-90.jpg'),
+  // LiverClean. The bottle prints 60 capsules.
+  'ridgecrest-b281-liverclean-60': catalogShot('ridgecrest-b281-liverclean-60.jpg'),
+  // Lemme Debloat capsules. Not the gummies.
+  'lemme-b282-debloat-60': catalogShot('lemme-b282-debloat-60.jpg'),
+  // CranBladder ReLeaf liquid, 1 oz.
+  'herbs-b283-cranbladder-releaf-1oz': catalogShot('herbs-b283-cranbladder-releaf-1oz.jpg'),
+  // CranBladder ReLeaf softgels, 60.
+  'herbs-b283-cranbladder-releaf-softgels-60ct': catalogShot('herbs-b283-cranbladder-releaf-softgels-60ct.jpg'),
+  // Daily Herbal Bitters, 1 oz.
+  'herbs-b283-dailyherbalbitters-1oz': catalogShot('herbs-b283-dailyherbalbitters-1oz.jpg'),
+  // Kidney Tonic liquid. The label prints 1 oz. Not the 2 oz.
+  'herbs-b283-kidney-tonic-1oz': catalogShot('herbs-b283-kidney-tonic-1oz.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
