@@ -22693,6 +22693,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'nm-b481-nature-made-fish-oil-1-000-mg-softgels-burp-less-150': catalogShot('nm-b481-nature-made-fish-oil-1-000-mg-softgels-burp-less-150.jpg'),
   // Biotin extra strength 2500 mcg. The bottle prints 150 softgels.
   'nm-b481-nature-made-extra-strength-biotin-2-500-mcg-softgels-150': catalogShot('nm-b481-nature-made-extra-strength-biotin-2-500-mcg-softgels-150.jpg'),
+  // Vitamins night run 2026-12-08 5:30 AM PT batch 1.
+  // Each file is that count or strength's own front. Siblings do not share a photo.
+  // SAM-e Complete 200 mg. The carton prints 60 enteric coated tablets. Not the 400 mg.
+  'nm-b481-sam-e-complete-200-mg-60': catalogShot('nm-b481-sam-e-complete-200-mg-60.jpg'),
+  // Melatonin 3 mg tablets. The bottle prints 120 tablets. Not the 240.
+  'nm-b481-nature-made-melatonin-3-mg-tablets-120': catalogShot('nm-b481-nature-made-melatonin-3-mg-tablets-120.jpg'),
+  // Melatonin 3 mg tablets. The bottle prints 240 tablets. Not the 120.
+  'nm-b481-nature-made-melatonin-3-mg-tablets-240': catalogShot('nm-b481-nature-made-melatonin-3-mg-tablets-240.jpg'),
+  // Melatonin extra strength 5 mg. The bottle prints 90 tablets. Not the 3 mg.
+  'nm-b481-nature-made-melatonin-5-mg-tablets-90': catalogShot('nm-b481-nature-made-melatonin-5-mg-tablets-90.jpg'),
+  // Women's multi. The bottle prints 90 tablets.
+  'nm-b481-nature-made-womens-multi-tablets-90': catalogShot('nm-b481-nature-made-womens-multi-tablets-90.jpg'),
+  // Adult multivitamin gummies. The bottle prints 150 gummies.
+  'nm-b481-nature-made-multi-gummies-150': catalogShot('nm-b481-nature-made-multi-gummies-150.jpg'),
+  // Vitamin B1 100 mg. The bottle prints 100 tablets.
+  'nm-b481-vitamin-b1-100-mg-tablets-100': catalogShot('nm-b481-vitamin-b1-100-mg-tablets-100.jpg'),
+  // Vitamin B6 100 mg. The bottle prints 100 tablets.
+  'nm-b481-vitamin-b6-100-mg-tablets-100': catalogShot('nm-b481-vitamin-b6-100-mg-tablets-100.jpg'),
+  // Energy B12 1000 mcg gummies. The bottle prints 150 gummies. Not the 80.
+  'nm-b481-energy-b12-gummies-150': catalogShot('nm-b481-energy-b12-gummies-150.jpg'),
+  // Vitamin B12 maximum strength 5000 mcg. The bottle prints 60 softgels.
+  'nm-b481-maximum-strength-vitamin-b12-softgels-60': catalogShot('nm-b481-maximum-strength-vitamin-b12-softgels-60.jpg'),
+  // Vitamin B12 500 mcg tablets. The bottle prints 200 tablets. Not the 100.
+  'nm-b481-vitamin-b12-500-mcg-tablets-200': catalogShot('nm-b481-vitamin-b12-500-mcg-tablets-200.jpg'),
+  // Vitamin B12 time release 1000 mcg. The bottle prints 75 tablets. Not the 160.
+  'nm-b481-vitamin-b12-time-release-1-000-mcg-tablets-75': catalogShot('nm-b481-vitamin-b12-time-release-1-000-mcg-tablets-75.jpg'),
+  // Super B-Complex with C. The bottle prints 360 tablets. Not the 140.
+  'nm-b481-super-b-complex-tablets-360': catalogShot('nm-b481-super-b-complex-tablets-360.jpg'),
+  // Vitamin K2 100 mcg. The bottle prints 30 softgels.
+  'nm-b481-vitamin-k2-100-mcg-softgels-30': catalogShot('nm-b481-vitamin-k2-100-mcg-softgels-30.jpg'),
+  // Vitamin D3 2000 IU gummies. The bottle prints 90 gummies. Not the 150.
+  'nm-b482-nature-made-vitamin-d3-gummies-90': catalogShot('nm-b482-nature-made-vitamin-d3-gummies-90.jpg'),
+  // Vitamin D3 10,000 IU. The bottle prints 100 softgels. Not the 300.
+  'nt-b483-high-potency-vitamin-d3-10000-iu-250-mcg-na11396-100': catalogShot('nt-b483-high-potency-vitamin-d3-10000-iu-250-mcg-na11396-100.jpg'),
+  // Pumpkin seed oil 3000 mg. The bottle prints 75 softgels.
+  'nt-b483-pumpkin-seed-oil-3000-mg-nt3646-75': catalogShot('nt-b483-pumpkin-seed-oil-3000-mg-nt3646-75.jpg'),
+  // Melatonin 10 mg plus L-theanine. The bottle prints 72 tablets. Not the 180.
+  'nt-b483-melatonin-10-mg-plus-l-theanine-nt18284-72': catalogShot('nt-b483-melatonin-10-mg-plus-l-theanine-nt18284-72.jpg'),
+  // Vitamin C 1000 mg plus rose hips. The bottle prints 100 caplets. Not the 300.
+  'nt-b483-vitamin-c-1000-mg-plus-rosehips-nt11246-100': catalogShot('nt-b483-vitamin-c-1000-mg-plus-rosehips-nt11246-100.jpg'),
+  // Vitamin C 1000 mg plus rose hips timed release. The bottle prints 60 coated caplets.
+  'nt-b483-vitamin-c-1000-mg-plus-rose-hips-timed-release-nt1370-60': catalogShot('nt-b483-vitamin-c-1000-mg-plus-rose-hips-timed-release-nt1370-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
