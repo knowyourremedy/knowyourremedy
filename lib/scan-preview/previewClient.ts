@@ -3884,6 +3884,19 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sg-b487-ubiquinol-100-mg-reduced-coq-10-softgels-7': brandMark('solgar-mark.png'),
   // Calcium magnesium citrate, 50. The 100 and 250 have their own fronts. This count's file is not on the brand CDN.
   'sg-b487-calcium-magnesium-citrate-tablets-50': brandMark('solgar-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 26. These counts' front files are not on the brand CDN.
+  // L-cysteine 500 mg, 60. The live page lists the 90-count. Not that bottle.
+  'sg-b487-l-cysteine-500-mg-vegetable-capsules-60': brandMark('solgar-mark.png'),
+  // Potassium amino acid complex, 250. The 100 has its own front.
+  'sg-b487-potassium-amino-acid-complex-tablets-250': brandMark('solgar-mark.png'),
+  // Taurine 500 mg, 50. The 100 and 250 have their own fronts.
+  'sg-b487-taurine-500-mg-vegetable-capsules-50': brandMark('solgar-mark.png'),
+  // L-tyrosine 500 mg, 250. The 100 has its own front.
+  'sg-b487-l-tyrosine-500-mg-vegetable-capsules-250': brandMark('solgar-mark.png'),
+  // Grape seed extract 100 mg, 30. The 60 has its own front.
+  'sg-b487-grape-seed-extract-100-mg-vegetable-capsules-30': brandMark('solgar-mark.png'),
+  // L-glutamine 500 mg, 50. The 100 has its own front.
+  'sg-b487-solgar-l-glutamine-500-mg-vegetable-capsules-50': brandMark('solgar-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22976,7 +22989,6 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sg-b487-vitamin-b12-500-mcg-vegetable-capsules-250': catalogShot('sg-b487-vitamin-b12-500-mcg-vegetable-capsules-250.jpg'),
   // Vitamin B12 100 mcg. The bottle prints 100 tablets. UPC 033984031807. Not the 500 mcg capsules.
   'sg-b487-vitamin-b12-100-mcg-tablets-100': catalogShot('sg-b487-vitamin-b12-100-mcg-tablets-100.jpg'),
-};
   // Lutein 20 mg. The bottle prints 60 softgels.
   'sg-b487-solgar-lutein-20-mg-softgels-60': catalogShot('sg-b487-solgar-lutein-20-mg-softgels-60.jpg'),
   // Chelated iron. The bottle prints 100 tablets. Not gentle iron.
@@ -22999,6 +23011,35 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sg-b487-vitamin-d3-cholecalciferol-10-mcg-400-iu-softgels-100': catalogShot('sg-b487-vitamin-d3-cholecalciferol-10-mcg-400-iu-softgels-100.jpg'),
   // Vitamin D3 10 mcg (400 IU). The bottle prints 250 softgels. Not the 100.
   'sg-b487-vitamin-d3-cholecalciferol-10-mcg-400-iu-softgels-250': catalogShot('sg-b487-vitamin-d3-cholecalciferol-10-mcg-400-iu-softgels-250.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 26. Each count is its own Solgar front, matched by UPC.
+  // Inositol 500 mg. The bottle prints 100 vegetable capsules. UPC 033984014503.
+  'sg-b487-inositol-500-mg-vegetable-capsules-100': catalogShot('sg-b487-inositol-500-mg-vegetable-capsules-100.jpg'),
+  // L-cysteine 500 mg. The bottle prints 90 vegetable capsules. UPC 033984009622. Not the 60.
+  'sg-b487-l-cysteine-500-mg-vegetable-capsules-90': catalogShot('sg-b487-l-cysteine-500-mg-vegetable-capsules-90.jpg'),
+  // Pantothenic acid 550 mg. The bottle prints 100 vegetable capsules. UPC 033984021716.
+  'sg-b487-pantothenic-acid-550-mg-vegetable-capsules-100': catalogShot('sg-b487-pantothenic-acid-550-mg-vegetable-capsules-100.jpg'),
+  // Vitamin B6 250 mg. The bottle prints 100 vegetable capsules. UPC 033984031258.
+  'sg-b487-vitamin-b6-250-mg-vegetable-capsules-100': catalogShot('sg-b487-vitamin-b6-250-mg-vegetable-capsules-100.jpg'),
+  // Chlorella. The bottle prints 100 vegetable capsules. UPC 033984038189.
+  'sg-b487-chlorella-vegetable-capsules-100': catalogShot('sg-b487-chlorella-vegetable-capsules-100.jpg'),
+  // Potassium amino acid complex. The bottle prints 100 tablets. UPC 033984007604. Not the 250.
+  'sg-b487-potassium-amino-acid-complex-tablets-100': catalogShot('sg-b487-potassium-amino-acid-complex-tablets-100.jpg'),
+  // Taurine 500 mg. The bottle prints 250 vegetable capsules. UPC 033984027022. Not the 50 or the 100.
+  'sg-b487-taurine-500-mg-vegetable-capsules-250': catalogShot('sg-b487-taurine-500-mg-vegetable-capsules-250.jpg'),
+  // Taurine 500 mg. The bottle prints 100 vegetable capsules. UPC 033984027015. Not the 50 or the 250.
+  'sg-b487-taurine-500-mg-vegetable-capsules-100': catalogShot('sg-b487-taurine-500-mg-vegetable-capsules-100.jpg'),
+  // L-tyrosine 500 mg. The bottle prints 100 vegetable capsules. UPC 033984027619. Not the 250.
+  'sg-b487-l-tyrosine-500-mg-vegetable-capsules-100': catalogShot('sg-b487-l-tyrosine-500-mg-vegetable-capsules-100.jpg'),
+  // Vitamin B12 500 mcg tablets. The bottle prints 100 tablets. UPC 033984032200. Not the vegetable capsules.
+  'sg-b487-vitamin-b12-500-mcg-tablets-100': catalogShot('sg-b487-vitamin-b12-500-mcg-tablets-100.jpg'),
+  // Grape seed extract 100 mg. The bottle prints 60 vegetable capsules. UPC 033984013568. Not the 30.
+  'sg-b487-grape-seed-extract-100-mg-vegetable-capsules-60': catalogShot('sg-b487-grape-seed-extract-100-mg-vegetable-capsules-60.jpg'),
+  // Rutin 500 mg. The bottle prints 100 tablets. UPC 033984024618.
+  'sg-b487-rutin-500-mg-tablets-100': catalogShot('sg-b487-rutin-500-mg-tablets-100.jpg'),
+  // L-glutamine 500 mg. The bottle prints 100 vegetable capsules. UPC 033984013216. Not the 50.
+  'sg-b487-solgar-l-glutamine-500-mg-vegetable-capsules-100': catalogShot('sg-b487-solgar-l-glutamine-500-mg-vegetable-capsules-100.jpg'),
+  // Resveratrol 500 mg. The bottle prints 30 vegetable capsules. UPC 033984310452.
+  'sg-b487-resveratrol-500-mg-vegetable-capsules-30': catalogShot('sg-b487-resveratrol-500-mg-vegetable-capsules-30.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
