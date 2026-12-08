@@ -3847,6 +3847,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Vitamins night run 2026-12-08 12:30 AM PT batch 1.
   // Stored-Fat Belly Burner sells 60 and 100. The row names neither.
   'irwin-b466-stored-fat-belly-burner': brandMark('irwin-naturals-mark.png'),
+  // Vitamins night run 2026-12-08 3:00 AM PT batch 1.
+  // Brand-site front is a New Look comparison of the old bottle and the new one.
+  // No single upright pack. Official mark. Per-id only. Not a letter.
+  'c21-b472-27384': brandMark('21st-century-mark.png'),
+  'c21-b474-27310': brandMark('21st-century-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22440,6 +22445,44 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'c21-b474-21495': catalogShot('c21-b474-21495.jpg'),
   // Fish oil 1000 mg. The bottle prints 120 softgels. Not the 60.
   'c21-b474-22872': catalogShot('c21-b474-22872.jpg'),
+  // Vitamins night run 2026-12-08 3:00 AM PT batch 1.
+  // Each file is that count, strength, or flavor's own front. Siblings do not share a photo.
+  // Fish oil 1000 mg. The bottle prints 300 softgels. Not the 60 or 120.
+  'c21-b474-22921': catalogShot('c21-b474-22921.jpg'),
+  // Glucosamine chondroitin plus hyaluronic acid and MSM. The bottle prints 120 tablets.
+  'c21-b474-27387': catalogShot('c21-b474-27387.jpg'),
+  // Glucosamine daily complex plus vitamin D3. The bottle prints 60 tablets.
+  'c21-b474-27708': catalogShot('c21-b474-27708.jpg'),
+  // Iron 27 mg. The bottle prints 110 tablets. Not the 65 mg.
+  'c21-b474-22690': catalogShot('c21-b474-22690.jpg'),
+  // Iron 65 mg. The bottle prints 120 tablets. Not the 27 mg.
+  'c21-b474-22670': catalogShot('c21-b474-22670.jpg'),
+  // Niacin 100 mg. The bottle prints 110 tablets. Not the 250 or 500.
+  'c21-b474-21364': catalogShot('c21-b474-21364.jpg'),
+  // Niacin 250 mg prolonged release. The bottle prints 110 tablets.
+  'c21-b474-22849': catalogShot('c21-b474-22849.jpg'),
+  // Niacin 500 mg prolonged release. The bottle prints 100 tablets.
+  'c21-b474-27474': catalogShot('c21-b474-27474.jpg'),
+  // One Daily Essential. The bottle prints 100 tablets. Not Women's 50+.
+  'c21-b474-27303': catalogShot('c21-b474-27303.jpg'),
+  // One Daily Women's 50+. The bottle prints 100 tablets. Not Essential.
+  'c21-b474-27309': catalogShot('c21-b474-27309.jpg'),
+  // Vitamin C 500 mg chewable, orange. The bottle prints 110 chewable tablets.
+  'c21-b474-21024': catalogShot('c21-b474-21024.jpg'),
+  // Vitamin E 450 mg (1000 IU). The bottle prints 55 softgels.
+  'c21-b474-22324': catalogShot('c21-b474-22324.jpg'),
+  // Zinc plus vitamins C and B-6 chewable. The bottle prints 90 chewable tablets.
+  'c21-b474-22672': catalogShot('c21-b474-22672.jpg'),
+  // Zoo Friends multi chewables with extra C. The bottle prints 60 chewable tablets.
+  'c21-b474-27313': catalogShot('c21-b474-27313.jpg'),
+  // Cranberry plus probiotic. The bottle and carton print 60 tablets.
+  'c21-b475-27848': catalogShot('c21-b475-27848.jpg'),
+  // Flaxseed oil 1000 mg. The bottle prints 60 softgels. Not the 120.
+  'c21-b475-22407': catalogShot('c21-b475-22407.jpg'),
+  // Flaxseed oil 1000 mg. The bottle prints 120 softgels. Not the 60.
+  'c21-b475-22871': catalogShot('c21-b475-22871.jpg'),
+  // Herbal slimming tea, all natural. Upright 24-bag box. Not peach-apricot.
+  'c21-b475-22399': catalogShot('c21-b475-22399.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
