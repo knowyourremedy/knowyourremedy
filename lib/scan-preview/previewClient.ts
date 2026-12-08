@@ -23712,6 +23712,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herbs-b283-respiratonic-softgels-60ct': catalogShot('herbs-b283-respiratonic-softgels-60ct.jpg'),
   // Rocky Mountain Throat Syrup. The bottle prints 4 oz. Not the 8 oz.
   'herbs-b283-rocky-mountain-throat-syrup-4oz': catalogShot('herbs-b283-rocky-mountain-throat-syrup-4oz.jpg'),
+  // Daytime run 2026-12-08 batch 44. Cold & Flu.
+  // Rocky Mountain Throat Syrup. The bottle prints 8 oz.
+  'herbs-b283-rocky-mountain-throat-syrup-8oz': catalogShot('herbs-b283-rocky-mountain-throat-syrup-8oz.jpg'),
+  // Singers Saving Grace extra strength spray.
+  'herbs-b283-singers-saving-grace-extra-strength-1oz': catalogShot('herbs-b283-singers-saving-grace-extra-strength-1oz.jpg'),
+  // Singers Saving Grace honey lemon spray.
+  'herbs-b283-singers-saving-grace-honey-lemon-1oz': catalogShot('herbs-b283-singers-saving-grace-honey-lemon-1oz.jpg'),
+  // Singers Saving Grace lemon and honey, non-alcohol.
+  'herbs-b283-singers-saving-grace-lemon-honey-non-alcohol-1oz': catalogShot('herbs-b283-singers-saving-grace-lemon-honey-non-alcohol-1oz.jpg'),
+  // Singers Saving Grace professional strength, non-alcohol.
+  'herbs-b283-singers-saving-grace-professional-strength-non-alcohol-1oz': catalogShot('herbs-b283-singers-saving-grace-professional-strength-non-alcohol-1oz.jpg'),
+  // Smoke Free softgels, 60.
+  'herbs-b283-smoke-free-softgels-60ct': catalogShot('herbs-b283-smoke-free-softgels-60ct.jpg'),
+  // Smoke Free spray, 1 oz. Not the softgels.
+  'herbs-b283-smoke-free-spray-1oz': catalogShot('herbs-b283-smoke-free-spray-1oz.jpg'),
+  // TheraZinc elderberry roll. The wrap prints 14 lozenges. Not the 60-count bottle.
+  'quantum-b284-therazinc-elder-14': catalogShot('quantum-b284-therazinc-elder-14.jpg'),
+  // TheraZinc lemon lozenges. The box prints lemon. Not cherry.
+  'quantum-b284-therazinc-lemon-24': catalogShot('quantum-b284-therazinc-lemon-24.jpg'),
+  // TheraZinc cherry lozenges. The box prints cherry.
+  'quantum-b284-therazinc-cherry-24': catalogShot('quantum-b284-therazinc-cherry-24.jpg'),
+  // TheraZinc echinacea roll. The wrap prints 14 lozenges. Not the 60.
+  'quantum-b285-therazinc-echinacea-14': catalogShot('quantum-b285-therazinc-echinacea-14.jpg'),
+  // TheraZinc echinacea. The bottle prints 60 lozenges.
+  'quantum-b285-therazinc-echinacea-60': catalogShot('quantum-b285-therazinc-echinacea-60.jpg'),
+  // TheraZinc blood orange bag. The bag prints 18.
+  'quantum-b287-therazinc-orange-18': catalogShot('quantum-b287-therazinc-orange-18.jpg'),
+  // TheraZinc throat spray. The bottle prints 2 fl oz. Not the 4 oz.
+  'quantum-b291-therazinc-spray-2': catalogShot('quantum-b291-therazinc-spray-2.jpg'),
+  // TheraZinc throat spray. The bottle prints 4 fl oz.
+  'quantum-b291-therazinc-spray-4': catalogShot('quantum-b291-therazinc-spray-4.jpg'),
+  // TheraZinc organic elderberry bag. Not the 25-count box.
+  'quantum-b291-therazinc-organic-elder-18': catalogShot('quantum-b291-therazinc-organic-elder-18.jpg'),
+  // TheraZinc organic elderberry box. The box is the 25 count.
+  'quantum-b291-therazinc-organic-elder-25': catalogShot('quantum-b291-therazinc-organic-elder-25.jpg'),
+  // TheraZinc elderberry bottle. The label prints 60 lozenges.
+  'quantum-b292-therazinc-elder-60': catalogShot('quantum-b292-therazinc-elder-60.jpg'),
+  // Organic cough drops, Meyer lemon. Not the cherry bag.
+  'quantum-b294-cough-lemon-18': catalogShot('quantum-b294-cough-lemon-18.jpg'),
+  // Organic cough drops, Bing cherry.
+  'quantum-b294-cough-cherry-18': catalogShot('quantum-b294-cough-cherry-18.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
