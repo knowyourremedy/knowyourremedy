@@ -3996,6 +3996,14 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'goodpatch-b332-rescue-16': brandMark('goodpatch-mark.png'),
   'goodpatch-b332-rescue-28': brandMark('goodpatch-mark.png'),
   'goodpatch-b332-rescue-40': brandMark('goodpatch-mark.png'),
+  // Good Day counts without a jar that prints that piece count.
+  'goodday-b282-calm-8': brandMark('goodday-mark.png'),
+  'goodday-b282-calm-80': brandMark('goodday-mark.png'),
+  'goodday-b282-sleep-1mg-8': brandMark('goodday-mark.png'),
+  'goodday-b282-sleep-1mg-50': brandMark('goodday-mark.png'),
+  'goodday-b282-kids-calm-8': brandMark('goodday-mark.png'),
+  'goodday-b282-kids-calm-80': brandMark('goodday-mark.png'),
+  'goodday-b282-kids-sleep-80': brandMark('goodday-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23874,6 +23882,33 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'bioptimizers-b281-stress-guardian-90': catalogShot('bioptimizers-b281-stress-guardian-90.jpg'),
   // DreamOn Zen.
   'ridgecrest-b281-dreamon-60': catalogShot('ridgecrest-b281-dreamon-60.jpg'),
+  // Daytime run 2026-12-08 batch 48. Sleep.
+  // SereniZen.
+  'ridgecrest-b282-serenizen-60': catalogShot('ridgecrest-b282-serenizen-60.jpg'),
+  // Lemme Chill. The bottle prints 60 gummies.
+  'lemme-b282-chill-60': catalogShot('lemme-b282-chill-60.jpg'),
+  // Adult sleep. The jar prints 1 mg and 80 pieces.
+  'goodday-b282-sleep-1mg-80': catalogShot('goodday-b282-sleep-1mg-80.jpg'),
+  // Kids calm. The jar prints 50 pieces.
+  'goodday-b282-kids-calm-50': catalogShot('goodday-b282-kids-calm-50.jpg'),
+  // Kids sleep. The jar prints 1 mg and 50 pieces.
+  'goodday-b282-kids-sleep-50': catalogShot('goodday-b282-kids-sleep-50.jpg'),
+  // Deep Sleep liquid. The label prints 1 oz. Not the 2 oz or 4 oz.
+  'herbs-b283-deep-sleep-1oz': catalogShot('herbs-b283-deep-sleep-1oz.jpg'),
+  // Deep Sleep liquid. The label prints 2 oz.
+  'herbs-b283-deep-sleep-2oz': catalogShot('herbs-b283-deep-sleep-2oz.jpg'),
+  // Deep Sleep liquid. The label prints 4 oz.
+  'herbs-b283-deep-sleep-4oz': catalogShot('herbs-b283-deep-sleep-4oz.jpg'),
+  // Deep Sleep softgels, 10.
+  'herbs-b283-deep-sleep-softgels-10ct': catalogShot('herbs-b283-deep-sleep-softgels-10ct.jpg'),
+  // Deep Sleep softgels, 30.
+  'herbs-b283-deep-sleep-softgels-30ct': catalogShot('herbs-b283-deep-sleep-softgels-30ct.jpg'),
+  // Deep Sleep softgels, 60.
+  'herbs-b283-deep-sleep-softgels-60ct': catalogShot('herbs-b283-deep-sleep-softgels-60ct.jpg'),
+  // Deep Sleep softgels, 120.
+  'herbs-b283-deep-sleep-softgels-120ct': catalogShot('herbs-b283-deep-sleep-softgels-120ct.jpg'),
+  // Herbal PM, 1 oz.
+  'herbs-b283-herbalpm-1oz': catalogShot('herbs-b283-herbalpm-1oz.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
