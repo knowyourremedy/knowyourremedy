@@ -21781,6 +21781,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'neocell-b447-grassfed-c-120-caplets': catalogShot('neocell-b447-grassfed-c-120-caplets.jpg'),
   // Grassfed Collagen plus C. The bottle prints 250 tablets. Not the 120.
   'neocell-b447-grassfed-c-250-tablets': catalogShot('neocell-b447-grassfed-c-250-tablets.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 15.
+  // Upright fronts from neocell.com. Exact formula and count. Siblings do not share a file.
+  // Grassfed Bio-Peptides plus C. The bottle prints 400 caplets. Not the 120 or 250.
+  'neocell-b447-grassfed-c-400-caplets': catalogShot('neocell-b447-grassfed-c-400-caplets.jpg'),
+  // Grassfed plus C and biotin. The bottle prints 90 tablets. Not the 180.
+  'neocell-b447-grassfed-biotin-90-tablets': catalogShot('neocell-b447-grassfed-biotin-90-tablets.jpg'),
+  // Grassfed plus C and biotin. The bottle prints 180 caplets. Not the 90.
+  'neocell-b447-grassfed-biotin-180-caplets': catalogShot('neocell-b447-grassfed-biotin-180-caplets.jpg'),
+  // Multi Collagen Advanced Beauty Series. The bottle prints 120 tablets.
+  'neocell-b447-multi-beauty-120-caplets': catalogShot('neocell-b447-multi-beauty-120-caplets.jpg'),
+  // Multi Collagen Advanced Bio-Peptides Protein. The bottle prints 60 caplets. Not the 90 or 360.
+  'neocell-b447-multi-advanced-protein-60': catalogShot('neocell-b447-multi-advanced-protein-60.jpg'),
+  // Multi Collagen Bio-Peptides Protein. The bottle prints 90 caplets. Not the 360.
+  'neocell-b447-multi-protein-90': catalogShot('neocell-b447-multi-protein-90.jpg'),
+  // Multi Collagen Bio-Peptides Protein. The bottle prints 360 caplets. Not the 90.
+  'neocell-b447-multi-protein-360': catalogShot('neocell-b447-multi-protein-360.jpg'),
+  // Marine Bio-Peptides double strength. The bottle prints 180 caplets.
+  'neocell-b447-marine-double-180': catalogShot('neocell-b447-marine-double-180.jpg'),
+  // Hyaluronic Acid 100 mg. The bottle prints 60 capsules. Not the MSM or complex bottles.
+  'neocell-b447-ha-100-60': catalogShot('neocell-b447-ha-100-60.jpg'),
+  // Hyaluronic Acid plus MSM. The bottle prints 120 capsules. Not the 100 mg bottle.
+  'neocell-b447-ha-msm-120': catalogShot('neocell-b447-ha-msm-120.jpg'),
+  // Resveratrol Ultra Complex. The bottle prints 180 capsules.
+  'neocell-b447-resveratrol-180': catalogShot('neocell-b447-resveratrol-180.jpg'),
+  // Collagen Beauty Builder. The bottle prints 150 caplets.
+  'neocell-b447-beauty-builder-150': catalogShot('neocell-b447-beauty-builder-150.jpg'),
+  // Collagen plus Hyaluronic Acid. The bottle prints 90 capsules.
+  'neocell-b447-collagen-ha-90': catalogShot('neocell-b447-collagen-ha-90.jpg'),
+  // Joint Complex. The bottle prints 120 capsules.
+  'neocell-b447-joint-complex-120': catalogShot('neocell-b447-joint-complex-120.jpg'),
+  // Biotin plus keratin and alpha lipoic acid. The bottle prints 90 capsules. Not the collagen blend.
+  'neocell-b447-biotin-keratin-ala-90': catalogShot('neocell-b447-biotin-keratin-ala-90.jpg'),
+  // Biotin plus collagen and keratin. The bottle prints 60 capsules. Not the 90.
+  'neocell-b447-biotin-collagen-keratin-60': catalogShot('neocell-b447-biotin-collagen-keratin-60.jpg'),
+  // Hyaluronic Acid Complex 900 mg. The bottle prints 120 capsules. Not the MSM-only bottle.
+  'neocell-b447-ha-complex-120': catalogShot('neocell-b447-ha-complex-120.jpg'),
+  // NAD plus resveratrol. The bottle prints 60 rapid release capsules.
+  'neocell-b447-nad-60': catalogShot('neocell-b447-nad-60.jpg'),
+  // Biotin gummies. The bottle prints 72 peach vegan gummies.
+  'neocell-b447-biotin-gummies-72': catalogShot('neocell-b447-biotin-gummies-72.jpg'),
+  // Women's Multi Gummies. The bottle prints 120 gummies.
+  'neocell-b448-womens-gummies-120': catalogShot('neocell-b448-womens-gummies-120.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
