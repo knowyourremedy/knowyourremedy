@@ -3816,6 +3816,9 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'kyolic-b438-formula-100-200-tablets': brandMark('kyolic-mark.png'),
   // Formula 101 page shows the 100-tablet front. Not the 200 tablets.
   'kyolic-b439-formula-101-200-tablets': brandMark('kyolic-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 11.
+  // Live 3-Day Cleanse front is 6 morning plus 6 evening capsules. Not the 24-count.
+  'renew-life-b444-3-day-24': brandMark('renew-life-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21612,6 +21615,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'renew-life-b443-daily-mood-60': catalogShot('renew-life-b443-daily-mood-60.jpg'),
   // Digestive Once Daily 65 Billion. The box and bottle print 30 capsules.
   'renew-life-b443-digestive-once-daily-30': catalogShot('renew-life-b443-digestive-once-daily-30.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 11.
+  // Upright fronts from renewlife.com. Exact strength and count. Siblings do not share a file.
+  // Extra Care 100 Billion. The box and bottle print 30 capsules.
+  'renew-life-b443-extra-care-100-30': catalogShot('renew-life-b443-extra-care-100-30.jpg'),
+  // Men's Once Daily 65 Billion. The box and bottle print 30 capsules.
+  'renew-life-b443-mens-once-daily-30': catalogShot('renew-life-b443-mens-once-daily-30.jpg'),
+  // Women's 50+ 70 Billion. The box and bottle print 30 capsules.
+  'renew-life-b443-womens-50-30': catalogShot('renew-life-b443-womens-50-30.jpg'),
+  // Completely Clear fiber. The tub prints 7 oz (198 g).
+  'renew-life-b443-clear-fiber-7oz': catalogShot('renew-life-b443-clear-fiber-7oz.jpg'),
+  // Extra Care 200 Billion sticks. The box prints 7 packets.
+  'renew-life-b443-extra-care-200-sticks': catalogShot('renew-life-b443-extra-care-200-sticks.jpg'),
+  // IntestiNew. The tub prints 6 oz (169.5 g).
+  'renew-life-b443-intestinew-6oz': catalogShot('renew-life-b443-intestinew-6oz.jpg'),
+  // Extra Care 150 Billion. The box and bottle print 30 capsules.
+  'renew-life-b443-extra-care-150-30': catalogShot('renew-life-b443-extra-care-150-30.jpg'),
+  // Women's Once Daily 65 Billion. The box and bottle print 30 capsules.
+  'renew-life-b443-womens-once-daily-30': catalogShot('renew-life-b443-womens-once-daily-30.jpg'),
+  // Women's Vaginal Care Advanced 70 Billion. The box and bottle print 30 capsules.
+  'renew-life-b443-womens-vaginal-advanced-30': catalogShot('renew-life-b443-womens-vaginal-advanced-30.jpg'),
+  // CandiSmart. The box is the 15-day yeast balancing program.
+  'renew-life-b444-candismart': catalogShot('renew-life-b444-candismart.jpg'),
+  // Cleanse More. The bottle prints 60 vegetarian capsules. Not the 100.
+  'renew-life-b444-cleanse-more-60': catalogShot('renew-life-b444-cleanse-more-60.jpg'),
+  // Cleanse More. The bottle prints 100 vegan capsules. Not the 60.
+  'renew-life-b444-cleanse-more-100': catalogShot('renew-life-b444-cleanse-more-100.jpg'),
+  // Cleanse Smart. The box is the 30-day total body cleanse.
+  'renew-life-b444-cleanse-smart': catalogShot('renew-life-b444-cleanse-smart.jpg'),
+  // Fiber Smart. The bottle prints 120 vegan capsules.
+  'renew-life-b444-fiber-smart-120': catalogShot('renew-life-b444-fiber-smart-120.jpg'),
+  // Daily Digestive fiber. The bottle prints 150 vegan capsules.
+  'renew-life-b444-daily-fiber-150': catalogShot('renew-life-b444-daily-fiber-150.jpg'),
+  // FloraZyme. The box and bottle print 90 capsules.
+  'renew-life-b444-florazyme-90': catalogShot('renew-life-b444-florazyme-90.jpg'),
+  // Triple Action enzymes. The box and bottle print 45 capsules.
+  'renew-life-b444-triple-action-45': catalogShot('renew-life-b444-triple-action-45.jpg'),
+  // Daily Balance. The box and bottle print 60 capsules.
+  'renew-life-b444-daily-balance-60': catalogShot('renew-life-b444-daily-balance-60.jpg'),
+  // Women's Daily. The box and bottle print 60 capsules.
+  'renew-life-b444-womens-daily-60': catalogShot('renew-life-b444-womens-daily-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
