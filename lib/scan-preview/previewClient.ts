@@ -3822,6 +3822,9 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Vitamins daytime run 2026-12-08 batch 16.
   // Delicious Fruit liquid page hero prints Fruit Punch. Not that sibling flavor.
   'neocell-b448-fruit-liquid-16': brandMark('neocell-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 20.
+  // Green Tea Fat Metabolizer page sells 75 and 150 counts. The row names neither.
+  'irwin-b457-green-tea-fat-metabolizer': brandMark('irwin-naturals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21988,6 +21991,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'emerald-labs-b455-weight-60': catalogShot('emerald-labs-b455-weight-60.jpg'),
   // Glucosamine Chondroitin MSM. The bottle prints 120 capsules.
   'emerald-labs-b455-glucosamine-120': catalogShot('emerald-labs-b455-glucosamine-120.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 20. Sibling counts keep their own fronts.
+  // Collagen Health. The bottle prints 90 capsules. UPC 743650003334.
+  'emerald-labs-b455-collagen-90': catalogShot('emerald-labs-b455-collagen-90.jpg'),
+  // Digestive Health. The bottle prints 90 capsules. UPC 743650002214.
+  'emerald-labs-b455-digestive-90': catalogShot('emerald-labs-b455-digestive-90.jpg'),
+  // Liver Health. The bottle prints 60 capsules. UPC 743650002184.
+  'emerald-labs-b455-liver-60': catalogShot('emerald-labs-b455-liver-60.jpg'),
+  // Memory Health. The bottle prints 60 capsules.
+  'emerald-labs-b455-memory-60': catalogShot('emerald-labs-b455-memory-60.jpg'),
+  // Osteo Bone Health. The bottle prints 90 capsules. UPC 743650002177.
+  'emerald-labs-b455-osteo-90': catalogShot('emerald-labs-b455-osteo-90.jpg'),
+  // Osteo Bone Health. The bottle prints 180 capsules. UPC 743650002306.
+  'emerald-labs-b455-osteo-180': catalogShot('emerald-labs-b455-osteo-180.jpg'),
+  // Coral Calcium. The bottle prints 120 capsules. UPC 743650067817.
+  'emerald-labs-b455-coral-120': catalogShot('emerald-labs-b455-coral-120.jpg'),
+  // Deep Immune Health. The bottle prints 60 capsules. UPC 743650003518.
+  'emerald-labs-b455-deep-immune-60': catalogShot('emerald-labs-b455-deep-immune-60.jpg'),
+  // Elderberry Plus. The bottle prints 60 capsules. UPC 743650003600.
+  'emerald-labs-b455-elderberry-60': catalogShot('emerald-labs-b455-elderberry-60.jpg'),
+  // Reflux Health. The bottle prints 60 capsules. UPC 743650003570.
+  'emerald-labs-b455-reflux-60': catalogShot('emerald-labs-b455-reflux-60.jpg'),
+  // Mushroom Memory & Focus. The bottle prints 60 capsules. UPC 743650003785.
+  'emerald-labs-b455-mushroom-60': catalogShot('emerald-labs-b455-mushroom-60.jpg'),
+  // UC-II Joint Formula. The bottle prints 60 capsules. UPC 743650002153.
+  'emerald-labs-b455-ucii-60': catalogShot('emerald-labs-b455-ucii-60.jpg'),
+  // Mega B-Complex. The bottle prints 60 liquid soft-gels.
+  'irwin-b456-mega-b-complex': catalogShot('irwin-b456-mega-b-complex.jpg'),
+  // Magnesium + Beets & CoQ10. The bottle prints 60 liquid soft-gels.
+  'irwin-b458-magnesium-beets-coq10': catalogShot('irwin-b458-magnesium-beets-coq10.jpg'),
+  // CoQ10 RED. The bottle prints 60 liquid soft-gels.
+  'irwin-b458-coq10-red': catalogShot('irwin-b458-coq10-red.jpg'),
+  // Triple-Action Metabolism Electro-Fire. The bottle prints 60 liquid soft-gels.
+  'irwin-b459-triple-action-metabolism-electro-fire': catalogShot('irwin-b459-triple-action-metabolism-electro-fire.jpg'),
+  // Maca Root + Ashwagandha gummies. The bottle prints 42 mixed berry gummies.
+  'irwin-b459-maca-root-ashwagandha-gummies': catalogShot('irwin-b459-maca-root-ashwagandha-gummies.jpg'),
+  // Next Level Steel Libido V2. The bottle prints 75 liquid soft-gels.
+  'irwin-b459-next-level-steel-libido-v2': catalogShot('irwin-b459-next-level-steel-libido-v2.jpg'),
+  // Triple-Source Magnesium + Ashwagandha. The bottle prints 60 liquid soft-gels.
+  'irwin-b459-triple-source-magnesium-ashwagandha': catalogShot('irwin-b459-triple-source-magnesium-ashwagandha.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
