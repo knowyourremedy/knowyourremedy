@@ -22525,6 +22525,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'c21-b477-22556': catalogShot('c21-b477-22556.jpg'),
   // Estro Support Max plus Energy. The bottle prints 30 tablets.
   'c21-b477-28023': catalogShot('c21-b477-28023.jpg'),
+  // Vitamins night run 2026-12-08 3:00 AM PT batch 3.
+  // Each file is that count, strength, or formula's own front. Siblings do not share a photo.
+  // Fenugreek 610 mg. The bottle prints 100 vegetarian capsules.
+  'c21-b477-28006': catalogShot('c21-b477-28006.jpg'),
+  // Ginkgo biloba extract. The bottle prints 200 vegetarian capsules. Not the 60.
+  'c21-b477-21687': catalogShot('c21-b477-21687.jpg'),
+  // Glucosamine chondroitin complex plus MSM. The bottle prints 80 tablets. Not the 120.
+  'c21-b477-27290': catalogShot('c21-b477-27290.jpg'),
+  // Glucosamine chondroitin triple strength. The bottle prints 150 tablets. Not the 60.
+  'c21-b477-22481': catalogShot('c21-b477-22481.jpg'),
+  // Healthy Eyes lutein and zeaxanthin. The bottle prints 60 capsules. Not the tablets.
+  'c21-b477-27454': catalogShot('c21-b477-27454.jpg'),
+  // Horse chestnut extract. The bottle prints 60 vegetarian capsules.
+  'c21-b477-21781': catalogShot('c21-b477-21781.jpg'),
+  // Lycopene 25 mg. The bottle prints 60 tablets.
+  'c21-b477-22400': catalogShot('c21-b477-22400.jpg'),
+  // Milk thistle extract. The bottle prints 60 vegetarian capsules. Not the 200.
+  'c21-b477-21338': catalogShot('c21-b477-21338.jpg'),
+  // Milk thistle extract. The bottle prints 200 vegetarian capsules. Not the 60.
+  'c21-b477-22907': catalogShot('c21-b477-22907.jpg'),
+  // Niacin inositol hexanicotinate. The bottle prints 110 capsules. Not niacinamide.
+  'c21-b477-27089': catalogShot('c21-b477-27089.jpg'),
+  // Niacinamide 500 mg. The bottle prints 110 tablets. Not the hexanicotinate.
+  'c21-b477-22550': catalogShot('c21-b477-22550.jpg'),
+  // One Daily Women's. The bottle prints 100 tablets. Not Women's 50+.
+  'c21-b477-27308': catalogShot('c21-b477-27308.jpg'),
+  // Potassium gluconate 595 mg. The bottle prints 110 tablets.
+  'c21-b477-21387': catalogShot('c21-b477-21387.jpg'),
+  // Prostate Health. The bottle and carton print 60 softgels.
+  'c21-b477-28011': catalogShot('c21-b477-28011.jpg'),
+  // Saw palmetto 450 mg. The bottle prints 60 vegetarian capsules. Not the 200.
+  'c21-b477-21228': catalogShot('c21-b477-21228.jpg'),
+  // Soy isoflavones extract. The bottle prints 60 vegetarian capsules.
+  'c21-b477-22306': catalogShot('c21-b477-22306.jpg'),
+  // Therapeutic-M. The bottle prints 130 tablets.
+  'c21-b477-22368': catalogShot('c21-b477-22368.jpg'),
+  // VitaJoy Sambucus elderberry 100 mg gummies. The bottle prints 60 gummies.
+  'c21-b477-28017': catalogShot('c21-b477-28017.jpg'),
+  // Wellify Men's 50+. The bottle prints 65 tablets. Not Men's Energy.
+  'c21-b477-22452': catalogShot('c21-b477-22452.jpg'),
+  // Wellify Men's Energy. The bottle prints 65 tablets. Not Men's 50+.
+  'c21-b477-22439': catalogShot('c21-b477-22439.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
