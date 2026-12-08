@@ -22651,6 +22651,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'nm-b481-nature-made-ashwagandha-capsule-60': catalogShot('nm-b481-nature-made-ashwagandha-capsule-60.jpg'),
   // High absorption magnesium citrate 250 mg. The bottle prints 120 softgels. Not the 250 mg tablets.
   'nm-b481-nature-made-magnesium-citrate-softgels-250-mg-120': catalogShot('nm-b481-nature-made-magnesium-citrate-softgels-250-mg-120.jpg'),
+  // Vitamins night run 2026-12-08 4:15 AM PT batch 3.
+  // Each file is that count or strength's own front. Siblings do not share a photo.
+  // Vitamin D3 1000 IU tablets. The bottle prints 100 tablets. Not the 300.
+  'nm-b481-vitamin-d3-25-mcg-1000-iu-tablets-100': catalogShot('nm-b481-vitamin-d3-25-mcg-1000-iu-tablets-100.jpg'),
+  // Vitamin D3 1000 IU tablets. The bottle prints 300 tablets. Not the 100.
+  'nm-b481-vitamin-d3-25-mcg-1000-iu-tablets-300': catalogShot('nm-b481-vitamin-d3-25-mcg-1000-iu-tablets-300.jpg'),
+  // Vitamin D3 2000 IU tablets. The bottle prints 220 tablets. Not the 400 and not the softgels.
+  'nm-b481-vitamin-d3-50-mcg-2000-iu-tablets-220': catalogShot('nm-b481-vitamin-d3-50-mcg-2000-iu-tablets-220.jpg'),
+  // Vitamin D3 2000 IU tablets. The bottle prints 400 tablets. Not the 220.
+  'nm-b481-vitamin-d3-50-mcg-2000-iu-tablets-400': catalogShot('nm-b481-vitamin-d3-50-mcg-2000-iu-tablets-400.jpg'),
+  // Vitamin B12 extra strength 3000 mcg. The bottle prints 60 softgels. Not the 2500 mcg tablets.
+  'nm-b481-nature-made-vitamin-b12-3000-mcg-softgels-60': catalogShot('nm-b481-nature-made-vitamin-b12-3000-mcg-softgels-60.jpg'),
+  // Vitamin B12 extra strength 2500 mcg. The bottle prints 60 tablets. Not the 3000 mcg softgels.
+  'nm-b481-nature-made-vitamin-b12-2500-mcg-tablets-60': catalogShot('nm-b481-nature-made-vitamin-b12-2500-mcg-tablets-60.jpg'),
+  // L-lysine 1000 mg. The bottle prints 60 tablets.
+  'nm-b481-nature-made-l-lysine-1-000-mg-tablets-60': catalogShot('nm-b481-nature-made-l-lysine-1-000-mg-tablets-60.jpg'),
+  // Folic acid 400 mcg. The bottle prints 250 tablets.
+  'nm-b481-nature-made-folic-acid-tablets-250': catalogShot('nm-b481-nature-made-folic-acid-tablets-250.jpg'),
+  // Potassium gluconate 550 mg. The bottle prints 100 tablets.
+  'nm-b481-potassium-gluconate-tablets-100': catalogShot('nm-b481-potassium-gluconate-tablets-100.jpg'),
+  // Iron 65 mg. The bottle prints 180 tablets.
+  'nm-b481-iron-tablets-180': catalogShot('nm-b481-iron-tablets-180.jpg'),
+  // Magnesium 250 mg tablets. The bottle prints 100 tablets. Not the 200 and not the softgels.
+  'nm-b481-magnesium-250-mg-tablets-100': catalogShot('nm-b481-magnesium-250-mg-tablets-100.jpg'),
+  // Magnesium 250 mg tablets. The bottle prints 200 tablets. Not the 100.
+  'nm-b481-magnesium-250-mg-tablets-200': catalogShot('nm-b481-magnesium-250-mg-tablets-200.jpg'),
+  // Magnesium 250 mg softgels. The bottle prints 90 softgels. Not the tablets and not the 400 mg.
+  'nm-b481-magnesium-250-mg-softgels-90': catalogShot('nm-b481-magnesium-250-mg-softgels-90.jpg'),
+  // Magnesium extra strength 400 mg. The bottle prints 60 softgels. Not the 250 mg.
+  'nm-b481-extra-strength-magnesium-400-mg-softgels-60': catalogShot('nm-b481-extra-strength-magnesium-400-mg-softgels-60.jpg'),
+  // Vitamin C extra strength 1000 mg. The bottle prints 300 tablets. Not the chewable 500 mg.
+  'nm-b481-vitamin-c-1000-mg-tablets-300': catalogShot('nm-b481-vitamin-c-1000-mg-tablets-300.jpg'),
+  // Chewable vitamin C 500 mg. The bottle prints 60 tablets. Not the 1000 mg tablets.
+  'nm-b481-chewable-vitamin-c-500-mg-60': catalogShot('nm-b481-chewable-vitamin-c-500-mg-60.jpg'),
+  // CoQ10 200 mg. The bottle prints 80 softgels.
+  'nm-b481-nature-made-coq10-200-mg-softgels-80': catalogShot('nm-b481-nature-made-coq10-200-mg-softgels-80.jpg'),
+  // Men's multi plus omega-3 gummies. The bottle prints 150 gummies.
+  'nm-b481-nature-made-multi-omega-3-for-him-gummies-150': catalogShot('nm-b481-nature-made-multi-omega-3-for-him-gummies-150.jpg'),
+  // Burp-Less fish oil 1000 mg. The bottle prints 150 softgels. Not the 1200 mg fish oil.
+  'nm-b481-nature-made-fish-oil-1-000-mg-softgels-burp-less-150': catalogShot('nm-b481-nature-made-fish-oil-1-000-mg-softgels-burp-less-150.jpg'),
+  // Biotin extra strength 2500 mcg. The bottle prints 150 softgels.
+  'nm-b481-nature-made-extra-strength-biotin-2-500-mcg-softgels-150': catalogShot('nm-b481-nature-made-extra-strength-biotin-2-500-mcg-softgels-150.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
