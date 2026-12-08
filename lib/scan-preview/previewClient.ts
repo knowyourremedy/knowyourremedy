@@ -3986,6 +3986,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'bioptimizers-b292-masszymes-250': brandMark('bioptimizers-mark.png'),
   // VegZymes had no upright front on the product page.
   'bioptimizers-b296-vegzymes-120': brandMark('bioptimizers-mark.png'),
+  // ClearLungs Classic 120 shares the 60-count hero. Extra Strength 60 is an infographic and the 120 hero carries a sold-count badge.
+  'ridgecrest-b281-clearlungs-classic-120': brandMark('ridgecrest-mark.png'),
+  'ridgecrest-b281-clearlungs-extra-60': brandMark('ridgecrest-mark.png'),
+  'ridgecrest-b281-clearlungs-extra-120': brandMark('ridgecrest-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23673,6 +23677,41 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'energetix-b394-flora-12-60-capsules': catalogShot('energetix-b394-flora-12-60-capsules.jpg'),
   // Flora Chewable. The bottle prints 60 tablets.
   'energetix-b394-flora-chewable-60-tablets': catalogShot('energetix-b394-flora-chewable-60-tablets.jpg'),
+  // Daytime run 2026-12-08 batch 43. Last Digestive rows, then Cold & Flu.
+  // Flora Synergy. The bottle prints 150 capsules. Not the 60.
+  'energetix-b394-flora-synergy-150-capsules': catalogShot('energetix-b394-flora-synergy-150-capsules.jpg'),
+  // Flora Synergy. The bottle prints 60 capsules.
+  'energetix-b394-flora-synergy-60-capsules': catalogShot('energetix-b394-flora-synergy-60-capsules.jpg'),
+  // AirwayClear. The bottle prints 60 capsules.
+  'ridgecrest-b281-airway-60': catalogShot('ridgecrest-b281-airway-60.jpg'),
+  // ClearLungs Classic. The bottle prints 60 capsules. Not the 120.
+  'ridgecrest-b281-clearlungs-classic-60': catalogShot('ridgecrest-b281-clearlungs-classic-60.jpg'),
+  // ClearLungs Immune. The bottle prints 60 capsules.
+  'ridgecrest-b282-clearlungs-immune-60': catalogShot('ridgecrest-b282-clearlungs-immune-60.jpg'),
+  // ClearLungs Liquid, 2 oz.
+  'ridgecrest-b282-clearlungs-liquid-2': catalogShot('ridgecrest-b282-clearlungs-liquid-2.jpg'),
+  // ClearLungs Sport. The bottle prints 60 capsules.
+  'ridgecrest-b282-clearlungs-sport-60': catalogShot('ridgecrest-b282-clearlungs-sport-60.jpg'),
+  // Lung Tonic liquid. The label prints 1 oz. Not the 2 oz.
+  'herbs-b283-lung-tonic-1oz': catalogShot('herbs-b283-lung-tonic-1oz.jpg'),
+  // Lung Tonic liquid. The label prints 2 oz.
+  'herbs-b283-lung-tonic-2oz': catalogShot('herbs-b283-lung-tonic-2oz.jpg'),
+  // Lung Tonic softgels, 60. Not the 120.
+  'herbs-b283-lung-tonic-softgels-60ct': catalogShot('herbs-b283-lung-tonic-softgels-60ct.jpg'),
+  // Lung Tonic softgels, 120.
+  'herbs-b283-lung-tonic-softgels-120ct': catalogShot('herbs-b283-lung-tonic-softgels-120ct.jpg'),
+  // Mouth Tonic, 1 oz.
+  'herbs-b283-mouth-tonic-1oz': catalogShot('herbs-b283-mouth-tonic-1oz.jpg'),
+  // Respiratonic liquid. The label prints 1 oz. Not the 2 oz.
+  'herbs-b283-respiratonic-1oz': catalogShot('herbs-b283-respiratonic-1oz.jpg'),
+  // Respiratonic liquid. The label prints 2 oz.
+  'herbs-b283-respiratonic-2oz': catalogShot('herbs-b283-respiratonic-2oz.jpg'),
+  // Respiratonic softgels, 30. Not the 60.
+  'herbs-b283-respiratonic-softgels-30ct': catalogShot('herbs-b283-respiratonic-softgels-30ct.jpg'),
+  // Respiratonic softgels, 60.
+  'herbs-b283-respiratonic-softgels-60ct': catalogShot('herbs-b283-respiratonic-softgels-60ct.jpg'),
+  // Rocky Mountain Throat Syrup. The bottle prints 4 oz. Not the 8 oz.
+  'herbs-b283-rocky-mountain-throat-syrup-4oz': catalogShot('herbs-b283-rocky-mountain-throat-syrup-4oz.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
