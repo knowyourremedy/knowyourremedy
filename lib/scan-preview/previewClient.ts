@@ -21906,6 +21906,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'emerald-labs-b452-preg-dhea-60': catalogShot('emerald-labs-b452-preg-dhea-60.jpg'),
   // Berberine Phytosome. The bottle prints 60 capsules. UPC 743650003730.
   'emerald-labs-b452-berberine-60': catalogShot('emerald-labs-b452-berberine-60.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 18. Each count and formula is its own bottle.
+  // Quercetin plus zinc. The bottle prints 60 capsules. UPC 743650003662.
+  'emerald-labs-b452-quercetin-zinc-60': catalogShot('emerald-labs-b452-quercetin-zinc-60.jpg'),
+  // VitaCholine 550 mg. The bottle prints 60 capsules. UPC 743650003754.
+  'emerald-labs-b452-vitacholine-60': catalogShot('emerald-labs-b452-vitacholine-60.jpg'),
+  // Bitter melon. The bottle prints 60 capsules. UPC 743650002115.
+  'emerald-labs-b453-bitter-melon-60': catalogShot('emerald-labs-b453-bitter-melon-60.jpg'),
+  // Liposomal NMN+ RedOrange. The bottle prints 30 capsules. UPC 743650003761.
+  'emerald-labs-b453-nmn-30': catalogShot('emerald-labs-b453-nmn-30.jpg'),
+  // Magnesium 400 mg. The bottle prints 120 capsules.
+  'emerald-labs-b453-magnesium-120': catalogShot('emerald-labs-b453-magnesium-120.jpg'),
+  // Affron saffron extract. The bottle prints 30 capsules.
+  'emerald-labs-b453-affron-30': catalogShot('emerald-labs-b453-affron-30.jpg'),
+  // African mango 300 mg. The bottle prints 60 capsules.
+  'emerald-labs-b453-african-mango-60': catalogShot('emerald-labs-b453-african-mango-60.jpg'),
+  // Cranberry fruit. The bottle prints 60 capsules.
+  'emerald-labs-b453-cranberry-60': catalogShot('emerald-labs-b453-cranberry-60.jpg'),
+  // Ginkgo biloba 120 mg. The bottle prints 60 capsules.
+  'emerald-labs-b453-ginkgo-60': catalogShot('emerald-labs-b453-ginkgo-60.jpg'),
+  // Grape seed extract. The bottle prints 90 capsules.
+  'emerald-labs-b453-grape-seed-90': catalogShot('emerald-labs-b453-grape-seed-90.jpg'),
+  // Milk thistle. The bottle prints 60 capsules.
+  'emerald-labs-b453-milk-thistle-60': catalogShot('emerald-labs-b453-milk-thistle-60.jpg'),
+  // Meratrim 800 mg. The bottle prints 60 capsules.
+  'emerald-labs-b453-meratrim-60': catalogShot('emerald-labs-b453-meratrim-60.jpg'),
+  // Gentle iron 25 mg. The bottle prints 120 capsules.
+  'emerald-labs-b453-gentle-iron-120': catalogShot('emerald-labs-b453-gentle-iron-120.jpg'),
+  // Meriva turmeric plus 500 mg. The bottle prints 60 capsules.
+  'emerald-labs-b453-meriva-60': catalogShot('emerald-labs-b453-meriva-60.jpg'),
+  // Camu camu. The bottle prints 60 capsules. UPC 743650001514.
+  'emerald-labs-b454-camu-camu-60': catalogShot('emerald-labs-b454-camu-camu-60.jpg'),
+  // CoQ10 200 mg. The bottle prints 30 capsules. UPC 743650104345.
+  'emerald-labs-b454-coq10-200-30': catalogShot('emerald-labs-b454-coq10-200-30.jpg'),
+  // Vitamin D3 62.5 mcg. The bottle prints 60 capsules. UPC 743650003624.
+  'emerald-labs-b455-vitamin-d3-60': catalogShot('emerald-labs-b455-vitamin-d3-60.jpg'),
+  // Bergamot plus. The bottle prints 60 capsules. UPC 743650003723.
+  'emerald-labs-b455-bergamot-60': catalogShot('emerald-labs-b455-bergamot-60.jpg'),
+  // Cerebral Calm. The bottle prints 60 capsules. UPC 743650003686.
+  'emerald-labs-b455-cerebral-calm-60': catalogShot('emerald-labs-b455-cerebral-calm-60.jpg'),
+  // Elevated Mood. The bottle prints 60 capsules. UPC 743650003693.
+  'emerald-labs-b455-elevated-mood-60': catalogShot('emerald-labs-b455-elevated-mood-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
