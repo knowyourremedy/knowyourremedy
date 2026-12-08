@@ -21739,6 +21739,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'renew-life-b446-para-smart': catalogShot('renew-life-b446-para-smart.jpg'),
   // Advanced Collagen Peptides. The tub prints 6.9 oz (195 g). Not the larger tubs.
   'neocell-b447-advanced-collagen-6-9oz': catalogShot('neocell-b447-advanced-collagen-6-9oz.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 14.
+  // Upright fronts from neocell.com. Exact formula and size. Siblings do not share a file.
+  // Advanced Collagen Peptides. The tub prints 13.7 oz (390 g). Not the 6.9 or 20.6.
+  'neocell-b447-advanced-collagen-13-7oz': catalogShot('neocell-b447-advanced-collagen-13-7oz.jpg'),
+  // Advanced Collagen Peptides. The tub prints 20.6 oz (585 g). Not the 13.7.
+  'neocell-b447-advanced-collagen-20-6oz': catalogShot('neocell-b447-advanced-collagen-20-6oz.jpg'),
+  // Grassfed Collagen Peptides. The tub prints 7 oz (200 g). Not the 14 or 21.1.
+  'neocell-b447-grassfed-peptides-7oz': catalogShot('neocell-b447-grassfed-peptides-7oz.jpg'),
+  // Grassfed Collagen Peptides. The tub prints 14 oz (400 g). Not the 7 or 21.1.
+  'neocell-b447-grassfed-peptides-14oz': catalogShot('neocell-b447-grassfed-peptides-14oz.jpg'),
+  // Grassfed Collagen Peptides. The tub prints 21.1 oz (600 g). Not the 14.
+  'neocell-b447-grassfed-peptides-21oz': catalogShot('neocell-b447-grassfed-peptides-21oz.jpg'),
+  // Grassfed Collagen Bio-Peptides. The tub prints 10 oz (283 g). Not the plain peptides tub.
+  'neocell-b447-grassfed-bio-10oz': catalogShot('neocell-b447-grassfed-bio-10oz.jpg'),
+  // Multi Collagen Advanced Beauty Series. The tub prints 9 oz (255 g).
+  'neocell-b447-multi-beauty-9oz': catalogShot('neocell-b447-multi-beauty-9oz.jpg'),
+  // Multi Collagen Bio-Peptides Protein. The tub prints 7 oz (198 g).
+  'neocell-b447-multi-protein-7oz': catalogShot('neocell-b447-multi-protein-7oz.jpg'),
+  // Multi Collagen Bio-Peptides unflavored sticks. The box prints 10 g and 20 stick packs. Not the 20 g advanced pouch.
+  'neocell-b447-multi-unflavored-sticks': catalogShot('neocell-b447-multi-unflavored-sticks.jpg'),
+  // Multi Collagen Advanced Bio-Peptides. The tub prints 10 oz (283 g). Not the 22 oz or the sticks.
+  'neocell-b447-multi-advanced-10oz': catalogShot('neocell-b447-multi-advanced-10oz.jpg'),
+  // Multi Collagen Advanced Bio-Peptides. The tub prints 22 oz (623 g). Not the 10 oz.
+  'neocell-b447-multi-advanced-22oz': catalogShot('neocell-b447-multi-advanced-22oz.jpg'),
+  // Multi Collagen Advanced Bio-Peptides sticks. The pouch prints 20 g and 20 stick packs.
+  'neocell-b447-multi-advanced-sticks': catalogShot('neocell-b447-multi-advanced-sticks.jpg'),
+  // Marine Collagen plus HA, MSM, and C. The tub prints 7 oz (200 g). Not the 8 oz bio-peptides.
+  'neocell-b447-marine-msm-7oz': catalogShot('neocell-b447-marine-msm-7oz.jpg'),
+  // Marine Collagen Bio-Peptides. The tub prints 8 oz (226 g). Not the 7 oz MSM tub.
+  'neocell-b447-marine-bio-8oz': catalogShot('neocell-b447-marine-bio-8oz.jpg'),
+  // Creatine plus Multi Collagen. The tub prints 10 oz (285 g). Not the stick packs.
+  'neocell-b447-creatine-collagen-10oz': catalogShot('neocell-b447-creatine-collagen-10oz.jpg'),
+  // Creatine plus Multi Collagen sticks. The pouch prints 20 stick packs.
+  'neocell-b447-creatine-collagen-sticks': catalogShot('neocell-b447-creatine-collagen-sticks.jpg'),
+  // Power Creatine. The tub prints 1.1 lb (500 g).
+  'neocell-b447-power-creatine': catalogShot('neocell-b447-power-creatine.jpg'),
+  // Colostrum Multi Collagen. The tub prints 10.58 oz (300 g).
+  'neocell-b447-colostrum-10oz': catalogShot('neocell-b447-colostrum-10oz.jpg'),
+  // Grassfed Collagen plus C. The bottle prints 120 tablets. Not the 250.
+  'neocell-b447-grassfed-c-120-caplets': catalogShot('neocell-b447-grassfed-c-120-caplets.jpg'),
+  // Grassfed Collagen plus C. The bottle prints 250 tablets. Not the 120.
+  'neocell-b447-grassfed-c-250-tablets': catalogShot('neocell-b447-grassfed-c-250-tablets.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
