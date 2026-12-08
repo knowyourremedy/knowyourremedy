@@ -3908,6 +3908,13 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sg-b488-skin-nails-hair-tablets-120': brandMark('solgar-mark.png'),
   // Full Spectrum Curcumin, 90. The 30 and 60 boxes have their own fronts.
   'sg-b488-full-spectrum-curcumin-liquid-extract-softgels-90': brandMark('solgar-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 28. These counts' front files are not on the brand CDN.
+  // B-Complex 50 vegetable capsules, 250, 50, and 100. None of the three front files is on the CDN.
+  'sg-b488-b-complex-50-vegetable-capsules-250': brandMark('solgar-mark.png'),
+  'sg-b488-b-complex-50-vegetable-capsules-50': brandMark('solgar-mark.png'),
+  'sg-b488-b-complex-50-vegetable-capsules-100': brandMark('solgar-mark.png'),
+  // Extra strength glucosamine chondroitin, 300. The 150 and 75 have their own fronts.
+  'sg-b488-extra-strength-glucosamine-chondroitin-complex-tablets-300': brandMark('solgar-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23082,6 +23089,39 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sg-b488-full-spectrum-curcumin-liquid-extract-softgels-60': catalogShot('sg-b488-full-spectrum-curcumin-liquid-extract-softgels-60.jpg'),
   // Megasorb CoQ-10 100 mg. The bottle prints 90 softgels. UPC 033984009141.
   'sg-b488-megasorb-coq-10-100-mg-softgels-90': catalogShot('sg-b488-megasorb-coq-10-100-mg-softgels-90.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 28. Each count and strength is its own Solgar front.
+  // Megasorb CoQ-10 100 mg. The bottle prints 60 softgels. UPC 033984009523. Not the 30 or the 90.
+  'sg-b488-megasorb-coq-10-100-mg-softgels-60': catalogShot('sg-b488-megasorb-coq-10-100-mg-softgels-60.jpg'),
+  // Megasorb CoQ-10 100 mg. The bottle prints 30 softgels. UPC 033984009479. Not the 60 or the 90.
+  'sg-b488-megasorb-coq-10-100-mg-softgels-30': catalogShot('sg-b488-megasorb-coq-10-100-mg-softgels-30.jpg'),
+  // Milk thistle. The bottle prints 100 vegetable capsules. UPC 033984039728. Not the 250.
+  'sg-b488-solgar-milk-thistle-vegetable-capsules-100': catalogShot('sg-b488-solgar-milk-thistle-vegetable-capsules-100.jpg'),
+  // Milk thistle. The bottle prints 250 vegetable capsules. UPC 033984039735. Not the 100.
+  'sg-b488-solgar-milk-thistle-vegetable-capsules-250': catalogShot('sg-b488-solgar-milk-thistle-vegetable-capsules-250.jpg'),
+  // Red yeast rice. The bottle prints 120 vegetable capsules. UPC 033984023253. Not the 60.
+  'sg-b488-solgar-red-yeast-rice-vegetable-capsules-120': catalogShot('sg-b488-solgar-red-yeast-rice-vegetable-capsules-120.jpg'),
+  // Red yeast rice. The bottle prints 60 vegetable capsules. UPC 033984023246. Not the 120.
+  'sg-b488-solgar-red-yeast-rice-vegetable-capsules-60': catalogShot('sg-b488-solgar-red-yeast-rice-vegetable-capsules-60.jpg'),
+  // Vitamin B1 thiamin 500 mg. The bottle prints 100 tablets. UPC 033984029804. Not the 100 mg capsules.
+  'sg-b488-vitamin-b1-thiamin-500-mg-tablets-100': catalogShot('sg-b488-vitamin-b1-thiamin-500-mg-tablets-100.jpg'),
+  // Megasorb CoQ-10 200 mg. The bottle prints 30 softgels. UPC 033984009592. Not the 60 or the 100 mg.
+  'sg-b488-megasorb-coq-10-200-mg-softgels-30': catalogShot('sg-b488-megasorb-coq-10-200-mg-softgels-30.jpg'),
+  // Megasorb CoQ-10 200 mg. The bottle prints 60 softgels. UPC 033984009684. Not the 30.
+  'sg-b488-megasorb-coq-10-200-mg-softgels-60': catalogShot('sg-b488-megasorb-coq-10-200-mg-softgels-60.jpg'),
+  // Vitamin B1 thiamin 100 mg. The bottle prints 100 vegetable capsules. UPC 033984029507.
+  'sg-b488-vitamin-b1-thiamin-100-mg-vegetable-capsules-100': catalogShot('sg-b488-vitamin-b1-thiamin-100-mg-vegetable-capsules-100.jpg'),
+  // Full potency cinnamon. The bottle prints 100 vegetable capsules. UPC 033984008779.
+  'sg-b488-fp-cinnamon-vegetable-capsules-100': catalogShot('sg-b488-fp-cinnamon-vegetable-capsules-100.jpg'),
+  // B-Complex 100. The bottle prints 100 tablets. UPC 033984011618. Not the 250 and not B-Complex 50.
+  'sg-b488-b-complex-100-tablets-100': catalogShot('sg-b488-b-complex-100-tablets-100.jpg'),
+  // B-Complex 100. The bottle prints 250 tablets. UPC 033984011625. Not the 100.
+  'sg-b488-b-complex-100-tablets-250': catalogShot('sg-b488-b-complex-100-tablets-250.jpg'),
+  // Extra strength glucosamine chondroitin. The bottle prints 150 tablets. UPC 033984012882. Not the 75 or the 300.
+  'sg-b488-extra-strength-glucosamine-chondroitin-complex-tablets-150': catalogShot('sg-b488-extra-strength-glucosamine-chondroitin-complex-tablets-150.jpg'),
+  // Extra strength glucosamine chondroitin. The bottle prints 75 tablets. UPC 033984012875. Not the 150 or the 300.
+  'sg-b488-extra-strength-glucosamine-chondroitin-complex-tablets-75': catalogShot('sg-b488-extra-strength-glucosamine-chondroitin-complex-tablets-75.jpg'),
+  // Resveratrol 250 mg with red wine extract. The bottle prints 60 softgels. UPC 033984024847. Not the 30.
+  'sg-b488-resveratrol-250-mg-with-red-wine-extract-softgels-60': catalogShot('sg-b488-resveratrol-250-mg-with-red-wine-extract-softgels-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
