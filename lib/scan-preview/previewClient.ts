@@ -3866,6 +3866,13 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Retrieved fronts are Hyaluronic Acid 120 mg, not the collagen complex.
   // Official mark. Per-id only. Not a letter.
   'sg-b487-collagen-hyaluronic-acid-complex-tablets-30': brandMark('solgar-mark.png'),
+  // Vitamins night run 2026-12-08 6:45 AM PT batch 2.
+  // Flaxseed oil 1250 mg. The 250-count front prints Softgels and does not print 250.
+  // Official mark. Per-id only. Not a letter. Not the 100-count bottle.
+  'sg-b487-solgar-flaxseed-oil-1250-mg-softgels-250': brandMark('solgar-mark.png'),
+  // Super GLA 300 mg, 30 softgels. No upright front came back.
+  // Official mark. Per-id only. Not a letter. Not the 60.
+  'sg-b487-super-gla-300-mg-softgels-30': brandMark('solgar-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22867,6 +22874,44 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sg-b487-gaba-500-mg-vegetable-capsules-50': catalogShot('sg-b487-gaba-500-mg-vegetable-capsules-50.jpg'),
   // Alpha lipoic acid 200 mg. The bottle prints 50 vegetable capsules. Not the 600 mg tablets.
   'sg-b487-alpha-lipoic-acid-200-mg-vegetable-capsules-50': catalogShot('sg-b487-alpha-lipoic-acid-200-mg-vegetable-capsules-50.jpg'),
+  // Vitamins night run 2026-12-08 6:45 AM PT batch 2.
+  // Each file is that count or strength's own front. Siblings do not share a photo.
+  // Vitamin B6 100 mg vegetable capsules. The bottle prints 100 capsules. Not the 250.
+  'sg-b487-vitamin-b6-100-mg-vegetable-capsules-100': catalogShot('sg-b487-vitamin-b6-100-mg-vegetable-capsules-100.jpg'),
+  // Vitamin B6 100 mg vegetable capsules. The bottle prints 250 capsules. Not the 100.
+  'sg-b487-vitamin-b6-100-mg-vegetable-capsules-250': catalogShot('sg-b487-vitamin-b6-100-mg-vegetable-capsules-250.jpg'),
+  // Calcium magnesium plus zinc. The bottle prints 250 tablets. Not the 100.
+  'sg-b487-calcium-magnesium-plus-zinc-tablets-250': catalogShot('sg-b487-calcium-magnesium-plus-zinc-tablets-250.jpg'),
+  // Calcium magnesium plus zinc. The bottle prints 100 tablets. Not the 250.
+  'sg-b487-calcium-magnesium-plus-zinc-tablets-100': catalogShot('sg-b487-calcium-magnesium-plus-zinc-tablets-100.jpg'),
+  // Flaxseed oil 1250 mg. The bottle prints 100 softgels. Not the 250.
+  'sg-b487-solgar-flaxseed-oil-1250-mg-softgels-100': catalogShot('sg-b487-solgar-flaxseed-oil-1250-mg-softgels-100.jpg'),
+  // Super GLA 300 mg borage oil. The bottle prints 60 softgels. Not the 30.
+  'sg-b487-super-gla-300-mg-softgels-60': catalogShot('sg-b487-super-gla-300-mg-softgels-60.jpg'),
+  // Potassium. The bottle prints 100 tablets.
+  'sg-b487-solgar-potassium-tablets-100': catalogShot('sg-b487-solgar-potassium-tablets-100.jpg'),
+  // Biotin 5000 mcg. The bottle prints 100 vegetable capsules. Not the 50.
+  'sg-b487-biotin-5000-mcg-vegetable-capsules-100': catalogShot('sg-b487-biotin-5000-mcg-vegetable-capsules-100.jpg'),
+  // Biotin 5000 mcg. The bottle prints 50 vegetable capsules. Not the 100.
+  'sg-b487-biotin-5000-mcg-vegetable-capsules-50': catalogShot('sg-b487-biotin-5000-mcg-vegetable-capsules-50.jpg'),
+  // Lipotropic factors. The bottle prints 100 tablets.
+  'sg-b487-lipotropic-factors-tablets-100': catalogShot('sg-b487-lipotropic-factors-tablets-100.jpg'),
+  // Reduced L-glutathione 250 mg. The bottle prints 60 vegetable capsules. Not the 30.
+  'sg-b487-reduced-l-glutathione-250-mg-vegetable-capsules-60': catalogShot('sg-b487-reduced-l-glutathione-250-mg-vegetable-capsules-60.jpg'),
+  // Reduced L-glutathione 250 mg. The bottle prints 30 vegetable capsules. Not the 60.
+  'sg-b487-reduced-l-glutathione-250-mg-vegetable-capsules-30': catalogShot('sg-b487-reduced-l-glutathione-250-mg-vegetable-capsules-30.jpg'),
+  // L-arginine 500 mg. The bottle prints 50 vegetable capsules. Not the 100 or the 250.
+  'sg-b487-l-arginine-500-mg-vegetable-capsules-50': catalogShot('sg-b487-l-arginine-500-mg-vegetable-capsules-50.jpg'),
+  // L-arginine 500 mg. The bottle prints 100 vegetable capsules. Not the 50 or the 250.
+  'sg-b487-l-arginine-500-mg-vegetable-capsules-100': catalogShot('sg-b487-l-arginine-500-mg-vegetable-capsules-100.jpg'),
+  // L-arginine 500 mg. The bottle prints 250 vegetable capsules. Not the 50 or the 100.
+  'sg-b487-l-arginine-500-mg-vegetable-capsules-250': catalogShot('sg-b487-l-arginine-500-mg-vegetable-capsules-250.jpg'),
+  // Liquid calcium magnesium citrate with vitamin D3, blueberry. The bottle prints 16 fl oz.
+  'sg-b487-liquid-calcium-magnesium-citrate-vitamin-d3-blueberry-16': catalogShot('sg-b487-liquid-calcium-magnesium-citrate-vitamin-d3-blueberry-16.jpg'),
+  // Chelated zinc. The bottle prints 100 tablets. Not the 250.
+  'sg-b487-chelated-zinc-tablets-100': catalogShot('sg-b487-chelated-zinc-tablets-100.jpg'),
+  // Chelated zinc. The bottle prints 250 tablets. Not the 100.
+  'sg-b487-chelated-zinc-tablets-250': catalogShot('sg-b487-chelated-zinc-tablets-250.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
