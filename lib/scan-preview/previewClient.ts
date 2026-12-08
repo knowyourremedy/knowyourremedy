@@ -21570,6 +21570,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'flora-b441-ferritin-60-capsules': catalogShot('flora-b441-ferritin-60-capsules.jpg'),
   // High Lignan flax oil. The bottle prints High Lignan and 8.5 fl oz (250 mL). Not the plain flax oil.
   'flora-b441-high-lignan-flax-8-5oz': catalogShot('flora-b441-high-lignan-flax-8-5oz.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 10.
+  // Upright fronts. Exact name and size. Sibling sizes do not share a file.
+  // High Lignan flax oil. The bottle prints 17 fl oz (500 mL). Not the 8.5 oz.
+  'flora-b441-high-lignan-flax-17oz': catalogShot('flora-b441-high-lignan-flax-17oz.jpg'),
+  // Organic MCT oil. The bottle prints 8.5 fl oz (250 mL). Not the 17 or 32.
+  'flora-b441-mct-oil-8-5oz': catalogShot('flora-b441-mct-oil-8-5oz.jpg'),
+  // Organic MCT oil. The bottle prints 17 fl oz (500 mL). Not the 8.5 or 32.
+  'flora-b441-mct-oil-17oz': catalogShot('flora-b441-mct-oil-17oz.jpg'),
+  // Organic MCT oil. The bottle prints 32 fl oz (941 mL). Not the 17.
+  'flora-b441-mct-oil-32oz': catalogShot('flora-b441-mct-oil-32oz.jpg'),
+  // DHA Vegan Algae. The bottle prints 60 capsules. UPC 061998614228. Not the EPA and DHA softgels.
+  'flora-b441-dha-vegan-algae-60-softgels': catalogShot('flora-b441-dha-vegan-algae-60-softgels.jpg'),
+  // Omega-3 Vegan Algae EPA and DHA. The bottle prints 60 softgels. Not the DHA-only bottle.
+  'flora-b441-omega-3-vegan-algae-60-softgels': catalogShot('flora-b441-omega-3-vegan-algae-60-softgels.jpg'),
+  // Cardio-Essence. The bottle prints 17 fl oz (500 mL).
+  'flora-b441-cardio-essence-17oz': catalogShot('flora-b441-cardio-essence-17oz.jpg'),
+  // Sleep-Essence. The bottle prints 17 fl oz (500 mL). UPC 061998681503.
+  'flora-b441-sleep-essence-17oz': catalogShot('flora-b441-sleep-essence-17oz.jpg'),
+  // Respir-Essence. The bottle prints 17 fl oz (500 mL).
+  'flora-b441-respir-essence-17oz': catalogShot('flora-b441-respir-essence-17oz.jpg'),
+  // SambuGuard Elderberry+. The bottle prints 8.5 fl oz (250 mL).
+  'flora-b441-sambuguard-elderberry-8-5oz': catalogShot('flora-b441-sambuguard-elderberry-8-5oz.jpg'),
+  // Organic Red Beet Crystals. The jar prints 7 oz (200 g).
+  'flora-b441-red-beet-crystals-7oz': catalogShot('flora-b441-red-beet-crystals-7oz.jpg'),
+  // Super 5 lozenges. The bottle prints 60 lozenges.
+  'flora-b442-super-5-60-lozenges': catalogShot('flora-b442-super-5-60-lozenges.jpg'),
+  // Daily Multi Essentials+. The bottle and box print 15 fl oz (445 mL).
+  'flora-b442-daily-multi-15oz': catalogShot('flora-b442-daily-multi-15oz.jpg'),
+  // Kid's Multi Essentials+. The bottle and box print 7.6 fl oz (225 mL).
+  'flora-b442-kids-multi-7-6oz': catalogShot('flora-b442-kids-multi-7-6oz.jpg'),
+  // Flora Iron. The bottle and box print 8.1 fl oz (240 mL). Not the 15 oz.
+  'flora-b442-iron-8-1oz': catalogShot('flora-b442-iron-8-1oz.jpg'),
+  // Flora Iron. The bottle and box print 15 fl oz (445 mL). Not the 8.1 oz.
+  'flora-b442-iron-15oz': catalogShot('flora-b442-iron-15oz.jpg'),
+  // Colon Care 80 Billion. The box and bottle print 30 capsules. Not the 60.
+  'renew-life-b443-colon-care-30': catalogShot('renew-life-b443-colon-care-30.jpg'),
+  // Colon Care 80 Billion. The box and bottle print 60 capsules. Not the 30.
+  'renew-life-b443-colon-care-60': catalogShot('renew-life-b443-colon-care-60.jpg'),
+  // Daily Mood+ 65 Billion. The box and bottle print 60 capsules.
+  'renew-life-b443-daily-mood-60': catalogShot('renew-life-b443-daily-mood-60.jpg'),
+  // Digestive Once Daily 65 Billion. The box and bottle print 30 capsules.
+  'renew-life-b443-digestive-once-daily-30': catalogShot('renew-life-b443-digestive-once-daily-30.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
