@@ -3990,6 +3990,8 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ridgecrest-b281-clearlungs-classic-120': brandMark('ridgecrest-mark.png'),
   'ridgecrest-b281-clearlungs-extra-60': brandMark('ridgecrest-mark.png'),
   'ridgecrest-b281-clearlungs-extra-120': brandMark('ridgecrest-mark.png'),
+  // Rescue 8 has no count-specific pouch. The shared photo prints 4 patches.
+  'goodpatch-b332-rescue-8': brandMark('goodpatch-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23753,6 +23755,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'quantum-b294-cough-lemon-18': catalogShot('quantum-b294-cough-lemon-18.jpg'),
   // Organic cough drops, Bing cherry.
   'quantum-b294-cough-cherry-18': catalogShot('quantum-b294-cough-cherry-18.jpg'),
+  // Daytime run 2026-12-08 batch 45. Cold & Flu.
+  // Elderberry honey syrup. The bottle is the 4 oz. Not the 8 oz.
+  'zand-b300-elderberry-honey-4': catalogShot('zand-b300-elderberry-honey-4.jpg'),
+  // Elderberry honey syrup. The bottle is the 8 oz.
+  'zand-b300-elderberry-honey-8': catalogShot('zand-b300-elderberry-honey-8.jpg'),
+  // Bee propolis throat spray.
+  'zand-b300-propolis-spray-1': catalogShot('zand-b300-propolis-spray-1.jpg'),
+  // Elderberry zinc lozenges.
+  'zand-b301-elderberry-zinc-lozenges-45': catalogShot('zand-b301-elderberry-zinc-lozenges-45.jpg'),
+  // Lemon honey lozenges. Not the elderberry zinc bag.
+  'zand-b301-lemon-honey-lozenges-45': catalogShot('zand-b301-lemon-honey-lozenges-45.jpg'),
+  // Cherry and honey syrup.
+  'zand-b301-cherry-honey-syrup-8': catalogShot('zand-b301-cherry-honey-syrup-8.jpg'),
+  // Orange C gummies.
+  'zand-b301-orange-c-gummies-60': catalogShot('zand-b301-orange-c-gummies-60.jpg'),
+  // Breathe-X.
+  'lifeseasons-b301-breathe-x-allergy-sinus-support': catalogShot('lifeseasons-b301-breathe-x-allergy-sinus-support.jpg'),
+  // Immuni-T.
+  'lifeseasons-b301-immuni-t-immune-support': catalogShot('lifeseasons-b301-immuni-t-immune-support.jpg'),
+  // Lung Capaci-T.
+  'lifeseasons-b301-lung-capaci-t-respiratory-support': catalogShot('lifeseasons-b301-lung-capaci-t-respiratory-support.jpg'),
+  // Super C+ elderberry tablets. Not the PM bottle.
+  'zand-b303-super-c-elderberry-60': catalogShot('zand-b303-super-c-elderberry-60.jpg'),
+  // Zinc elderberry quick melts.
+  'lifeseasons-b303-zinc-elderberry-quick-melts-90': catalogShot('lifeseasons-b303-zinc-elderberry-quick-melts-90.jpg'),
+  // Clinical immunity elderberry gummies.
+  'lifeseasons-b303-elderberry-gummies-75': catalogShot('lifeseasons-b303-elderberry-gummies-75.jpg'),
+  // Olbas oil. The box prints 0.32 fl oz. Not the 1.01 or 1.65.
+  'olbas-b304-oil-032': catalogShot('olbas-b304-oil-032.jpg'),
+  // Rescue. The pouch prints 4 patches. Not the 8.
+  'goodpatch-b307-rescue-4': catalogShot('goodpatch-b307-rescue-4.jpg'),
+  // Olbas oil. The box prints 1.01 fl oz.
+  'olbas-b311-oil-101': catalogShot('olbas-b311-oil-101.jpg'),
+  // Olbas oil. The box prints 1.65 fl oz.
+  'olbas-b311-oil-165': catalogShot('olbas-b311-oil-165.jpg'),
+  // Olbas herbal cough syrup.
+  'olbas-b311-cough-syrup-4': catalogShot('olbas-b311-cough-syrup-4.jpg'),
+  // Comvita bee propolis throat spray, 20 mL.
+  'comvita-b319-propolis-spray-20': catalogShot('comvita-b319-propolis-spray-20.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
