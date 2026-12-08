@@ -23833,6 +23833,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'zand-b355-cherry-honey-4': catalogShot('zand-b355-cherry-honey-4.jpg'),
   // Flu-Tone.
   'energetix-b394-flu-tone': catalogShot('energetix-b394-flu-tone.jpg'),
+  // Daytime run 2026-12-08 batch 47. Last Cold & Flu rows, then Sleep.
+  // Sinus-Tone.
+  'energetix-b394-sinus-tone': catalogShot('energetix-b394-sinus-tone.jpg'),
+  // Throat Spray Tone.
+  'energetix-b394-throat-spray-tone': catalogShot('energetix-b394-throat-spray-tone.jpg'),
+  // Valerian root liquid. The label prints 2 fl oz.
+  'rainbow-b205-valerian-root-liquid-2oz': catalogShot('rainbow-b205-valerian-root-liquid-2oz.jpg'),
+  // Melatonin fast dissolve. The label prints 12 mg and 90 tablets.
+  'rainbow-b207-melatonin-12mg-90': catalogShot('rainbow-b207-melatonin-12mg-90.jpg'),
+  // Dreamy Sleep gummies. The bottle prints 60. Not extra-strength.
+  'goli-b223-dreamy-sleep-60': catalogShot('goli-b223-dreamy-sleep-60.jpg'),
+  // Extra-strength sleep. The bottle prints 50 gummies.
+  'goli-b223-extra-strength-sleep-50': catalogShot('goli-b223-extra-strength-sleep-50.jpg'),
+  // Valerian root capsules. The bottle prints 500 mg and 100.
+  'springvalley-b236-valerian-500-100': catalogShot('springvalley-b236-valerian-500-100.jpg'),
+  // Kids melatonin tablets. The bottle prints grape, 1 mg, and 60.
+  'springvalley-b273-kids-melatonin-1-60': catalogShot('springvalley-b273-kids-melatonin-1-60.jpg'),
+  // Kids melatonin gummies. The bottle prints raspberry, 1 mg, and 60.
+  'springvalley-b273-kids-melatonin-gummy-1-60': catalogShot('springvalley-b273-kids-melatonin-gummy-1-60.jpg'),
+  // Melatonin gummies. The bottle prints strawberry, 5 mg, and 60. Not the 180.
+  'springvalley-b274-melatonin-gummy-5-60': catalogShot('springvalley-b274-melatonin-gummy-5-60.jpg'),
+  // Melatonin gummies. The bottle prints blueberry, 10 mg, and 60.
+  'springvalley-b275-melatonin-gummy-10-60': catalogShot('springvalley-b275-melatonin-gummy-10-60.jpg'),
+  // Melatonin gummies. The bottle prints 5 mg and 180.
+  'springvalley-b275-melatonin-gummy-5-180': catalogShot('springvalley-b275-melatonin-gummy-5-180.jpg'),
+  // Ultra strength melatonin gummies. The bottle prints 12 mg and 60 gummies.
+  'springvalley-b276-melatonin-gummy-12-60': catalogShot('springvalley-b276-melatonin-gummy-12-60.jpg'),
+  // Kids melatonin gummies. The bottle prints 1 mg and 120.
+  'springvalley-b277-kids-melatonin-1-120': catalogShot('springvalley-b277-kids-melatonin-1-120.jpg'),
+  // Fast-dissolve melatonin. The bottle prints 10 mg and 120 tablets.
+  'springvalley-b278-melatonin-fd-10-120': catalogShot('springvalley-b278-melatonin-fd-10-120.jpg'),
+  // Fast-dissolve melatonin. The bottle prints 3 mg and 120 tablets.
+  'springvalley-b278-melatonin-fd-3-120': catalogShot('springvalley-b278-melatonin-fd-3-120.jpg'),
+  // Fast-dissolve melatonin. The bottle prints 12 mg and 60 tablets. Not the gummies.
+  'springvalley-b278-melatonin-fd-12-60': catalogShot('springvalley-b278-melatonin-fd-12-60.jpg'),
+  // Rescue Remedy dropper. The bottle prints 10 mL.
+  'bach-b280-rescue-dropper-10': catalogShot('bach-b280-rescue-dropper-10.jpg'),
+  // Stress Guardian.
+  'bioptimizers-b281-stress-guardian-90': catalogShot('bioptimizers-b281-stress-guardian-90.jpg'),
+  // DreamOn Zen.
+  'ridgecrest-b281-dreamon-60': catalogShot('ridgecrest-b281-dreamon-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
