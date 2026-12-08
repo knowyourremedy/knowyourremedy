@@ -3978,6 +3978,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'springvalley-b273-supergreens-gummy-60': brandMark('springvalley-mark.png'),
   'springvalley-b274-lemon-charcoal-cleanse-16': brandMark('springvalley-mark.png'),
   'springvalley-b274-multi-probiotic-fiber-60': brandMark('springvalley-mark.png'),
+  // Probiotic Breakthrough 30 and 120 have no count-specific front. The shared photo prints 60.
+  'bioptimizers-b291-probiotic-30': brandMark('bioptimizers-mark.png'),
+  'bioptimizers-b291-probiotic-120': brandMark('bioptimizers-mark.png'),
+  // MassZymes 30 and 250 have no count-specific front. The shared photo prints 120.
+  'bioptimizers-b292-masszymes-30': brandMark('bioptimizers-mark.png'),
+  'bioptimizers-b292-masszymes-250': brandMark('bioptimizers-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23593,6 +23599,39 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herbs-b283-dailyherbalbitters-1oz': catalogShot('herbs-b283-dailyherbalbitters-1oz.jpg'),
   // Kidney Tonic liquid. The label prints 1 oz. Not the 2 oz.
   'herbs-b283-kidney-tonic-1oz': catalogShot('herbs-b283-kidney-tonic-1oz.jpg'),
+  // Daytime run 2026-12-08 batch 41. Digestive.
+  // Kidney Tonic liquid. The label prints 2 oz.
+  'herbs-b283-kidney-tonic-2oz': catalogShot('herbs-b283-kidney-tonic-2oz.jpg'),
+  // Kidney Tonic softgels, 60.
+  'herbs-b283-kidney-tonic-softgels-60ct': catalogShot('herbs-b283-kidney-tonic-softgels-60ct.jpg'),
+  // Liver Tonic liquid, 1 oz.
+  'herbs-b283-liver-tonic-1oz': catalogShot('herbs-b283-liver-tonic-1oz.jpg'),
+  // Liver Tonic softgels, 60.
+  'herbs-b283-liver-tonic-softgels-60ct': catalogShot('herbs-b283-liver-tonic-softgels-60ct.jpg'),
+  // ParaFree liquid, 1 oz.
+  'herbs-b283-parafree-1oz': catalogShot('herbs-b283-parafree-1oz.jpg'),
+  // ParaFree softgels, 60.
+  'herbs-b283-parafree-softgels-60ct': catalogShot('herbs-b283-parafree-softgels-60ct.jpg'),
+  // Yeast ReLeaf liquid, 1 oz.
+  'herbs-b283-yeast-releaf-1oz': catalogShot('herbs-b283-yeast-releaf-1oz.jpg'),
+  // Yeast ReLeaf softgels, 60.
+  'herbs-b283-yeast-releaf-softgels-60ct': catalogShot('herbs-b283-yeast-releaf-softgels-60ct.jpg'),
+  // Lemme Curb. The jar prints 30 chews.
+  'lemme-b284-curb-30': catalogShot('lemme-b284-curb-30.jpg'),
+  // Lemme Fiber gummies. The bottle prints 60.
+  'lemme-b284-fiber-60': catalogShot('lemme-b284-fiber-60.jpg'),
+  // Lemme Debloat gummies. Not the capsules.
+  'lemme-b284-debloat-gummy-60': catalogShot('lemme-b284-debloat-gummy-60.jpg'),
+  // Microbiome Breakthrough, creamy chocolate.
+  'bioptimizers-b287-microbiome-choc-30': catalogShot('bioptimizers-b287-microbiome-choc-30.jpg'),
+  // Belly Be Happy.
+  'ridgecrest-b289-belly-be-happy-60': catalogShot('ridgecrest-b289-belly-be-happy-60.jpg'),
+  // Probiotic Breakthrough. The bottle prints 60 capsules. Not 30 or 120.
+  'bioptimizers-b291-probiotic-60': catalogShot('bioptimizers-b291-probiotic-60.jpg'),
+  // MassZymes. The bottle prints 120 capsules. Not 30 or 250.
+  'bioptimizers-b292-masszymes-120': catalogShot('bioptimizers-b292-masszymes-120.jpg'),
+  // kApex. The bottle prints 120 veggie caps.
+  'bioptimizers-b294-kapex-120': catalogShot('bioptimizers-b294-kapex-120.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
