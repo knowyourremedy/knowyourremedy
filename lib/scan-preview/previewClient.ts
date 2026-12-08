@@ -22314,6 +22314,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'c21-b472-27073': catalogShot('c21-b472-27073.jpg'),
   // Melatonin 3 mg. The 90-tablet bottle, not the 200.
   'c21-b472-21240': catalogShot('c21-b472-21240.jpg'),
+  // Vitamins night run 2026-12-08 1:45 AM PT batch 1.
+  // Each file is that count and strength's own front. Siblings do not share a photo.
+  // Melatonin 3 mg. The 200-tablet bottle, not the 90.
+  'c21-b472-22721': catalogShot('c21-b472-22721.jpg'),
+  // Melatonin 5 mg. The bottle prints 120 tablets. Not the 3 mg.
+  'c21-b472-27087': catalogShot('c21-b472-27087.jpg'),
+  // Natural vitamin E 268 mg (400 IU). The bottle prints 110 softgels.
+  'c21-b472-22343': catalogShot('c21-b472-22343.jpg'),
+  // Slow Release Iron. The bottle prints 60 tablets.
+  'c21-b472-27343': catalogShot('c21-b472-27343.jpg'),
+  // Kalos & Splendor Super Collagen + Vitamin C. The bottle prints 180 tablets.
+  'c21-b472-22424': catalogShot('c21-b472-22424.jpg'),
+  // VitaJoy Daily C gummies 250 mg. The bottle prints 60 gummies.
+  'c21-b472-27791': catalogShot('c21-b472-27791.jpg'),
+  // VitaJoy Melatonin gummies 5 mg. The bottle prints 120 gummies. Not the tablets.
+  'c21-b472-27770': catalogShot('c21-b472-27770.jpg'),
+  // Vitamin B-12 1000 mcg prolonged release. The bottle prints 110 tablets. Not the 500 mcg.
+  'c21-b472-21104': catalogShot('c21-b472-21104.jpg'),
+  // Vitamin B-12 500 mcg. The bottle prints 110 tablets. Not prolonged release.
+  'c21-b472-22309': catalogShot('c21-b472-22309.jpg'),
+  // Vitamin C 1000 mg prolonged release. The bottle prints 110 tablets.
+  'c21-b472-21225': catalogShot('c21-b472-21225.jpg'),
+  // Vitamin C 1000 mg. The bottle prints 110 tablets. Not prolonged release.
+  'c21-b472-22433': catalogShot('c21-b472-22433.jpg'),
+  // Vitamin C 500 mg prolonged release. The bottle prints 110 tablets.
+  'c21-b472-21190': catalogShot('c21-b472-21190.jpg'),
+  // Vitamin C 500 mg. The bottle prints 110 tablets. Not the 250 and not prolonged release.
+  'c21-b472-22316': catalogShot('c21-b472-22316.jpg'),
+  // Vitamin C 500 mg. The bottle prints 250 tablets. Not the 110.
+  'c21-b472-22338': catalogShot('c21-b472-22338.jpg'),
+  // Vitamin D3 10 mcg chewable, orange. The bottle prints 110 chewable tablets.
+  'c21-b472-27380': catalogShot('c21-b472-27380.jpg'),
+  // Vitamin D3 10 mcg. The bottle prints 100 tablets. Not the chewable.
+  'c21-b472-22661': catalogShot('c21-b472-22661.jpg'),
+  // Vitamin D3 125 mcg (5000 IU) rapid release. The bottle prints 110 softgels. Not the tablets.
+  'c21-b472-28059': catalogShot('c21-b472-28059.jpg'),
+  // Vitamin D3 125 mcg (5000 IU). The bottle prints 110 tablets. Not the 360.
+  'c21-b472-27288': catalogShot('c21-b472-27288.jpg'),
+  // Vitamin D3 125 mcg (5000 IU). The bottle prints 360 tablets. Wider jar than the 110.
+  'c21-b472-27403': catalogShot('c21-b472-27403.jpg'),
+  // Vitamin D3 250 mcg (10,000 IU) rapid release. The bottle prints 110 softgels. Not the tablets.
+  'c21-b472-28060': catalogShot('c21-b472-28060.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
