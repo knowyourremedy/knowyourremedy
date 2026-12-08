@@ -21655,6 +21655,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'renew-life-b444-daily-balance-60': catalogShot('renew-life-b444-daily-balance-60.jpg'),
   // Women's Daily. The box and bottle print 60 capsules.
   'renew-life-b444-womens-daily-60': catalogShot('renew-life-b444-womens-daily-60.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 12.
+  // Upright fronts from renewlife.com. Exact strength and count. Go Packs do not share a bottle file.
+  // Liver Support. The box and bottle print 90 vegetarian capsules.
+  'renew-life-b444-liver-support-90': catalogShot('renew-life-b444-liver-support-90.jpg'),
+  // Extra Care 30 Billion bottle. The box and bottle print 30 capsules. Not the 60 or the Go Pack.
+  'renew-life-b444-extra-care-30-30': catalogShot('renew-life-b444-extra-care-30-30.jpg'),
+  // Extra Care 30 Billion bottle. The box and bottle print 60 capsules. Not the 30.
+  'renew-life-b444-extra-care-30-60': catalogShot('renew-life-b444-extra-care-30-60.jpg'),
+  // Extra Care 30 Billion Go Pack. The box prints 30 capsules. Not the bottle.
+  'renew-life-b444-extra-care-30-go-30': catalogShot('renew-life-b444-extra-care-30-go-30.jpg'),
+  // Extra Care 50 Billion bottle. The box and bottle print 30 capsules. Not the 60, 90, or Go Packs.
+  'renew-life-b444-extra-care-50-30': catalogShot('renew-life-b444-extra-care-50-30.jpg'),
+  // Extra Care 50 Billion bottle. The box and bottle print 60 capsules. Not the 30 or 90.
+  'renew-life-b444-extra-care-50-60': catalogShot('renew-life-b444-extra-care-50-60.jpg'),
+  // Extra Care 50 Billion bottle. The box and bottle print 90 capsules. Not the 60.
+  'renew-life-b444-extra-care-50-90': catalogShot('renew-life-b444-extra-care-50-90.jpg'),
+  // Extra Care 50 Billion Go Pack. The box prints 30 capsules. Not the 60 Go Pack.
+  'renew-life-b444-extra-care-50-go-30': catalogShot('renew-life-b444-extra-care-50-go-30.jpg'),
+  // Extra Care 50 Billion Go Pack. The box prints 60 capsules. Not the 30 Go Pack.
+  'renew-life-b444-extra-care-50-go-60': catalogShot('renew-life-b444-extra-care-50-go-60.jpg'),
+  // Adult 50+ 30 Billion. The box and bottle print 30 capsules. Not the 60 or 90.
+  'renew-life-b444-50-plus-30': catalogShot('renew-life-b444-50-plus-30.jpg'),
+  // Adult 50+ 30 Billion. The box and bottle print 60 capsules. Not the 30 or 90.
+  'renew-life-b444-50-plus-60': catalogShot('renew-life-b444-50-plus-60.jpg'),
+  // Adult 50+ 30 Billion. The box and bottle print 90 capsules. Not the 60.
+  'renew-life-b444-50-plus-90': catalogShot('renew-life-b444-50-plus-90.jpg'),
+  // Everyday Care 15 Billion bottle. The box and bottle print 30 capsules. Not the 60 or the Go Pack.
+  'renew-life-b444-everyday-15-30': catalogShot('renew-life-b444-everyday-15-30.jpg'),
+  // Everyday Care 15 Billion bottle. The box and bottle print 60 capsules. Not the 30.
+  'renew-life-b444-everyday-15-60': catalogShot('renew-life-b444-everyday-15-60.jpg'),
+  // Everyday Care 15 Billion Go Pack. The box prints 30 capsules. Not the bottle.
+  'renew-life-b444-everyday-15-go-30': catalogShot('renew-life-b444-everyday-15-go-30.jpg'),
+  // Men's Care 50 Billion. The box prints Men's Once Daily, 50 billion, and 30 capsules.
+  'renew-life-b444-mens-care-30': catalogShot('renew-life-b444-mens-care-30.jpg'),
+  // Men's Complete 90 Billion. The box and bottle print 90 billion and 30 capsules.
+  'renew-life-b444-mens-complete-30': catalogShot('renew-life-b444-mens-complete-30.jpg'),
+  // Dr. Formulated 70 Billion. The box prints 70 billion and 30 capsules.
+  'renew-life-b444-dr-70-30': catalogShot('renew-life-b444-dr-70-30.jpg'),
+  // Women's Care 15 Billion Go Pack. The box prints 15 billion and 30 capsules. Not the 25 billion bottle.
+  'renew-life-b444-womens-care-15-go-30': catalogShot('renew-life-b444-womens-care-15-go-30.jpg'),
+  // Women's Care 25 Billion. The box and bottle print 25 billion and 30 capsules.
+  'renew-life-b444-womens-care-25-30': catalogShot('renew-life-b444-womens-care-25-30.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
