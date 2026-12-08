@@ -3939,6 +3939,16 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Jock itch cream. The brand pack shot is on a blocked Bayer CDN, and a
   // retailer search did not turn up a Tinactin jock-itch cream front.
   'tinactin-b257-jock-cream-15g': brandMark('tinactin-mark.png'),
+  // Current ritual.com prenatal is the citrus formula, not this row.
+  'ritual-womens-prenatal-multi': brandMark('ritual-mark.png'),
+  // Sprouts prenatal gummies. No upright Sprouts carton turned up.
+  'sprouts-prenatal-gummies': brandMark('sprouts-mark.png'),
+  // myKind prenatal. The brand page did not serve a pack shot.
+  'gol-mykind-prenatal': brandMark('garden-of-life-mark.png'),
+  // Real Food prenatal. No upright wellmade carton turned up.
+  'wellmade-real-food-prenatal': brandMark('wellmade-mark.png'),
+  // Prenatal DHA. The brand page did not serve this bottle.
+  'nordic-prenatal-dha': brandMark('nordic-naturals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23362,6 +23372,37 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herbs-b283-mullein-garlic-ear-drops-1oz': catalogShot('herbs-b283-mullein-garlic-ear-drops-1oz.jpg'),
   // Digital Blue. The bottle and box print 60 softgels. Not See Lutein.
   'quantum-b287-digital-blue-60': catalogShot('quantum-b287-digital-blue-60.jpg'),
+  // Daytime run 2026-12-08 batch 35. Eye and Ear finishes, then Prenatal.
+  // Macula 30+. The box prints 60 softgels. Not See Lutein and not Digital Blue.
+  'quantum-b287-macula-30': catalogShot('quantum-b287-macula-30.jpg'),
+  // Organic Tears. The bottle is the 10 mL dropper.
+  'eyeganics-b303-organic-tears-10': catalogShot('eyeganics-b303-organic-tears-10.jpg'),
+  // Ear oil. The carton prints 0.5 fl oz. Not the 1 fl oz.
+  'wallys-b305-ear-oil-05': catalogShot('wallys-b305-ear-oil-05.jpg'),
+  // Ear oil. The carton prints 1 fl oz.
+  'wallys-b309-ear-oil-10': catalogShot('wallys-b309-ear-oil-10.jpg'),
+  // Core Bilberry.
+  'energetix-b394-core-bilberry': catalogShot('energetix-b394-core-bilberry.jpg'),
+  // Baby and Me 2 prenatal probiotic. The bottle prints 60 capsules.
+  'megafood-baby-me-2-prenatal-probiotic-lgg': catalogShot('megafood-baby-me-2-prenatal-probiotic-lgg.jpg'),
+  // Alive prenatal gummy. Not the premium softgel box.
+  'natures-way-alive-prenatal-gummy': catalogShot('natures-way-alive-prenatal-gummy.jpg'),
+  // Alive premium prenatal. The box prints 60 vegan softgels.
+  'natures-way-alive-premium-prenatal': catalogShot('natures-way-alive-premium-prenatal.jpg'),
+  // Black cohosh premium extract. The bottle prints 120 capsules. Not the root.
+  'natures-way-black-cohosh-premium-extract': catalogShot('natures-way-black-cohosh-premium-extract.jpg'),
+  // Black cohosh root. The bottle prints 100 capsules.
+  'natures-way-black-cohosh-root': catalogShot('natures-way-black-cohosh-root.jpg'),
+  // Dong quai root. The bottle prints 100 capsules.
+  'natures-way-dong-quai-root': catalogShot('natures-way-dong-quai-root.jpg'),
+  // Red clover blossom. The bottle prints 100 capsules.
+  'natures-way-red-clover-blossom-herb': catalogShot('natures-way-red-clover-blossom-herb.jpg'),
+  // Vitex fruit. The bottle prints 100 capsules.
+  'natures-way-vitex-fruit': catalogShot('natures-way-vitex-fruit.jpg'),
+  // Postnatal multivitamin. The bottle prints Postnatal. Not the prenatal.
+  'ritual-womens-postnatal-multi': catalogShot('ritual-womens-postnatal-multi.jpg'),
+  // Postnatal probiotic. The bottle prints 30 count.
+  'lovebug-postnatal-probiotic': catalogShot('lovebug-postnatal-probiotic.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
