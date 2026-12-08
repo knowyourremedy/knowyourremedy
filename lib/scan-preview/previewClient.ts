@@ -3819,6 +3819,9 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Vitamins daytime run 2026-12-08 batch 11.
   // Live 3-Day Cleanse front is 6 morning plus 6 evening capsules. Not the 24-count.
   'renew-life-b444-3-day-24': brandMark('renew-life-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 16.
+  // Delicious Fruit liquid page hero prints Fruit Punch. Not that sibling flavor.
+  'neocell-b448-fruit-liquid-16': brandMark('neocell-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -21823,6 +21826,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'neocell-b447-biotin-gummies-72': catalogShot('neocell-b447-biotin-gummies-72.jpg'),
   // Women's Multi Gummies. The bottle prints 120 gummies.
   'neocell-b448-womens-gummies-120': catalogShot('neocell-b448-womens-gummies-120.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 16. Each count, size, and flavor is its own front.
+  // Women's Multi Gummies Advanced. The bottle prints 80 gummies.
+  'neocell-b448-womens-gummies-80': catalogShot('neocell-b448-womens-gummies-80.jpg'),
+  // Beauty Builder Hair, Skin & Nails. The bottle prints 60 lemon gummies.
+  'neocell-b448-beauty-builder-gummies-60': catalogShot('neocell-b448-beauty-builder-gummies-60.jpg'),
+  // Biotin Beauty. The pouch prints 30 acai soft chews.
+  'neocell-b448-biotin-chews-30': catalogShot('neocell-b448-biotin-chews-30.jpg'),
+  // Hyaluronic Acid 125 mg. The bottle prints 60 vegan capsules.
+  'neocell-b448-ha-125-60': catalogShot('neocell-b448-ha-125-60.jpg'),
+  // Keratin Hair Volumizer. The bottle prints 60 capsules.
+  'neocell-b448-keratin-60': catalogShot('neocell-b448-keratin-60.jpg'),
+  // Phytoceramides Complex. The bottle prints 60 vegan capsules.
+  'neocell-b448-phytoceramides-60': catalogShot('neocell-b448-phytoceramides-60.jpg'),
+  // Marine Collagen + Hyaluronic Acid. The bottle prints 120 capsules.
+  'neocell-b448-marine-120': catalogShot('neocell-b448-marine-120.jpg'),
+  // Marine Collagen + Hyaluronic Acid. The bottle prints 300 capsules.
+  'neocell-b448-marine-300': catalogShot('neocell-b448-marine-300.jpg'),
+  // Biotin 10,000 mcg Fast Dissolve. The bottle prints 180 tablets.
+  'neocell-b448-biotin-fastdissolve-180': catalogShot('neocell-b448-biotin-fastdissolve-180.jpg'),
+  // Grassfed Collagen Peptides. The tub prints Berry Lemon 6.7 oz.
+  'neocell-b448-berry-lemon-6-7oz': catalogShot('neocell-b448-berry-lemon-6-7oz.jpg'),
+  // Biotin + Collagen Beauty Drops. The bottle prints 2 fl oz citrus fusion.
+  'neocell-b448-beauty-drops-2oz': catalogShot('neocell-b448-beauty-drops-2oz.jpg'),
+  // Multi Collagen liquid vials. The carton prints 6 single-serve vials.
+  'neocell-b448-vials-6': catalogShot('neocell-b448-vials-6.jpg'),
+  // Multi Collagen + Biotin liquid. The bottle prints fruit punch 16 fl oz.
+  'neocell-b448-fruit-punch-liquid-16': catalogShot('neocell-b448-fruit-punch-liquid-16.jpg'),
+  // Biotin 10,000 mcg liquid. The bottle prints 2 fl oz berry.
+  'neocell-b449-biotin-liquid-2oz': catalogShot('neocell-b449-biotin-liquid-2oz.jpg'),
+  // Vitamin E Oil. The bottle prints 30,000 IU and 2.5 fl oz.
+  'neocell-b449-vitamin-e-oil-2-5oz': catalogShot('neocell-b449-vitamin-e-oil-2-5oz.jpg'),
+  // Collagen Beauty Bursts. The pouch prints 60 fruit punch soft chews.
+  'neocell-b449-beauty-bursts-60': catalogShot('neocell-b449-beauty-bursts-60.jpg'),
+  // Biotin Hair Revitalizer. The bottle prints 300 softgels.
+  'neocell-b449-biotin-hair-300': catalogShot('neocell-b449-biotin-hair-300.jpg'),
+  // Creatine Powder. The tub prints 150 grams of creatine monohydrate.
+  'emerald-labs-b450-creatine-powder': catalogShot('emerald-labs-b450-creatine-powder.jpg'),
+  // Leaky Gut Health. The tub prints 183 grams (6.45 oz) powder.
+  'emerald-labs-b450-leaky-gut': catalogShot('emerald-labs-b450-leaky-gut.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
