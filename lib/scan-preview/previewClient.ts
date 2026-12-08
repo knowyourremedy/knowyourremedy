@@ -21947,6 +21947,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'emerald-labs-b455-cerebral-calm-60': catalogShot('emerald-labs-b455-cerebral-calm-60.jpg'),
   // Elevated Mood. The bottle prints 60 capsules. UPC 743650003693.
   'emerald-labs-b455-elevated-mood-60': catalogShot('emerald-labs-b455-elevated-mood-60.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 19. Each formula and count is its own bottle.
+  // Hashimune Health. The bottle prints 60 capsules. UPC 743650003679.
+  'emerald-labs-b455-hashimune-60': catalogShot('emerald-labs-b455-hashimune-60.jpg'),
+  // Allergy Health. The bottle prints 90 capsules. UPC 743650002283.
+  'emerald-labs-b455-allergy-90': catalogShot('emerald-labs-b455-allergy-90.jpg'),
+  // Vision Health. The bottle prints 60 capsules. UPC 743650003488.
+  'emerald-labs-b455-vision-60': catalogShot('emerald-labs-b455-vision-60.jpg'),
+  // Testosterone Health. The bottle prints 90 capsules.
+  'emerald-labs-b455-testosterone-90': catalogShot('emerald-labs-b455-testosterone-90.jpg'),
+  // Vitamin D3+K2. The bottle prints 5,000 IU and 60 capsules.
+  'emerald-labs-b455-d3-k2-60': catalogShot('emerald-labs-b455-d3-k2-60.jpg'),
+  // Estrogen Detox. The bottle prints 60 capsules. UPC 743650003563.
+  'emerald-labs-b455-estrogen-60': catalogShot('emerald-labs-b455-estrogen-60.jpg'),
+  // Adrenal Health. The bottle prints 60 capsules. UPC 743650002191.
+  'emerald-labs-b455-adrenal-60': catalogShot('emerald-labs-b455-adrenal-60.jpg'),
+  // B-Healthy. The bottle prints 60 capsules. UPC 743650002290.
+  'emerald-labs-b455-b-healthy-60': catalogShot('emerald-labs-b455-b-healthy-60.jpg'),
+  // B-Healthy. The bottle prints 120 capsules. UPC 743650003457.
+  'emerald-labs-b455-b-healthy-120': catalogShot('emerald-labs-b455-b-healthy-120.jpg'),
+  // Blood Pressure Health. The bottle prints 90 capsules. UPC 743650002238.
+  'emerald-labs-b455-blood-pressure-90': catalogShot('emerald-labs-b455-blood-pressure-90.jpg'),
+  // Joint Health. The bottle prints 90 capsules. UPC 743650002276.
+  'emerald-labs-b455-joint-90': catalogShot('emerald-labs-b455-joint-90.jpg'),
+  // Cholesterol Health. The bottle prints 90 capsules. UPC 743650002252.
+  'emerald-labs-b455-cholesterol-90': catalogShot('emerald-labs-b455-cholesterol-90.jpg'),
+  // Prostate Health. The bottle prints 90 capsules. UPC 743650002207.
+  'emerald-labs-b455-prostate-90': catalogShot('emerald-labs-b455-prostate-90.jpg'),
+  // Thyroid Health. The bottle prints 60 capsules. UPC 743650002245.
+  'emerald-labs-b455-thyroid-60': catalogShot('emerald-labs-b455-thyroid-60.jpg'),
+  // Blood Sugar Health. The bottle prints 60 capsules. UPC 743650002160.
+  'emerald-labs-b455-blood-sugar-60': catalogShot('emerald-labs-b455-blood-sugar-60.jpg'),
+  // Heart Health. The bottle prints 90 capsules. UPC 743650002269.
+  'emerald-labs-b455-heart-90': catalogShot('emerald-labs-b455-heart-90.jpg'),
+  // Anti-Aging Cellular Complex. The bottle prints 60 capsules. UPC 743650002092.
+  'emerald-labs-b455-anti-aging-60': catalogShot('emerald-labs-b455-anti-aging-60.jpg'),
+  // Sleep Health. The bottle prints 60 capsules. UPC 743650003495.
+  'emerald-labs-b455-sleep-60': catalogShot('emerald-labs-b455-sleep-60.jpg'),
+  // Weight Loss Health. The bottle prints 60 capsules. UPC 743650003259.
+  'emerald-labs-b455-weight-60': catalogShot('emerald-labs-b455-weight-60.jpg'),
+  // Glucosamine Chondroitin MSM. The bottle prints 120 capsules.
+  'emerald-labs-b455-glucosamine-120': catalogShot('emerald-labs-b455-glucosamine-120.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
