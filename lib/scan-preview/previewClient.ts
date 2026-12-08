@@ -3934,6 +3934,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'cymbiotika-b505-adrenal-super-tonic': brandMark('cymbiotika-mark.png'),
   // Cordyceps 30. The live bottle is 60 gummies. Not that sibling.
   'fungies-b506-cordyceps-30': brandMark('fungies-mark.png'),
+  // Sunflower-oil Best Multi, 60. The brand-shop bottle is the vegetable-oil 60.
+  'fungies-b506-multi-60-sunflower': brandMark('fungies-mark.png'),
+  // Jock itch cream. The brand pack shot is on a blocked Bayer CDN, and a
+  // retailer search did not turn up a Tinactin jock-itch cream front.
+  'tinactin-b257-jock-cream-15g': brandMark('tinactin-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23279,6 +23284,43 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'fungies-b506-multi-60': catalogShot('fungies-b506-multi-60.jpg'),
   // Cordyceps. The bottle prints 60 gummies. Not the 30.
   'fungies-b506-cordyceps-60': catalogShot('fungies-b506-cordyceps-60.jpg'),
+  // Daytime run 2026-12-08 batch 33. Last Vitamins letters, then Allergies, then First Aid.
+  // Best multi 30. The bottle prints 30 pectin gummies. Not the 60.
+  'fungies-b506-multi-30': catalogShot('fungies-b506-multi-30.jpg'),
+  // Tremella. The bottle prints 60 pectin gummies.
+  'fungies-b507-tremella-60': catalogShot('fungies-b507-tremella-60.jpg'),
+  // Reishi. The bottle prints 60 pectin gummies.
+  'fungies-b507-reishi-60': catalogShot('fungies-b507-reishi-60.jpg'),
+  // Lion's mane 30. The bottle prints 30 pectin gummies. Not the 60.
+  'fungies-b507-lions-mane-30': catalogShot('fungies-b507-lions-mane-30.jpg'),
+  // Lion's mane, fruits and veggies. The bottle prints 45 pectin gummies.
+  'fungies-b507-fruits-veggies-45': catalogShot('fungies-b507-fruits-veggies-45.jpg'),
+  // SinusClear. The bottle prints 60 caps.
+  'ridgecrest-b281-sinusclear-60': catalogShot('ridgecrest-b281-sinusclear-60.jpg'),
+  // Allertonic liquid. The label prints 1 fluid ounce. Not the 2 oz.
+  'herbs-b283-allertonic-1oz': catalogShot('herbs-b283-allertonic-1oz.jpg'),
+  // Allertonic liquid. The label prints 2 fluid ounces.
+  'herbs-b283-allertonic-2oz': catalogShot('herbs-b283-allertonic-2oz.jpg'),
+  // Allertonic softgels. The label prints 60 softgels. Not the 120.
+  'herbs-b283-allertonic-softgels-60ct': catalogShot('herbs-b283-allertonic-softgels-60ct.jpg'),
+  // Allertonic softgels. The label prints 120 softgels.
+  'herbs-b283-allertonic-softgels-120ct': catalogShot('herbs-b283-allertonic-softgels-120ct.jpg'),
+  // Congest Free. The label prints 1 fluid ounce.
+  'herbs-b283-congest-free-1oz': catalogShot('herbs-b283-congest-free-1oz.jpg'),
+  // Aller-Chord A. The label prints 59.1 mL. Not Aller-Chord F.
+  'energetix-b394-aller-chord-a': catalogShot('energetix-b394-aller-chord-a.jpg'),
+  // Aller-Chord F.
+  'energetix-b394-aller-chord-f': catalogShot('energetix-b394-aller-chord-f.jpg'),
+  // AZO Yeast Plus. The brand hero is the 60-tablet box.
+  'azo-b247-yeast-plus-60': catalogShot('azo-b247-yeast-plus-60.jpg'),
+  // Athlete's foot cream. The carton prints 15 g (1/2 oz). Not the 30 g.
+  'tinactin-b247-af-cream-15g': catalogShot('tinactin-b247-af-cream-15g.jpg'),
+  // Athlete's foot cream. The carton prints 30 g (1 oz).
+  'tinactin-b251-af-cream-30g': catalogShot('tinactin-b251-af-cream-30g.jpg'),
+  // Liquid spray. The can prints 150 g (5.3 oz). Not a powder spray.
+  'tinactin-b251-liquid-spray-150g': catalogShot('tinactin-b251-liquid-spray-150g.jpg'),
+  // Jock itch powder spray. The can prints jock itch, talc free, 4.6 oz.
+  'tinactin-b257-powder-spray-jock': catalogShot('tinactin-b257-powder-spray-jock.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
