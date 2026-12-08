@@ -3992,6 +3992,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ridgecrest-b281-clearlungs-extra-120': brandMark('ridgecrest-mark.png'),
   // Rescue 8 has no count-specific pouch. The shared photo prints 4 patches.
   'goodpatch-b332-rescue-8': brandMark('goodpatch-mark.png'),
+  // Rescue 16, 28, and 40 have no count-specific pouch. The shared photo prints 4 patches.
+  'goodpatch-b332-rescue-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-rescue-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-rescue-40': brandMark('goodpatch-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23794,6 +23798,41 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'olbas-b311-cough-syrup-4': catalogShot('olbas-b311-cough-syrup-4.jpg'),
   // Comvita bee propolis throat spray, 20 mL.
   'comvita-b319-propolis-spray-20': catalogShot('comvita-b319-propolis-spray-20.jpg'),
+  // Daytime run 2026-12-08 batch 46. Cold & Flu.
+  // Olbas inhaler.
+  'olbas-b334-inhaler': catalogShot('olbas-b334-inhaler.jpg'),
+  // Olbas breathe easy patches. The card prints 6.
+  'olbas-b334-patches-6': catalogShot('olbas-b334-patches-6.jpg'),
+  // Lemon zinc lozenges.
+  'zand-b339-lemon-zinc-lozenges-45': catalogShot('zand-b339-lemon-zinc-lozenges-45.jpg'),
+  // Immune Fast sweet elderberry.
+  'zand-b339-immune-fast-elderberry-30': catalogShot('zand-b339-immune-fast-elderberry-30.jpg'),
+  // Cherry echinacea zinc lozenges.
+  'zand-b340-cherry-echinacea-lozenges-45': catalogShot('zand-b340-cherry-echinacea-lozenges-45.jpg'),
+  // Elderberry zinc gummies.
+  'zand-b340-elderberry-zinc-gummies-60': catalogShot('zand-b340-elderberry-zinc-gummies-60.jpg'),
+  // Orange C lozenges.
+  'zand-b341-orange-c-lozenges-45': catalogShot('zand-b341-orange-c-lozenges-45.jpg'),
+  // Lemon and honey vitamin C syrup.
+  'zand-b341-lemon-honey-syrup': catalogShot('zand-b341-lemon-honey-syrup.jpg'),
+  // Kids cherry and honey syrup, 4 fl oz.
+  'zand-b341-kids-cherry-syrup-4': catalogShot('zand-b341-kids-cherry-syrup-4.jpg'),
+  // Elderberry syrup for kids, 4 fl oz.
+  'zand-b341-elderberry-kids-syrup-4': catalogShot('zand-b341-elderberry-kids-syrup-4.jpg'),
+  // Insure herbal liquid. The label prints 8 fl oz. Not the 4 oz.
+  'zand-b341-insure-liquid-8': catalogShot('zand-b341-insure-liquid-8.jpg'),
+  // Elderberry syrup with cane alcohol. The label prints 4 fl oz. Not the Grade A honey bottles.
+  'zand-b341-elderberry-honey-cane-4': catalogShot('zand-b341-elderberry-honey-cane-4.jpg'),
+  // Immune Fast zesty orange.
+  'zand-b341-immune-fast-orange-30': catalogShot('zand-b341-immune-fast-orange-30.jpg'),
+  // Mullein-X children's cough syrup.
+  'naturesanswer-b342-kids-mullein-cough-4': catalogShot('naturesanswer-b342-kids-mullein-cough-4.jpg'),
+  // Mullein-X nighttime. Not the children's bottle.
+  'naturesanswer-b342-mullein-pm-4': catalogShot('naturesanswer-b342-mullein-pm-4.jpg'),
+  // Cherry and honey syrup. The label prints 4 fl oz. Not the 8 oz.
+  'zand-b355-cherry-honey-4': catalogShot('zand-b355-cherry-honey-4.jpg'),
+  // Flu-Tone.
+  'energetix-b394-flu-tone': catalogShot('energetix-b394-flu-tone.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
