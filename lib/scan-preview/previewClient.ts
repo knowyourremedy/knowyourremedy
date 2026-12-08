@@ -3877,6 +3877,13 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Vitamin B6 50 mg, 100 tablets. The fronts that turned up say Food Supplement.
   // Official mark. Per-id only. Not a letter. Not the 25 mg or 100 mg bottles.
   'sg-b487-vitamin-b6-50-mg-tablets-100': brandMark('solgar-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 25.
+  // Calcium citrate with D3, 120. The 240 front is a different file. This UPC's front file is not on the brand CDN.
+  'sg-b487-calcium-citrate-with-vitamin-d3-tablets-120': brandMark('solgar-mark.png'),
+  // Ubiquinol 100 mg, 7 softgels. The live page lists a 50-count, not this 7-count.
+  'sg-b487-ubiquinol-100-mg-reduced-coq-10-softgels-7': brandMark('solgar-mark.png'),
+  // Calcium magnesium citrate, 50. The 100 and 250 have their own fronts. This count's file is not on the brand CDN.
+  'sg-b487-calcium-magnesium-citrate-tablets-50': brandMark('solgar-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22934,6 +22941,42 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'sg-b487-calcium-magnesium-with-vitamin-d3-tablets-300': catalogShot('sg-b487-calcium-magnesium-with-vitamin-d3-tablets-300.jpg'),
   // Vitamin C 1000 mg. The bottle prints 90 tablets.
   'sg-b487-solgar-vitamin-c-1000-mg-tablets-90': catalogShot('sg-b487-solgar-vitamin-c-1000-mg-tablets-90.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 25. Each count is its own Solgar front, matched by UPC.
+  // Cran Flora plus Ester-C. The bottle prints 60 vegetable capsules. UPC 033984314054.
+  'sg-b487-cran-flora-with-probiotics-plus-ester-c-vegetable-capsules-60': catalogShot('sg-b487-cran-flora-with-probiotics-plus-ester-c-vegetable-capsules-60.jpg'),
+  // Brewer's yeast 7 1/2 grains with B12. The bottle prints 250 tablets. UPC 033984004009.
+  'sg-b487-brewers-yeast-7-1-2-grains-tablets-with-vitamin-b12-250': catalogShot('sg-b487-brewers-yeast-7-1-2-grains-tablets-with-vitamin-b12-250.jpg'),
+  // Niacin 100 mg. The bottle prints 100 tablets. UPC 033984018600.
+  'sg-b487-niacin-vitamin-b3-100-mg-tablets-100': catalogShot('sg-b487-niacin-vitamin-b3-100-mg-tablets-100.jpg'),
+  // Calcium citrate with vitamin D3. The bottle prints 240 tablets. UPC 033984004320. Not the 120.
+  'sg-b487-calcium-citrate-with-vitamin-d3-tablets-240': catalogShot('sg-b487-calcium-citrate-with-vitamin-d3-tablets-240.jpg'),
+  // L-lysine 500 mg. The bottle prints 250 vegetable capsules. UPC 033984016828. Not the 100.
+  'sg-b487-l-lysine-500-mg-vegetable-capsules-250': catalogShot('sg-b487-l-lysine-500-mg-vegetable-capsules-250.jpg'),
+  // L-lysine 500 mg. The bottle prints 100 vegetable capsules. UPC 033984016811. Not the 250.
+  'sg-b487-l-lysine-500-mg-vegetable-capsules-100': catalogShot('sg-b487-l-lysine-500-mg-vegetable-capsules-100.jpg'),
+  // Glycine 500 mg. The bottle prints 100 vegetable capsules. UPC 033984013704.
+  'sg-b487-glycine-500-mg-vegetable-capsules-100': catalogShot('sg-b487-glycine-500-mg-vegetable-capsules-100.jpg'),
+  // Chelated manganese. The bottle prints 100 tablets. UPC 033984007208.
+  'sg-b487-chelated-manganese-tablets-100': catalogShot('sg-b487-chelated-manganese-tablets-100.jpg'),
+  // Calcium magnesium citrate. The bottle prints 100 tablets. UPC 033984005099. Not the 50 or the 250.
+  'sg-b487-calcium-magnesium-citrate-tablets-100': catalogShot('sg-b487-calcium-magnesium-citrate-tablets-100.jpg'),
+  // Calcium magnesium citrate. The bottle prints 250 tablets. UPC 033984005105. Not the 50 or the 100.
+  'sg-b487-calcium-magnesium-citrate-tablets-250': catalogShot('sg-b487-calcium-magnesium-citrate-tablets-250.jpg'),
+  // L-glutamine 1000 mg. The bottle prints 60 tablets. UPC 033984012547.
+  'sg-b487-l-glutamine-1000-mg-tablets-60': catalogShot('sg-b487-l-glutamine-1000-mg-tablets-60.jpg'),
+  // Tonalin CLA 1300 mg. The bottle prints 60 softgels. UPC 033984027145.
+  'sg-b487-tonalin-cla-1300-mg-softgels-60': catalogShot('sg-b487-tonalin-cla-1300-mg-softgels-60.jpg'),
+  // L-arginine 1000 mg. The bottle prints 90 tablets. UPC 033984001503.
+  'sg-b487-l-arginine-1000-mg-tablets-90': catalogShot('sg-b487-l-arginine-1000-mg-tablets-90.jpg'),
+  // Zinc citrate 30 mg. The bottle prints 100 vegetable capsules. UPC 033984036703.
+  'sg-b487-zinc-citrate-30-mg-vegetable-capsules-100': catalogShot('sg-b487-zinc-citrate-30-mg-vegetable-capsules-100.jpg'),
+  // Vitamin B12 500 mcg. The bottle prints 100 vegetable capsules. UPC 033984032101. Not the 250 or the tablets.
+  'sg-b487-vitamin-b12-500-mcg-vegetable-capsules-100': catalogShot('sg-b487-vitamin-b12-500-mcg-vegetable-capsules-100.jpg'),
+  // Vitamin B12 500 mcg. The bottle prints 250 vegetable capsules. UPC 033984032118. Not the 100.
+  'sg-b487-vitamin-b12-500-mcg-vegetable-capsules-250': catalogShot('sg-b487-vitamin-b12-500-mcg-vegetable-capsules-250.jpg'),
+  // Vitamin B12 100 mcg. The bottle prints 100 tablets. UPC 033984031807. Not the 500 mcg capsules.
+  'sg-b487-vitamin-b12-100-mcg-tablets-100': catalogShot('sg-b487-vitamin-b12-100-mcg-tablets-100.jpg'),
+};
   // Lutein 20 mg. The bottle prints 60 softgels.
   'sg-b487-solgar-lutein-20-mg-softgels-60': catalogShot('sg-b487-solgar-lutein-20-mg-softgels-60.jpg'),
   // Chelated iron. The bottle prints 100 tablets. Not gentle iron.
