@@ -3825,6 +3825,9 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Vitamins daytime run 2026-12-08 batch 20.
   // Green Tea Fat Metabolizer page sells 75 and 150 counts. The row names neither.
   'irwin-b457-green-tea-fat-metabolizer': brandMark('irwin-naturals-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 21.
+  // Testosterone UP RED page sells 60 and 100 counts. The row names neither.
+  'irwin-b462-testosterone-up-red': brandMark('irwin-naturals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22030,6 +22033,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'irwin-b459-next-level-steel-libido-v2': catalogShot('irwin-b459-next-level-steel-libido-v2.jpg'),
   // Triple-Source Magnesium + Ashwagandha. The bottle prints 60 liquid soft-gels.
   'irwin-b459-triple-source-magnesium-ashwagandha': catalogShot('irwin-b459-triple-source-magnesium-ashwagandha.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 21. Each formula keeps the count printed on its own bottle.
+  // Stress-Defy Detox v2 gummies. The bottle prints 30 mixed berry gummies.
+  'irwin-b460-stress-defy-detox-v2-gummies': catalogShot('irwin-b460-stress-defy-detox-v2-gummies.jpg'),
+  // Daily-Multi Testosterone UP. The bottle prints 60 liquid soft-gels.
+  'irwin-b460-daily-multi-testosterone-up-booster-for-men': catalogShot('irwin-b460-daily-multi-testosterone-up-booster-for-men.jpg'),
+  // Maca Root and Ashwagandha. The bottle prints 75 liquid soft-gels.
+  'irwin-b460-maca-root-and-ashwagandha': catalogShot('irwin-b460-maca-root-and-ashwagandha.jpg'),
+  // Next-Level Extra Strength Testosterone UP V2. The bottle prints 60 liquid soft-gels.
+  'irwin-b461-next-level-extra-strength-testosterone-up-v2': catalogShot('irwin-b461-next-level-extra-strength-testosterone-up-v2.jpg'),
+  // L-Citrulline + L-Arginine. The bottle prints 60 liquid soft-gels.
+  'irwin-b461-l-citrulline-l-arginine': catalogShot('irwin-b461-l-citrulline-l-arginine.jpg'),
+  // Power-Male Horny Goat Weed. The bottle prints 60 liquid soft-gels.
+  'irwin-b461-power-male-horny-goat-weed': catalogShot('irwin-b461-power-male-horny-goat-weed.jpg'),
+  // Turbo-Energy Libido-Max RED. The bottle prints 72 liquid soft-gels.
+  'irwin-b462-turbo-energy-libido-max-red': catalogShot('irwin-b462-turbo-energy-libido-max-red.jpg'),
+  // Good Mood Sleep PM. The bottle prints 54 liquid soft-gels.
+  'irwin-b462-good-mood-sleep-pm': catalogShot('irwin-b462-good-mood-sleep-pm.jpg'),
+  // Thermo-Burn. The bottle prints 66 liquid soft-gels.
+  'irwin-b462-thermo-burn-stubborn-fat-metabolizer': catalogShot('irwin-b462-thermo-burn-stubborn-fat-metabolizer.jpg'),
+  // Daily Gentle Cleanse. The bottle prints 60 liquid soft-gels.
+  'irwin-b462-daily-gentle-cleanse': catalogShot('irwin-b462-daily-gentle-cleanse.jpg'),
+  // One-Per-Day Mega B-12. The bottle prints 60 liquid soft-gels.
+  'irwin-b462-one-per-day-mega-b-12': catalogShot('irwin-b462-one-per-day-mega-b-12.jpg'),
+  // High Potency D3 & K2 + turmeric. The bottle prints 60 liquid soft-gels.
+  'irwin-b462-high-potency-d3-k2-turmeric': catalogShot('irwin-b462-high-potency-d3-k2-turmeric.jpg'),
+  // Testosterone Mega-Boost RED. The bottle prints 68 liquid soft-gels.
+  'irwin-b462-testosterone-mega-boost-red': catalogShot('irwin-b462-testosterone-mega-boost-red.jpg'),
+  // Keto-Karma Burn Fat RED. The bottle prints 72 liquid soft-gels.
+  'irwin-b462-keto-karma-burn-fat-red': catalogShot('irwin-b462-keto-karma-burn-fat-red.jpg'),
+  // Body Fat Diet System-Six RED. The bottle prints 72 liquid soft-gels.
+  'irwin-b462-body-fat-diet-system-six-red': catalogShot('irwin-b462-body-fat-diet-system-six-red.jpg'),
+  // 3-in-1 Joint Formula. The bottle prints 90 liquid soft-gels.
+  'irwin-b462-3-in-1-joint-formula': catalogShot('irwin-b462-3-in-1-joint-formula.jpg'),
+  // Double-Potency 5-HTP Extra. The bottle prints 60 liquid soft-gels.
+  'irwin-b463-double-potency-5-htp-extra': catalogShot('irwin-b463-double-potency-5-htp-extra.jpg'),
+  // Longjack + Muira Puama. The bottle prints 60 liquid soft-gels.
+  'irwin-b463-longjack-muira-puama': catalogShot('irwin-b463-longjack-muira-puama.jpg'),
+  // Stored-Fat Belly Burner plus CaloriBurn. The bottle prints 40 liquid soft-gels.
+  'irwin-b463-stored-fat-belly-burner': catalogShot('irwin-b463-stored-fat-belly-burner.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
