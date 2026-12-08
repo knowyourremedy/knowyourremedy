@@ -21697,6 +21697,48 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'renew-life-b444-womens-care-15-go-30': catalogShot('renew-life-b444-womens-care-15-go-30.jpg'),
   // Women's Care 25 Billion. The box and bottle print 25 billion and 30 capsules.
   'renew-life-b444-womens-care-25-30': catalogShot('renew-life-b444-womens-care-25-30.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 13.
+  // Upright fronts. Exact name and count. Sibling counts do not share a file.
+  // Women's Care 25 Billion. The box and bottle print 60 capsules. Not the 30.
+  'renew-life-b444-womens-care-25-60': catalogShot('renew-life-b444-womens-care-25-60.jpg'),
+  // Women's Complete 90 Billion. The box and bottle print 30 capsules. Not the 60.
+  'renew-life-b444-womens-complete-30': catalogShot('renew-life-b444-womens-complete-30.jpg'),
+  // Women's Complete 90 Billion. The box and bottle print 60 capsules. Not the 30.
+  'renew-life-b444-womens-complete-60': catalogShot('renew-life-b444-womens-complete-60.jpg'),
+  // Women's Vaginal Care 50 Billion. The box and bottle print 30 capsules. Not the 60.
+  'renew-life-b444-womens-vaginal-50-30': catalogShot('renew-life-b444-womens-vaginal-50-30.jpg'),
+  // Women's Vaginal Care 50 Billion. The box and bottle print 60 capsules. Not the 30.
+  'renew-life-b444-womens-vaginal-50-60': catalogShot('renew-life-b444-womens-vaginal-50-60.jpg'),
+  // Adult probiotic gummies. The bottle prints 48 vegan gummies. Not the Women's Care bottle.
+  'renew-life-b444-gummies-48': catalogShot('renew-life-b444-gummies-48.jpg'),
+  // Women's Care gummies. The bottle prints 48 vegan gummies. Not the adult bottle.
+  'renew-life-b444-womens-gummies-48': catalogShot('renew-life-b444-womens-gummies-48.jpg'),
+  // Kids gummies. The bottle prints 30 vegan gummies and 1 billion. Not the 60.
+  'renew-life-b444-kids-gummies-30': catalogShot('renew-life-b444-kids-gummies-30.jpg'),
+  // Kids gummies. The bottle prints 60 vegan gummies and 2 billion. Not the 30.
+  'renew-life-b444-kids-gummies-60': catalogShot('renew-life-b444-kids-gummies-60.jpg'),
+  // Kids chewables. The bottle prints 30 chewable tablets. Not the 60.
+  'renew-life-b444-kids-chew-30': catalogShot('renew-life-b444-kids-chew-30.jpg'),
+  // Kids chewables. The bottle prints 60 chewable tablets. Not the 30.
+  'renew-life-b444-kids-chew-60': catalogShot('renew-life-b444-kids-chew-60.jpg'),
+  // Saccharomyces boulardii Go Pack. The box prints 20 vegan capsules.
+  'renew-life-b444-boulardii-20': catalogShot('renew-life-b444-boulardii-20.jpg'),
+  // Debloat. The box prints Debloat and 30 capsules.
+  'renew-life-b444-debloat-30': catalogShot('renew-life-b444-debloat-30.jpg'),
+  // Vaginal and Urinary Complete. The box and bottle print 60 capsules.
+  'renew-life-b444-vaginal-urinary-60': catalogShot('renew-life-b444-vaginal-urinary-60.jpg'),
+  // Critical Omega. The box and bottle print 60 fish gelatin softgels. Not the 120 or Super Critical.
+  'renew-life-b444-critical-omega-60': catalogShot('renew-life-b444-critical-omega-60.jpg'),
+  // Critical Omega. The box and bottle print 120 fish gelatin softgels. Not the 60.
+  'renew-life-b444-critical-omega-120': catalogShot('renew-life-b444-critical-omega-120.jpg'),
+  // Super Critical Omega. The box and bottle print 30 fish gelatin softgels. Not the 60 or Critical Omega.
+  'renew-life-b444-super-critical-omega-30': catalogShot('renew-life-b444-super-critical-omega-30.jpg'),
+  // Super Critical Omega. The box and bottle print 60 fish gelatin softgels. Not the 30.
+  'renew-life-b444-super-critical-omega-60': catalogShot('renew-life-b444-super-critical-omega-60.jpg'),
+  // PARA Smart. The box is the 15-day cleansing program.
+  'renew-life-b446-para-smart': catalogShot('renew-life-b446-para-smart.jpg'),
+  // Advanced Collagen Peptides. The tub prints 6.9 oz (195 g). Not the larger tubs.
+  'neocell-b447-advanced-collagen-6-9oz': catalogShot('neocell-b447-advanced-collagen-6-9oz.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
