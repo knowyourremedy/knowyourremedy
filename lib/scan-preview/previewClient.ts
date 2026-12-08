@@ -3840,6 +3840,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'irwin-b466-power-to-sleep-pm': brandMark('irwin-naturals-mark.png'),
   'irwin-b466-ginkgo-smart': brandMark('irwin-naturals-mark.png'),
   'irwin-b466-steel-libido': brandMark('irwin-naturals-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 24. Each of these pages sells more than one count.
+  'irwin-b466-steel-libido-for-women': brandMark('irwin-naturals-mark.png'),
+  'irwin-b466-prosta-strong': brandMark('irwin-naturals-mark.png'),
+  'irwin-b466-womens-living-green-liquid-gel-multi': brandMark('irwin-naturals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22148,6 +22152,41 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'irwin-b466-power-to-sleep-pm-gummies': catalogShot('irwin-b466-power-to-sleep-pm-gummies.jpg'),
   // Testosterone UP Peak Performance gummies. The bottle prints 30 gummies.
   'irwin-b466-gummies-testosterone-up-peak-performance-30ct': catalogShot('irwin-b466-gummies-testosterone-up-peak-performance-30ct.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 24. Single-count fronts only.
+  // Power to Sleep Magnesium PM. The bottle prints 60 soft-gels.
+  'irwin-b466-power-to-sleep-magnesium-pm-relaxing-flower-complex': catalogShot('irwin-b466-power-to-sleep-magnesium-pm-relaxing-flower-complex.jpg'),
+  // 2-in-1 Cleanse & Flush.
+  'irwin-b466-2-in-1-cleanse-flush-weight-loss-support': catalogShot('irwin-b466-2-in-1-cleanse-flush-weight-loss-support.jpg'),
+  // Shatavari-Rose Mind & Body for Women.
+  'irwin-b466-shatavari-rose-mind-body-for-women': catalogShot('irwin-b466-shatavari-rose-mind-body-for-women.jpg'),
+  // Vitality & Recovery Testosterone UP for Men 60+.
+  'irwin-b466-vitality-recovery-testosterone-up-for-men-60': catalogShot('irwin-b466-vitality-recovery-testosterone-up-for-men-60.jpg'),
+  // Milk Thistle Liver Detox. Not the gummy or triple-detox siblings.
+  'irwin-b466-milk-thistle-liver-detox': catalogShot('irwin-b466-milk-thistle-liver-detox.jpg'),
+  // Healthy Brain All-Day Focus.
+  'irwin-b466-healthy-brain-all-day-focus': catalogShot('irwin-b466-healthy-brain-all-day-focus.jpg'),
+  // Blood Sugar Balance Berberine-Body + Fat Burner.
+  'irwin-b466-blood-sugar-balance-berberine-body-fat-burner': catalogShot('irwin-b466-blood-sugar-balance-berberine-body-fat-burner.jpg'),
+  // Testosterone UP PRO-GrowtH.
+  'irwin-b466-testosterone-up-pro-growth': catalogShot('irwin-b466-testosterone-up-pro-growth.jpg'),
+  // Dual-Action Testosterone UP Prostate Defense.
+  'irwin-b466-dual-action-testosterone-up-prostate-defense': catalogShot('irwin-b466-dual-action-testosterone-up-prostate-defense.jpg'),
+  // Energy & Endurance Testosterone UP Men Over 40.
+  'irwin-b466-energy-endurance-testosterone-up-men-over-40': catalogShot('irwin-b466-energy-endurance-testosterone-up-men-over-40.jpg'),
+  // L-Arginine + Horny Goat Weed.
+  'irwin-b466-l-arginine-horny-goat-weed': catalogShot('irwin-b466-l-arginine-horny-goat-weed.jpg'),
+  // Love My Legs.
+  'irwin-b466-love-my-legs': catalogShot('irwin-b466-love-my-legs.jpg'),
+  // EstroPause Menopause Support.
+  'irwin-b466-estropause-menopause-support': catalogShot('irwin-b466-estropause-menopause-support.jpg'),
+  // Stress-Defy. Not the gummy sibling.
+  'irwin-b466-stress-defy': catalogShot('irwin-b466-stress-defy.jpg'),
+  // Inflamma-Less.
+  'irwin-b466-inflamma-less': catalogShot('irwin-b466-inflamma-less.jpg'),
+  // Yohimbe Plus.
+  'irwin-b466-yohimbe-plus': catalogShot('irwin-b466-yohimbe-plus.jpg'),
+  // Deep Tissue Collagen-Pure.
+  'irwin-b466-deep-tissue-collagen-pure': catalogShot('irwin-b466-deep-tissue-collagen-pure.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
