@@ -23480,6 +23480,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'quantum-b281-immune-liquid-2': catalogShot('quantum-b281-immune-liquid-2.jpg'),
   // Quercetin 500+. The bottle prints 90 capsules. Not the 750+.
   'quantum-b281-quercetin-500-90': catalogShot('quantum-b281-quercetin-500-90.jpg'),
+  // Daytime run 2026-12-08 batch 38. Immune Support.
+  // SuperImmune+. The bottle prints 90.
+  'quantum-b281-superimmune-90': catalogShot('quantum-b281-superimmune-90.jpg'),
+  // L-Lysine 500 mg. The bottle prints 100 tablets.
+  'quantum-b282-lysine-500-100': catalogShot('quantum-b282-lysine-500-100.jpg'),
+  // Super Lysine+ liquid, 2 oz. Not the tablets.
+  'quantum-b282-superlysine-liquid-2': catalogShot('quantum-b282-superlysine-liquid-2.jpg'),
+  // Immunity chocolate. The box prints 8 pieces. Not the 80-count jar.
+  'goodday-b282-immunity-8': catalogShot('goodday-b282-immunity-8.jpg'),
+  // Immunity chocolate. The jar prints 80 pieces.
+  'goodday-b282-immunity-80': catalogShot('goodday-b282-immunity-80.jpg'),
+  // Essiac tonic. The label prints 2 oz. Not the 4 oz.
+  'herbs-b283-essiac-tonic-2oz': catalogShot('herbs-b283-essiac-tonic-2oz.jpg'),
+  // Essiac tonic. The label prints 4 oz.
+  'herbs-b283-essiac-tonic-4oz': catalogShot('herbs-b283-essiac-tonic-4oz.jpg'),
+  // Essiac softgels. The label prints 60. Not the 120.
+  'herbs-b283-essiac-tonic-softgels-60ct': catalogShot('herbs-b283-essiac-tonic-softgels-60ct.jpg'),
+  // Essiac softgels. The label prints 120.
+  'herbs-b283-essiac-tonic-softgels-120ct': catalogShot('herbs-b283-essiac-tonic-softgels-120ct.jpg'),
+  // Immune Alert liquid, 1 oz.
+  'herbs-b283-immune-alert-1oz': catalogShot('herbs-b283-immune-alert-1oz.jpg'),
+  // Immune Alert softgels, 60.
+  'herbs-b283-immune-alert-softgels-60ct': catalogShot('herbs-b283-immune-alert-softgels-60ct.jpg'),
+  // Loviral liquid, 1 oz.
+  'herbs-b283-loviral-1oz': catalogShot('herbs-b283-loviral-1oz.jpg'),
+  // Loviral softgels, 60.
+  'herbs-b283-loviral-softgels-60ct': catalogShot('herbs-b283-loviral-softgels-60ct.jpg'),
+  // Peak Defense liquid, 1 oz.
+  'herbs-b283-peak-defense-1oz': catalogShot('herbs-b283-peak-defense-1oz.jpg'),
+  // Peak Defense softgels, 60.
+  'herbs-b283-peak-defense-softgels-60ct': catalogShot('herbs-b283-peak-defense-softgels-60ct.jpg'),
+  // Phytocillin liquid, 1 oz.
+  'herbs-b283-phytocillin-1oz': catalogShot('herbs-b283-phytocillin-1oz.jpg'),
+  // Phytocillin softgels. The label prints 60. Not the 120.
+  'herbs-b283-phytocillin-softgels-60ct': catalogShot('herbs-b283-phytocillin-softgels-60ct.jpg'),
+  // Phytocillin softgels. The label prints 120.
+  'herbs-b283-phytocillin-softgels-120ct': catalogShot('herbs-b283-phytocillin-softgels-120ct.jpg'),
+  // Ultimate Echinacea liquid, 1 oz.
+  'herbs-b283-ultimateechinacea-1oz': catalogShot('herbs-b283-ultimateechinacea-1oz.jpg'),
+  // Lemme Immunity. The bottle prints 60 gummies.
+  'lemme-b284-immunity-60': catalogShot('lemme-b284-immunity-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
