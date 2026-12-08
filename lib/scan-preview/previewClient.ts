@@ -3828,6 +3828,9 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Vitamins daytime run 2026-12-08 batch 21.
   // Testosterone UP RED page sells 60 and 100 counts. The row names neither.
   'irwin-b462-testosterone-up-red': brandMark('irwin-naturals-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 22.
+  // Men's Living Green sells 90 and 120 counts. The row names neither.
+  'irwin-b464-mens-living-green-liquid-gel-multi': brandMark('irwin-naturals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22072,6 +22075,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'irwin-b463-longjack-muira-puama': catalogShot('irwin-b463-longjack-muira-puama.jpg'),
   // Stored-Fat Belly Burner plus CaloriBurn. The bottle prints 40 liquid soft-gels.
   'irwin-b463-stored-fat-belly-burner': catalogShot('irwin-b463-stored-fat-belly-burner.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 22. With-iron and without-iron keep separate bottles.
+  // Sleep Fit + PM Fat Burner.
+  'irwin-b463-sleep-fit-pm-fat-burner': catalogShot('irwin-b463-sleep-fit-pm-fat-burner.jpg'),
+  // Rapid-Acting Testosterone UP ThermoBurn-MAX.
+  'irwin-b463-rapid-acting-testosterone-up-thermoburn-max': catalogShot('irwin-b463-rapid-acting-testosterone-up-thermoburn-max.jpg'),
+  // Pro-Active Nitric Oxide.
+  'irwin-b463-pro-active-nitric-oxide': catalogShot('irwin-b463-pro-active-nitric-oxide.jpg'),
+  // Beet Root RED.
+  'irwin-b463-beet-root-red': catalogShot('irwin-b463-beet-root-red.jpg'),
+  // Libido Max for Active Men.
+  'irwin-b463-libido-max-active-men': catalogShot('irwin-b463-libido-max-active-men.jpg'),
+  // Only One Liquid-Gel Multi. The bottle prints with iron.
+  'irwin-b463-only-one-liquid-gel-multi-with-iron': catalogShot('irwin-b463-only-one-liquid-gel-multi-with-iron.jpg'),
+  // Only One Liquid-Gel Multi. The bottle prints without iron.
+  'irwin-b463-only-one-liquid-gel-multi-without-iron': catalogShot('irwin-b463-only-one-liquid-gel-multi-without-iron.jpg'),
+  // Sunny Mood.
+  'irwin-b463-sunny-mood': catalogShot('irwin-b463-sunny-mood.jpg'),
+  // Nitric Oxide Pre-Sport.
+  'irwin-b463-nitric-oxide-pre-sport': catalogShot('irwin-b463-nitric-oxide-pre-sport.jpg'),
+  // Power to Sleep PM. The bottle prints 6 mg melatonin.
+  'irwin-b463-power-to-sleep-pm': catalogShot('irwin-b463-power-to-sleep-pm.jpg'),
+  // Steel-Libido Peak Testosterone.
+  'irwin-b463-steel-libido-peak-testosterone': catalogShot('irwin-b463-steel-libido-peak-testosterone.jpg'),
+  // VO2 Max Performance Fat Burner.
+  'irwin-b463-vo2-max-performance-fat-burner': catalogShot('irwin-b463-vo2-max-performance-fat-burner.jpg'),
+  // Brain Awake. Not the RED sibling.
+  'irwin-b463-brain-awake': catalogShot('irwin-b463-brain-awake.jpg'),
+  // Milk Thistle Liver Detox v2 gummies.
+  'irwin-b464-milk-thistle-liver-detox-v2-gummies': catalogShot('irwin-b464-milk-thistle-liver-detox-v2-gummies.jpg'),
+  // Milk Thistle Triple-Detox.
+  'irwin-b464-milk-thistle-triple-detox': catalogShot('irwin-b464-milk-thistle-triple-detox.jpg'),
+  // Extra Strength Ashwagandha.
+  'irwin-b464-extra-strength-ashwagandha': catalogShot('irwin-b464-extra-strength-ashwagandha.jpg'),
+  // Sensual Woman Endurance, Stress, Libido.
+  'irwin-b464-sensual-woman-endurance-stress-libido': catalogShot('irwin-b464-sensual-woman-endurance-stress-libido.jpg'),
+  // Prosta-Strong RED.
+  'irwin-b464-prosta-strong-red': catalogShot('irwin-b464-prosta-strong-red.jpg'),
+  // Vita-C Plus Urgent Rescue.
+  'irwin-b464-vita-c-plus-urgent-rescue': catalogShot('irwin-b464-vita-c-plus-urgent-rescue.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
