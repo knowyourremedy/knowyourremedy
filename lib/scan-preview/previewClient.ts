@@ -3852,6 +3852,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // No single upright pack. Official mark. Per-id only. Not a letter.
   'c21-b472-27384': brandMark('21st-century-mark.png'),
   'c21-b474-27310': brandMark('21st-century-mark.png'),
+  // Vitamins night run 2026-12-08 5:30 AM PT batch 3.
+  // Lemon raspberry gummies. The current bottle prints 250 mg per serving, not 200 mg.
+  // Official mark. Per-id only. Not a letter.
+  'nt-b485-magnesium-200-mg-gummies-delicious-lemon-raspberry-nt18191-60': brandMark('natures-truth-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -22777,6 +22781,46 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'nt-b483-beta-carotene-25000-iu-7500-mcg-nt1491-100': catalogShot('nt-b483-beta-carotene-25000-iu-7500-mcg-nt1491-100.jpg'),
   // Vitamin B-12 time release 1000 mcg. The bottle prints 75 tablets.
   'nt-b483-vitamin-b-12-time-release-1000-mcg-nt13171-75': catalogShot('nt-b483-vitamin-b-12-time-release-1000-mcg-nt13171-75.jpg'),
+  // Vitamins night run 2026-12-08 5:30 AM PT batch 3.
+  // Each file is that count or strength's own front. Siblings do not share a photo.
+  // Vitamin B-12 1000 mcg. The bottle prints 220 tablets.
+  'nt-b483-vitamin-b-12-1000-mcg-nt1093-220': catalogShot('nt-b483-vitamin-b-12-1000-mcg-nt1093-220.jpg'),
+  // Activated charcoal 780 mg. The bottle prints 150 capsules. Not the 90.
+  'nt-b483-activated-charcoal-780-mg-nt4433-150': catalogShot('nt-b483-activated-charcoal-780-mg-nt4433-150.jpg'),
+  // Activated charcoal 780 mg. The bottle prints 90 capsules. Not the 150.
+  'nt-b483-activated-charcoal-780-mg-nt4433-90': catalogShot('nt-b483-activated-charcoal-780-mg-nt4433-90.jpg'),
+  // Chlorophyll 50 mg liquid, natural mint. The bottle prints 2 fl oz.
+  'nt-b485-chlorophyll-50-mg-liquid-natural-mint-nt11962-2': catalogShot('nt-b485-chlorophyll-50-mg-liquid-natural-mint-nt11962-2.jpg'),
+  // Ashwagandha extra strength 3000 mg. The bottle prints 90 capsules.
+  'nt-b485-ashwagandha-3000-mg-extra-strength-capsules-90': catalogShot('nt-b485-ashwagandha-3000-mg-extra-strength-capsules-90.jpg'),
+  // Vitamin C 500 mg plus bioflavonoids and rose hips. The bottle prints 100 tablets.
+  'nt-b485-vitamin-c-500-mg-plus-bioflavonoids-rose-hips-nt1331-100': catalogShot('nt-b485-vitamin-c-500-mg-plus-bioflavonoids-rose-hips-nt1331-100.jpg'),
+  // L-theanine 200 mg. The bottle prints 60 capsules.
+  'nt-b485-l-theanine-200-mg-nt8521-60': catalogShot('nt-b485-l-theanine-200-mg-nt8521-60.jpg'),
+  // Vitamin D3 2000 IU gummies, delicious pineapple. The bottle prints 70 gummies.
+  'nt-b485-vitamin-d3-2000-iu-gummies-delicious-pineapple-nt16601-70': catalogShot('nt-b485-vitamin-d3-2000-iu-gummies-delicious-pineapple-nt16601-70.jpg'),
+  // Vitamin B complex plus B-12. The bottle prints 90 tablets.
+  'nt-b485-vitamin-b-complex-plus-b-12-nt1300-90': catalogShot('nt-b485-vitamin-b-complex-plus-b-12-nt1300-90.jpg'),
+  // B-12 energy gummies, delicious peach raspberry. The bottle prints 48 gummies.
+  'nt-b485-b-12-energy-gummies-delicious-peach-raspberry-nt16581-48': catalogShot('nt-b485-b-12-energy-gummies-delicious-peach-raspberry-nt16581-48.jpg'),
+  // Vitamin A 10,000 IU. The bottle prints 100 softgels.
+  'nt-b485-vitamin-a-10000-iu-3000-mcg-nt1511-100': catalogShot('nt-b485-vitamin-a-10000-iu-3000-mcg-nt1511-100.jpg'),
+  // Tart cherry 2000 mg gummies, delicious cherry. The bottle prints 60 gummies.
+  'nt-b485-tart-cherry-2000-mg-gummies-delicious-cherry-nt18961-60': catalogShot('nt-b485-tart-cherry-2000-mg-gummies-delicious-cherry-nt18961-60.jpg'),
+  // Super greens 10 gummies, delicious apple. The bottle prints 60 gummies.
+  'nt-b485-super-greens-10-gummies-delicious-apple-nt18881-60': catalogShot('nt-b485-super-greens-10-gummies-delicious-apple-nt18881-60.jpg'),
+  // Super ginseng complex plus royal jelly. The bottle prints 60 capsules.
+  'nt-b485-super-ginseng-complex-plus-royal-jelly-nt2690-60': catalogShot('nt-b485-super-ginseng-complex-plus-royal-jelly-nt2690-60.jpg'),
+  // Saw palmetto 2400 mg. The bottle prints 120 capsules.
+  'nt-b485-saw-palmetto-2400-mg-nt2101-120': catalogShot('nt-b485-saw-palmetto-2400-mg-nt2101-120.jpg'),
+  // Red yeast rice 1200 mg. The bottle prints 120 capsules.
+  'nt-b485-red-yeast-rice-1200-mg-nt681-120': catalogShot('nt-b485-red-yeast-rice-1200-mg-nt681-120.jpg'),
+  // Prostaid saw palmetto herbal complex. The bottle prints 60 capsules.
+  'nt-b485-prostaid-saw-palmetto-herbal-complex-nt7101-60': catalogShot('nt-b485-prostaid-saw-palmetto-herbal-complex-nt7101-60.jpg'),
+  // L-carnitine 1000 mg. The bottle prints 60 capsules.
+  'nt-b485-l-carnitine-1000-mg-nt3765-60': catalogShot('nt-b485-l-carnitine-1000-mg-nt3765-60.jpg'),
+  // Berberine 500 mg. The bottle prints 60 capsules.
+  'nt-b485-berberine-500-mg-nt16271-60': catalogShot('nt-b485-berberine-500-mg-nt16271-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
