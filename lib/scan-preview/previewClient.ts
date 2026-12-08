@@ -3920,6 +3920,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'sg-b489-dlpa-500-mg-vegetable-capsules-50': brandMark('solgar-mark.png'),
   // Royal jelly 500 mg, 30 softgels. The front file is not on the brand CDN.
   'sg-b490-royal-jelly-500-softgels-30': brandMark('solgar-mark.png'),
+  // Vitamins daytime run 2026-12-08 batch 31. These formulas are not on the current Cymbiotika shop.
+  'cymbiotika-b500-pure-hydration-lychee': brandMark('cymbiotika-mark.png'),
+  'cymbiotika-b500-pure-hydration-watermelon': brandMark('cymbiotika-mark.png'),
+  'cymbiotika-b500-pure-hydration-lemon-citrus': brandMark('cymbiotika-mark.png'),
+  'cymbiotika-b503-coated-silver': brandMark('cymbiotika-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23205,6 +23210,39 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'cymbiotika-b500-liquid-colostrum-12': catalogShot('cymbiotika-b500-liquid-colostrum-12.jpg'),
   // Cymbiotika shilajit liquid complex full box. The official hero is the pouch.
   'cymbiotika-b500-shilajit-liquid-26': catalogShot('cymbiotika-b500-shilajit-liquid-26.jpg'),
+  // Vitamins daytime run 2026-12-08 batch 31. Full-box heroes stay off the 12-count starter photos.
+  // Mineral shilajit resin jar.
+  'cymbiotika-b500-mineral-shilajit': catalogShot('cymbiotika-b500-mineral-shilajit.jpg'),
+  // Liposomal elderberry. The consumer product is the 26-count.
+  'cymbiotika-b500-elderberry-26': catalogShot('cymbiotika-b500-elderberry-26.jpg'),
+  // Liposomal advanced creatine full box. Not the 12-pack starter.
+  'cymbiotika-b501-creatine-24': catalogShot('cymbiotika-b501-creatine-24.jpg'),
+  // Liposomal advanced creatine 12-pack starter.
+  'cymbiotika-b501-creatine-12': catalogShot('cymbiotika-b501-creatine-12.jpg'),
+  // Liposomal sleep.
+  'cymbiotika-b501-sleep-52': catalogShot('cymbiotika-b501-sleep-52.jpg'),
+  // Molecular hydrogen tablets.
+  'cymbiotika-b501-hydrogen-30': catalogShot('cymbiotika-b501-hydrogen-30.jpg'),
+  // Liposomal glutathione full box. Not the 12-pack starter.
+  'cymbiotika-b502-glutathione-26': catalogShot('cymbiotika-b502-glutathione-26.jpg'),
+  // Glutathione 12-pack starter.
+  'cymbiotika-b502-glutathione-12': catalogShot('cymbiotika-b502-glutathione-12.jpg'),
+  // The Omega.
+  'cymbiotika-b502-omega': catalogShot('cymbiotika-b502-omega.jpg'),
+  // Golden Mind vanilla chai. The box prints 30 pouches.
+  'cymbiotika-b502-golden-mind-30': catalogShot('cymbiotika-b502-golden-mind-30.jpg'),
+  // Liposomal NAD+ full box. The consumer page is 26 packets. Not the 12-count.
+  'cymbiotika-b503-nad-26': catalogShot('cymbiotika-b503-nad-26.jpg'),
+  // Liposomal NAD+ 12-count. The box prints 12 packets.
+  'cymbiotika-b503-nad-12': catalogShot('cymbiotika-b503-nad-12.jpg'),
+  // Liposomal vitamin C full box. Not the 12-pack starter.
+  'cymbiotika-b503-vitamin-c-28': catalogShot('cymbiotika-b503-vitamin-c-28.jpg'),
+  // Vitamin C 12-pack starter.
+  'cymbiotika-b503-vitamin-c-12': catalogShot('cymbiotika-b503-vitamin-c-12.jpg'),
+  // Super greens.
+  'cymbiotika-b503-super-greens-30': catalogShot('cymbiotika-b503-super-greens-30.jpg'),
+  // Beauty peptide complex. The official hero is the pouch.
+  'cymbiotika-b503-beauty-peptide-12': catalogShot('cymbiotika-b503-beauty-peptide-12.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
