@@ -3955,6 +3955,13 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'nutricost-nutricost-prenatal-choline-60-capsules': brandMark('nutricost-mark.png'),
   // Spring Valley prenatal gummies, 190. No upright carton of this count turned up.
   'springvalley-b233-prenatal-adult-gummy-190': brandMark('springvalley-mark.png'),
+  // Daytime run 2026-12-08 batch 37. No upright Spring Valley front for these counts.
+  'springvalley-b272-c-zinc-chew-150': brandMark('springvalley-mark.png'),
+  'springvalley-b275-echinacea-760-100': brandMark('springvalley-mark.png'),
+  'springvalley-b277-immunity-powder-15': brandMark('springvalley-mark.png'),
+  'springvalley-b277-immunity-powder-30': brandMark('springvalley-mark.png'),
+  'springvalley-b278-nac-1000-100': brandMark('springvalley-mark.png'),
+  'springvalley-b278-quercetin-zinc-60': brandMark('springvalley-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -23444,6 +23451,35 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'rainbow-b205-mushroom-gummies-60': catalogShot('rainbow-b205-mushroom-gummies-60.jpg'),
   // Quercetin 500 mg. The bottle prints 60 capsules.
   'natures-bounty-b200-quercetin-500-60': catalogShot('natures-bounty-b200-quercetin-500-60.jpg'),
+  // Daytime run 2026-12-08 batch 37. Immune Support.
+  // 10 mushroom capsules. The bottle prints 60 capsules. Not the gummies.
+  'rainbow-b205-mushroom-complex-60': catalogShot('rainbow-b205-mushroom-complex-60.jpg'),
+  // Oil of oregano liquid. The bottle prints 2 fl oz. Not the softgels.
+  'rainbow-b205-oil-oregano-liquid-2oz': catalogShot('rainbow-b205-oil-oregano-liquid-2oz.jpg'),
+  // Super concentrated echinacea. The box prints super concentrated. Not goldenseal.
+  'rainbow-b207-super-concentrated-echinacea-2oz': catalogShot('rainbow-b207-super-concentrated-echinacea-2oz.jpg'),
+  // Echinacea plus goldenseal. The box prints goldenseal.
+  'rainbow-b207-echinacea-goldenseal-2oz': catalogShot('rainbow-b207-echinacea-goldenseal-2oz.jpg'),
+  // Lion's mane liquid. The box prints 2 fl oz.
+  'rainbow-b207-lions-mane-liquid-2oz': catalogShot('rainbow-b207-lions-mane-liquid-2oz.jpg'),
+  // Elderberry gummies. The bottle prints 120. Not the 60.
+  'springvalley-b270-elderberry-gummy-120': catalogShot('springvalley-b270-elderberry-gummy-120.jpg'),
+  // Elderberry gummies. The bottle prints 60. Not Immune Plus.
+  'springvalley-b272-elderberry-gummy-60': catalogShot('springvalley-b272-elderberry-gummy-60.jpg'),
+  // Immune Plus elderberry gummies. The bottle prints 60 and Immune Plus.
+  'springvalley-b273-immune-elderberry-gummy-60': catalogShot('springvalley-b273-immune-elderberry-gummy-60.jpg'),
+  // CDZ. The bottle prints 60 capsules.
+  'quantum-b280-cdz-60': catalogShot('quantum-b280-cdz-60.jpg'),
+  // Elderberry liquid extract, 2 oz. Not the capsules.
+  'quantum-b280-elderberry-liquid-2': catalogShot('quantum-b280-elderberry-liquid-2.jpg'),
+  // Elderberry capsules. The bottle prints 60 capsules.
+  'quantum-b280-elderberry-cap-60': catalogShot('quantum-b280-elderberry-cap-60.jpg'),
+  // Immune support capsules.
+  'quantum-b281-immune-cap-30': catalogShot('quantum-b281-immune-cap-30.jpg'),
+  // Immune support liquid, 2 oz. Not the capsules.
+  'quantum-b281-immune-liquid-2': catalogShot('quantum-b281-immune-liquid-2.jpg'),
+  // Quercetin 500+. The bottle prints 90 capsules. Not the 750+.
+  'quantum-b281-quercetin-500-90': catalogShot('quantum-b281-quercetin-500-90.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
