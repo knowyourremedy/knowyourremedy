@@ -4025,6 +4025,15 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'bach-b297-rescue-plus-mood-gummies-orange-60': brandMark('bach-mark.png'),
   // Finesse bottle prints 80 capsules. This row is 120. Do not glue the 80.
   'bestie-b310-finesse-120': brandMark('bestie-mark.png'),
+  // These pouches are not sold as their own count. The shared front prints 4.
+  'goodpatch-b332-active-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-active-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-active-40': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-relax-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-relax-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-relax-40': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-desire-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-desire-28': brandMark('goodpatch-mark.png'),
   // Adult calm 50 had no jar that prints 50 pieces.
   'goodday-b299-calm-50': brandMark('goodday-mark.png'),
   // Rest-ZZZ pages had no upright bottle.
@@ -24290,6 +24299,31 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'cheribundi-b312-pure-gummies-60': catalogShot('cheribundi-b312-pure-gummies-60.jpg'),
   // Oregano Daily Wellness. The bottle prints 90 capsules.
   'woodenspoon-b313-oregano-90': catalogShot('woodenspoon-b313-oregano-90.jpg'),
+  // Daytime run 2026-12-09. Herbs batch 8.
+  // Ashwagandha gummies. The bottle prints 75 vegan gummies.
+  'elevate-b314-ashwagandha-gummies-75': catalogShot('elevate-b314-ashwagandha-gummies-75.jpg'),
+  // V-ssential. The jar prints 60 capsules.
+  'beam-b318-v-ssential-60': catalogShot('beam-b318-v-ssential-60.jpg'),
+  // Stress Savior. The bottle prints 90 capsules.
+  'woodenspoon-b331-stress-savior-90': catalogShot('woodenspoon-b331-stress-savior-90.jpg'),
+  // Elderberry lung tonic. The bottle prints 8 fl oz.
+  'woodenspoon-b331-elderberry-lung': catalogShot('woodenspoon-b331-elderberry-lung.jpg'),
+  // Tart cherry magnesium. Not the blue lemonade jar.
+  'woodenspoon-b332-mag-tart-cherry': catalogShot('woodenspoon-b332-mag-tart-cherry.jpg'),
+  // Fire cider. The bottle prints 8 fl oz.
+  'woodenspoon-b332-fire-cider': catalogShot('woodenspoon-b332-fire-cider.jpg'),
+  // Dandelion bitters. The bottle prints 1 fl oz.
+  'woodenspoon-b332-dandelion-bitters': catalogShot('woodenspoon-b332-dandelion-bitters.jpg'),
+  // Tranquility tonic. The bottle prints 2 fl oz.
+  'woodenspoon-b332-tranquility': catalogShot('woodenspoon-b332-tranquility.jpg'),
+  // Brain Bloom. The bottle prints 60 capsules.
+  'woodenspoon-b332-brain-bloom-60': catalogShot('woodenspoon-b332-brain-bloom-60.jpg'),
+  // Lemon-ginger immune toddy. The box is the 10-sachet pack.
+  'woodenspoon-b332-immune-toddy-10': catalogShot('woodenspoon-b332-immune-toddy-10.jpg'),
+  // Blue lemonade magnesium jar. Not the tart cherry jar.
+  'woodenspoon-b332-mag-jar-30': catalogShot('woodenspoon-b332-mag-jar-30.jpg'),
+  // Active. The pouch prints 4 patches. Not the 16, 28, or 40.
+  'goodpatch-b332-active-4': catalogShot('goodpatch-b332-active-4.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
