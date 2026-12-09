@@ -4118,6 +4118,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // The live propolis bottle is ethanol-free. Do not glue it.
   // Official wordmark already on disk. Per-id only.
   'naturesanswer-b342-propolis-1': brandMark('naturesanswer-mark.png'),
+  // Herbs session 22 batch 2.
+  // Pau d'arco row is low-alcohol. The live bottle is alcohol-free,
+  // and the other face is 90 capsules. Do not glue either.
+  // Official wordmark already on disk. Per-id only.
+  'naturesanswer-b344-pau-darco-1oz': brandMark('naturesanswer-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24398,6 +24403,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b344-slippery-elm-bark-2-oz': catalogShot('naturesanswer-b344-slippery-elm-bark-2-oz.jpg'),
   // Saw palmetto, low-alcohol. The bottle prints 1 fl oz.
   'naturesanswer-b344-saw-palmetto-berries': catalogShot('naturesanswer-b344-saw-palmetto-berries.jpg'),
+  // Herbs session 22 batch 2.
+  // Rosemary, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-rosemary-leaf-1-oz': catalogShot('naturesanswer-b344-rosemary-leaf-1-oz.jpg'),
+  // Red clover, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-red-clover-tops-1-oz': catalogShot('naturesanswer-b344-red-clover-tops-1-oz.jpg'),
+  // Raspberry, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-raspberry-leaf-1-oz': catalogShot('naturesanswer-b344-raspberry-leaf-1-oz.jpg'),
+  // Pumpkin seed, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-pumpkin-seed-1-oz': catalogShot('naturesanswer-b344-pumpkin-seed-1-oz.jpg'),
+  // Pleurisy root, low-alcohol. The bottle prints 2 fl oz.
+  'naturesanswer-b344-pleurisy-root-2-oz': catalogShot('naturesanswer-b344-pleurisy-root-2-oz.jpg'),
+  // Plantain, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-plantain-leaves-1-oz': catalogShot('naturesanswer-b344-plantain-leaves-1-oz.jpg'),
+  // Peppermint leaf, low-alcohol. The bottle prints 1 fl oz. Not the alcohol-free bottle.
+  'naturesanswer-b344-peppermint-herb-1-oz': catalogShot('naturesanswer-b344-peppermint-herb-1-oz.jpg'),
+  // Peppermint leaf, alcohol-free. The bottle prints 1 fl oz. Not the low-alcohol bottle.
+  'naturesanswer-b344-peppermint-leaf-alcohol-free-1-oz': catalogShot('naturesanswer-b344-peppermint-leaf-alcohol-free-1-oz.jpg'),
+  // Passionflower, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-passionflower': catalogShot('naturesanswer-b344-passionflower.jpg'),
+  // Oregon grape root, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-oregon-grape-root': catalogShot('naturesanswer-b344-oregon-grape-root.jpg'),
+  // Olive leaf, alcohol-free. The bottle prints 2 fl oz.
+  'naturesanswer-b344-oleopein-olive-leaf-alcohol-free-2-oz': catalogShot('naturesanswer-b344-oleopein-olive-leaf-alcohol-free-2-oz.jpg'),
+  // Oil of oregano, alcohol-free. The bottle prints 1 fl oz.
+  'naturesanswer-b344-oil-of-oregano-extract-alcohol-free-1-oz': catalogShot('naturesanswer-b344-oil-of-oregano-extract-alcohol-free-1-oz.jpg'),
+  // Nettle leaf, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-nettle-leaf': catalogShot('naturesanswer-b344-nettle-leaf.jpg'),
+  // Myrrh gum, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-myrrh-oleo-gum-resin-1-oz': catalogShot('naturesanswer-b344-myrrh-oleo-gum-resin-1-oz.jpg'),
+  // Mullein leaf, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-mullein-leaf-la': catalogShot('naturesanswer-b344-mullein-leaf-la.jpg'),
+  // Motherwort, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-motherwort-herb-1-oz': catalogShot('naturesanswer-b344-motherwort-herb-1-oz.jpg'),
+  // Marshmallow root, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-marshmallow-root-extract-1-oz': catalogShot('naturesanswer-b344-marshmallow-root-extract-1-oz.jpg'),
+  // Lavender flower, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-lavender-flowers-1-oz': catalogShot('naturesanswer-b344-lavender-flowers-1-oz.jpg'),
+  // Hyssop, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-hyssop-herb-1-oz': catalogShot('naturesanswer-b344-hyssop-herb-1-oz.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
