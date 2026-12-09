@@ -4057,6 +4057,19 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'goodpatch-b333-dream-40': brandMark('goodpatch-mark.png'),
   // Sea salt caramel 10-pack page had no upright front.
   'beam-b356-dream-seasalt-10': brandMark('beam-mark.png'),
+  // Herbs batch 1. Tried each SKU. No exact upright front.
+  // The 500 mg root powder was not the 1,300 mg bottle or the cherry gummies.
+  'springvalley-b271-ashwagandha-500-60': brandMark('springvalley-mark.png'),
+  // Brain Performance Memory 60 was not on the pages that came up.
+  'springvalley-b271-brain-memory-60': brandMark('springvalley-mark.png'),
+  // Cinnamon 1,000 mg 400 was not the 1,200 mg, the 100 mg, or the 180-count chromium bottle.
+  'springvalley-b271-cinnamon-1000-400': brandMark('springvalley-mark.png'),
+  // Echinacea liquid was not the capsule bottles.
+  'springvalley-b272-echinacea-liquid': brandMark('springvalley-mark.png'),
+  // Ginkgo 120 mg 90 capsules was not the 60 mg 240-tablet bottle.
+  'springvalley-b273-ginkgo-120-90': brandMark('springvalley-mark.png'),
+  // Menopause Estro-G 30 was not the black cohosh 100-tablet bottle.
+  'springvalley-b274-menopause-estrog-30': brandMark('springvalley-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24050,6 +24063,35 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'springvalley-b245-cranberry-500-veg-gummy-60': catalogShot('springvalley-b245-cranberry-500-veg-gummy-60.jpg'),
   // Korean panax ginseng. The bottle prints 100 mg and 60.
   'springvalley-b245-korean-panax-ginseng-100-60': catalogShot('springvalley-b245-korean-panax-ginseng-100-60.jpg'),
+  // Daytime run 2026-12-09. Herbs batch 1.
+  // Blood sugar support. The bottle prints 500 mcg and 60 vegetarian capsules.
+  'springvalley-b270-blood-sugar-60': catalogShot('springvalley-b270-blood-sugar-60.jpg'),
+  // Ashwagandha gummies. The bottle prints cherry and 60. Not the 1,300 mg capsules.
+  'springvalley-b271-ashwagandha-gummy-60': catalogShot('springvalley-b271-ashwagandha-gummy-60.jpg'),
+  // Beet root capsules. The bottle prints 1,000 mg and 90. Not the gummies.
+  'springvalley-b271-beet-root-1000-90': catalogShot('springvalley-b271-beet-root-1000-90.jpg'),
+  // Beet root gummies. The bottle prints cherry, 500 mg, and 60.
+  'springvalley-b271-beet-gummy-60': catalogShot('springvalley-b271-beet-gummy-60.jpg'),
+  // Blood pressure support. The bottle prints 60 vegetarian capsules.
+  'springvalley-b271-blood-pressure-60': catalogShot('springvalley-b271-blood-pressure-60.jpg'),
+  // Cayenne. The bottle prints 455 mg and 100 capsules.
+  'springvalley-b271-cayenne-455-100': catalogShot('springvalley-b271-cayenne-455-100.jpg'),
+  // Ashwagandha with KSM-66. The bottle prints 1,300 mg and 60 capsules.
+  'springvalley-b272-ashwagandha-1300-60': catalogShot('springvalley-b272-ashwagandha-1300-60.jpg'),
+  // Turmeric with BioPerine. The bottle prints 90 vegetarian softgels.
+  'springvalley-b272-turmeric-bioperine-90': catalogShot('springvalley-b272-turmeric-bioperine-90.jpg'),
+  // Ginger root. The bottle prints 550 mg and 100 capsules.
+  'springvalley-b273-ginger-550-100': catalogShot('springvalley-b273-ginger-550-100.jpg'),
+  // Ginkgo tablets. The bottle prints 60 mg and 240. Not the 120 mg capsules.
+  'springvalley-b273-ginkgo-60-240': catalogShot('springvalley-b273-ginkgo-60-240.jpg'),
+  // Maca. The bottle prints 500 mg and 90 capsules.
+  'springvalley-b274-maca-500-90': catalogShot('springvalley-b274-maca-500-90.jpg'),
+  // Oil of oregano. The bottle prints 2,000 mg and 60 softgels.
+  'springvalley-b274-oregano-oil-2000-60': catalogShot('springvalley-b274-oregano-oil-2000-60.jpg'),
+  // Milk thistle. The bottle prints 175 mg and 180. Not the 90.
+  'springvalley-b276-milk-thistle-175-180': catalogShot('springvalley-b276-milk-thistle-175-180.jpg'),
+  // Cascara sagrada. The bottle prints 450 mg and 100 capsules.
+  'springvalley-b277-cascara-450-100': catalogShot('springvalley-b277-cascara-450-100.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
