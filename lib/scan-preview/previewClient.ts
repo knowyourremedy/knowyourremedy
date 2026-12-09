@@ -24442,6 +24442,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b344-lavender-flowers-1-oz': catalogShot('naturesanswer-b344-lavender-flowers-1-oz.jpg'),
   // Hyssop, low-alcohol. The bottle prints 1 fl oz.
   'naturesanswer-b344-hyssop-herb-1-oz': catalogShot('naturesanswer-b344-hyssop-herb-1-oz.jpg'),
+  // Herbs session 22 batch 3.
+  // Hydrangea root, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-hydrangea-root-1-oz': catalogShot('naturesanswer-b344-hydrangea-root-1-oz.jpg'),
+  // Horehound, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-horehound-herb-1-oz': catalogShot('naturesanswer-b344-horehound-herb-1-oz.jpg'),
+  // Hops, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-hops-1-oz': catalogShot('naturesanswer-b344-hops-1-oz.jpg'),
+  // Hawthorn, low-alcohol. The bottle prints 1 fl oz. Not the 2 oz.
+  'naturesanswer-b344-hawthorn-berries': catalogShot('naturesanswer-b344-hawthorn-berries.jpg'),
+  // Propolis, ethanol-free. The bottle prints 1 fl oz. Not the 2 oz, and not the low-alcohol row.
+  'naturesanswer-b344-propolis-af-1': catalogShot('naturesanswer-b344-propolis-af-1.jpg'),
+  // Liquid Eye Care Max. The bottle prints 8 fl oz.
+  'naturesanswer-b345-eye-care-8': catalogShot('naturesanswer-b345-eye-care-8.jpg'),
+  // MulleinX throat spray. The bottle prints 2 fl oz. Not the children's spray.
+  'naturesanswer-b345-mullein-throat-spray-2': catalogShot('naturesanswer-b345-mullein-throat-spray-2.jpg'),
+  // Chlorophyll liquid drops, alcohol-free. The bottle prints 2 fl oz. Not the 16 oz.
+  'naturesanswer-b345-chlorophyll-drops-2': catalogShot('naturesanswer-b345-chlorophyll-drops-2.jpg'),
+  // Lion's mane. The bottle prints 90 vegetarian capsules.
+  'naturesanswer-b345-lions-mane-90': catalogShot('naturesanswer-b345-lions-mane-90.jpg'),
+  // Ionic zinc with black elderberry. The bottle prints 4 fl oz.
+  'naturesanswer-b345-ionic-zinc-4': catalogShot('naturesanswer-b345-ionic-zinc-4.jpg'),
+  // Liquid vitamin C. The bottle prints 8 fl oz.
+  'naturesanswer-b345-vitamin-c-8': catalogShot('naturesanswer-b345-vitamin-c-8.jpg'),
+  // Liquid B-complex. The bottle prints 8 fl oz. Not the 16 oz.
+  'naturesanswer-b345-b-complex-8': catalogShot('naturesanswer-b345-b-complex-8.jpg'),
+  // Liquid B-complex. The bottle prints 16 fl oz. Not the 8 oz.
+  'naturesanswer-b345-b-complex-16': catalogShot('naturesanswer-b345-b-complex-16.jpg'),
+  // Turmeric and ginger. The bottle prints 90 vegetarian capsules.
+  'naturesanswer-b345-turmeric-ginger-90': catalogShot('naturesanswer-b345-turmeric-ginger-90.jpg'),
+  // Resveratrol Reserve. The bottle prints 5 fl oz.
+  'naturesanswer-b345-resveratrol-5': catalogShot('naturesanswer-b345-resveratrol-5.jpg'),
+  // Pueraria mirifica. The bottle prints 60 vegetarian capsules.
+  'naturesanswer-b345-pueraria-60': catalogShot('naturesanswer-b345-pueraria-60.jpg'),
+  // Green tea energy. The 12-pack of 2 fl oz bottles.
+  'naturesanswer-b345-green-tea-12': catalogShot('naturesanswer-b345-green-tea-12.jpg'),
+  // Turmeric with black pepper, alcohol-free. The bottle prints 16 fl oz.
+  'naturesanswer-b345-turmeric-pepper-16': catalogShot('naturesanswer-b345-turmeric-pepper-16.jpg'),
+  // Liquid chlorophyll, alcohol-free. The bottle prints 16 fl oz. Not the 2 oz drops.
+  'naturesanswer-b345-chlorophyll-16': catalogShot('naturesanswer-b345-chlorophyll-16.jpg'),
+  // Sambucus shot. The 12-pack of 2 fl oz bottles.
+  'naturesanswer-b345-sambucus-shot-12': catalogShot('naturesanswer-b345-sambucus-shot-12.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
