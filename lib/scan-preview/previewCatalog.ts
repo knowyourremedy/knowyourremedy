@@ -25458,3 +25458,84 @@ function previewCatalogHerbsNight530Batch2() {
   }
 }
 previewCatalogHerbsNight530Batch2();
+
+function previewCatalogHerbsNight530Batch3() {
+  const shared: [string, string[]][] = [
+    ['ph-b390-rhodiola-rosea-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-rhodiola-rosea-extract-full-spectrum-tablet-30',
+      'ph-b390-rhodiola-rosea-extract-full-spectrum-tablet-60',
+      'ph-b390-rhodiola-rosea-extract-full-spectrum-tablet-120',
+    ]],
+    ['ph-b390-shiitake-full-spectrum-tablet.jpg', [
+      'ph-b390-shiitake-full-spectrum-tablet-30',
+      'ph-b390-shiitake-full-spectrum-tablet-60',
+    ]],
+    ['ph-b390-milk-thistle-seed-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-milk-thistle-seed-extract-full-spectrum-tablet-30',
+      'ph-b390-milk-thistle-seed-extract-full-spectrum-tablet-60',
+      'ph-b390-milk-thistle-seed-extract-full-spectrum-tablet-120',
+    ]],
+    ['ph-b390-st-johns-wort-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-st-john-s-wort-extract-full-spectrum-tablet-60',
+      'ph-b390-st-john-s-wort-extract-full-spectrum-tablet-120',
+    ]],
+    ['ph-b390-full-spectrum-stinging-nettle-tablet.jpg', [
+      'ph-b390-full-spectrum-stinging-nettle-tablet-60',
+      'ph-b390-full-spectrum-stinging-nettle-tablet-120',
+    ]],
+    ['ph-b390-turmeric-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-turmeric-extract-full-spectrum-tablet-30',
+      'ph-b390-turmeric-extract-full-spectrum-tablet-60',
+    ]],
+  ];
+  const urls = new Set<string>();
+  for (const [file, ids] of shared) {
+    for (const id of ids) assertExactCarton(id, 'Planetary Herbals', file);
+    const image = previewOverlayImage({ id: ids[0], formulaId: ids[0], brand: 'Planetary Herbals' });
+    if (!image || urls.has(image.url)) throw new Error(`Herbs 5:30 batch 3 reused ${file}`);
+    urls.add(image.url);
+  }
+  for (const id of [
+    'ph-b390-shiitake-full-spectrum-liquid-2',
+    'ph-b390-st-john-s-wort-extract-full-spectrum-liquid-1',
+    'ph-b390-st-john-s-wort-extract-full-spectrum-liquid-2',
+    'ph-b390-turmeric-extract-full-spectrum-liquid-1',
+    'ph-b390-turmeric-extract-full-spectrum-liquid-2',
+    'ph-b390-turmeric-extract-full-spectrum-liquid-4',
+  ]) {
+    assertBrandMark(id, 'Planetary Herbals', 'planetary-herbals-mark.png');
+  }
+  const shiitakeTab = previewOverlayImage({
+    id: 'ph-b390-shiitake-full-spectrum-tablet-30',
+    formulaId: 'ph-b390-shiitake-full-spectrum-tablet-30',
+    brand: 'Planetary Herbals',
+  });
+  const shiitakeLiq = previewOverlayImage({
+    id: 'ph-b390-shiitake-full-spectrum-liquid-2',
+    formulaId: 'ph-b390-shiitake-full-spectrum-liquid-2',
+    brand: 'Planetary Herbals',
+  });
+  if (!shiitakeTab?.verifiedSku || shiitakeTab.url === shiitakeLiq?.url) {
+    throw new Error('Shiitake tablet must not share the liquid mark');
+  }
+  const turmericTab = previewOverlayImage({
+    id: 'ph-b390-turmeric-extract-full-spectrum-tablet-30',
+    formulaId: 'ph-b390-turmeric-extract-full-spectrum-tablet-30',
+    brand: 'Planetary Herbals',
+  });
+  const turmericLiq = previewOverlayImage({
+    id: 'ph-b390-turmeric-extract-full-spectrum-liquid-1',
+    formulaId: 'ph-b390-turmeric-extract-full-spectrum-liquid-1',
+    brand: 'Planetary Herbals',
+  });
+  if (!turmericTab?.verifiedSku || turmericTab.url === turmericLiq?.url) {
+    throw new Error('Turmeric tablet must not share the liquid mark');
+  }
+  const next = previewOverlayImage({
+    id: 'ph-b390-turmeric-extract-full-spectrum-tablet-120',
+    formulaId: 'ph-gp1604-tablet',
+    brand: 'Planetary Herbals',
+  });
+  if (next?.verifiedSku) throw new Error('turmeric 120 stays a letter after this batch');
+}
+previewCatalogHerbsNight530Batch3();
