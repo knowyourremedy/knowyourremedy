@@ -1,12 +1,15 @@
 /**
  * General US chain coverage for ranking Clean alternatives.
  *
- * The number is how many of these five chains carry the brand in general:
- * CVS, Walgreens, Target, Walmart, and Sprouts. It is not a live shelf check,
- * not a store locator, and not a claim that a bottle is in stock nearby.
- * An unmapped brand counts as 0 and still stays in the list.
+ * The number is how many of these six chains carry the brand in general:
+ * CVS, Walgreens, Target, Walmart, Sprouts, and Costco. It is not a live
+ * shelf check, not a store locator, and not a claim that a bottle is in
+ * stock nearby. Costco is counted only when a catalog retailers list or a
+ * catalog source note already names Costco. An unmapped brand counts as 0
+ * and still stays in the list.
  */
 
+const SIX = 6;
 const FIVE = 5;
 const FOUR = 4;
 const THREE = 3;
@@ -26,12 +29,16 @@ const COVERAGE: Record<string, number> = {
   'megafood': FIVE,
   'mega food': FIVE,
   'emergen c': FIVE,
+  // Costco: sourcesGeneral on align-daily-probiotic names a Costco retailer panel.
   'culturelle': FIVE,
+  'align': SIX,
   'centrum': FIVE,
   'claritin': FIVE,
   'benadryl': FIVE,
-  'mucinex': FIVE,
-  'zyrtec': FIVE,
+  // Costco: retailers on mucinex-er-600.
+  'mucinex': SIX,
+  // Costco: sourcesGeneral on zyrtec-b132-kids-chew-10mg-72ct names Costco item 1794121.
+  'zyrtec': SIX,
   'zarbees': FIVE,
   'zarbee': FIVE,
   'boiron': FIVE,
@@ -45,13 +52,14 @@ const COVERAGE: Record<string, number> = {
   'refresh': FIVE,
   'airborne': FIVE,
   'sambucol': FIVE,
-  'align': FIVE,
   'olly': FIVE,
-  'tylenol': FIVE,
+  // Costco: retailers on tylenol-8hr-peg and tylenol-es-caplets.
+  'tylenol': SIX,
   'advil': FIVE,
   'motrin': FIVE,
   'aleve': FIVE,
-  'tums': FIVE,
+  // Costco: sourcesGeneral on tums-b163-ultra-berries-265 names an in-stock Costco warehouse listing.
+  'tums': SIX,
   'traditional medicinals': THREE,
   'oregons wild harvest': THREE,
   'natures way': THREE,
@@ -127,6 +135,12 @@ const COVERAGE: Record<string, number> = {
   'cymbiotika': TWO,
   'metagenics': TWO,
   'thorne': TWO,
+  // Costco only: retailers ['Costco'] on the Kirkland Signature rows.
+  'kirkland signature': ONE,
+  // Costco only: retailers on move-free-b213-advanced-200.
+  'move free': ONE,
+  // Costco only: retailers on schiff-b217-neuriva-original-50.
+  'schiff': ONE,
   'cvs health': ONE,
   'great value': ONE,
   'up and up': ONE,
@@ -153,7 +167,7 @@ export function normalizeRetailBrand(brand: string): string {
     .trim();
 }
 
-/** 0–5. Zero means unmapped or not carried at these chains in general. */
+/** 0–6. Zero means unmapped or not carried at these chains in general. */
 export function chainCount(brand: string): number {
   const name = normalizeRetailBrand(brand);
   if (!name) return 0;
