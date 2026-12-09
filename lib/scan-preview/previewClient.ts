@@ -4235,6 +4235,31 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-neck-and-shoulders-support-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-neck-and-shoulders-support-tablet-120': brandMark('planetary-herbals-mark.png'),
   'ph-b390-pau-d-arco-deep-cleansing-tablet-72': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 4:15 AM PT batch 1.
+  // planetaryherbals.com/bottles/bottles_lg is one upright front per formula.
+  // That face is shared by every count. It prints milligrams and "TABLETS",
+  // or no count at all. Do not glue one face across 50, 60, 72, 75, 90, 100,
+  // 120, 150, or 200. Official wordmark. Per-id only.
+  'ph-b390-pau-d-arco-deep-cleansing-tablet-150': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-red-clover-cleanser-tablet-72': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-red-clover-cleanser-tablet-150': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-rehmannia-endurance-tablet-75': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-rehmannia-endurance-tablet-150': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-rehmannia-vitalizer-tablet-75': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-rehmannia-vitalizer-tablet-150': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-reishi-mushroom-supreme-tablet-50': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-reishi-mushroom-supreme-tablet-100': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-reishi-mushroom-supreme-tablet-200': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-saw-palmetto-classic-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-saw-palmetto-classic-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-schisandra-adrenal-recharge-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-schisandra-adrenal-recharge-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-shiitake-mushroom-supreme-tablet-200': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-shiitake-mushroom-supreme-tablet-100': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-shiitake-mushroom-supreme-tablet-50': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-st-john-s-wort-emotional-balance-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-st-john-s-wort-emotional-balance-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-three-spices-sinus-complex-tablet-90': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
