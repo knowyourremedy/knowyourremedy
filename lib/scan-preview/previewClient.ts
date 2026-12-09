@@ -4140,6 +4140,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // The 1 fl oz BoneActiv choice uses the 2 oz front. That bottle prints 2 fl oz.
   // Do not glue it. Official wordmark. Per-id only.
   'nahs-b362-boneactiv-oil-1': brandMark('nahs-mark.png'),
+  // Herbs night run 2026-12-09 1:45 AM PT batch 1.
+  // The 1 fl oz front file on the brand page does not load. The live front
+  // is the 60-capsule bottle. Do not glue it. Official wordmark. Per-id only.
+  'nahs-b372-livaclenz-1': brandMark('nahs-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24738,6 +24742,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'nahs-b364-gastronex-90': catalogShot('nahs-b364-gastronex-90.jpg'),
   // Chag-o-Power drops. The bottle prints 2 fl oz. Not the ChagaMax capsules.
   'nahs-b365-chag-o-power-2': catalogShot('nahs-b365-chag-o-power-2.jpg'),
+  // Herbs night run 2026-12-09 1:45 AM PT batch 1.
+  // CranFlush. The bottle prints 2 fl oz.
+  'nahs-b365-cranflush-2': catalogShot('nahs-b365-cranflush-2.jpg'),
+  // Elderol. The bottle prints 2 fl oz.
+  'nahs-b366-elderol-2': catalogShot('nahs-b366-elderol-2.jpg'),
+  // Essence of Cilantro. The bottle prints 8 fl oz.
+  'nahs-b366-cilantro-8': catalogShot('nahs-b366-cilantro-8.jpg'),
+  // Essence of Lavender. The bottle prints 12 fl oz.
+  'nahs-b366-lavender-12': catalogShot('nahs-b366-lavender-12.jpg'),
+  // Essence of Rosemary. The bottle prints 8 fl oz.
+  'nahs-b366-rosemary-8': catalogShot('nahs-b366-rosemary-8.jpg'),
+  // Essence of Rose Petals. The bottle prints 12 fl oz.
+  'nahs-b367-rose-petals-12': catalogShot('nahs-b367-rose-petals-12.jpg'),
+  // Essence of Wild Sage. The bottle prints 12 fl oz.
+  'nahs-b368-sage-12': catalogShot('nahs-b368-sage-12.jpg'),
+  // Fung-E-Clenz. The bottle prints 1 fl oz.
+  'nahs-b368-fung-e-clenz-1': catalogShot('nahs-b368-fung-e-clenz-1.jpg'),
+  // Garlex. The bottle prints 1 fl oz.
+  'nahs-b368-garlex-1': catalogShot('nahs-b368-garlex-1.jpg'),
+  // GingaMax capsules. The bottle prints 90 vegi caps. Not the tea.
+  'nahs-b368-gingamax-90': catalogShot('nahs-b368-gingamax-90.jpg'),
+  // H2Orega. The bottle prints 1 fl oz.
+  'nahs-b369-h2orega-1': catalogShot('nahs-b369-h2orega-1.jpg'),
+  // Ear-eeZ. The bottle prints 1 fl oz.
+  'nahs-b370-ear-eez-1': catalogShot('nahs-b370-ear-eez-1.jpg'),
+  // Kid-e-Kare Elderberry. The bottle prints 2 fl oz.
+  'nahs-b370-elderberry-2': catalogShot('nahs-b370-elderberry-2.jpg'),
+  // Kids-C Plus. The bottle prints 2 fl oz.
+  'nahs-b370-kids-c-plus-2': catalogShot('nahs-b370-kids-c-plus-2.jpg'),
+  // KidsCalm. The bottle prints 1 fl oz.
+  'nahs-b371-kidscalm-1': catalogShot('nahs-b371-kidscalm-1.jpg'),
+  // Orega-cinn oil. The bottle prints 2 fl oz. Not the throat spray.
+  'nahs-b371-orega-cinn-2': catalogShot('nahs-b371-orega-cinn-2.jpg'),
+  // NukeProtect. The bottle prints 90 vegi caps.
+  'nahs-b373-nukeprotect-90': catalogShot('nahs-b373-nukeprotect-90.jpg'),
+  // O2rega. The bottle prints 8 fl oz.
+  'nahs-b373-o2rega-8': catalogShot('nahs-b373-o2rega-8.jpg'),
+  // Oil of Wild Bay Leaf. The bottle prints 1 fl oz.
+  'nahs-b373-bay-leaf-1': catalogShot('nahs-b373-bay-leaf-1.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
