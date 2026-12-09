@@ -25668,6 +25668,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-better-bitters-orange-fbitor01': catalogShot('herb-pharm-better-bitters-orange-fbitor01.jpg'),
   'herb-pharm-smokers-replacement-falic01': catalogShot('herb-pharm-smokers-replacement-falic01.jpg'),
   'herb-pharm-trauma-drops-fadrop01': catalogShot('herb-pharm-trauma-drops-fadrop01.jpg'),
+  // Herbs daytime session batch 2.
+  // Herb Pharm fronts. 1 oz and 4 oz print their own size. Mind Soother
+  // Lavender stays off the orange and holy basil bottles. Wormwood prints
+  // the regenerative organic mark on both sizes.
+  'herb-pharm-joint-flexibility-fangel01': catalogShot('herb-pharm-joint-flexibility-fangel01.jpg'),
+  'herb-pharm-mind-soother-lavender-fanxsth01': catalogShot('herb-pharm-mind-soother-lavender-fanxsth01.jpg'),
+  'herb-pharm-yerba-santa-dysanta01': catalogShot('herb-pharm-yerba-santa-dysanta01.jpg'),
+  'herb-pharm-yellow-dock-dydock01': catalogShot('herb-pharm-yellow-dock-dydock01.jpg'),
+  'herb-pharm-yarrow-dyarr01': catalogShot('herb-pharm-yarrow-dyarr01.jpg'),
+  'herb-pharm-yarrow-dyarr04': catalogShot('herb-pharm-yarrow-dyarr04.jpg'),
+  'herb-pharm-wood-betony-dwood01': catalogShot('herb-pharm-wood-betony-dwood01.jpg'),
+  'herb-pharm-wormwood-regenerative-organic-certified-dworm01': catalogShot('herb-pharm-wormwood-regenerative-organic-certified-dworm01.jpg'),
+  'herb-pharm-wormwood-regenerative-organic-certified-dworm04': catalogShot('herb-pharm-wormwood-regenerative-organic-certified-dworm04.jpg'),
+  'herb-pharm-willow-bark-dwill01': catalogShot('herb-pharm-willow-bark-dwill01.jpg'),
+  'herb-pharm-wild-geranium-dwger01': catalogShot('herb-pharm-wild-geranium-dwger01.jpg'),
+  'herb-pharm-witch-hazel-dwitch01': catalogShot('herb-pharm-witch-hazel-dwitch01.jpg'),
+  'herb-pharm-wild-cherry-dwcher01': catalogShot('herb-pharm-wild-cherry-dwcher01.jpg'),
+  'herb-pharm-valerian-dval01': catalogShot('herb-pharm-valerian-dval01.jpg'),
+  'herb-pharm-valerian-dval04': catalogShot('herb-pharm-valerian-dval04.jpg'),
+  'herb-pharm-heartsease-dviola01': catalogShot('herb-pharm-heartsease-dviola01.jpg'),
+  'herb-pharm-uva-ursi-duva01': catalogShot('herb-pharm-uva-ursi-duva01.jpg'),
+  'herb-pharm-uva-ursi-duva04': catalogShot('herb-pharm-uva-ursi-duva04.jpg'),
+  'herb-pharm-thyme-dthyme01': catalogShot('herb-pharm-thyme-dthyme01.jpg'),
+  'herb-pharm-cats-claw-duna01': catalogShot('herb-pharm-cats-claw-duna01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
