@@ -4187,6 +4187,30 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-digestive-comfort-tablet-16': brandMark('planetary-herbals-mark.png'),
   'ph-b390-echinacea-defense-force-tablet-42': brandMark('planetary-herbals-mark.png'),
   'ph-b390-echinacea-defense-force-tablet-90': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 3:00 AM PT batch 2.
+  // Same brand-site bottle: one upright front per formula, shared by every
+  // count, milligrams plus "TABLETS" or no count at all. Do not glue it.
+  // Official wordmark. Per-id only.
+  'ph-b390-echinacea-goldenseal-with-olive-leaf-tablet-30': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-echinacea-goldenseal-with-olive-leaf-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-feverfew-head-aid-tablet-50': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-feverfew-head-aid-tablet-100': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-feverfew-head-aid-tablet-16': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginger-warming-compound-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginger-warming-compound-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginkgo-awareness-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginkgo-awareness-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginseng-classic-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginseng-classic-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginseng-elixir-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginseng-elixir-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginseng-revitalizer-tablet-42': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginseng-revitalizer-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-ginseng-revitalizer-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-glucosamine-msm-herbal-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-glucosamine-msm-herbal-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-guggul-cholesterol-compound-tablet-42': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-guggul-cholesterol-compound-tablet-90': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
