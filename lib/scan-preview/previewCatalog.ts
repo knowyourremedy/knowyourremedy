@@ -25328,3 +25328,74 @@ function previewCatalogVitaminsNight300Batch3() {
   for (const id of ids) assertBrandMark(id, 'Sundown Naturals', 'sundown-mark.png');
 }
 previewCatalogVitaminsNight300Batch3();
+
+function previewCatalogHerbsNight530Batch1() {
+  // Count-blind brand-site fronts. Siblings of one formula share the file.
+  // Different formulas do not. Cat's Claw liquids stay on the wordmark.
+  const shared: [string, string[]][] = [
+    ['ph-b390-cat-s-claw-tablet.jpg', ['ph-b390-cat-s-claw-tablet-90']],
+    ['ph-b390-cordyceps-450-full-spectrum-tablet.jpg', [
+      'ph-b390-cordyceps-450-full-spectrum-tablet-60',
+      'ph-b390-cordyceps-450-full-spectrum-tablet-120',
+    ]],
+    ['ph-b390-elderberry-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-elderberry-extract-full-spectrum-tablet-90',
+      'ph-b390-elderberry-extract-full-spectrum-tablet-180',
+    ]],
+    ['ph-b390-garlichol-tablet.jpg', [
+      'ph-b390-garlichol-tablet-50',
+      'ph-b390-garlichol-tablet-100',
+      'ph-b390-garlichol-tablet-200',
+    ]],
+    ['ph-b390-ginger-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-ginger-extract-full-spectrum-tablet-120',
+    ]],
+    ['ph-b390-ginkgo-optimem-60-tablet.jpg', [
+      'ph-b390-ginkgo-optimem-60-tablet-90',
+      'ph-b390-ginkgo-optimem-60-tablet-180',
+    ]],
+    ['ph-b390-ginseng-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-ginseng-extract-full-spectrum-tablet-45',
+      'ph-b390-ginseng-extract-full-spectrum-tablet-90',
+    ]],
+    ['ph-b390-horny-goat-weed-full-spectrum-tablet.jpg', [
+      'ph-b390-horny-goat-weed-full-spectrum-tablet-30',
+      'ph-b390-horny-goat-weed-full-spectrum-tablet-60',
+      'ph-b390-horny-goat-weed-full-spectrum-tablet-45',
+      'ph-b390-horny-goat-weed-full-spectrum-tablet-90',
+    ]],
+    ['ph-b390-horse-chestnut-full-spectrum-tablet.jpg', [
+      'ph-b390-horse-chestnut-full-spectrum-tablet-60',
+      'ph-b390-horse-chestnut-full-spectrum-tablet-120',
+    ]],
+    ['ph-b390-jiaogulan-full-spectrum-tablet.jpg', [
+      'ph-b390-jiaogulan-full-spectrum-tablet-30',
+    ]],
+  ];
+  const urls = new Set<string>();
+  for (const [file, ids] of shared) {
+    for (const id of ids) assertExactCarton(id, 'Planetary Herbals', file);
+    const image = previewOverlayImage({ id: ids[0], formulaId: ids[0], brand: 'Planetary Herbals' });
+    if (!image || urls.has(image.url)) throw new Error(`Herbs 5:30 batch 1 reused ${file}`);
+    urls.add(image.url);
+  }
+  assertBrandMark('ph-b390-cat-s-claw-liquid-2', 'Planetary Herbals', 'planetary-herbals-mark.png');
+  assertBrandMark('ph-b390-cat-s-claw-liquid-4', 'Planetary Herbals', 'planetary-herbals-mark.png');
+  const ginkgo120 = previewOverlayImage({
+    id: 'ph-b390-ginkgo-optimem-120-tablet-60',
+    formulaId: 'ph-b390-ginkgo-optimem-120-tablet-60',
+    brand: 'Planetary Herbals',
+  });
+  if (ginkgo120?.url.endsWith('/ph-b390-ginkgo-optimem-60-tablet.jpg')) {
+    throw new Error('OptiMem 120 must not use the OptiMem 60 bottle');
+  }
+  const jiaogulan60 = previewOverlayImage({
+    id: 'ph-b390-jiaogulan-full-spectrum-tablet-60',
+    formulaId: 'ph-b390-jiaogulan-full-spectrum-tablet-60',
+    brand: 'Planetary Herbals',
+  });
+  if (jiaogulan60?.verifiedSku) {
+    throw new Error('jiaogulan 60 stays a letter until its own batch');
+  }
+}
+previewCatalogHerbsNight530Batch1();
