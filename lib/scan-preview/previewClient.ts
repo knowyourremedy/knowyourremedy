@@ -1,7 +1,7 @@
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { chainCount } from '@/lib/retailChainCoverage';
 import { retargetStarredScanIds, withoutSameScan } from '@/lib/scan/historyDedupe';
-import { brandMarkFile, canonicalBrand } from '@/lib/scan/brandNames';
+import { brandMarkFile, canonicalBrand, isKidsAudience } from '@/lib/scan/brandNames';
 import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
 import { readInstantGradePanel, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
 import type { LabelIdentity } from '@/lib/scan/similarCatalog';
@@ -27109,6 +27109,13 @@ function ageMatches(scanned: RatingRecord, alt: RatingRecord): boolean {
   return alt.minAge <= scanned.minAge;
 }
 
+/** Kids stays with kids. Adult and unmarked stay with everyone else. minAge is not this test. */
+function audienceMatches(scanned: RatingRecord, alt: RatingRecord): boolean {
+  const kidsScan = isKidsAudience(scanned.audience);
+  const kidsAlt = isKidsAudience(alt.audience);
+  return kidsScan ? kidsAlt : !kidsAlt;
+}
+
 /** Stored refs first, in stored order. Missing ids are pending, not dropped. */
 export function storedProductAlternatives(
   scanned: RatingRecord,
@@ -27217,6 +27224,7 @@ export function fallbackProductAlternatives(
     if (row.id === scanned.id || already.has(row.id)) continue;
     if (isParkedBrowseRecord(row)) continue;
     if (!ageMatches(scanned, row)) continue;
+    if (!audienceMatches(scanned, row)) continue;
     if (row.verdict === 'clean') clean.push(row);
     else if (!cleanOnly && row.verdict === 'caution') usable.push(row);
   }
