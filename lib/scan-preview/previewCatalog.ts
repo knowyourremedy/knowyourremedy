@@ -25486,6 +25486,7 @@ function previewCatalogHerbsNight530Batch3() {
     ['ph-b390-turmeric-extract-full-spectrum-tablet.jpg', [
       'ph-b390-turmeric-extract-full-spectrum-tablet-30',
       'ph-b390-turmeric-extract-full-spectrum-tablet-60',
+      'ph-b390-turmeric-extract-full-spectrum-tablet-120',
     ]],
   ];
   const urls = new Set<string>();
@@ -25531,11 +25532,92 @@ function previewCatalogHerbsNight530Batch3() {
   if (!turmericTab?.verifiedSku || turmericTab.url === turmericLiq?.url) {
     throw new Error('Turmeric tablet must not share the liquid mark');
   }
-  const next = previewOverlayImage({
+  const turmeric120 = previewOverlayImage({
     id: 'ph-b390-turmeric-extract-full-spectrum-tablet-120',
     formulaId: 'ph-gp1604-tablet',
     brand: 'Planetary Herbals',
   });
-  if (next?.verifiedSku) throw new Error('turmeric 120 stays a letter after this batch');
+  const turmeric30 = previewOverlayImage({
+    id: 'ph-b390-turmeric-extract-full-spectrum-tablet-30',
+    formulaId: 'ph-gp1604-tablet',
+    brand: 'Planetary Herbals',
+  });
+  if (!turmeric120?.verifiedSku || turmeric120.url !== turmeric30?.url) {
+    throw new Error('turmeric 120 must share the count-blind tablet front');
+  }
 }
 previewCatalogHerbsNight530Batch3();
+
+function previewCatalogHerbsNight645Batch1() {
+  // Count-blind brand-site fronts, plus the Calm Child bottle that prints 2 fl oz.
+  // Different formulas do not share a file. Calm Child tablets stay on the wordmark.
+  const shared: [string, string[]][] = [
+    ['ph-b390-turmeric-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-turmeric-extract-full-spectrum-tablet-120',
+    ]],
+    ['ph-b390-valerian-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-valerian-extract-full-spectrum-tablet-30',
+      'ph-b390-valerian-extract-full-spectrum-tablet-60',
+    ]],
+    ['ph-b390-vitex-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-vitex-extract-full-spectrum-tablet-60',
+      'ph-b390-vitex-extract-full-spectrum-tablet-120',
+    ]],
+    ['ph-b390-ashwagandha-liquid-herbal-extract-liquid.jpg', [
+      'ph-b390-ashwagandha-liquid-herbal-extract-liquid-1',
+      'ph-b390-ashwagandha-liquid-herbal-extract-liquid-2',
+    ]],
+    ['ph-b390-calm-child-liquid-2.jpg', [
+      'ph-b390-calm-child-liquid-2',
+    ]],
+    ['ph-b390-digestive-grape-bitters-liquid.jpg', [
+      'ph-b390-digestive-grape-bitters-liquid-4',
+      'ph-b390-digestive-grape-bitters-liquid-8',
+      'ph-b390-digestive-grape-bitters-liquid-2',
+    ]],
+    ['ph-b390-echinacea-glycerite-liquid.jpg', [
+      'ph-b390-echinacea-glycerite-liquid-1',
+      'ph-b390-echinacea-glycerite-liquid-2',
+      'ph-b390-echinacea-glycerite-liquid-4',
+    ]],
+    ['ph-b390-echinacea-full-spectrum-liquid.jpg', [
+      'ph-b390-echinacea-full-spectrum-liquid-1',
+    ]],
+  ];
+  const urls = new Set<string>();
+  for (const [file, ids] of shared) {
+    for (const id of ids) assertExactCarton(id, 'Planetary Herbals', file);
+    const image = previewOverlayImage({ id: ids[0], formulaId: ids[0], brand: 'Planetary Herbals' });
+    if (!image || urls.has(image.url)) throw new Error(`Herbs 6:45 batch 1 reused ${file}`);
+    urls.add(image.url);
+  }
+  for (const id of [
+    'ph-b390-calm-child-liquid-1',
+    'ph-b390-calm-child-liquid-4',
+    'ph-b390-calm-child-liquid-8',
+    'ph-b390-calm-child-tablet-72',
+    'ph-b390-calm-child-tablet-150',
+  ]) {
+    assertBrandMark(id, 'Planetary Herbals', 'planetary-herbals-mark.png');
+  }
+  const calm2 = previewOverlayImage({
+    id: 'ph-b390-calm-child-liquid-2',
+    formulaId: 'ph-b390-calm-child-liquid-2',
+    brand: 'Planetary Herbals',
+  });
+  const calmTab = previewOverlayImage({
+    id: 'ph-b390-calm-child-tablet-72',
+    formulaId: 'ph-b390-calm-child-tablet-72',
+    brand: 'Planetary Herbals',
+  });
+  if (!calm2?.verifiedSku || calm2.url === calmTab?.url) {
+    throw new Error('Calm Child 2 oz syrup must not share the tablet mark');
+  }
+  const next = previewOverlayImage({
+    id: 'ph-b390-echinacea-full-spectrum-liquid-2',
+    formulaId: 'ph-gp1614-liquid',
+    brand: 'Planetary Herbals',
+  });
+  if (next?.verifiedSku) throw new Error('echinacea full spectrum 2 oz stays a letter after this batch');
+}
+previewCatalogHerbsNight645Batch1();
