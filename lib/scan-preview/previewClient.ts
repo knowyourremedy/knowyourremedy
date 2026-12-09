@@ -24653,6 +24653,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'gruns-b353-kids-sf-28': catalogShot('gruns-b353-kids-sf-28.jpg'),
   // Shrek low sugar. The pouch prints Shrek, Berry Far Far Away, and 28 daily packs. Not the bundle.
   'gruns-b353-shrek-ls-28': catalogShot('gruns-b353-shrek-ls-28.jpg'),
+  // Herbs night run 2026-12-09 12:30 AM PT batch 2.
+  // Shrek sugar-free. The pouch prints Sugar Free and 28 daily packs. Not the low-sugar pouch.
+  'gruns-b353-shrek-sf-28': catalogShot('gruns-b353-shrek-sf-28.jpg'),
+  // Kids Shrek low sugar. The pouch prints Kids and 28 daily packs. Not sugar-free.
+  'gruns-b353-shrek-kids-ls-28': catalogShot('gruns-b353-shrek-kids-ls-28.jpg'),
+  // Kids Shrek sugar-free. The pouch prints Kids, Sugar Free, and 28 daily packs.
+  'gruns-b353-shrek-kids-sf-28': catalogShot('gruns-b353-shrek-kids-sf-28.jpg'),
+  // Minions low sugar. The pouch prints Bello Banana Berry and 28 daily packs. Not sugar-free.
+  'gruns-b353-minions-ls-28': catalogShot('gruns-b353-minions-ls-28.jpg'),
+  // Minions sugar-free. The pouch prints Sugar Free and 28 daily packs. Not the low-sugar pouch.
+  'gruns-b353-minions-sf-28': catalogShot('gruns-b353-minions-sf-28.jpg'),
+  // Kids Minions low sugar. The pouch prints Kids and 28 daily packs. Not sugar-free.
+  'gruns-b353-minions-kids-ls-28': catalogShot('gruns-b353-minions-kids-ls-28.jpg'),
+  // Kids Minions sugar-free. The pouch prints Kids, Sugar Free, and 28 daily packs.
+  'gruns-b353-minions-kids-sf-28': catalogShot('gruns-b353-minions-kids-sf-28.jpg'),
+  // Kids raspberry lemonade low sugar. The pouch prints Raspberry Lemonade and 28 daily packs.
+  'gruns-b353-raspberry-kids-ls-28': catalogShot('gruns-b353-raspberry-kids-ls-28.jpg'),
+  // Kids raspberry lemonade sugar-free. The pouch prints Sugar Free and 28 daily packs.
+  'gruns-b353-raspberry-kids-sf-28': catalogShot('gruns-b353-raspberry-kids-sf-28.jpg'),
+  // Insure Herbal liquid. The bottle prints 4 fl oz. Not the 8 oz.
+  'zand-b354-insure-liquid-4': catalogShot('zand-b354-insure-liquid-4.jpg'),
+  // Oreganol P73. The vial prints 0.27 fl oz (8 ml). Not the 0.45 oz or the 1 oz.
+  'nahs-b358-oreganol-oil-8': catalogShot('nahs-b358-oreganol-oil-8.jpg'),
+  // Oreganol P73. The bottle prints .45 fl oz. Not super strength and not the 1 oz.
+  'nahs-b358-oreganol-oil-135': catalogShot('nahs-b358-oreganol-oil-135.jpg'),
+  // Oreganol P73. The bottle prints 1 fl oz. Not the 0.45 oz and not super strength.
+  'nahs-b358-oreganol-oil-1': catalogShot('nahs-b358-oreganol-oil-1.jpg'),
+  // Super Strength Oreganol. The bottle prints .45 fl oz and Super Strength.
+  'nahs-b358-oreganol-ss-oil-135': catalogShot('nahs-b358-oreganol-ss-oil-135.jpg'),
+  // Super Strength Oreganol. The bottle prints 1 fl oz and Super Strength. Not the 0.45 oz.
+  'nahs-b358-oreganol-ss-oil-1': catalogShot('nahs-b358-oreganol-ss-oil-1.jpg'),
+  // Ashadrene capsules. The bottle prints 60. Not the 2 oz drops.
+  'nahs-b359-ashadrene-60': catalogShot('nahs-b359-ashadrene-60.jpg'),
+  // Ashwagandha daytime capsules. The bottle prints 60 capsules. Not Ashadrene.
+  'nahs-b359-ashwagandha-60': catalogShot('nahs-b359-ashwagandha-60.jpg'),
+  // Ashadrene drops. The bottle prints 2 fl oz. Not the 60-capsule bottle.
+  'nahs-b359-ashadrene-drops': catalogShot('nahs-b359-ashadrene-drops.jpg'),
+  // Black seed oil. The plastic bottle prints Raw and 8 fl oz. Not the glass bottle.
+  'nahs-b360-black-seed-oil-8': catalogShot('nahs-b360-black-seed-oil-8.jpg'),
+  // Black seed oil in glass. The bottle prints Oil of Black Seed and 8 fl oz. Not the plastic Raw bottle.
+  'nahs-b360-black-seed-oil-8-glass': catalogShot('nahs-b360-black-seed-oil-8-glass.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
