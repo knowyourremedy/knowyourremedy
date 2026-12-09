@@ -25496,6 +25496,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'wg-b391-serious-am-cough-soothing-syrup-4oz-jigger': catalogShot('wg-b391-serious-am-cough-soothing-syrup-4oz-jigger.jpg'),
   'wg-b391-serious-cough-soother-2oz-pump': catalogShot('wg-b391-serious-cough-soother-2oz-pump.jpg'),
   'wg-b391-serious-pm-cough-soothing-syrup-4oz-jigger': catalogShot('wg-b391-serious-pm-cough-soothing-syrup-4oz-jigger.jpg'),
+  // Herbs daytime session batch 1.
+  // WishGarden leftover fronts. Sleepy Nights 1 oz is the dropper. The 2 oz
+  // is the pump. Kids and pregnancy print their own badges. Energetix
+  // droppers print the product name and 2 fl oz (59.1 mL).
+  'wg-b391-serious-relaxer-muscle-tension-2oz-pump': catalogShot('wg-b391-serious-relaxer-muscle-tension-2oz-pump.jpg'),
+  'wg-b391-serious-v-fighter-immune-force-2oz-pump': catalogShot('wg-b391-serious-v-fighter-immune-force-2oz-pump.jpg'),
+  'wg-b391-sleepy-nights-fresh-mornings-1oz-dropper': catalogShot('wg-b391-sleepy-nights-fresh-mornings-1oz-dropper.jpg'),
+  'wg-b391-sleepy-nights-fresh-mornings-2oz-pump': catalogShot('wg-b391-sleepy-nights-fresh-mornings-2oz-pump.jpg'),
+  'wg-b391-sleepy-nights-for-kids-2oz-pump': catalogShot('wg-b391-sleepy-nights-for-kids-2oz-pump.jpg'),
+  'wg-b391-sleepy-nights-for-pregnancy-2oz-pump': catalogShot('wg-b391-sleepy-nights-for-pregnancy-2oz-pump.jpg'),
+  'wg-b391-stress-release-for-pregnancy-2oz-pump': catalogShot('wg-b391-stress-release-for-pregnancy-2oz-pump.jpg'),
+  'wg-b391-turmeric-root-tincture-2oz-pump': catalogShot('wg-b391-turmeric-root-tincture-2oz-pump.jpg'),
+  'wg-b391-urinary-strength-active-support-2oz-pump': catalogShot('wg-b391-urinary-strength-active-support-2oz-pump.jpg'),
+  'wg-b391-yerba-mate-tincture-2oz-pump': catalogShot('wg-b391-yerba-mate-tincture-2oz-pump.jpg'),
+  'energetix-b394-adaptopath': catalogShot('energetix-b394-adaptopath.jpg'),
+  'energetix-b394-adrenal-tone': catalogShot('energetix-b394-adrenal-tone.jpg'),
+  'energetix-b394-adrenapath': catalogShot('energetix-b394-adrenapath.jpg'),
+  'energetix-b394-agri-chord': catalogShot('energetix-b394-agri-chord.jpg'),
+  'energetix-b394-amoeba-chord': catalogShot('energetix-b394-amoeba-chord.jpg'),
+  'energetix-b394-bacteria-chord': catalogShot('energetix-b394-bacteria-chord.jpg'),
+  'energetix-b394-circulopath': catalogShot('energetix-b394-circulopath.jpg'),
+  'energetix-b394-colo-chord': catalogShot('energetix-b394-colo-chord.jpg'),
+  'energetix-b394-dental-chord': catalogShot('energetix-b394-dental-chord.jpg'),
+  'energetix-b394-drainage-tone': catalogShot('energetix-b394-drainage-tone.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
