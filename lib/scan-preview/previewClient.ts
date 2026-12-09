@@ -24168,6 +24168,36 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'bach-b291-self-confidence-20': catalogShot('bach-b291-self-confidence-20.jpg'),
   // Peaceful Mind blend. The box prints 20 ml.
   'bach-b291-peaceful-mind-20': catalogShot('bach-b291-peaceful-mind-20.jpg'),
+  // Daytime run 2026-12-09. Herbs batch 4.
+  // Menopause blend. The box prints 20 ml.
+  'bach-b291-menopause-20': catalogShot('bach-b291-menopause-20.jpg'),
+  // Letting Go blend. The box prints 20 ml.
+  'bach-b291-letting-go-20': catalogShot('bach-b291-letting-go-20.jpg'),
+  // Emotional Recharge blend. The box prints 20 ml.
+  'bach-b291-emotional-recharge-20': catalogShot('bach-b291-emotional-recharge-20.jpg'),
+  // RESCUE Kids pastilles. The tin prints strawberry and 50 g.
+  'bach-b292-kids-pastilles-strawberry-50': catalogShot('bach-b292-kids-pastilles-strawberry-50.jpg'),
+  // Oak. The bottle prints the remedy name. 20 ml.
+  'bach-b297-oak-20': catalogShot('bach-b297-oak-20.jpg'),
+  'bach-b297-agrimony-20': catalogShot('bach-b297-agrimony-20.jpg'),
+  'bach-b297-willow-20': catalogShot('bach-b297-willow-20.jpg'),
+  'bach-b297-wild-rose-20': catalogShot('bach-b297-wild-rose-20.jpg'),
+  'bach-b297-wild-oat-20': catalogShot('bach-b297-wild-oat-20.jpg'),
+  // White Chestnut. Not Sweet Chestnut or Red Chestnut.
+  'bach-b297-white-chestnut-20': catalogShot('bach-b297-white-chestnut-20.jpg'),
+  'bach-b297-water-violet-20': catalogShot('bach-b297-water-violet-20.jpg'),
+  'bach-b297-walnut-20': catalogShot('bach-b297-walnut-20.jpg'),
+  'bach-b297-vine-20': catalogShot('bach-b297-vine-20.jpg'),
+  'bach-b297-vervain-20': catalogShot('bach-b297-vervain-20.jpg'),
+  // Sweet Chestnut. Not White Chestnut or Chestnut Bud.
+  'bach-b297-sweet-chestnut-20': catalogShot('bach-b297-sweet-chestnut-20.jpg'),
+  'bach-b297-star-of-bethlehem-20': catalogShot('bach-b297-star-of-bethlehem-20.jpg'),
+  'bach-b297-scleranthus-20': catalogShot('bach-b297-scleranthus-20.jpg'),
+  // Rock Water. Not Rock Rose.
+  'bach-b297-rock-water-20': catalogShot('bach-b297-rock-water-20.jpg'),
+  // Red Chestnut. Not White Chestnut or Sweet Chestnut.
+  'bach-b297-red-chestnut-20': catalogShot('bach-b297-red-chestnut-20.jpg'),
+  'bach-b297-pine-20': catalogShot('bach-b297-pine-20.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
