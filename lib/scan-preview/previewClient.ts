@@ -4074,6 +4074,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Use the mark for every Lemme row attempted this session.
   'lemme-b280-burn-60': brandMark('lemme-mark.png'),
   'lemme-b280-reset-glp1-60': brandMark('lemme-mark.png'),
+  'lemme-b284-sea-moss-30': brandMark('lemme-mark.png'),
+  'lemme-b284-burn-gummy-60': brandMark('lemme-mark.png'),
+  'lemme-b284-tone-60': brandMark('lemme-mark.png'),
+  'lemme-b284-purr-cap-60': brandMark('lemme-mark.png'),
+  'lemme-b287-play-gummy-60': brandMark('lemme-mark.png'),
+  'lemme-b287-balance-30': brandMark('lemme-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24133,6 +24139,35 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herbs-b283-hb-pressure-tonic-1oz': catalogShot('herbs-b283-hb-pressure-tonic-1oz.jpg'),
   // HB Pressure Tonic. The label prints 2 fluid ounces.
   'herbs-b283-hb-pressure-tonic-2oz': catalogShot('herbs-b283-hb-pressure-tonic-2oz.jpg'),
+  // Daytime run 2026-12-09. Herbs batch 3.
+  // HB Pressure softgels. The bottle prints 60. Not the 1 oz or 2 oz dropper.
+  'herbs-b283-hb-pressure-tonic-softgels-60ct': catalogShot('herbs-b283-hb-pressure-tonic-softgels-60ct.jpg'),
+  // ImmunoBoost liquid. The label prints 1 fluid ounce.
+  'herbs-b283-immunoboost-1oz': catalogShot('herbs-b283-immunoboost-1oz.jpg'),
+  // ImmunoBoost softgels. The bottle prints 60. Not the dropper.
+  'herbs-b283-immunoboost-softgels-60ct': catalogShot('herbs-b283-immunoboost-softgels-60ct.jpg'),
+  // Lymphatonic. The label prints 1 fluid ounce. Not the 2 ounce.
+  'herbs-b283-lymphatonic-1oz': catalogShot('herbs-b283-lymphatonic-1oz.jpg'),
+  // Lymphatonic. The label prints 2 fluid ounces.
+  'herbs-b283-lymphatonic-2oz': catalogShot('herbs-b283-lymphatonic-2oz.jpg'),
+  // Lymphatonic softgels. The bottle prints 60. Not the dropper.
+  'herbs-b283-lymphatonic-softgels-60ct': catalogShot('herbs-b283-lymphatonic-softgels-60ct.jpg'),
+  // Menopautonic softgels. The bottle prints 60. Not the 120.
+  'herbs-b283-menopautonic-softgels-60ct': catalogShot('herbs-b283-menopautonic-softgels-60ct.jpg'),
+  // Menopautonic softgels. The bottle prints 120.
+  'herbs-b283-menopautonic-softgels-120ct': catalogShot('herbs-b283-menopautonic-softgels-120ct.jpg'),
+  // Ultimate Ginseng liquid. The label prints 1 fluid ounce.
+  'herbs-b283-ultimate-ginseng-1oz': catalogShot('herbs-b283-ultimate-ginseng-1oz.jpg'),
+  // Ultimate Ginseng softgels. The bottle prints 30. Not the dropper.
+  'herbs-b283-ultimate-ginseng-softgels-30ct': catalogShot('herbs-b283-ultimate-ginseng-softgels-30ct.jpg'),
+  // Vibrant Energy liquid. The label prints 1 fluid ounce.
+  'herbs-b283-vibrant-energy-1oz': catalogShot('herbs-b283-vibrant-energy-1oz.jpg'),
+  // Vibrant Energy softgels. The bottle prints 30. Not the dropper.
+  'herbs-b283-vibrant-energy-softgels-30ct': catalogShot('herbs-b283-vibrant-energy-softgels-30ct.jpg'),
+  // Self Confidence blend. The box prints 20 ml. Not Peaceful Mind.
+  'bach-b291-self-confidence-20': catalogShot('bach-b291-self-confidence-20.jpg'),
+  // Peaceful Mind blend. The box prints 20 ml.
+  'bach-b291-peaceful-mind-20': catalogShot('bach-b291-peaceful-mind-20.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
