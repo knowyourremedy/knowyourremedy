@@ -16,6 +16,7 @@ import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
 import { buildHistoryList, historyRemovalTargets, historyResult, remoteHistoryIds, type HistoryRow, type ResultFilter } from '@/lib/scan/historyList';
 import { supabase } from '@/lib/supabase';
 import {
+  instantGradeResultImage,
   rememberPreviewViewedFront,
   rememberScannedCatalogFront,
   removePreviewViewedIds,
@@ -455,6 +456,15 @@ export default function HistoryScreen({
   );
 }
 
+function historyScanImage(item: PreviouslyScannedItem): string {
+  if (item.verdict) {
+    const record = instantGradeRecord(item);
+    const image = record ? instantGradeResultImage(record) : undefined;
+    if (image?.url) return image.url;
+  }
+  return item.front;
+}
+
 function historyRowKey(row: HistoryRow): string {
   return row.kind === 'product' ? `product:${row.record.id}` : `scan:${row.item.id}`;
 }
@@ -503,6 +513,7 @@ export function ScannedCard({
   selected?: boolean;
   onSelect?: () => void;
 }) {
+  const thumb = historyScanImage(item);
   return (
     <article
       onClick={() => {
@@ -521,8 +532,8 @@ export function ScannedCard({
         cursor: onOpen ? 'pointer' : undefined,
       }}
     >
-      {item.front ? (
-        <img src={item.front} alt="" style={{ width: 54, height: 54, objectFit: 'cover', borderRadius: 8, background: '#111' }} />
+      {thumb ? (
+        <img src={thumb} alt="" style={{ width: 54, height: 54, objectFit: 'cover', borderRadius: 8, background: '#111' }} />
       ) : null}
       <div style={{ minWidth: 0, flex: 1 }}>
         {item.title ? (

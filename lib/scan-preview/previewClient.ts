@@ -25726,6 +25726,21 @@ export function catalogProductPhoto(
   return record.userPhotos?.find(isActualProductPhoto);
 }
 
+/**
+ * Instant-grade results show the person's own front before a brand mark or letter tile.
+ * Catalog rows stay on the verified overlay, then the stored photo.
+ */
+export function instantGradeResultImage(
+  record: Pick<RatingRecord, 'id' | 'formulaId' | 'brand'> & {
+    productImage?: ProductImage | null;
+    userPhotos?: ProductImage[] | null;
+  },
+): ProductImage | undefined {
+  const own = record.productImage;
+  if (own?.source === 'user' && own.url.trim()) return own;
+  return previewOverlayImage(record) ?? record.productImage ?? undefined;
+}
+
 export function previewOverlayImage(
   record: Pick<RatingRecord, 'id' | 'formulaId' | 'brand'> & {
     productImage?: ProductImage | null;

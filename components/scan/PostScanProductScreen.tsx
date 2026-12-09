@@ -16,6 +16,7 @@ import {
   loadPreviewCabinetIds,
   fallbackProductAlternatives,
   NO_CLEANER_MATCH_COPY,
+  instantGradeResultImage,
   previewOverlayImage,
   rememberPreviewViewedId,
   restingTypeLine,
@@ -1318,7 +1319,7 @@ export default function PostScanProductScreen({
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
             <ProductThumb
               productName={record.productName}
-              image={previewOverlayImage(record) ?? record.productImage}
+              image={instantGradeResultImage(record)}
               onAddPhoto={() => showToast(PHOTO_REVIEW_TOAST)}
             />
             <div style={{ flex: 1, minWidth: 0, paddingTop: 2 }}>
