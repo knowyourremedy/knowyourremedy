@@ -4211,6 +4211,30 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-glucosamine-msm-herbal-tablet-180': brandMark('planetary-herbals-mark.png'),
   'ph-b390-guggul-cholesterol-compound-tablet-42': brandMark('planetary-herbals-mark.png'),
   'ph-b390-guggul-cholesterol-compound-tablet-90': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 3:00 AM PT batch 3.
+  // Same brand-site bottle: one upright front per formula, shared by every
+  // count, milligrams plus "TABLETS" or no count at all. Do not glue it.
+  // Official wordmark. Per-id only.
+  'ph-b390-guggul-cholesterol-compound-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-hawthorn-heart-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-hawthorn-heart-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-horse-chestnut-vein-strength-tablet-42': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-horse-chestnut-vein-strength-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-chamomile-sleep-tablet-30': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-chamomile-sleep-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-chamomile-sleep-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-kudzu-recovery-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-kudzu-recovery-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-menochange-tablet-50': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-menochange-tablet-100': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-mullein-lung-complex-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-mullein-lung-complex-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-myelin-sheath-support-tablet-45': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-myelin-sheath-support-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-myelin-sheath-support-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-neck-and-shoulders-support-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-neck-and-shoulders-support-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-pau-d-arco-deep-cleansing-tablet-72': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
