@@ -4161,6 +4161,32 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-bilberry-eye-complex-tablet-120': brandMark('planetary-herbals-mark.png'),
   // Same count problem. The live bottle does not print 60 versus 120 or 240.
   'ph-b390-bupleurum-calmative-compound-tablet-60': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 3:00 AM PT batch 1.
+  // planetaryherbals.com/bottles/bottles_lg is one upright front per formula.
+  // That face is shared by every count. It prints the name and sometimes
+  // milligrams plus "TABLETS", and it does not print the tablet count.
+  // Do not glue one face across 16, 42, 60, 72, 90, 120, 150, 180, 240, or 300.
+  // Official wordmark. Per-id only.
+  'ph-b390-bupleurum-calmative-compound-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bupleurum-calmative-compound-tablet-240': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bupleurum-liver-cleanse-tablet-72': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bupleurum-liver-cleanse-tablet-150': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bupleurum-liver-cleanse-tablet-300': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-candida-digest-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-candida-digest-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cholestgar-garlic-guggul-compound-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cholestgar-garlic-guggul-compound-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-complete-cat-s-claw-complex-tablet-42': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-complete-cat-s-claw-complex-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cordyceps-power-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cordyceps-power-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-damiana-male-potential-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-damiana-male-potential-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-digestive-comfort-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-digestive-comfort-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-digestive-comfort-tablet-16': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-echinacea-defense-force-tablet-42': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-echinacea-defense-force-tablet-90': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
