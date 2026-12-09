@@ -25293,6 +25293,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-forskohlii-full-spectrum-capsule-120': catalogShot('ph-b390-forskohlii-full-spectrum-capsule.jpg'),
   'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-8': catalogShot('ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-8.jpg'),
   'ph-b390-positive-teens-and-kids-tablet-60': catalogShot('ph-b390-positive-teens-and-kids-tablet.jpg'),
+  // Herbs daytime session batch 2.
+  // Count-blind brand-site fronts. AHCC prints the name only, so the
+  // capsule counts and the powder sizes share that bottle.
+  'ph-b390-positive-teens-and-kids-tablet-120': catalogShot('ph-b390-positive-teens-and-kids-tablet.jpg'),
+  'ph-b390-plantioxidants-tablet-60': catalogShot('ph-b390-plantioxidants-tablet.jpg'),
+  'ph-b390-plantioxidants-tablet-120': catalogShot('ph-b390-plantioxidants-tablet.jpg'),
+  'ph-b390-cinnamon-glucose-balance-tablet-45': catalogShot('ph-b390-cinnamon-glucose-balance-tablet.jpg'),
+  'ph-b390-cinnamon-glucose-balance-tablet-90': catalogShot('ph-b390-cinnamon-glucose-balance-tablet.jpg'),
+  'ph-b390-cinnamon-glucose-balance-tablet-180': catalogShot('ph-b390-cinnamon-glucose-balance-tablet.jpg'),
+  'ph-b390-ahcc-capsule-30': catalogShot('ph-b390-ahcc.jpg'),
+  'ph-b390-ahcc-capsule-60': catalogShot('ph-b390-ahcc.jpg'),
+  'ph-b390-ahcc-powder-1': catalogShot('ph-b390-ahcc.jpg'),
+  'ph-b390-ahcc-powder-2': catalogShot('ph-b390-ahcc.jpg'),
+  'ph-b390-gymnema-full-spectrum-by-planetary-ayurvedics-tablet-60': catalogShot('ph-b390-gymnema-full-spectrum-tablet.jpg'),
+  'ph-b390-gymnema-full-spectrum-by-planetary-ayurvedics-tablet-120': catalogShot('ph-b390-gymnema-full-spectrum-tablet.jpg'),
+  'ph-b390-trikatu-sinus-complex-by-planetary-ayurvedics-tablet-60': catalogShot('ph-b390-trikatu-sinus-complex-tablet.jpg'),
+  'ph-b390-thyroid-lift-tablet-60': catalogShot('ph-b390-thyroid-lift-tablet.jpg'),
+  'ph-b390-thyroid-lift-tablet-120': catalogShot('ph-b390-thyroid-lift-tablet.jpg'),
+  'ph-b390-guggul-cholesterol-compound-by-planetary-ayurved-tablet-90': catalogShot('ph-b390-guggul-cholesterol-compound-tablet.jpg'),
+  'ph-b390-guggul-cholesterol-compound-by-planetary-ayurved-tablet-180': catalogShot('ph-b390-guggul-cholesterol-compound-tablet.jpg'),
+  'ph-b390-triphala-by-planetary-ayurvedics-tablet-60': catalogShot('ph-b390-triphala-ayurvedics-tablet.jpg'),
+  'ph-b390-triphala-by-planetary-ayurvedics-tablet-120': catalogShot('ph-b390-triphala-ayurvedics-tablet.jpg'),
+  'ph-b390-triphala-gold-by-planetary-ayurvedics-tablet-60': catalogShot('ph-b390-triphala-gold-ayurvedics.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
