@@ -1,5 +1,6 @@
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import type { IngredientFlag, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
+import { canonicalBrand, splitLeadingRetiredBrand } from '@/lib/scan/brandNames';
 import type { LabelIdentity } from '@/lib/scan/similarCatalog';
 
 export type InstantGradeScan = {
@@ -58,11 +59,13 @@ export function readInstantGradePanel(value: unknown): InstantGradeLine[] | unde
 
 function brandFrom(scan: InstantGradeScan, productName: string): string {
   const title = (scan.title ?? '').replace(/\s+/g, ' ').trim();
+  const leading = splitLeadingRetiredBrand(title);
+  if (leading) return leading.brand;
   const product = productName.replace(/\s+/g, ' ').trim();
   if (!title || !product) return '';
   if (title.toLowerCase() === product.toLowerCase()) return '';
   if (title.toLowerCase().endsWith(product.toLowerCase())) {
-    return title.slice(0, title.length - product.length).trim();
+    return canonicalBrand(title.slice(0, title.length - product.length).trim());
   }
   return '';
 }

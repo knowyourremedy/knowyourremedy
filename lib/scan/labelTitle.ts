@@ -1,3 +1,5 @@
+import { canonicalBrand } from '@/lib/scan/brandNames';
+
 export type LabelTitleInput = {
   brand?: string;
   productName?: string;
@@ -29,7 +31,7 @@ function alreadyHas(text: string, extra: string): boolean {
 
 export function instantGradeTitle(input: LabelTitleInput | null | undefined): string {
   if (!input) return '';
-  const brand = clean(input.brand);
+  const brand = canonicalBrand(clean(input.brand));
   const product = clean(input.productName);
   let title = '';
   if (brand && product) title = startsWithBrand(product, brand) ? product : `${brand} ${product}`;

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ChangeEvent, type CSSProperties, type MouseEvent } from 'react';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import {
   VERDICT_COLORS,
@@ -32,6 +32,7 @@ import { readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSente
 import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 import { instantGradePanel, instantGradePhotoNote, instantGradeRecord, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
 import { stripLeadingBrand } from '@/lib/scan/displayName';
+import { canonicalGradeTitle } from '@/lib/scan/brandNames';
 import { instantGradeTitle, type LabelTitleInput } from '@/lib/scan/labelTitle';
 import { normalizeBarcode, outOfScopeReason, SCOPE_SENTENCE } from '@/lib/scan/outOfScope';
 import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCatalog';
@@ -504,7 +505,12 @@ export default function InstantGradeFlow({
     ...(panel.length > 0 ? { panel } : {}),
     ...(gradeNote ? { honestNote: gradeNote } : {}),
   };
-  const gradedRecord = verdict && !confirmCandidate ? instantGradeRecord(gradedScan) : null;
+  const gradedRecord = useMemo(
+    () => (verdict && !confirmCandidate ? instantGradeRecord(gradedScan) : null),
+    // A new scan object is built every render. Keep the record until the id or verdict changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [savedId, upc, verdict, confirmCandidate],
+  );
   const masterCapture: InstantGradeMasterCapture | undefined = isMaster && photos && gradedRecord ? {
     upc,
     front: photos.front,
@@ -804,7 +810,7 @@ export function InstantGradeResult({
       <button type="button" onClick={onBack} style={textButton}>Back</button>
       <div style={resultCard}>
         {photos?.front ? <img src={photos.front} alt="" style={frontPhoto} /> : null}
-        {title ? <h2 style={productTitle}>{title}</h2> : null}
+        {title ? <h2 style={productTitle}>{canonicalGradeTitle(title)}</h2> : null}
         <p style={upcLine}>{upc}</p>
         {confirmCandidate ? (
           <div style={confirmBlock}>

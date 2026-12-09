@@ -3,6 +3,7 @@ import { VERDICT_LABELS } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { displayCategoryForRecord, type PreviouslyScannedItem } from '@/lib/scan-preview/previewClient';
 import { searchCardTitle } from '@/lib/scan-preview/searchDisplay';
+import { canonicalGradeTitle } from '@/lib/scan/brandNames';
 import { stripLeadingBrand } from '@/lib/scan/displayName';
 import { CABINET_CONTAINER_OVERRIDES } from '@/lib/scan/cabinetContainerOverrides';
 
@@ -1041,7 +1042,7 @@ export function cabinetProductTitle(input: Pick<RatingRecord, 'productName' | 'b
 }
 
 export function cabinetScanFace(scan: PreviouslyScannedItem): { brand: string; productName: string; form?: string } {
-  const title = (scan.title || scan.identity?.productName || scan.upc).replace(/\s+/g, ' ').trim();
+  const title = canonicalGradeTitle((scan.title || scan.identity?.productName || scan.upc).replace(/\s+/g, ' ').trim());
   const parts = title.split(' ').filter(Boolean);
   const brand = parts.length > 1 ? parts[0] : '';
   return { brand, productName: title || scan.upc };

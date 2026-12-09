@@ -539,7 +539,12 @@ export default function CabinetScreen({
     return () => window.clearTimeout(timer);
   }, [reduced]);
 
-  const gradedRecord = openScan?.verdict ? instantGradeRecord(openScan) : null;
+  const gradedRecord = useMemo(
+    () => (openScan?.verdict ? instantGradeRecord(openScan) : null),
+    // The opened scan object stays put. Rebuild only when the scan id or verdict changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [openScan?.id, openScan?.verdict],
+  );
   if (openScan && gradedRecord) {
     return (
       <PostScanProductScreen

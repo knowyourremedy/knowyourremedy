@@ -52,6 +52,33 @@ export function canonicalBrand(brand: string): string {
   return RETIRED_BRAND_LABELS[trimmed] ?? trimmed;
 }
 
+const RETIRED_LABELS_BY_LENGTH = Object.keys(RETIRED_BRAND_LABELS).sort((a, b) => b.length - a.length);
+
+/**
+ * A retired label only counts at the start of a title, and only when a space follows it.
+ * Longer labels win, so "Sundown Naturals" is not read as a shorter name.
+ * "OM" and "Pepto" do not match those words later in a catalog name.
+ */
+export function splitLeadingRetiredBrand(title: string): { brand: string; rest: string } | null {
+  const cleaned = title.replace(/\s+/g, ' ').trim();
+  for (const label of RETIRED_LABELS_BY_LENGTH) {
+    const prefix = `${label} `;
+    if (!cleaned.startsWith(prefix)) continue;
+    return {
+      brand: RETIRED_BRAND_LABELS[label],
+      rest: cleaned.slice(prefix.length).trim(),
+    };
+  }
+  return null;
+}
+
+/** Stored instant-grade titles keep the label the reader saw. Show the canonical brand. */
+export function canonicalGradeTitle(title: string): string {
+  const split = splitLeadingRetiredBrand(title);
+  if (!split) return title.replace(/\s+/g, ' ').trim();
+  return `${split.brand} ${split.rest}`.replace(/\s+/g, ' ').trim();
+}
+
 export function retiredBrandLabel(brand: string): string | null {
   const trimmed = brand.trim();
   return Object.prototype.hasOwnProperty.call(RETIRED_BRAND_LABELS, trimmed) ? trimmed : null;

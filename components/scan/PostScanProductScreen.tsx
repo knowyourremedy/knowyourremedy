@@ -1083,10 +1083,11 @@ export default function PostScanProductScreen({
   const typeColor = VERDICT_TYPE_COLORS[record.verdict];
   const subline = VERDICT_SUBLINES[record.verdict];
   const [gradeFlash, setGradeFlash] = useState<'on' | 'out' | 'off'>('on');
+  const catalogFront = catalogHistoryFront(record);
 
   useEffect(() => {
-    rememberPreviewViewedId(record.id, catalogHistoryFront(record));
-  }, [record]);
+    rememberPreviewViewedId(record.id, catalogFront);
+  }, [record.id, catalogFront]);
 
   useEffect(() => {
     setGradeFlash('on');
