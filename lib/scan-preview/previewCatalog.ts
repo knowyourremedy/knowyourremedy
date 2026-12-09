@@ -25389,13 +25389,72 @@ function previewCatalogHerbsNight530Batch1() {
   if (ginkgo120?.url.endsWith('/ph-b390-ginkgo-optimem-60-tablet.jpg')) {
     throw new Error('OptiMem 120 must not use the OptiMem 60 bottle');
   }
-  const jiaogulan60 = previewOverlayImage({
-    id: 'ph-b390-jiaogulan-full-spectrum-tablet-60',
-    formulaId: 'ph-b390-jiaogulan-full-spectrum-tablet-60',
-    brand: 'Planetary Herbals',
-  });
-  if (jiaogulan60?.verifiedSku) {
-    throw new Error('jiaogulan 60 stays a letter until its own batch');
-  }
 }
 previewCatalogHerbsNight530Batch1();
+
+function previewCatalogHerbsNight530Batch2() {
+  const shared: [string, string[]][] = [
+    ['ph-b390-jiaogulan-full-spectrum-tablet.jpg', [
+      'ph-b390-jiaogulan-full-spectrum-tablet-30',
+      'ph-b390-jiaogulan-full-spectrum-tablet-60',
+    ]],
+    ['ph-b390-maca-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-maca-extract-full-spectrum-tablet-30',
+      'ph-b390-maca-extract-full-spectrum-tablet-60',
+    ]],
+    ['ph-b390-maitake-full-spectrum-tablet.jpg', [
+      'ph-b390-maitake-full-spectrum-tablet-30',
+      'ph-b390-maitake-full-spectrum-tablet-60',
+      'ph-b390-maitake-full-spectrum-tablet-120',
+    ]],
+    ['ph-b390-maitake-beta-factor-tablet.jpg', [
+      'ph-b390-maitake-beta-factor-dr-nanba-s-tablet-120',
+    ]],
+    ['ph-b390-olive-leaf-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-olive-leaf-extract-full-spectrum-tablet-30',
+      'ph-b390-olive-leaf-extract-full-spectrum-tablet-60',
+    ]],
+    ['ph-b390-prosta-palmetto-softgel.jpg', [
+      'ph-b390-prosta-palmetto-softgel-30',
+      'ph-b390-prosta-palmetto-softgel-60',
+      'ph-b390-prosta-palmetto-softgel-120',
+    ]],
+    ['ph-b390-pumpkin-seed-oil-full-spectrum-softgel.jpg', [
+      'ph-b390-pumpkin-seed-oil-full-spectrum-softgel-45',
+      'ph-b390-pumpkin-seed-oil-full-spectrum-softgel-90',
+      'ph-b390-pumpkin-seed-oil-full-spectrum-softgel-180',
+    ]],
+    ['ph-b390-reishi-mushroom-full-spectrum-tablet.jpg', [
+      'ph-b390-reishi-mushroom-full-spectrum-tablet-50',
+      'ph-b390-reishi-mushroom-full-spectrum-tablet-100',
+    ]],
+  ];
+  const urls = new Set<string>();
+  for (const [file, ids] of shared) {
+    for (const id of ids) assertExactCarton(id, 'Planetary Herbals', file);
+    const image = previewOverlayImage({ id: ids[0], formulaId: ids[0], brand: 'Planetary Herbals' });
+    if (!image || urls.has(image.url)) throw new Error(`Herbs 5:30 batch 2 reused ${file}`);
+    urls.add(image.url);
+  }
+  for (const id of [
+    'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1',
+    'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-2',
+    'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-4',
+  ]) {
+    assertBrandMark(id, 'Planetary Herbals', 'planetary-herbals-mark.png');
+  }
+  const tablet = previewOverlayImage({
+    id: 'ph-b390-maitake-beta-factor-dr-nanba-s-tablet-120',
+    formulaId: 'ph-b390-maitake-beta-factor-dr-nanba-s-tablet-120',
+    brand: 'Planetary Herbals',
+  });
+  const liquid = previewOverlayImage({
+    id: 'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1',
+    formulaId: 'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1',
+    brand: 'Planetary Herbals',
+  });
+  if (!tablet?.verifiedSku || tablet.url === liquid?.url) {
+    throw new Error('Beta-Factor tablet must not share the liquid mark');
+  }
+}
+previewCatalogHerbsNight530Batch2();
