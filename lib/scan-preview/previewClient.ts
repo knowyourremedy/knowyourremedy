@@ -4334,6 +4334,14 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-calm-child-liquid-8': brandMark('planetary-herbals-mark.png'),
   'ph-b390-calm-child-tablet-72': brandMark('planetary-herbals-mark.png'),
   'ph-b390-calm-child-tablet-150': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 6:45 AM PT batch 2.
+  // The only brand-site bottle for Flex-Ability prints 850 mg and TABLETS.
+  // The only brand-site bottle for Hawthorn prints 550 mg and TABLETS.
+  // Neither prints fl oz. Official wordmark. Per-id only. Not the tablet rows.
+  'ph-b390-flex-ability-liquid-2': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-flex-ability-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-hawthorn-extract-full-spectrum-liquid-2': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-hawthorn-extract-full-spectrum-liquid-4': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25129,6 +25137,26 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-echinacea-glycerite-liquid-2': catalogShot('ph-b390-echinacea-glycerite-liquid.jpg'),
   'ph-b390-echinacea-glycerite-liquid-4': catalogShot('ph-b390-echinacea-glycerite-liquid.jpg'),
   'ph-b390-echinacea-full-spectrum-liquid-1': catalogShot('ph-b390-echinacea-full-spectrum-liquid.jpg'),
+  // Herbs night run 2026-12-09 6:45 AM PT batch 2.
+  // Count-blind brand-site fronts. Liquid bottles print FL. OZ. (ML) with
+  // no number. Tablet bottles print milligrams and TABLETS, not the count.
+  // Per-id only. Liquids of Flex-Ability and Hawthorn stay on the wordmark.
+  'ph-b390-echinacea-full-spectrum-liquid-2': catalogShot('ph-b390-echinacea-full-spectrum-liquid.jpg'),
+  'ph-b390-echinacea-full-spectrum-liquid-4': catalogShot('ph-b390-echinacea-full-spectrum-liquid.jpg'),
+  'ph-b390-echinacea-elderberry-syrup-liquid-2': catalogShot('ph-b390-echinacea-elderberry-syrup-liquid.jpg'),
+  'ph-b390-echinacea-elderberry-syrup-liquid-4': catalogShot('ph-b390-echinacea-elderberry-syrup-liquid.jpg'),
+  'ph-b390-echinacea-elderberry-syrup-liquid-8': catalogShot('ph-b390-echinacea-elderberry-syrup-liquid.jpg'),
+  'ph-b390-echinacea-goldenseal-liquid-extract-liquid-1': catalogShot('ph-b390-echinacea-goldenseal-liquid-extract-liquid.jpg'),
+  'ph-b390-echinacea-goldenseal-liquid-extract-liquid-4': catalogShot('ph-b390-echinacea-goldenseal-liquid-extract-liquid.jpg'),
+  'ph-b390-elderberry-fluid-extract-full-spectrum-liquid-2': catalogShot('ph-b390-elderberry-fluid-extract-full-spectrum-liquid.jpg'),
+  'ph-b390-elderberry-fluid-extract-full-spectrum-liquid-4': catalogShot('ph-b390-elderberry-fluid-extract-full-spectrum-liquid.jpg'),
+  'ph-b390-elderberry-fluid-extract-full-spectrum-liquid-8': catalogShot('ph-b390-elderberry-fluid-extract-full-spectrum-liquid.jpg'),
+  'ph-b390-elderberry-syrup-liquid-2': catalogShot('ph-b390-elderberry-syrup-liquid.jpg'),
+  'ph-b390-elderberry-syrup-liquid-4': catalogShot('ph-b390-elderberry-syrup-liquid.jpg'),
+  'ph-b390-elderberry-syrup-liquid-8': catalogShot('ph-b390-elderberry-syrup-liquid.jpg'),
+  'ph-b390-flex-ability-tablet-60': catalogShot('ph-b390-flex-ability-tablet.jpg'),
+  'ph-b390-flex-ability-tablet-120': catalogShot('ph-b390-flex-ability-tablet.jpg'),
+  'ph-b390-hawthorn-extract-full-spectrum-tablet-30': catalogShot('ph-b390-hawthorn-extract-full-spectrum-tablet.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →

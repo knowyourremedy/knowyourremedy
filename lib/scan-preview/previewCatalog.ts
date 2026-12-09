@@ -25613,11 +25613,114 @@ function previewCatalogHerbsNight645Batch1() {
   if (!calm2?.verifiedSku || calm2.url === calmTab?.url) {
     throw new Error('Calm Child 2 oz syrup must not share the tablet mark');
   }
-  const next = previewOverlayImage({
+  const echinacea2 = previewOverlayImage({
     id: 'ph-b390-echinacea-full-spectrum-liquid-2',
     formulaId: 'ph-gp1614-liquid',
     brand: 'Planetary Herbals',
   });
-  if (next?.verifiedSku) throw new Error('echinacea full spectrum 2 oz stays a letter after this batch');
+  const echinacea1 = previewOverlayImage({
+    id: 'ph-b390-echinacea-full-spectrum-liquid-1',
+    formulaId: 'ph-b390-echinacea-full-spectrum-liquid-1',
+    brand: 'Planetary Herbals',
+  });
+  if (!echinacea2?.verifiedSku || echinacea2.url !== echinacea1?.url) {
+    throw new Error('echinacea full spectrum sizes must share the count-blind dropper');
+  }
 }
 previewCatalogHerbsNight645Batch1();
+
+function previewCatalogHerbsNight645Batch2() {
+  const shared: [string, string[]][] = [
+    ['ph-b390-echinacea-full-spectrum-liquid.jpg', [
+      'ph-b390-echinacea-full-spectrum-liquid-2',
+      'ph-b390-echinacea-full-spectrum-liquid-4',
+    ]],
+    ['ph-b390-echinacea-elderberry-syrup-liquid.jpg', [
+      'ph-b390-echinacea-elderberry-syrup-liquid-2',
+      'ph-b390-echinacea-elderberry-syrup-liquid-4',
+      'ph-b390-echinacea-elderberry-syrup-liquid-8',
+    ]],
+    ['ph-b390-echinacea-goldenseal-liquid-extract-liquid.jpg', [
+      'ph-b390-echinacea-goldenseal-liquid-extract-liquid-1',
+      'ph-b390-echinacea-goldenseal-liquid-extract-liquid-4',
+    ]],
+    ['ph-b390-elderberry-fluid-extract-full-spectrum-liquid.jpg', [
+      'ph-b390-elderberry-fluid-extract-full-spectrum-liquid-2',
+      'ph-b390-elderberry-fluid-extract-full-spectrum-liquid-4',
+      'ph-b390-elderberry-fluid-extract-full-spectrum-liquid-8',
+    ]],
+    ['ph-b390-elderberry-syrup-liquid.jpg', [
+      'ph-b390-elderberry-syrup-liquid-2',
+      'ph-b390-elderberry-syrup-liquid-4',
+      'ph-b390-elderberry-syrup-liquid-8',
+    ]],
+    ['ph-b390-flex-ability-tablet.jpg', [
+      'ph-b390-flex-ability-tablet-60',
+      'ph-b390-flex-ability-tablet-120',
+    ]],
+    ['ph-b390-hawthorn-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-hawthorn-extract-full-spectrum-tablet-30',
+    ]],
+  ];
+  const urls = new Set<string>();
+  for (const [file, ids] of shared) {
+    for (const id of ids) assertExactCarton(id, 'Planetary Herbals', file);
+    const image = previewOverlayImage({ id: ids[0], formulaId: ids[0], brand: 'Planetary Herbals' });
+    if (!image || urls.has(image.url)) throw new Error(`Herbs 6:45 batch 2 reused ${file}`);
+    urls.add(image.url);
+  }
+  for (const id of [
+    'ph-b390-flex-ability-liquid-2',
+    'ph-b390-flex-ability-liquid-4',
+    'ph-b390-hawthorn-extract-full-spectrum-liquid-2',
+    'ph-b390-hawthorn-extract-full-spectrum-liquid-4',
+  ]) {
+    assertBrandMark(id, 'Planetary Herbals', 'planetary-herbals-mark.png');
+  }
+  const flexTab = previewOverlayImage({
+    id: 'ph-b390-flex-ability-tablet-60',
+    formulaId: 'ph-b390-flex-ability-tablet-60',
+    brand: 'Planetary Herbals',
+  });
+  const flexLiq = previewOverlayImage({
+    id: 'ph-b390-flex-ability-liquid-2',
+    formulaId: 'ph-b390-flex-ability-liquid-2',
+    brand: 'Planetary Herbals',
+  });
+  if (!flexTab?.verifiedSku || flexTab.url === flexLiq?.url) {
+    throw new Error('Flex-Ability tablet must not share the liquid mark');
+  }
+  const hawthornTab = previewOverlayImage({
+    id: 'ph-b390-hawthorn-extract-full-spectrum-tablet-30',
+    formulaId: 'ph-b390-hawthorn-extract-full-spectrum-tablet-30',
+    brand: 'Planetary Herbals',
+  });
+  const hawthornLiq = previewOverlayImage({
+    id: 'ph-b390-hawthorn-extract-full-spectrum-liquid-2',
+    formulaId: 'ph-b390-hawthorn-extract-full-spectrum-liquid-2',
+    brand: 'Planetary Herbals',
+  });
+  if (!hawthornTab?.verifiedSku || hawthornTab.url === hawthornLiq?.url) {
+    throw new Error('Hawthorn tablet must not share the liquid mark');
+  }
+  const fluid = previewOverlayImage({
+    id: 'ph-b390-elderberry-fluid-extract-full-spectrum-liquid-2',
+    formulaId: 'ph-b390-elderberry-fluid-extract-full-spectrum-liquid-2',
+    brand: 'Planetary Herbals',
+  });
+  const syrup = previewOverlayImage({
+    id: 'ph-b390-elderberry-syrup-liquid-2',
+    formulaId: 'ph-b390-elderberry-syrup-liquid-2',
+    brand: 'Planetary Herbals',
+  });
+  if (!fluid?.verifiedSku || fluid.url === syrup?.url) {
+    throw new Error('Elderberry fluid extract must not share the syrup bottle');
+  }
+  const next = previewOverlayImage({
+    id: 'ph-b390-hawthorn-extract-full-spectrum-tablet-60',
+    formulaId: 'ph-gp1620-tablet',
+    brand: 'Planetary Herbals',
+  });
+  if (next?.verifiedSku) throw new Error('hawthorn 60 stays a letter after this batch');
+}
+previewCatalogHerbsNight645Batch2();
