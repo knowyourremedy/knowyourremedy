@@ -24483,6 +24483,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b345-chlorophyll-16': catalogShot('naturesanswer-b345-chlorophyll-16.jpg'),
   // Sambucus shot. The 12-pack of 2 fl oz bottles.
   'naturesanswer-b345-sambucus-shot-12': catalogShot('naturesanswer-b345-sambucus-shot-12.jpg'),
+  // Herbs session 23 batch 1.
+  // Magnesium malate and glycinate. The bottle prints 16 fl oz. Not the 32 oz.
+  'naturesanswer-b345-mag-16': catalogShot('naturesanswer-b345-mag-16.jpg'),
+  // Magnesium malate and glycinate. The bottle prints 32 fl oz. Not the 16 oz.
+  'naturesanswer-b345-mag-32': catalogShot('naturesanswer-b345-mag-32.jpg'),
+  // Liquid vitamin B-12. The bottle prints 2 fl oz.
+  'naturesanswer-b345-b12-2': catalogShot('naturesanswer-b345-b12-2.jpg'),
+  // MulleinX multi-system cough syrup. The bottle prints 4 fl oz. Not the two-bottle pack.
+  'naturesanswer-b345-mullein-multi-4': catalogShot('naturesanswer-b345-mullein-multi-4.jpg'),
+  // Liquid L-carnitine. The bottle prints 16 fl oz.
+  'naturesanswer-b345-carnitine-16': catalogShot('naturesanswer-b345-carnitine-16.jpg'),
+  // Omega-3 black seed oil. The bottle prints 8 fl oz.
+  'naturesanswer-b345-omega3-8': catalogShot('naturesanswer-b345-omega3-8.jpg'),
+  // Apple cider vinegar and ginger gummies. The jar prints 45.
+  'naturesanswer-b346-acv-ginger-45': catalogShot('naturesanswer-b346-acv-ginger-45.jpg'),
+  // Liquid CoQ10 100 mg. The bottle prints 8 fl oz.
+  'naturesanswer-b346-coq10-8': catalogShot('naturesanswer-b346-coq10-8.jpg'),
+  // Liquid fiber. The bottle prints 16 fl oz.
+  'naturesanswer-b346-fiber-16': catalogShot('naturesanswer-b346-fiber-16.jpg'),
+  // Melatonin Plus. The bottle prints 2 fl oz.
+  'naturesanswer-b346-melatonin-2': catalogShot('naturesanswer-b346-melatonin-2.jpg'),
+  // Vitamin D3 and K2. The bottle prints 0.5 fl oz.
+  'naturesanswer-b346-vitamin-d3-k2': catalogShot('naturesanswer-b346-vitamin-d3-k2.jpg'),
+  // Marine collagen powder. The jar prints 4.8 oz.
+  'naturesanswer-b346-marine-collagen': catalogShot('naturesanswer-b346-marine-collagen.jpg'),
+  // Mullein flower ear oil. The bottle prints 1 fl oz.
+  'naturesanswer-b346-mullein-ear-oil-1': catalogShot('naturesanswer-b346-mullein-ear-oil-1.jpg'),
+  // Nattokinase NSK-SD. The bottle prints 60 vegetarian capsules.
+  'naturesanswer-b347-nattokinase-60': catalogShot('naturesanswer-b347-nattokinase-60.jpg'),
+  // Strath with koji mushroom iron. The box prints 30 tablets.
+  'naturesanswer-b347-strath-koji-30': catalogShot('naturesanswer-b347-strath-koji-30.jpg'),
+  // Angelica root, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-angelica-1': catalogShot('naturesanswer-b348-angelica-1.jpg'),
+  // Astragalus, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-astragalus-1': catalogShot('naturesanswer-b348-astragalus-1.jpg'),
+  // Barberry root, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-barberry-1': catalogShot('naturesanswer-b348-barberry-1.jpg'),
+  // Bio-flavonoids, low-alcohol. The bottle prints 8 fl oz.
+  'naturesanswer-b348-bioflavonoids-8': catalogShot('naturesanswer-b348-bioflavonoids-8.jpg'),
+  // Black walnut, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-black-walnut-1': catalogShot('naturesanswer-b348-black-walnut-1.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
