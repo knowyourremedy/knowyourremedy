@@ -25520,6 +25520,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'energetix-b394-colo-chord': catalogShot('energetix-b394-colo-chord.jpg'),
   'energetix-b394-dental-chord': catalogShot('energetix-b394-dental-chord.jpg'),
   'energetix-b394-drainage-tone': catalogShot('energetix-b394-drainage-tone.jpg'),
+  // Herbs daytime session batch 2.
+  // Energetix droppers. Endopath-F and Endopath-M are different labels.
+  // Lymph-Tone I, II, and III each print their own numeral. Every front
+  // prints the product name and 2 fl oz (59.1 mL).
+  'energetix-b394-endocrinpath': catalogShot('energetix-b394-endocrinpath.jpg'),
+  'energetix-b394-endopath-f': catalogShot('energetix-b394-endopath-f.jpg'),
+  'energetix-b394-endopath-m': catalogShot('energetix-b394-endopath-m.jpg'),
+  'energetix-b394-gb-tone': catalogShot('energetix-b394-gb-tone.jpg'),
+  'energetix-b394-gyne-chord': catalogShot('energetix-b394-gyne-chord.jpg'),
+  'energetix-b394-hepata-chord': catalogShot('energetix-b394-hepata-chord.jpg'),
+  'energetix-b394-hepatic-tone': catalogShot('energetix-b394-hepatic-tone.jpg'),
+  'energetix-b394-hypothalmapath': catalogShot('energetix-b394-hypothalmapath.jpg'),
+  'energetix-b394-hz-chord': catalogShot('energetix-b394-hz-chord.jpg'),
+  'energetix-b394-isopathic-phenolic-rings': catalogShot('energetix-b394-isopathic-phenolic-rings.jpg'),
+  'energetix-b394-kidney-tone': catalogShot('energetix-b394-kidney-tone.jpg'),
+  'energetix-b394-lipo-chord': catalogShot('energetix-b394-lipo-chord.jpg'),
+  'energetix-b394-lymph-tone-i': catalogShot('energetix-b394-lymph-tone-i.jpg'),
+  'energetix-b394-lymph-tone-ii': catalogShot('energetix-b394-lymph-tone-ii.jpg'),
+  'energetix-b394-lymph-tone-iii': catalogShot('energetix-b394-lymph-tone-iii.jpg'),
+  'energetix-b394-medi-chord': catalogShot('energetix-b394-medi-chord.jpg'),
+  'energetix-b394-metabopath': catalogShot('energetix-b394-metabopath.jpg'),
+  'energetix-b394-metal-chord': catalogShot('energetix-b394-metal-chord.jpg'),
+  'energetix-b394-mycocan-chord': catalogShot('energetix-b394-mycocan-chord.jpg'),
+  'energetix-b394-neuro-chord': catalogShot('energetix-b394-neuro-chord.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
