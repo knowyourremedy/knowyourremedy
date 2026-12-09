@@ -25021,6 +25021,31 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Tri-Cleanse canister. The front prints Net Wt. 10 oz. The brand page
   // lists one SKU, PF0104, 10 oz. Not a tablet bottle.
   'ph-b390-tri-cleanse-complete-internal-cleanser-powder-10': catalogShot('ph-b390-tri-cleanse-complete-internal-cleanser-powder-10.jpg'),
+  // Herbs night run 2026-12-09 5:30 AM PT batch 1.
+  // Brand-site fronts. Each bottle is upright and prints milligrams and
+  // TABLETS, not the count. One front covers every count of that formula.
+  // Ginkgo OptiMem 60 prints 60 mg, the strength, not 90 or 180.
+  // Per-id only. Not a liquid bottle.
+  'ph-b390-cat-s-claw-tablet-90': catalogShot('ph-b390-cat-s-claw-tablet.jpg'),
+  'ph-b390-cordyceps-450-full-spectrum-tablet-60': catalogShot('ph-b390-cordyceps-450-full-spectrum-tablet.jpg'),
+  'ph-b390-cordyceps-450-full-spectrum-tablet-120': catalogShot('ph-b390-cordyceps-450-full-spectrum-tablet.jpg'),
+  'ph-b390-elderberry-extract-full-spectrum-tablet-90': catalogShot('ph-b390-elderberry-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-elderberry-extract-full-spectrum-tablet-180': catalogShot('ph-b390-elderberry-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-garlichol-tablet-50': catalogShot('ph-b390-garlichol-tablet.jpg'),
+  'ph-b390-garlichol-tablet-100': catalogShot('ph-b390-garlichol-tablet.jpg'),
+  'ph-b390-garlichol-tablet-200': catalogShot('ph-b390-garlichol-tablet.jpg'),
+  'ph-b390-ginger-extract-full-spectrum-tablet-120': catalogShot('ph-b390-ginger-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-ginkgo-optimem-60-tablet-90': catalogShot('ph-b390-ginkgo-optimem-60-tablet.jpg'),
+  'ph-b390-ginkgo-optimem-60-tablet-180': catalogShot('ph-b390-ginkgo-optimem-60-tablet.jpg'),
+  'ph-b390-ginseng-extract-full-spectrum-tablet-45': catalogShot('ph-b390-ginseng-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-ginseng-extract-full-spectrum-tablet-90': catalogShot('ph-b390-ginseng-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-horny-goat-weed-full-spectrum-tablet-30': catalogShot('ph-b390-horny-goat-weed-full-spectrum-tablet.jpg'),
+  'ph-b390-horny-goat-weed-full-spectrum-tablet-60': catalogShot('ph-b390-horny-goat-weed-full-spectrum-tablet.jpg'),
+  'ph-b390-horny-goat-weed-full-spectrum-tablet-45': catalogShot('ph-b390-horny-goat-weed-full-spectrum-tablet.jpg'),
+  'ph-b390-horny-goat-weed-full-spectrum-tablet-90': catalogShot('ph-b390-horny-goat-weed-full-spectrum-tablet.jpg'),
+  'ph-b390-horse-chestnut-full-spectrum-tablet-60': catalogShot('ph-b390-horse-chestnut-full-spectrum-tablet.jpg'),
+  'ph-b390-horse-chestnut-full-spectrum-tablet-120': catalogShot('ph-b390-horse-chestnut-full-spectrum-tablet.jpg'),
+  'ph-b390-jiaogulan-full-spectrum-tablet-30': catalogShot('ph-b390-jiaogulan-full-spectrum-tablet.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
