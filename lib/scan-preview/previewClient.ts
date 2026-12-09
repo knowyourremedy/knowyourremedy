@@ -25544,6 +25544,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'energetix-b394-metal-chord': catalogShot('energetix-b394-metal-chord.jpg'),
   'energetix-b394-mycocan-chord': catalogShot('energetix-b394-mycocan-chord.jpg'),
   'energetix-b394-neuro-chord': catalogShot('energetix-b394-neuro-chord.jpg'),
+  // Herbs daytime session batch 3.
+  // Energetix droppers print the product name and 2 fl oz (59.1 mL).
+  // Herb Pharm 1 oz and 4 oz bottles print their own size. The throat
+  // spray is the honey sage spray, not the original dropper.
+  'energetix-b394-para-chord': catalogShot('energetix-b394-para-chord.jpg'),
+  'energetix-b394-relief-tone': catalogShot('energetix-b394-relief-tone.jpg'),
+  'energetix-b394-rena-chord': catalogShot('energetix-b394-rena-chord.jpg'),
+  'energetix-b394-renapath': catalogShot('energetix-b394-renapath.jpg'),
+  'energetix-b394-thyro-chord': catalogShot('energetix-b394-thyro-chord.jpg'),
+  'energetix-b394-thyropath': catalogShot('energetix-b394-thyropath.jpg'),
+  'energetix-b394-tox-chord': catalogShot('energetix-b394-tox-chord.jpg'),
+  'energetix-b394-vac-chord': catalogShot('energetix-b394-vac-chord.jpg'),
+  'herb-pharm-oil-of-oregano-foiloreg01': catalogShot('herb-pharm-oil-of-oregano-foiloreg01.jpg'),
+  'herb-pharm-soothing-throat-spray-honey-sage-fpropohs01': catalogShot('herb-pharm-soothing-throat-spray-honey-sage-fpropohs01.jpg'),
+  'herb-pharm-adrenal-support-feleu01': catalogShot('herb-pharm-adrenal-support-feleu01.jpg'),
+  'herb-pharm-adrenal-support-feleu04': catalogShot('herb-pharm-adrenal-support-feleu04.jpg'),
+  'herb-pharm-mullein-blend-dmull04': catalogShot('herb-pharm-mullein-blend-dmull04.jpg'),
+  'herb-pharm-mullein-blend-dmull01': catalogShot('herb-pharm-mullein-blend-dmull01.jpg'),
+  'herb-pharm-artichoke-regenerative-organic-certified-darti01': catalogShot('herb-pharm-artichoke-regenerative-organic-certified-darti01.jpg'),
+  'herb-pharm-artichoke-regenerative-organic-certified-darti04': catalogShot('herb-pharm-artichoke-regenerative-organic-certified-darti04.jpg'),
+  'herb-pharm-echinacea-regenerative-organic-certified-dech01': catalogShot('herb-pharm-echinacea-regenerative-organic-certified-dech01.jpg'),
+  'herb-pharm-echinacea-regenerative-organic-certified-dech04': catalogShot('herb-pharm-echinacea-regenerative-organic-certified-dech04.jpg'),
+  'herb-pharm-spilanthes-regenerative-organic-certified-dspi01': catalogShot('herb-pharm-spilanthes-regenerative-organic-certified-dspi01.jpg'),
+  'herb-pharm-spilanthes-regenerative-organic-certified-dspi04': catalogShot('herb-pharm-spilanthes-regenerative-organic-certified-dspi04.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
