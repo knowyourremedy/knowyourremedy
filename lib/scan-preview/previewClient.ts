@@ -25621,6 +25621,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-prostate-health-fsaw01': catalogShot('herb-pharm-prostate-health-fsaw01.jpg'),
   'herb-pharm-prostate-health-fsaw04': catalogShot('herb-pharm-prostate-health-fsaw04.jpg'),
   'herb-pharm-herbal-detox-frclov01': catalogShot('herb-pharm-herbal-detox-frclov01.jpg'),
+  // Herbs daytime session batch 3.
+  // Herb Pharm fronts. 1 oz and 4 oz print their own size. Soothing Throat
+  // Spray is the original spray, not the honey-and-sage bottle. Kids Fast
+  // Asleep and Kids Cough Crusader print the kids badge.
+  'herb-pharm-menopause-health-fpuls01': catalogShot('herb-pharm-menopause-health-fpuls01.jpg'),
+  'herb-pharm-pms-comfort-fpmst01': catalogShot('herb-pharm-pms-comfort-fpmst01.jpg'),
+  'herb-pharm-soothing-throat-spray-fpropo01': catalogShot('herb-pharm-soothing-throat-spray-fpropo01.jpg'),
+  'herb-pharm-neutralizing-cordial-fneu01': catalogShot('herb-pharm-neutralizing-cordial-fneu01.jpg'),
+  'herb-pharm-thyroid-lifter-fnett01': catalogShot('herb-pharm-thyroid-lifter-fnett01.jpg'),
+  'herb-pharm-mothers-lactation-fmlac01': catalogShot('herb-pharm-mothers-lactation-fmlac01.jpg'),
+  'herb-pharm-vi-be-gone-flom01': catalogShot('herb-pharm-vi-be-gone-flom01.jpg'),
+  'herb-pharm-vi-be-gone-flom04': catalogShot('herb-pharm-vi-be-gone-flom04.jpg'),
+  'herb-pharm-kids-fast-asleep-fksleep04': catalogShot('herb-pharm-kids-fast-asleep-fksleep04.jpg'),
+  'herb-pharm-kids-cough-crusader-fkcough01': catalogShot('herb-pharm-kids-cough-crusader-fkcough01.jpg'),
+  'herb-pharm-calm-breathing-fkhell01': catalogShot('herb-pharm-calm-breathing-fkhell01.jpg'),
+  'herb-pharm-intestinal-soother-fis01': catalogShot('herb-pharm-intestinal-soother-fis01.jpg'),
+  'herb-pharm-immunattack-fimat01': catalogShot('herb-pharm-immunattack-fimat01.jpg'),
+  'herb-pharm-womens-reproductive-health-fhel01': catalogShot('herb-pharm-womens-reproductive-health-fhel01.jpg'),
+  'herb-pharm-good-mood-fgmood01': catalogShot('herb-pharm-good-mood-fgmood01.jpg'),
+  'herb-pharm-good-mood-fgmood04': catalogShot('herb-pharm-good-mood-fgmood04.jpg'),
+  'herb-pharm-warming-circulation-fginger01': catalogShot('herb-pharm-warming-circulation-fginger01.jpg'),
+  'herb-pharm-brain-memory-fgg04': catalogShot('herb-pharm-brain-memory-fgg04.jpg'),
+  'herb-pharm-brain-memory-fgg01': catalogShot('herb-pharm-brain-memory-fgg01.jpg'),
+  'herb-pharm-head-soother-ffev01': catalogShot('herb-pharm-head-soother-ffev01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
