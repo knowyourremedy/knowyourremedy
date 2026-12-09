@@ -4403,6 +4403,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Reflux Rescue prints 120 tablets. The other counts stay on the wordmark.
   'ph-b390-reflux-rescue-tablet-30': brandMark('planetary-herbals-mark.png'),
   'ph-b390-reflux-rescue-tablet-60': brandMark('planetary-herbals-mark.png'),
+  // Herbs daytime session batch 2.
+  // Herbal Detox 4 oz has no SKU on herb-pharm.com (only the 1 oz, FRCLOV01).
+  // The 1 oz front prints 1 fluid ounce, so it does not cover this row.
+  'herb-pharm-herbal-detox-frclov04': brandMark('herb-pharm-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25593,6 +25597,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-muira-puama-dmui01': catalogShot('herb-pharm-muira-puama-dmui01.jpg'),
   'herb-pharm-motherwort-dmwort01': catalogShot('herb-pharm-motherwort-dmwort01.jpg'),
   'herb-pharm-echinacea-alcohol-free-glech01': catalogShot('herb-pharm-echinacea-alcohol-free-glech01.jpg'),
+  // Herbs daytime session batch 2.
+  // Herb Pharm fronts. 1 oz and 4 oz print their own size. Alcohol-free
+  // glycerites stay off the alcohol extracts. Herbs on the Go Bed Time,
+  // Immune Season, Everyday Focus, Relaxing Moment, and Ready For Pollen
+  // are the 1 fl oz sprays. Herbal Detox 1 oz prints 1 fluid ounce.
+  'herb-pharm-echinacea-alcohol-free-glech04': catalogShot('herb-pharm-echinacea-alcohol-free-glech04.jpg'),
+  'herb-pharm-kids-echinacea-glchild01': catalogShot('herb-pharm-kids-echinacea-glchild01.jpg'),
+  'herb-pharm-willow-blend-fwill01': catalogShot('herb-pharm-willow-blend-fwill01.jpg'),
+  'herb-pharm-dandelion-alcohol-free-gldand01': catalogShot('herb-pharm-dandelion-alcohol-free-gldand01.jpg'),
+  'herb-pharm-dandelion-alcohol-free-gldand04': catalogShot('herb-pharm-dandelion-alcohol-free-gldand04.jpg'),
+  'herb-pharm-asian-ginseng-alcohol-free-glchin01': catalogShot('herb-pharm-asian-ginseng-alcohol-free-glchin01.jpg'),
+  'herb-pharm-relaxing-sleep-fval01': catalogShot('herb-pharm-relaxing-sleep-fval01.jpg'),
+  'herb-pharm-inflamma-response-fturm01': catalogShot('herb-pharm-inflamma-response-fturm01.jpg'),
+  'herb-pharm-soft-tissue-soother-fthuja01': catalogShot('herb-pharm-soft-tissue-soother-fthuja01.jpg'),
+  'herb-pharm-herbs-on-the-go-bed-time-fsprslp01': catalogShot('herb-pharm-herbs-on-the-go-bed-time-fsprslp01.jpg'),
+  'herb-pharm-herbs-on-the-go-immune-season-fsprimm01': catalogShot('herb-pharm-herbs-on-the-go-immune-season-fsprimm01.jpg'),
+  'herb-pharm-herbs-on-the-go-everyday-focus-fsprbrn01': catalogShot('herb-pharm-herbs-on-the-go-everyday-focus-fsprbrn01.jpg'),
+  'herb-pharm-herbs-on-the-go-relaxing-moment-fsprax01': catalogShot('herb-pharm-herbs-on-the-go-relaxing-moment-fsprax01.jpg'),
+  'herb-pharm-herbs-on-the-go-ready-for-pollen-fsprall01': catalogShot('herb-pharm-herbs-on-the-go-ready-for-pollen-fsprall01.jpg'),
+  'herb-pharm-gastro-bliss-fspirit01': catalogShot('herb-pharm-gastro-bliss-fspirit01.jpg'),
+  'herb-pharm-fung-freedom-fspi01': catalogShot('herb-pharm-fung-freedom-fspi01.jpg'),
+  'herb-pharm-prostate-health-fsaw01': catalogShot('herb-pharm-prostate-health-fsaw01.jpg'),
+  'herb-pharm-prostate-health-fsaw04': catalogShot('herb-pharm-prostate-health-fsaw04.jpg'),
+  'herb-pharm-herbal-detox-frclov01': catalogShot('herb-pharm-herbal-detox-frclov01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
