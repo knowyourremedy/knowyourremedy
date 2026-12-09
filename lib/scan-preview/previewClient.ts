@@ -4070,6 +4070,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'springvalley-b273-ginkgo-120-90': brandMark('springvalley-mark.png'),
   // Menopause Estro-G 30 was not the black cohosh 100-tablet bottle.
   'springvalley-b274-menopause-estrog-30': brandMark('springvalley-mark.png'),
+  // Lemme brand pages are tilted marketing art, not an upright bottle.
+  // Use the mark for every Lemme row attempted this session.
+  'lemme-b280-burn-60': brandMark('lemme-mark.png'),
+  'lemme-b280-reset-glp1-60': brandMark('lemme-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24092,6 +24096,43 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'springvalley-b276-milk-thistle-175-180': catalogShot('springvalley-b276-milk-thistle-175-180.jpg'),
   // Cascara sagrada. The bottle prints 450 mg and 100 capsules.
   'springvalley-b277-cascara-450-100': catalogShot('springvalley-b277-cascara-450-100.jpg'),
+  // Daytime run 2026-12-09. Herbs batch 2.
+  // Saw palmetto. The bottle prints 450 mg and 200 capsules.
+  'springvalley-b277-saw-palmetto-450-200': catalogShot('springvalley-b277-saw-palmetto-450-200.jpg'),
+  // Odor-controlled garlic. The bottle prints 1,000 mg and 120 softgels. Not the 200.
+  'springvalley-b278-garlic-1000-120': catalogShot('springvalley-b278-garlic-1000-120.jpg'),
+  // Green tea extract. The bottle prints 500 mg and 60 capsules.
+  'springvalley-b278-green-tea-500-60': catalogShot('springvalley-b278-green-tea-500-60.jpg'),
+  // EpicBrain. The bottle prints 60 capsules.
+  'ridgecrest-b281-epicbrain-60': catalogShot('ridgecrest-b281-epicbrain-60.jpg'),
+  // AdrenaLove. The bottle prints 60 capsules.
+  'ridgecrest-b282-adrenalove-60': catalogShot('ridgecrest-b282-adrenalove-60.jpg'),
+  // Gladder Bladder. The bottle prints 60 capsules.
+  'ridgecrest-b282-gladder-60': catalogShot('ridgecrest-b282-gladder-60.jpg'),
+  // PhysiQOL. The bottle prints 60 capsules.
+  'ridgecrest-b282-physiqol-60': catalogShot('ridgecrest-b282-physiqol-60.jpg'),
+  // ThyroNourish. The bottle prints 60 capsules.
+  'ridgecrest-b282-thyronourish-60': catalogShot('ridgecrest-b282-thyronourish-60.jpg'),
+  // Adult Focus box. The carton prints 8 pieces. Not the 80-count jar.
+  'goodday-b282-focus-8': catalogShot('goodday-b282-focus-8.jpg'),
+  // Adult Focus jar. The jar prints 80 pieces.
+  'goodday-b282-focus-80': catalogShot('goodday-b282-focus-80.jpg'),
+  // Mind Fuel. The jar prints 80 pieces. Not the Focus jar.
+  'goodday-b282-mind-80': catalogShot('goodday-b282-mind-80.jpg'),
+  // Adrenotonic liquid. The label prints 1 fluid ounce.
+  'herbs-b283-adrenotonic-1oz': catalogShot('herbs-b283-adrenotonic-1oz.jpg'),
+  // Adrenotonic softgels. The bottle prints 60. Not the dropper.
+  'herbs-b283-adrenotonic-softgels-60ct': catalogShot('herbs-b283-adrenotonic-softgels-60ct.jpg'),
+  // Cramp ReLeaf liquid. The label prints 1 fluid ounce.
+  'herbs-b283-cramp-releaf-1oz': catalogShot('herbs-b283-cramp-releaf-1oz.jpg'),
+  // Cramp ReLeaf softgels. The bottle prints 60. Not the dropper.
+  'herbs-b283-cramp-releaf-softgels-60ct': catalogShot('herbs-b283-cramp-releaf-softgels-60ct.jpg'),
+  // Deep Health. The label prints 2 fluid ounces.
+  'herbs-b283-deep-health-2oz': catalogShot('herbs-b283-deep-health-2oz.jpg'),
+  // HB Pressure Tonic. The label prints 1 fluid ounce. Not the 2 ounce.
+  'herbs-b283-hb-pressure-tonic-1oz': catalogShot('herbs-b283-hb-pressure-tonic-1oz.jpg'),
+  // HB Pressure Tonic. The label prints 2 fluid ounces.
+  'herbs-b283-hb-pressure-tonic-2oz': catalogShot('herbs-b283-hb-pressure-tonic-2oz.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
