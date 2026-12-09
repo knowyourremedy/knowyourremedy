@@ -25645,6 +25645,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-brain-memory-fgg04': catalogShot('herb-pharm-brain-memory-fgg04.jpg'),
   'herb-pharm-brain-memory-fgg01': catalogShot('herb-pharm-brain-memory-fgg01.jpg'),
   'herb-pharm-head-soother-ffev01': catalogShot('herb-pharm-head-soother-ffev01.jpg'),
+  // Herbs daytime session batch 1.
+  // Herb Pharm fronts. 1 oz, 2 oz, and 4 oz print their own size.
+  // Better Bitters Orange is the orange spray, not the classic dropper.
+  'herb-pharm-pollen-defense-feye01': catalogShot('herb-pharm-pollen-defense-feye01.jpg'),
+  'herb-pharm-erigeron-cinnamon-ferig01': catalogShot('herb-pharm-erigeron-cinnamon-ferig01.jpg'),
+  'herb-pharm-daily-immune-builder-febap02': catalogShot('herb-pharm-daily-immune-builder-febap02.jpg'),
+  'herb-pharm-daily-immune-builder-febap01': catalogShot('herb-pharm-daily-immune-builder-febap01.jpg'),
+  'herb-pharm-eye-health-feh01': catalogShot('herb-pharm-eye-health-feh01.jpg'),
+  'herb-pharm-rapid-immune-boost-fegseal04': catalogShot('herb-pharm-rapid-immune-boost-fegseal04.jpg'),
+  'herb-pharm-rapid-immune-boost-fegseal02': catalogShot('herb-pharm-rapid-immune-boost-fegseal02.jpg'),
+  'herb-pharm-rapid-immune-boost-fegseal01': catalogShot('herb-pharm-rapid-immune-boost-fegseal01.jpg'),
+  'herb-pharm-vein-health-fcoll01': catalogShot('herb-pharm-vein-health-fcoll01.jpg'),
+  'herb-pharm-heart-health-fcact01': catalogShot('herb-pharm-heart-health-fcact01.jpg'),
+  'herb-pharm-heart-health-fcact04': catalogShot('herb-pharm-heart-health-fcact04.jpg'),
+  'herb-pharm-cholesterol-health-fcholt01': catalogShot('herb-pharm-cholesterol-health-fcholt01.jpg'),
+  'herb-pharm-cholesterol-health-fcholt04': catalogShot('herb-pharm-cholesterol-health-fcholt04.jpg'),
+  'herb-pharm-skin-health-fburd01': catalogShot('herb-pharm-skin-health-fburd01.jpg'),
+  'herb-pharm-thyroid-calming-fbug01': catalogShot('herb-pharm-thyroid-calming-fbug01.jpg'),
+  'herb-pharm-thyroid-calming-fbug04': catalogShot('herb-pharm-thyroid-calming-fbug04.jpg'),
+  'herb-pharm-phytoestrogen-balance-fblkco01': catalogShot('herb-pharm-phytoestrogen-balance-fblkco01.jpg'),
+  'herb-pharm-better-bitters-orange-fbitor01': catalogShot('herb-pharm-better-bitters-orange-fbitor01.jpg'),
+  'herb-pharm-smokers-replacement-falic01': catalogShot('herb-pharm-smokers-replacement-falic01.jpg'),
+  'herb-pharm-trauma-drops-fadrop01': catalogShot('herb-pharm-trauma-drops-fadrop01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
