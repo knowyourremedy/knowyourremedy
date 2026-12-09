@@ -25424,6 +25424,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'wg-b391-ashwagandha-root-tincture-2oz-pump': catalogShot('wg-b391-ashwagandha-root-tincture-2oz-pump.jpg'),
   'wg-b391-attention-ally-focus-friend-for-kids-2oz-pump': catalogShot('wg-b391-attention-ally-focus-friend-for-kids-2oz-pump.jpg'),
   'wg-b391-badass-bitters-digestive-aid-2oz-spray': catalogShot('wg-b391-badass-bitters-digestive-aid-2oz-spray.jpg'),
+  // Herbs daytime session batch 1.
+  // WishGarden variant fronts. Each bottle prints 2 fl oz except the kids
+  // elderberry syrup, which prints 4 fl oz. Kids and pregnancy labels stay
+  // on their own bottles. The elderberry tincture is not the syrup.
+  'wg-b391-candida-rescue-2oz-pump': catalogShot('wg-b391-candida-rescue-2oz-pump.jpg'),
+  'wg-b391-chlorophyll-friends-2oz-dropper': catalogShot('wg-b391-chlorophyll-friends-2oz-dropper.jpg'),
+  'wg-b391-clear-complexion-blemish-control-2oz-pump': catalogShot('wg-b391-clear-complexion-blemish-control-2oz-pump.jpg'),
+  'wg-b391-colic-ease-for-infants-2oz-pump': catalogShot('wg-b391-colic-ease-for-infants-2oz-pump.jpg'),
+  'wg-b391-congestion-rescue-immune-support-for-kids-2oz-pump': catalogShot('wg-b391-congestion-rescue-immune-support-for-kids-2oz-pump.jpg'),
+  'wg-b391-congestion-rescue-immune-support-for-pregnancy-2oz-pump': catalogShot('wg-b391-congestion-rescue-immune-support-for-pregnancy-2oz-pump.jpg'),
+  'wg-b391-cramp-release-menstrual-support-2oz-pump': catalogShot('wg-b391-cramp-release-menstrual-support-2oz-pump.jpg'),
+  'wg-b391-cranial-comfort-headache-2oz-pump': catalogShot('wg-b391-cranial-comfort-headache-2oz-pump.jpg'),
+  'wg-b391-cycle-changes-perimenopause-menopause-2oz-pump': catalogShot('wg-b391-cycle-changes-perimenopause-menopause-2oz-pump.jpg'),
+  'wg-b391-cycle-harmony-hormone-support-2oz-pump': catalogShot('wg-b391-cycle-harmony-hormone-support-2oz-pump.jpg'),
+  'wg-b391-daily-immune-builder-2oz-pump': catalogShot('wg-b391-daily-immune-builder-2oz-pump.jpg'),
+  'wg-b391-daily-immune-for-kids-2oz-pump': catalogShot('wg-b391-daily-immune-for-kids-2oz-pump.jpg'),
+  'wg-b391-deep-cleanse-reset-flourish-2oz-pump': catalogShot('wg-b391-deep-cleanse-reset-flourish-2oz-pump.jpg'),
+  'wg-b391-deep-lung-bronchioles-2oz-pump': catalogShot('wg-b391-deep-lung-bronchioles-2oz-pump.jpg'),
+  'wg-b391-muscular-skeletal-recovery-tonic-2oz-pump': catalogShot('wg-b391-muscular-skeletal-recovery-tonic-2oz-pump.jpg'),
+  'wg-b391-deep-stress-daily-calm-2oz-pump': catalogShot('wg-b391-deep-stress-daily-calm-2oz-pump.jpg'),
+  'wg-b391-digestive-rescue-gi-normalizer-2oz-pump': catalogShot('wg-b391-digestive-rescue-gi-normalizer-2oz-pump.jpg'),
+  'wg-b391-digestive-rescue-gi-normalizer-for-kids-2oz-pump': catalogShot('wg-b391-digestive-rescue-gi-normalizer-for-kids-2oz-pump.jpg'),
+  'wg-b391-black-elderberry-syrup-for-kids-4oz-jigger': catalogShot('wg-b391-black-elderberry-syrup-for-kids-4oz-jigger.jpg'),
+  'wg-b391-elderberry-tincture-2oz-pump': catalogShot('wg-b391-elderberry-tincture-2oz-pump.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
