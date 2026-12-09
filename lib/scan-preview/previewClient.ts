@@ -4368,6 +4368,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Do not glue those bottles onto the other size. Official wordmark. Per-id only.
   'ph-b390-loquat-respiratory-syrup-liquid-4': brandMark('planetary-herbals-mark.png'),
   'ph-b390-albizia-calm-liquid-4': brandMark('planetary-herbals-mark.png'),
+  // Herbs daytime session batch 1.
+  // Loquat Respiratory Syrup for Kids prints 8 fl oz.
+  // The kids wild-cherry bottle prints Old Indian Syrup for Kids, 8 fl oz.
+  // The 4 oz rows do not match. Official wordmark. Per-id only.
+  'ph-b390-loquat-respiratory-syrup-for-kids-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-4': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25266,6 +25272,27 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-resveratrol-with-red-wine-extract-tablet-60': catalogShot('ph-b390-resveratrol-with-red-wine-extract-tablet.jpg'),
   'ph-b390-migracomfort-softgel-30': catalogShot('ph-b390-migracomfort-softgel.jpg'),
   'ph-b390-migracomfort-softgel-60': catalogShot('ph-b390-migracomfort-softgel.jpg'),
+  // Herbs daytime session batch 1.
+  // Count-blind brand-site fronts. Bottles print milligrams and TABLETS,
+  // WAFERS, or the product name, not the count. The two kids syrups print 8 fl oz.
+  'ph-b390-pine-bark-extract-full-spectrum-tablet-30': catalogShot('ph-b390-pine-bark-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-pine-bark-extract-full-spectrum-tablet-60': catalogShot('ph-b390-pine-bark-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-well-child-immune-chewable-chewable-30': catalogShot('ph-b390-well-child-immune-chewable.jpg'),
+  'ph-b390-well-child-immune-chewable-chewable-60': catalogShot('ph-b390-well-child-immune-chewable.jpg'),
+  'ph-b390-well-child-immune-chewable-chewable-120': catalogShot('ph-b390-well-child-immune-chewable.jpg'),
+  'ph-b390-loquat-respiratory-syrup-for-kids-liquid-8': catalogShot('ph-b390-loquat-respiratory-syrup-for-kids-liquid-8.jpg'),
+  'ph-b390-true-to-nature-c-tablet-60': catalogShot('ph-b390-true-to-nature-c-tablet.jpg'),
+  'ph-b390-true-to-nature-c-tablet-120': catalogShot('ph-b390-true-to-nature-c-tablet.jpg'),
+  'ph-b390-true-to-nature-c-tablet-240': catalogShot('ph-b390-true-to-nature-c-tablet.jpg'),
+  'ph-b390-nopal-cactus-full-spectrum-tablet-60': catalogShot('ph-b390-nopal-cactus-full-spectrum-tablet.jpg'),
+  'ph-b390-nopal-cactus-full-spectrum-tablet-120': catalogShot('ph-b390-nopal-cactus-full-spectrum-tablet.jpg'),
+  'ph-b390-nopal-cactus-full-spectrum-tablet-240': catalogShot('ph-b390-nopal-cactus-full-spectrum-tablet.jpg'),
+  'ph-b390-spirulina-100-organic-tablet-100': catalogShot('ph-b390-spirulina-100-organic-tablet.jpg'),
+  'ph-b390-forskohlii-full-spectrum-capsule-30': catalogShot('ph-b390-forskohlii-full-spectrum-capsule.jpg'),
+  'ph-b390-forskohlii-full-spectrum-capsule-60': catalogShot('ph-b390-forskohlii-full-spectrum-capsule.jpg'),
+  'ph-b390-forskohlii-full-spectrum-capsule-120': catalogShot('ph-b390-forskohlii-full-spectrum-capsule.jpg'),
+  'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-8': catalogShot('ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-8.jpg'),
+  'ph-b390-positive-teens-and-kids-tablet-60': catalogShot('ph-b390-positive-teens-and-kids-tablet.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
