@@ -24612,6 +24612,47 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b349-beets-634': catalogShot('naturesanswer-b349-beets-634.jpg'),
   // Resveratrol capsules. The bottle prints 60 vegetarian capsules. Not the 5 oz liquid.
   'naturesanswer-b349-resveratrol-60': catalogShot('naturesanswer-b349-resveratrol-60.jpg'),
+  // Herbs night run 2026-12-09 12:30 AM PT batch 1.
+  // UT Answer, alcohol-free. The bottle prints Net 4 fl oz. Not a capsule.
+  'naturesanswer-b349-ut-answer-4': catalogShot('naturesanswer-b349-ut-answer-4.jpg'),
+  // Eyebright herb. The bottle prints 90 vegetarian capsules.
+  'naturesanswer-b349-eyebright-90': catalogShot('naturesanswer-b349-eyebright-90.jpg'),
+  // Feverfew extract, alcohol-free. The bottle prints 1 fl oz.
+  'naturesanswer-b349-feverfew-af-1': catalogShot('naturesanswer-b349-feverfew-af-1.jpg'),
+  // Evening primrose oil. The bottle prints 4 fluid oz.
+  'naturesanswer-b349-evening-primrose-4': catalogShot('naturesanswer-b349-evening-primrose-4.jpg'),
+  // Vitamin D3 drops. The bottle prints 0.5 fl oz. Not a tablet.
+  'naturesanswer-b349-vitamin-d3-05': catalogShot('naturesanswer-b349-vitamin-d3-05.jpg'),
+  // Oil of oregano. The bottle prints 90 softgels.
+  'naturesanswer-b349-oregano-90': catalogShot('naturesanswer-b349-oregano-90.jpg'),
+  // Organic extra virgin coconut oil. The bottle prints 120 soft gels.
+  'naturesanswer-b349-coconut-oil-120': catalogShot('naturesanswer-b349-coconut-oil-120.jpg'),
+  // Strath Original liquid. The bottle prints 8.4 oz. Not the 3.4 oz and not the tablets.
+  'naturesanswer-b350-strath-liquid-84': catalogShot('naturesanswer-b350-strath-liquid-84.jpg'),
+  // Liposomal vitamin C 1000. The bottle prints 8 oz.
+  'naturesanswer-b350-liposomal-c-8': catalogShot('naturesanswer-b350-liposomal-c-8.jpg'),
+  // Liquid glucosamine and chondroitin. The bottle prints 16 fl oz.
+  'naturesanswer-b350-glucosamine-16': catalogShot('naturesanswer-b350-glucosamine-16.jpg'),
+  // Liquid omega-3. The bottle prints 16 fl oz. Not the black-seed omega-3.
+  'naturesanswer-b350-omega-3-16': catalogShot('naturesanswer-b350-omega-3-16.jpg'),
+  // Milk thistle capsules. The bottle prints 120 vegetarian capsules. Not the 60.
+  'naturesanswer-b351-milk-thistle-120': catalogShot('naturesanswer-b351-milk-thistle-120.jpg'),
+  // Ginger and honey syrup. The bottle prints 8 fl oz. Not the lemon or cherry syrup.
+  'zand-b352-ginger-honey-syrup-8': catalogShot('zand-b352-ginger-honey-syrup-8.jpg'),
+  // Super C+ PM. The bottle prints 60 tablets. Not the elderberry bottle.
+  'zand-b352-super-c-pm-60': catalogShot('zand-b352-super-c-pm-60.jpg'),
+  // Super C+ Elderberry. The bottle prints 60 tablets. Not the PM bottle.
+  'zand-b352-super-c-elderberry-60': catalogShot('zand-b352-super-c-elderberry-60.jpg'),
+  // Adult low sugar. The pouch prints 28 daily packs. Not the sugar-free pouch and not the 84-pack.
+  'gruns-b353-ls-28': catalogShot('gruns-b353-ls-28.jpg'),
+  // Adult sugar-free. The pouch prints 28 daily packs and Sugar Free. Not the low-sugar pouch.
+  'gruns-b353-sf-28': catalogShot('gruns-b353-sf-28.jpg'),
+  // Kids low sugar. The pouch prints Kids, Strawberry Burst, and 28 daily packs. Not sugar-free.
+  'gruns-b353-kids-ls-28': catalogShot('gruns-b353-kids-ls-28.jpg'),
+  // Kids sugar-free. The pouch prints Kids, Sugar Free, and 28 daily packs. Not the low-sugar pouch.
+  'gruns-b353-kids-sf-28': catalogShot('gruns-b353-kids-sf-28.jpg'),
+  // Shrek low sugar. The pouch prints Shrek, Berry Far Far Away, and 28 daily packs. Not the bundle.
+  'gruns-b353-shrek-ls-28': catalogShot('gruns-b353-shrek-ls-28.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
