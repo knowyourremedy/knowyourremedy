@@ -24198,6 +24198,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Red Chestnut. Not White Chestnut or Sweet Chestnut.
   'bach-b297-red-chestnut-20': catalogShot('bach-b297-red-chestnut-20.jpg'),
   'bach-b297-pine-20': catalogShot('bach-b297-pine-20.jpg'),
+  // Daytime run 2026-12-09. Herbs batch 5. Each bottle prints its own remedy.
+  'bach-b297-olive-20': catalogShot('bach-b297-olive-20.jpg'),
+  'bach-b297-mimulus-20': catalogShot('bach-b297-mimulus-20.jpg'),
+  'bach-b297-larch-20': catalogShot('bach-b297-larch-20.jpg'),
+  'bach-b297-impatiens-20': catalogShot('bach-b297-impatiens-20.jpg'),
+  'bach-b297-hornbeam-20': catalogShot('bach-b297-hornbeam-20.jpg'),
+  'bach-b297-honeysuckle-20': catalogShot('bach-b297-honeysuckle-20.jpg'),
+  'bach-b297-holly-20': catalogShot('bach-b297-holly-20.jpg'),
+  'bach-b297-heather-20': catalogShot('bach-b297-heather-20.jpg'),
+  'bach-b297-gorse-20': catalogShot('bach-b297-gorse-20.jpg'),
+  'bach-b297-gentian-20': catalogShot('bach-b297-gentian-20.jpg'),
+  'bach-b297-elm-20': catalogShot('bach-b297-elm-20.jpg'),
+  'bach-b297-crab-apple-20': catalogShot('bach-b297-crab-apple-20.jpg'),
+  'bach-b297-clematis-20': catalogShot('bach-b297-clematis-20.jpg'),
+  'bach-b297-chicory-20': catalogShot('bach-b297-chicory-20.jpg'),
+  // Chestnut Bud. Not White, Sweet, or Red Chestnut.
+  'bach-b297-chestnut-bud-20': catalogShot('bach-b297-chestnut-bud-20.jpg'),
+  'bach-b297-cherry-plum-20': catalogShot('bach-b297-cherry-plum-20.jpg'),
+  // Cerato. Not Centaury.
+  'bach-b297-cerato-20': catalogShot('bach-b297-cerato-20.jpg'),
+  'bach-b297-centaury-20': catalogShot('bach-b297-centaury-20.jpg'),
+  'bach-b297-beech-20': catalogShot('bach-b297-beech-20.jpg'),
+  'bach-b297-aspen-20': catalogShot('bach-b297-aspen-20.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
