@@ -4128,6 +4128,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // The only bottle photo is the 1 oz. Do not glue it.
   // Official wordmark already on disk. Per-id only.
   'naturesanswer-b348-dandelion-2': brandMark('naturesanswer-mark.png'),
+  // Herbs session 23 batch 3.
+  // Bio-Ear 0.5 oz shares its only bottle photo with the 1 oz.
+  // That bottle prints Net Wt 1 oz. Do not glue it.
+  // Official wordmark already on disk. Per-id only.
+  'naturesanswer-b349-bio-ear-05': brandMark('naturesanswer-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24568,6 +24573,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b348-garlic-1': catalogShot('naturesanswer-b348-garlic-1.jpg'),
   // Ginger root, low-alcohol. The bottle prints 1 fl oz. Not the 2 oz.
   'naturesanswer-b348-ginger-1': catalogShot('naturesanswer-b348-ginger-1.jpg'),
+  // Herbs session 23 batch 3.
+  // Ginger root. The bottle prints 2 fl oz. Not the 1 oz.
+  'naturesanswer-b348-ginger-2': catalogShot('naturesanswer-b348-ginger-2.jpg'),
+  // American ginseng, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-ginseng-1': catalogShot('naturesanswer-b348-ginseng-1.jpg'),
+  // Goldenseal root, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-goldenseal-1': catalogShot('naturesanswer-b348-goldenseal-1.jpg'),
+  // Turmeric-3, alcohol-free. The bottle prints 1 fl oz.
+  'naturesanswer-b348-turmeric-3-1': catalogShot('naturesanswer-b348-turmeric-3-1.jpg'),
+  // Kids' Sambucus liquid. The bottle prints 4 fl oz. Not the 8 oz.
+  'naturesanswer-b348-sambucus-kids-4': catalogShot('naturesanswer-b348-sambucus-kids-4.jpg'),
+  // Sambucus Mega Gummies 7X. The box prints 30 gummies.
+  'naturesanswer-b348-sambucus-mega-gummies-30': catalogShot('naturesanswer-b348-sambucus-mega-gummies-30.jpg'),
+  // Liquid Norwegian cod liver oil. The bottle prints 16 fl oz.
+  'naturesanswer-b348-cod-liver-oil-16': catalogShot('naturesanswer-b348-cod-liver-oil-16.jpg'),
+  // MulleinX cough syrup, Immune and Relax. The bottle prints 4 fl oz. Not the multi-system syrup.
+  'naturesanswer-b348-mullein-cough-4': catalogShot('naturesanswer-b348-mullein-cough-4.jpg'),
+  // Milk thistle capsules. The bottle prints 60 vegetarian capsules. Not the 120.
+  'naturesanswer-b348-milk-thistle-60': catalogShot('naturesanswer-b348-milk-thistle-60.jpg'),
+  // Boswellia capsules. The bottle prints 90 vegetarian capsules.
+  'naturesanswer-b348-boswellia-90': catalogShot('naturesanswer-b348-boswellia-90.jpg'),
+  // Kids' Sambucus chewables. The bottle prints 45 chewable tablets.
+  'naturesanswer-b348-sambucus-chewables-45': catalogShot('naturesanswer-b348-sambucus-chewables-45.jpg'),
+  // Strath Original tablets. The box prints 100 tablets. Not the koji 30.
+  'naturesanswer-b348-strath-tablets-100': catalogShot('naturesanswer-b348-strath-tablets-100.jpg'),
+  // Strath with magnesium. The box prints 100 tablets. Not the original.
+  'naturesanswer-b348-strath-magnesium-100': catalogShot('naturesanswer-b348-strath-magnesium-100.jpg'),
+  // Ginkgo leaf. The bottle prints 1 fl oz.
+  'naturesanswer-b349-ginkgo-1': catalogShot('naturesanswer-b349-ginkgo-1.jpg'),
+  // Cayenne fruit. The bottle prints 1 fl oz and 80-92% alcohol. Not the 2 oz.
+  'naturesanswer-b349-cayenne-1': catalogShot('naturesanswer-b349-cayenne-1.jpg'),
+  // Cayenne fruit. The bottle prints 2 fl oz and 80-92% alcohol. Not the 1 oz.
+  'naturesanswer-b349-cayenne-2': catalogShot('naturesanswer-b349-cayenne-2.jpg'),
+  // Lobelia, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b349-lobelia-1': catalogShot('naturesanswer-b349-lobelia-1.jpg'),
+  // Organic fermented whole beets. The jar prints 6.34 oz.
+  'naturesanswer-b349-beets-634': catalogShot('naturesanswer-b349-beets-634.jpg'),
+  // Resveratrol capsules. The bottle prints 60 vegetarian capsules. Not the 5 oz liquid.
+  'naturesanswer-b349-resveratrol-60': catalogShot('naturesanswer-b349-resveratrol-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
