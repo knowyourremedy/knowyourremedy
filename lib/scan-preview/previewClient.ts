@@ -4355,6 +4355,14 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Do not glue it onto the capsule rows. Official wordmark. Per-id only.
   'ph-b390-triphala-laxative-capsule-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-triphala-laxative-capsule-120': brandMark('planetary-herbals-mark.png'),
+  // Herbs daytime session batch 2.
+  // Cinnamon's only brand-site bottle prints TABLETS.
+  // Kids' Immune Protect prints 2 fl oz. Do not glue either onto the other form or size.
+  // Official wordmark. Per-id only.
+  'ph-b390-cinnamon-extract-full-spectrum-capsule-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cinnamon-extract-full-spectrum-capsule-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cinnamon-extract-full-spectrum-capsule-240': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-kids-immune-protect-liquid-4': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25213,6 +25221,25 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-andrographis-full-spectrum-tablet-120': catalogShot('ph-b390-andrographis-full-spectrum-tablet.jpg'),
   'ph-b390-earthsweet-stevia-with-fos-powder-2': catalogShot('ph-b390-earthsweet-stevia-with-fos-powder.jpg'),
   'ph-b390-earthsweet-stevia-with-fos-powder-4': catalogShot('ph-b390-earthsweet-stevia-with-fos-powder.jpg'),
+  // Herbs daytime session batch 2.
+  // Count-blind fronts, except Kids' Immune Protect, which prints 2 fl oz.
+  // Cinnamon capsules stay on the wordmark. The 4 oz kids bottle is not this 2 oz face.
+  'ph-b390-earthsweet-stevia-with-fos-powder-8': catalogShot('ph-b390-earthsweet-stevia-with-fos-powder.jpg'),
+  'ph-b390-codonopsis-tablet-60': catalogShot('ph-b390-codonopsis-tablet.jpg'),
+  'ph-b390-codonopsis-tablet-120': catalogShot('ph-b390-codonopsis-tablet.jpg'),
+  'ph-b390-holy-basil-extract-capsule-60': catalogShot('ph-b390-holy-basil-extract-capsule.jpg'),
+  'ph-b390-holy-basil-extract-capsule-120': catalogShot('ph-b390-holy-basil-extract-capsule.jpg'),
+  'ph-b390-holy-basil-extract-capsule-180': catalogShot('ph-b390-holy-basil-extract-capsule.jpg'),
+  'ph-b390-cinnamon-extract-full-spectrum-tablet-60': catalogShot('ph-b390-cinnamon-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-cinnamon-extract-full-spectrum-tablet-120': catalogShot('ph-b390-cinnamon-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-kids-immune-protect-liquid-2': catalogShot('ph-b390-kids-immune-protect-liquid-2.jpg'),
+  'ph-b390-liver-defense-tablet-120': catalogShot('ph-b390-liver-defense-tablet.jpg'),
+  'ph-b390-fenugreek-full-spectrum-tablet-60': catalogShot('ph-b390-fenugreek-full-spectrum-tablet.jpg'),
+  'ph-b390-fenugreek-full-spectrum-tablet-120': catalogShot('ph-b390-fenugreek-full-spectrum-tablet.jpg'),
+  'ph-b390-dong-quai-full-spectrum-capsule-120': catalogShot('ph-b390-dong-quai-full-spectrum-capsule.jpg'),
+  'ph-b390-artichoke-extract-tablet-60': catalogShot('ph-b390-artichoke-extract-tablet.jpg'),
+  'ph-b390-artichoke-extract-tablet-120': catalogShot('ph-b390-artichoke-extract-tablet.jpg'),
+  'ph-b390-ashwagandha-full-spectrum-tablet-60': catalogShot('ph-b390-ashwagandha-full-spectrum-tablet.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
