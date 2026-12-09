@@ -4363,6 +4363,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-cinnamon-extract-full-spectrum-capsule-120': brandMark('planetary-herbals-mark.png'),
   'ph-b390-cinnamon-extract-full-spectrum-capsule-240': brandMark('planetary-herbals-mark.png'),
   'ph-b390-kids-immune-protect-liquid-4': brandMark('planetary-herbals-mark.png'),
+  // Herbs daytime session batch 3.
+  // Loquat Respiratory Syrup prints 8 fl oz. Albizia Calm prints 2 fl oz.
+  // Do not glue those bottles onto the other size. Official wordmark. Per-id only.
+  'ph-b390-loquat-respiratory-syrup-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-albizia-calm-liquid-4': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25240,6 +25245,27 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-artichoke-extract-tablet-60': catalogShot('ph-b390-artichoke-extract-tablet.jpg'),
   'ph-b390-artichoke-extract-tablet-120': catalogShot('ph-b390-artichoke-extract-tablet.jpg'),
   'ph-b390-ashwagandha-full-spectrum-tablet-60': catalogShot('ph-b390-ashwagandha-full-spectrum-tablet.jpg'),
+  // Herbs daytime session batch 3.
+  // Count-blind fronts. Triphala Gold prints no count and no tablet-or-capsule line.
+  // Loquat prints 8 fl oz. Albizia prints 2 fl oz. The other sizes stay on the wordmark.
+  'ph-b390-ashwagandha-full-spectrum-tablet-120': catalogShot('ph-b390-ashwagandha-full-spectrum-tablet.jpg'),
+  'ph-b390-kudzu-full-spectrum-tablet-60': catalogShot('ph-b390-kudzu-full-spectrum-tablet.jpg'),
+  'ph-b390-kudzu-full-spectrum-tablet-120': catalogShot('ph-b390-kudzu-full-spectrum-tablet.jpg'),
+  'ph-b390-kudzu-full-spectrum-tablet-240': catalogShot('ph-b390-kudzu-full-spectrum-tablet.jpg'),
+  'ph-b390-wasabi-detox-tablet-30': catalogShot('ph-b390-wasabi-detox-tablet.jpg'),
+  'ph-b390-wasabi-detox-tablet-60': catalogShot('ph-b390-wasabi-detox-tablet.jpg'),
+  'ph-b390-triphala-gold-tablet-60': catalogShot('ph-b390-triphala-gold.jpg'),
+  'ph-b390-triphala-gold-tablet-120': catalogShot('ph-b390-triphala-gold.jpg'),
+  'ph-b390-triphala-gold-capsule-60': catalogShot('ph-b390-triphala-gold.jpg'),
+  'ph-b390-triphala-gold-capsule-120': catalogShot('ph-b390-triphala-gold.jpg'),
+  'ph-b390-loquat-respiratory-syrup-liquid-8': catalogShot('ph-b390-loquat-respiratory-syrup-liquid-8.jpg'),
+  'ph-b390-albizia-calm-liquid-2': catalogShot('ph-b390-albizia-calm-liquid-2.jpg'),
+  'ph-b390-acai-full-spectrum-capsule-60': catalogShot('ph-b390-acai-full-spectrum-capsule.jpg'),
+  'ph-b390-acai-full-spectrum-capsule-120': catalogShot('ph-b390-acai-full-spectrum-capsule.jpg'),
+  'ph-b390-resveratrol-with-red-wine-extract-tablet-30': catalogShot('ph-b390-resveratrol-with-red-wine-extract-tablet.jpg'),
+  'ph-b390-resveratrol-with-red-wine-extract-tablet-60': catalogShot('ph-b390-resveratrol-with-red-wine-extract-tablet.jpg'),
+  'ph-b390-migracomfort-softgel-30': catalogShot('ph-b390-migracomfort-softgel.jpg'),
+  'ph-b390-migracomfort-softgel-60': catalogShot('ph-b390-migracomfort-softgel.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
