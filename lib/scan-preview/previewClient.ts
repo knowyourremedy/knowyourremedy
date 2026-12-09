@@ -4144,6 +4144,14 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // The 1 fl oz front file on the brand page does not load. The live front
   // is the 60-capsule bottle. Do not glue it. Official wordmark. Per-id only.
   'nahs-b372-livaclenz-1': brandMark('nahs-mark.png'),
+  // Herbs night run 2026-12-09 1:45 AM PT batch 2.
+  // The 1 oz oil has no front on the brand page. The live front is 180 gelcaps,
+  // and the other oil tiles are the facts panel and a sale graphic.
+  // Do not glue them. Official wordmark. Per-id only.
+  'nahs-b376-oregulin-1': brandMark('nahs-mark.png'),
+  // The 120 g powder front file does not load. The live front is 90 capsules.
+  // Do not glue it. Official wordmark. Per-id only.
+  'nahs-b384-purely-c-120': brandMark('nahs-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24781,6 +24789,43 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'nahs-b373-o2rega-8': catalogShot('nahs-b373-o2rega-8.jpg'),
   // Oil of Wild Bay Leaf. The bottle prints 1 fl oz.
   'nahs-b373-bay-leaf-1': catalogShot('nahs-b373-bay-leaf-1.jpg'),
+  // Herbs night run 2026-12-09 1:45 AM PT batch 2.
+  // Neuroloft. The bottle prints 12 fl oz.
+  'nahs-b374-neuroloft-12': catalogShot('nahs-b374-neuroloft-12.jpg'),
+  // OregaMax. The bottle prints 90 vegi caps.
+  'nahs-b374-oregamax-90': catalogShot('nahs-b374-oregamax-90.jpg'),
+  // OregaRESP oil. The bottle prints 1 fl oz. Not the 60 or 90 capsules.
+  'nahs-b375-oregaresp-1': catalogShot('nahs-b375-oregaresp-1.jpg'),
+  // OregaUltra. The bottle prints 1 fl oz.
+  'nahs-b375-oregaultra-1': catalogShot('nahs-b375-oregaultra-1.jpg'),
+  // PinePower single bottle. The bottle prints 8 fl oz. Not the 2-pack.
+  'nahs-b377-pinepower-1': catalogShot('nahs-b377-pinepower-1.jpg'),
+  // PolarPower oil. The bottle prints 8 fl oz. Not the 60 softgels.
+  'nahs-b377-polarpower-8': catalogShot('nahs-b377-polarpower-8.jpg'),
+  // Purely-E drops. The bottle prints 1 fl oz. Not the 60 gelcaps.
+  'nahs-b378-purely-e-1': catalogShot('nahs-b378-purely-e-1.jpg'),
+  // PurelyMin. The bottle prints 90 vegi caps.
+  'nahs-b379-purelymin-90': catalogShot('nahs-b379-purelymin-90.jpg'),
+  // Rosemanol. The bottle prints 1 fl oz.
+  'nahs-b380-rosemanol-1': catalogShot('nahs-b380-rosemanol-1.jpg'),
+  // Royal Oil. The jar prints 2 oz (60 ml).
+  'nahs-b380-royal-oil-2': catalogShot('nahs-b380-royal-oil-2.jpg'),
+  // TOTAL DAILY Purge+. The bottle prints 120 vegi caps. Not the 12 oz liquid.
+  'nahs-b381-purge-plus-120': catalogShot('nahs-b381-purge-plus-120.jpg'),
+  // Oil of Wild Myrtle. The bottle prints 1 fl oz.
+  'nahs-b382-myrtle-1': catalogShot('nahs-b382-myrtle-1.jpg'),
+  // Purely-C capsules. The bottle prints 90 vegi caps. Not the bulk powder.
+  'nahs-b383-purely-c-90': catalogShot('nahs-b383-purely-c-90.jpg'),
+  // OregaRESP softgels. The bottle prints 60 softgels. Not the 1 oz or the 90 capsules.
+  'nahs-b384-oregaresp-60': catalogShot('nahs-b384-oregaresp-60.jpg'),
+  // Thyroset. The bottle prints 90 vegi caps.
+  'nahs-b384-thyroset-90': catalogShot('nahs-b384-thyroset-90.jpg'),
+  // Herbal-zzZs. The bottle prints 60 softgels.
+  'nahs-b385-herbal-zzzs-60': catalogShot('nahs-b385-herbal-zzzs-60.jpg'),
+  // Royal Power. The bottle prints 120 vegi caps. Not Royal Oil.
+  'nahs-b385-royal-power-120': catalogShot('nahs-b385-royal-power-120.jpg'),
+  // Total Body Purge liquid. The bottle prints 12 fl oz. Not Purge+ capsules.
+  'nahs-b385-total-body-purge-12': catalogShot('nahs-b385-total-body-purge-12.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
