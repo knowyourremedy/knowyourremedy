@@ -4023,6 +4023,8 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'bach-b297-rescue-cream-30': brandMark('bach-mark.png'),
   // The 60-count orange bottle is RESCUE Gummies, not RESCUE Plus Mood.
   'bach-b297-rescue-plus-mood-gummies-orange-60': brandMark('bach-mark.png'),
+  // Finesse bottle prints 80 capsules. This row is 120. Do not glue the 80.
+  'bestie-b310-finesse-120': brandMark('bestie-mark.png'),
   // Adult calm 50 had no jar that prints 50 pieces.
   'goodday-b299-calm-50': brandMark('goodday-mark.png'),
   // Rest-ZZZ pages had no upright bottle.
@@ -24254,6 +24256,40 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'lifeseasons-b301-soursop': catalogShot('lifeseasons-b301-soursop.jpg'),
   // Zand Bee Complete. The bottle prints 90 veg capsules.
   'zand-b302-bee-complete-90': catalogShot('zand-b302-bee-complete-90.jpg'),
+  // Daytime run 2026-12-09. Herbs batch 7.
+  // Royal jelly in raw honey. The jar prints 11 oz.
+  'zand-b302-royal-jelly-honey-11': catalogShot('zand-b302-royal-jelly-honey-11.jpg'),
+  // Bee propolis. The bottle prints 60 capsules. Not the 120.
+  'zand-b303-bee-propolis-60': catalogShot('zand-b303-bee-propolis-60.jpg'),
+  // Bee propolis. The bottle prints 120 capsules. Not the 60.
+  'zand-b303-bee-propolis-120': catalogShot('zand-b303-bee-propolis-120.jpg'),
+  // Royal jelly 600 mg. The bottle prints 30 vegan capsules.
+  'zand-b303-royal-jelly-600-30': catalogShot('zand-b303-royal-jelly-600-30.jpg'),
+  // Each pouch prints 4 dermal wellness patches.
+  'goodpatch-b305-be-calm-4': catalogShot('goodpatch-b305-be-calm-4.jpg'),
+  'goodpatch-b307-relax-4': catalogShot('goodpatch-b307-relax-4.jpg'),
+  'goodpatch-b307-think-4': catalogShot('goodpatch-b307-think-4.jpg'),
+  'goodpatch-b308-hot-flash-4': catalogShot('goodpatch-b308-hot-flash-4.jpg'),
+  'goodpatch-b308-desire-4': catalogShot('goodpatch-b308-desire-4.jpg'),
+  'goodpatch-b308-hemp-queen-4': catalogShot('goodpatch-b308-hemp-queen-4.jpg'),
+  // Olive leaf liquid. The bottle prints 500 mL.
+  'comvita-b310-olive-leaf': catalogShot('comvita-b310-olive-leaf.jpg'),
+  // Propolis extract drops. The box prints PFL 30.
+  'comvita-b310-propolis-extract': catalogShot('comvita-b310-propolis-extract.jpg'),
+  // Brain Flex. The tub prints 80 veggie capsules.
+  'bestie-b312-brain-flex-80': catalogShot('bestie-b312-brain-flex-80.jpg'),
+  // Glow Up. The tub prints 60 veggie capsules.
+  'bestie-b312-glow-up-60': catalogShot('bestie-b312-glow-up-60.jpg'),
+  // Hey Ladies. The tub prints 60 veggie capsules.
+  'bestie-b312-hey-ladies-60': catalogShot('bestie-b312-hey-ladies-60.jpg'),
+  // Vibe Check. The tub prints 60 veggie capsules.
+  'bestie-b312-vibe-check-60': catalogShot('bestie-b312-vibe-check-60.jpg'),
+  // Baby Dancin. The tub prints 60 veggie capsules.
+  'bestie-b312-baby-dancin-60': catalogShot('bestie-b312-baby-dancin-60.jpg'),
+  // Pure tart cherry gummies. The jar prints 60 gummies.
+  'cheribundi-b312-pure-gummies-60': catalogShot('cheribundi-b312-pure-gummies-60.jpg'),
+  // Oregano Daily Wellness. The bottle prints 90 capsules.
+  'woodenspoon-b313-oregano-90': catalogShot('woodenspoon-b313-oregano-90.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
