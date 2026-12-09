@@ -1,7 +1,7 @@
 import type { RatingRecord } from '../lib/ratingRecord';
 import { fallbackProductAlternatives } from '../lib/scan-preview/previewClient';
 import { instantGradeRecord } from '../lib/scan/instantGradeRecord';
-import { chainCount } from '../lib/retailChainCoverage';
+import { chainCount, orderShownAlternatives } from '../lib/retailChainCoverage';
 
 function row(partial: Pick<RatingRecord, 'id' | 'brand' | 'verdict'> & Partial<RatingRecord>): RatingRecord {
   return {
@@ -17,6 +17,8 @@ function row(partial: Pick<RatingRecord, 'id' | 'brand' | 'verdict'> & Partial<R
 
 const allergyCatalog: RatingRecord[] = [
   row({ id: 'photo-096619987764', brand: 'Kirkland Signature', verdict: 'avoid', form: 'Tablets' }),
+  row({ id: 'kirkland-allerclear-loratadine-plain', brand: 'Kirkland Signature', verdict: 'clean', minAge: 6 }),
+  row({ id: 'kirkland-allergy-later', brand: 'Kirkland Signature', verdict: 'clean' }),
   row({ id: 'afrin-b171-saline-daily-care-45', brand: 'Afrin', verdict: 'clean' }),
   row({ id: 'beekeepers-nasal-spray', brand: "Beekeeper's Naturals", verdict: 'clean' }),
   row({ id: 'boiron-allergycalm-meltaways', brand: 'Boiron', verdict: 'clean', form: 'meltaway tablet' }),
@@ -48,17 +50,51 @@ const scan = instantGradeRecord({
 });
 if (!scan) throw new Error('instant-grade scan did not build');
 
-function brandsOf(record: RatingRecord, cleanOnly: boolean): string[] {
-  return fallbackProductAlternatives(record, allergyCatalog, new Set(), 5, cleanOnly)
-    .map((item) => item.record.brand);
+function picksOf(record: RatingRecord, cleanOnly: boolean) {
+  return fallbackProductAlternatives(record, allergyCatalog, new Set(), 5, cleanOnly);
 }
 
-const expected = ["Beekeeper's Naturals", 'Boiron', 'Claritin', 'Genexa', "Hyland's"];
-const catalogBrands = brandsOf(catalogProduct, false);
-const scanBrands = brandsOf(scan, true);
-if (catalogBrands.join('|') !== expected.join('|')) throw new Error(`catalog brands ${catalogBrands.join(', ')}`);
-if (scanBrands.join('|') !== expected.join('|')) throw new Error(`scan brands ${scanBrands.join(', ')}`);
-if (new Set(catalogBrands).size !== 5) throw new Error('catalog list repeated a brand');
+const expectedIds = [
+  'kirkland-allerclear-loratadine-plain',
+  'beekeepers-nasal-spray',
+  'boiron-allergycalm-meltaways',
+  'claritin-24hr-tablets',
+  'genexa-allergy-care',
+];
+const expected = ['Kirkland Signature', "Beekeeper's Naturals", 'Boiron', 'Claritin', 'Genexa'];
+const catalogPicks = picksOf(catalogProduct, false);
+const scanPicks = picksOf(scan, true);
+const catalogIds = catalogPicks.map((item) => item.record.id);
+const scanIds = scanPicks.map((item) => item.record.id);
+if (catalogIds.join('|') !== expectedIds.join('|')) throw new Error(`catalog ids ${catalogIds.join(', ')}`);
+if (scanIds.join('|') !== expectedIds.join('|')) throw new Error(`scan ids ${scanIds.join(', ')}`);
+if (!catalogPicks[0]?.pinFirst) throw new Error('same-brand pick was not pinned');
+if (catalogPicks.slice(1).some((item) => item.pinFirst)) throw new Error('more than one pick was pinned');
+
+const shown = orderShownAlternatives(catalogPicks);
+if (shown[0]?.record.id !== 'kirkland-allerclear-loratadine-plain') {
+  throw new Error(`coverage sort moved the same-brand pick to ${shown.map((item) => item.record.id).join(', ')}`);
+}
+if (chainCount('Kirkland Signature') >= chainCount("Beekeeper's Naturals")) {
+  throw new Error('the pin is not what keeps Kirkland first');
+}
+
+const plainAvoid = row({ id: 'plain-avoid', brand: 'Plain', verdict: 'avoid' });
+const unchanged = fallbackProductAlternatives(plainAvoid, allergyCatalog, new Set(), 5, false)
+  .map((item) => item.record.brand);
+const unchangedExpected = ["Beekeeper's Naturals", 'Boiron', 'Claritin', 'Genexa', "Hyland's"];
+if (unchanged.join('|') !== unchangedExpected.join('|')) throw new Error(`no same-brand ${unchanged.join(', ')}`);
+
+const retired = fallbackProductAlternatives(
+  row({ id: 'retired-label', brand: 'KIRKLAND Signature', verdict: 'avoid' }),
+  allergyCatalog,
+  new Set(),
+  1,
+  true,
+);
+if (retired[0]?.record.id !== 'kirkland-allerclear-loratadine-plain') {
+  throw new Error(`retired label missed ${retired[0]?.record.id}`);
+}
 
 const few: RatingRecord[] = [
   row({ id: 'only-a-1', brand: 'OnlyA', verdict: 'clean', category: 'Tiny' }),
@@ -79,6 +115,33 @@ const ages: RatingRecord[] = [
 const ageBrands = fallbackProductAlternatives(ages[0], ages, new Set(), 5, false).map((item) => item.record.id);
 if (ageBrands.includes('age-older')) throw new Error('higher minAge was offered');
 if (!ageBrands.includes('age-younger')) throw new Error('younger alternative was dropped');
+
+const sameAge: RatingRecord[] = [
+  row({ id: 'kid-source', brand: 'KidBrand', verdict: 'avoid', category: 'Kids', minAge: 6 }),
+  row({ id: 'kid-older', brand: 'KidBrand', verdict: 'clean', category: 'Kids', minAge: 12 }),
+  row({ id: 'kid-fit', brand: 'KidBrand', verdict: 'clean', category: 'Kids', minAge: 4 }),
+  row({ id: 'kid-other-older', brand: 'OtherBrand', verdict: 'clean', category: 'Kids', minAge: 12 }),
+  row({ id: 'kid-other', brand: 'OtherBrand', verdict: 'clean', category: 'Kids', minAge: 2 }),
+];
+const kidPicks = fallbackProductAlternatives(sameAge[0], sameAge, new Set(), 5, false);
+if (kidPicks.some((item) => item.record.id === 'kid-older' || item.record.id === 'kid-other-older')) {
+  throw new Error('same-brand pin offered a higher minAge');
+}
+if (kidPicks[0]?.record.id !== 'kid-fit') throw new Error(`same-brand age pin ${kidPicks[0]?.record.id}`);
+if (!kidPicks.some((item) => item.record.id === 'kid-other')) throw new Error('younger other brand was dropped');
+
+const several: RatingRecord[] = [
+  row({ id: 'alpha-source', brand: 'Alpha', verdict: 'avoid', category: 'Shelf' }),
+  row({ id: 'alpha-1', brand: 'Alpha', verdict: 'clean', category: 'Shelf' }),
+  row({ id: 'alpha-2', brand: 'Alpha', verdict: 'clean', category: 'Shelf' }),
+  row({ id: 'alpha-3', brand: 'Alpha', verdict: 'clean', category: 'Shelf' }),
+  row({ id: 'beta-1', brand: 'Beta', verdict: 'clean', category: 'Shelf' }),
+  row({ id: 'gamma-1', brand: 'Gamma', verdict: 'clean', category: 'Shelf' }),
+];
+const filled = fallbackProductAlternatives(several[0], several, new Set(), 5, false).map((item) => item.record.id);
+if (filled.join('|') !== 'alpha-1|beta-1|gamma-1|alpha-2|alpha-3') {
+  throw new Error(`same-brand fill ${filled.join(', ')}`);
+}
 
 const shortClean: RatingRecord[] = [
   row({ id: 'mix-source', brand: 'Source', verdict: 'avoid', category: 'Mix' }),

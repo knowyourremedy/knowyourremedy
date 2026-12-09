@@ -138,6 +138,8 @@ import { isParkedBrowseRecord } from '@/lib/scan-preview/parkedBrowseIds';
 export type MatchedCleanAlternative = {
   record: RatingRecord;
   rankReason: string;
+  /** Same-brand Clean pick. The coverage sort keeps this one in slot 1. */
+  pinFirst?: boolean;
 };
 
 const PREVIEW_CLEAN_ID = 'phillips-mom-original';
@@ -27140,13 +27142,20 @@ function rankByStoreCoverage(rows: RatingRecord[]): RatingRecord[] {
     .map(({ row }) => row);
 }
 
-/** One product per brand first. Repeat a brand only to fill slots still open. */
-function diverseByBrand(rows: RatingRecord[], limit: number): RatingRecord[] {
+function canonicalBrandKey(brand: string): string {
+  return canonicalBrand(brand).trim().toLowerCase();
+}
+
+/**
+ * One product per brand first. Repeat a brand only to fill slots still open.
+ * holdBrand is skipped on the first pass, then included when slots remain.
+ */
+function diverseByBrand(rows: RatingRecord[], limit: number, holdBrand = ''): RatingRecord[] {
   if (limit <= 0) return [];
   const buckets = new Map<string, RatingRecord[]>();
   const order: string[] = [];
   for (const row of rankByStoreCoverage(rows)) {
-    const brand = row.brand.trim().toLowerCase();
+    const brand = canonicalBrandKey(row.brand);
     const list = buckets.get(brand);
     if (list) list.push(row);
     else {
@@ -27157,6 +27166,7 @@ function diverseByBrand(rows: RatingRecord[], limit: number): RatingRecord[] {
   const out: RatingRecord[] = [];
   for (const brand of order) {
     if (out.length >= limit) break;
+    if (holdBrand && brand === holdBrand) continue;
     const next = buckets.get(brand)?.shift();
     if (next) out.push(next);
   }
@@ -27172,6 +27182,20 @@ function diverseByBrand(rows: RatingRecord[], limit: number): RatingRecord[] {
     if (!added) break;
   }
   return out;
+}
+
+/** Best same-brand Clean row, then one product from each other brand. */
+function cleanPicksFor(scanned: RatingRecord, clean: RatingRecord[], needed: number): RatingRecord[] {
+  const key = canonicalBrandKey(scanned.brand);
+  if (!key) return diverseByBrand(clean, needed);
+  const pinned = rankByStoreCoverage(clean.filter((row) => canonicalBrandKey(row.brand) === key))[0];
+  if (!pinned) return diverseByBrand(clean, needed);
+  const rest = diverseByBrand(
+    clean.filter((row) => row.id !== pinned.id),
+    needed - 1,
+    key,
+  );
+  return [pinned, ...rest];
 }
 
 /** Same-category Clean, then Usable, in catalog order. Fallback only. */
@@ -27196,11 +27220,19 @@ export function fallbackProductAlternatives(
     if (row.verdict === 'clean') clean.push(row);
     else if (!cleanOnly && row.verdict === 'caution') usable.push(row);
   }
-  const cleanPicks = diverseByBrand(clean, needed);
+  const cleanPicks = cleanPicksFor(scanned, clean, needed);
   const usablePicks = cleanOnly || cleanPicks.length >= needed
     ? []
     : diverseByBrand(usable, needed - cleanPicks.length);
-  return [...cleanPicks, ...usablePicks].map((row) => ({ record: row, rankReason: '' }));
+  const scannedBrand = canonicalBrandKey(scanned.brand);
+  return [
+    ...cleanPicks.map((row, index) => ({
+      record: row,
+      rankReason: '',
+      ...(index === 0 && scannedBrand && canonicalBrandKey(row.brand) === scannedBrand ? { pinFirst: true as const } : {}),
+    })),
+    ...usablePicks.map((row) => ({ record: row, rankReason: '' })),
+  ];
 }
 
 export function matchCleanAlternativesFrom(
