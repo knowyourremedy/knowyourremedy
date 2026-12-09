@@ -4133,6 +4133,13 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // That bottle prints Net Wt 1 oz. Do not glue it.
   // Official wordmark already on disk. Per-id only.
   'naturesanswer-b349-bio-ear-05': brandMark('naturesanswer-mark.png'),
+  // Herbs night run 2026-12-09 12:30 AM PT batch 3.
+  // 32 fl oz is not a size on the brand page. The live sizes stop at 16 oz.
+  // Do not glue the 16 oz bottle. Official wordmark. Per-id only.
+  'nahs-b361-black-seed-oil-32': brandMark('nahs-mark.png'),
+  // The 1 fl oz BoneActiv choice uses the 2 oz front. That bottle prints 2 fl oz.
+  // Do not glue it. Official wordmark. Per-id only.
+  'nahs-b362-boneactiv-oil-1': brandMark('nahs-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24694,6 +24701,43 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'nahs-b360-black-seed-oil-8': catalogShot('nahs-b360-black-seed-oil-8.jpg'),
   // Black seed oil in glass. The bottle prints Oil of Black Seed and 8 fl oz. Not the plastic Raw bottle.
   'nahs-b360-black-seed-oil-8-glass': catalogShot('nahs-b360-black-seed-oil-8-glass.jpg'),
+  // Herbs night run 2026-12-09 12:30 AM PT batch 3.
+  // Black seed oil. The bottle prints 12 fl oz. Not the 8 oz or the 16 oz.
+  'nahs-b360-black-seed-oil-12': catalogShot('nahs-b360-black-seed-oil-12.jpg'),
+  // Black seed oil. The bottle prints 16 fl oz. Not the 12 oz.
+  'nahs-b360-black-seed-oil-16': catalogShot('nahs-b360-black-seed-oil-16.jpg'),
+  // BoneActiv rubbing oil. The bottle prints 2 fl oz. Not the 1 oz.
+  'nahs-b362-boneactiv-oil-2': catalogShot('nahs-b362-boneactiv-oil-2.jpg'),
+  // Oreganol gelcaps. The bottle prints 60 gelcaps. Not super strength.
+  'nahs-b363-oreganol-gelcaps-60': catalogShot('nahs-b363-oreganol-gelcaps-60.jpg'),
+  // Super Strength Oreganol gelcaps. The bottle prints 60 softgels. Not the 120.
+  'nahs-b363-oreganol-ss-gelcaps-60': catalogShot('nahs-b363-oreganol-ss-gelcaps-60.jpg'),
+  // Super Strength Oreganol gelcaps. The bottle prints 120 softgels. Not the 60.
+  'nahs-b363-oreganol-ss-gelcaps-120': catalogShot('nahs-b363-oreganol-ss-gelcaps-120.jpg'),
+  // Elder-C. The bottle prints 60 capsules.
+  'nahs-b363-elder-c-60': catalogShot('nahs-b363-elder-c-60.jpg'),
+  // Black seed gummies, pomegranate. The bottle prints 60 gummies.
+  'nahs-b363-black-seed-gummies-60': catalogShot('nahs-b363-black-seed-gummies-60.jpg'),
+  // Absorb-Max TQ. The bottle prints 2 fl oz. Not the plain black seed oil.
+  'nahs-b363-absorb-max-2': catalogShot('nahs-b363-absorb-max-2.jpg'),
+  // Oil of black seed gelcaps. The bottle prints 90 softgels. Not the capsules.
+  'nahs-b363-black-seed-gelcaps-90': catalogShot('nahs-b363-black-seed-gelcaps-90.jpg'),
+  // CeylonPower. The bottle prints 90 capsules. Not the tea.
+  'nahs-b363-ceylonpower-90': catalogShot('nahs-b363-ceylonpower-90.jpg'),
+  // Black Seed Plus. The bottle prints 90 vegi caps. Not the oil gelcaps.
+  'nahs-b364-black-seed-plus-90': catalogShot('nahs-b364-black-seed-plus-90.jpg'),
+  // ActiFem. The bottle prints 90 capsules.
+  'nahs-b364-actifem-90': catalogShot('nahs-b364-actifem-90.jpg'),
+  // ActiMale. The bottle prints 90 capsules. Not ActiFem.
+  'nahs-b364-actimale-90': catalogShot('nahs-b364-actimale-90.jpg'),
+  // ChagaMax. The bottle prints 90 vegi caps.
+  'nahs-b364-chagamax-90': catalogShot('nahs-b364-chagamax-90.jpg'),
+  // Cholestamin. The bottle prints 90 vegi caps.
+  'nahs-b364-cholestamin-90': catalogShot('nahs-b364-cholestamin-90.jpg'),
+  // Gastronex. The bottle prints 90 vegi caps. Not Cholestamin.
+  'nahs-b364-gastronex-90': catalogShot('nahs-b364-gastronex-90.jpg'),
+  // Chag-o-Power drops. The bottle prints 2 fl oz. Not the ChagaMax capsules.
+  'nahs-b365-chag-o-power-2': catalogShot('nahs-b365-chag-o-power-2.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
