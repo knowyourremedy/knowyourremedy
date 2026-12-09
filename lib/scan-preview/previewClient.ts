@@ -4399,6 +4399,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-coriolus-full-spectrum-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-schisandra-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-schisandra-tablet-120': brandMark('planetary-herbals-mark.png'),
+  // Herbs daytime session batch 3.
+  // Reflux Rescue prints 120 tablets. The other counts stay on the wordmark.
+  'ph-b390-reflux-rescue-tablet-30': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-reflux-rescue-tablet-60': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25398,6 +25402,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-maca-supreme-capsule-100': catalogShot('ph-b390-maca-supreme-capsule.jpg'),
   'ph-b390-coriolus-full-spectrum-tablet-90': catalogShot('ph-b390-coriolus-full-spectrum-tablet-90.jpg'),
   'ph-b390-schisandra-tablet-240': catalogShot('ph-b390-schisandra-tablet-240.jpg'),
+  // Herbs daytime session batch 3.
+  // Bitter melon, shatavari, amla, OptiMem 120, bowel support, and butterbur
+  // print no count. Reflux Rescue prints 120 tablets.
+  // WishGarden fronts are the variant-matched 2 fl oz bottles.
+  'ph-b390-bitter-melon-capsule-60': catalogShot('ph-b390-bitter-melon-capsule.jpg'),
+  'ph-b390-bitter-melon-capsule-120': catalogShot('ph-b390-bitter-melon-capsule.jpg'),
+  'ph-b390-shatavari-full-spectrum-by-planetary-ayurvedics-tablet-120': catalogShot('ph-b390-shatavari-ayurvedics-tablet.jpg'),
+  'ph-b390-amla-superfruit-tablet-60': catalogShot('ph-b390-amla-superfruit-tablet.jpg'),
+  'ph-b390-amla-superfruit-tablet-120': catalogShot('ph-b390-amla-superfruit-tablet.jpg'),
+  'ph-b390-amla-superfruit-tablet-240': catalogShot('ph-b390-amla-superfruit-tablet.jpg'),
+  'ph-b390-ginkgo-optimem-120-tablet-60': catalogShot('ph-b390-ginkgo-optimem-120-tablet.jpg'),
+  'ph-b390-ginkgo-optimem-120-tablet-120': catalogShot('ph-b390-ginkgo-optimem-120-tablet.jpg'),
+  'ph-b390-reflux-rescue-tablet-120': catalogShot('ph-b390-reflux-rescue-tablet-120.jpg'),
+  'ph-b390-essential-bowel-support-tablet-30': catalogShot('ph-b390-essential-bowel-support-tablet.jpg'),
+  'ph-b390-essential-bowel-support-tablet-60': catalogShot('ph-b390-essential-bowel-support-tablet.jpg'),
+  'ph-b390-essential-bowel-support-tablet-120': catalogShot('ph-b390-essential-bowel-support-tablet.jpg'),
+  'ph-b390-butterbur-extract-urovex-softgel-20': catalogShot('ph-b390-butterbur-extract-urovex-softgel.jpg'),
+  'ph-b390-butterbur-extract-urovex-softgel-50': catalogShot('ph-b390-butterbur-extract-urovex-softgel.jpg'),
+  'wg-b391-afterease-after-birth-pains-2oz-pump': catalogShot('wg-b391-afterease-after-birth-pains-2oz-pump.jpg'),
+  'wg-b391-ashwagandha-root-tincture-2oz-pump': catalogShot('wg-b391-ashwagandha-root-tincture-2oz-pump.jpg'),
+  'wg-b391-attention-ally-focus-friend-for-kids-2oz-pump': catalogShot('wg-b391-attention-ally-focus-friend-for-kids-2oz-pump.jpg'),
+  'wg-b391-badass-bitters-digestive-aid-2oz-spray': catalogShot('wg-b391-badass-bitters-digestive-aid-2oz-spray.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
