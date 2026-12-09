@@ -4310,6 +4310,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-borage-super-gla-300-softgel-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-cat-s-claw-liquid-2': brandMark('planetary-herbals-mark.png'),
   'ph-b390-cat-s-claw-liquid-4': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 5:30 AM PT batch 2.
+  // The only brand-site bottle for Maitake Beta-Factor prints 163 mg and
+  // TABLETS. It does not print 1, 2, or 4 fl oz. Official wordmark. Per-id only.
+  'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-2': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-4': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25046,6 +25052,27 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-horse-chestnut-full-spectrum-tablet-60': catalogShot('ph-b390-horse-chestnut-full-spectrum-tablet.jpg'),
   'ph-b390-horse-chestnut-full-spectrum-tablet-120': catalogShot('ph-b390-horse-chestnut-full-spectrum-tablet.jpg'),
   'ph-b390-jiaogulan-full-spectrum-tablet-30': catalogShot('ph-b390-jiaogulan-full-spectrum-tablet.jpg'),
+  // Herbs night run 2026-12-09 5:30 AM PT batch 2.
+  // Count-blind brand-site fronts. Milligrams and TABLETS or SOFTGELS, not
+  // the count. One front per formula and form. The Beta-Factor bottle is
+  // the tablet, so the liquids stay on the wordmark. Per-id only.
+  'ph-b390-jiaogulan-full-spectrum-tablet-60': catalogShot('ph-b390-jiaogulan-full-spectrum-tablet.jpg'),
+  'ph-b390-maca-extract-full-spectrum-tablet-30': catalogShot('ph-b390-maca-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-maca-extract-full-spectrum-tablet-60': catalogShot('ph-b390-maca-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-maitake-full-spectrum-tablet-30': catalogShot('ph-b390-maitake-full-spectrum-tablet.jpg'),
+  'ph-b390-maitake-full-spectrum-tablet-60': catalogShot('ph-b390-maitake-full-spectrum-tablet.jpg'),
+  'ph-b390-maitake-full-spectrum-tablet-120': catalogShot('ph-b390-maitake-full-spectrum-tablet.jpg'),
+  'ph-b390-maitake-beta-factor-dr-nanba-s-tablet-120': catalogShot('ph-b390-maitake-beta-factor-tablet.jpg'),
+  'ph-b390-olive-leaf-extract-full-spectrum-tablet-30': catalogShot('ph-b390-olive-leaf-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-olive-leaf-extract-full-spectrum-tablet-60': catalogShot('ph-b390-olive-leaf-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-prosta-palmetto-softgel-30': catalogShot('ph-b390-prosta-palmetto-softgel.jpg'),
+  'ph-b390-prosta-palmetto-softgel-60': catalogShot('ph-b390-prosta-palmetto-softgel.jpg'),
+  'ph-b390-prosta-palmetto-softgel-120': catalogShot('ph-b390-prosta-palmetto-softgel.jpg'),
+  'ph-b390-pumpkin-seed-oil-full-spectrum-softgel-45': catalogShot('ph-b390-pumpkin-seed-oil-full-spectrum-softgel.jpg'),
+  'ph-b390-pumpkin-seed-oil-full-spectrum-softgel-90': catalogShot('ph-b390-pumpkin-seed-oil-full-spectrum-softgel.jpg'),
+  'ph-b390-pumpkin-seed-oil-full-spectrum-softgel-180': catalogShot('ph-b390-pumpkin-seed-oil-full-spectrum-softgel.jpg'),
+  'ph-b390-reishi-mushroom-full-spectrum-tablet-50': catalogShot('ph-b390-reishi-mushroom-full-spectrum-tablet.jpg'),
+  'ph-b390-reishi-mushroom-full-spectrum-tablet-100': catalogShot('ph-b390-reishi-mushroom-full-spectrum-tablet.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
