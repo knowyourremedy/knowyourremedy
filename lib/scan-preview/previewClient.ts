@@ -4260,6 +4260,30 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-st-john-s-wort-emotional-balance-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-st-john-s-wort-emotional-balance-tablet-120': brandMark('planetary-herbals-mark.png'),
   'ph-b390-three-spices-sinus-complex-tablet-90': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 4:15 AM PT batch 2.
+  // Same brand-site bottle: one upright front per formula. Tablets print
+  // milligrams and "TABLETS", or no count. Triphala's one bottle does not
+  // print capsule, liquid, powder, or tablet, and it does not print a count.
+  // Do not glue those faces onto one count. Official wordmark. Per-id only.
+  'ph-b390-three-spices-sinus-complex-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-capsule-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-capsule-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-liquid-2': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-powder-16': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-powder-6': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-tablet-270': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-garcinia-program-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-garcinia-program-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-uva-ursi-diurite-tablet-72': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-uva-ursi-diurite-tablet-150': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-valerian-easy-sleep-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-valerian-easy-sleep-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-wild-yam-black-cohosh-complex-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-wild-yam-black-cohosh-complex-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-willow-aid-tablet-30': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24967,6 +24991,10 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'nahs-b388-turmeric-120': catalogShot('nahs-b388-turmeric-120.jpg'),
   // Smooth Move capsules. The carton and bottle both print 50 capsules. Not the 6-pack.
   'tm-b389-smooth-move-50': catalogShot('tm-b389-smooth-move-50.jpg'),
+  // Herbs night run 2026-12-09 4:15 AM PT batch 2.
+  // Tri-Cleanse canister. The front prints Net Wt. 10 oz. The brand page
+  // lists one SKU, PF0104, 10 oz. Not a tablet bottle.
+  'ph-b390-tri-cleanse-complete-internal-cleanser-powder-10': catalogShot('ph-b390-tri-cleanse-complete-internal-cleanser-powder-10.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
