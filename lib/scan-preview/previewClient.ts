@@ -4113,6 +4113,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'lemme-b284-purr-cap-60': brandMark('lemme-mark.png'),
   'lemme-b287-play-gummy-60': brandMark('lemme-mark.png'),
   'lemme-b287-balance-30': brandMark('lemme-mark.png'),
+  // Herbs session 22 batch 1.
+  // Propolis Immune low-alcohol 1 oz is not on naturesanswer.com.
+  // The live propolis bottle is ethanol-free. Do not glue it.
+  // Official wordmark already on disk. Per-id only.
+  'naturesanswer-b342-propolis-1': brandMark('naturesanswer-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24354,6 +24359,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'zand-b338-oregano-oil-1': catalogShot('zand-b338-oregano-oil-1.jpg'),
   // Menthol lozenges. The bag prints 45. Not lemon or elderberry.
   'zand-b338-menthol-lozenges-45': catalogShot('zand-b338-menthol-lozenges-45.jpg'),
+  // Herbs session 22 batch 1.
+  // Organic herbal mist. The bottle prints 2 fl oz.
+  'zand-b338-herbal-mist-2': catalogShot('zand-b338-herbal-mist-2.jpg'),
+  // Milk thistle low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b342-milk-thistle-1': catalogShot('naturesanswer-b342-milk-thistle-1.jpg'),
+  // Organic mullein sugar-free gummies. The bottle prints 60. Not MulleinX.
+  'naturesanswer-b342-organic-mullein-gummies-60': catalogShot('naturesanswer-b342-organic-mullein-gummies-60.jpg'),
+  // MulleinX daily gummies. The bottle prints 60 vegan gummies.
+  'naturesanswer-b342-mullein-daily-gummies-60': catalogShot('naturesanswer-b342-mullein-daily-gummies-60.jpg'),
+  // Liquid tart cherry, alcohol-free. The bottle prints 8 fl oz.
+  'naturesanswer-b342-tart-cherry-8': catalogShot('naturesanswer-b342-tart-cherry-8.jpg'),
+  // Clove, alcohol-free. The bottle prints 1 fl oz.
+  'naturesanswer-b344-clove-alcohol-free-liquid': catalogShot('naturesanswer-b344-clove-alcohol-free-liquid.jpg'),
+  // MulleinX throat lozenges. The pouch prints 24, honey lemon.
+  'naturesanswer-b344-mullein-x-respiratory-soothing-throat-loze': catalogShot('naturesanswer-b344-mullein-x-respiratory-soothing-throat-loze.jpg'),
+  // Cardi Blend. The bottle prints 60 vegetarian capsules.
+  'naturesanswer-b344-cardiblend-capsules-60-count': catalogShot('naturesanswer-b344-cardiblend-capsules-60-count.jpg'),
+  // Multi collagen types I, II, III, V, and X. The bottle prints 90 capsules.
+  'naturesanswer-b344-multi-collagen-capsules-types-i-ii-iii-v-x': catalogShot('naturesanswer-b344-multi-collagen-capsules-types-i-ii-iii-v-x.jpg'),
+  // Yellow dock, alcohol-free. The bottle prints 1 fl oz.
+  'naturesanswer-b344-yellow-dock-root-alcohol-free-1-oz': catalogShot('naturesanswer-b344-yellow-dock-root-alcohol-free-1-oz.jpg'),
+  // Yarrow, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-yarrow-flowers': catalogShot('naturesanswer-b344-yarrow-flowers.jpg'),
+  // Wild yam, low-alcohol. The bottle prints 2 fl oz.
+  'naturesanswer-b344-wild-yam-2-oz': catalogShot('naturesanswer-b344-wild-yam-2-oz.jpg'),
+  // Vitex berry, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-vitex-berry-1-oz': catalogShot('naturesanswer-b344-vitex-berry-1-oz.jpg'),
+  // Valerian root, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-valerian-root-low-alcohol': catalogShot('naturesanswer-b344-valerian-root-low-alcohol.jpg'),
+  // Uva ursi, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-uva-ursi': catalogShot('naturesanswer-b344-uva-ursi.jpg'),
+  // Thyme leaf, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-thyme-liquid-extract-1-oz': catalogShot('naturesanswer-b344-thyme-liquid-extract-1-oz.jpg'),
+  // St. John's wort, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-st-johns': catalogShot('naturesanswer-b344-st-johns.jpg'),
+  // Slippery elm, low-alcohol. The bottle prints 2 fl oz.
+  'naturesanswer-b344-slippery-elm-bark-2-oz': catalogShot('naturesanswer-b344-slippery-elm-bark-2-oz.jpg'),
+  // Saw palmetto, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b344-saw-palmetto-berries': catalogShot('naturesanswer-b344-saw-palmetto-berries.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
