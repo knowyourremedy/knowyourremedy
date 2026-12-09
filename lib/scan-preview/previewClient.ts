@@ -4407,6 +4407,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Herbal Detox 4 oz has no SKU on herb-pharm.com (only the 1 oz, FRCLOV01).
   // The 1 oz front prints 1 fluid ounce, so it does not cover this row.
   'herb-pharm-herbal-detox-frclov04': brandMark('herb-pharm-mark.png'),
+  // Herbs daytime session batch 3.
+  // Skunk Cabbage has no live product page on herb-pharm.com.
+  // Shatavari 4 oz has no SKU (only DSHATA01). That 1 oz front prints
+  // 1 fluid ounce, so it does not cover the 4 oz row.
+  'herb-pharm-skunk-cabbage-dskunk01': brandMark('herb-pharm-mark.png'),
+  'herb-pharm-shatavari-dshata04': brandMark('herb-pharm-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25692,6 +25698,27 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-uva-ursi-duva04': catalogShot('herb-pharm-uva-ursi-duva04.jpg'),
   'herb-pharm-thyme-dthyme01': catalogShot('herb-pharm-thyme-dthyme01.jpg'),
   'herb-pharm-cats-claw-duna01': catalogShot('herb-pharm-cats-claw-duna01.jpg'),
+  // Herbs daytime session batch 3.
+  // Herb Pharm fronts. 1 oz, 2 oz, and 4 oz print their own size.
+  // Super Echinacea sizes stay apart. Scotch Broom is the 4 oz professional extract.
+  'herb-pharm-cats-claw-duna04': catalogShot('herb-pharm-cats-claw-duna04.jpg'),
+  'herb-pharm-turmeric-dturm01': catalogShot('herb-pharm-turmeric-dturm01.jpg'),
+  'herb-pharm-turmeric-dturm04': catalogShot('herb-pharm-turmeric-dturm04.jpg'),
+  'herb-pharm-dong-quai-dtang01': catalogShot('herb-pharm-dong-quai-dtang01.jpg'),
+  'herb-pharm-artemisia-annua-dsweet01': catalogShot('herb-pharm-artemisia-annua-dsweet01.jpg'),
+  'herb-pharm-artemisia-annua-dsweet04': catalogShot('herb-pharm-artemisia-annua-dsweet04.jpg'),
+  'herb-pharm-super-echinacea-dsuper01': catalogShot('herb-pharm-super-echinacea-dsuper01.jpg'),
+  'herb-pharm-super-echinacea-dsuper02': catalogShot('herb-pharm-super-echinacea-dsuper02.jpg'),
+  'herb-pharm-super-echinacea-dsuper04': catalogShot('herb-pharm-super-echinacea-dsuper04.jpg'),
+  'herb-pharm-st-johns-wort-dsjw01': catalogShot('herb-pharm-st-johns-wort-dsjw01.jpg'),
+  'herb-pharm-st-johns-wort-dsjw04': catalogShot('herb-pharm-st-johns-wort-dsjw04.jpg'),
+  'herb-pharm-skullcap-dskull01': catalogShot('herb-pharm-skullcap-dskull01.jpg'),
+  'herb-pharm-skullcap-dskull04': catalogShot('herb-pharm-skullcap-dskull04.jpg'),
+  'herb-pharm-eleuthero-dsib01': catalogShot('herb-pharm-eleuthero-dsib01.jpg'),
+  'herb-pharm-eleuthero-dsib04': catalogShot('herb-pharm-eleuthero-dsib04.jpg'),
+  'herb-pharm-shepherds-purse-dshep01': catalogShot('herb-pharm-shepherds-purse-dshep01.jpg'),
+  'herb-pharm-scotch-broom-dpscotch04': catalogShot('herb-pharm-scotch-broom-dpscotch04.jpg'),
+  'herb-pharm-chanca-piedra-dsbreak01': catalogShot('herb-pharm-chanca-piedra-dsbreak01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
