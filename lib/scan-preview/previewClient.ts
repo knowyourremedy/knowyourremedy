@@ -25568,6 +25568,31 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-echinacea-regenerative-organic-certified-dech04': catalogShot('herb-pharm-echinacea-regenerative-organic-certified-dech04.jpg'),
   'herb-pharm-spilanthes-regenerative-organic-certified-dspi01': catalogShot('herb-pharm-spilanthes-regenerative-organic-certified-dspi01.jpg'),
   'herb-pharm-spilanthes-regenerative-organic-certified-dspi04': catalogShot('herb-pharm-spilanthes-regenerative-organic-certified-dspi04.jpg'),
+  // Herbs daytime session batch 1.
+  // Herb Pharm fronts. 1 oz and 4 oz print their own size. Kava original
+  // 2 oz, original 1 oz, ginger lime, orange, and cinnamon stay apart.
+  // Kids Herbal Hug prints the kids badge. Echinacea alcohol-free is the
+  // glycerite, not the alcohol extract.
+  'herb-pharm-lavender-regenerative-organic-certified-dlav01': catalogShot('herb-pharm-lavender-regenerative-organic-certified-dlav01.jpg'),
+  'herb-pharm-lavender-regenerative-organic-certified-dlav04': catalogShot('herb-pharm-lavender-regenerative-organic-certified-dlav04.jpg'),
+  'herb-pharm-rosemary-regenerative-organic-certified-drose01': catalogShot('herb-pharm-rosemary-regenerative-organic-certified-drose01.jpg'),
+  'herb-pharm-rosemary-regenerative-organic-certified-drose04': catalogShot('herb-pharm-rosemary-regenerative-organic-certified-drose04.jpg'),
+  'herb-pharm-kids-herbal-hug-fkhug01': catalogShot('herb-pharm-kids-herbal-hug-fkhug01.jpg'),
+  'herb-pharm-kids-herbal-hug-fkhug04': catalogShot('herb-pharm-kids-herbal-hug-fkhug04.jpg'),
+  'herb-pharm-kava-dkava02': catalogShot('herb-pharm-kava-dkava02.jpg'),
+  'herb-pharm-kava-dkava01': catalogShot('herb-pharm-kava-dkava01.jpg'),
+  'herb-pharm-kava-fkavaglime01': catalogShot('herb-pharm-kava-fkavaglime01.jpg'),
+  'herb-pharm-kava-fkavaorg01': catalogShot('herb-pharm-kava-fkavaorg01.jpg'),
+  'herb-pharm-kava-fkavacinn01': catalogShot('herb-pharm-kava-fkavacinn01.jpg'),
+  'herb-pharm-herbs-on-the-go-daily-calming-spray-fsprcalm01': catalogShot('herb-pharm-herbs-on-the-go-daily-calming-spray-fsprcalm01.jpg'),
+  'herb-pharm-wild-indigo-dpwind04': catalogShot('herb-pharm-wild-indigo-dpwind04.jpg'),
+  'herb-pharm-thuja-pro-dpthuja04': catalogShot('herb-pharm-thuja-pro-dpthuja04.jpg'),
+  'herb-pharm-mistletoe-dpmist04': catalogShot('herb-pharm-mistletoe-dpmist04.jpg'),
+  'herb-pharm-mind-soother-orange-fanxswor01': catalogShot('herb-pharm-mind-soother-orange-fanxswor01.jpg'),
+  'herb-pharm-mind-soother-holy-basil-fanxhb01': catalogShot('herb-pharm-mind-soother-holy-basil-fanxhb01.jpg'),
+  'herb-pharm-muira-puama-dmui01': catalogShot('herb-pharm-muira-puama-dmui01.jpg'),
+  'herb-pharm-motherwort-dmwort01': catalogShot('herb-pharm-motherwort-dmwort01.jpg'),
+  'herb-pharm-echinacea-alcohol-free-glech01': catalogShot('herb-pharm-echinacea-alcohol-free-glech01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
