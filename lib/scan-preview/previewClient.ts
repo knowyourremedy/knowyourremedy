@@ -4123,6 +4123,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // and the other face is 90 capsules. Do not glue either.
   // Official wordmark already on disk. Per-id only.
   'naturesanswer-b344-pau-darco-1oz': brandMark('naturesanswer-mark.png'),
+  // Herbs session 23 batch 2.
+  // Dandelion root 2 oz has a barcode variant and no tagged front.
+  // The only bottle photo is the 1 oz. Do not glue it.
+  // Official wordmark already on disk. Per-id only.
+  'naturesanswer-b348-dandelion-2': brandMark('naturesanswer-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24524,6 +24529,45 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'naturesanswer-b348-bioflavonoids-8': catalogShot('naturesanswer-b348-bioflavonoids-8.jpg'),
   // Black walnut, low-alcohol. The bottle prints 1 fl oz.
   'naturesanswer-b348-black-walnut-1': catalogShot('naturesanswer-b348-black-walnut-1.jpg'),
+  // Herbs session 23 batch 2.
+  // Bladderwrack, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-bladderwrack-1': catalogShot('naturesanswer-b348-bladderwrack-1.jpg'),
+  // Burdock root, low-alcohol. The bottle prints 1 fl oz. Not the 2 oz.
+  'naturesanswer-b348-burdock-1': catalogShot('naturesanswer-b348-burdock-1.jpg'),
+  // Burdock root, low-alcohol. The bottle prints 2 fl oz. Not the 1 oz.
+  'naturesanswer-b348-burdock-2': catalogShot('naturesanswer-b348-burdock-2.jpg'),
+  // Calendula flower, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-calendula-1': catalogShot('naturesanswer-b348-calendula-1.jpg'),
+  // Cat's claw, low-alcohol. The bottle prints 2 fl oz.
+  'naturesanswer-b348-cats-claw-2': catalogShot('naturesanswer-b348-cats-claw-2.jpg'),
+  // Celery seed, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-celery-seed-1': catalogShot('naturesanswer-b348-celery-seed-1.jpg'),
+  // Chamomile, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-chamomile-1': catalogShot('naturesanswer-b348-chamomile-1.jpg'),
+  // Cinnamon bark, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-cinnamon-1': catalogShot('naturesanswer-b348-cinnamon-1.jpg'),
+  // Dandelion root, low-alcohol. The bottle prints 1 fl oz. Not the 2 oz.
+  'naturesanswer-b348-dandelion-1': catalogShot('naturesanswer-b348-dandelion-1.jpg'),
+  // Dong quai, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-dong-quai-1': catalogShot('naturesanswer-b348-dong-quai-1.jpg'),
+  // Echinacea and goldenseal. The bottle prints 1 fl oz. Not the 2 oz.
+  'naturesanswer-b348-echinacea-goldenseal-1': catalogShot('naturesanswer-b348-echinacea-goldenseal-1.jpg'),
+  // Echinacea and goldenseal. The bottle prints 2 fl oz. Not the 1 oz.
+  'naturesanswer-b348-echinacea-goldenseal-2': catalogShot('naturesanswer-b348-echinacea-goldenseal-2.jpg'),
+  // Echinacea aerial parts. The bottle prints 2 fl oz. Not the root extract.
+  'naturesanswer-b348-echinacea-aerial-2': catalogShot('naturesanswer-b348-echinacea-aerial-2.jpg'),
+  // Eyebright, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-eyebright-1': catalogShot('naturesanswer-b348-eyebright-1.jpg'),
+  // Fennel, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-fennel-1': catalogShot('naturesanswer-b348-fennel-1.jpg'),
+  // Fenugreek, low-alcohol. The bottle prints 2 fl oz.
+  'naturesanswer-b348-fenugreek-2': catalogShot('naturesanswer-b348-fenugreek-2.jpg'),
+  // Fo-ti, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-fo-ti-1': catalogShot('naturesanswer-b348-fo-ti-1.jpg'),
+  // Garlic, low-alcohol. The bottle prints 1 fl oz.
+  'naturesanswer-b348-garlic-1': catalogShot('naturesanswer-b348-garlic-1.jpg'),
+  // Ginger root, low-alcohol. The bottle prints 1 fl oz. Not the 2 oz.
+  'naturesanswer-b348-ginger-1': catalogShot('naturesanswer-b348-ginger-1.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
