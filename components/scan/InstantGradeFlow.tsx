@@ -39,6 +39,7 @@ import { similarCleanOrUsable, type LabelIdentity } from '@/lib/scan/similarCata
 import {
   getSavedScansServerSnapshot,
   getSavedScansSnapshot,
+  instantGradeResultImage,
   rememberPreviouslyScanned,
   subscribeSavedScans,
   toggleSavedScanId,
@@ -625,7 +626,7 @@ export default function InstantGradeFlow({
         <div style={scroll}>
           <button type="button" onClick={onClose} style={textButton}>Back</button>
           <div style={resultCard}>
-            {photos?.front ? <img src={photos.front} alt="" style={frontPhoto} /> : null}
+            {userFrontSrc(photos?.front) ? <img src={userFrontSrc(photos?.front)} alt="" style={frontPhoto} /> : null}
             <h2 style={productTitle}>We couldn&apos;t read this label.</h2>
             <p style={cant}>
               {readMiss === 'empty'
@@ -697,6 +698,15 @@ export default function InstantGradeFlow({
       ) : null}
     </div>
   );
+}
+
+function userFrontSrc(url: string | null | undefined): string {
+  if (!url) return '';
+  return instantGradeResultImage({
+    id: 'instant-photo',
+    brand: '',
+    productImage: { url, source: 'user', verifiedSku: false },
+  })?.url ?? '';
 }
 
 export function ungradedCardText(blocked: string[] | undefined): string {
@@ -809,7 +819,7 @@ export function InstantGradeResult({
       <style>{GRADE_BUTTON_CSS}</style>
       <button type="button" onClick={onBack} style={textButton}>Back</button>
       <div style={resultCard}>
-        {photos?.front ? <img src={photos.front} alt="" style={frontPhoto} /> : null}
+        {userFrontSrc(photos?.front) ? <img src={userFrontSrc(photos?.front)} alt="" style={frontPhoto} /> : null}
         {title ? <h2 style={productTitle}>{canonicalGradeTitle(title)}</h2> : null}
         <p style={upcLine}>{upc}</p>
         {confirmCandidate ? (
