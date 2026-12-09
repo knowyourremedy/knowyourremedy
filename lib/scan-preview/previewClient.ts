@@ -4048,6 +4048,15 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'goodpatch-b332-slumber-16': brandMark('goodpatch-mark.png'),
   'goodpatch-b332-slumber-28': brandMark('goodpatch-mark.png'),
   'goodpatch-b332-slumber-40': brandMark('goodpatch-mark.png'),
+  // Nite Owl and Dream larger counts share the pouches that print 4.
+  'goodpatch-b332-nite-owl-24': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-nite-owl-42': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-nite-owl-60': brandMark('goodpatch-mark.png'),
+  'goodpatch-b333-dream-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b333-dream-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b333-dream-40': brandMark('goodpatch-mark.png'),
+  // Sea salt caramel 10-pack page had no upright front.
+  'beam-b356-dream-seasalt-10': brandMark('beam-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24014,6 +24023,33 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   // Daytime run 2026-12-08 batch 51. Sleep.
   // Nite Nite. The pouch prints 4 patches. Not the 16, 28, or 40.
   'goodpatch-b332-nite-nite-4': catalogShot('goodpatch-b332-nite-nite-4.jpg'),
+  // Daytime run 2026-12-09 batch 52. Last Sleep rows, then Herbs.
+  // Calm Five.
+  'energetix-b394-calm-five': catalogShot('energetix-b394-calm-five.jpg'),
+  // Melatonin spray.
+  'energetix-b394-melatonin-spray': catalogShot('energetix-b394-melatonin-spray.jpg'),
+  // Relax-Tone.
+  'energetix-b394-relax-tone': catalogShot('energetix-b394-relax-tone.jpg'),
+  // Black cohosh. The bottle prints 40 mg and 100 tablets.
+  'springvalley-b239-black-cohosh-40-100': catalogShot('springvalley-b239-black-cohosh-40-100.jpg'),
+  // Echinacea goldenseal. The bottle prints 75 capsules.
+  'springvalley-b239-echinacea-goldenseal-75': catalogShot('springvalley-b239-echinacea-goldenseal-75.jpg'),
+  // Cranberry capsules. The bottle prints 15,000 mg and 60.
+  'springvalley-b242-cranberry-15000-60': catalogShot('springvalley-b242-cranberry-15000-60.jpg'),
+  // Turmeric with ginger. The bottle prints 500 mg and 250 capsules.
+  'springvalley-b242-turmeric-ginger-500-250': catalogShot('springvalley-b242-turmeric-ginger-500-250.jpg'),
+  // Tart cherry. The bottle prints 1,200 mg and 90.
+  'springvalley-b243-tart-cherry-1200-90': catalogShot('springvalley-b243-tart-cherry-1200-90.jpg'),
+  // Milk thistle. The bottle prints 175 mg and 90. Not the 180.
+  'springvalley-b243-milk-thistle-175-90': catalogShot('springvalley-b243-milk-thistle-175-90.jpg'),
+  // Cinnamon plus chromium. The bottle prints 180 capsules.
+  'springvalley-b243-cinnamon-chromium-500-180': catalogShot('springvalley-b243-cinnamon-chromium-500-180.jpg'),
+  // St. John's wort. The bottle prints 300 mg and 150.
+  'springvalley-b244-st-johns-wort-300-150': catalogShot('springvalley-b244-st-johns-wort-300-150.jpg'),
+  // Cranberry gummies. The bottle prints 60.
+  'springvalley-b245-cranberry-500-veg-gummy-60': catalogShot('springvalley-b245-cranberry-500-veg-gummy-60.jpg'),
+  // Korean panax ginseng. The bottle prints 100 mg and 60.
+  'springvalley-b245-korean-panax-ginseng-100-60': catalogShot('springvalley-b245-korean-panax-ginseng-100-60.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
