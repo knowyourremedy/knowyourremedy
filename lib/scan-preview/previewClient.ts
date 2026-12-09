@@ -25472,6 +25472,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'wg-b391-kick-ass-herbal-throat-spray-1oz-spray': catalogShot('wg-b391-kick-ass-herbal-throat-spray-1oz-spray.jpg'),
   'wg-b391-kick-it-allergy-for-kids-2oz-pump': catalogShot('wg-b391-kick-it-allergy-for-kids-2oz-pump.jpg'),
   'wg-b391-kick-it-cough-for-kids-2oz-pump': catalogShot('wg-b391-kick-it-cough-for-kids-2oz-pump.jpg'),
+  // Herbs daytime session batch 3.
+  // WishGarden variant fronts. Kick-It Immune 2 oz is the pump. The 4 oz
+  // prints 4 fl oz and has the dropper. Serious AM and Serious PM cough
+  // syrups print 4 fl oz. The cough soother is the separate 2 oz pump.
+  'wg-b391-kick-it-immune-for-kids-2oz-pump': catalogShot('wg-b391-kick-it-immune-for-kids-2oz-pump.jpg'),
+  'wg-b391-kick-it-immune-for-kids-4oz-dropper': catalogShot('wg-b391-kick-it-immune-for-kids-4oz-dropper.jpg'),
+  'wg-b391-kidney-strength-daily-support-2oz-pump': catalogShot('wg-b391-kidney-strength-daily-support-2oz-pump.jpg'),
+  'wg-b391-liquid-bliss-mood-elevator-2oz-pump': catalogShot('wg-b391-liquid-bliss-mood-elevator-2oz-pump.jpg'),
+  'wg-b391-liver-strength-daily-support-2oz-pump': catalogShot('wg-b391-liver-strength-daily-support-2oz-pump.jpg'),
+  'wg-b391-lymph-mover-immune-strength-2oz-pump': catalogShot('wg-b391-lymph-mover-immune-strength-2oz-pump.jpg'),
+  'wg-b391-maca-root-tincture-2oz-pump': catalogShot('wg-b391-maca-root-tincture-2oz-pump.jpg'),
+  'wg-b391-male-mojo-libido-enhancer-2oz-pump': catalogShot('wg-b391-male-mojo-libido-enhancer-2oz-pump.jpg'),
+  'wg-b391-milk-rich-supply-booster-2oz-pump': catalogShot('wg-b391-milk-rich-supply-booster-2oz-pump.jpg'),
+  'wg-b391-morning-sickness-nausea-relief-2oz-pump': catalogShot('wg-b391-morning-sickness-nausea-relief-2oz-pump.jpg'),
+  'wg-b391-pms-emotional-mood-support-2oz-pump': catalogShot('wg-b391-pms-emotional-mood-support-2oz-pump.jpg'),
+  'wg-b391-party-prep-for-a-better-morning-after-2oz-pump': catalogShot('wg-b391-party-prep-for-a-better-morning-after-2oz-pump.jpg'),
+  'wg-b391-baby-blues-mood-remedy-2oz-pump': catalogShot('wg-b391-baby-blues-mood-remedy-2oz-pump.jpg'),
+  'wg-b391-quiet-time-for-kids-2oz-pump': catalogShot('wg-b391-quiet-time-for-kids-2oz-pump.jpg'),
+  'wg-b391-rebalance-postpartum-hormonal-2oz-pump': catalogShot('wg-b391-rebalance-postpartum-hormonal-2oz-pump.jpg'),
+  'wg-b391-rise-energize-daily-energy-boost-2oz-pump': catalogShot('wg-b391-rise-energize-daily-energy-boost-2oz-pump.jpg'),
+  'wg-b391-schisandra-berry-tincture-2oz-pump': catalogShot('wg-b391-schisandra-berry-tincture-2oz-pump.jpg'),
+  'wg-b391-serious-am-cough-soothing-syrup-4oz-jigger': catalogShot('wg-b391-serious-am-cough-soothing-syrup-4oz-jigger.jpg'),
+  'wg-b391-serious-cough-soother-2oz-pump': catalogShot('wg-b391-serious-cough-soother-2oz-pump.jpg'),
+  'wg-b391-serious-pm-cough-soothing-syrup-4oz-jigger': catalogShot('wg-b391-serious-pm-cough-soothing-syrup-4oz-jigger.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
