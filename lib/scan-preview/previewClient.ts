@@ -25448,6 +25448,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'wg-b391-digestive-rescue-gi-normalizer-for-kids-2oz-pump': catalogShot('wg-b391-digestive-rescue-gi-normalizer-for-kids-2oz-pump.jpg'),
   'wg-b391-black-elderberry-syrup-for-kids-4oz-jigger': catalogShot('wg-b391-black-elderberry-syrup-for-kids-4oz-jigger.jpg'),
   'wg-b391-elderberry-tincture-2oz-pump': catalogShot('wg-b391-elderberry-tincture-2oz-pump.jpg'),
+  // Herbs daytime session batch 2.
+  // WishGarden variant fronts. Fertility Prep 2 oz is the pump. The 4 oz
+  // prints 4 fl oz and has the jigger cap. Throat spray prints 1 fl oz.
+  // Allergy, sinus, kids, and pregnancy labels stay on their own bottles.
+  'wg-b391-emotional-ally-big-herbal-hug-2oz-pump': catalogShot('wg-b391-emotional-ally-big-herbal-hug-2oz-pump.jpg'),
+  'wg-b391-fertility-prep-conception-support-2oz-pump': catalogShot('wg-b391-fertility-prep-conception-support-2oz-pump.jpg'),
+  'wg-b391-fertility-prep-conception-support-4oz-jigger': catalogShot('wg-b391-fertility-prep-conception-support-4oz-jigger.jpg'),
+  'wg-b391-flow-stopper-lingering-cycle-2oz-pump': catalogShot('wg-b391-flow-stopper-lingering-cycle-2oz-pump.jpg'),
+  'wg-b391-genius-juice-cognitive-aid-2oz-pump': catalogShot('wg-b391-genius-juice-cognitive-aid-2oz-pump.jpg'),
+  'wg-b391-get-over-it-immune-recovery-2oz-pump': catalogShot('wg-b391-get-over-it-immune-recovery-2oz-pump.jpg'),
+  'wg-b391-gum-strengthener-oral-health-aid-2oz-spray': catalogShot('wg-b391-gum-strengthener-oral-health-aid-2oz-spray.jpg'),
+  'wg-b391-happy-ducts-lactation-support-2oz-pump': catalogShot('wg-b391-happy-ducts-lactation-support-2oz-pump.jpg'),
+  'wg-b391-holy-basil-tincture-2oz-pump': catalogShot('wg-b391-holy-basil-tincture-2oz-pump.jpg'),
+  'wg-b391-hot-flash-tamer-daily-regulator-2oz-pump': catalogShot('wg-b391-hot-flash-tamer-daily-regulator-2oz-pump.jpg'),
+  'wg-b391-immune-boost-for-pregnancy-2oz-pump': catalogShot('wg-b391-immune-boost-for-pregnancy-2oz-pump.jpg'),
+  'wg-b391-kick-ass-allergy-sinus-2oz-pump': catalogShot('wg-b391-kick-ass-allergy-sinus-2oz-pump.jpg'),
+  'wg-b391-kick-ass-allergy-seasonal-rescue-2oz-pump': catalogShot('wg-b391-kick-ass-allergy-seasonal-rescue-2oz-pump.jpg'),
+  'wg-b391-kick-ass-allergy-seasonal-rescue-for-pregnancy-2oz-pump': catalogShot('wg-b391-kick-ass-allergy-seasonal-rescue-for-pregnancy-2oz-pump.jpg'),
+  'wg-b391-kick-ass-biotic-seriously-heroic-2oz-pump': catalogShot('wg-b391-kick-ass-biotic-seriously-heroic-2oz-pump.jpg'),
+  'wg-b391-kick-ass-immune-activator-2oz-pump': catalogShot('wg-b391-kick-ass-immune-activator-2oz-pump.jpg'),
+  'wg-b391-kick-ass-sinus-heroic-rescue-2oz-pump': catalogShot('wg-b391-kick-ass-sinus-heroic-rescue-2oz-pump.jpg'),
+  'wg-b391-kick-ass-herbal-throat-spray-1oz-spray': catalogShot('wg-b391-kick-ass-herbal-throat-spray-1oz-spray.jpg'),
+  'wg-b391-kick-it-allergy-for-kids-2oz-pump': catalogShot('wg-b391-kick-it-allergy-for-kids-2oz-pump.jpg'),
+  'wg-b391-kick-it-cough-for-kids-2oz-pump': catalogShot('wg-b391-kick-it-cough-for-kids-2oz-pump.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
