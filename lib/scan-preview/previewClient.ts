@@ -4325,6 +4325,15 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-turmeric-extract-full-spectrum-liquid-1': brandMark('planetary-herbals-mark.png'),
   'ph-b390-turmeric-extract-full-spectrum-liquid-2': brandMark('planetary-herbals-mark.png'),
   'ph-b390-turmeric-extract-full-spectrum-liquid-4': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 6:45 AM PT batch 1.
+  // Calm Child's only brand-site bottle prints 2 FL. OZ. The 1, 4, and 8 oz
+  // liquids do not match. The tablet rows are not that syrup bottle.
+  // Official wordmark. Per-id only.
+  'ph-b390-calm-child-liquid-1': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-calm-child-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-calm-child-liquid-8': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-calm-child-tablet-72': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-calm-child-tablet-150': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25100,6 +25109,26 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-full-spectrum-stinging-nettle-tablet-120': catalogShot('ph-b390-full-spectrum-stinging-nettle-tablet.jpg'),
   'ph-b390-turmeric-extract-full-spectrum-tablet-30': catalogShot('ph-b390-turmeric-extract-full-spectrum-tablet.jpg'),
   'ph-b390-turmeric-extract-full-spectrum-tablet-60': catalogShot('ph-b390-turmeric-extract-full-spectrum-tablet.jpg'),
+  // Herbs night run 2026-12-09 6:45 AM PT batch 1.
+  // Count-blind brand-site fronts, plus the Calm Child 2 fl oz bottle.
+  // Tablet bottles print milligrams and TABLETS, not the count.
+  // Liquid bottles print FL. OZ. (ML) or ML with no number, except Calm Child.
+  // Per-id only. Do not put a tablet bottle on a liquid row.
+  'ph-b390-turmeric-extract-full-spectrum-tablet-120': catalogShot('ph-b390-turmeric-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-valerian-extract-full-spectrum-tablet-30': catalogShot('ph-b390-valerian-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-valerian-extract-full-spectrum-tablet-60': catalogShot('ph-b390-valerian-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-vitex-extract-full-spectrum-tablet-60': catalogShot('ph-b390-vitex-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-vitex-extract-full-spectrum-tablet-120': catalogShot('ph-b390-vitex-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-ashwagandha-liquid-herbal-extract-liquid-1': catalogShot('ph-b390-ashwagandha-liquid-herbal-extract-liquid.jpg'),
+  'ph-b390-ashwagandha-liquid-herbal-extract-liquid-2': catalogShot('ph-b390-ashwagandha-liquid-herbal-extract-liquid.jpg'),
+  'ph-b390-calm-child-liquid-2': catalogShot('ph-b390-calm-child-liquid-2.jpg'),
+  'ph-b390-digestive-grape-bitters-liquid-4': catalogShot('ph-b390-digestive-grape-bitters-liquid.jpg'),
+  'ph-b390-digestive-grape-bitters-liquid-8': catalogShot('ph-b390-digestive-grape-bitters-liquid.jpg'),
+  'ph-b390-digestive-grape-bitters-liquid-2': catalogShot('ph-b390-digestive-grape-bitters-liquid.jpg'),
+  'ph-b390-echinacea-glycerite-liquid-1': catalogShot('ph-b390-echinacea-glycerite-liquid.jpg'),
+  'ph-b390-echinacea-glycerite-liquid-2': catalogShot('ph-b390-echinacea-glycerite-liquid.jpg'),
+  'ph-b390-echinacea-glycerite-liquid-4': catalogShot('ph-b390-echinacea-glycerite-liquid.jpg'),
+  'ph-b390-echinacea-full-spectrum-liquid-1': catalogShot('ph-b390-echinacea-full-spectrum-liquid.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
