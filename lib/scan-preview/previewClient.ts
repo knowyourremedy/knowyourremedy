@@ -4392,6 +4392,13 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-chaga-full-spectrum-tablet-30': brandMark('planetary-herbals-mark.png'),
   'ph-b390-chaga-full-spectrum-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-chaga-full-spectrum-tablet-120': brandMark('planetary-herbals-mark.png'),
+  // Herbs daytime session batch 2.
+  // Coriolus prints 90 tablets. Schisandra prints 240 tablets.
+  // The other counts stay on the wordmark. Per-id only.
+  'ph-b390-coriolus-full-spectrum-tablet-30': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-coriolus-full-spectrum-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-schisandra-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-schisandra-tablet-120': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25371,6 +25378,26 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-ashwagandha-full-spectrum-by-planetary-ayurvedic-tablet-120': catalogShot('ph-b390-ashwagandha-ayurvedics-tablet.jpg'),
   'ph-b390-bacopa-extract-by-planetary-ayurvedics-tablet-60': catalogShot('ph-b390-bacopa-extract-ayurvedics-tablet.jpg'),
   'ph-b390-bacopa-extract-by-planetary-ayurvedics-tablet-120': catalogShot('ph-b390-bacopa-extract-ayurvedics-tablet.jpg'),
+  // Herbs daytime session batch 2.
+  // Lemon balm, turmeric gold, agaricus, and maca print no count and no form.
+  // Andrographis prints 945 mg tablets, not the count.
+  // Coriolus prints 90 tablets. Schisandra prints 240 tablets.
+  'ph-b390-lemon-balm-full-spectrum-capsule-60': catalogShot('ph-b390-lemon-balm-full-spectrum-capsule.jpg'),
+  'ph-b390-lemon-balm-full-spectrum-capsule-120': catalogShot('ph-b390-lemon-balm-full-spectrum-capsule.jpg'),
+  'ph-b390-andrographis-respiratory-wellness-tablet-60': catalogShot('ph-b390-andrographis-respiratory-wellness-tablet.jpg'),
+  'ph-b390-andrographis-respiratory-wellness-tablet-120': catalogShot('ph-b390-andrographis-respiratory-wellness-tablet.jpg'),
+  'ph-b390-andrographis-respiratory-wellness-tablet-240': catalogShot('ph-b390-andrographis-respiratory-wellness-tablet.jpg'),
+  'ph-b390-turmeric-gold-capsule-30': catalogShot('ph-b390-turmeric-gold.jpg'),
+  'ph-b390-turmeric-gold-capsule-60': catalogShot('ph-b390-turmeric-gold.jpg'),
+  'ph-b390-turmeric-gold-capsule-120': catalogShot('ph-b390-turmeric-gold.jpg'),
+  'ph-b390-turmeric-gold-tablet-60': catalogShot('ph-b390-turmeric-gold.jpg'),
+  'ph-b390-turmeric-gold-tablet-120': catalogShot('ph-b390-turmeric-gold.jpg'),
+  'ph-b390-agaricus-full-spectrum-capsule-60': catalogShot('ph-b390-agaricus-full-spectrum-capsule.jpg'),
+  'ph-b390-agaricus-full-spectrum-capsule-90': catalogShot('ph-b390-agaricus-full-spectrum-capsule.jpg'),
+  'ph-b390-maca-supreme-capsule-50': catalogShot('ph-b390-maca-supreme-capsule.jpg'),
+  'ph-b390-maca-supreme-capsule-100': catalogShot('ph-b390-maca-supreme-capsule.jpg'),
+  'ph-b390-coriolus-full-spectrum-tablet-90': catalogShot('ph-b390-coriolus-full-spectrum-tablet-90.jpg'),
+  'ph-b390-schisandra-tablet-240': catalogShot('ph-b390-schisandra-tablet-240.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
