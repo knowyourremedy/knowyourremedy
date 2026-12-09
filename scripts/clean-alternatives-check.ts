@@ -16,24 +16,23 @@ function row(partial: Pick<RatingRecord, 'id' | 'brand' | 'verdict'> & Partial<R
 }
 
 const allergyCatalog: RatingRecord[] = [
+  row({ id: 'afrin-b171-saline-daily-care-45', brand: 'Afrin', verdict: 'clean', audience: 'adult' }),
+  row({ id: 'beekeepers-nasal-spray', brand: "Beekeeper's Naturals", verdict: 'clean', audience: 'adult' }),
+  row({ id: 'boiron-allergycalm-meltaways', brand: 'Boiron', verdict: 'clean', form: 'meltaway tablet', audience: 'kids' }),
+  row({ id: 'boiron-allergycalm-pellets', brand: 'Boiron', verdict: 'clean', form: 'pellets', audience: 'kids' }),
+  row({ id: 'boiron-ambrosiaartemisiaefolia-pellets', brand: 'Boiron', verdict: 'clean', form: 'pellets', audience: 'adult' }),
+  row({ id: 'boiron-arundomauritanica-pellets', brand: 'Boiron', verdict: 'clean', form: 'pellets', audience: 'adult' }),
+  row({ id: 'claritin-allergy-tablets-plain', brand: 'Claritin', verdict: 'clean', audience: 'adult' }),
+  row({ id: 'genexa-kids-allergy-dph-liquid', brand: 'Genexa', verdict: 'clean', audience: 'kids' }),
+  row({ id: 'hylands-seasonal-allergy-relief', brand: "Hyland's", verdict: 'clean', audience: 'adult' }),
+  row({ id: 'kirkland-allerclear-loratadine-plain', brand: 'Kirkland Signature', verdict: 'clean', minAge: 6, audience: 'adult' }),
+  row({ id: 'kirkland-allergy-later', brand: 'Kirkland Signature', verdict: 'clean', audience: 'adult' }),
+  row({ id: 'neilmed-sinus-rinse', brand: 'NeilMed', verdict: 'clean', audience: 'adult' }),
   row({ id: 'photo-096619987764', brand: 'Kirkland Signature', verdict: 'avoid', form: 'Tablets' }),
-  row({ id: 'kirkland-allerclear-loratadine-plain', brand: 'Kirkland Signature', verdict: 'clean', minAge: 6 }),
-  row({ id: 'kirkland-allergy-later', brand: 'Kirkland Signature', verdict: 'clean' }),
-  row({ id: 'afrin-b171-saline-daily-care-45', brand: 'Afrin', verdict: 'clean' }),
-  row({ id: 'beekeepers-nasal-spray', brand: "Beekeeper's Naturals", verdict: 'clean' }),
-  row({ id: 'boiron-allergycalm-meltaways', brand: 'Boiron', verdict: 'clean', form: 'meltaway tablet' }),
-  row({ id: 'boiron-allergycalm-pellets', brand: 'Boiron', verdict: 'clean', form: 'pellets' }),
-  row({ id: 'boiron-ambrosiaartemisiaefolia-pellets', brand: 'Boiron', verdict: 'clean', form: 'pellets' }),
-  row({ id: 'boiron-arundomauritanica-pellets', brand: 'Boiron', verdict: 'clean', form: 'pellets' }),
-  row({ id: 'boiron-euphrasia-officinalis-pellets', brand: 'Boiron', verdict: 'clean', form: 'pellets' }),
-  row({ id: 'claritin-24hr-tablets', brand: 'Claritin', verdict: 'clean' }),
-  row({ id: 'genexa-allergy-care', brand: 'Genexa', verdict: 'clean' }),
-  row({ id: 'goodsense-loratadine', brand: 'GoodSense', verdict: 'clean' }),
-  row({ id: 'hylands-allergy', brand: "Hyland's", verdict: 'clean' }),
-  row({ id: 'now-quercetin', brand: 'NOW', verdict: 'caution' }),
 ];
 
-const catalogProduct = allergyCatalog[0];
+const catalogProduct = allergyCatalog.find((item) => item.id === 'photo-096619987764');
+if (!catalogProduct) throw new Error('Aller-Fex catalog row missing');
 const scan = instantGradeRecord({
   id: '096619987764-1796784285529',
   upc: '096619987764',
@@ -49,6 +48,7 @@ const scan = instantGradeRecord({
   panel: [{ name: 'titanium dioxide', tier: 'high' }],
 });
 if (!scan) throw new Error('instant-grade scan did not build');
+if (scan.audience) throw new Error('instant-grade record carried an audience');
 
 function picksOf(record: RatingRecord, cleanOnly: boolean) {
   return fallbackProductAlternatives(record, allergyCatalog, new Set(), 5, cleanOnly);
@@ -57,17 +57,26 @@ function picksOf(record: RatingRecord, cleanOnly: boolean) {
 const expectedIds = [
   'kirkland-allerclear-loratadine-plain',
   'beekeepers-nasal-spray',
-  'boiron-allergycalm-meltaways',
-  'claritin-24hr-tablets',
-  'genexa-allergy-care',
+  'boiron-ambrosiaartemisiaefolia-pellets',
+  'claritin-allergy-tablets-plain',
+  'hylands-seasonal-allergy-relief',
 ];
-const expected = ['Kirkland Signature', "Beekeeper's Naturals", 'Boiron', 'Claritin', 'Genexa'];
+const expected = ['Kirkland Signature', "Beekeeper's Naturals", 'Boiron', 'Claritin', "Hyland's"];
 const catalogPicks = picksOf(catalogProduct, false);
 const scanPicks = picksOf(scan, true);
 const catalogIds = catalogPicks.map((item) => item.record.id);
 const scanIds = scanPicks.map((item) => item.record.id);
 if (catalogIds.join('|') !== expectedIds.join('|')) throw new Error(`catalog ids ${catalogIds.join(', ')}`);
 if (scanIds.join('|') !== expectedIds.join('|')) throw new Error(`scan ids ${scanIds.join(', ')}`);
+if (catalogPicks.some((item) => item.record.audience === 'kids')) throw new Error('unmarked scan included a kids row');
+const adultScan = fallbackProductAlternatives(
+  { ...catalogProduct, audience: 'adult' },
+  allergyCatalog,
+  new Set(),
+  5,
+  false,
+).map((item) => item.record.id);
+if (adultScan.join('|') !== expectedIds.join('|')) throw new Error(`adult scan ${adultScan.join(', ')}`);
 if (!catalogPicks[0]?.pinFirst) throw new Error('same-brand pick was not pinned');
 if (catalogPicks.slice(1).some((item) => item.pinFirst)) throw new Error('more than one pick was pinned');
 
@@ -82,7 +91,7 @@ if (chainCount('Kirkland Signature') >= chainCount("Beekeeper's Naturals")) {
 const plainAvoid = row({ id: 'plain-avoid', brand: 'Plain', verdict: 'avoid' });
 const unchanged = fallbackProductAlternatives(plainAvoid, allergyCatalog, new Set(), 5, false)
   .map((item) => item.record.brand);
-const unchangedExpected = ["Beekeeper's Naturals", 'Boiron', 'Claritin', 'Genexa', "Hyland's"];
+const unchangedExpected = ["Beekeeper's Naturals", 'Boiron', 'Claritin', "Hyland's", 'NeilMed'];
 if (unchanged.join('|') !== unchangedExpected.join('|')) throw new Error(`no same-brand ${unchanged.join(', ')}`);
 
 const retired = fallbackProductAlternatives(
@@ -141,6 +150,54 @@ const several: RatingRecord[] = [
 const filled = fallbackProductAlternatives(several[0], several, new Set(), 5, false).map((item) => item.record.id);
 if (filled.join('|') !== 'alpha-1|beta-1|gamma-1|alpha-2|alpha-3') {
   throw new Error(`same-brand fill ${filled.join(', ')}`);
+}
+
+const audienceShelf: RatingRecord[] = [
+  row({ id: 'aud-adult-scan', brand: 'Kirkland Signature', verdict: 'avoid', category: 'Aud', audience: 'adult' }),
+  row({ id: 'aud-plain-scan', brand: 'Kirkland Signature', verdict: 'avoid', category: 'Aud' }),
+  row({ id: 'aud-kids-scan', brand: 'Kirkland Signature', verdict: 'avoid', category: 'Aud', audience: 'kids' }),
+  row({ id: 'aud-teen-scan', brand: 'KidBrand', verdict: 'avoid', category: 'Aud', audience: 'kids', minAge: 12 }),
+  row({ id: 'aud-kirkland-adult', brand: 'Kirkland Signature', verdict: 'clean', category: 'Aud', audience: 'adult' }),
+  row({ id: 'aud-kirkland-kids', brand: 'Kirkland Signature', verdict: 'clean', category: 'Aud', audience: 'kids' }),
+  row({ id: 'aud-wide-adult', brand: "Beekeeper's Naturals", verdict: 'clean', category: 'Aud', audience: 'adult' }),
+  row({ id: 'aud-adult-low-age', brand: 'AdultLowAge', verdict: 'clean', category: 'Aud', audience: 'adult', minAge: 2 }),
+  row({ id: 'aud-teen-clean', brand: 'TeenBrand', verdict: 'clean', category: 'Aud', audience: 'kids', minAge: 12 }),
+  row({ id: 'aud-older-kids', brand: 'OlderKids', verdict: 'clean', category: 'Aud', audience: 'kids', minAge: 18 }),
+  row({ id: 'aud-kids-clean', brand: 'OtherKids', verdict: 'clean', category: 'Aud', audience: 'kids', minAge: 2 }),
+  row({ id: 'aud-kids-usable', brand: 'KidsUsable', verdict: 'caution', category: 'Aud', audience: 'kids' }),
+  row({ id: 'aud-adult-usable', brand: 'AdultUsable', verdict: 'caution', category: 'Aud', audience: 'adult' }),
+];
+function audienceIds(id: string, cleanOnly = false): string[] {
+  const scanned = audienceShelf.find((item) => item.id === id);
+  if (!scanned) throw new Error(`missing ${id}`);
+  return fallbackProductAlternatives(scanned, audienceShelf, new Set(), 5, cleanOnly).map((item) => item.record.id);
+}
+const adultIds = audienceIds('aud-adult-scan');
+const plainIds = audienceIds('aud-plain-scan');
+if (adultIds.join('|') !== 'aud-kirkland-adult|aud-wide-adult|aud-adult-low-age|aud-adult-usable') {
+  throw new Error(`adult audience ${adultIds.join(', ')}`);
+}
+if (plainIds.join('|') !== adultIds.join('|')) throw new Error(`unmarked audience ${plainIds.join(', ')}`);
+if (adultIds.some((id) => id.includes('kids') || id.includes('teen'))) throw new Error('adult list included kids');
+const kidsIds = audienceIds('aud-kids-scan');
+if (kidsIds[0] !== 'aud-kirkland-kids') throw new Error(`kids pin ${kidsIds.join(', ')}`);
+if (kidsIds.some((id) => id === 'aud-kirkland-adult' || id === 'aud-wide-adult' || id === 'aud-adult-low-age' || id === 'aud-adult-usable')) {
+  throw new Error(`kids list left the kids shelf ${kidsIds.join(', ')}`);
+}
+if (!kidsIds.includes('aud-teen-clean') || !kidsIds.includes('aud-kids-clean') || !kidsIds.includes('aud-kids-usable')) {
+  throw new Error(`kids short list ${kidsIds.join(', ')}`);
+}
+const teenIds = audienceIds('aud-teen-scan');
+if (!teenIds.includes('aud-teen-clean') || !teenIds.includes('aud-kirkland-kids') || !teenIds.includes('aud-kids-clean')) {
+  throw new Error(`teen scan ${teenIds.join(', ')}`);
+}
+if (teenIds.includes('aud-older-kids')) throw new Error('teen scan ignored minAge');
+if (teenIds.some((id) => id.startsWith('aud-adult') || id === 'aud-wide-adult' || id === 'aud-kirkland-adult')) {
+  throw new Error(`teen scan included an adult row ${teenIds.join(', ')}`);
+}
+const kidsCleanOnly = audienceIds('aud-kids-scan', true);
+if (kidsCleanOnly.includes('aud-kids-usable') || kidsCleanOnly.includes('aud-adult-usable')) {
+  throw new Error(`kids clean-only included usable ${kidsCleanOnly.join(', ')}`);
 }
 
 const shortClean: RatingRecord[] = [
