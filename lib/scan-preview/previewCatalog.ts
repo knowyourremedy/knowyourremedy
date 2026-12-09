@@ -25769,6 +25769,8 @@ function previewCatalogHerbsNight645Batch3() {
     ]],
     ['ph-b390-soy-1000-full-spectrum-tablet.jpg', [
       'ph-b390-soy-1000-full-spectrum-tablet-60',
+      // Count-blind front: 1000 mg and TABLETS, no tablet count.
+      'ph-b390-soy-1000-full-spectrum-tablet-120',
     ]],
   ];
   const urls = new Set<string>();
@@ -25811,19 +25813,6 @@ function previewCatalogHerbsNight645Batch3() {
   });
   if (!shiitakeLiquid?.verifiedSku || shiitakeLiquid.url === shiitakeTablet?.url) {
     throw new Error('Shiitake liquid must not share the tablet bottle');
-  }
-  const soy60 = previewOverlayImage({
-    id: 'ph-b390-soy-1000-full-spectrum-tablet-60',
-    formulaId: 'ph-b390-soy-1000-full-spectrum-tablet-60',
-    brand: 'Planetary Herbals',
-  });
-  const soy120 = previewOverlayImage({
-    id: 'ph-b390-soy-1000-full-spectrum-tablet-120',
-    formulaId: 'ph-gp1705-tablet',
-    brand: 'Planetary Herbals',
-  });
-  if (!soy60?.verifiedSku || soy120?.verifiedSku) {
-    throw new Error('soy 120 stays a letter after this batch');
   }
 }
 previewCatalogHerbsNight645Batch3();

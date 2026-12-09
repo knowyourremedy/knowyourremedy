@@ -4350,6 +4350,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-16': brandMark('planetary-herbals-mark.png'),
   'ph-b390-reishi-mushroom-liquid-extract-full-spectrum-liquid-1': brandMark('planetary-herbals-mark.png'),
   'ph-b390-sinusfree-liquid-4': brandMark('planetary-herbals-mark.png'),
+  // Herbs daytime session batch 1.
+  // Triphala Laxative's only brand-site bottle prints TABLETS.
+  // Do not glue it onto the capsule rows. Official wordmark. Per-id only.
+  'ph-b390-triphala-laxative-capsule-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-laxative-capsule-120': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25186,6 +25191,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-salvia-full-spectrum-tablet-60': catalogShot('ph-b390-salvia-full-spectrum-tablet.jpg'),
   'ph-b390-salvia-full-spectrum-tablet-120': catalogShot('ph-b390-salvia-full-spectrum-tablet.jpg'),
   'ph-b390-soy-1000-full-spectrum-tablet-60': catalogShot('ph-b390-soy-1000-full-spectrum-tablet.jpg'),
+  // Herbs daytime session batch 1.
+  // Count-blind brand-site fronts. Bottles print milligrams and TABLETS
+  // or CAPSULES, not the count. EarthSweet prints NET WT. OZ. with no number.
+  // Soy 1000 reuses the 60-count front. Triphala Laxative capsules stay on the wordmark.
+  'ph-b390-soy-1000-full-spectrum-tablet-120': catalogShot('ph-b390-soy-1000-full-spectrum-tablet.jpg'),
+  'ph-b390-maitake-pro-dr-nanba-s-tablet-30': catalogShot('ph-b390-maitake-pro-dr-nanba-s-tablet.jpg'),
+  'ph-b390-maitake-pro-dr-nanba-s-tablet-60': catalogShot('ph-b390-maitake-pro-dr-nanba-s-tablet.jpg'),
+  'ph-b390-arjuna-full-spectrum-tablet-60': catalogShot('ph-b390-arjuna-full-spectrum-tablet.jpg'),
+  'ph-b390-arjuna-full-spectrum-tablet-120': catalogShot('ph-b390-arjuna-full-spectrum-tablet.jpg'),
+  'ph-b390-arjuna-cardiocomfort-tablet-60': catalogShot('ph-b390-arjuna-cardiocomfort-tablet.jpg'),
+  'ph-b390-arjuna-cardiocomfort-tablet-120': catalogShot('ph-b390-arjuna-cardiocomfort-tablet.jpg'),
+  'ph-b390-dgl-tablet-100': catalogShot('ph-b390-dgl-tablet.jpg'),
+  'ph-b390-dgl-tablet-200': catalogShot('ph-b390-dgl-tablet.jpg'),
+  'ph-b390-oil-of-oregano-capsule-30': catalogShot('ph-b390-oil-of-oregano-capsule.jpg'),
+  'ph-b390-oil-of-oregano-capsule-60': catalogShot('ph-b390-oil-of-oregano-capsule.jpg'),
+  'ph-b390-triphala-laxative-tablet-60': catalogShot('ph-b390-triphala-laxative-tablet.jpg'),
+  'ph-b390-triphala-laxative-tablet-120': catalogShot('ph-b390-triphala-laxative-tablet.jpg'),
+  'ph-b390-triphala-laxative-tablet-240': catalogShot('ph-b390-triphala-laxative-tablet.jpg'),
+  'ph-b390-andrographis-full-spectrum-tablet-60': catalogShot('ph-b390-andrographis-full-spectrum-tablet.jpg'),
+  'ph-b390-andrographis-full-spectrum-tablet-120': catalogShot('ph-b390-andrographis-full-spectrum-tablet.jpg'),
+  'ph-b390-earthsweet-stevia-with-fos-powder-2': catalogShot('ph-b390-earthsweet-stevia-with-fos-powder.jpg'),
+  'ph-b390-earthsweet-stevia-with-fos-powder-4': catalogShot('ph-b390-earthsweet-stevia-with-fos-powder.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
