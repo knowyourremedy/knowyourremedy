@@ -25719,6 +25719,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-shepherds-purse-dshep01': catalogShot('herb-pharm-shepherds-purse-dshep01.jpg'),
   'herb-pharm-scotch-broom-dpscotch04': catalogShot('herb-pharm-scotch-broom-dpscotch04.jpg'),
   'herb-pharm-chanca-piedra-dsbreak01': catalogShot('herb-pharm-chanca-piedra-dsbreak01.jpg'),
+  // Herbs daytime session batch 1.
+  // Herb Pharm fronts. 1 oz and 4 oz print their own size. Poke is the
+  // 4 oz professional extract.
+  'herb-pharm-chanca-piedra-dsbreak04': catalogShot('herb-pharm-chanca-piedra-dsbreak04.jpg'),
+  'herb-pharm-schisandra-dschiz01': catalogShot('herb-pharm-schisandra-dschiz01.jpg'),
+  'herb-pharm-schisandra-dschiz04': catalogShot('herb-pharm-schisandra-dschiz04.jpg'),
+  'herb-pharm-sarsaparilla-dsarsa01': catalogShot('herb-pharm-sarsaparilla-dsarsa01.jpg'),
+  'herb-pharm-sage-dsage01': catalogShot('herb-pharm-sage-dsage01.jpg'),
+  'herb-pharm-rue-drue01': catalogShot('herb-pharm-rue-drue01.jpg'),
+  'herb-pharm-red-root-drroot01': catalogShot('herb-pharm-red-root-drroot01.jpg'),
+  'herb-pharm-red-root-drroot04': catalogShot('herb-pharm-red-root-drroot04.jpg'),
+  'herb-pharm-rhubarb-drhu01': catalogShot('herb-pharm-rhubarb-drhu01.jpg'),
+  'herb-pharm-rhodiola-drhodi01': catalogShot('herb-pharm-rhodiola-drhodi01.jpg'),
+  'herb-pharm-rhodiola-drhodi04': catalogShot('herb-pharm-rhodiola-drhodi04.jpg'),
+  'herb-pharm-reishi-drei01': catalogShot('herb-pharm-reishi-drei01.jpg'),
+  'herb-pharm-reishi-drei04': catalogShot('herb-pharm-reishi-drei04.jpg'),
+  'herb-pharm-rehmannia-drehm01': catalogShot('herb-pharm-rehmannia-drehm01.jpg'),
+  'herb-pharm-rehmannia-drehm04': catalogShot('herb-pharm-rehmannia-drehm04.jpg'),
+  'herb-pharm-propolis-dpropo01': catalogShot('herb-pharm-propolis-dpropo01.jpg'),
+  'herb-pharm-propolis-dpropo04': catalogShot('herb-pharm-propolis-dpropo04.jpg'),
+  'herb-pharm-poke-dppoke04': catalogShot('herb-pharm-poke-dppoke04.jpg'),
+  'herb-pharm-plantain-dplan01': catalogShot('herb-pharm-plantain-dplan01.jpg'),
+  'herb-pharm-pleurisy-root-dpleu01': catalogShot('herb-pharm-pleurisy-root-dpleu01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
