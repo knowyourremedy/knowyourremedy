@@ -4034,6 +4034,19 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'goodpatch-b332-relax-40': brandMark('goodpatch-mark.png'),
   'goodpatch-b332-desire-16': brandMark('goodpatch-mark.png'),
   'goodpatch-b332-desire-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-desire-40': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-hot-flash-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-hot-flash-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-hot-flash-40': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-hemp-queen-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-hemp-queen-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-hemp-queen-40': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-be-calm-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-be-calm-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b332-be-calm-40': brandMark('goodpatch-mark.png'),
+  'goodpatch-b333-think-16': brandMark('goodpatch-mark.png'),
+  'goodpatch-b333-think-28': brandMark('goodpatch-mark.png'),
+  'goodpatch-b333-think-40': brandMark('goodpatch-mark.png'),
   // Adult calm 50 had no jar that prints 50 pieces.
   'goodday-b299-calm-50': brandMark('goodday-mark.png'),
   // Rest-ZZZ pages had no upright bottle.
@@ -24324,6 +24337,21 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'woodenspoon-b332-mag-jar-30': catalogShot('woodenspoon-b332-mag-jar-30.jpg'),
   // Active. The pouch prints 4 patches. Not the 16, 28, or 40.
   'goodpatch-b332-active-4': catalogShot('goodpatch-b332-active-4.jpg'),
+  // Daytime run 2026-12-09. Herbs batch 9.
+  // Instant herbal tea. The can prints 7 oz.
+  'olbas-b334-tea-7': catalogShot('olbas-b334-tea-7.jpg'),
+  // Herbal bath. The bottle prints 8 fl oz. Not the 4 fl oz.
+  'olbas-b336-herbal-bath-8': catalogShot('olbas-b336-herbal-bath-8.jpg'),
+  // Bee pollen. The bottle prints 150 vegcaps.
+  'zand-b337-bee-pollen-150': catalogShot('zand-b337-bee-pollen-150.jpg'),
+  // Insure Herbal capsules. The bottle prints 120 capsules.
+  'zand-b337-insure-herbal-120': catalogShot('zand-b337-insure-herbal-120.jpg'),
+  // Hive Vitality. The bottle prints 100 vegcaps.
+  'zand-b338-hive-vitality-100': catalogShot('zand-b338-hive-vitality-100.jpg'),
+  // Oregano oil. The bottle prints 1 fl oz.
+  'zand-b338-oregano-oil-1': catalogShot('zand-b338-oregano-oil-1.jpg'),
+  // Menthol lozenges. The bag prints 45. Not lemon or elderberry.
+  'zand-b338-menthol-lozenges-45': catalogShot('zand-b338-menthol-lozenges-45.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
