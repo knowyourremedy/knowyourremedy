@@ -4413,6 +4413,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // 1 fluid ounce, so it does not cover the 4 oz row.
   'herb-pharm-skunk-cabbage-dskunk01': brandMark('herb-pharm-mark.png'),
   'herb-pharm-shatavari-dshata04': brandMark('herb-pharm-mark.png'),
+  // Herbs daytime session batch 3.
+  // Khella 4 oz has no SKU on herb-pharm.com (only DKHELL01).
+  // The 1 oz front prints 1 fluid ounce, so it does not cover this row.
+  'herb-pharm-khella-dkhell04': brandMark('herb-pharm-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25765,6 +25769,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-milk-thistle-dmilk04': catalogShot('herb-pharm-milk-thistle-dmilk04.jpg'),
   'herb-pharm-milk-thistle-dmilk01': catalogShot('herb-pharm-milk-thistle-dmilk01.jpg'),
   'herb-pharm-meadowsweet-dmead01': catalogShot('herb-pharm-meadowsweet-dmead01.jpg'),
+  // Herbs daytime session batch 3.
+  // Herb Pharm fronts. Lemon balm lists 4 oz before 1 oz.
+  // Khella 4 oz is a mark: the site only has the 1 oz bottle.
+  'herb-pharm-marshmallow-dmarsh01': catalogShot('herb-pharm-marshmallow-dmarsh01.jpg'),
+  'herb-pharm-lomatium-dlom01': catalogShot('herb-pharm-lomatium-dlom01.jpg'),
+  'herb-pharm-lomatium-dlom04': catalogShot('herb-pharm-lomatium-dlom04.jpg'),
+  'herb-pharm-maca-dmaca01': catalogShot('herb-pharm-maca-dmaca01.jpg'),
+  'herb-pharm-maca-dmaca04': catalogShot('herb-pharm-maca-dmaca04.jpg'),
+  'herb-pharm-lobelia-dlobel01': catalogShot('herb-pharm-lobelia-dlobel01.jpg'),
+  'herb-pharm-lobelia-dlobel04': catalogShot('herb-pharm-lobelia-dlobel04.jpg'),
+  'herb-pharm-linden-dlinden01': catalogShot('herb-pharm-linden-dlinden01.jpg'),
+  'herb-pharm-licorice-dlic01': catalogShot('herb-pharm-licorice-dlic01.jpg'),
+  'herb-pharm-licorice-dlic04': catalogShot('herb-pharm-licorice-dlic04.jpg'),
+  'herb-pharm-lemon-balm-dlemon04': catalogShot('herb-pharm-lemon-balm-dlemon04.jpg'),
+  'herb-pharm-lemon-balm-dlemon01': catalogShot('herb-pharm-lemon-balm-dlemon01.jpg'),
+  'herb-pharm-khella-dkhell01': catalogShot('herb-pharm-khella-dkhell01.jpg'),
+  'herb-pharm-juniper-djuni01': catalogShot('herb-pharm-juniper-djuni01.jpg'),
+  'herb-pharm-jamaica-dogwood-djdog01': catalogShot('herb-pharm-jamaica-dogwood-djdog01.jpg'),
+  'herb-pharm-horseradish-dhrad01': catalogShot('herb-pharm-horseradish-dhrad01.jpg'),
+  'herb-pharm-horsetail-dhtail01': catalogShot('herb-pharm-horsetail-dhtail01.jpg'),
+  'herb-pharm-hyssop-dhyss01': catalogShot('herb-pharm-hyssop-dhyss01.jpg'),
+  'herb-pharm-fo-ti-dho01': catalogShot('herb-pharm-fo-ti-dho01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
