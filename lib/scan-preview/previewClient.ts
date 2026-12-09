@@ -4284,6 +4284,32 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-wild-yam-black-cohosh-complex-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-wild-yam-black-cohosh-complex-tablet-120': brandMark('planetary-herbals-mark.png'),
   'ph-b390-willow-aid-tablet-30': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 4:15 AM PT batch 3.
+  // Same brand-site bottle: one upright front per formula. It prints
+  // milligrams and "TABLETS" or "SOFTGELS", not the count. Cat's Claw
+  // liquids share the tablet bottle, which prints 750 mg and TABLETS,
+  // not 2 fl oz or 4 fl oz. Do not glue those faces. Official wordmark.
+  // Per-id only.
+  'ph-b390-willow-aid-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-women-s-dong-quai-tonifier-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-women-s-dong-quai-treasure-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-women-s-dong-quai-treasure-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-yellow-dock-skin-cleanse-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-yellow-dock-skin-cleanse-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-yin-chiao-classic-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-yin-chiao-classic-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-yin-chiao-classic-tablet-30': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-yin-chiao-echinacea-complex-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-yin-chiao-echinacea-complex-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-antler-velvet-full-spectrum-tablet-30': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-antler-velvet-full-spectrum-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bilberry-vision-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bilberry-vision-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-black-cohosh-extract-2-5-standardized-tablet-45': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-black-cohosh-extract-2-5-standardized-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-borage-super-gla-300-softgel-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cat-s-claw-liquid-2': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cat-s-claw-liquid-4': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
