@@ -26649,7 +26649,8 @@ export function rememberPreviewViewedId(id: string, front?: string): ViewedEntry
   const current = loadPreviewViewed();
   const previous = current.find((entry) => entry.id === id);
   const kept = isCatalogFrontUrl(front) ? front : previous?.front;
-  if (previous && (previous.front ?? '') === (kept ?? '')) return current;
+  const first = current[0];
+  if (first?.id === id && (first.front ?? '') === (kept ?? '')) return current;
   const next = [
     { id, at: new Date().toISOString(), ...(kept ? { front: kept } : {}) },
     ...current.filter((entry) => entry.id !== id),

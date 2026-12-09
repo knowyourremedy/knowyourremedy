@@ -57,6 +57,43 @@ if (canonicalGradeTitle("Children's Pepto tablets") !== "Children's Pepto tablet
 if (canonicalGradeTitle('Sundown Naturals Vitamin D') !== 'Sundown Vitamin D') {
   throw new Error('longer retired label lost');
 }
+for (const already of [
+  "OM Mushrooms Lion's Mane",
+  'Bestie Supplements Daily Greens',
+  'Reprise Health Omega',
+  'om mushrooms Lion\'s Mane',
+]) {
+  if (canonicalGradeTitle(already) !== already.replace(/\s+/g, ' ').trim()) {
+    throw new Error(`already canonical changed: ${canonicalGradeTitle(already)}`);
+  }
+}
+const omRecord = instantGradeRecord({
+  id: 'om-1',
+  upc: '000000000000',
+  verdict: 'clean',
+  front: '',
+  title: "OM Mushrooms Lion's Mane",
+  identity: { productName: "Lion's Mane", category: 'Herbs', actives: [] },
+});
+if (omRecord?.brand !== 'OM Mushrooms') throw new Error(`OM eyebrow ${omRecord?.brand}`);
+const bestieRecord = instantGradeRecord({
+  id: 'bestie-1',
+  upc: '000000000000',
+  verdict: 'clean',
+  front: '',
+  title: 'Bestie Supplements Daily Greens',
+  identity: { productName: 'Daily Greens', category: 'Herbs', actives: [] },
+});
+if (bestieRecord?.brand !== 'Bestie Supplements') throw new Error(`Bestie eyebrow ${bestieRecord?.brand}`);
+const repriseRecord = instantGradeRecord({
+  id: 'reprise-1',
+  upc: '000000000000',
+  verdict: 'clean',
+  front: '',
+  title: 'Reprise Health Omega',
+  identity: { productName: 'Omega', category: 'Herbs', actives: [] },
+});
+if (repriseRecord?.brand !== 'Reprise Health') throw new Error(`Reprise eyebrow ${repriseRecord?.brand}`);
 
 type Store = {
   getItem: (key: string) => string | null;
@@ -100,6 +137,13 @@ if (!firstSnapshot.includes(ALLER_FEX_ID)) throw new Error(`missing view ${first
 rememberPreviewViewedId(ALLER_FEX_ID, '');
 const secondSnapshot = getPreviewViewedSnapshot();
 if (firstSnapshot !== secondSnapshot) throw new Error('repeat view write changed the history snapshot');
+rememberPreviewViewedId('instant-older', '');
+const olderFirst = JSON.parse(getPreviewViewedSnapshot()) as { id: string }[];
+if (olderFirst[0]?.id !== 'instant-older') throw new Error(`newer view did not lead ${olderFirst[0]?.id}`);
+rememberPreviewViewedId(ALLER_FEX_ID, '');
+const reopened = JSON.parse(getPreviewViewedSnapshot()) as { id: string }[];
+if (reopened[0]?.id !== ALLER_FEX_ID) throw new Error(`older view did not move to the top ${reopened[0]?.id}`);
+if (reopened[1]?.id !== 'instant-older') throw new Error('previous first row was dropped');
 const stored = [...storage.values.values()].join('\n');
 if (!stored.includes(ALLER_FEX_ID)) throw new Error('view write did not call localStorage');
 

@@ -53,21 +53,38 @@ export function canonicalBrand(brand: string): string {
 }
 
 const RETIRED_LABELS_BY_LENGTH = Object.keys(RETIRED_BRAND_LABELS).sort((a, b) => b.length - a.length);
+const CANONICAL_BRANDS_BY_LENGTH = [...new Set(Object.values(RETIRED_BRAND_LABELS))].sort((a, b) => b.length - a.length);
+
+function leadsWithBrand(text: string, brand: string): boolean {
+  const value = text.toLowerCase();
+  const name = brand.toLowerCase();
+  return value === name || value.startsWith(`${name} `);
+}
 
 /**
  * A retired label only counts at the start of a title, and only when a space follows it.
  * Longer labels win, so "Sundown Naturals" is not read as a shorter name.
- * "OM" and "Pepto" do not match those words later in a catalog name.
+ * A title that already starts with the longer canonical brand, such as "OM Mushrooms",
+ * stays as it is. "OM" and "Pepto" do not match those words later in a catalog name.
  */
 export function splitLeadingRetiredBrand(title: string): { brand: string; rest: string } | null {
   const cleaned = title.replace(/\s+/g, ' ').trim();
   for (const label of RETIRED_LABELS_BY_LENGTH) {
+    const canonical = RETIRED_BRAND_LABELS[label];
     const prefix = `${label} `;
-    if (!cleaned.startsWith(prefix)) continue;
-    return {
-      brand: RETIRED_BRAND_LABELS[label],
-      rest: cleaned.slice(prefix.length).trim(),
-    };
+    if (cleaned !== label && !cleaned.startsWith(prefix)) continue;
+    if (canonical.length > label.length && leadsWithBrand(cleaned, canonical)) return null;
+    if (cleaned === label) return { brand: canonical, rest: '' };
+    return { brand: canonical, rest: cleaned.slice(prefix.length).trim() };
+  }
+  return null;
+}
+
+/** Canonical brand already written at the start of a title, if one is there. */
+export function leadingCanonicalBrand(title: string): string | null {
+  const cleaned = title.replace(/\s+/g, ' ').trim();
+  for (const brand of CANONICAL_BRANDS_BY_LENGTH) {
+    if (leadsWithBrand(cleaned, brand)) return brand;
   }
   return null;
 }
