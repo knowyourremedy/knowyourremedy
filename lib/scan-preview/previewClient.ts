@@ -25742,6 +25742,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-poke-dppoke04': catalogShot('herb-pharm-poke-dppoke04.jpg'),
   'herb-pharm-plantain-dplan01': catalogShot('herb-pharm-plantain-dplan01.jpg'),
   'herb-pharm-pleurisy-root-dpleu01': catalogShot('herb-pharm-pleurisy-root-dpleu01.jpg'),
+  // Herbs daytime session batch 2.
+  // Herb Pharm fronts. Passionflower and milk thistle list 4 oz before 1 oz.
+  // Each size prints its own volume.
+  'herb-pharm-pipsissewa-dpips01': catalogShot('herb-pharm-pipsissewa-dpips01.jpg'),
+  'herb-pharm-peppermint-spirits-dpep01': catalogShot('herb-pharm-peppermint-spirits-dpep01.jpg'),
+  'herb-pharm-peppermint-spirits-dpep04': catalogShot('herb-pharm-peppermint-spirits-dpep04.jpg'),
+  'herb-pharm-periwinkle-dperi01': catalogShot('herb-pharm-periwinkle-dperi01.jpg'),
+  'herb-pharm-passionflower-dpass04': catalogShot('herb-pharm-passionflower-dpass04.jpg'),
+  'herb-pharm-passionflower-dpass01': catalogShot('herb-pharm-passionflower-dpass01.jpg'),
+  'herb-pharm-prickly-ash-dpash01': catalogShot('herb-pharm-prickly-ash-dpash01.jpg'),
+  'herb-pharm-osha-dosha01': catalogShot('herb-pharm-osha-dosha01.jpg'),
+  'herb-pharm-oat-seed-doat01': catalogShot('herb-pharm-oat-seed-doat01.jpg'),
+  'herb-pharm-oat-seed-doat04': catalogShot('herb-pharm-oat-seed-doat04.jpg'),
+  'herb-pharm-oregon-grape-dograp01': catalogShot('herb-pharm-oregon-grape-dograp01.jpg'),
+  'herb-pharm-oregon-grape-dograp04': catalogShot('herb-pharm-oregon-grape-dograp04.jpg'),
+  'herb-pharm-olive-dolive01': catalogShot('herb-pharm-olive-dolive01.jpg'),
+  'herb-pharm-olive-dolive04': catalogShot('herb-pharm-olive-dolive04.jpg'),
+  'herb-pharm-stinging-nettle-blend-dnett01': catalogShot('herb-pharm-stinging-nettle-blend-dnett01.jpg'),
+  'herb-pharm-myrrh-dmyrr01': catalogShot('herb-pharm-myrrh-dmyrr01.jpg'),
+  'herb-pharm-myrrh-dmyrr04': catalogShot('herb-pharm-myrrh-dmyrr04.jpg'),
+  'herb-pharm-milk-thistle-dmilk04': catalogShot('herb-pharm-milk-thistle-dmilk04.jpg'),
+  'herb-pharm-milk-thistle-dmilk01': catalogShot('herb-pharm-milk-thistle-dmilk01.jpg'),
+  'herb-pharm-meadowsweet-dmead01': catalogShot('herb-pharm-meadowsweet-dmead01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
