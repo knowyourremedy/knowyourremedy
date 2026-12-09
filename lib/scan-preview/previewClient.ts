@@ -4374,6 +4374,18 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // The 4 oz rows do not match. Official wordmark. Per-id only.
   'ph-b390-loquat-respiratory-syrup-for-kids-liquid-4': brandMark('planetary-herbals-mark.png'),
   'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-4': brandMark('planetary-herbals-mark.png'),
+  // Herbs daytime session batch 3.
+  // Slippery Elm lozenges print UNFLAVORED and 100 LOZENGES.
+  // Do not glue that face onto 24, 200, strawberry, or tangerine.
+  // Official wordmark. Per-id only.
+  'ph-b390-slippery-elm-lozenges-lozenge-24-pf0648': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-slippery-elm-lozenges-lozenge-200-pf0650': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-slippery-elm-lozenges-lozenge-24-pf0651': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-slippery-elm-lozenges-lozenge-100-pf0652': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-slippery-elm-lozenges-lozenge-200-pf0653': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-slippery-elm-lozenges-lozenge-24-pf0645': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-slippery-elm-lozenges-lozenge-100-pf0646': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-slippery-elm-lozenges-lozenge-200-pf0647': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25316,6 +25328,22 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-triphala-by-planetary-ayurvedics-tablet-60': catalogShot('ph-b390-triphala-ayurvedics-tablet.jpg'),
   'ph-b390-triphala-by-planetary-ayurvedics-tablet-120': catalogShot('ph-b390-triphala-ayurvedics-tablet.jpg'),
   'ph-b390-triphala-gold-by-planetary-ayurvedics-tablet-60': catalogShot('ph-b390-triphala-gold-ayurvedics.jpg'),
+  // Herbs daytime session batch 3.
+  // Cilantro and cinnamon liquids print FL OZ with no number.
+  // Echinacea lozenges print tangerine and no count.
+  // Plain slippery elm prints UNFLAVORED and 100 lozenges.
+  'ph-b390-triphala-gold-by-planetary-ayurvedics-tablet-120': catalogShot('ph-b390-triphala-gold-ayurvedics.jpg'),
+  'ph-b390-slippery-elm-lozenges-with-echinacea-and-vitamin-lozenge-24': catalogShot('ph-b390-slippery-elm-lozenges-echinacea.jpg'),
+  'ph-b390-slippery-elm-lozenges-with-echinacea-and-vitamin-lozenge-100': catalogShot('ph-b390-slippery-elm-lozenges-echinacea.jpg'),
+  'ph-b390-slippery-elm-lozenges-with-echinacea-and-vitamin-lozenge-200': catalogShot('ph-b390-slippery-elm-lozenges-echinacea.jpg'),
+  'ph-b390-cilantro-heavy-metal-detox-liquid-2': catalogShot('ph-b390-cilantro-heavy-metal-detox-liquid.jpg'),
+  'ph-b390-cilantro-heavy-metal-detox-liquid-4': catalogShot('ph-b390-cilantro-heavy-metal-detox-liquid.jpg'),
+  'ph-b390-cinnamon-liquid-2': catalogShot('ph-b390-cinnamon-liquid.jpg'),
+  'ph-b390-cinnamon-liquid-4': catalogShot('ph-b390-cinnamon-liquid.jpg'),
+  'ph-b390-cinnamon-liquid-8': catalogShot('ph-b390-cinnamon-liquid.jpg'),
+  'ph-b390-slippery-elm-lozenges-lozenge-100-pf0649': catalogShot('ph-b390-slippery-elm-lozenges-100.jpg'),
+  'ph-b390-inflama-care-tablet-30': catalogShot('ph-b390-inflama-care-tablet.jpg'),
+  'ph-b390-inflama-care-tablet-60': catalogShot('ph-b390-inflama-care-tablet.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
