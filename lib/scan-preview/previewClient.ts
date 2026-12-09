@@ -4316,6 +4316,15 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1': brandMark('planetary-herbals-mark.png'),
   'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-2': brandMark('planetary-herbals-mark.png'),
   'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-4': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 5:30 AM PT batch 3.
+  // The only brand-site bottle prints milligrams and TABLETS. It does not
+  // print fl oz. Official wordmark. Per-id only. Not the tablet rows.
+  'ph-b390-shiitake-full-spectrum-liquid-2': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-st-john-s-wort-extract-full-spectrum-liquid-1': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-st-john-s-wort-extract-full-spectrum-liquid-2': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-turmeric-extract-full-spectrum-liquid-1': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-turmeric-extract-full-spectrum-liquid-2': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-turmeric-extract-full-spectrum-liquid-4': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25073,6 +25082,24 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-pumpkin-seed-oil-full-spectrum-softgel-180': catalogShot('ph-b390-pumpkin-seed-oil-full-spectrum-softgel.jpg'),
   'ph-b390-reishi-mushroom-full-spectrum-tablet-50': catalogShot('ph-b390-reishi-mushroom-full-spectrum-tablet.jpg'),
   'ph-b390-reishi-mushroom-full-spectrum-tablet-100': catalogShot('ph-b390-reishi-mushroom-full-spectrum-tablet.jpg'),
+  // Herbs night run 2026-12-09 5:30 AM PT batch 3.
+  // Count-blind brand-site fronts. Milligrams and TABLETS, not the count.
+  // One front per tablet formula. Liquids stay on the wordmark because
+  // these bottles print TABLETS, not fl oz. Per-id only.
+  'ph-b390-rhodiola-rosea-extract-full-spectrum-tablet-30': catalogShot('ph-b390-rhodiola-rosea-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-rhodiola-rosea-extract-full-spectrum-tablet-60': catalogShot('ph-b390-rhodiola-rosea-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-rhodiola-rosea-extract-full-spectrum-tablet-120': catalogShot('ph-b390-rhodiola-rosea-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-shiitake-full-spectrum-tablet-30': catalogShot('ph-b390-shiitake-full-spectrum-tablet.jpg'),
+  'ph-b390-shiitake-full-spectrum-tablet-60': catalogShot('ph-b390-shiitake-full-spectrum-tablet.jpg'),
+  'ph-b390-milk-thistle-seed-extract-full-spectrum-tablet-30': catalogShot('ph-b390-milk-thistle-seed-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-milk-thistle-seed-extract-full-spectrum-tablet-60': catalogShot('ph-b390-milk-thistle-seed-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-milk-thistle-seed-extract-full-spectrum-tablet-120': catalogShot('ph-b390-milk-thistle-seed-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-st-john-s-wort-extract-full-spectrum-tablet-60': catalogShot('ph-b390-st-johns-wort-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-st-john-s-wort-extract-full-spectrum-tablet-120': catalogShot('ph-b390-st-johns-wort-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-full-spectrum-stinging-nettle-tablet-60': catalogShot('ph-b390-full-spectrum-stinging-nettle-tablet.jpg'),
+  'ph-b390-full-spectrum-stinging-nettle-tablet-120': catalogShot('ph-b390-full-spectrum-stinging-nettle-tablet.jpg'),
+  'ph-b390-turmeric-extract-full-spectrum-tablet-30': catalogShot('ph-b390-turmeric-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-turmeric-extract-full-spectrum-tablet-60': catalogShot('ph-b390-turmeric-extract-full-spectrum-tablet.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
