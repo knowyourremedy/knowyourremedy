@@ -4342,6 +4342,14 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-flex-ability-liquid-4': brandMark('planetary-herbals-mark.png'),
   'ph-b390-hawthorn-extract-full-spectrum-liquid-2': brandMark('planetary-herbals-mark.png'),
   'ph-b390-hawthorn-extract-full-spectrum-liquid-4': brandMark('planetary-herbals-mark.png'),
+  // Herbs night run 2026-12-09 6:45 AM PT batch 3.
+  // Wild Cherry Bark Syrup prints 8 FL. OZ. Reishi prints 2 FL. OZ.
+  // SinusFree prints 2 FL. OZ. The other sizes do not match.
+  // Official wordmark. Per-id only.
+  'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-16': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-reishi-mushroom-liquid-extract-full-spectrum-liquid-1': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-sinusfree-liquid-4': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25157,6 +25165,27 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-flex-ability-tablet-60': catalogShot('ph-b390-flex-ability-tablet.jpg'),
   'ph-b390-flex-ability-tablet-120': catalogShot('ph-b390-flex-ability-tablet.jpg'),
   'ph-b390-hawthorn-extract-full-spectrum-tablet-30': catalogShot('ph-b390-hawthorn-extract-full-spectrum-tablet.jpg'),
+  // Herbs night run 2026-12-09 6:45 AM PT batch 3.
+  // Count-blind brand-site fronts, plus bottles that print one size.
+  // Wild Cherry Bark Syrup prints 8 fl oz. Reishi and SinusFree print 2 fl oz.
+  // Salvia prints no count. Soy 1000 prints 1000 mg and TABLETS, not the count.
+  // Per-id only. Do not put a sized bottle on a different size.
+  'ph-b390-hawthorn-extract-full-spectrum-tablet-60': catalogShot('ph-b390-hawthorn-extract-full-spectrum-tablet.jpg'),
+  'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-8': catalogShot('ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-8.jpg'),
+  'ph-b390-reishi-mushroom-liquid-extract-full-spectrum-liquid-2': catalogShot('ph-b390-reishi-mushroom-liquid-extract-full-spectrum-liquid-2.jpg'),
+  'ph-b390-shiitake-extract-full-spectrum-liquid-1': catalogShot('ph-b390-shiitake-extract-full-spectrum-liquid.jpg'),
+  'ph-b390-sinusfree-liquid-2': catalogShot('ph-b390-sinusfree-liquid-2.jpg'),
+  'ph-b390-valerian-root-liquid-extract-liquid-1': catalogShot('ph-b390-valerian-root-liquid-extract-liquid.jpg'),
+  'ph-b390-valerian-root-liquid-extract-liquid-2': catalogShot('ph-b390-valerian-root-liquid-extract-liquid.jpg'),
+  'ph-b390-valerian-root-liquid-extract-liquid-4': catalogShot('ph-b390-valerian-root-liquid-extract-liquid.jpg'),
+  'ph-b390-vitex-liquid-1': catalogShot('ph-b390-vitex-liquid.jpg'),
+  'ph-b390-vitex-liquid-2': catalogShot('ph-b390-vitex-liquid.jpg'),
+  'ph-b390-well-child-liquid-2': catalogShot('ph-b390-well-child-liquid.jpg'),
+  'ph-b390-well-child-liquid-4': catalogShot('ph-b390-well-child-liquid.jpg'),
+  'ph-b390-well-child-liquid-8': catalogShot('ph-b390-well-child-liquid.jpg'),
+  'ph-b390-salvia-full-spectrum-tablet-60': catalogShot('ph-b390-salvia-full-spectrum-tablet.jpg'),
+  'ph-b390-salvia-full-spectrum-tablet-120': catalogShot('ph-b390-salvia-full-spectrum-tablet.jpg'),
+  'ph-b390-soy-1000-full-spectrum-tablet-60': catalogShot('ph-b390-soy-1000-full-spectrum-tablet.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →

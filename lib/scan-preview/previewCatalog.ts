@@ -25716,11 +25716,114 @@ function previewCatalogHerbsNight645Batch2() {
   if (!fluid?.verifiedSku || fluid.url === syrup?.url) {
     throw new Error('Elderberry fluid extract must not share the syrup bottle');
   }
-  const next = previewOverlayImage({
+  const hawthorn60 = previewOverlayImage({
     id: 'ph-b390-hawthorn-extract-full-spectrum-tablet-60',
     formulaId: 'ph-gp1620-tablet',
     brand: 'Planetary Herbals',
   });
-  if (next?.verifiedSku) throw new Error('hawthorn 60 stays a letter after this batch');
+  const hawthorn30 = previewOverlayImage({
+    id: 'ph-b390-hawthorn-extract-full-spectrum-tablet-30',
+    formulaId: 'ph-b390-hawthorn-extract-full-spectrum-tablet-30',
+    brand: 'Planetary Herbals',
+  });
+  if (!hawthorn60?.verifiedSku || hawthorn60.url !== hawthorn30?.url) {
+    throw new Error('hawthorn 60 must share the count-blind tablet front');
+  }
 }
 previewCatalogHerbsNight645Batch2();
+
+function previewCatalogHerbsNight645Batch3() {
+  const shared: [string, string[]][] = [
+    ['ph-b390-hawthorn-extract-full-spectrum-tablet.jpg', [
+      'ph-b390-hawthorn-extract-full-spectrum-tablet-60',
+    ]],
+    ['ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-8.jpg', [
+      'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-8',
+    ]],
+    ['ph-b390-reishi-mushroom-liquid-extract-full-spectrum-liquid-2.jpg', [
+      'ph-b390-reishi-mushroom-liquid-extract-full-spectrum-liquid-2',
+    ]],
+    ['ph-b390-shiitake-extract-full-spectrum-liquid.jpg', [
+      'ph-b390-shiitake-extract-full-spectrum-liquid-1',
+    ]],
+    ['ph-b390-sinusfree-liquid-2.jpg', [
+      'ph-b390-sinusfree-liquid-2',
+    ]],
+    ['ph-b390-valerian-root-liquid-extract-liquid.jpg', [
+      'ph-b390-valerian-root-liquid-extract-liquid-1',
+      'ph-b390-valerian-root-liquid-extract-liquid-2',
+      'ph-b390-valerian-root-liquid-extract-liquid-4',
+    ]],
+    ['ph-b390-vitex-liquid.jpg', [
+      'ph-b390-vitex-liquid-1',
+      'ph-b390-vitex-liquid-2',
+    ]],
+    ['ph-b390-well-child-liquid.jpg', [
+      'ph-b390-well-child-liquid-2',
+      'ph-b390-well-child-liquid-4',
+      'ph-b390-well-child-liquid-8',
+    ]],
+    ['ph-b390-salvia-full-spectrum-tablet.jpg', [
+      'ph-b390-salvia-full-spectrum-tablet-60',
+      'ph-b390-salvia-full-spectrum-tablet-120',
+    ]],
+    ['ph-b390-soy-1000-full-spectrum-tablet.jpg', [
+      'ph-b390-soy-1000-full-spectrum-tablet-60',
+    ]],
+  ];
+  const urls = new Set<string>();
+  for (const [file, ids] of shared) {
+    for (const id of ids) assertExactCarton(id, 'Planetary Herbals', file);
+    const image = previewOverlayImage({ id: ids[0], formulaId: ids[0], brand: 'Planetary Herbals' });
+    if (!image || urls.has(image.url)) throw new Error(`Herbs 6:45 batch 3 reused ${file}`);
+    urls.add(image.url);
+  }
+  for (const id of [
+    'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-4',
+    'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-16',
+    'ph-b390-reishi-mushroom-liquid-extract-full-spectrum-liquid-1',
+    'ph-b390-sinusfree-liquid-4',
+  ]) {
+    assertBrandMark(id, 'Planetary Herbals', 'planetary-herbals-mark.png');
+  }
+  const vitexLiquid = previewOverlayImage({
+    id: 'ph-b390-vitex-liquid-1',
+    formulaId: 'ph-b390-vitex-liquid-1',
+    brand: 'Planetary Herbals',
+  });
+  const vitexTablet = previewOverlayImage({
+    id: 'ph-b390-vitex-extract-full-spectrum-tablet-60',
+    formulaId: 'ph-b390-vitex-extract-full-spectrum-tablet-60',
+    brand: 'Planetary Herbals',
+  });
+  if (!vitexLiquid?.verifiedSku || vitexLiquid.url === vitexTablet?.url) {
+    throw new Error('Vitex liquid must not share the tablet bottle');
+  }
+  const shiitakeLiquid = previewOverlayImage({
+    id: 'ph-b390-shiitake-extract-full-spectrum-liquid-1',
+    formulaId: 'ph-b390-shiitake-extract-full-spectrum-liquid-1',
+    brand: 'Planetary Herbals',
+  });
+  const shiitakeTablet = previewOverlayImage({
+    id: 'ph-b390-shiitake-full-spectrum-tablet-30',
+    formulaId: 'ph-b390-shiitake-full-spectrum-tablet-30',
+    brand: 'Planetary Herbals',
+  });
+  if (!shiitakeLiquid?.verifiedSku || shiitakeLiquid.url === shiitakeTablet?.url) {
+    throw new Error('Shiitake liquid must not share the tablet bottle');
+  }
+  const soy60 = previewOverlayImage({
+    id: 'ph-b390-soy-1000-full-spectrum-tablet-60',
+    formulaId: 'ph-b390-soy-1000-full-spectrum-tablet-60',
+    brand: 'Planetary Herbals',
+  });
+  const soy120 = previewOverlayImage({
+    id: 'ph-b390-soy-1000-full-spectrum-tablet-120',
+    formulaId: 'ph-gp1705-tablet',
+    brand: 'Planetary Herbals',
+  });
+  if (!soy60?.verifiedSku || soy120?.verifiedSku) {
+    throw new Error('soy 120 stays a letter after this batch');
+  }
+}
+previewCatalogHerbsNight645Batch3();
