@@ -178,16 +178,22 @@ export function chainCount(brand: string): number {
 }
 
 /**
- * Clean rows first, then wider chain coverage, then the previous order.
+ * Clean rows first, then a same-brand pin, then wider chain coverage, then the previous order.
  * Usable fillers stay after every Clean row. Nothing is dropped for a low count.
  */
-export function orderShownAlternatives<T extends { record: { brand: string; verdict: string } }>(items: T[]): T[] {
+export function orderShownAlternatives<T extends {
+  record: { brand: string; verdict: string };
+  pinFirst?: boolean;
+}>(items: T[]): T[] {
   return items
     .map((item, index) => ({ item, index }))
     .sort((a, b) => {
       const cleanA = a.item.record.verdict === 'clean' ? 0 : 1;
       const cleanB = b.item.record.verdict === 'clean' ? 0 : 1;
       if (cleanA !== cleanB) return cleanA - cleanB;
+      const pinA = a.item.pinFirst ? 0 : 1;
+      const pinB = b.item.pinFirst ? 0 : 1;
+      if (pinA !== pinB) return pinA - pinB;
       const coverage = chainCount(b.item.record.brand) - chainCount(a.item.record.brand);
       if (coverage !== 0) return coverage;
       return a.index - b.index;
