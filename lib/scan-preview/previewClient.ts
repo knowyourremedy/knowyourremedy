@@ -4152,6 +4152,15 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // The 120 g powder front file does not load. The live front is 90 capsules.
   // Do not glue it. Official wordmark. Per-id only.
   'nahs-b384-purely-c-120': brandMark('nahs-mark.png'),
+  // Herbs night run 2026-12-09 1:45 AM PT batch 3.
+  // The brand bottle does not print a tablet count. 30, 60, and 120
+  // are different rows. Do not glue one face to all three.
+  // Official wordmark from the brand header. Per-id only.
+  'ph-b390-bilberry-eye-complex-tablet-30': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bilberry-eye-complex-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bilberry-eye-complex-tablet-120': brandMark('planetary-herbals-mark.png'),
+  // Same count problem. The live bottle does not print 60 versus 120 or 240.
+  'ph-b390-bupleurum-calmative-compound-tablet-60': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -24826,6 +24835,39 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'nahs-b385-royal-power-120': catalogShot('nahs-b385-royal-power-120.jpg'),
   // Total Body Purge liquid. The bottle prints 12 fl oz. Not Purge+ capsules.
   'nahs-b385-total-body-purge-12': catalogShot('nahs-b385-total-body-purge-12.jpg'),
+  // Herbs night run 2026-12-09 1:45 AM PT batch 3.
+  // Resvital capsules. The bottle prints 90 vegi caps. Not the powder.
+  'nahs-b386-resvital-90': catalogShot('nahs-b386-resvital-90.jpg'),
+  // Purely-E gelcaps. The bottle prints 60 caps. Not the 1 fl oz drops.
+  'nahs-b387-purely-e-60': catalogShot('nahs-b387-purely-e-60.jpg'),
+  // Yummy Gummy Cherry Bears. The bottle prints 60 gummies. Not the sample.
+  'nahs-b387-cherry-bears-60': catalogShot('nahs-b387-cherry-bears-60.jpg'),
+  // OregaRESP capsules. The bottle prints 90 capsules. Not the 1 oz or the 60 softgels.
+  'nahs-b387-oregaresp-90': catalogShot('nahs-b387-oregaresp-90.jpg'),
+  // PurelyLIVER. The bottle prints 150 capsules.
+  'nahs-b387-purelyliver-150': catalogShot('nahs-b387-purelyliver-150.jpg'),
+  // Turmeric Power Plus. The bottle prints 60 gelcaps. Not the 120 or the 2 oz oil.
+  'nahs-b387-turmeric-60': catalogShot('nahs-b387-turmeric-60.jpg'),
+  // P73 oregano plus d-Lenolate. The bottle prints 30 capsules. Not the 90.
+  'nahs-b387-dlenolate-30': catalogShot('nahs-b387-dlenolate-30.jpg'),
+  // PolarPower softgels. The bottle prints 60 fish oil caps. Not the 8 oz oil.
+  'nahs-b387-polarpower-60': catalogShot('nahs-b387-polarpower-60.jpg'),
+  // Purely-Zinc Plus pouch. The pouch prints 17.63 oz. Not the 5.29 oz.
+  'nahs-b387-purely-zinc-17': catalogShot('nahs-b387-purely-zinc-17.jpg'),
+  // OregaBiotic. The bottle prints 60 gradual-release caps.
+  'nahs-b387-oregabiotic-60': catalogShot('nahs-b387-oregabiotic-60.jpg'),
+  // ProstaClenz. The bottle prints 60 capsules.
+  'nahs-b387-prostaclenz-60': catalogShot('nahs-b387-prostaclenz-60.jpg'),
+  // Cilantrol. The bottle prints 1 fl oz.
+  'nahs-b387-cilantrol-1': catalogShot('nahs-b387-cilantrol-1.jpg'),
+  // Clovanol. The bottle prints 1 fl oz.
+  'nahs-b387-clovanol-1': catalogShot('nahs-b387-clovanol-1.jpg'),
+  // Cuminol. The bottle prints 1 fl oz.
+  'nahs-b387-cuminol-1': catalogShot('nahs-b387-cuminol-1.jpg'),
+  // Turmeric Power Plus. The bottle prints 120 gelcaps. Not the 60.
+  'nahs-b388-turmeric-120': catalogShot('nahs-b388-turmeric-120.jpg'),
+  // Smooth Move capsules. The carton and bottle both print 50 capsules. Not the 6-pack.
+  'tm-b389-smooth-move-50': catalogShot('tm-b389-smooth-move-50.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
