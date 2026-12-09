@@ -4386,6 +4386,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-slippery-elm-lozenges-lozenge-24-pf0645': brandMark('planetary-herbals-mark.png'),
   'ph-b390-slippery-elm-lozenges-lozenge-100-pf0646': brandMark('planetary-herbals-mark.png'),
   'ph-b390-slippery-elm-lozenges-lozenge-200-pf0647': brandMark('planetary-herbals-mark.png'),
+  // Herbs daytime session batch 1.
+  // Chaga's only brand-site bottle is the liquid. It prints FL. OZ. with no number.
+  // Do not glue it onto the tablet rows. Official wordmark. Per-id only.
+  'ph-b390-chaga-full-spectrum-tablet-30': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-chaga-full-spectrum-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-chaga-full-spectrum-tablet-120': brandMark('planetary-herbals-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25344,6 +25350,27 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'ph-b390-slippery-elm-lozenges-lozenge-100-pf0649': catalogShot('ph-b390-slippery-elm-lozenges-100.jpg'),
   'ph-b390-inflama-care-tablet-30': catalogShot('ph-b390-inflama-care-tablet.jpg'),
   'ph-b390-inflama-care-tablet-60': catalogShot('ph-b390-inflama-care-tablet.jpg'),
+  // Herbs daytime session batch 1.
+  // Inflama-Care prints 1,165 mg and TABLETS, not the count.
+  // Chaga, lomatium, and lomatium glycerite print FL. OZ. with no number.
+  // Chaga tablets stay on the wordmark.
+  'ph-b390-inflama-care-tablet-120': catalogShot('ph-b390-inflama-care-tablet.jpg'),
+  'ph-b390-chaga-full-spectrum-liquid-1': catalogShot('ph-b390-chaga-full-spectrum-liquid.jpg'),
+  'ph-b390-chaga-full-spectrum-liquid-2': catalogShot('ph-b390-chaga-full-spectrum-liquid.jpg'),
+  'ph-b390-chaga-full-spectrum-liquid-4': catalogShot('ph-b390-chaga-full-spectrum-liquid.jpg'),
+  'ph-b390-lomatium-full-spectrum-liquid-2': catalogShot('ph-b390-lomatium-full-spectrum-liquid.jpg'),
+  'ph-b390-lomatium-full-spectrum-liquid-4': catalogShot('ph-b390-lomatium-full-spectrum-liquid.jpg'),
+  'ph-b390-lomatium-full-spectrum-liquid-8': catalogShot('ph-b390-lomatium-full-spectrum-liquid.jpg'),
+  'ph-b390-turmeric-full-spectrum-by-planetary-ayurvedics-liquid-1': catalogShot('ph-b390-turmeric-full-spectrum-ayurvedics-liquid.jpg'),
+  'ph-b390-lomatium-glycerite-full-spectrum-liquid-2': catalogShot('ph-b390-lomatium-glycerite-full-spectrum-liquid.jpg'),
+  'ph-b390-lomatium-glycerite-full-spectrum-liquid-4': catalogShot('ph-b390-lomatium-glycerite-full-spectrum-liquid.jpg'),
+  'ph-b390-lomatium-glycerite-full-spectrum-liquid-8': catalogShot('ph-b390-lomatium-glycerite-full-spectrum-liquid.jpg'),
+  'ph-b390-goji-berry-full-spectrum-capsule-90': catalogShot('ph-b390-goji-berry-full-spectrum-capsule.jpg'),
+  'ph-b390-goji-berry-full-spectrum-capsule-180': catalogShot('ph-b390-goji-berry-full-spectrum-capsule.jpg'),
+  'ph-b390-ashwagandha-full-spectrum-by-planetary-ayurvedic-tablet-60': catalogShot('ph-b390-ashwagandha-ayurvedics-tablet.jpg'),
+  'ph-b390-ashwagandha-full-spectrum-by-planetary-ayurvedic-tablet-120': catalogShot('ph-b390-ashwagandha-ayurvedics-tablet.jpg'),
+  'ph-b390-bacopa-extract-by-planetary-ayurvedics-tablet-60': catalogShot('ph-b390-bacopa-extract-ayurvedics-tablet.jpg'),
+  'ph-b390-bacopa-extract-by-planetary-ayurvedics-tablet-120': catalogShot('ph-b390-bacopa-extract-ayurvedics-tablet.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
