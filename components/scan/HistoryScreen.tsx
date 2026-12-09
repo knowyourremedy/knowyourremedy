@@ -25,6 +25,7 @@ import {
   type ViewedEntry,
 } from '@/lib/scan-preview/previewClient';
 import { searchRowLines } from '@/lib/scan-preview/searchDisplay';
+import { canonicalGradeTitle } from '@/lib/scan/brandNames';
 import { instantGradePhotoNote, instantGradeRecord } from '@/lib/scan/instantGradeRecord';
 import { InstantGradeResult, ungradedCardText } from './InstantGradeFlow';
 import HistoryCheckbox from './HistoryCheckbox';
@@ -198,7 +199,12 @@ export default function HistoryScreen({
     exitSelect();
   }
 
-  const gradedRecord = openScan?.verdict ? instantGradeRecord(openScan) : null;
+  const gradedRecord = useMemo(
+    () => (openScan?.verdict ? instantGradeRecord(openScan) : null),
+    // The opened scan object stays put. Rebuild only when the scan id or verdict changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [openScan?.id, openScan?.verdict],
+  );
   if (openScan && gradedRecord) {
     return (
       <PostScanProductScreen
@@ -520,7 +526,7 @@ export function ScannedCard({
       ) : null}
       <div style={{ minWidth: 0, flex: 1 }}>
         {item.title ? (
-          <div style={{ fontWeight: 700, color: '#1a2e27', lineHeight: 1.3 }}>{item.title}</div>
+          <div style={{ fontWeight: 700, color: '#1a2e27', lineHeight: 1.3 }}>{canonicalGradeTitle(item.title)}</div>
         ) : null}
         {item.upc.trim() ? (
           <div style={{ fontSize: '0.82rem', color: '#5a635e' }}>{item.upc}</div>

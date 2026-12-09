@@ -26479,7 +26479,7 @@ const memoryStore = new Map<string, string>();
 function readLocal(key: string): string | null {
   if (typeof window === 'undefined') return memoryStore.get(key) ?? null;
   try {
-    const value = readLocal(key);
+    const value = window.localStorage.getItem(key);
     if (value != null) {
       memoryStore.set(key, value);
       return value;
@@ -26494,7 +26494,7 @@ function writeLocal(key: string, value: string): boolean {
   memoryStore.set(key, value);
   if (typeof window === 'undefined') return true;
   try {
-    writeLocal(key, value);
+    window.localStorage.setItem(key, value);
     return true;
   } catch {
     return false;
@@ -26505,7 +26505,7 @@ function removeLocal(key: string): void {
   memoryStore.delete(key);
   if (typeof window === 'undefined') return;
   try {
-    removeLocal(key);
+    window.localStorage.removeItem(key);
   } catch {
     // Restricted storage. The in-memory copy is already gone.
   }
@@ -26646,11 +26646,14 @@ export function subscribePreviewViewed(listener: ViewedListener): () => void {
 }
 
 export function rememberPreviewViewedId(id: string, front?: string): ViewedEntry[] {
-  const previous = loadPreviewViewed().find((entry) => entry.id === id);
+  const current = loadPreviewViewed();
+  const previous = current.find((entry) => entry.id === id);
   const kept = isCatalogFrontUrl(front) ? front : previous?.front;
+  const first = current[0];
+  if (first?.id === id && (first.front ?? '') === (kept ?? '')) return current;
   const next = [
     { id, at: new Date().toISOString(), ...(kept ? { front: kept } : {}) },
-    ...loadPreviewViewed().filter((entry) => entry.id !== id),
+    ...current.filter((entry) => entry.id !== id),
   ].slice(0, PREVIEW_VIEWED_CAP);
   writePreviewViewed(next);
   return next;
