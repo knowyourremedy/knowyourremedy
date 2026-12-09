@@ -4016,6 +4016,13 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'bach-b296-rescue-spray-7': brandMark('bach-mark.png'),
   // Blueberry gummies photo is a bottle lying on its side.
   'bach-b297-rescue-plus-sleep-gummies-blueberry-60': brandMark('bach-mark.png'),
+  // Cranberry and lemon pastilles are not on the brand shop.
+  'bach-b297-pastilles-cranberry-50': brandMark('bach-mark.png'),
+  'bach-b297-pastilles-lemon-50': brandMark('bach-mark.png'),
+  // The cream page is a 50 g tube, not 30 g.
+  'bach-b297-rescue-cream-30': brandMark('bach-mark.png'),
+  // The 60-count orange bottle is RESCUE Gummies, not RESCUE Plus Mood.
+  'bach-b297-rescue-plus-mood-gummies-orange-60': brandMark('bach-mark.png'),
   // Adult calm 50 had no jar that prints 50 pieces.
   'goodday-b299-calm-50': brandMark('goodday-mark.png'),
   // Rest-ZZZ pages had no upright bottle.
@@ -24221,6 +24228,32 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'bach-b297-centaury-20': catalogShot('bach-b297-centaury-20.jpg'),
   'bach-b297-beech-20': catalogShot('bach-b297-beech-20.jpg'),
   'bach-b297-aspen-20': catalogShot('bach-b297-aspen-20.jpg'),
+  // Daytime run 2026-12-09. Herbs batch 6.
+  // Rock Rose. Not Rock Water.
+  'bach-b297-rock-rose-20': catalogShot('bach-b297-rock-rose-20.jpg'),
+  // Watermelon tin. The lid prints watermelon and 50 g.
+  'bach-b297-pastilles-watermelon-50': catalogShot('bach-b297-pastilles-watermelon-50.jpg'),
+  // Blackcurrant tin. The lid prints blackcurrant and 50 g.
+  'bach-b297-pastilles-black-currant-50': catalogShot('bach-b297-pastilles-black-currant-50.jpg'),
+  // Orange and elderflower tin. The lid prints the flavor and 50 g.
+  'bach-b297-pastilles-orange-elderflower-50': catalogShot('bach-b297-pastilles-orange-elderflower-50.jpg'),
+  // Mixed berry tin. The lid prints Berry Blend and 50 g.
+  'bach-b298-pastilles-mixed-berry-50': catalogShot('bach-b298-pastilles-mixed-berry-50.jpg'),
+  // Mustard. The bottle prints the remedy name. 20 ml.
+  'bach-b299-mustard-20': catalogShot('bach-b299-mustard-20.jpg'),
+  // LifeSeasons 1-month bottles. Each label prints the ingredient.
+  'lifeseasons-b301-applephenon-apple-polyphenols-extract': catalogShot('lifeseasons-b301-applephenon-apple-polyphenols-extract.jpg'),
+  'lifeseasons-b301-ashwagandha-root-extract': catalogShot('lifeseasons-b301-ashwagandha-root-extract.jpg'),
+  'lifeseasons-b301-bacopa-extract': catalogShot('lifeseasons-b301-bacopa-extract.jpg'),
+  // Berberine 1-month bottle prints 90 veg capsules.
+  'lifeseasons-b301-berberine-hcl': catalogShot('lifeseasons-b301-berberine-hcl.jpg'),
+  'lifeseasons-b301-black-walnut-clove': catalogShot('lifeseasons-b301-black-walnut-clove.jpg'),
+  'lifeseasons-b301-celery-seed-extract': catalogShot('lifeseasons-b301-celery-seed-extract.jpg'),
+  'lifeseasons-b301-lions-mane-mushroom': catalogShot('lifeseasons-b301-lions-mane-mushroom.jpg'),
+  'lifeseasons-b301-quercetin-flavonoid': catalogShot('lifeseasons-b301-quercetin-flavonoid.jpg'),
+  'lifeseasons-b301-soursop': catalogShot('lifeseasons-b301-soursop.jpg'),
+  // Zand Bee Complete. The bottle prints 90 veg capsules.
+  'zand-b302-bee-complete-90': catalogShot('zand-b302-bee-complete-90.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
