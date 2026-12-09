@@ -27130,6 +27130,50 @@ export function storedProductAlternatives(
   return { shown, pendingIds };
 }
 
+function rankByStoreCoverage(rows: RatingRecord[]): RatingRecord[] {
+  return rows
+    .map((row, index) => ({ row, index }))
+    .sort((a, b) => {
+      const coverage = chainCount(b.row.brand) - chainCount(a.row.brand);
+      return coverage !== 0 ? coverage : a.index - b.index;
+    })
+    .map(({ row }) => row);
+}
+
+/** One product per brand first. Repeat a brand only to fill slots still open. */
+function diverseByBrand(rows: RatingRecord[], limit: number): RatingRecord[] {
+  if (limit <= 0) return [];
+  const buckets = new Map<string, RatingRecord[]>();
+  const order: string[] = [];
+  for (const row of rankByStoreCoverage(rows)) {
+    const brand = row.brand.trim().toLowerCase();
+    const list = buckets.get(brand);
+    if (list) list.push(row);
+    else {
+      buckets.set(brand, [row]);
+      order.push(brand);
+    }
+  }
+  const out: RatingRecord[] = [];
+  for (const brand of order) {
+    if (out.length >= limit) break;
+    const next = buckets.get(brand)?.shift();
+    if (next) out.push(next);
+  }
+  while (out.length < limit) {
+    let added = false;
+    for (const brand of order) {
+      if (out.length >= limit) break;
+      const next = buckets.get(brand)?.shift();
+      if (!next) continue;
+      out.push(next);
+      added = true;
+    }
+    if (!added) break;
+  }
+  return out;
+}
+
 /** Same-category Clean, then Usable, in catalog order. Fallback only. */
 export function fallbackProductAlternatives(
   scanned: RatingRecord,
@@ -27152,19 +27196,11 @@ export function fallbackProductAlternatives(
     if (row.verdict === 'clean') clean.push(row);
     else if (!cleanOnly && row.verdict === 'caution') usable.push(row);
   }
-  const widerFirst = (rows: RatingRecord[]) => rows
-    .map((row, index) => ({ row, index }))
-    .sort((a, b) => {
-      const coverage = chainCount(b.row.brand) - chainCount(a.row.brand);
-      return coverage !== 0 ? coverage : a.index - b.index;
-    })
-    .map(({ row }) => row);
-  const out: MatchedCleanAlternative[] = [];
-  for (const row of [...widerFirst(clean), ...widerFirst(usable)]) {
-    if (out.length >= needed) break;
-    out.push({ record: row, rankReason: '' });
-  }
-  return out;
+  const cleanPicks = diverseByBrand(clean, needed);
+  const usablePicks = cleanOnly || cleanPicks.length >= needed
+    ? []
+    : diverseByBrand(usable, needed - cleanPicks.length);
+  return [...cleanPicks, ...usablePicks].map((row) => ({ record: row, rankReason: '' }));
 }
 
 export function matchCleanAlternativesFrom(
