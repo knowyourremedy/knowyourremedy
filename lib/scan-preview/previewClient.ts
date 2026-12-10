@@ -4178,7 +4178,7 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-cholestgar-garlic-guggul-compound-tablet-120': catalogShot('ph-b390-cholestgar-garlic-guggul-compound-tablet-120.jpg'),
   'ph-b390-complete-cat-s-claw-complex-tablet-42': catalogShot('ph-b390-complete-cat-s-claw-complex-tablet-42.jpg'),
   'ph-b390-complete-cat-s-claw-complex-tablet-90': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-cordyceps-power-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cordyceps-power-tablet-60': catalogShot('ph-b390-cordyceps-power-tablet-60.jpg'),
   'ph-b390-cordyceps-power-tablet-120': catalogShot('ph-b390-cordyceps-power-tablet-120.jpg'),
   'ph-b390-damiana-male-potential-tablet-90': brandMark('planetary-herbals-mark.png'),
   'ph-b390-damiana-male-potential-tablet-180': brandMark('planetary-herbals-mark.png'),
@@ -4186,14 +4186,14 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-digestive-comfort-tablet-120': brandMark('planetary-herbals-mark.png'),
   'ph-b390-digestive-comfort-tablet-16': brandMark('planetary-herbals-mark.png'),
   'ph-b390-echinacea-defense-force-tablet-42': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-echinacea-defense-force-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-echinacea-defense-force-tablet-90': catalogShot('ph-b390-echinacea-defense-force-tablet-90.jpg'),
   // Herbs night run 2026-12-09 3:00 AM PT batch 2.
   // Same brand-site bottle: one upright front per formula, shared by every
   // count, milligrams plus "TABLETS" or no count at all. Do not glue it.
   // Official wordmark. Per-id only.
   'ph-b390-echinacea-goldenseal-with-olive-leaf-tablet-30': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-echinacea-goldenseal-with-olive-leaf-tablet-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-feverfew-head-aid-tablet-50': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-echinacea-goldenseal-with-olive-leaf-tablet-60': catalogShot('ph-b390-echinacea-goldenseal-with-olive-leaf-tablet-60.jpg'),
+  'ph-b390-feverfew-head-aid-tablet-50': catalogShot('ph-b390-feverfew-head-aid-tablet-50.jpg'),
   'ph-b390-feverfew-head-aid-tablet-100': brandMark('planetary-herbals-mark.png'),
   'ph-b390-feverfew-head-aid-tablet-16': brandMark('planetary-herbals-mark.png'),
   'ph-b390-ginger-warming-compound-tablet-90': brandMark('planetary-herbals-mark.png'),
@@ -4338,8 +4338,8 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // The only brand-site bottle for Flex-Ability prints 850 mg and TABLETS.
   // The only brand-site bottle for Hawthorn prints 550 mg and TABLETS.
   // Neither prints fl oz. Official wordmark. Per-id only. Not the tablet rows.
-  'ph-b390-flex-ability-liquid-2': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-flex-ability-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-flex-ability-liquid-2': catalogShot('ph-b390-flex-ability-liquid-2.jpg'),
+  'ph-b390-flex-ability-liquid-4': catalogShot('ph-b390-flex-ability-liquid-4.jpg'),
   'ph-b390-hawthorn-extract-full-spectrum-liquid-2': brandMark('planetary-herbals-mark.png'),
   'ph-b390-hawthorn-extract-full-spectrum-liquid-4': brandMark('planetary-herbals-mark.png'),
   // Herbs night run 2026-12-09 6:45 AM PT batch 3.
@@ -4373,7 +4373,7 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // The kids wild-cherry bottle prints Old Indian Syrup for Kids, 8 fl oz.
   // The 4 oz rows do not match. Official wordmark. Per-id only.
   'ph-b390-loquat-respiratory-syrup-for-kids-liquid-4': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-4': catalogShot('ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-4.jpg'),
   // Herbs daytime session batch 3.
   // Slippery Elm lozenges print UNFLAVORED and 100 LOZENGES.
   // Do not glue that face onto 24, 200, strawberry, or tangerine.
@@ -4396,7 +4396,7 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Coriolus prints 90 tablets. Schisandra prints 240 tablets.
   // The other counts stay on the wordmark. Per-id only.
   'ph-b390-coriolus-full-spectrum-tablet-30': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-coriolus-full-spectrum-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-coriolus-full-spectrum-tablet-60': catalogShot('ph-b390-coriolus-full-spectrum-tablet-60.jpg'),
   'ph-b390-schisandra-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-schisandra-tablet-120': brandMark('planetary-herbals-mark.png'),
   // Herbs daytime session batch 3.
