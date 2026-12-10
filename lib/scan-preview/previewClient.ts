@@ -4417,6 +4417,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Khella 4 oz has no SKU on herb-pharm.com (only DKHELL01).
   // The 1 oz front prints 1 fluid ounce, so it does not cover this row.
   'herb-pharm-khella-dkhell04': brandMark('herb-pharm-mark.png'),
+  // Herbs daytime session batch 1.
+  // GCO fronts on cellcore.com print 120 capsules. This row is 90
+  // (SKU CC-GLUCO-090, servings per container 90). Do not use the 120 bottle.
+  'cellcore-b397-gco': brandMark('cellcore-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -25932,6 +25936,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'cellcore-b397-core-nutrients-60': catalogShot('cellcore-b397-core-nutrients-60.jpg'),
   'cellcore-b397-coremend-gi': catalogShot('cellcore-b397-coremend-gi.jpg'),
   'cellcore-b397-ct-minerals': catalogShot('cellcore-b397-ct-minerals.jpg'),
+  // Herbs daytime session batch 1.
+  // CellCore upright fronts. Each bottle prints its own count or size.
+  // GCO is a mark: the live front prints 120 capsules and this row is 90.
+  'cellcore-b397-ct-zyme': catalogShot('cellcore-b397-ct-zyme.jpg'),
+  'cellcore-b397-cytoimmune': catalogShot('cellcore-b397-cytoimmune.jpg'),
+  'cellcore-b397-d3-k2-pro': catalogShot('cellcore-b397-d3-k2-pro.jpg'),
+  'cellcore-b397-drainage-activator': catalogShot('cellcore-b397-drainage-activator.jpg'),
+  'cellcore-b397-glynactive': catalogShot('cellcore-b397-glynactive.jpg'),
+  'cellcore-b397-hm-et-binder': catalogShot('cellcore-b397-hm-et-binder.jpg'),
+  'cellcore-b397-hydroxygen': catalogShot('cellcore-b397-hydroxygen.jpg'),
+  'cellcore-b397-ifc': catalogShot('cellcore-b397-ifc.jpg'),
+  'cellcore-b397-kl-support': catalogShot('cellcore-b397-kl-support.jpg'),
+  'cellcore-b397-lymphactiv': catalogShot('cellcore-b397-lymphactiv.jpg'),
+  'cellcore-b397-methyl-b-complex': catalogShot('cellcore-b397-methyl-b-complex.jpg'),
+  'cellcore-b397-para-1': catalogShot('cellcore-b397-para-1.jpg'),
+  'cellcore-b397-para-2': catalogShot('cellcore-b397-para-2.jpg'),
+  'cellcore-b397-sleep-restore': catalogShot('cellcore-b397-sleep-restore.jpg'),
+  'cellcore-b397-stress-regulation': catalogShot('cellcore-b397-stress-regulation.jpg'),
+  'cellcore-b397-trimag-complex': catalogShot('cellcore-b397-trimag-complex.jpg'),
+  'cellcore-b397-viradchem-binder': catalogShot('cellcore-b397-viradchem-binder.jpg'),
+  'cellcore-b398-ct-biotic': catalogShot('cellcore-b398-ct-biotic.jpg'),
+  'cellcore-b398-is-borr-4': catalogShot('cellcore-b398-is-borr-4.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
