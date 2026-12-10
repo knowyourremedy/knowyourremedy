@@ -25380,7 +25380,7 @@ function previewCatalogHerbsNight530Batch1() {
     urls.add(image.url);
   }
   assertBrandMark('ph-b390-cat-s-claw-liquid-2', 'Planetary Herbals', 'planetary-herbals-mark.png');
-  assertBrandMark('ph-b390-cat-s-claw-liquid-4', 'Planetary Herbals', 'planetary-herbals-mark.png');
+  assertExactCarton('ph-b390-cat-s-claw-liquid-4', 'Planetary Herbals', 'ph-b390-cat-s-claw-liquid-4.jpg');
   const ginkgo120 = previewOverlayImage({
     id: 'ph-b390-ginkgo-optimem-120-tablet-60',
     formulaId: 'ph-b390-ginkgo-optimem-120-tablet-60',
