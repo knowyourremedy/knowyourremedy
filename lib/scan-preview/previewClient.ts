@@ -26117,6 +26117,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-pancreatin-10x-ultra': catalogShot('pf-b400-pancreatin-10x-ultra.jpg'),
   'pf-b400-bromelain-papain-60-capsules': catalogShot('pf-b400-bromelain-papain-60-capsules.jpg'),
   'pf-b400-bromelain-papain-180-capsules': catalogShot('pf-b400-bromelain-papain-180-capsules.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas upright fronts. Silver 3 PPM and Silver 25 PPM
+  // each print their own strength. Trace Mineral Complex prints 4 fl oz.
+  // 8X Pancreatin is a different bottle from Pancreatin 8X Plus.
+  'pf-b400-8x-pancreatin': catalogShot('pf-b400-8x-pancreatin.jpg'),
+  'pf-b400-potassium-iodide': catalogShot('pf-b400-potassium-iodide.jpg'),
+  'pf-b400-organic-iodine': catalogShot('pf-b400-organic-iodine.jpg'),
+  'pf-b400-manganese': catalogShot('pf-b400-manganese.jpg'),
+  'pf-b400-99k-potassium': catalogShot('pf-b400-99k-potassium.jpg'),
+  'pf-b400-zinc-nickel-cobalt-oligo': catalogShot('pf-b400-zinc-nickel-cobalt-oligo.jpg'),
+  'pf-b400-zinc-copper-oligo': catalogShot('pf-b400-zinc-copper-oligo.jpg'),
+  'pf-b400-zinc-oligo': catalogShot('pf-b400-zinc-oligo.jpg'),
+  'pf-b400-vanadium-chromium-zinc-oligo': catalogShot('pf-b400-vanadium-chromium-zinc-oligo.jpg'),
+  'pf-b400-vanadium-oligo': catalogShot('pf-b400-vanadium-oligo.jpg'),
+  'pf-b400-trace-mineral-complex': catalogShot('pf-b400-trace-mineral-complex.jpg'),
+  'pf-b400-sulphur-oligo': catalogShot('pf-b400-sulphur-oligo.jpg'),
+  'pf-b400-silicium-oligo': catalogShot('pf-b400-silicium-oligo.jpg'),
+  'pf-b400-selenium-oligo': catalogShot('pf-b400-selenium-oligo.jpg'),
+  'pf-b400-potassium-oligo': catalogShot('pf-b400-potassium-oligo.jpg'),
+  'pf-b400-phosphorus-oligo': catalogShot('pf-b400-phosphorus-oligo.jpg'),
+  'pf-b400-silver-3-ppm': catalogShot('pf-b400-silver-3-ppm.jpg'),
+  'pf-b400-silver-25-ppm': catalogShot('pf-b400-silver-25-ppm.jpg'),
+  'pf-b400-molybdenum-oligo': catalogShot('pf-b400-molybdenum-oligo.jpg'),
+  'pf-b400-manganese-copper-cobalt-oligo': catalogShot('pf-b400-manganese-copper-cobalt-oligo.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
