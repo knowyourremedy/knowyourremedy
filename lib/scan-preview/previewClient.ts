@@ -26511,6 +26511,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-mental-stimulator-formula': catalogShot('pf-b400-mental-stimulator-formula.jpg'),
   'pf-b400-mania-formula': catalogShot('pf-b400-mania-formula.jpg'),
   'pf-b400-lymph-formula': catalogShot('pf-b400-lymph-formula.jpg'),
+  // Herbs night run 2026-12-10 3:00 AM PT batch 2.
+  // Professional Formulas upright fronts. Formulas print 2 fl oz.
+  // The gemstone bottles print 2 fl oz and their own name.
+  'pf-b400-lung-formula': catalogShot('pf-b400-lung-formula.jpg'),
+  'pf-b400-liver-formula': catalogShot('pf-b400-liver-formula.jpg'),
+  'pf-b400-large-intestine-formula': catalogShot('pf-b400-large-intestine-formula.jpg'),
+  'pf-b400-kidney-formula': catalogShot('pf-b400-kidney-formula.jpg'),
+  'pf-b400-female-formula': catalogShot('pf-b400-female-formula.jpg'),
+  'pf-b400-esophagus-formula': catalogShot('pf-b400-esophagus-formula.jpg'),
+  'pf-b400-dissociative-disorders-formula': catalogShot('pf-b400-dissociative-disorders-formula.jpg'),
+  'pf-b400-digestive-stimulator-formula': catalogShot('pf-b400-digestive-stimulator-formula.jpg'),
+  'pf-b400-delirium-formula': catalogShot('pf-b400-delirium-formula.jpg'),
+  'pf-b400-consciousness-stim-formula': catalogShot('pf-b400-consciousness-stim-formula.jpg'),
+  'pf-b400-cold-and-flu-formula': catalogShot('pf-b400-cold-and-flu-formula.jpg'),
+  'pf-b400-anti-rheumatic-formula': catalogShot('pf-b400-anti-rheumatic-formula.jpg'),
+  'pf-b400-anti-flatulence-formula': catalogShot('pf-b400-anti-flatulence-formula.jpg'),
+  'pf-b400-ulexite': catalogShot('pf-b400-ulexite.jpg'),
+  'pf-b400-silver': catalogShot('pf-b400-silver.jpg'),
+  'pf-b400-ruby': catalogShot('pf-b400-ruby.jpg'),
+  'pf-b400-rose-quartz': catalogShot('pf-b400-rose-quartz.jpg'),
+  'pf-b400-pyrite': catalogShot('pf-b400-pyrite.jpg'),
+  'pf-b400-obsidian': catalogShot('pf-b400-obsidian.jpg'),
+  'pf-b400-moonstone': catalogShot('pf-b400-moonstone.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
