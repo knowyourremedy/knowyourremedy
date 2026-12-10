@@ -4172,14 +4172,14 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-bupleurum-liver-cleanse-tablet-72': catalogShot('ph-b390-bupleurum-liver-cleanse-tablet-72.jpg'),
   'ph-b390-bupleurum-liver-cleanse-tablet-150': catalogShot('ph-b390-bupleurum-liver-cleanse-tablet-150.jpg'),
   'ph-b390-bupleurum-liver-cleanse-tablet-300': catalogShot('ph-b390-bupleurum-liver-cleanse-tablet-300.jpg'),
-  'ph-b390-candida-digest-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-candida-digest-tablet-90': catalogShot('ph-b390-candida-digest-tablet-90.jpg'),
   'ph-b390-candida-digest-tablet-180': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-cholestgar-garlic-guggul-compound-tablet-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-cholestgar-garlic-guggul-compound-tablet-120': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-complete-cat-s-claw-complex-tablet-42': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cholestgar-garlic-guggul-compound-tablet-60': catalogShot('ph-b390-cholestgar-garlic-guggul-compound-tablet-60.jpg'),
+  'ph-b390-cholestgar-garlic-guggul-compound-tablet-120': catalogShot('ph-b390-cholestgar-garlic-guggul-compound-tablet-120.jpg'),
+  'ph-b390-complete-cat-s-claw-complex-tablet-42': catalogShot('ph-b390-complete-cat-s-claw-complex-tablet-42.jpg'),
   'ph-b390-complete-cat-s-claw-complex-tablet-90': brandMark('planetary-herbals-mark.png'),
   'ph-b390-cordyceps-power-tablet-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-cordyceps-power-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cordyceps-power-tablet-120': catalogShot('ph-b390-cordyceps-power-tablet-120.jpg'),
   'ph-b390-damiana-male-potential-tablet-90': brandMark('planetary-herbals-mark.png'),
   'ph-b390-damiana-male-potential-tablet-180': brandMark('planetary-herbals-mark.png'),
   'ph-b390-digestive-comfort-tablet-60': brandMark('planetary-herbals-mark.png'),
@@ -4220,8 +4220,8 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-hawthorn-heart-tablet-120': brandMark('planetary-herbals-mark.png'),
   'ph-b390-horse-chestnut-vein-strength-tablet-42': brandMark('planetary-herbals-mark.png'),
   'ph-b390-horse-chestnut-vein-strength-tablet-90': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-chamomile-sleep-tablet-30': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-chamomile-sleep-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-chamomile-sleep-tablet-30': catalogShot('ph-b390-chamomile-sleep-tablet-30.jpg'),
+  'ph-b390-chamomile-sleep-tablet-60': catalogShot('ph-b390-chamomile-sleep-tablet-60.jpg'),
   'ph-b390-chamomile-sleep-tablet-120': brandMark('planetary-herbals-mark.png'),
   'ph-b390-kudzu-recovery-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-kudzu-recovery-tablet-120': brandMark('planetary-herbals-mark.png'),
@@ -4309,7 +4309,7 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-black-cohosh-extract-2-5-standardized-tablet-90': catalogShot('ph-b390-black-cohosh-extract-2-5-standardized-tablet-90.jpg'),
   'ph-b390-borage-super-gla-300-softgel-60': catalogShot('ph-b390-borage-super-gla-300-softgel-60.jpg'),
   'ph-b390-cat-s-claw-liquid-2': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-cat-s-claw-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cat-s-claw-liquid-4': catalogShot('ph-b390-cat-s-claw-liquid-4.jpg'),
   // Herbs night run 2026-12-09 5:30 AM PT batch 2.
   // The only brand-site bottle for Maitake Beta-Factor prints 163 mg and
   // TABLETS. It does not print 1, 2, or 4 fl oz. Official wordmark. Per-id only.
@@ -4359,9 +4359,9 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Cinnamon's only brand-site bottle prints TABLETS.
   // Kids' Immune Protect prints 2 fl oz. Do not glue either onto the other form or size.
   // Official wordmark. Per-id only.
-  'ph-b390-cinnamon-extract-full-spectrum-capsule-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-cinnamon-extract-full-spectrum-capsule-120': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-cinnamon-extract-full-spectrum-capsule-240': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-cinnamon-extract-full-spectrum-capsule-60': catalogShot('ph-b390-cinnamon-extract-full-spectrum-capsule-60.jpg'),
+  'ph-b390-cinnamon-extract-full-spectrum-capsule-120': catalogShot('ph-b390-cinnamon-extract-full-spectrum-capsule-120.jpg'),
+  'ph-b390-cinnamon-extract-full-spectrum-capsule-240': catalogShot('ph-b390-cinnamon-extract-full-spectrum-capsule-240.jpg'),
   'ph-b390-kids-immune-protect-liquid-4': brandMark('planetary-herbals-mark.png'),
   // Herbs daytime session batch 3.
   // Loquat Respiratory Syrup prints 8 fl oz. Albizia Calm prints 2 fl oz.
