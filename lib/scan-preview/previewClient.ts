@@ -27085,6 +27085,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-goldenseal-hydrastis-canadensis-8-4-fl-oz-250-ml': catalogShot('pf-b400-goldenseal-hydrastis-canadensis-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-goldenseal-hydrastis-canadensis-16-fl-oz-473-ml': catalogShot('pf-b400-goldenseal-hydrastis-canadensis-16-fl-oz-473-ml.jpg'),
   'pf-b400-goldenseal-hydrastis-canadensis-4-fl-oz-118-ml': catalogShot('pf-b400-goldenseal-hydrastis-canadensis-4-fl-oz-118-ml.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas glycerites. Goldenrod, Goat's Rue, Globe Artichoke, Ginkgo, Ginger, Gentian, and Garlic are different bottles.
+  'pf-b400-goldenrod-solidago-virgaurea-8-4-fl-oz-250-ml': catalogShot('pf-b400-goldenrod-solidago-virgaurea-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-goldenrod-solidago-virgaurea-4-fl-oz-118-ml': catalogShot('pf-b400-goldenrod-solidago-virgaurea-4-fl-oz-118-ml.jpg'),
+  'pf-b400-goldenrod-solidago-virgaurea-16-fl-oz-473-ml': catalogShot('pf-b400-goldenrod-solidago-virgaurea-16-fl-oz-473-ml.jpg'),
+  'pf-b400-goats-rue-galega-officinalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-goats-rue-galega-officinalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-goats-rue-galega-officinalis-16-fl-oz-473-ml': catalogShot('pf-b400-goats-rue-galega-officinalis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-globe-artichoke-cynara-scolymus-8-4-fl-oz-250-ml': catalogShot('pf-b400-globe-artichoke-cynara-scolymus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-globe-artichoke-cynara-scolymus-4-fl-oz-118-ml': catalogShot('pf-b400-globe-artichoke-cynara-scolymus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-globe-artichoke-cynara-scolymus-16-fl-oz-473-ml': catalogShot('pf-b400-globe-artichoke-cynara-scolymus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-ginkgo-biloba-ginkgo-biloba-8-4-fl-oz-250-ml': catalogShot('pf-b400-ginkgo-biloba-ginkgo-biloba-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-ginkgo-biloba-ginkgo-biloba-16-fl-oz-473-ml': catalogShot('pf-b400-ginkgo-biloba-ginkgo-biloba-16-fl-oz-473-ml.jpg'),
+  'pf-b400-ginkgo-biloba-ginkgo-biloba-4-fl-oz-118-ml': catalogShot('pf-b400-ginkgo-biloba-ginkgo-biloba-4-fl-oz-118-ml.jpg'),
+  'pf-b400-ginger-zingiber-officinale-8-4-fl-oz-250-ml': catalogShot('pf-b400-ginger-zingiber-officinale-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-ginger-zingiber-officinale-4-fl-oz-118-ml': catalogShot('pf-b400-ginger-zingiber-officinale-4-fl-oz-118-ml.jpg'),
+  'pf-b400-ginger-zingiber-officinale-16-fl-oz-473-ml': catalogShot('pf-b400-ginger-zingiber-officinale-16-fl-oz-473-ml.jpg'),
+  'pf-b400-gentian-gentiana-lutea-8-4-fl-oz-250-ml': catalogShot('pf-b400-gentian-gentiana-lutea-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-gentian-gentiana-lutea-16-fl-oz-473-ml': catalogShot('pf-b400-gentian-gentiana-lutea-16-fl-oz-473-ml.jpg'),
+  'pf-b400-gentian-gentiana-lutea-4-fl-oz-118-ml': catalogShot('pf-b400-gentian-gentiana-lutea-4-fl-oz-118-ml.jpg'),
+  'pf-b400-garlic-allium-sativum-8-4-fl-oz-250-ml': catalogShot('pf-b400-garlic-allium-sativum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-garlic-allium-sativum-4-fl-oz-118-ml': catalogShot('pf-b400-garlic-allium-sativum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-garlic-allium-sativum-16-fl-oz-473-ml': catalogShot('pf-b400-garlic-allium-sativum-16-fl-oz-473-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
