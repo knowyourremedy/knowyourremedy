@@ -26188,6 +26188,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-osteo-aid-2': catalogShot('pf-b400-osteo-aid-2.jpg'),
   'pf-b400-osteo-aid-1': catalogShot('pf-b400-osteo-aid-1.jpg'),
   'pf-b400-liver-aid': catalogShot('pf-b400-liver-aid.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas upright fronts. Each dropper prints its own name.
+  // The combinations print 1 fl oz. The pet aids print 2 fl oz.
+  'pf-b400-ligament-aid': catalogShot('pf-b400-ligament-aid.jpg'),
+  'pf-b400-incontinence-aid': catalogShot('pf-b400-incontinence-aid.jpg'),
+  'pf-b400-hot-spot-aid': catalogShot('pf-b400-hot-spot-aid.jpg'),
+  'pf-b400-heartworm-aid': catalogShot('pf-b400-heartworm-aid.jpg'),
+  'pf-b400-gastroenteritis-aid': catalogShot('pf-b400-gastroenteritis-aid.jpg'),
+  'pf-b400-flea-aid': catalogShot('pf-b400-flea-aid.jpg'),
+  'pf-b400-feline-immunization-aid': catalogShot('pf-b400-feline-immunization-aid.jpg'),
+  'pf-b400-dry-cough-aid': catalogShot('pf-b400-dry-cough-aid.jpg'),
+  'pf-b400-diarrhea-aid': catalogShot('pf-b400-diarrhea-aid.jpg'),
+  'pf-b400-cough-aid': catalogShot('pf-b400-cough-aid.jpg'),
+  'pf-b400-constipation-aid': catalogShot('pf-b400-constipation-aid.jpg'),
+  'pf-b400-canine-immunization-aid': catalogShot('pf-b400-canine-immunization-aid.jpg'),
+  'pf-b400-back-aid': catalogShot('pf-b400-back-aid.jpg'),
+  'pf-b400-pet-anxiety-stress-aid': catalogShot('pf-b400-pet-anxiety-stress-aid.jpg'),
+  'pf-b400-veratrum-combination': catalogShot('pf-b400-veratrum-combination.jpg'),
+  'pf-b400-valeriana-combination': catalogShot('pf-b400-valeriana-combination.jpg'),
+  'pf-b400-terebinthina-combination': catalogShot('pf-b400-terebinthina-combination.jpg'),
+  'pf-b400-tartarus-combination': catalogShot('pf-b400-tartarus-combination.jpg'),
+  'pf-b400-sulphur-combination': catalogShot('pf-b400-sulphur-combination.jpg'),
+  'pf-b400-sepia-combination': catalogShot('pf-b400-sepia-combination.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
