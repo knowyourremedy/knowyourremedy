@@ -26975,6 +26975,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-mistletoe-viscum-album-8-4-fl-oz-250-ml': catalogShot('pf-b400-mistletoe-viscum-album-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-mistletoe-viscum-album-4-fl-oz-118-ml': catalogShot('pf-b400-mistletoe-viscum-album-4-fl-oz-118-ml.jpg'),
   'pf-b400-mistletoe-viscum-album-16-fl-oz-473-ml': catalogShot('pf-b400-mistletoe-viscum-album-16-fl-oz-473-ml.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas glycerites. Each bottle prints its own herb and size.
+  'pf-b400-meadowsweet-filipendula-ulmaria-8-4-fl-oz-250-ml': catalogShot('pf-b400-meadowsweet-filipendula-ulmaria-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-meadowsweet-filipendula-ulmaria-4-fl-oz-118-ml': catalogShot('pf-b400-meadowsweet-filipendula-ulmaria-4-fl-oz-118-ml.jpg'),
+  'pf-b400-meadowsweet-filipendula-ulmaria-16-fl-oz-473-ml': catalogShot('pf-b400-meadowsweet-filipendula-ulmaria-16-fl-oz-473-ml.jpg'),
+  'pf-b400-marshmallow-althaea-officinalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-marshmallow-althaea-officinalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-marshmallow-althaea-officinalis-4-fl-oz-118-ml': catalogShot('pf-b400-marshmallow-althaea-officinalis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-marshmallow-althaea-officinalis-16-fl-oz-473-ml': catalogShot('pf-b400-marshmallow-althaea-officinalis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-marigold-calendula-officinalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-marigold-calendula-officinalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-marigold-calendula-officinalis-4-fl-oz-118-ml': catalogShot('pf-b400-marigold-calendula-officinalis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-marigold-calendula-officinalis-16-fl-oz-473-ml': catalogShot('pf-b400-marigold-calendula-officinalis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-maitake-grifola-frondosa-8-4-fl-oz-250-ml': catalogShot('pf-b400-maitake-grifola-frondosa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-maitake-grifola-frondosa-4-fl-oz-118-ml': catalogShot('pf-b400-maitake-grifola-frondosa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-maitake-grifola-frondosa-16-fl-oz-473-ml': catalogShot('pf-b400-maitake-grifola-frondosa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-maca-lepidium-meyenii-8-4-fl-oz-250-ml': catalogShot('pf-b400-maca-lepidium-meyenii-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-maca-lepidium-meyenii-4-fl-oz-118-ml': catalogShot('pf-b400-maca-lepidium-meyenii-4-fl-oz-118-ml.jpg'),
+  'pf-b400-maca-lepidium-meyenii-16-fl-oz-473-ml': catalogShot('pf-b400-maca-lepidium-meyenii-16-fl-oz-473-ml.jpg'),
+  'pf-b400-lobelia-lobelia-inflata-8-4-fl-oz-250-ml': catalogShot('pf-b400-lobelia-lobelia-inflata-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-lobelia-lobelia-inflata-16-fl-oz-473-ml': catalogShot('pf-b400-lobelia-lobelia-inflata-16-fl-oz-473-ml.jpg'),
+  'pf-b400-lime-tree-tilia-x-europaea-8-4-fl-oz-250-ml': catalogShot('pf-b400-lime-tree-tilia-x-europaea-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-lime-tree-tilia-x-europaea-16-fl-oz-473-ml': catalogShot('pf-b400-lime-tree-tilia-x-europaea-16-fl-oz-473-ml.jpg'),
+  'pf-b400-licorice-glycyrrhiza-glabra-8-4-fl-oz-250-ml': catalogShot('pf-b400-licorice-glycyrrhiza-glabra-8-4-fl-oz-250-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
