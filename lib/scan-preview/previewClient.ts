@@ -27041,6 +27041,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-horse-chestnut-aesculus-hippocastanum-16-fl-oz-473-ml': catalogShot('pf-b400-horse-chestnut-aesculus-hippocastanum-16-fl-oz-473-ml.jpg'),
   'pf-b400-hops-humulus-lupulus-8-4-fl-oz-250-ml': catalogShot('pf-b400-hops-humulus-lupulus-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-hops-humulus-lupulus-4-fl-oz-118-ml': catalogShot('pf-b400-hops-humulus-lupulus-4-fl-oz-118-ml.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas glycerites. Hawthorn Blend is a different bottle from Hawthorn Berry.
+  'pf-b400-hops-humulus-lupulus-16-fl-oz-473-ml': catalogShot('pf-b400-hops-humulus-lupulus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-hemidesmus-hemidesmus-indicus-8-4-fl-oz-250-ml': catalogShot('pf-b400-hemidesmus-hemidesmus-indicus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-hemidesmus-hemidesmus-indicus-4-fl-oz-118-ml': catalogShot('pf-b400-hemidesmus-hemidesmus-indicus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-hemidesmus-hemidesmus-indicus-16-fl-oz-473-ml': catalogShot('pf-b400-hemidesmus-hemidesmus-indicus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-heal-all-prunella-vulgaris-8-4-fl-oz-250-ml': catalogShot('pf-b400-heal-all-prunella-vulgaris-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-heal-all-prunella-vulgaris-4-fl-oz-118-ml': catalogShot('pf-b400-heal-all-prunella-vulgaris-4-fl-oz-118-ml.jpg'),
+  'pf-b400-heal-all-prunella-vulgaris-16-fl-oz-473-ml': catalogShot('pf-b400-heal-all-prunella-vulgaris-16-fl-oz-473-ml.jpg'),
+  'pf-b400-hawthorn-blend-crataegus-laevigata-8-4-fl-oz-250-ml': catalogShot('pf-b400-hawthorn-blend-crataegus-laevigata-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-hawthorn-blend-crataegus-laevigata-4-fl-oz-118-ml': catalogShot('pf-b400-hawthorn-blend-crataegus-laevigata-4-fl-oz-118-ml.jpg'),
+  'pf-b400-hawthorn-blend-crataegus-laevigata-16-fl-oz-473-ml': catalogShot('pf-b400-hawthorn-blend-crataegus-laevigata-16-fl-oz-473-ml.jpg'),
+  'pf-b400-hawthorn-berry-crataegus-laevigata-8-4-fl-oz-250-ml': catalogShot('pf-b400-hawthorn-berry-crataegus-laevigata-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-hawthorn-berry-crataegus-laevigata-4-fl-oz-118-ml': catalogShot('pf-b400-hawthorn-berry-crataegus-laevigata-4-fl-oz-118-ml.jpg'),
+  'pf-b400-hawthorn-berry-crataegus-laevigata-16-fl-oz-473-ml': catalogShot('pf-b400-hawthorn-berry-crataegus-laevigata-16-fl-oz-473-ml.jpg'),
+  'pf-b400-gymnema-gymnema-sylvestre-8-4-fl-oz-250-ml': catalogShot('pf-b400-gymnema-gymnema-sylvestre-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-gymnema-gymnema-sylvestre-4-fl-oz-118-ml': catalogShot('pf-b400-gymnema-gymnema-sylvestre-4-fl-oz-118-ml.jpg'),
+  'pf-b400-gymnema-gymnema-sylvestre-16-fl-oz-473-ml': catalogShot('pf-b400-gymnema-gymnema-sylvestre-16-fl-oz-473-ml.jpg'),
+  'pf-b400-ground-ivy-glechoma-hederacea-16-fl-oz-473-ml': catalogShot('pf-b400-ground-ivy-glechoma-hederacea-16-fl-oz-473-ml.jpg'),
+  'pf-b400-ground-ivy-glechoma-hederacea-8-4-fl-oz-250-ml': catalogShot('pf-b400-ground-ivy-glechoma-hederacea-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-ground-ivy-glechoma-hederacea-4-fl-oz-118-ml': catalogShot('pf-b400-ground-ivy-glechoma-hederacea-4-fl-oz-118-ml.jpg'),
+  'pf-b400-grindelia-grindelia-camporum-8-4-fl-oz-250-ml': catalogShot('pf-b400-grindelia-grindelia-camporum-8-4-fl-oz-250-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
