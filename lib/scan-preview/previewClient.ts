@@ -26819,6 +26819,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-teasel-dipsacus-asper-16-fl-oz-473-ml': catalogShot('pf-b400-teasel-dipsacus-asper-16-fl-oz-473-ml.jpg'),
   'pf-b400-sweet-wormwood-artemisia-annua-8-4-fl-oz-250-ml': catalogShot('pf-b400-sweet-wormwood-artemisia-annua-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-sweet-wormwood-artemisia-annua-4-fl-oz-118-ml': catalogShot('pf-b400-sweet-wormwood-artemisia-annua-4-fl-oz-118-ml.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas glycerites. Each bottle prints its own herb and size.
+  'pf-b400-sweet-wormwood-artemisia-annua-16-fl-oz-473-ml': catalogShot('pf-b400-sweet-wormwood-artemisia-annua-16-fl-oz-473-ml.jpg'),
+  'pf-b400-stoneroot-collinsonia-canadensis-8-4-fl-oz-250-ml': catalogShot('pf-b400-stoneroot-collinsonia-canadensis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-stoneroot-collinsonia-canadensis-4-fl-oz-118-ml': catalogShot('pf-b400-stoneroot-collinsonia-canadensis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-stoneroot-collinsonia-canadensis-16-fl-oz-473-ml': catalogShot('pf-b400-stoneroot-collinsonia-canadensis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-st-marys-thistle-silybum-marianum-8-4-fl-oz-250-ml': catalogShot('pf-b400-st-marys-thistle-silybum-marianum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-st-marys-thistle-silybum-marianum-16-fl-oz-473-ml': catalogShot('pf-b400-st-marys-thistle-silybum-marianum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-st-marys-thistle-silybum-marianum-4-fl-oz-118-ml': catalogShot('pf-b400-st-marys-thistle-silybum-marianum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-st-johns-wort-hypericum-perforatum-8-4-fl-oz-250-ml': catalogShot('pf-b400-st-johns-wort-hypericum-perforatum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-st-johns-wort-hypericum-perforatum-16-fl-oz-473-ml': catalogShot('pf-b400-st-johns-wort-hypericum-perforatum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-st-johns-wort-hypericum-perforatum-4-fl-oz-118-ml': catalogShot('pf-b400-st-johns-wort-hypericum-perforatum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-spilanthes-spilanthes-spp-8-4-fl-oz-250-ml': catalogShot('pf-b400-spilanthes-spilanthes-spp-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-spilanthes-spilanthes-spp-4-fl-oz-118-ml': catalogShot('pf-b400-spilanthes-spilanthes-spp-4-fl-oz-118-ml.jpg'),
+  'pf-b400-slippery-elm-ulmus-rubra-8-4-fl-oz-250-ml': catalogShot('pf-b400-slippery-elm-ulmus-rubra-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-slippery-elm-ulmus-rubra-4-fl-oz-118-ml': catalogShot('pf-b400-slippery-elm-ulmus-rubra-4-fl-oz-118-ml.jpg'),
+  'pf-b400-slippery-elm-ulmus-rubra-16-fl-oz-473-ml': catalogShot('pf-b400-slippery-elm-ulmus-rubra-16-fl-oz-473-ml.jpg'),
+  'pf-b400-skullcap-scutellaria-lateriflora-8-4-fl-oz-250-ml': catalogShot('pf-b400-skullcap-scutellaria-lateriflora-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-skullcap-scutellaria-lateriflora-4-fl-oz-118-ml': catalogShot('pf-b400-skullcap-scutellaria-lateriflora-4-fl-oz-118-ml.jpg'),
+  'pf-b400-skullcap-scutellaria-lateriflora-16-fl-oz-473-ml': catalogShot('pf-b400-skullcap-scutellaria-lateriflora-16-fl-oz-473-ml.jpg'),
+  'pf-b400-shiitake-lentinula-edodes-8-4-fl-oz-250-ml': catalogShot('pf-b400-shiitake-lentinula-edodes-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-shiitake-lentinula-edodes-4-fl-oz-118-ml': catalogShot('pf-b400-shiitake-lentinula-edodes-4-fl-oz-118-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
