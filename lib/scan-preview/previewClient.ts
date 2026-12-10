@@ -26371,6 +26371,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-ret-heart': catalogShot('pf-b400-ret-heart.jpg'),
   'pf-b400-ret-gallbladder': catalogShot('pf-b400-ret-gallbladder.jpg'),
   'pf-b400-ret-bladder': catalogShot('pf-b400-ret-bladder.jpg'),
+  // Herbs night run 2026-12-10 12:30 AM PT batch 2.
+  // Professional Formulas upright fronts. Each chakra prints 1 fl oz
+  // and its own name. Mycocan 12X, 30X, 60X, 100X, and 500X each print
+  // that potency. The combination is a different bottle.
+  'pf-b400-seventh-chakra-crown': catalogShot('pf-b400-seventh-chakra-crown.jpg'),
+  'pf-b400-sixth-chakra-third-eye': catalogShot('pf-b400-sixth-chakra-third-eye.jpg'),
+  'pf-b400-fifth-chakra-throat': catalogShot('pf-b400-fifth-chakra-throat.jpg'),
+  'pf-b400-fourth-chakra-heart': catalogShot('pf-b400-fourth-chakra-heart.jpg'),
+  'pf-b400-third-chakra-solar-plexus': catalogShot('pf-b400-third-chakra-solar-plexus.jpg'),
+  'pf-b400-second-chakra-sacral': catalogShot('pf-b400-second-chakra-sacral.jpg'),
+  'pf-b400-first-chakra-root': catalogShot('pf-b400-first-chakra-root.jpg'),
+  'pf-b400-human-papillomavirus-combination': catalogShot('pf-b400-human-papillomavirus-combination.jpg'),
+  'pf-b400-mycocan-combination': catalogShot('pf-b400-mycocan-combination.jpg'),
+  'pf-b400-mycocan-60x': catalogShot('pf-b400-mycocan-60x.jpg'),
+  'pf-b400-mycocan-500x': catalogShot('pf-b400-mycocan-500x.jpg'),
+  'pf-b400-mycocan-30x': catalogShot('pf-b400-mycocan-30x.jpg'),
+  'pf-b400-mycocan-12x': catalogShot('pf-b400-mycocan-12x.jpg'),
+  'pf-b400-mycocan-100x': catalogShot('pf-b400-mycocan-100x.jpg'),
+  'pf-b400-urtica-urens': catalogShot('pf-b400-urtica-urens.jpg'),
+  'pf-b400-thuja-occidentalis': catalogShot('pf-b400-thuja-occidentalis.jpg'),
+  'pf-b400-symphytum-officinale': catalogShot('pf-b400-symphytum-officinale.jpg'),
+  'pf-b400-sulphur': catalogShot('pf-b400-sulphur.jpg'),
+  'pf-b400-staphysagria': catalogShot('pf-b400-staphysagria.jpg'),
+  'pf-b400-spongia-tosta': catalogShot('pf-b400-spongia-tosta.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
