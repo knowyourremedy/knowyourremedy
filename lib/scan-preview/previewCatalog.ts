@@ -25777,11 +25777,12 @@ function previewCatalogHerbsNight645Batch3() {
     if (!image || urls.has(image.url)) throw new Error(`Herbs 6:45 batch 3 reused ${file}`);
     urls.add(image.url);
   }
+  // The 4 oz dropper prints 4 FL. OZ. The 2 oz bottle stays on its own file.
+  assertExactCarton('ph-b390-sinusfree-liquid-4', 'Planetary Herbals', 'ph-b390-sinusfree-liquid-4.jpg');
   for (const id of [
     'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-4',
     'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-16',
     'ph-b390-reishi-mushroom-liquid-extract-full-spectrum-liquid-1',
-    'ph-b390-sinusfree-liquid-4',
   ]) {
     assertBrandMark(id, 'Planetary Herbals', 'planetary-herbals-mark.png');
   }

@@ -4254,20 +4254,20 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-saw-palmetto-classic-tablet-180': brandMark('planetary-herbals-mark.png'),
   'ph-b390-schisandra-adrenal-recharge-tablet-60': catalogShot('ph-b390-schisandra-adrenal-recharge-tablet-60.jpg'),
   'ph-b390-schisandra-adrenal-recharge-tablet-120': catalogShot('ph-b390-schisandra-adrenal-recharge-tablet-120.jpg'),
-  'ph-b390-shiitake-mushroom-supreme-tablet-200': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-shiitake-mushroom-supreme-tablet-100': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-shiitake-mushroom-supreme-tablet-200': catalogShot('ph-b390-shiitake-mushroom-supreme-tablet-200.jpg'),
+  'ph-b390-shiitake-mushroom-supreme-tablet-100': catalogShot('ph-b390-shiitake-mushroom-supreme-tablet-100.jpg'),
   'ph-b390-shiitake-mushroom-supreme-tablet-50': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-st-john-s-wort-emotional-balance-tablet-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-st-john-s-wort-emotional-balance-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-st-john-s-wort-emotional-balance-tablet-60': catalogShot('ph-b390-st-john-s-wort-emotional-balance-tablet-60.jpg'),
+  'ph-b390-st-john-s-wort-emotional-balance-tablet-120': catalogShot('ph-b390-st-john-s-wort-emotional-balance-tablet-120.jpg'),
   'ph-b390-three-spices-sinus-complex-tablet-90': brandMark('planetary-herbals-mark.png'),
   // Herbs night run 2026-12-09 4:15 AM PT batch 2.
   // Same brand-site bottle: one upright front per formula. Tablets print
   // milligrams and "TABLETS", or no count. Triphala's one bottle does not
   // print capsule, liquid, powder, or tablet, and it does not print a count.
   // Do not glue those faces onto one count. Official wordmark. Per-id only.
-  'ph-b390-three-spices-sinus-complex-tablet-180': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-triphala-capsule-90': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-triphala-capsule-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-three-spices-sinus-complex-tablet-180': catalogShot('ph-b390-three-spices-sinus-complex-tablet-180.jpg'),
+  'ph-b390-triphala-capsule-90': catalogShot('ph-b390-triphala-capsule-90.jpg'),
+  'ph-b390-triphala-capsule-180': catalogShot('ph-b390-triphala-capsule-180.jpg'),
   'ph-b390-triphala-liquid-2': brandMark('planetary-herbals-mark.png'),
   'ph-b390-triphala-liquid-4': brandMark('planetary-herbals-mark.png'),
   'ph-b390-triphala-powder-16': brandMark('planetary-herbals-mark.png'),
@@ -4349,7 +4349,7 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-4': brandMark('planetary-herbals-mark.png'),
   'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-liquid-16': brandMark('planetary-herbals-mark.png'),
   'ph-b390-reishi-mushroom-liquid-extract-full-spectrum-liquid-1': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-sinusfree-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-sinusfree-liquid-4': catalogShot('ph-b390-sinusfree-liquid-4.jpg'),
   // Herbs daytime session batch 1.
   // Triphala Laxative's only brand-site bottle prints TABLETS.
   // Do not glue it onto the capsule rows. Official wordmark. Per-id only.
@@ -4378,12 +4378,12 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Slippery Elm lozenges print UNFLAVORED and 100 LOZENGES.
   // Do not glue that face onto 24, 200, strawberry, or tangerine.
   // Official wordmark. Per-id only.
-  'ph-b390-slippery-elm-lozenges-lozenge-24-pf0648': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-slippery-elm-lozenges-lozenge-24-pf0648': catalogShot('ph-b390-slippery-elm-lozenges-lozenge-24-pf0648.jpg'),
   'ph-b390-slippery-elm-lozenges-lozenge-200-pf0650': brandMark('planetary-herbals-mark.png'),
   'ph-b390-slippery-elm-lozenges-lozenge-24-pf0651': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-slippery-elm-lozenges-lozenge-100-pf0652': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-slippery-elm-lozenges-lozenge-100-pf0652': catalogShot('ph-b390-slippery-elm-lozenges-lozenge-100-pf0652.jpg'),
   'ph-b390-slippery-elm-lozenges-lozenge-200-pf0653': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-slippery-elm-lozenges-lozenge-24-pf0645': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-slippery-elm-lozenges-lozenge-24-pf0645': catalogShot('ph-b390-slippery-elm-lozenges-lozenge-24-pf0645.jpg'),
   'ph-b390-slippery-elm-lozenges-lozenge-100-pf0646': brandMark('planetary-herbals-mark.png'),
   'ph-b390-slippery-elm-lozenges-lozenge-200-pf0647': brandMark('planetary-herbals-mark.png'),
   // Herbs daytime session batch 1.
