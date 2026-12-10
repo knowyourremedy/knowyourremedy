@@ -27371,6 +27371,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-immune-health-botanical': catalogShot('pf-b400-immune-health-botanical.jpg'),
   'pf-b400-cilantro-2': catalogShot('pf-b400-cilantro-2.jpg'),
   'pf-b400-capsella-complex': catalogShot('pf-b400-capsella-complex.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas. Capsule bottles print their own count. Goldenseal capsules are a different bottle from the glycerite.
+  'pf-b400-bupleurum-complex': catalogShot('pf-b400-bupleurum-complex.jpg'),
+  'pf-b400-dr-hahns-immune-complex': catalogShot('pf-b400-dr-hahns-immune-complex.jpg'),
+  'pf-b400-bp-stress-formula': catalogShot('pf-b400-bp-stress-formula.jpg'),
+  'pf-b400-bp-diuretic-formula': catalogShot('pf-b400-bp-diuretic-formula.jpg'),
+  'pf-b400-herbal-mouthwash': catalogShot('pf-b400-herbal-mouthwash.jpg'),
+  'pf-b400-barosma-complex': catalogShot('pf-b400-barosma-complex.jpg'),
+  'pf-b400-bacopa-complex': catalogShot('pf-b400-bacopa-complex.jpg'),
+  'pf-b400-astragalus-complex': catalogShot('pf-b400-astragalus-complex.jpg'),
+  'pf-b400-asclepias-complex': catalogShot('pf-b400-asclepias-complex.jpg'),
+  'pf-b400-arctium-complex': catalogShot('pf-b400-arctium-complex.jpg'),
+  'pf-b400-althaea-complex': catalogShot('pf-b400-althaea-complex.jpg'),
+  'pf-b400-achillea-complex': catalogShot('pf-b400-achillea-complex.jpg'),
+  'pf-b400-chlorophyll': catalogShot('pf-b400-chlorophyll.jpg'),
+  'pf-b400-chlorella-4-fl-oz-118-ml': catalogShot('pf-b400-chlorella-4-fl-oz-118-ml.jpg'),
+  'pf-b400-turmeric': catalogShot('pf-b400-turmeric.jpg'),
+  'pf-b400-tribulus': catalogShot('pf-b400-tribulus.jpg'),
+  'pf-b400-st-johns-wort': catalogShot('pf-b400-st-johns-wort.jpg'),
+  'pf-b400-silymarin': catalogShot('pf-b400-silymarin.jpg'),
+  'pf-b400-goldenseal': catalogShot('pf-b400-goldenseal.jpg'),
+  'pf-b400-ginkgo-biloba': catalogShot('pf-b400-ginkgo-biloba.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
