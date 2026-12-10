@@ -27283,6 +27283,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-bearberry-arctostaphylos-uva-ursi-2-4-fl-oz-118-ml': catalogShot('pf-b400-bearberry-arctostaphylos-uva-ursi-2-4-fl-oz-118-ml.jpg'),
   'pf-b400-bearberry-arctostaphylos-uva-ursi-2-8-4-fl-oz-250-ml': catalogShot('pf-b400-bearberry-arctostaphylos-uva-ursi-2-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-bearberry-arctostaphylos-uva-ursi-2-16-fl-oz-473-ml': catalogShot('pf-b400-bearberry-arctostaphylos-uva-ursi-2-16-fl-oz-473-ml.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas glycerites. Bayberry and Barberry are different bottles.
+  'pf-b400-bayberry-myrica-cerifera-8-4-fl-oz-250-ml': catalogShot('pf-b400-bayberry-myrica-cerifera-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-bayberry-myrica-cerifera-4-fl-oz-118-ml': catalogShot('pf-b400-bayberry-myrica-cerifera-4-fl-oz-118-ml.jpg'),
+  'pf-b400-bayberry-myrica-cerifera-16-fl-oz-473-ml': catalogShot('pf-b400-bayberry-myrica-cerifera-16-fl-oz-473-ml.jpg'),
+  'pf-b400-barberry-berberis-vulgaris-8-4-fl-oz-250-ml': catalogShot('pf-b400-barberry-berberis-vulgaris-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-barberry-berberis-vulgaris-4-fl-oz-118-ml': catalogShot('pf-b400-barberry-berberis-vulgaris-4-fl-oz-118-ml.jpg'),
+  'pf-b400-barberry-berberis-vulgaris-16-fl-oz-473-ml': catalogShot('pf-b400-barberry-berberis-vulgaris-16-fl-oz-473-ml.jpg'),
+  'pf-b400-baikal-skullcap-scutellaria-baicalensis-8-4-fl-oz-250-ml': catalogShot('pf-b400-baikal-skullcap-scutellaria-baicalensis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-baikal-skullcap-scutellaria-baicalensis-4-fl-oz-118-ml': catalogShot('pf-b400-baikal-skullcap-scutellaria-baicalensis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-baikal-skullcap-scutellaria-baicalensis-16-fl-oz-473-ml': catalogShot('pf-b400-baikal-skullcap-scutellaria-baicalensis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-bacopa-bacopa-monnieri-8-4-fl-oz-250-ml': catalogShot('pf-b400-bacopa-bacopa-monnieri-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-bacopa-bacopa-monnieri-4-fl-oz-118-ml': catalogShot('pf-b400-bacopa-bacopa-monnieri-4-fl-oz-118-ml.jpg'),
+  'pf-b400-bacopa-bacopa-monnieri-16-fl-oz-473-ml': catalogShot('pf-b400-bacopa-bacopa-monnieri-16-fl-oz-473-ml.jpg'),
+  'pf-b400-astragalus-astragalus-membranaceus-4-fl-oz-118-ml': catalogShot('pf-b400-astragalus-astragalus-membranaceus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-astragalus-astragalus-membranaceus-8-4-fl-oz-250-ml': catalogShot('pf-b400-astragalus-astragalus-membranaceus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-astragalus-astragalus-membranaceus-16-fl-oz-473-ml': catalogShot('pf-b400-astragalus-astragalus-membranaceus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-arnica-arnica-montana-8-4-fl-oz-250-ml': catalogShot('pf-b400-arnica-arnica-montana-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-arnica-arnica-montana-4-fl-oz-118-ml': catalogShot('pf-b400-arnica-arnica-montana-4-fl-oz-118-ml.jpg'),
+  'pf-b400-arnica-arnica-montana-16-fl-oz-473-ml': catalogShot('pf-b400-arnica-arnica-montana-16-fl-oz-473-ml.jpg'),
+  'pf-b400-arjun-terminalia-arjuna': catalogShot('pf-b400-arjun-terminalia-arjuna.jpg'),
+  'pf-b400-angelica-angelica-archangelica-8-4-fl-oz-250-ml': catalogShot('pf-b400-angelica-angelica-archangelica-8-4-fl-oz-250-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
