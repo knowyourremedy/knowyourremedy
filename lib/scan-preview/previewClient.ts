@@ -26774,6 +26774,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-airborne': catalogShot('pf-b400-airborne.jpg'),
   'pf-b400-weight-management-formula': catalogShot('pf-b400-weight-management-formula.jpg'),
   'pf-b400-yucca-yucca-schidigera-8-4-fl-oz-250-ml': catalogShot('pf-b400-yucca-yucca-schidigera-8-4-fl-oz-250-ml.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas glycerites. Yucca 4 oz and 16 oz print those sizes,
+  // separate from the 8.4 oz bottle already on main.
+  'pf-b400-yucca-yucca-schidigera-4-fl-oz-118-ml': catalogShot('pf-b400-yucca-yucca-schidigera-4-fl-oz-118-ml.jpg'),
+  'pf-b400-yucca-yucca-schidigera-16-fl-oz-473-ml': catalogShot('pf-b400-yucca-yucca-schidigera-16-fl-oz-473-ml.jpg'),
+  'pf-b400-yellowdock-rumex-crispus-8-4-fl-oz-250-ml': catalogShot('pf-b400-yellowdock-rumex-crispus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-yellowdock-rumex-crispus-4-fl-oz-118-ml': catalogShot('pf-b400-yellowdock-rumex-crispus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-yellowdock-rumex-crispus-16-fl-oz-473-ml': catalogShot('pf-b400-yellowdock-rumex-crispus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-yarrow-achillea-millefolium-8-4-fl-oz-250-ml': catalogShot('pf-b400-yarrow-achillea-millefolium-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-yarrow-achillea-millefolium-4-fl-oz-118-ml': catalogShot('pf-b400-yarrow-achillea-millefolium-4-fl-oz-118-ml.jpg'),
+  'pf-b400-yarrow-achillea-millefolium-16-fl-oz-473-ml': catalogShot('pf-b400-yarrow-achillea-millefolium-16-fl-oz-473-ml.jpg'),
+  'pf-b400-wormwood-artemisia-absinthium-8-4-fl-oz-250-ml': catalogShot('pf-b400-wormwood-artemisia-absinthium-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-wormwood-artemisia-absinthium-4-fl-oz-118-ml': catalogShot('pf-b400-wormwood-artemisia-absinthium-4-fl-oz-118-ml.jpg'),
+  'pf-b400-wormwood-artemisia-absinthium-16-fl-oz-473-ml': catalogShot('pf-b400-wormwood-artemisia-absinthium-16-fl-oz-473-ml.jpg'),
+  'pf-b400-withania-withania-somnifera-8-4-fl-oz-250-ml': catalogShot('pf-b400-withania-withania-somnifera-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-withania-withania-somnifera-4-fl-oz-118-ml': catalogShot('pf-b400-withania-withania-somnifera-4-fl-oz-118-ml.jpg'),
+  'pf-b400-withania-withania-somnifera-16-fl-oz-473-ml': catalogShot('pf-b400-withania-withania-somnifera-16-fl-oz-473-ml.jpg'),
+  'pf-b400-wild-yam-dioscorea-villosa-8-4-fl-oz-250-ml': catalogShot('pf-b400-wild-yam-dioscorea-villosa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-wild-yam-dioscorea-villosa-4-fl-oz-118-ml': catalogShot('pf-b400-wild-yam-dioscorea-villosa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-wild-yam-dioscorea-villosa-16-fl-oz-473-ml': catalogShot('pf-b400-wild-yam-dioscorea-villosa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-wild-indigo-baptisia-tinctoria-8-4-fl-oz-250-ml': catalogShot('pf-b400-wild-indigo-baptisia-tinctoria-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-wild-indigo-baptisia-tinctoria-4-fl-oz-118-ml': catalogShot('pf-b400-wild-indigo-baptisia-tinctoria-4-fl-oz-118-ml.jpg'),
+  'pf-b400-wild-indigo-baptisia-tinctoria-16-fl-oz-473-ml': catalogShot('pf-b400-wild-indigo-baptisia-tinctoria-16-fl-oz-473-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
