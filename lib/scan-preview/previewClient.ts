@@ -27173,6 +27173,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-cranesbill-geranium-maculatum-16-fl-oz-473-ml': catalogShot('pf-b400-cranesbill-geranium-maculatum-16-fl-oz-473-ml.jpg'),
   'pf-b400-cramp-bark-viburnum-opulus-8-4-fl-oz-250-ml': catalogShot('pf-b400-cramp-bark-viburnum-opulus-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-cramp-bark-viburnum-opulus-4-fl-oz-118-ml': catalogShot('pf-b400-cramp-bark-viburnum-opulus-4-fl-oz-118-ml.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas glycerites. Cordyceps, Cornsilk, Corydalis, Coltsfoot, and Coleus are different bottles.
+  'pf-b400-cramp-bark-viburnum-opulus-16-fl-oz-473-ml': catalogShot('pf-b400-cramp-bark-viburnum-opulus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-couch-grass-agropyron-repens-16-fl-oz-473-ml': catalogShot('pf-b400-couch-grass-agropyron-repens-16-fl-oz-473-ml.jpg'),
+  'pf-b400-corydalis-corydalis-yanhusuo-8-4-fl-oz-250-ml': catalogShot('pf-b400-corydalis-corydalis-yanhusuo-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-corydalis-corydalis-yanhusuo-4-fl-oz-118-ml': catalogShot('pf-b400-corydalis-corydalis-yanhusuo-4-fl-oz-118-ml.jpg'),
+  'pf-b400-corydalis-corydalis-yanhusuo-16-fl-oz-473-ml': catalogShot('pf-b400-corydalis-corydalis-yanhusuo-16-fl-oz-473-ml.jpg'),
+  'pf-b400-cornsilk-zea-mays-8-4-fl-oz-250-ml': catalogShot('pf-b400-cornsilk-zea-mays-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-cornsilk-zea-mays-4-fl-oz-118-ml': catalogShot('pf-b400-cornsilk-zea-mays-4-fl-oz-118-ml.jpg'),
+  'pf-b400-cornsilk-zea-mays-16-fl-oz-473-ml': catalogShot('pf-b400-cornsilk-zea-mays-16-fl-oz-473-ml.jpg'),
+  'pf-b400-cordyceps-cordyceps-sinensis-8-4-fl-oz-250-ml': catalogShot('pf-b400-cordyceps-cordyceps-sinensis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-cordyceps-cordyceps-sinensis-4-fl-oz-118-ml': catalogShot('pf-b400-cordyceps-cordyceps-sinensis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-cordyceps-cordyceps-sinensis-16-fl-oz-473-ml': catalogShot('pf-b400-cordyceps-cordyceps-sinensis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-coltsfoot-tussilago-farfara-8-4-fl-oz-250-ml': catalogShot('pf-b400-coltsfoot-tussilago-farfara-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-coltsfoot-tussilago-farfara-4-fl-oz-118-ml': catalogShot('pf-b400-coltsfoot-tussilago-farfara-4-fl-oz-118-ml.jpg'),
+  'pf-b400-coltsfoot-tussilago-farfara-16-fl-oz-473-ml': catalogShot('pf-b400-coltsfoot-tussilago-farfara-16-fl-oz-473-ml.jpg'),
+  'pf-b400-coleus-coleus-forskohlii-8-4-fl-oz-250-ml': catalogShot('pf-b400-coleus-coleus-forskohlii-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-coleus-coleus-forskohlii-16-fl-oz-473-ml': catalogShot('pf-b400-coleus-coleus-forskohlii-16-fl-oz-473-ml.jpg'),
+  'pf-b400-coleus-coleus-forskohlii-4-fl-oz-118-ml': catalogShot('pf-b400-coleus-coleus-forskohlii-4-fl-oz-118-ml.jpg'),
+  'pf-b400-codonopsis-codonopsis-pilosula-8-4-fl-oz-250-ml': catalogShot('pf-b400-codonopsis-codonopsis-pilosula-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-codonopsis-codonopsis-pilosula-4-fl-oz-118-ml': catalogShot('pf-b400-codonopsis-codonopsis-pilosula-4-fl-oz-118-ml.jpg'),
+  'pf-b400-cleavers-galium-aparine-8-4-fl-oz-250-ml': catalogShot('pf-b400-cleavers-galium-aparine-8-4-fl-oz-250-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
