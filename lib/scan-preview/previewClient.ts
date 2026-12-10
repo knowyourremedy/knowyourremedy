@@ -25981,6 +25981,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-u50': catalogShot('pf-b400-u50.jpg'),
   'pf-b400-u48': catalogShot('pf-b400-u48.jpg'),
   'pf-b400-u20': catalogShot('pf-b400-u20.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas upright fronts. Each bottle prints its own
+  // formula, potency, or count. Staph/Strep 30X,60X and 60X stay separate.
+  'pf-b400-u3': catalogShot('pf-b400-u3.jpg'),
+  'pf-b400-u2': catalogShot('pf-b400-u2.jpg'),
+  'pf-b400-u1': catalogShot('pf-b400-u1.jpg'),
+  'pf-b400-antioxidant-complex': catalogShot('pf-b400-antioxidant-complex.jpg'),
+  'pf-b400-pure-hypothalamus': catalogShot('pf-b400-pure-hypothalamus.jpg'),
+  'pf-b400-activated-pancreas': catalogShot('pf-b400-activated-pancreas.jpg'),
+  'pf-b400-oscinum-spray': catalogShot('pf-b400-oscinum-spray.jpg'),
+  'pf-b400-new-pure-heart': catalogShot('pf-b400-new-pure-heart.jpg'),
+  'pf-b400-strophulus-6x12x30x60x': catalogShot('pf-b400-strophulus-6x12x30x60x.jpg'),
+  'pf-b400-gadolinium-12x30x60x': catalogShot('pf-b400-gadolinium-12x30x60x.jpg'),
+  'pf-b400-mucor-racemosus-12x30x60x100x': catalogShot('pf-b400-mucor-racemosus-12x30x60x100x.jpg'),
+  'pf-b400-snake-venom-formula-30x60x100x': catalogShot('pf-b400-snake-venom-formula-30x60x100x.jpg'),
+  'pf-b400-tbi-formula': catalogShot('pf-b400-tbi-formula.jpg'),
+  'pf-b400-tetanus-12x30x60x': catalogShot('pf-b400-tetanus-12x30x60x.jpg'),
+  'pf-b400-streptococcus-30x60x': catalogShot('pf-b400-streptococcus-30x60x.jpg'),
+  'pf-b400-staphylococcus-30x60x': catalogShot('pf-b400-staphylococcus-30x60x.jpg'),
+  'pf-b400-staph-strep-30x60x': catalogShot('pf-b400-staph-strep-30x60x.jpg'),
+  'pf-b400-staph-strep-60x': catalogShot('pf-b400-staph-strep-60x.jpg'),
+  'pf-b400-sepia-60x': catalogShot('pf-b400-sepia-60x.jpg'),
+  'pf-b400-rna-dna-30x60x': catalogShot('pf-b400-rna-dna-30x60x.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
