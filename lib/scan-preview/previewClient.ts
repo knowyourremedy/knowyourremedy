@@ -27107,6 +27107,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-garlic-allium-sativum-8-4-fl-oz-250-ml': catalogShot('pf-b400-garlic-allium-sativum-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-garlic-allium-sativum-4-fl-oz-118-ml': catalogShot('pf-b400-garlic-allium-sativum-4-fl-oz-118-ml.jpg'),
   'pf-b400-garlic-allium-sativum-16-fl-oz-473-ml': catalogShot('pf-b400-garlic-allium-sativum-16-fl-oz-473-ml.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas glycerites. Fenugreek is a different bottle from Fennel.
+  'pf-b400-fringetree-chionanthus-virginicus-8-4-fl-oz-250-ml': catalogShot('pf-b400-fringetree-chionanthus-virginicus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-fringetree-chionanthus-virginicus-4-fl-oz-118-ml': catalogShot('pf-b400-fringetree-chionanthus-virginicus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-fringetree-chionanthus-virginicus-16-fl-oz-473-ml': catalogShot('pf-b400-fringetree-chionanthus-virginicus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-feverfew-tanacetum-parthenium-8-4-fl-oz-250-ml': catalogShot('pf-b400-feverfew-tanacetum-parthenium-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-feverfew-tanacetum-parthenium-16-fl-oz-473-ml': catalogShot('pf-b400-feverfew-tanacetum-parthenium-16-fl-oz-473-ml.jpg'),
+  'pf-b400-fenugreek-trigonella-foenum-graecum-8-4-fl-oz-250-ml': catalogShot('pf-b400-fenugreek-trigonella-foenum-graecum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-fenugreek-trigonella-foenum-graecum-4-fl-oz-118-ml': catalogShot('pf-b400-fenugreek-trigonella-foenum-graecum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-fenugreek-trigonella-foenum-graecum-16-fl-oz-473-ml': catalogShot('pf-b400-fenugreek-trigonella-foenum-graecum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-fennel-foeniculum-vulgare-8-4-fl-oz-250-ml': catalogShot('pf-b400-fennel-foeniculum-vulgare-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-fennel-foeniculum-vulgare-4-fl-oz-118-ml': catalogShot('pf-b400-fennel-foeniculum-vulgare-4-fl-oz-118-ml.jpg'),
+  'pf-b400-fennel-foeniculum-vulgare-16-fl-oz-473-ml': catalogShot('pf-b400-fennel-foeniculum-vulgare-16-fl-oz-473-ml.jpg'),
+  'pf-b400-false-unicorn-chamaelirium-luteum-8-4-fl-oz-250-ml': catalogShot('pf-b400-false-unicorn-chamaelirium-luteum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-false-unicorn-chamaelirium-luteum-4-fl-oz-118-ml': catalogShot('pf-b400-false-unicorn-chamaelirium-luteum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-false-unicorn-chamaelirium-luteum-16-fl-oz-473-ml': catalogShot('pf-b400-false-unicorn-chamaelirium-luteum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-eyebright-euphrasia-officinalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-eyebright-euphrasia-officinalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-eyebright-euphrasia-officinalis-4-fl-oz-118-ml': catalogShot('pf-b400-eyebright-euphrasia-officinalis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-euphorbia-euphorbia-hirta-8-4-fl-oz-250-ml': catalogShot('pf-b400-euphorbia-euphorbia-hirta-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-euphorbia-euphorbia-hirta-4-fl-oz-118-ml': catalogShot('pf-b400-euphorbia-euphorbia-hirta-4-fl-oz-118-ml.jpg'),
+  'pf-b400-euphorbia-euphorbia-hirta-16-fl-oz-473-ml': catalogShot('pf-b400-euphorbia-euphorbia-hirta-16-fl-oz-473-ml.jpg'),
+  'pf-b400-eleuthero-eleutherococcus-senticosus-8-4-fl-oz-250-ml': catalogShot('pf-b400-eleuthero-eleutherococcus-senticosus-8-4-fl-oz-250-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
