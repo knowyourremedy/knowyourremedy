@@ -27481,6 +27481,9 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b402-ubiquinol-100-60': catalogShot('pf-b402-ubiquinol-100-60.jpg'),
   'pf-b402-alka-calm': catalogShot('pf-b402-alka-calm.jpg'),
   'pf-b402-chewable-vitamin-mineral-complex-90': catalogShot('pf-b402-chewable-vitamin-mineral-complex-90.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas. Last Herbs letter. The bottle prints 120 perles.
+  'pf-b402-natural-beta-carotene-mulsion-120': catalogShot('pf-b402-natural-beta-carotene-mulsion-120.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
