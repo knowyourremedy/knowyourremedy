@@ -27261,6 +27261,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-bloodroot-sanguinaria-canadensis-16-fl-oz-473-ml': catalogShot('pf-b400-bloodroot-sanguinaria-canadensis-16-fl-oz-473-ml.jpg'),
   'pf-b400-bladderwrack-fucus-vesiculosus-8-4-fl-oz-250-ml': catalogShot('pf-b400-bladderwrack-fucus-vesiculosus-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-bladderwrack-fucus-vesiculosus-4-fl-oz-118-ml': catalogShot('pf-b400-bladderwrack-fucus-vesiculosus-4-fl-oz-118-ml.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas glycerites. Black Walnut Hulls is a different bottle from Black Walnut.
+  'pf-b400-bladderwrack-fucus-vesiculosus-16-fl-oz-473-ml': catalogShot('pf-b400-bladderwrack-fucus-vesiculosus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-black-walnut-hulls-juglans-nigra-16-fl-oz-473-ml': catalogShot('pf-b400-black-walnut-hulls-juglans-nigra-16-fl-oz-473-ml.jpg'),
+  'pf-b400-black-walnut-hulls-juglans-nigra-8-4-fl-oz-250-ml': catalogShot('pf-b400-black-walnut-hulls-juglans-nigra-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-black-walnut-hulls-juglans-nigra-4-fl-oz-118-ml': catalogShot('pf-b400-black-walnut-hulls-juglans-nigra-4-fl-oz-118-ml.jpg'),
+  'pf-b400-black-walnut-juglans-nigra-8-4-fl-oz-250-ml': catalogShot('pf-b400-black-walnut-juglans-nigra-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-black-walnut-juglans-nigra-4-fl-oz-118-ml': catalogShot('pf-b400-black-walnut-juglans-nigra-4-fl-oz-118-ml.jpg'),
+  'pf-b400-black-walnut-juglans-nigra-16-fl-oz-473-ml': catalogShot('pf-b400-black-walnut-juglans-nigra-16-fl-oz-473-ml.jpg'),
+  'pf-b400-blackhaw-viburnum-prunifolium': catalogShot('pf-b400-blackhaw-viburnum-prunifolium.jpg'),
+  'pf-b400-black-cohosh-cimicifuga-racemosa-8-4-fl-oz-250-ml': catalogShot('pf-b400-black-cohosh-cimicifuga-racemosa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-black-cohosh-cimicifuga-racemosa-4-fl-oz-118-ml': catalogShot('pf-b400-black-cohosh-cimicifuga-racemosa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-black-cohosh-cimicifuga-racemosa-16-fl-oz-473-ml': catalogShot('pf-b400-black-cohosh-cimicifuga-racemosa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-bitter-melon-momordica-charantia-4-fl-oz-118-ml': catalogShot('pf-b400-bitter-melon-momordica-charantia-4-fl-oz-118-ml.jpg'),
+  'pf-b400-bitter-melon-momordica-charantia-8-4-fl-oz-250-ml': catalogShot('pf-b400-bitter-melon-momordica-charantia-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-bitter-melon-momordica-charantia-16-fl-oz-473-ml': catalogShot('pf-b400-bitter-melon-momordica-charantia-16-fl-oz-473-ml.jpg'),
+  'pf-b400-bilberry-vaccinium-myrtillus-8-4-fl-oz-250-ml': catalogShot('pf-b400-bilberry-vaccinium-myrtillus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-bilberry-vaccinium-myrtillus-4-fl-oz-118-ml': catalogShot('pf-b400-bilberry-vaccinium-myrtillus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-bilberry-vaccinium-myrtillus-16-fl-oz-473-ml': catalogShot('pf-b400-bilberry-vaccinium-myrtillus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-bearberry-arctostaphylos-uva-ursi-2-4-fl-oz-118-ml': catalogShot('pf-b400-bearberry-arctostaphylos-uva-ursi-2-4-fl-oz-118-ml.jpg'),
+  'pf-b400-bearberry-arctostaphylos-uva-ursi-2-8-4-fl-oz-250-ml': catalogShot('pf-b400-bearberry-arctostaphylos-uva-ursi-2-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-bearberry-arctostaphylos-uva-ursi-2-16-fl-oz-473-ml': catalogShot('pf-b400-bearberry-arctostaphylos-uva-ursi-2-16-fl-oz-473-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
