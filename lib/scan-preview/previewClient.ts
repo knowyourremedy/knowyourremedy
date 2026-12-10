@@ -27019,6 +27019,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-juniper-juniperus-communis-4-fl-oz-118-ml': catalogShot('pf-b400-juniper-juniperus-communis-4-fl-oz-118-ml.jpg'),
   'pf-b400-juniper-juniperus-communis-16-fl-oz-473-ml': catalogShot('pf-b400-juniper-juniperus-communis-16-fl-oz-473-ml.jpg'),
   'pf-b400-jujube-ziziphus-jujuba-8-4-fl-oz-250-ml': catalogShot('pf-b400-jujube-ziziphus-jujuba-8-4-fl-oz-250-ml.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas glycerites. Each bottle prints its own herb and size.
+  'pf-b400-jujube-ziziphus-jujuba-4-fl-oz-118-ml': catalogShot('pf-b400-jujube-ziziphus-jujuba-4-fl-oz-118-ml.jpg'),
+  'pf-b400-jujube-ziziphus-jujuba-16-fl-oz-473-ml': catalogShot('pf-b400-jujube-ziziphus-jujuba-16-fl-oz-473-ml.jpg'),
+  'pf-b400-jamaican-dogwood-piscidia-piscipula-8-4-fl-oz-250-ml': catalogShot('pf-b400-jamaican-dogwood-piscidia-piscipula-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-jamaican-dogwood-piscidia-piscipula-4-fl-oz-118-ml': catalogShot('pf-b400-jamaican-dogwood-piscidia-piscipula-4-fl-oz-118-ml.jpg'),
+  'pf-b400-jamaican-dogwood-piscidia-piscipula-16-fl-oz-473-ml': catalogShot('pf-b400-jamaican-dogwood-piscidia-piscipula-16-fl-oz-473-ml.jpg'),
+  'pf-b400-hyssop-hyssopus-officinalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-hyssop-hyssopus-officinalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-hydrangea-hydrangea-arborescens-8-4-fl-oz-250-ml': catalogShot('pf-b400-hydrangea-hydrangea-arborescens-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-hydrangea-hydrangea-arborescens-4-fl-oz-118-ml': catalogShot('pf-b400-hydrangea-hydrangea-arborescens-4-fl-oz-118-ml.jpg'),
+  'pf-b400-hydrangea-hydrangea-arborescens-16-fl-oz-473-ml': catalogShot('pf-b400-hydrangea-hydrangea-arborescens-16-fl-oz-473-ml.jpg'),
+  'pf-b400-horsetail-equisetum-arvense-8-4-fl-oz-250-ml': catalogShot('pf-b400-horsetail-equisetum-arvense-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-horsetail-equisetum-arvense-4-fl-oz-118-ml': catalogShot('pf-b400-horsetail-equisetum-arvense-4-fl-oz-118-ml.jpg'),
+  'pf-b400-horsetail-equisetum-arvense-16-fl-oz-473-ml': catalogShot('pf-b400-horsetail-equisetum-arvense-16-fl-oz-473-ml.jpg'),
+  'pf-b400-horseradish-armoracia-rusticana-8-4-fl-oz-250-ml': catalogShot('pf-b400-horseradish-armoracia-rusticana-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-horseradish-armoracia-rusticana-4-fl-oz-118-ml': catalogShot('pf-b400-horseradish-armoracia-rusticana-4-fl-oz-118-ml.jpg'),
+  'pf-b400-horseradish-armoracia-rusticana-16-fl-oz-473-ml': catalogShot('pf-b400-horseradish-armoracia-rusticana-16-fl-oz-473-ml.jpg'),
+  'pf-b400-horse-chestnut-aesculus-hippocastanum-8-4-fl-oz-250-ml': catalogShot('pf-b400-horse-chestnut-aesculus-hippocastanum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-horse-chestnut-aesculus-hippocastanum-4-fl-oz-118-ml': catalogShot('pf-b400-horse-chestnut-aesculus-hippocastanum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-horse-chestnut-aesculus-hippocastanum-16-fl-oz-473-ml': catalogShot('pf-b400-horse-chestnut-aesculus-hippocastanum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-hops-humulus-lupulus-8-4-fl-oz-250-ml': catalogShot('pf-b400-hops-humulus-lupulus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-hops-humulus-lupulus-4-fl-oz-118-ml': catalogShot('pf-b400-hops-humulus-lupulus-4-fl-oz-118-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
