@@ -26278,6 +26278,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-small-intestine-drops': catalogShot('pf-b400-small-intestine-drops.jpg'),
   'pf-b400-sinus-drops': catalogShot('pf-b400-sinus-drops.jpg'),
   'pf-b400-sacral-drops': catalogShot('pf-b400-sacral-drops.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas organ droppers. Myelin Sheath 4 oz and 1 oz
+  // each print their own size.
+  'pf-b400-rectum-drops': catalogShot('pf-b400-rectum-drops.jpg'),
+  'pf-b400-prostate-drops-2': catalogShot('pf-b400-prostate-drops-2.jpg'),
+  'pf-b400-pituitary-12x': catalogShot('pf-b400-pituitary-12x.jpg'),
+  'pf-b400-pineal-drops': catalogShot('pf-b400-pineal-drops.jpg'),
+  'pf-b400-parathyroid-drops': catalogShot('pf-b400-parathyroid-drops.jpg'),
+  'pf-b400-ovary-drops': catalogShot('pf-b400-ovary-drops.jpg'),
+  'pf-b400-nerve-drops': catalogShot('pf-b400-nerve-drops.jpg'),
+  'pf-b400-myelin-sheath-drops-4-fl-oz-118-ml': catalogShot('pf-b400-myelin-sheath-drops-4-fl-oz-118-ml.jpg'),
+  'pf-b400-myelin-sheath-drops-1-fl-oz-29-5-ml': catalogShot('pf-b400-myelin-sheath-drops-1-fl-oz-29-5-ml.jpg'),
+  'pf-b400-muscle-drops-striated': catalogShot('pf-b400-muscle-drops-striated.jpg'),
+  'pf-b400-middle-ear-drops': catalogShot('pf-b400-middle-ear-drops.jpg'),
+  'pf-b400-mammary-drops': catalogShot('pf-b400-mammary-drops.jpg'),
+  'pf-b400-lymph-drops': catalogShot('pf-b400-lymph-drops.jpg'),
+  'pf-b400-lung-drops': catalogShot('pf-b400-lung-drops.jpg'),
+  'pf-b400-liver-drops': catalogShot('pf-b400-liver-drops.jpg'),
+  'pf-b400-ligament-cartilage-drops': catalogShot('pf-b400-ligament-cartilage-drops.jpg'),
+  'pf-b400-large-intestine-drops': catalogShot('pf-b400-large-intestine-drops.jpg'),
+  'pf-b400-kidney-drops': catalogShot('pf-b400-kidney-drops.jpg'),
+  'pf-b400-inner-ear-drops': catalogShot('pf-b400-inner-ear-drops.jpg'),
+  'pf-b400-hypothalamus-drops': catalogShot('pf-b400-hypothalamus-drops.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
