@@ -27327,6 +27327,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-4-fl-oz-118-ml': catalogShot('pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-4-fl-oz-118-ml.jpg'),
   'pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-8-4-fl-oz-250-ml': catalogShot('pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-16-fl-oz-473-ml': catalogShot('pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-16-fl-oz-473-ml.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas formulas. Marshmallow in Glycerin is a different bottle from Marshmallow.
+  'pf-b400-marshmallow-in-glycerin-althaea-officinalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-marshmallow-in-glycerin-althaea-officinalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-marshmallow-in-glycerin-althaea-officinalis-4-fl-oz-118-ml': catalogShot('pf-b400-marshmallow-in-glycerin-althaea-officinalis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-marshmallow-in-glycerin-althaea-officinalis-16-fl-oz-473-ml': catalogShot('pf-b400-marshmallow-in-glycerin-althaea-officinalis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-withania-complex': catalogShot('pf-b400-withania-complex.jpg'),
+  'pf-b400-viburnum-complex': catalogShot('pf-b400-viburnum-complex.jpg'),
+  'pf-b400-verbascum-complex': catalogShot('pf-b400-verbascum-complex.jpg'),
+  'pf-b400-valeriana-complex': catalogShot('pf-b400-valeriana-complex.jpg'),
+  'pf-b400-taste-erase-spray': catalogShot('pf-b400-taste-erase-spray.jpg'),
+  'pf-b400-spilanthes-plus': catalogShot('pf-b400-spilanthes-plus.jpg'),
+  'pf-b400-spilanthes-complex': catalogShot('pf-b400-spilanthes-complex.jpg'),
+  'pf-b400-sitzbath-formula': catalogShot('pf-b400-sitzbath-formula.jpg'),
+  'pf-b400-silybum-complex': catalogShot('pf-b400-silybum-complex.jpg'),
+  'pf-b400-roberts-formula-8-4-fl-oz-250-ml': catalogShot('pf-b400-roberts-formula-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-rhamnus-complex': catalogShot('pf-b400-rhamnus-complex.jpg'),
+  'pf-b400-rehmannia-complex': catalogShot('pf-b400-rehmannia-complex.jpg'),
+  'pf-b400-raspberry-echinacea-goldenseal-8-4-fl-oz-250-ml': catalogShot('pf-b400-raspberry-echinacea-goldenseal-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-raspberry-echinacea-goldenseal-4-fl-oz-118-ml': catalogShot('pf-b400-raspberry-echinacea-goldenseal-4-fl-oz-118-ml.jpg'),
+  'pf-b400-raspberry-echinacea-goldenseal-16-fl-oz-473-ml': catalogShot('pf-b400-raspberry-echinacea-goldenseal-16-fl-oz-473-ml.jpg'),
+  'pf-b400-phytolymex': catalogShot('pf-b400-phytolymex.jpg'),
+  'pf-b400-phytochemo': catalogShot('pf-b400-phytochemo.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
