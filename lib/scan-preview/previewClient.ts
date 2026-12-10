@@ -26026,6 +26026,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-clostridium-difficile-30x60x': catalogShot('pf-b400-clostridium-difficile-30x60x.jpg'),
   'pf-b400-chem-trails-6x12x30x60x': catalogShot('pf-b400-chem-trails-6x12x30x60x.jpg'),
   'pf-b400-aspergillus-mix': catalogShot('pf-b400-aspergillus-mix.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas 2 oz droppers. Each bottle prints its own name and potency.
+  // Streptococcus 500X and Epstein Barr 500X are separate from the lower-potency bottles.
+  'pf-b400-ao-detox': catalogShot('pf-b400-ao-detox.jpg'),
+  'pf-b400-adenovirus-30x60x': catalogShot('pf-b400-adenovirus-30x60x.jpg'),
+  'pf-b400-tree-mix-1-500x': catalogShot('pf-b400-tree-mix-1-500x.jpg'),
+  'pf-b400-tobacco-wood-smoke-500x': catalogShot('pf-b400-tobacco-wood-smoke-500x.jpg'),
+  'pf-b400-streptococcus-500x': catalogShot('pf-b400-streptococcus-500x.jpg'),
+  'pf-b400-staphylococcus-500x': catalogShot('pf-b400-staphylococcus-500x.jpg'),
+  'pf-b400-smoke-allersode-500x': catalogShot('pf-b400-smoke-allersode-500x.jpg'),
+  'pf-b400-shigella-500x': catalogShot('pf-b400-shigella-500x.jpg'),
+  'pf-b400-pertussis-500x': catalogShot('pf-b400-pertussis-500x.jpg'),
+  'pf-b400-histamine-500x': catalogShot('pf-b400-histamine-500x.jpg'),
+  'pf-b400-herpes-500x': catalogShot('pf-b400-herpes-500x.jpg'),
+  'pf-b400-hepatitis-500x': catalogShot('pf-b400-hepatitis-500x.jpg'),
+  'pf-b400-haemophilus-influenzae-500x': catalogShot('pf-b400-haemophilus-influenzae-500x.jpg'),
+  'pf-b400-grass-weed-500x': catalogShot('pf-b400-grass-weed-500x.jpg'),
+  'pf-b400-flower-mix-500x': catalogShot('pf-b400-flower-mix-500x.jpg'),
+  'pf-b400-enviro-detox-500x': catalogShot('pf-b400-enviro-detox-500x.jpg'),
+  'pf-b400-entamoeba-histolytica-500x': catalogShot('pf-b400-entamoeba-histolytica-500x.jpg'),
+  'pf-b400-epstein-barr-virus-500x': catalogShot('pf-b400-epstein-barr-virus-500x.jpg'),
+  'pf-b400-dust-mold-500x': catalogShot('pf-b400-dust-mold-500x.jpg'),
+  'pf-b400-dairy-mix-500x': catalogShot('pf-b400-dairy-mix-500x.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
