@@ -27415,6 +27415,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-herbalfuge': catalogShot('pf-b400-herbalfuge.jpg'),
   'pf-b400-herbalax': catalogShot('pf-b400-herbalax.jpg'),
   'pf-b400-herbal-hepaclenz': catalogShot('pf-b400-herbal-hepaclenz.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas capsules. Pure Thyro 500 prints 90 capsules. Pure Thyro prints 60.
+  'pf-b400-herbal-di-retic': catalogShot('pf-b400-herbal-di-retic.jpg'),
+  'pf-b400-hayfever-sinus-complex': catalogShot('pf-b400-hayfever-sinus-complex.jpg'),
+  'pf-b400-graceful-change': catalogShot('pf-b400-graceful-change.jpg'),
+  'pf-b400-glucoease': catalogShot('pf-b400-glucoease.jpg'),
+  'pf-b400-forest-immunity': catalogShot('pf-b400-forest-immunity.jpg'),
+  'pf-b400-dermatone': catalogShot('pf-b400-dermatone.jpg'),
+  'pf-b400-cox-2-calm': catalogShot('pf-b400-cox-2-calm.jpg'),
+  'pf-b400-circutone': catalogShot('pf-b400-circutone.jpg'),
+  'pf-b400-cholestplus': catalogShot('pf-b400-cholestplus.jpg'),
+  'pf-b400-cerebrotone': catalogShot('pf-b400-cerebrotone.jpg'),
+  'pf-b400-botanifuge': catalogShot('pf-b400-botanifuge.jpg'),
+  'pf-b400-boswellia-complex': catalogShot('pf-b400-boswellia-complex.jpg'),
+  'pf-b400-black-radish-complex': catalogShot('pf-b400-black-radish-complex.jpg'),
+  'pf-b400-adaptogen-support-complex': catalogShot('pf-b400-adaptogen-support-complex.jpg'),
+  'pf-b400-pure-thyro-500': catalogShot('pf-b400-pure-thyro-500.jpg'),
+  'pf-b400-pure-thyro': catalogShot('pf-b400-pure-thyro.jpg'),
+  'pf-b400-pure-thymus': catalogShot('pf-b400-pure-thymus.jpg'),
+  'pf-b400-pure-spleen': catalogShot('pf-b400-pure-spleen.jpg'),
+  'pf-b400-pure-pituitary': catalogShot('pf-b400-pure-pituitary.jpg'),
+  'pf-b400-pure-pancreas': catalogShot('pf-b400-pure-pancreas.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
