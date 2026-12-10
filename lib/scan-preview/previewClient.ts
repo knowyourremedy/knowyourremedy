@@ -26164,6 +26164,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-mineral-complex-60-capsules': catalogShot('pf-b400-mineral-complex-60-capsules.jpg'),
   'pf-b400-mineral-complex-180-capsules': catalogShot('pf-b400-mineral-complex-180-capsules.jpg'),
   'pf-b400-magnesium-complex-180-capsules': catalogShot('pf-b400-magnesium-complex-180-capsules.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas upright fronts. Magnesium Complex 90 prints 90 capsules.
+  // Liquid Cal/Mag prints 12 fl oz. Cal/Mag Effervescent is the powder tub, 8 oz.
+  // Osteo Aid 1 and Osteo Aid 2 are different bottles.
+  'pf-b400-magnesium-complex-90-capsules': catalogShot('pf-b400-magnesium-complex-90-capsules.jpg'),
+  'pf-b400-magnesium-potassium-complex': catalogShot('pf-b400-magnesium-potassium-complex.jpg'),
+  'pf-b400-liquid-cal-mag': catalogShot('pf-b400-liquid-cal-mag.jpg'),
+  'pf-b400-gtf-200-plus': catalogShot('pf-b400-gtf-200-plus.jpg'),
+  'pf-b400-calcium-lactate-plus': catalogShot('pf-b400-calcium-lactate-plus.jpg'),
+  'pf-b400-cal-mag-effervescent': catalogShot('pf-b400-cal-mag-effervescent.jpg'),
+  'pf-b400-cal-mag-plus': catalogShot('pf-b400-cal-mag-plus.jpg'),
+  'pf-b400-female-tonic': catalogShot('pf-b400-female-tonic.jpg'),
+  'pf-b400-silicone-detox': catalogShot('pf-b400-silicone-detox.jpg'),
+  'pf-b400-urinary-aid': catalogShot('pf-b400-urinary-aid.jpg'),
+  'pf-b400-travel-aid': catalogShot('pf-b400-travel-aid.jpg'),
+  'pf-b400-trauma-aid': catalogShot('pf-b400-trauma-aid.jpg'),
+  'pf-b400-tinea-aid': catalogShot('pf-b400-tinea-aid.jpg'),
+  'pf-b400-surgical-aid': catalogShot('pf-b400-surgical-aid.jpg'),
+  'pf-b400-skin-aid': catalogShot('pf-b400-skin-aid.jpg'),
+  'pf-b400-shed-aid': catalogShot('pf-b400-shed-aid.jpg'),
+  'pf-b400-pet-immunization-aid': catalogShot('pf-b400-pet-immunization-aid.jpg'),
+  'pf-b400-osteo-aid-2': catalogShot('pf-b400-osteo-aid-2.jpg'),
+  'pf-b400-osteo-aid-1': catalogShot('pf-b400-osteo-aid-1.jpg'),
+  'pf-b400-liver-aid': catalogShot('pf-b400-liver-aid.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
