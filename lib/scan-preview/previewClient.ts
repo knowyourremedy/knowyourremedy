@@ -26395,6 +26395,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-sulphur': catalogShot('pf-b400-sulphur.jpg'),
   'pf-b400-staphysagria': catalogShot('pf-b400-staphysagria.jpg'),
   'pf-b400-spongia-tosta': catalogShot('pf-b400-spongia-tosta.jpg'),
+  // Herbs night run 2026-12-10 12:30 AM PT batch 3.
+  // Professional Formulas 1 fl oz single remedies. Each bottle prints
+  // its own name. These are not the combination droppers.
+  'pf-b400-sepia': catalogShot('pf-b400-sepia.jpg'),
+  'pf-b400-ruta-graveolens': catalogShot('pf-b400-ruta-graveolens.jpg'),
+  'pf-b400-rhus-toxicodendron': catalogShot('pf-b400-rhus-toxicodendron.jpg'),
+  'pf-b400-pulsatilla': catalogShot('pf-b400-pulsatilla.jpg'),
+  'pf-b400-phosphorus': catalogShot('pf-b400-phosphorus.jpg'),
+  'pf-b400-nux-vomica': catalogShot('pf-b400-nux-vomica.jpg'),
+  'pf-b400-mercurius-solubilis': catalogShot('pf-b400-mercurius-solubilis.jpg'),
+  'pf-b400-lycopodium-clavatum': catalogShot('pf-b400-lycopodium-clavatum.jpg'),
+  'pf-b400-ledum-palustre': catalogShot('pf-b400-ledum-palustre.jpg'),
+  'pf-b400-lachesis-mutus': catalogShot('pf-b400-lachesis-mutus.jpg'),
+  'pf-b400-kali-bichromicum': catalogShot('pf-b400-kali-bichromicum.jpg'),
+  'pf-b400-ignatia-amara': catalogShot('pf-b400-ignatia-amara.jpg'),
+  'pf-b400-hypericum-perforatum': catalogShot('pf-b400-hypericum-perforatum.jpg'),
+  'pf-b400-hepar-sulphuris-calcareum': catalogShot('pf-b400-hepar-sulphuris-calcareum.jpg'),
+  'pf-b400-gelsemium-sempervirens': catalogShot('pf-b400-gelsemium-sempervirens.jpg'),
+  'pf-b400-euphrasia-officinalis': catalogShot('pf-b400-euphrasia-officinalis.jpg'),
+  'pf-b400-eupatorium-perfoliatum': catalogShot('pf-b400-eupatorium-perfoliatum.jpg'),
+  'pf-b400-cuprum-metallicum': catalogShot('pf-b400-cuprum-metallicum.jpg'),
+  'pf-b400-chelidonium-majus': catalogShot('pf-b400-chelidonium-majus.jpg'),
+  'pf-b400-chamomilla': catalogShot('pf-b400-chamomilla.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
