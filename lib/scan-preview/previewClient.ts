@@ -27305,6 +27305,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-arnica-arnica-montana-16-fl-oz-473-ml': catalogShot('pf-b400-arnica-arnica-montana-16-fl-oz-473-ml.jpg'),
   'pf-b400-arjun-terminalia-arjuna': catalogShot('pf-b400-arjun-terminalia-arjuna.jpg'),
   'pf-b400-angelica-angelica-archangelica-8-4-fl-oz-250-ml': catalogShot('pf-b400-angelica-angelica-archangelica-8-4-fl-oz-250-ml.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas glycerites. Marshmallow in Glycerin is a different bottle from Marshmallow.
+  'pf-b400-angelica-angelica-archangelica-4-fl-oz-118-ml': catalogShot('pf-b400-angelica-angelica-archangelica-4-fl-oz-118-ml.jpg'),
+  'pf-b400-angelica-angelica-archangelica-16-fl-oz-473-ml': catalogShot('pf-b400-angelica-angelica-archangelica-16-fl-oz-473-ml.jpg'),
+  'pf-b400-andrographis-andrographis-paniculata-8-4-fl-oz-250-ml': catalogShot('pf-b400-andrographis-andrographis-paniculata-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-andrographis-andrographis-paniculata-4-fl-oz-118-ml': catalogShot('pf-b400-andrographis-andrographis-paniculata-4-fl-oz-118-ml.jpg'),
+  'pf-b400-andrographis-andrographis-paniculata-16-fl-oz-473-ml': catalogShot('pf-b400-andrographis-andrographis-paniculata-16-fl-oz-473-ml.jpg'),
+  'pf-b400-american-ginseng-panax-quinquefolius-16-fl-oz-473-ml': catalogShot('pf-b400-american-ginseng-panax-quinquefolius-16-fl-oz-473-ml.jpg'),
+  'pf-b400-american-ginseng-panax-quinquefolius-8-4-fl-oz-250-ml': catalogShot('pf-b400-american-ginseng-panax-quinquefolius-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-american-ginseng-panax-quinquefolius-4-fl-oz-118-ml': catalogShot('pf-b400-american-ginseng-panax-quinquefolius-4-fl-oz-118-ml.jpg'),
+  'pf-b400-aloe-vera-aloe-barbadensis-8-4-fl-oz-250-ml': catalogShot('pf-b400-aloe-vera-aloe-barbadensis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-aloe-vera-aloe-barbadensis-4-fl-oz-118-ml': catalogShot('pf-b400-aloe-vera-aloe-barbadensis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-aloe-vera-aloe-barbadensis-16-fl-oz-473-ml': catalogShot('pf-b400-aloe-vera-aloe-barbadensis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-alfalfa-medicago-sativa-8-4-fl-oz-250-ml': catalogShot('pf-b400-alfalfa-medicago-sativa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-alfalfa-medicago-sativa-4-fl-oz-118-ml': catalogShot('pf-b400-alfalfa-medicago-sativa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-alfalfa-medicago-sativa-16-fl-oz-473-ml': catalogShot('pf-b400-alfalfa-medicago-sativa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-agrimony-agrimonia-eupatoria-8-4-fl-oz-250-ml': catalogShot('pf-b400-agrimony-agrimonia-eupatoria-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-agrimony-agrimonia-eupatoria-4-fl-oz-118-ml': catalogShot('pf-b400-agrimony-agrimonia-eupatoria-4-fl-oz-118-ml.jpg'),
+  'pf-b400-agrimony-agrimonia-eupatoria-16-fl-oz-473-ml': catalogShot('pf-b400-agrimony-agrimonia-eupatoria-16-fl-oz-473-ml.jpg'),
+  'pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-4-fl-oz-118-ml': catalogShot('pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-8-4-fl-oz-250-ml': catalogShot('pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-16-fl-oz-473-ml': catalogShot('pf-b400-st-marys-thistle-in-glycerin-silybum-marianum-16-fl-oz-473-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
