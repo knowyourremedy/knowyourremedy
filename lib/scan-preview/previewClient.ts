@@ -26255,6 +26255,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-calendula-combination': catalogShot('pf-b400-calendula-combination.jpg'),
   'pf-b400-calcarea-combination': catalogShot('pf-b400-calcarea-combination.jpg'),
   'pf-b400-cactus-combination': catalogShot('pf-b400-cactus-combination.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas 1 fl oz droppers. Combinations print the remedy name.
+  // The organ drops print 12X and that organ.
+  'pf-b400-bryonia-combination': catalogShot('pf-b400-bryonia-combination.jpg'),
+  'pf-b400-berberis-combination': catalogShot('pf-b400-berberis-combination.jpg'),
+  'pf-b400-belladonna-combination': catalogShot('pf-b400-belladonna-combination.jpg'),
+  'pf-b400-baryta-combination': catalogShot('pf-b400-baryta-combination.jpg'),
+  'pf-b400-arsenicum-combination': catalogShot('pf-b400-arsenicum-combination.jpg'),
+  'pf-b400-arnica-combination': catalogShot('pf-b400-arnica-combination.jpg'),
+  'pf-b400-argentum-combination': catalogShot('pf-b400-argentum-combination.jpg'),
+  'pf-b400-aralia-combination': catalogShot('pf-b400-aralia-combination.jpg'),
+  'pf-b400-apis-combination': catalogShot('pf-b400-apis-combination.jpg'),
+  'pf-b400-anacardium-combination': catalogShot('pf-b400-anacardium-combination.jpg'),
+  'pf-b400-alumina-combination': catalogShot('pf-b400-alumina-combination.jpg'),
+  'pf-b400-aletris-combination': catalogShot('pf-b400-aletris-combination.jpg'),
+  'pf-b400-aesculus-combination': catalogShot('pf-b400-aesculus-combination.jpg'),
+  'pf-b400-aconitum-combination': catalogShot('pf-b400-aconitum-combination.jpg'),
+  'pf-b400-stomach-drops': catalogShot('pf-b400-stomach-drops.jpg'),
+  'pf-b400-spinal-cord-drops': catalogShot('pf-b400-spinal-cord-drops.jpg'),
+  'pf-b400-solar-plexus-drops': catalogShot('pf-b400-solar-plexus-drops.jpg'),
+  'pf-b400-small-intestine-drops': catalogShot('pf-b400-small-intestine-drops.jpg'),
+  'pf-b400-sinus-drops': catalogShot('pf-b400-sinus-drops.jpg'),
+  'pf-b400-sacral-drops': catalogShot('pf-b400-sacral-drops.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
