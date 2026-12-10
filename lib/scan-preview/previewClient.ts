@@ -26301,6 +26301,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-kidney-drops': catalogShot('pf-b400-kidney-drops.jpg'),
   'pf-b400-inner-ear-drops': catalogShot('pf-b400-inner-ear-drops.jpg'),
   'pf-b400-hypothalamus-drops': catalogShot('pf-b400-hypothalamus-drops.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas organ droppers. The 1 oz bottles print 12X.
+  // Vertebrae through Renal print 2 fl oz.
+  'pf-b400-hypogastric-nerve-plexus-drops': catalogShot('pf-b400-hypogastric-nerve-plexus-drops.jpg'),
+  'pf-b400-heart-drops-2': catalogShot('pf-b400-heart-drops-2.jpg'),
+  'pf-b400-colon-drops': catalogShot('pf-b400-colon-drops.jpg'),
+  'pf-b400-collagen-drops': catalogShot('pf-b400-collagen-drops.jpg'),
+  'pf-b400-cervical-12x': catalogShot('pf-b400-cervical-12x.jpg'),
+  'pf-b400-cartilage-drops': catalogShot('pf-b400-cartilage-drops.jpg'),
+  'pf-b400-brain-drops': catalogShot('pf-b400-brain-drops.jpg'),
+  'pf-b400-brachial-drops': catalogShot('pf-b400-brachial-drops.jpg'),
+  'pf-b400-bone-marrow-drops': catalogShot('pf-b400-bone-marrow-drops.jpg'),
+  'pf-b400-bone-drops': catalogShot('pf-b400-bone-drops.jpg'),
+  'pf-b400-bladder-drops': catalogShot('pf-b400-bladder-drops.jpg'),
+  'pf-b400-appendix-drops': catalogShot('pf-b400-appendix-drops.jpg'),
+  'pf-b400-aorta-drops': catalogShot('pf-b400-aorta-drops.jpg'),
+  'pf-b400-vertebrae-drops': catalogShot('pf-b400-vertebrae-drops.jpg'),
+  'pf-b400-tonsil-adenoid-appendix-drops': catalogShot('pf-b400-tonsil-adenoid-appendix-drops.jpg'),
+  'pf-b400-thyroid-thymus-parathyroid-drops': catalogShot('pf-b400-thyroid-thymus-parathyroid-drops.jpg'),
+  'pf-b400-thyro-drops': catalogShot('pf-b400-thyro-drops.jpg'),
+  'pf-b400-thymus-drops': catalogShot('pf-b400-thymus-drops.jpg'),
+  'pf-b400-spinal-drops': catalogShot('pf-b400-spinal-drops.jpg'),
+  'pf-b400-renal-drops': catalogShot('pf-b400-renal-drops.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
