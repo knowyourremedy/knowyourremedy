@@ -26094,6 +26094,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-cardio-clear': catalogShot('pf-b400-cardio-clear.jpg'),
   'pf-b400-d-glucarate': catalogShot('pf-b400-d-glucarate.jpg'),
   'pf-b400-bio-terrain-alkaline-caps': catalogShot('pf-b400-bio-terrain-alkaline-caps.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas upright fronts. Pancreatin 8X Plus 60 and 120,
+  // and Bromelain Papain 60 and 180, each print their own count.
+  'pf-b400-beta-sitosterol': catalogShot('pf-b400-beta-sitosterol.jpg'),
+  'pf-b400-liquid-melatonin': catalogShot('pf-b400-liquid-melatonin.jpg'),
+  'pf-b400-r-alpha-lipoic-acid-2': catalogShot('pf-b400-r-alpha-lipoic-acid-2.jpg'),
+  'pf-b400-phosphatidylserine': catalogShot('pf-b400-phosphatidylserine.jpg'),
+  'pf-b400-nadh': catalogShot('pf-b400-nadh.jpg'),
+  'pf-b400-n-acetyl-l-cysteine': catalogShot('pf-b400-n-acetyl-l-cysteine.jpg'),
+  'pf-b400-hyaluronic-acid-2': catalogShot('pf-b400-hyaluronic-acid-2.jpg'),
+  'pf-b400-dhea-capsules': catalogShot('pf-b400-dhea-capsules.jpg'),
+  'pf-b400-cetyl-myr-plus': catalogShot('pf-b400-cetyl-myr-plus.jpg'),
+  'pf-b400-beta-glucan': catalogShot('pf-b400-beta-glucan.jpg'),
+  'pf-b400-acetyl-l-carnitine': catalogShot('pf-b400-acetyl-l-carnitine.jpg'),
+  'pf-b400-amino-acid-complex': catalogShot('pf-b400-amino-acid-complex.jpg'),
+  'pf-b400-acidophilus-bifidus-high-potency-caps': catalogShot('pf-b400-acidophilus-bifidus-high-potency-caps.jpg'),
+  'pf-b400-high-potency-omega-plus': catalogShot('pf-b400-high-potency-omega-plus.jpg'),
+  'pf-b400-triple-enzyme': catalogShot('pf-b400-triple-enzyme.jpg'),
+  'pf-b400-pancreatin-8x-plus-60-capsules': catalogShot('pf-b400-pancreatin-8x-plus-60-capsules.jpg'),
+  'pf-b400-pancreatin-8x-plus-120-capsules': catalogShot('pf-b400-pancreatin-8x-plus-120-capsules.jpg'),
+  'pf-b400-pancreatin-10x-ultra': catalogShot('pf-b400-pancreatin-10x-ultra.jpg'),
+  'pf-b400-bromelain-papain-60-capsules': catalogShot('pf-b400-bromelain-papain-60-capsules.jpg'),
+  'pf-b400-bromelain-papain-180-capsules': catalogShot('pf-b400-bromelain-papain-180-capsules.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
