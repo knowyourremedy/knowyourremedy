@@ -26347,6 +26347,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-hepaticol-drops': catalogShot('pf-b400-hepaticol-drops.jpg'),
   'pf-b400-heart-lung-drops': catalogShot('pf-b400-heart-lung-drops.jpg'),
   'pf-b400-gallbladder-drops': catalogShot('pf-b400-gallbladder-drops.jpg'),
+  // Herbs night run 2026-12-10 12:30 AM PT batch 1.
+  // Professional Formulas upright fronts. The organ drops print 2 fl oz.
+  // Each RET bottle prints 1 fl oz and its own name.
+  // Cervical Drops is the 2 oz bottle, separate from Cervical 12X.
+  'pf-b400-female-endocrine-axis-drops': catalogShot('pf-b400-female-endocrine-axis-drops.jpg'),
+  'pf-b400-ear-eye-sinus-drops': catalogShot('pf-b400-ear-eye-sinus-drops.jpg'),
+  'pf-b400-cranial-sacral-drops': catalogShot('pf-b400-cranial-sacral-drops.jpg'),
+  'pf-b400-cervical-drops': catalogShot('pf-b400-cervical-drops.jpg'),
+  'pf-b400-adrenal-medulla-drops': catalogShot('pf-b400-adrenal-medulla-drops.jpg'),
+  'pf-b400-adrenal-drops': catalogShot('pf-b400-adrenal-drops.jpg'),
+  'pf-b400-adrenal-cortex-drops': catalogShot('pf-b400-adrenal-cortex-drops.jpg'),
+  'pf-b400-ret-thyroid-adrenal': catalogShot('pf-b400-ret-thyroid-adrenal.jpg'),
+  'pf-b400-ret-stomach': catalogShot('pf-b400-ret-stomach.jpg'),
+  'pf-b400-ret-spleen-pancreas': catalogShot('pf-b400-ret-spleen-pancreas.jpg'),
+  'pf-b400-ret-spirit-metaphysical': catalogShot('pf-b400-ret-spirit-metaphysical.jpg'),
+  'pf-b400-ret-small-intestine': catalogShot('pf-b400-ret-small-intestine.jpg'),
+  'pf-b400-ret-pituitary-sex': catalogShot('pf-b400-ret-pituitary-sex.jpg'),
+  'pf-b400-ret-lung': catalogShot('pf-b400-ret-lung.jpg'),
+  'pf-b400-ret-liver': catalogShot('pf-b400-ret-liver.jpg'),
+  'pf-b400-ret-large-intestine': catalogShot('pf-b400-ret-large-intestine.jpg'),
+  'pf-b400-ret-kidney': catalogShot('pf-b400-ret-kidney.jpg'),
+  'pf-b400-ret-heart': catalogShot('pf-b400-ret-heart.jpg'),
+  'pf-b400-ret-gallbladder': catalogShot('pf-b400-ret-gallbladder.jpg'),
+  'pf-b400-ret-bladder': catalogShot('pf-b400-ret-bladder.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
