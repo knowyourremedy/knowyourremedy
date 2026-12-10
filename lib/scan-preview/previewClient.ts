@@ -26465,6 +26465,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-digestive-enzyme-liquescence': catalogShot('pf-b400-digestive-enzyme-liquescence.jpg'),
   'pf-b400-degex-liquescence': catalogShot('pf-b400-degex-liquescence.jpg'),
   'pf-b400-connective-tissue-liquescence': catalogShot('pf-b400-connective-tissue-liquescence.jpg'),
+  // Herbs night run 2026-12-10 1:45 AM PT batch 3.
+  // Professional Formulas upright fronts. The liquescence bottles print
+  // 4 fl oz. The combinations print 1 fl oz and their own name.
+  'pf-b400-c-balance-liquescence': catalogShot('pf-b400-c-balance-liquescence.jpg'),
+  'pf-b400-cartilage-liquescence': catalogShot('pf-b400-cartilage-liquescence.jpg'),
+  'pf-b400-brain-enhancement-liquescence': catalogShot('pf-b400-brain-enhancement-liquescence.jpg'),
+  'pf-b400-bone-stim-liquescence': catalogShot('pf-b400-bone-stim-liquescence.jpg'),
+  'pf-b400-blood-stim-liquescence': catalogShot('pf-b400-blood-stim-liquescence.jpg'),
+  'pf-b400-b-balance-liquescence': catalogShot('pf-b400-b-balance-liquescence.jpg'),
+  'pf-b400-andro-stim-liquescence': catalogShot('pf-b400-andro-stim-liquescence.jpg'),
+  'pf-b400-amino-acid-mineral-liquescence': catalogShot('pf-b400-amino-acid-mineral-liquescence.jpg'),
+  'pf-b400-allergy-liquescence': catalogShot('pf-b400-allergy-liquescence.jpg'),
+  'pf-b400-adrenal-liquescence': catalogShot('pf-b400-adrenal-liquescence.jpg'),
+  'pf-b400-uric-acid-combination': catalogShot('pf-b400-uric-acid-combination.jpg'),
+  'pf-b400-thio-combination': catalogShot('pf-b400-thio-combination.jpg'),
+  'pf-b400-solvent-small-ring-combination': catalogShot('pf-b400-solvent-small-ring-combination.jpg'),
+  'pf-b400-simple-chlorinated-combination': catalogShot('pf-b400-simple-chlorinated-combination.jpg'),
+  'pf-b400-peroxide-combination': catalogShot('pf-b400-peroxide-combination.jpg'),
+  'pf-b400-organophosphate-combination': catalogShot('pf-b400-organophosphate-combination.jpg'),
+  'pf-b400-organic-acid-combination': catalogShot('pf-b400-organic-acid-combination.jpg'),
+  'pf-b400-nitro-thio-combination': catalogShot('pf-b400-nitro-thio-combination.jpg'),
+  'pf-b400-nitrogen-combination': catalogShot('pf-b400-nitrogen-combination.jpg'),
+  'pf-b400-large-ring-combination': catalogShot('pf-b400-large-ring-combination.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
