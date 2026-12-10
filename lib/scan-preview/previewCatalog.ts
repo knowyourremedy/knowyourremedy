@@ -25591,9 +25591,10 @@ function previewCatalogHerbsNight645Batch1() {
     if (!image || urls.has(image.url)) throw new Error(`Herbs 6:45 batch 1 reused ${file}`);
     urls.add(image.url);
   }
+  // 1 oz and 4 oz bottles print their own fluid ounces. 8 oz and the tablets stay on the wordmark.
+  assertExactCarton('ph-b390-calm-child-liquid-1', 'Planetary Herbals', 'ph-b390-calm-child-liquid-1.jpg');
+  assertExactCarton('ph-b390-calm-child-liquid-4', 'Planetary Herbals', 'ph-b390-calm-child-liquid-4.jpg');
   for (const id of [
-    'ph-b390-calm-child-liquid-1',
-    'ph-b390-calm-child-liquid-4',
     'ph-b390-calm-child-liquid-8',
     'ph-b390-calm-child-tablet-72',
     'ph-b390-calm-child-tablet-150',
