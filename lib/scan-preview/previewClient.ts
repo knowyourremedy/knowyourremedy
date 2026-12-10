@@ -26653,6 +26653,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-dna-insulin-drops': catalogShot('pf-b400-dna-insulin-drops.jpg'),
   'pf-b400-distress-drops': catalogShot('pf-b400-distress-drops.jpg'),
   'pf-b400-digestive-enzyme-drops': catalogShot('pf-b400-digestive-enzyme-drops.jpg'),
+  // Herbs night run 2026-12-10 5:30 AM PT batch 2.
+  // Professional Formulas upright fronts from professionalformulas.com.
+  // Cough Tonic prints 4 fl oz. Introvert, Extrovert, Severe, and Mild
+  // each print that word. The other fronts print 2 fl oz and their own name.
+  'pf-b400-difficulty-breathing-drops': catalogShot('pf-b400-difficulty-breathing-drops.jpg'),
+  'pf-b400-melancholy-drops-introvert': catalogShot('pf-b400-melancholy-drops-introvert.jpg'),
+  'pf-b400-melancholy-drops-extrovert': catalogShot('pf-b400-melancholy-drops-extrovert.jpg'),
+  'pf-b400-dementia-drops': catalogShot('pf-b400-dementia-drops.jpg'),
+  'pf-b400-degex-drops': catalogShot('pf-b400-degex-drops.jpg'),
+  'pf-b400-cough-tonic': catalogShot('pf-b400-cough-tonic.jpg'),
+  'pf-b400-cough-drops': catalogShot('pf-b400-cough-drops.jpg'),
+  'pf-b400-compulsive-eating-drops': catalogShot('pf-b400-compulsive-eating-drops.jpg'),
+  'pf-b400-colic-drops': catalogShot('pf-b400-colic-drops.jpg'),
+  'pf-b400-cold-flu-drops': catalogShot('pf-b400-cold-flu-drops.jpg'),
+  'pf-b400-circulation-drops': catalogShot('pf-b400-circulation-drops.jpg'),
+  'pf-b400-cerebral-blood-stim-drops': catalogShot('pf-b400-cerebral-blood-stim-drops.jpg'),
+  'pf-b400-cellular-oxygenator-drops': catalogShot('pf-b400-cellular-oxygenator-drops.jpg'),
+  'pf-b400-cell-energy-performance-drops': catalogShot('pf-b400-cell-energy-performance-drops.jpg'),
+  'pf-b400-carcinosin-miasm-drops': catalogShot('pf-b400-carcinosin-miasm-drops.jpg'),
+  'pf-b400-bronchitis-drops': catalogShot('pf-b400-bronchitis-drops.jpg'),
+  'pf-b400-blood-clenz-drops': catalogShot('pf-b400-blood-clenz-drops.jpg'),
+  'pf-b400-biotin-drops': catalogShot('pf-b400-biotin-drops.jpg'),
+  'pf-b400-attention-deficit-severe-drops': catalogShot('pf-b400-attention-deficit-severe-drops.jpg'),
+  'pf-b400-attention-deficit-mild-drops': catalogShot('pf-b400-attention-deficit-mild-drops.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
