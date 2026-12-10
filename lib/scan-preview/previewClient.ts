@@ -26997,6 +26997,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-lime-tree-tilia-x-europaea-8-4-fl-oz-250-ml': catalogShot('pf-b400-lime-tree-tilia-x-europaea-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-lime-tree-tilia-x-europaea-16-fl-oz-473-ml': catalogShot('pf-b400-lime-tree-tilia-x-europaea-16-fl-oz-473-ml.jpg'),
   'pf-b400-licorice-glycyrrhiza-glabra-8-4-fl-oz-250-ml': catalogShot('pf-b400-licorice-glycyrrhiza-glabra-8-4-fl-oz-250-ml.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas glycerites. Lichen is a different bottle from Licorice.
+  'pf-b400-licorice-glycyrrhiza-glabra-4-fl-oz-118-ml': catalogShot('pf-b400-licorice-glycyrrhiza-glabra-4-fl-oz-118-ml.jpg'),
+  'pf-b400-licorice-glycyrrhiza-glabra-16-fl-oz-473-ml': catalogShot('pf-b400-licorice-glycyrrhiza-glabra-16-fl-oz-473-ml.jpg'),
+  'pf-b400-lichen-usnea-barbata-8-4-fl-oz-250-ml': catalogShot('pf-b400-lichen-usnea-barbata-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-lichen-usnea-barbata-4-fl-oz-118-ml': catalogShot('pf-b400-lichen-usnea-barbata-4-fl-oz-118-ml.jpg'),
+  'pf-b400-lichen-usnea-barbata-16-fl-oz-473-ml': catalogShot('pf-b400-lichen-usnea-barbata-16-fl-oz-473-ml.jpg'),
+  'pf-b400-lesser-periwinkle-vinca-minor-8-4-fl-oz-250-ml': catalogShot('pf-b400-lesser-periwinkle-vinca-minor-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-lesser-periwinkle-vinca-minor-4-fl-oz-118-ml': catalogShot('pf-b400-lesser-periwinkle-vinca-minor-4-fl-oz-118-ml.jpg'),
+  'pf-b400-lesser-periwinkle-vinca-minor-16-fl-oz-473-ml': catalogShot('pf-b400-lesser-periwinkle-vinca-minor-16-fl-oz-473-ml.jpg'),
+  'pf-b400-lemon-balm-melissa-officinalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-lemon-balm-melissa-officinalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-lemon-balm-melissa-officinalis-16-fl-oz-473-ml': catalogShot('pf-b400-lemon-balm-melissa-officinalis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-lemon-balm-melissa-officinalis-4-fl-oz-118-ml': catalogShot('pf-b400-lemon-balm-melissa-officinalis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-panax-ginseng-panax-ginseng-8-4-fl-oz-250-ml': catalogShot('pf-b400-panax-ginseng-panax-ginseng-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-panax-ginseng-panax-ginseng-4-fl-oz-118-ml': catalogShot('pf-b400-panax-ginseng-panax-ginseng-4-fl-oz-118-ml.jpg'),
+  'pf-b400-panax-ginseng-panax-ginseng-16-fl-oz-473-ml': catalogShot('pf-b400-panax-ginseng-panax-ginseng-16-fl-oz-473-ml.jpg'),
+  'pf-b400-kava-kava-piper-methysticum-8-4-fl-oz-250-ml': catalogShot('pf-b400-kava-kava-piper-methysticum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-kava-kava-piper-methysticum-4-fl-oz-118-ml': catalogShot('pf-b400-kava-kava-piper-methysticum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-kava-kava-piper-methysticum-16-fl-oz-473-ml': catalogShot('pf-b400-kava-kava-piper-methysticum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-juniper-juniperus-communis-4-fl-oz-118-ml': catalogShot('pf-b400-juniper-juniperus-communis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-juniper-juniperus-communis-16-fl-oz-473-ml': catalogShot('pf-b400-juniper-juniperus-communis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-jujube-ziziphus-jujuba-8-4-fl-oz-250-ml': catalogShot('pf-b400-jujube-ziziphus-jujuba-8-4-fl-oz-250-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
