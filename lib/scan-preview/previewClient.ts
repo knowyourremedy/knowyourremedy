@@ -27129,6 +27129,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-euphorbia-euphorbia-hirta-4-fl-oz-118-ml': catalogShot('pf-b400-euphorbia-euphorbia-hirta-4-fl-oz-118-ml.jpg'),
   'pf-b400-euphorbia-euphorbia-hirta-16-fl-oz-473-ml': catalogShot('pf-b400-euphorbia-euphorbia-hirta-16-fl-oz-473-ml.jpg'),
   'pf-b400-eleuthero-eleutherococcus-senticosus-8-4-fl-oz-250-ml': catalogShot('pf-b400-eleuthero-eleutherococcus-senticosus-8-4-fl-oz-250-ml.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas glycerites. Echinacea Blend is a different bottle from Echinacea Angustifolia.
+  'pf-b400-eleuthero-eleutherococcus-senticosus-4-fl-oz-118-ml': catalogShot('pf-b400-eleuthero-eleutherococcus-senticosus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-eleuthero-eleutherococcus-senticosus-16-fl-oz-473-ml': catalogShot('pf-b400-eleuthero-eleutherococcus-senticosus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-elecampane-inula-helenium-8-4-fl-oz-250-ml': catalogShot('pf-b400-elecampane-inula-helenium-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-elecampane-inula-helenium-4-fl-oz-118-ml': catalogShot('pf-b400-elecampane-inula-helenium-4-fl-oz-118-ml.jpg'),
+  'pf-b400-elecampane-inula-helenium-16-fl-oz-473-ml': catalogShot('pf-b400-elecampane-inula-helenium-16-fl-oz-473-ml.jpg'),
+  'pf-b400-elder-berry-sambucus-nigra-8-4-fl-oz-250-ml': catalogShot('pf-b400-elder-berry-sambucus-nigra-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-elder-berry-sambucus-nigra-4-fl-oz-118-ml': catalogShot('pf-b400-elder-berry-sambucus-nigra-4-fl-oz-118-ml.jpg'),
+  'pf-b400-elder-berry-sambucus-nigra-16-fl-oz-473-ml': catalogShot('pf-b400-elder-berry-sambucus-nigra-16-fl-oz-473-ml.jpg'),
+  'pf-b400-echinacea-blend-echinacea-angustifolia-echinacea-purpurea-8-4-fl-oz-250-ml': catalogShot('pf-b400-echinacea-blend-echinacea-angustifolia-echinacea-purpurea-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-echinacea-blend-echinacea-angustifolia-echinacea-purpurea-4-fl-oz-118-ml': catalogShot('pf-b400-echinacea-blend-echinacea-angustifolia-echinacea-purpurea-4-fl-oz-118-ml.jpg'),
+  'pf-b400-echinacea-blend-echinacea-angustifolia-echinacea-purpurea-16-fl-oz-473-ml': catalogShot('pf-b400-echinacea-blend-echinacea-angustifolia-echinacea-purpurea-16-fl-oz-473-ml.jpg'),
+  'pf-b400-echinacea-angustifolia-echinacea-angustifolia-8-4-fl-oz-250-ml': catalogShot('pf-b400-echinacea-angustifolia-echinacea-angustifolia-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-echinacea-angustifolia-echinacea-angustifolia-4-fl-oz-118-ml': catalogShot('pf-b400-echinacea-angustifolia-echinacea-angustifolia-4-fl-oz-118-ml.jpg'),
+  'pf-b400-echinacea-angustifolia-echinacea-angustifolia-16-fl-oz-473-ml': catalogShot('pf-b400-echinacea-angustifolia-echinacea-angustifolia-16-fl-oz-473-ml.jpg'),
+  'pf-b400-dong-quai-angelica-sinensis-8-4-fl-oz-250-ml': catalogShot('pf-b400-dong-quai-angelica-sinensis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-dong-quai-angelica-sinensis-16-fl-oz-473-ml': catalogShot('pf-b400-dong-quai-angelica-sinensis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-dong-quai-angelica-sinensis-4-fl-oz-118-ml': catalogShot('pf-b400-dong-quai-angelica-sinensis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-devils-claw-harpagophytum-procumbens-8-4-fl-oz-250-ml': catalogShot('pf-b400-devils-claw-harpagophytum-procumbens-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-devils-claw-harpagophytum-procumbens-4-fl-oz-118-ml': catalogShot('pf-b400-devils-claw-harpagophytum-procumbens-4-fl-oz-118-ml.jpg'),
+  'pf-b400-devils-claw-harpagophytum-procumbens-16-fl-oz-473-ml': catalogShot('pf-b400-devils-claw-harpagophytum-procumbens-16-fl-oz-473-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
