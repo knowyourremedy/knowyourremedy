@@ -26418,6 +26418,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-cuprum-metallicum': catalogShot('pf-b400-cuprum-metallicum.jpg'),
   'pf-b400-chelidonium-majus': catalogShot('pf-b400-chelidonium-majus.jpg'),
   'pf-b400-chamomilla': catalogShot('pf-b400-chamomilla.jpg'),
+  // Herbs night run 2026-12-10 1:45 AM PT batch 1.
+  // Professional Formulas upright fronts. The single remedies print
+  // 1 fl oz and their own name. The liquescence bottles print 4 fl oz
+  // and their own name. These are not the combination droppers.
+  'pf-b400-carbo-vegetabilis': catalogShot('pf-b400-carbo-vegetabilis.jpg'),
+  'pf-b400-cantharis': catalogShot('pf-b400-cantharis.jpg'),
+  'pf-b400-calcarea-carbonica': catalogShot('pf-b400-calcarea-carbonica.jpg'),
+  'pf-b400-bryonia': catalogShot('pf-b400-bryonia.jpg'),
+  'pf-b400-berberis-vulgaris': catalogShot('pf-b400-berberis-vulgaris.jpg'),
+  'pf-b400-belladonna': catalogShot('pf-b400-belladonna.jpg'),
+  'pf-b400-arsenicum-album': catalogShot('pf-b400-arsenicum-album.jpg'),
+  'pf-b400-arnica-montana': catalogShot('pf-b400-arnica-montana.jpg'),
+  'pf-b400-apis-mellifica': catalogShot('pf-b400-apis-mellifica.jpg'),
+  'pf-b400-aconitum-napellus': catalogShot('pf-b400-aconitum-napellus.jpg'),
+  'pf-b400-whole-body-detox-liquescence': catalogShot('pf-b400-whole-body-detox-liquescence.jpg'),
+  'pf-b400-turskas-liquescence': catalogShot('pf-b400-turskas-liquescence.jpg'),
+  'pf-b400-thyroid-liquescence': catalogShot('pf-b400-thyroid-liquescence.jpg'),
+  'pf-b400-spleen-thymus-liquescence': catalogShot('pf-b400-spleen-thymus-liquescence.jpg'),
+  'pf-b400-spleen-stim-liquescence': catalogShot('pf-b400-spleen-stim-liquescence.jpg'),
+  'pf-b400-skin-balance-liquescence': catalogShot('pf-b400-skin-balance-liquescence.jpg'),
+  'pf-b400-serotonin-dopamine-liquescence': catalogShot('pf-b400-serotonin-dopamine-liquescence.jpg'),
+  'pf-b400-same-liquescence': catalogShot('pf-b400-same-liquescence.jpg'),
+  'pf-b400-pituitary-liquescence': catalogShot('pf-b400-pituitary-liquescence.jpg'),
+  'pf-b400-pineal-liquescence': catalogShot('pf-b400-pineal-liquescence.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
