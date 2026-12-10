@@ -26677,6 +26677,31 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-biotin-drops': catalogShot('pf-b400-biotin-drops.jpg'),
   'pf-b400-attention-deficit-severe-drops': catalogShot('pf-b400-attention-deficit-severe-drops.jpg'),
   'pf-b400-attention-deficit-mild-drops': catalogShot('pf-b400-attention-deficit-mild-drops.jpg'),
+  // Herbs night run 2026-12-10 5:30 AM PT batch 3.
+  // Professional Formulas upright fronts from professionalformulas.com.
+  // Anti-Smoking I and II each print that numeral. Silicea, Natrum
+  // Sulphuricum, and Natrum Phosphoricum print the salt name.
+  // Every front prints 2 fl oz.
+  'pf-b400-asthma-drops': catalogShot('pf-b400-asthma-drops.jpg'),
+  'pf-b400-anxious-drops': catalogShot('pf-b400-anxious-drops.jpg'),
+  'pf-b400-anti-stress-drops': catalogShot('pf-b400-anti-stress-drops.jpg'),
+  'pf-b400-anti-smoking-ii-drops': catalogShot('pf-b400-anti-smoking-ii-drops.jpg'),
+  'pf-b400-anti-smoking-i-drops': catalogShot('pf-b400-anti-smoking-i-drops.jpg'),
+  'pf-b400-anti-scar-drops': catalogShot('pf-b400-anti-scar-drops.jpg'),
+  'pf-b400-anti-inflammation-drops': catalogShot('pf-b400-anti-inflammation-drops.jpg'),
+  'pf-b400-anti-hives-drops': catalogShot('pf-b400-anti-hives-drops.jpg'),
+  'pf-b400-anti-diarrhea-drops': catalogShot('pf-b400-anti-diarrhea-drops.jpg'),
+  'pf-b400-melancholy-drops': catalogShot('pf-b400-melancholy-drops.jpg'),
+  'pf-b400-anti-constipation-drops': catalogShot('pf-b400-anti-constipation-drops.jpg'),
+  'pf-b400-angina-drops': catalogShot('pf-b400-angina-drops.jpg'),
+  'pf-b400-alopecia-formula': catalogShot('pf-b400-alopecia-formula.jpg'),
+  'pf-b400-a-l-o-liquid-drops': catalogShot('pf-b400-a-l-o-liquid-drops.jpg'),
+  'pf-b400-adjustment-disorders-formula': catalogShot('pf-b400-adjustment-disorders-formula.jpg'),
+  'pf-b400-acne-drops': catalogShot('pf-b400-acne-drops.jpg'),
+  'pf-b400-abdominal-pain-drops': catalogShot('pf-b400-abdominal-pain-drops.jpg'),
+  'pf-b400-silicea': catalogShot('pf-b400-silicea.jpg'),
+  'pf-b400-natrum-sulphuricum': catalogShot('pf-b400-natrum-sulphuricum.jpg'),
+  'pf-b400-natrum-phosphoricum': catalogShot('pf-b400-natrum-phosphoricum.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
