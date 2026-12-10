@@ -27239,6 +27239,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-burdock-arctium-lappa-16-fl-oz-473-ml': catalogShot('pf-b400-burdock-arctium-lappa-16-fl-oz-473-ml.jpg'),
   'pf-b400-bupleurum-bupleurum-chinense-8-4-fl-oz-250-ml': catalogShot('pf-b400-bupleurum-bupleurum-chinense-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-bupleurum-bupleurum-chinense-4-fl-oz-118-ml': catalogShot('pf-b400-bupleurum-bupleurum-chinense-4-fl-oz-118-ml.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas glycerites. Black Walnut Hulls is a different bottle from Black Walnut.
+  'pf-b400-bupleurum-bupleurum-chinense-16-fl-oz-473-ml': catalogShot('pf-b400-bupleurum-bupleurum-chinense-16-fl-oz-473-ml.jpg'),
+  'pf-b400-bugleweed-lycopus-virginicus-8-4-fl-oz-250-ml': catalogShot('pf-b400-bugleweed-lycopus-virginicus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-bugleweed-lycopus-virginicus-4-fl-oz-118-ml': catalogShot('pf-b400-bugleweed-lycopus-virginicus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-bugleweed-lycopus-virginicus-16-fl-oz-473-ml': catalogShot('pf-b400-bugleweed-lycopus-virginicus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-buchu-agathosma-betulina-8-4-fl-oz-250-ml': catalogShot('pf-b400-buchu-agathosma-betulina-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-boswellia-boswellia-serrata-8-4-fl-oz-250-ml': catalogShot('pf-b400-boswellia-boswellia-serrata-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-boswellia-boswellia-serrata-4-fl-oz-118-ml': catalogShot('pf-b400-boswellia-boswellia-serrata-4-fl-oz-118-ml.jpg'),
+  'pf-b400-boswellia-boswellia-serrata-16-fl-oz-473-ml': catalogShot('pf-b400-boswellia-boswellia-serrata-16-fl-oz-473-ml.jpg'),
+  'pf-b400-blue-vervain-verbena-hastata-8-4-fl-oz-250-ml': catalogShot('pf-b400-blue-vervain-verbena-hastata-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-blue-vervain-verbena-hastata-4-fl-oz-118-ml': catalogShot('pf-b400-blue-vervain-verbena-hastata-4-fl-oz-118-ml.jpg'),
+  'pf-b400-blue-vervain-verbena-hastata-16-fl-oz-473-ml': catalogShot('pf-b400-blue-vervain-verbena-hastata-16-fl-oz-473-ml.jpg'),
+  'pf-b400-blue-flag-iris-versicolor': catalogShot('pf-b400-blue-flag-iris-versicolor.jpg'),
+  'pf-b400-blue-cohosh-caulophyllum-thalictroides-16-fl-oz-473-ml': catalogShot('pf-b400-blue-cohosh-caulophyllum-thalictroides-16-fl-oz-473-ml.jpg'),
+  'pf-b400-blue-cohosh-caulophyllum-thalictroides-8-4-fl-oz-250-ml': catalogShot('pf-b400-blue-cohosh-caulophyllum-thalictroides-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-blue-cohosh-caulophyllum-thalictroides-4-fl-oz-118-ml': catalogShot('pf-b400-blue-cohosh-caulophyllum-thalictroides-4-fl-oz-118-ml.jpg'),
+  'pf-b400-bloodroot-sanguinaria-canadensis-8-4-fl-oz-250-ml': catalogShot('pf-b400-bloodroot-sanguinaria-canadensis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-bloodroot-sanguinaria-canadensis-4-fl-oz-118-ml': catalogShot('pf-b400-bloodroot-sanguinaria-canadensis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-bloodroot-sanguinaria-canadensis-16-fl-oz-473-ml': catalogShot('pf-b400-bloodroot-sanguinaria-canadensis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-bladderwrack-fucus-vesiculosus-8-4-fl-oz-250-ml': catalogShot('pf-b400-bladderwrack-fucus-vesiculosus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-bladderwrack-fucus-vesiculosus-4-fl-oz-118-ml': catalogShot('pf-b400-bladderwrack-fucus-vesiculosus-4-fl-oz-118-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
