@@ -27393,6 +27393,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-silymarin': catalogShot('pf-b400-silymarin.jpg'),
   'pf-b400-goldenseal': catalogShot('pf-b400-goldenseal.jpg'),
   'pf-b400-ginkgo-biloba': catalogShot('pf-b400-ginkgo-biloba.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas capsules. Cilantro capsules are a different bottle from the glycerite and the 4 oz liquid.
+  'pf-b400-cilantro': catalogShot('pf-b400-cilantro.jpg'),
+  'pf-b400-chastetree': catalogShot('pf-b400-chastetree.jpg'),
+  'pf-b400-borage-seed-oil': catalogShot('pf-b400-borage-seed-oil.jpg'),
+  'pf-b400-bearberry': catalogShot('pf-b400-bearberry.jpg'),
+  'pf-b400-vascutone': catalogShot('pf-b400-vascutone.jpg'),
+  'pf-b400-urotone': catalogShot('pf-b400-urotone.jpg'),
+  'pf-b400-respiratone': catalogShot('pf-b400-respiratone.jpg'),
+  'pf-b400-phytometabolize': catalogShot('pf-b400-phytometabolize.jpg'),
+  'pf-b400-phytocalm': catalogShot('pf-b400-phytocalm.jpg'),
+  'pf-b400-muscle-calm': catalogShot('pf-b400-muscle-calm.jpg'),
+  'pf-b400-male-pro': catalogShot('pf-b400-male-pro.jpg'),
+  'pf-b400-joint-plus': catalogShot('pf-b400-joint-plus.jpg'),
+  'pf-b400-intestone': catalogShot('pf-b400-intestone.jpg'),
+  'pf-b400-intesticalm': catalogShot('pf-b400-intesticalm.jpg'),
+  'pf-b400-immunotone': catalogShot('pf-b400-immunotone.jpg'),
+  'pf-b400-hyperease': catalogShot('pf-b400-hyperease.jpg'),
+  'pf-b400-herbalgesic': catalogShot('pf-b400-herbalgesic.jpg'),
+  'pf-b400-herbalfuge': catalogShot('pf-b400-herbalfuge.jpg'),
+  'pf-b400-herbalax': catalogShot('pf-b400-herbalax.jpg'),
+  'pf-b400-herbal-hepaclenz': catalogShot('pf-b400-herbal-hepaclenz.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
