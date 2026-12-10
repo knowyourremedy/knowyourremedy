@@ -27459,6 +27459,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-osseous-apatite-complex-60-capsules': catalogShot('pf-b400-osseous-apatite-complex-60-capsules.jpg'),
   'pf-b400-osseous-apatite-complex-180-capsules': catalogShot('pf-b400-osseous-apatite-complex-180-capsules.jpg'),
   'pf-b400-neuro-medulla-complex': catalogShot('pf-b400-neuro-medulla-complex.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas. Turmeric liquid is a different bottle from the turmeric capsules.
+  'pf-b400-metabolic-complex-60-capsules': catalogShot('pf-b400-metabolic-complex-60-capsules.jpg'),
+  'pf-b400-metabolic-complex-180-capsules': catalogShot('pf-b400-metabolic-complex-180-capsules.jpg'),
+  'pf-b400-lymph-spleen-complex': catalogShot('pf-b400-lymph-spleen-complex.jpg'),
+  'pf-b400-immustim-complex-60-capsules': catalogShot('pf-b400-immustim-complex-60-capsules.jpg'),
+  'pf-b400-immustim-complex-180-capsules': catalogShot('pf-b400-immustim-complex-180-capsules.jpg'),
+  'pf-b400-hemato-complex': catalogShot('pf-b400-hemato-complex.jpg'),
+  'pf-b400-gi-complex': catalogShot('pf-b400-gi-complex.jpg'),
+  'pf-b400-endocrine-complex': catalogShot('pf-b400-endocrine-complex.jpg'),
+  'pf-b400-collagen-complex-60-capsules': catalogShot('pf-b400-collagen-complex-60-capsules.jpg'),
+  'pf-b400-cardio-complex': catalogShot('pf-b400-cardio-complex.jpg'),
+  'pf-b400-adrenal-complex-180-capsules': catalogShot('pf-b400-adrenal-complex-180-capsules.jpg'),
+  'pf-b400-adrenal-complex-60-capsules': catalogShot('pf-b400-adrenal-complex-60-capsules.jpg'),
+  'pf-b400-turmeric-curcuma-longa-8-4-fl-oz-250-ml': catalogShot('pf-b400-turmeric-curcuma-longa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-turmeric-curcuma-longa-4-fl-oz-118-ml': catalogShot('pf-b400-turmeric-curcuma-longa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-turmeric-curcuma-longa-16-fl-oz-473-ml': catalogShot('pf-b400-turmeric-curcuma-longa-16-fl-oz-473-ml.jpg'),
+  'pf-b401-liquid-pregnenolone-2': catalogShot('pf-b401-liquid-pregnenolone-2.jpg'),
+  'pf-b402-liquid-dhea-2': catalogShot('pf-b402-liquid-dhea-2.jpg'),
+  'pf-b402-ubiquinol-100-60': catalogShot('pf-b402-ubiquinol-100-60.jpg'),
+  'pf-b402-alka-calm': catalogShot('pf-b402-alka-calm.jpg'),
+  'pf-b402-chewable-vitamin-mineral-complex-90': catalogShot('pf-b402-chewable-vitamin-mineral-complex-90.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
