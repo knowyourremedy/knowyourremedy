@@ -25958,6 +25958,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'cellcore-b397-viradchem-binder': catalogShot('cellcore-b397-viradchem-binder.jpg'),
   'cellcore-b398-ct-biotic': catalogShot('cellcore-b398-ct-biotic.jpg'),
   'cellcore-b398-is-borr-4': catalogShot('cellcore-b398-is-borr-4.jpg'),
+  // Herbs daytime session batch 2.
+  // Remaining CellCore fronts, then Professional Formulas upright fronts.
+  // Each front prints its own name, count, or formula code.
+  'cellcore-b398-me-support-2': catalogShot('cellcore-b398-me-support-2.jpg'),
+  'cellcore-b398-metabolic-activator-2': catalogShot('cellcore-b398-metabolic-activator-2.jpg'),
+  'cellcore-b398-mitoactive': catalogShot('cellcore-b398-mitoactive.jpg'),
+  'cellcore-b398-para-4': catalogShot('cellcore-b398-para-4.jpg'),
+  'cellcore-b398-s-tro': catalogShot('cellcore-b398-s-tro.jpg'),
+  'pf-b399-grapefruit-seed-extract-2': catalogShot('pf-b399-grapefruit-seed-extract-2.jpg'),
+  'pf-b399-d-ribose-180': catalogShot('pf-b399-d-ribose-180.jpg'),
+  'pf-b399-probiotic-complex-60': catalogShot('pf-b399-probiotic-complex-60.jpg'),
+  'pf-b399-evening-primrose-oil-90': catalogShot('pf-b399-evening-primrose-oil-90.jpg'),
+  'pf-b400-u710': catalogShot('pf-b400-u710.jpg'),
+  'pf-b400-u37': catalogShot('pf-b400-u37.jpg'),
+  'pf-b400-u10': catalogShot('pf-b400-u10.jpg'),
+  'pf-b400-u27': catalogShot('pf-b400-u27.jpg'),
+  'pf-b400-u15': catalogShot('pf-b400-u15.jpg'),
+  'pf-b400-u8': catalogShot('pf-b400-u8.jpg'),
+  'pf-b400-u258': catalogShot('pf-b400-u258.jpg'),
+  'pf-b400-u243': catalogShot('pf-b400-u243.jpg'),
+  'pf-b400-u50': catalogShot('pf-b400-u50.jpg'),
+  'pf-b400-u48': catalogShot('pf-b400-u48.jpg'),
+  'pf-b400-u20': catalogShot('pf-b400-u20.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
