@@ -26930,6 +26930,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-pau-darco-tabebuia-avellanedae-16-fl-oz-473-ml': catalogShot('pf-b400-pau-darco-tabebuia-avellanedae-16-fl-oz-473-ml.jpg'),
   'pf-b400-passionflower-passiflora-incarnata-8-4-fl-oz-250-ml': catalogShot('pf-b400-passionflower-passiflora-incarnata-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-passionflower-passiflora-incarnata-16-fl-oz-473-ml': catalogShot('pf-b400-passionflower-passiflora-incarnata-16-fl-oz-473-ml.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas glycerites. Each bottle prints its own herb and size.
+  // Oats Flowering Tops is a different bottle from Oats.
+  'pf-b400-passionflower-passiflora-incarnata-4-fl-oz-118-ml': catalogShot('pf-b400-passionflower-passiflora-incarnata-4-fl-oz-118-ml.jpg'),
+  'pf-b400-osha-ligusticum-porteri-8-4-fl-oz-250-ml': catalogShot('pf-b400-osha-ligusticum-porteri-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-osha-ligusticum-porteri-4-fl-oz-118-ml': catalogShot('pf-b400-osha-ligusticum-porteri-4-fl-oz-118-ml.jpg'),
+  'pf-b400-osha-ligusticum-porteri-16-fl-oz-473-ml': catalogShot('pf-b400-osha-ligusticum-porteri-16-fl-oz-473-ml.jpg'),
+  'pf-b400-oregon-mountain-grape-mahonia-aquifolium-8-4-fl-oz-250-ml': catalogShot('pf-b400-oregon-mountain-grape-mahonia-aquifolium-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-oregon-mountain-grape-mahonia-aquifolium-4-fl-oz-118-ml': catalogShot('pf-b400-oregon-mountain-grape-mahonia-aquifolium-4-fl-oz-118-ml.jpg'),
+  'pf-b400-oregon-mountain-grape-mahonia-aquifolium-16-fl-oz-473-ml': catalogShot('pf-b400-oregon-mountain-grape-mahonia-aquifolium-16-fl-oz-473-ml.jpg'),
+  'pf-b400-olive-olea-europaea-8-4-fl-oz-250-ml': catalogShot('pf-b400-olive-olea-europaea-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-olive-olea-europaea-16-fl-oz-473-ml': catalogShot('pf-b400-olive-olea-europaea-16-fl-oz-473-ml.jpg'),
+  'pf-b400-olive-olea-europaea-4-fl-oz-118-ml': catalogShot('pf-b400-olive-olea-europaea-4-fl-oz-118-ml.jpg'),
+  'pf-b400-oats-flowering-tops-avena-sativa-8-4-fl-oz-250-ml': catalogShot('pf-b400-oats-flowering-tops-avena-sativa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-oats-flowering-tops-avena-sativa-4-fl-oz-118-ml': catalogShot('pf-b400-oats-flowering-tops-avena-sativa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-oats-flowering-tops-avena-sativa-16-fl-oz-473-ml': catalogShot('pf-b400-oats-flowering-tops-avena-sativa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-oats-avena-sativa-8-4-fl-oz-250-ml': catalogShot('pf-b400-oats-avena-sativa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-oats-avena-sativa-4-fl-oz-118-ml': catalogShot('pf-b400-oats-avena-sativa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-oats-avena-sativa-16-fl-oz-473-ml': catalogShot('pf-b400-oats-avena-sativa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-new-jersey-tea-ceanothus-americanus-8-4-fl-oz-250-ml': catalogShot('pf-b400-new-jersey-tea-ceanothus-americanus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-new-jersey-tea-ceanothus-americanus-4-fl-oz-118-ml': catalogShot('pf-b400-new-jersey-tea-ceanothus-americanus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-new-jersey-tea-ceanothus-americanus-16-fl-oz-473-ml': catalogShot('pf-b400-new-jersey-tea-ceanothus-americanus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-nettle-root-urtica-dioica-8-4-fl-oz-250-ml': catalogShot('pf-b400-nettle-root-urtica-dioica-8-4-fl-oz-250-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
