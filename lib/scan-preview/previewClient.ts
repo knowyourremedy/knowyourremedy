@@ -26864,6 +26864,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-rosemary-rosmarinus-officinalis-4-fl-oz-118-ml': catalogShot('pf-b400-rosemary-rosmarinus-officinalis-4-fl-oz-118-ml.jpg'),
   'pf-b400-rosemary-rosmarinus-officinalis-16-fl-oz-473-ml': catalogShot('pf-b400-rosemary-rosmarinus-officinalis-16-fl-oz-473-ml.jpg'),
   'pf-b400-rhubarb-rheum-palmatum-8-4-fl-oz-250-ml': catalogShot('pf-b400-rhubarb-rheum-palmatum-8-4-fl-oz-250-ml.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas glycerites. Each bottle prints its own herb and size.
+  'pf-b400-rhubarb-rheum-palmatum-4-fl-oz-118-ml': catalogShot('pf-b400-rhubarb-rheum-palmatum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-rhubarb-rheum-palmatum-16-fl-oz-473-ml': catalogShot('pf-b400-rhubarb-rheum-palmatum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-golden-root-rhodiola-rosea-8-4-fl-oz-250-ml': catalogShot('pf-b400-golden-root-rhodiola-rosea-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-golden-root-rhodiola-rosea-4-fl-oz-118-ml': catalogShot('pf-b400-golden-root-rhodiola-rosea-4-fl-oz-118-ml.jpg'),
+  'pf-b400-golden-root-rhodiola-rosea-16-fl-oz-473-ml': catalogShot('pf-b400-golden-root-rhodiola-rosea-16-fl-oz-473-ml.jpg'),
+  'pf-b400-reishi-ganoderma-lucidum-8-4-fl-oz-250-ml': catalogShot('pf-b400-reishi-ganoderma-lucidum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-reishi-ganoderma-lucidum-4-fl-oz-118-ml': catalogShot('pf-b400-reishi-ganoderma-lucidum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-reishi-ganoderma-lucidum-16-fl-oz-473-ml': catalogShot('pf-b400-reishi-ganoderma-lucidum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-rehmannia-rehmannia-glutinosa-8-4-fl-oz-250-ml': catalogShot('pf-b400-rehmannia-rehmannia-glutinosa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-rehmannia-rehmannia-glutinosa-4-fl-oz-118-ml': catalogShot('pf-b400-rehmannia-rehmannia-glutinosa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-rehmannia-rehmannia-glutinosa-16-fl-oz-473-ml': catalogShot('pf-b400-rehmannia-rehmannia-glutinosa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-red-sage-salvia-miltiorrhiza-8-4-fl-oz-250-ml': catalogShot('pf-b400-red-sage-salvia-miltiorrhiza-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-red-sage-salvia-miltiorrhiza-4-fl-oz-118-ml': catalogShot('pf-b400-red-sage-salvia-miltiorrhiza-4-fl-oz-118-ml.jpg'),
+  'pf-b400-red-sage-salvia-miltiorrhiza-16-fl-oz-473-ml': catalogShot('pf-b400-red-sage-salvia-miltiorrhiza-16-fl-oz-473-ml.jpg'),
+  'pf-b400-red-clover-trifolium-pratense-8-4-fl-oz-250-ml': catalogShot('pf-b400-red-clover-trifolium-pratense-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-red-clover-trifolium-pratense-4-fl-oz-118-ml': catalogShot('pf-b400-red-clover-trifolium-pratense-4-fl-oz-118-ml.jpg'),
+  'pf-b400-red-clover-trifolium-pratense-16-fl-oz-473-ml': catalogShot('pf-b400-red-clover-trifolium-pratense-16-fl-oz-473-ml.jpg'),
+  'pf-b400-rauwolfia-rauwolfia-spp-8-4-fl-oz-250-ml': catalogShot('pf-b400-rauwolfia-rauwolfia-spp-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-rauwolfia-rauwolfia-spp-4-fl-oz-118-ml': catalogShot('pf-b400-rauwolfia-rauwolfia-spp-4-fl-oz-118-ml.jpg'),
+  'pf-b400-rauwolfia-rauwolfia-spp-16-fl-oz-473-ml': catalogShot('pf-b400-rauwolfia-rauwolfia-spp-16-fl-oz-473-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
