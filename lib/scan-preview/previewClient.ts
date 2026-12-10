@@ -25814,6 +25814,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-ginger-dginger04': catalogShot('herb-pharm-ginger-dginger04.jpg'),
   'herb-pharm-gentian-dgent01': catalogShot('herb-pharm-gentian-dgent01.jpg'),
   'herb-pharm-fenugreek-dfenu01': catalogShot('herb-pharm-fenugreek-dfenu01.jpg'),
+  // Herbs daytime session batch 2.
+  // Herb Pharm fronts. Garlic, elecampane, dandelion, damiana, and
+  // stoneroot each print their own size. Dandelion lists 4 oz before 1 oz.
+  'herb-pharm-fenugreek-dfenu04': catalogShot('herb-pharm-fenugreek-dfenu04.jpg'),
+  'herb-pharm-garlic-dgar01': catalogShot('herb-pharm-garlic-dgar01.jpg'),
+  'herb-pharm-garlic-dgar04': catalogShot('herb-pharm-garlic-dgar04.jpg'),
+  'herb-pharm-fringe-tree-dfring01': catalogShot('herb-pharm-fringe-tree-dfring01.jpg'),
+  'herb-pharm-eyebright-deye01': catalogShot('herb-pharm-eyebright-deye01.jpg'),
+  'herb-pharm-elecampane-deleca01': catalogShot('herb-pharm-elecampane-deleca01.jpg'),
+  'herb-pharm-elecampane-deleca04': catalogShot('herb-pharm-elecampane-deleca04.jpg'),
+  'herb-pharm-elder-delder01': catalogShot('herb-pharm-elder-delder01.jpg'),
+  'herb-pharm-dragons-blood-ddrag01': catalogShot('herb-pharm-dragons-blood-ddrag01.jpg'),
+  'herb-pharm-devils-club-ddclub01': catalogShot('herb-pharm-devils-club-ddclub01.jpg'),
+  'herb-pharm-dandelion-ddand04': catalogShot('herb-pharm-dandelion-ddand04.jpg'),
+  'herb-pharm-dandelion-ddand01': catalogShot('herb-pharm-dandelion-ddand01.jpg'),
+  'herb-pharm-devils-claw-ddclaw01': catalogShot('herb-pharm-devils-claw-ddclaw01.jpg'),
+  'herb-pharm-damiana-ddami01': catalogShot('herb-pharm-damiana-ddami01.jpg'),
+  'herb-pharm-damiana-ddami04': catalogShot('herb-pharm-damiana-ddami04.jpg'),
+  'herb-pharm-cranberry-dcran01': catalogShot('herb-pharm-cranberry-dcran01.jpg'),
+  'herb-pharm-cotton-dcotton01': catalogShot('herb-pharm-cotton-dcotton01.jpg'),
+  'herb-pharm-stoneroot-blend-dcoll01': catalogShot('herb-pharm-stoneroot-blend-dcoll01.jpg'),
+  'herb-pharm-stoneroot-blend-dcoll04': catalogShot('herb-pharm-stoneroot-blend-dcoll04.jpg'),
+  'herb-pharm-coleus-forskohlii-dcole01': catalogShot('herb-pharm-coleus-forskohlii-dcole01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
