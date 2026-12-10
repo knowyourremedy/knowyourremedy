@@ -26908,6 +26908,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-poke-root-phytolacca-decandra-8-4-fl-oz-250-ml': catalogShot('pf-b400-poke-root-phytolacca-decandra-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-poke-root-phytolacca-decandra-4-fl-oz-118-ml': catalogShot('pf-b400-poke-root-phytolacca-decandra-4-fl-oz-118-ml.jpg'),
   'pf-b400-poke-root-phytolacca-decandra-16-fl-oz-473-ml': catalogShot('pf-b400-poke-root-phytolacca-decandra-16-fl-oz-473-ml.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas glycerites. Each bottle prints its own herb and size.
+  'pf-b400-pleurisy-asclepias-tuberosa-8-4-fl-oz-250-ml': catalogShot('pf-b400-pleurisy-asclepias-tuberosa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-pleurisy-asclepias-tuberosa-4-fl-oz-118-ml': catalogShot('pf-b400-pleurisy-asclepias-tuberosa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-pleurisy-asclepias-tuberosa-16-fl-oz-473-ml': catalogShot('pf-b400-pleurisy-asclepias-tuberosa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-plantain-plantago-major-8-4-fl-oz-250-ml': catalogShot('pf-b400-plantain-plantago-major-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-plantain-plantago-major-16-fl-oz-473-ml': catalogShot('pf-b400-plantain-plantago-major-16-fl-oz-473-ml.jpg'),
+  'pf-b400-picrorhiza-picrorhiza-kurroa-8-4-fl-oz-250-ml': catalogShot('pf-b400-picrorhiza-picrorhiza-kurroa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-picrorhiza-picrorhiza-kurroa-16-fl-oz-473-ml': catalogShot('pf-b400-picrorhiza-picrorhiza-kurroa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-phyllanthus-phyllanthus-amarus-16-fl-oz-473-ml': catalogShot('pf-b400-phyllanthus-phyllanthus-amarus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-phyllanthus-phyllanthus-amarus-8-4-fl-oz-250-ml': catalogShot('pf-b400-phyllanthus-phyllanthus-amarus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-phyllanthus-phyllanthus-amarus-4-fl-oz-118-ml': catalogShot('pf-b400-phyllanthus-phyllanthus-amarus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-peppermint-mentha-x-piperita-8-4-fl-oz-250-ml': catalogShot('pf-b400-peppermint-mentha-x-piperita-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-peppermint-mentha-x-piperita-16-fl-oz-473-ml': catalogShot('pf-b400-peppermint-mentha-x-piperita-16-fl-oz-473-ml.jpg'),
+  'pf-b400-peony-paeonia-lactiflora-8-4-fl-oz-250-ml': catalogShot('pf-b400-peony-paeonia-lactiflora-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-peony-paeonia-lactiflora-4-fl-oz-118-ml': catalogShot('pf-b400-peony-paeonia-lactiflora-4-fl-oz-118-ml.jpg'),
+  'pf-b400-peony-paeonia-lactiflora-16-fl-oz-473-ml': catalogShot('pf-b400-peony-paeonia-lactiflora-16-fl-oz-473-ml.jpg'),
+  'pf-b400-pau-darco-tabebuia-avellanedae-8-4-fl-oz-250-ml': catalogShot('pf-b400-pau-darco-tabebuia-avellanedae-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-pau-darco-tabebuia-avellanedae-4-fl-oz-118-ml': catalogShot('pf-b400-pau-darco-tabebuia-avellanedae-4-fl-oz-118-ml.jpg'),
+  'pf-b400-pau-darco-tabebuia-avellanedae-16-fl-oz-473-ml': catalogShot('pf-b400-pau-darco-tabebuia-avellanedae-16-fl-oz-473-ml.jpg'),
+  'pf-b400-passionflower-passiflora-incarnata-8-4-fl-oz-250-ml': catalogShot('pf-b400-passionflower-passiflora-incarnata-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-passionflower-passiflora-incarnata-16-fl-oz-473-ml': catalogShot('pf-b400-passionflower-passiflora-incarnata-16-fl-oz-473-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
