@@ -26953,6 +26953,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-new-jersey-tea-ceanothus-americanus-4-fl-oz-118-ml': catalogShot('pf-b400-new-jersey-tea-ceanothus-americanus-4-fl-oz-118-ml.jpg'),
   'pf-b400-new-jersey-tea-ceanothus-americanus-16-fl-oz-473-ml': catalogShot('pf-b400-new-jersey-tea-ceanothus-americanus-16-fl-oz-473-ml.jpg'),
   'pf-b400-nettle-root-urtica-dioica-8-4-fl-oz-250-ml': catalogShot('pf-b400-nettle-root-urtica-dioica-8-4-fl-oz-250-ml.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas glycerites. Nettle Leaves is a different bottle from Nettle Root.
+  'pf-b400-nettle-root-urtica-dioica-4-fl-oz-118-ml': catalogShot('pf-b400-nettle-root-urtica-dioica-4-fl-oz-118-ml.jpg'),
+  'pf-b400-nettle-root-urtica-dioica-16-fl-oz-473-ml': catalogShot('pf-b400-nettle-root-urtica-dioica-16-fl-oz-473-ml.jpg'),
+  'pf-b400-nettle-leaves-urtica-dioica-8-4-fl-oz-250-ml': catalogShot('pf-b400-nettle-leaves-urtica-dioica-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-nettle-leaves-urtica-dioica-4-fl-oz-118-ml': catalogShot('pf-b400-nettle-leaves-urtica-dioica-4-fl-oz-118-ml.jpg'),
+  'pf-b400-nettle-leaves-urtica-dioica-16-fl-oz-473-ml': catalogShot('pf-b400-nettle-leaves-urtica-dioica-16-fl-oz-473-ml.jpg'),
+  'pf-b400-neem-azadirachta-indica-16-fl-oz-473-ml': catalogShot('pf-b400-neem-azadirachta-indica-16-fl-oz-473-ml.jpg'),
+  'pf-b400-neem-azadirachta-indica-8-4-fl-oz-250-ml': catalogShot('pf-b400-neem-azadirachta-indica-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-neem-azadirachta-indica-4-fl-oz-118-ml': catalogShot('pf-b400-neem-azadirachta-indica-4-fl-oz-118-ml.jpg'),
+  'pf-b400-myrrh-commiphora-molmol-8-4-fl-oz-250-ml': catalogShot('pf-b400-myrrh-commiphora-molmol-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-myrrh-commiphora-molmol-4-fl-oz-118-ml': catalogShot('pf-b400-myrrh-commiphora-molmol-4-fl-oz-118-ml.jpg'),
+  'pf-b400-myrrh-commiphora-molmol-16-fl-oz-473-ml': catalogShot('pf-b400-myrrh-commiphora-molmol-16-fl-oz-473-ml.jpg'),
+  'pf-b400-mullein-verbascum-thapsus-4-fl-oz-118-ml': catalogShot('pf-b400-mullein-verbascum-thapsus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-mullein-verbascum-thapsus-8-4-fl-oz-250-ml': catalogShot('pf-b400-mullein-verbascum-thapsus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-mullein-verbascum-thapsus-16-fl-oz-473-ml': catalogShot('pf-b400-mullein-verbascum-thapsus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-motherwort-leonurus-cardiaca-8-4-fl-oz-250-ml': catalogShot('pf-b400-motherwort-leonurus-cardiaca-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-motherwort-leonurus-cardiaca-4-fl-oz-118-ml': catalogShot('pf-b400-motherwort-leonurus-cardiaca-4-fl-oz-118-ml.jpg'),
+  'pf-b400-motherwort-leonurus-cardiaca-16-fl-oz-473-ml': catalogShot('pf-b400-motherwort-leonurus-cardiaca-16-fl-oz-473-ml.jpg'),
+  'pf-b400-mistletoe-viscum-album-8-4-fl-oz-250-ml': catalogShot('pf-b400-mistletoe-viscum-album-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-mistletoe-viscum-album-4-fl-oz-118-ml': catalogShot('pf-b400-mistletoe-viscum-album-4-fl-oz-118-ml.jpg'),
+  'pf-b400-mistletoe-viscum-album-16-fl-oz-473-ml': catalogShot('pf-b400-mistletoe-viscum-album-16-fl-oz-473-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
