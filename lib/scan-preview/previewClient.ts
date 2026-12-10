@@ -27063,6 +27063,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-ground-ivy-glechoma-hederacea-8-4-fl-oz-250-ml': catalogShot('pf-b400-ground-ivy-glechoma-hederacea-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-ground-ivy-glechoma-hederacea-4-fl-oz-118-ml': catalogShot('pf-b400-ground-ivy-glechoma-hederacea-4-fl-oz-118-ml.jpg'),
   'pf-b400-grindelia-grindelia-camporum-8-4-fl-oz-250-ml': catalogShot('pf-b400-grindelia-grindelia-camporum-8-4-fl-oz-250-ml.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas glycerites. Gravel Root, Grape, and Grindelia are different bottles.
+  'pf-b400-grindelia-grindelia-camporum-4-fl-oz-118-ml': catalogShot('pf-b400-grindelia-grindelia-camporum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-grindelia-grindelia-camporum-16-fl-oz-473-ml': catalogShot('pf-b400-grindelia-grindelia-camporum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-green-tea-camellia-sinensis-8-4-fl-oz-250-ml': catalogShot('pf-b400-green-tea-camellia-sinensis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-green-tea-camellia-sinensis-4-fl-oz-118-ml': catalogShot('pf-b400-green-tea-camellia-sinensis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-green-tea-camellia-sinensis-16-fl-oz-473-ml': catalogShot('pf-b400-green-tea-camellia-sinensis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-greater-celandine-chelidonium-majus-8-4-fl-oz-250-ml': catalogShot('pf-b400-greater-celandine-chelidonium-majus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-greater-celandine-chelidonium-majus-4-fl-oz-118-ml': catalogShot('pf-b400-greater-celandine-chelidonium-majus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-greater-celandine-chelidonium-majus-16-fl-oz-473-ml': catalogShot('pf-b400-greater-celandine-chelidonium-majus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-gravel-root-eupatorium-purpureum-8-4-fl-oz-250-ml': catalogShot('pf-b400-gravel-root-eupatorium-purpureum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-gravel-root-eupatorium-purpureum-4-fl-oz-118-ml': catalogShot('pf-b400-gravel-root-eupatorium-purpureum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-gravel-root-eupatorium-purpureum-16-fl-oz-473-ml': catalogShot('pf-b400-gravel-root-eupatorium-purpureum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-grape-vitis-vinifera-8-4-fl-oz-250-ml': catalogShot('pf-b400-grape-vitis-vinifera-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-grape-vitis-vinifera-4-fl-oz-118-ml': catalogShot('pf-b400-grape-vitis-vinifera-4-fl-oz-118-ml.jpg'),
+  'pf-b400-grape-vitis-vinifera-16-fl-oz-473-ml': catalogShot('pf-b400-grape-vitis-vinifera-16-fl-oz-473-ml.jpg'),
+  'pf-b400-gotu-kola-centella-asiatica-8-4-fl-oz-250-ml': catalogShot('pf-b400-gotu-kola-centella-asiatica-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-gotu-kola-centella-asiatica-4-fl-oz-118-ml': catalogShot('pf-b400-gotu-kola-centella-asiatica-4-fl-oz-118-ml.jpg'),
+  'pf-b400-gotu-kola-centella-asiatica-16-fl-oz-473-ml': catalogShot('pf-b400-gotu-kola-centella-asiatica-16-fl-oz-473-ml.jpg'),
+  'pf-b400-goldenseal-hydrastis-canadensis-8-4-fl-oz-250-ml': catalogShot('pf-b400-goldenseal-hydrastis-canadensis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-goldenseal-hydrastis-canadensis-16-fl-oz-473-ml': catalogShot('pf-b400-goldenseal-hydrastis-canadensis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-goldenseal-hydrastis-canadensis-4-fl-oz-118-ml': catalogShot('pf-b400-goldenseal-hydrastis-canadensis-4-fl-oz-118-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
