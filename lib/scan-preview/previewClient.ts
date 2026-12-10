@@ -25861,6 +25861,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-catnip-dcat01': catalogShot('herb-pharm-catnip-dcat01.jpg'),
   'herb-pharm-butchers-broom-dbutch01': catalogShot('herb-pharm-butchers-broom-dbutch01.jpg'),
   'herb-pharm-california-poppy-dcapop01': catalogShot('herb-pharm-california-poppy-dcapop01.jpg'),
+  // Herbs daytime session batch 1.
+  // Herb Pharm fronts. Burdock, cactus, black elderberry, black cohosh,
+  // bilberry, and bacopa each print their own size. Black elderberry lists
+  // 4 oz before 1 oz.
+  'herb-pharm-california-poppy-dcapop04': catalogShot('herb-pharm-california-poppy-dcapop04.jpg'),
+  'herb-pharm-burdock-blend-dburd01': catalogShot('herb-pharm-burdock-blend-dburd01.jpg'),
+  'herb-pharm-burdock-blend-dburd04': catalogShot('herb-pharm-burdock-blend-dburd04.jpg'),
+  'herb-pharm-calendula-dcalen01': catalogShot('herb-pharm-calendula-dcalen01.jpg'),
+  'herb-pharm-bugleweed-dbugle01': catalogShot('herb-pharm-bugleweed-dbugle01.jpg'),
+  'herb-pharm-cactus-grandiflorus-dcact01': catalogShot('herb-pharm-cactus-grandiflorus-dcact01.jpg'),
+  'herb-pharm-cactus-grandiflorus-dcact04': catalogShot('herb-pharm-cactus-grandiflorus-dcact04.jpg'),
+  'herb-pharm-buchu-dbuchu01': catalogShot('herb-pharm-buchu-dbuchu01.jpg'),
+  'herb-pharm-boswellia-dbos01': catalogShot('herb-pharm-boswellia-dbos01.jpg'),
+  'herb-pharm-blue-vervain-dbluv01': catalogShot('herb-pharm-blue-vervain-dbluv01.jpg'),
+  'herb-pharm-blue-cohosh-dbluco01': catalogShot('herb-pharm-blue-cohosh-dbluco01.jpg'),
+  'herb-pharm-black-haw-dblkhaw01': catalogShot('herb-pharm-black-haw-dblkhaw01.jpg'),
+  'herb-pharm-black-elderberry-dblkeld04': catalogShot('herb-pharm-black-elderberry-dblkeld04.jpg'),
+  'herb-pharm-black-elderberry-dblkeld01': catalogShot('herb-pharm-black-elderberry-dblkeld01.jpg'),
+  'herb-pharm-black-cohosh-dblkco01': catalogShot('herb-pharm-black-cohosh-dblkco01.jpg'),
+  'herb-pharm-black-cohosh-dblkco04': catalogShot('herb-pharm-black-cohosh-dblkco04.jpg'),
+  'herb-pharm-bilberry-dbil01': catalogShot('herb-pharm-bilberry-dbil01.jpg'),
+  'herb-pharm-bilberry-dbil04': catalogShot('herb-pharm-bilberry-dbil04.jpg'),
+  'herb-pharm-bacopa-dbac01': catalogShot('herb-pharm-bacopa-dbac01.jpg'),
+  'herb-pharm-bacopa-dbac04': catalogShot('herb-pharm-bacopa-dbac04.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
