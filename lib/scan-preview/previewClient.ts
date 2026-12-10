@@ -26233,6 +26233,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-ledum-combination': catalogShot('pf-b400-ledum-combination.jpg'),
   'pf-b400-lachesis-combination': catalogShot('pf-b400-lachesis-combination.jpg'),
   'pf-b400-kalmia-combination': catalogShot('pf-b400-kalmia-combination.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas 1 fl oz combination droppers. Each bottle prints its own name.
+  'pf-b400-helonias-combination': catalogShot('pf-b400-helonias-combination.jpg'),
+  'pf-b400-hamamelis-combination': catalogShot('pf-b400-hamamelis-combination.jpg'),
+  'pf-b400-graphites-combination': catalogShot('pf-b400-graphites-combination.jpg'),
+  'pf-b400-geranium-combination': catalogShot('pf-b400-geranium-combination.jpg'),
+  'pf-b400-gelsemium-combination': catalogShot('pf-b400-gelsemium-combination.jpg'),
+  'pf-b400-euphorbium-combination': catalogShot('pf-b400-euphorbium-combination.jpg'),
+  'pf-b400-echinacea-combination': catalogShot('pf-b400-echinacea-combination.jpg'),
+  'pf-b400-drosera-combination': catalogShot('pf-b400-drosera-combination.jpg'),
+  'pf-b400-creosote-combination': catalogShot('pf-b400-creosote-combination.jpg'),
+  'pf-b400-crataegus-combination': catalogShot('pf-b400-crataegus-combination.jpg'),
+  'pf-b400-clematis-combination': catalogShot('pf-b400-clematis-combination.jpg'),
+  'pf-b400-cinchona-combination': catalogShot('pf-b400-cinchona-combination.jpg'),
+  'pf-b400-chelidonium-combination': catalogShot('pf-b400-chelidonium-combination.jpg'),
+  'pf-b400-ceanothus-combination': catalogShot('pf-b400-ceanothus-combination.jpg'),
+  'pf-b400-causticum-combination': catalogShot('pf-b400-causticum-combination.jpg'),
+  'pf-b400-carduus-combination': catalogShot('pf-b400-carduus-combination.jpg'),
+  'pf-b400-cantharis-combination': catalogShot('pf-b400-cantharis-combination.jpg'),
+  'pf-b400-calendula-combination': catalogShot('pf-b400-calendula-combination.jpg'),
+  'pf-b400-calcarea-combination': catalogShot('pf-b400-calcarea-combination.jpg'),
+  'pf-b400-cactus-combination': catalogShot('pf-b400-cactus-combination.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
