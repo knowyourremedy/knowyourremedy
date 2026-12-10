@@ -26606,6 +26606,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-low-back-pain-drops': catalogShot('pf-b400-low-back-pain-drops.jpg'),
   'pf-b400-learning-disability-drops': catalogShot('pf-b400-learning-disability-drops.jpg'),
   'pf-b400-large-joint-pain-drops': catalogShot('pf-b400-large-joint-pain-drops.jpg'),
+  // Herbs night run 2026-12-10 4:15 AM PT batch 3.
+  // Professional Formulas upright fronts from professionalformulas.com.
+  // Drops print 2 fl oz. Growth Hormone Spray prints 1 fl oz.
+  // Low-Potency and High-Potency each print that word and 2 fl oz.
+  'pf-b400-lactation-flow-drops': catalogShot('pf-b400-lactation-flow-drops.jpg'),
+  'pf-b400-kidney-stone-drops': catalogShot('pf-b400-kidney-stone-drops.jpg'),
+  'pf-b400-irregular-pulse-drops': catalogShot('pf-b400-irregular-pulse-drops.jpg'),
+  'pf-b400-insomnia-drops': catalogShot('pf-b400-insomnia-drops.jpg'),
+  'pf-b400-injury-drops': catalogShot('pf-b400-injury-drops.jpg'),
+  'pf-b400-immune-system-stimulator-drops': catalogShot('pf-b400-immune-system-stimulator-drops.jpg'),
+  'pf-b400-hysteria-drops': catalogShot('pf-b400-hysteria-drops.jpg'),
+  'pf-b400-hypotonia-drops': catalogShot('pf-b400-hypotonia-drops.jpg'),
+  'pf-b400-glucose-drops': catalogShot('pf-b400-glucose-drops.jpg'),
+  'pf-b400-hyperthyroid-drops': catalogShot('pf-b400-hyperthyroid-drops.jpg'),
+  'pf-b400-hypertension-drops': catalogShot('pf-b400-hypertension-drops.jpg'),
+  'pf-b400-hyperhidrosis-drops': catalogShot('pf-b400-hyperhidrosis-drops.jpg'),
+  'pf-b400-hrpz-drops': catalogShot('pf-b400-hrpz-drops.jpg'),
+  'pf-b400-hemorrhoid-drops': catalogShot('pf-b400-hemorrhoid-drops.jpg'),
+  'pf-b400-heart-drops': catalogShot('pf-b400-heart-drops.jpg'),
+  'pf-b400-headache-drops': catalogShot('pf-b400-headache-drops.jpg'),
+  'pf-b400-h-clenz-drops': catalogShot('pf-b400-h-clenz-drops.jpg'),
+  'pf-b400-growth-hormone-spray': catalogShot('pf-b400-growth-hormone-spray.jpg'),
+  'pf-b400-low-potency-growth-hormone-plus-drops': catalogShot('pf-b400-low-potency-growth-hormone-plus-drops.jpg'),
+  'pf-b400-high-potency-growth-hormone-plus-drops': catalogShot('pf-b400-high-potency-growth-hormone-plus-drops.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
