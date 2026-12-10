@@ -27151,6 +27151,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-devils-claw-harpagophytum-procumbens-8-4-fl-oz-250-ml': catalogShot('pf-b400-devils-claw-harpagophytum-procumbens-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-devils-claw-harpagophytum-procumbens-4-fl-oz-118-ml': catalogShot('pf-b400-devils-claw-harpagophytum-procumbens-4-fl-oz-118-ml.jpg'),
   'pf-b400-devils-claw-harpagophytum-procumbens-16-fl-oz-473-ml': catalogShot('pf-b400-devils-claw-harpagophytum-procumbens-16-fl-oz-473-ml.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas glycerites. Dandelion Root is a different bottle from Dandelion Leaves.
+  'pf-b400-desert-parsley-lomatium-dissectum-8-4-fl-oz-250-ml': catalogShot('pf-b400-desert-parsley-lomatium-dissectum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-desert-parsley-lomatium-dissectum-4-fl-oz-118-ml': catalogShot('pf-b400-desert-parsley-lomatium-dissectum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-desert-parsley-lomatium-dissectum-16-fl-oz-473-ml': catalogShot('pf-b400-desert-parsley-lomatium-dissectum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-dandelion-root-taraxacum-officinale-8-4-fl-oz-250-ml': catalogShot('pf-b400-dandelion-root-taraxacum-officinale-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-dandelion-root-taraxacum-officinale-16-fl-oz-473-ml': catalogShot('pf-b400-dandelion-root-taraxacum-officinale-16-fl-oz-473-ml.jpg'),
+  'pf-b400-dandelion-root-taraxacum-officinale-4-fl-oz-118-ml': catalogShot('pf-b400-dandelion-root-taraxacum-officinale-4-fl-oz-118-ml.jpg'),
+  'pf-b400-dandelion-leaves-taraxacum-officinale-8-4-fl-oz-250-ml': catalogShot('pf-b400-dandelion-leaves-taraxacum-officinale-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-dandelion-leaves-taraxacum-officinale-4-fl-oz-118-ml': catalogShot('pf-b400-dandelion-leaves-taraxacum-officinale-4-fl-oz-118-ml.jpg'),
+  'pf-b400-dandelion-leaves-taraxacum-officinale-16-fl-oz-473-ml': catalogShot('pf-b400-dandelion-leaves-taraxacum-officinale-16-fl-oz-473-ml.jpg'),
+  'pf-b400-damiana-turnera-aphrodisiaca-8-4-fl-oz-250-ml': catalogShot('pf-b400-damiana-turnera-aphrodisiaca-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-damiana-turnera-aphrodisiaca-4-fl-oz-118-ml': catalogShot('pf-b400-damiana-turnera-aphrodisiaca-4-fl-oz-118-ml.jpg'),
+  'pf-b400-damiana-turnera-aphrodisiaca-16-fl-oz-473-ml': catalogShot('pf-b400-damiana-turnera-aphrodisiaca-16-fl-oz-473-ml.jpg'),
+  'pf-b400-crataeva-crataeva-nurvala-8-4-fl-oz-250-ml': catalogShot('pf-b400-crataeva-crataeva-nurvala-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-crataeva-crataeva-nurvala-4-fl-oz-118-ml': catalogShot('pf-b400-crataeva-crataeva-nurvala-4-fl-oz-118-ml.jpg'),
+  'pf-b400-crataeva-crataeva-nurvala-16-fl-oz-473-ml': catalogShot('pf-b400-crataeva-crataeva-nurvala-16-fl-oz-473-ml.jpg'),
+  'pf-b400-cranesbill-geranium-maculatum-8-4-fl-oz-250-ml': catalogShot('pf-b400-cranesbill-geranium-maculatum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-cranesbill-geranium-maculatum-4-fl-oz-118-ml': catalogShot('pf-b400-cranesbill-geranium-maculatum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-cranesbill-geranium-maculatum-16-fl-oz-473-ml': catalogShot('pf-b400-cranesbill-geranium-maculatum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-cramp-bark-viburnum-opulus-8-4-fl-oz-250-ml': catalogShot('pf-b400-cramp-bark-viburnum-opulus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-cramp-bark-viburnum-opulus-4-fl-oz-118-ml': catalogShot('pf-b400-cramp-bark-viburnum-opulus-4-fl-oz-118-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
