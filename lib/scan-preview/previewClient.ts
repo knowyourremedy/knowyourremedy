@@ -25885,6 +25885,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-bilberry-dbil04': catalogShot('herb-pharm-bilberry-dbil04.jpg'),
   'herb-pharm-bacopa-dbac01': catalogShot('herb-pharm-bacopa-dbac01.jpg'),
   'herb-pharm-bacopa-dbac04': catalogShot('herb-pharm-bacopa-dbac04.jpg'),
+  // Herbs daytime session batch 2.
+  // Herb Pharm fronts. Astragalus, andrographis, and albizia each print their
+  // own size. Alcohol-free and glycerite bottles print that form, and skullcap,
+  // valerian, eleuthero, and rhodiola each print their own size.
+  'herb-pharm-astragalus-dast01': catalogShot('herb-pharm-astragalus-dast01.jpg'),
+  'herb-pharm-astragalus-dast04': catalogShot('herb-pharm-astragalus-dast04.jpg'),
+  'herb-pharm-ashwagandha-dashwa01': catalogShot('herb-pharm-ashwagandha-dashwa01.jpg'),
+  'herb-pharm-anise-danise01': catalogShot('herb-pharm-anise-danise01.jpg'),
+  'herb-pharm-angelica-dangel01': catalogShot('herb-pharm-angelica-dangel01.jpg'),
+  'herb-pharm-andrographis-dandro01': catalogShot('herb-pharm-andrographis-dandro01.jpg'),
+  'herb-pharm-andrographis-dandro04': catalogShot('herb-pharm-andrographis-dandro04.jpg'),
+  'herb-pharm-albizia-dalbiz01': catalogShot('herb-pharm-albizia-dalbiz01.jpg'),
+  'herb-pharm-albizia-dalbiz04': catalogShot('herb-pharm-albizia-dalbiz04.jpg'),
+  'herb-pharm-corydalis-dcory01': catalogShot('herb-pharm-corydalis-dcory01.jpg'),
+  'herb-pharm-cramp-care-fcc01': catalogShot('herb-pharm-cramp-care-fcc01.jpg'),
+  'herb-pharm-ashwagandha-alcohol-free-glashwa04': catalogShot('herb-pharm-ashwagandha-alcohol-free-glashwa04.jpg'),
+  'herb-pharm-skullcap-alcohol-free-glskull01': catalogShot('herb-pharm-skullcap-alcohol-free-glskull01.jpg'),
+  'herb-pharm-skullcap-alcohol-free-glskull04': catalogShot('herb-pharm-skullcap-alcohol-free-glskull04.jpg'),
+  'herb-pharm-valerian-alcohol-free-glval01': catalogShot('herb-pharm-valerian-alcohol-free-glval01.jpg'),
+  'herb-pharm-valerian-alcohol-free-glval04': catalogShot('herb-pharm-valerian-alcohol-free-glval04.jpg'),
+  'herb-pharm-eleuthero-glycerite-glsib01': catalogShot('herb-pharm-eleuthero-glycerite-glsib01.jpg'),
+  'herb-pharm-eleuthero-glycerite-glsib04': catalogShot('herb-pharm-eleuthero-glycerite-glsib04.jpg'),
+  'herb-pharm-rhodiola-alcohol-free-glrhodi01': catalogShot('herb-pharm-rhodiola-alcohol-free-glrhodi01.jpg'),
+  'herb-pharm-rhodiola-alcohol-free-glrhodi04': catalogShot('herb-pharm-rhodiola-alcohol-free-glrhodi04.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
