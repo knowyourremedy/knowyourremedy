@@ -25791,6 +25791,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-horsetail-dhtail01': catalogShot('herb-pharm-horsetail-dhtail01.jpg'),
   'herb-pharm-hyssop-dhyss01': catalogShot('herb-pharm-hyssop-dhyss01.jpg'),
   'herb-pharm-fo-ti-dho01': catalogShot('herb-pharm-fo-ti-dho01.jpg'),
+  // Herbs daytime session batch 1.
+  // Herb Pharm fronts. Hawthorn, goldenseal, gotu kola, golden echinacea,
+  // ginkgo, and ginger each print their own size.
+  'herb-pharm-horehound-dhore01': catalogShot('herb-pharm-horehound-dhore01.jpg'),
+  'herb-pharm-hops-dhops01': catalogShot('herb-pharm-hops-dhops01.jpg'),
+  'herb-pharm-horse-chestnut-dhchest01': catalogShot('herb-pharm-horse-chestnut-dhchest01.jpg'),
+  'herb-pharm-hawthorn-blend-dhaw04': catalogShot('herb-pharm-hawthorn-blend-dhaw04.jpg'),
+  'herb-pharm-hawthorn-blend-dhaw01': catalogShot('herb-pharm-hawthorn-blend-dhaw01.jpg'),
+  'herb-pharm-goldenrod-dgrod01': catalogShot('herb-pharm-goldenrod-dgrod01.jpg'),
+  'herb-pharm-goldenseal-dgseal01': catalogShot('herb-pharm-goldenseal-dgseal01.jpg'),
+  'herb-pharm-goldenseal-dgseal04': catalogShot('herb-pharm-goldenseal-dgseal04.jpg'),
+  'herb-pharm-green-tea-dgtea01': catalogShot('herb-pharm-green-tea-dgtea01.jpg'),
+  'herb-pharm-grindelia-dgrind01': catalogShot('herb-pharm-grindelia-dgrind01.jpg'),
+  'herb-pharm-gotu-kola-dgotu01': catalogShot('herb-pharm-gotu-kola-dgotu01.jpg'),
+  'herb-pharm-gotu-kola-dgotu04': catalogShot('herb-pharm-gotu-kola-dgotu04.jpg'),
+  'herb-pharm-golden-echinacea-dgolden01': catalogShot('herb-pharm-golden-echinacea-dgolden01.jpg'),
+  'herb-pharm-golden-echinacea-dgolden04': catalogShot('herb-pharm-golden-echinacea-dgolden04.jpg'),
+  'herb-pharm-ginkgo-dgink01': catalogShot('herb-pharm-ginkgo-dgink01.jpg'),
+  'herb-pharm-ginkgo-dgink04': catalogShot('herb-pharm-ginkgo-dgink04.jpg'),
+  'herb-pharm-ginger-dginger01': catalogShot('herb-pharm-ginger-dginger01.jpg'),
+  'herb-pharm-ginger-dginger04': catalogShot('herb-pharm-ginger-dginger04.jpg'),
+  'herb-pharm-gentian-dgent01': catalogShot('herb-pharm-gentian-dgent01.jpg'),
+  'herb-pharm-fenugreek-dfenu01': catalogShot('herb-pharm-fenugreek-dfenu01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
