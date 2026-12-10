@@ -25673,12 +25673,9 @@ function previewCatalogHerbsNight645Batch2() {
   // Each Flex-Ability liquid prints its own fluid ounces. Hawthorn liquids stay on the wordmark.
   assertExactCarton('ph-b390-flex-ability-liquid-2', 'Planetary Herbals', 'ph-b390-flex-ability-liquid-2.jpg');
   assertExactCarton('ph-b390-flex-ability-liquid-4', 'Planetary Herbals', 'ph-b390-flex-ability-liquid-4.jpg');
-  for (const id of [
-    'ph-b390-hawthorn-extract-full-spectrum-liquid-2',
-    'ph-b390-hawthorn-extract-full-spectrum-liquid-4',
-  ]) {
-    assertBrandMark(id, 'Planetary Herbals', 'planetary-herbals-mark.png');
-  }
+  // The 2 oz Hawthorn dropper prints 2 fl oz. The 4 oz row stays on the wordmark.
+  assertExactCarton('ph-b390-hawthorn-extract-full-spectrum-liquid-2', 'Planetary Herbals', 'ph-b390-hawthorn-extract-full-spectrum-liquid-2.jpg');
+  assertBrandMark('ph-b390-hawthorn-extract-full-spectrum-liquid-4', 'Planetary Herbals', 'planetary-herbals-mark.png');
   const flexTab = previewOverlayImage({
     id: 'ph-b390-flex-ability-tablet-60',
     formulaId: 'ph-b390-flex-ability-tablet-60',
