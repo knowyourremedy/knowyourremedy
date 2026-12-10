@@ -26560,6 +26560,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-teething-drops': catalogShot('pf-b400-teething-drops.jpg'),
   'pf-b400-syphilinum-miasm-drops': catalogShot('pf-b400-syphilinum-miasm-drops.jpg'),
   'pf-b400-sycosis-miasm-drops': catalogShot('pf-b400-sycosis-miasm-drops.jpg'),
+  // Herbs night run 2026-12-10 4:15 AM PT batch 1.
+  // Professional Formulas upright fronts from professionalformulas.com.
+  // Drops print 2 fl oz. Stress Tonic prints 4 fl oz. Each front prints its own name.
+  'pf-b400-substance-abuse-drops': catalogShot('pf-b400-substance-abuse-drops.jpg'),
+  'pf-b400-stress-tonic': catalogShot('pf-b400-stress-tonic.jpg'),
+  'pf-b400-stomach-enzyme-drops': catalogShot('pf-b400-stomach-enzyme-drops.jpg'),
+  'pf-b400-spirulina-chlorella-drops': catalogShot('pf-b400-spirulina-chlorella-drops.jpg'),
+  'pf-b400-small-joint-pain-drops': catalogShot('pf-b400-small-joint-pain-drops.jpg'),
+  'pf-b400-sleep-disorder-drops': catalogShot('pf-b400-sleep-disorder-drops.jpg'),
+  'pf-b400-sinusitis-drops': catalogShot('pf-b400-sinusitis-drops.jpg'),
+  'pf-b400-sexual-stimulation-drops': catalogShot('pf-b400-sexual-stimulation-drops.jpg'),
+  'pf-b400-secretin-cycle-ii-drops': catalogShot('pf-b400-secretin-cycle-ii-drops.jpg'),
+  'pf-b400-secretin-cycle-i-drops': catalogShot('pf-b400-secretin-cycle-i-drops.jpg'),
+  'pf-b400-sciatica-drops': catalogShot('pf-b400-sciatica-drops.jpg'),
+  'pf-b400-rib-cage-pain-drops': catalogShot('pf-b400-rib-cage-pain-drops.jpg'),
+  'pf-b400-rheuma-pain-ii-drops': catalogShot('pf-b400-rheuma-pain-ii-drops.jpg'),
+  'pf-b400-rheuma-pain-drops': catalogShot('pf-b400-rheuma-pain-drops.jpg'),
+  'pf-b400-restless-leg-drops': catalogShot('pf-b400-restless-leg-drops.jpg'),
+  'pf-b400-rehydration-drops': catalogShot('pf-b400-rehydration-drops.jpg'),
+  'pf-b400-psorinum-miasm-drops': catalogShot('pf-b400-psorinum-miasm-drops.jpg'),
+  'pf-b400-proteinuria-drops': catalogShot('pf-b400-proteinuria-drops.jpg'),
+  'pf-b400-prostate-drops': catalogShot('pf-b400-prostate-drops.jpg'),
+  'pf-b400-polyps-adhesions-drops': catalogShot('pf-b400-polyps-adhesions-drops.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
