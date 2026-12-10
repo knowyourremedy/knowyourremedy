@@ -26488,6 +26488,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-nitro-thio-combination': catalogShot('pf-b400-nitro-thio-combination.jpg'),
   'pf-b400-nitrogen-combination': catalogShot('pf-b400-nitrogen-combination.jpg'),
   'pf-b400-large-ring-combination': catalogShot('pf-b400-large-ring-combination.jpg'),
+  // Herbs night run 2026-12-10 3:00 AM PT batch 1.
+  // Professional Formulas upright fronts from professionalformulas.com.
+  // Combinations print 1 fl oz. Formulas print 2 fl oz. Each front prints its own name.
+  'pf-b400-industrial-combination': catalogShot('pf-b400-industrial-combination.jpg'),
+  'pf-b400-glyoxal-combination': catalogShot('pf-b400-glyoxal-combination.jpg'),
+  'pf-b400-glycerin-combination': catalogShot('pf-b400-glycerin-combination.jpg'),
+  'pf-b400-energy-regulation-combination': catalogShot('pf-b400-energy-regulation-combination.jpg'),
+  'pf-b400-chlorinated-ring-combination': catalogShot('pf-b400-chlorinated-ring-combination.jpg'),
+  'pf-b400-bridged-ring-combination': catalogShot('pf-b400-bridged-ring-combination.jpg'),
+  'pf-b400-bridged-phenyl-combination': catalogShot('pf-b400-bridged-phenyl-combination.jpg'),
+  'pf-b400-bridged-chlorinated-ring-combination': catalogShot('pf-b400-bridged-chlorinated-ring-combination.jpg'),
+  'pf-b400-bile-acids-combination': catalogShot('pf-b400-bile-acids-combination.jpg'),
+  'pf-b400-azo-combination': catalogShot('pf-b400-azo-combination.jpg'),
+  'pf-b400-uterine-formula': catalogShot('pf-b400-uterine-formula.jpg'),
+  'pf-b400-stomach-formula': catalogShot('pf-b400-stomach-formula.jpg'),
+  'pf-b400-sexual-disorders-formula': catalogShot('pf-b400-sexual-disorders-formula.jpg'),
+  'pf-b400-schizophrenia-formula': catalogShot('pf-b400-schizophrenia-formula.jpg'),
+  'pf-b400-purge-formula': catalogShot('pf-b400-purge-formula.jpg'),
+  'pf-b400-personality-disorders-formula': catalogShot('pf-b400-personality-disorders-formula.jpg'),
+  'pf-b400-mood-disorders-formula': catalogShot('pf-b400-mood-disorders-formula.jpg'),
+  'pf-b400-mental-stimulator-formula': catalogShot('pf-b400-mental-stimulator-formula.jpg'),
+  'pf-b400-mania-formula': catalogShot('pf-b400-mania-formula.jpg'),
+  'pf-b400-lymph-formula': catalogShot('pf-b400-lymph-formula.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
