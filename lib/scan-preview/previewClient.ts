@@ -25909,6 +25909,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-eleuthero-glycerite-glsib04': catalogShot('herb-pharm-eleuthero-glycerite-glsib04.jpg'),
   'herb-pharm-rhodiola-alcohol-free-glrhodi01': catalogShot('herb-pharm-rhodiola-alcohol-free-glrhodi01.jpg'),
   'herb-pharm-rhodiola-alcohol-free-glrhodi04': catalogShot('herb-pharm-rhodiola-alcohol-free-glrhodi04.jpg'),
+  // Herbs daytime session batch 3.
+  // Herb Pharm alcohol-free fronts, then CellCore upright fronts.
+  // Oat seed and Core Nutrients each print their own size.
+  'herb-pharm-stinging-nettle-alcohol-free-glnetth01': catalogShot('herb-pharm-stinging-nettle-alcohol-free-glnetth01.jpg'),
+  'herb-pharm-lemon-balm-alcohol-free-gllemon01': catalogShot('herb-pharm-lemon-balm-alcohol-free-gllemon01.jpg'),
+  'herb-pharm-oat-seed-alcohol-free-gloat01': catalogShot('herb-pharm-oat-seed-alcohol-free-gloat01.jpg'),
+  'herb-pharm-oat-seed-alcohol-free-gloat04': catalogShot('herb-pharm-oat-seed-alcohol-free-gloat04.jpg'),
+  'herb-pharm-goldenseal-alcohol-free-glgseal01': catalogShot('herb-pharm-goldenseal-alcohol-free-glgseal01.jpg'),
+  'herb-pharm-green-tea-alcohol-free-glgtea01': catalogShot('herb-pharm-green-tea-alcohol-free-glgtea01.jpg'),
+  'cellcore-b396-carboxy': catalogShot('cellcore-b396-carboxy.jpg'),
+  'cellcore-b396-is-bab-4': catalogShot('cellcore-b396-is-bab-4.jpg'),
+  'cellcore-b396-is-bart-4': catalogShot('cellcore-b396-is-bart-4.jpg'),
+  'cellcore-b396-is-boost-4': catalogShot('cellcore-b396-is-boost-4.jpg'),
+  'cellcore-b396-para-3-2': catalogShot('cellcore-b396-para-3-2.jpg'),
+  'cellcore-b397-advanced-tudca': catalogShot('cellcore-b397-advanced-tudca.jpg'),
+  'cellcore-b397-bc-atp': catalogShot('cellcore-b397-bc-atp.jpg'),
+  'cellcore-b397-biotoxin-binder': catalogShot('cellcore-b397-biotoxin-binder.jpg'),
+  'cellcore-b397-bowel-mover': catalogShot('cellcore-b397-bowel-mover.jpg'),
+  'cellcore-b397-cardioimmune': catalogShot('cellcore-b397-cardioimmune.jpg'),
+  'cellcore-b397-core-nutrients-120': catalogShot('cellcore-b397-core-nutrients-120.jpg'),
+  'cellcore-b397-core-nutrients-60': catalogShot('cellcore-b397-core-nutrients-60.jpg'),
+  'cellcore-b397-coremend-gi': catalogShot('cellcore-b397-coremend-gi.jpg'),
+  'cellcore-b397-ct-minerals': catalogShot('cellcore-b397-ct-minerals.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
