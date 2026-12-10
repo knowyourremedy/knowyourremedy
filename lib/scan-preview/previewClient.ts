@@ -25837,6 +25837,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'herb-pharm-stoneroot-blend-dcoll01': catalogShot('herb-pharm-stoneroot-blend-dcoll01.jpg'),
   'herb-pharm-stoneroot-blend-dcoll04': catalogShot('herb-pharm-stoneroot-blend-dcoll04.jpg'),
   'herb-pharm-coleus-forskohlii-dcole01': catalogShot('herb-pharm-coleus-forskohlii-dcole01.jpg'),
+  // Herbs daytime session batch 3.
+  // Herb Pharm fronts. Clove, cleavers, cinnamon, cilantro, Asian ginseng,
+  // chamomile, and chaste tree each print their own size. Chaste tree lists
+  // 4 oz before 1 oz. Cayenne in this window is the 4 oz bottle only.
+  'herb-pharm-clove-dclove01': catalogShot('herb-pharm-clove-dclove01.jpg'),
+  'herb-pharm-clove-dclove04': catalogShot('herb-pharm-clove-dclove04.jpg'),
+  'herb-pharm-cleavers-dcleav01': catalogShot('herb-pharm-cleavers-dcleav01.jpg'),
+  'herb-pharm-cleavers-dcleav04': catalogShot('herb-pharm-cleavers-dcleav04.jpg'),
+  'herb-pharm-cinnamon-dcinn01': catalogShot('herb-pharm-cinnamon-dcinn01.jpg'),
+  'herb-pharm-cinnamon-dcinn04': catalogShot('herb-pharm-cinnamon-dcinn04.jpg'),
+  'herb-pharm-cilantro-dcil01': catalogShot('herb-pharm-cilantro-dcil01.jpg'),
+  'herb-pharm-cilantro-dcil04': catalogShot('herb-pharm-cilantro-dcil04.jpg'),
+  'herb-pharm-asian-ginseng-dchin01': catalogShot('herb-pharm-asian-ginseng-dchin01.jpg'),
+  'herb-pharm-asian-ginseng-dchin04': catalogShot('herb-pharm-asian-ginseng-dchin04.jpg'),
+  'herb-pharm-chamomile-dcham01': catalogShot('herb-pharm-chamomile-dcham01.jpg'),
+  'herb-pharm-chamomile-dcham04': catalogShot('herb-pharm-chamomile-dcham04.jpg'),
+  'herb-pharm-celery-dceler01': catalogShot('herb-pharm-celery-dceler01.jpg'),
+  'herb-pharm-chaste-tree-dchaste04': catalogShot('herb-pharm-chaste-tree-dchaste04.jpg'),
+  'herb-pharm-chaste-tree-dchaste01': catalogShot('herb-pharm-chaste-tree-dchaste01.jpg'),
+  'herb-pharm-celandine-dcelan01': catalogShot('herb-pharm-celandine-dcelan01.jpg'),
+  'herb-pharm-cayenne-dcayen04': catalogShot('herb-pharm-cayenne-dcayen04.jpg'),
+  'herb-pharm-catnip-dcat01': catalogShot('herb-pharm-catnip-dcat01.jpg'),
+  'herb-pharm-butchers-broom-dbutch01': catalogShot('herb-pharm-butchers-broom-dbutch01.jpg'),
+  'herb-pharm-california-poppy-dcapop01': catalogShot('herb-pharm-california-poppy-dcapop01.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
