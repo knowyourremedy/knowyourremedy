@@ -26797,6 +26797,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-wild-indigo-baptisia-tinctoria-8-4-fl-oz-250-ml': catalogShot('pf-b400-wild-indigo-baptisia-tinctoria-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-wild-indigo-baptisia-tinctoria-4-fl-oz-118-ml': catalogShot('pf-b400-wild-indigo-baptisia-tinctoria-4-fl-oz-118-ml.jpg'),
   'pf-b400-wild-indigo-baptisia-tinctoria-16-fl-oz-473-ml': catalogShot('pf-b400-wild-indigo-baptisia-tinctoria-16-fl-oz-473-ml.jpg'),
+  // Herbs daytime session batch 2.
+  // Professional Formulas glycerites. Each bottle prints its own herb and size.
+  'pf-b400-wild-cherry-prunus-serotina-8-4-fl-oz-250-ml': catalogShot('pf-b400-wild-cherry-prunus-serotina-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-wild-cherry-prunus-serotina-4-fl-oz-118-ml': catalogShot('pf-b400-wild-cherry-prunus-serotina-4-fl-oz-118-ml.jpg'),
+  'pf-b400-wild-cherry-prunus-serotina-16-fl-oz-473-ml': catalogShot('pf-b400-wild-cherry-prunus-serotina-16-fl-oz-473-ml.jpg'),
+  'pf-b400-white-willow-salix-alba-16-fl-oz-473-ml': catalogShot('pf-b400-white-willow-salix-alba-16-fl-oz-473-ml.jpg'),
+  'pf-b400-white-horehound-marrubium-vulgare-8-4-fl-oz-250-ml': catalogShot('pf-b400-white-horehound-marrubium-vulgare-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-white-horehound-marrubium-vulgare-4-fl-oz-118-ml': catalogShot('pf-b400-white-horehound-marrubium-vulgare-4-fl-oz-118-ml.jpg'),
+  'pf-b400-white-horehound-marrubium-vulgare-16-fl-oz-473-ml': catalogShot('pf-b400-white-horehound-marrubium-vulgare-16-fl-oz-473-ml.jpg'),
+  'pf-b400-valerian-valeriana-officinalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-valerian-valeriana-officinalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-valerian-valeriana-officinalis-4-fl-oz-118-ml': catalogShot('pf-b400-valerian-valeriana-officinalis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-valerian-valeriana-officinalis-16-fl-oz-473-ml': catalogShot('pf-b400-valerian-valeriana-officinalis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-thyme-thymus-vulgaris-4-fl-oz-118-ml': catalogShot('pf-b400-thyme-thymus-vulgaris-4-fl-oz-118-ml.jpg'),
+  'pf-b400-thyme-thymus-vulgaris-16-fl-oz-473-ml': catalogShot('pf-b400-thyme-thymus-vulgaris-16-fl-oz-473-ml.jpg'),
+  'pf-b400-thuja-thuja-occidentalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-thuja-thuja-occidentalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-thuja-thuja-occidentalis-4-fl-oz-118-ml': catalogShot('pf-b400-thuja-thuja-occidentalis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-thuja-thuja-occidentalis-16-fl-oz-473-ml': catalogShot('pf-b400-thuja-thuja-occidentalis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-teasel-dipsacus-asper-8-4-fl-oz-250-ml': catalogShot('pf-b400-teasel-dipsacus-asper-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-teasel-dipsacus-asper-4-fl-oz-118-ml': catalogShot('pf-b400-teasel-dipsacus-asper-4-fl-oz-118-ml.jpg'),
+  'pf-b400-teasel-dipsacus-asper-16-fl-oz-473-ml': catalogShot('pf-b400-teasel-dipsacus-asper-16-fl-oz-473-ml.jpg'),
+  'pf-b400-sweet-wormwood-artemisia-annua-8-4-fl-oz-250-ml': catalogShot('pf-b400-sweet-wormwood-artemisia-annua-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-sweet-wormwood-artemisia-annua-4-fl-oz-118-ml': catalogShot('pf-b400-sweet-wormwood-artemisia-annua-4-fl-oz-118-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
