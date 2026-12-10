@@ -26583,6 +26583,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-proteinuria-drops': catalogShot('pf-b400-proteinuria-drops.jpg'),
   'pf-b400-prostate-drops': catalogShot('pf-b400-prostate-drops.jpg'),
   'pf-b400-polyps-adhesions-drops': catalogShot('pf-b400-polyps-adhesions-drops.jpg'),
+  // Herbs night run 2026-12-10 4:15 AM PT batch 2.
+  // Professional Formulas upright fronts from professionalformulas.com.
+  // Each front prints 2 fl oz and its own name.
+  'pf-b400-poison-ivy-dermatosis-drops': catalogShot('pf-b400-poison-ivy-dermatosis-drops.jpg'),
+  'pf-b400-pms-drops': catalogShot('pf-b400-pms-drops.jpg'),
+  'pf-b400-pleurisy-drops': catalogShot('pf-b400-pleurisy-drops.jpg'),
+  'pf-b400-pain-formula-iv-drops': catalogShot('pf-b400-pain-formula-iv-drops.jpg'),
+  'pf-b400-pain-formula-iii-drops': catalogShot('pf-b400-pain-formula-iii-drops.jpg'),
+  'pf-b400-pain-formula-ii-drops': catalogShot('pf-b400-pain-formula-ii-drops.jpg'),
+  'pf-b400-pain-formula-i-drops': catalogShot('pf-b400-pain-formula-i-drops.jpg'),
+  'pf-b400-pain-formula-drops': catalogShot('pf-b400-pain-formula-drops.jpg'),
+  'pf-b400-otitis-media-drops': catalogShot('pf-b400-otitis-media-drops.jpg'),
+  'pf-b400-nocturnal-enuresis-drops': catalogShot('pf-b400-nocturnal-enuresis-drops.jpg'),
+  'pf-b400-neuro-relax-drops': catalogShot('pf-b400-neuro-relax-drops.jpg'),
+  'pf-b400-nausea-morning-sickness-drops': catalogShot('pf-b400-nausea-morning-sickness-drops.jpg'),
+  'pf-b400-muscle-joint-drops': catalogShot('pf-b400-muscle-joint-drops.jpg'),
+  'pf-b400-migraine-drops': catalogShot('pf-b400-migraine-drops.jpg'),
+  'pf-b400-microflora-drops': catalogShot('pf-b400-microflora-drops.jpg'),
+  'pf-b400-menopause-drops': catalogShot('pf-b400-menopause-drops.jpg'),
+  'pf-b400-memory-drops': catalogShot('pf-b400-memory-drops.jpg'),
+  'pf-b400-low-back-pain-drops': catalogShot('pf-b400-low-back-pain-drops.jpg'),
+  'pf-b400-learning-disability-drops': catalogShot('pf-b400-learning-disability-drops.jpg'),
+  'pf-b400-large-joint-pain-drops': catalogShot('pf-b400-large-joint-pain-drops.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
