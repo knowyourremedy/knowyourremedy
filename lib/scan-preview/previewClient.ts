@@ -26072,6 +26072,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-naturalvite-180-capsules': catalogShot('pf-b400-naturalvite-180-capsules.jpg'),
   'pf-b400-naturalvite-60-capsules': catalogShot('pf-b400-naturalvite-60-capsules.jpg'),
   'pf-b400-red-alaskan-sea-dulse-spray': catalogShot('pf-b400-red-alaskan-sea-dulse-spray.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas upright fronts. Each bottle prints its own name and count.
+  'pf-b400-immuno-spray': catalogShot('pf-b400-immuno-spray.jpg'),
+  'pf-b400-virex': catalogShot('pf-b400-virex.jpg'),
+  'pf-b400-sugar-free': catalogShot('pf-b400-sugar-free.jpg'),
+  'pf-b400-somnitol-plus': catalogShot('pf-b400-somnitol-plus.jpg'),
+  'pf-b400-red-yeast-rice': catalogShot('pf-b400-red-yeast-rice.jpg'),
+  'pf-b400-pro-defense-max': catalogShot('pf-b400-pro-defense-max.jpg'),
+  'pf-b400-periodontalin-complex': catalogShot('pf-b400-periodontalin-complex.jpg'),
+  'pf-b400-mycostat-complex': catalogShot('pf-b400-mycostat-complex.jpg'),
+  'pf-b400-msm-plus': catalogShot('pf-b400-msm-plus.jpg'),
+  'pf-b400-metal-systox': catalogShot('pf-b400-metal-systox.jpg'),
+  'pf-b400-glucosamine-plus': catalogShot('pf-b400-glucosamine-plus.jpg'),
+  'pf-b400-glucosamine-chondroitin-complex': catalogShot('pf-b400-glucosamine-chondroitin-complex.jpg'),
+  'pf-b400-glucogen-complex': catalogShot('pf-b400-glucogen-complex.jpg'),
+  'pf-b400-female-balance': catalogShot('pf-b400-female-balance.jpg'),
+  'pf-b400-eyerenew': catalogShot('pf-b400-eyerenew.jpg'),
+  'pf-b400-dim-i3c': catalogShot('pf-b400-dim-i3c.jpg'),
+  'pf-b400-di-gest-plus': catalogShot('pf-b400-di-gest-plus.jpg'),
+  'pf-b400-cardio-clear': catalogShot('pf-b400-cardio-clear.jpg'),
+  'pf-b400-d-glucarate': catalogShot('pf-b400-d-glucarate.jpg'),
+  'pf-b400-bio-terrain-alkaline-caps': catalogShot('pf-b400-bio-terrain-alkaline-caps.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
