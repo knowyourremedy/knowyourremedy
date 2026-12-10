@@ -26841,6 +26841,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-skullcap-scutellaria-lateriflora-16-fl-oz-473-ml': catalogShot('pf-b400-skullcap-scutellaria-lateriflora-16-fl-oz-473-ml.jpg'),
   'pf-b400-shiitake-lentinula-edodes-8-4-fl-oz-250-ml': catalogShot('pf-b400-shiitake-lentinula-edodes-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-shiitake-lentinula-edodes-4-fl-oz-118-ml': catalogShot('pf-b400-shiitake-lentinula-edodes-4-fl-oz-118-ml.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas glycerites. Each bottle prints its own herb and size.
+  // Shiitake 16 oz is separate from the 8.4 oz and 4 oz bottles already on main.
+  'pf-b400-shiitake-lentinula-edodes-16-fl-oz-473-ml': catalogShot('pf-b400-shiitake-lentinula-edodes-16-fl-oz-473-ml.jpg'),
+  'pf-b400-shepherds-purse-capsella-bursa-pastoris-8-4-fl-oz-250-ml': catalogShot('pf-b400-shepherds-purse-capsella-bursa-pastoris-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-shepherds-purse-capsella-bursa-pastoris-4-fl-oz-118-ml': catalogShot('pf-b400-shepherds-purse-capsella-bursa-pastoris-4-fl-oz-118-ml.jpg'),
+  'pf-b400-shepherds-purse-capsella-bursa-pastoris-16-fl-oz-473-ml': catalogShot('pf-b400-shepherds-purse-capsella-bursa-pastoris-16-fl-oz-473-ml.jpg'),
+  'pf-b400-schisandra-schisandra-chinensis-8-4-fl-oz-250-ml': catalogShot('pf-b400-schisandra-schisandra-chinensis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-schisandra-schisandra-chinensis-4-fl-oz-118-ml': catalogShot('pf-b400-schisandra-schisandra-chinensis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-schisandra-schisandra-chinensis-16-fl-oz-473-ml': catalogShot('pf-b400-schisandra-schisandra-chinensis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-saw-palmetto-serenoa-repens-8-4-fl-oz-250-ml': catalogShot('pf-b400-saw-palmetto-serenoa-repens-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-saw-palmetto-serenoa-repens-16-fl-oz-473-ml': catalogShot('pf-b400-saw-palmetto-serenoa-repens-16-fl-oz-473-ml.jpg'),
+  'pf-b400-saw-palmetto-serenoa-repens-4-fl-oz-118-ml': catalogShot('pf-b400-saw-palmetto-serenoa-repens-4-fl-oz-118-ml.jpg'),
+  'pf-b400-sarsaparilla-smilax-ornata-8-4-fl-oz-250-ml': catalogShot('pf-b400-sarsaparilla-smilax-ornata-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-sarsaparilla-smilax-ornata-4-fl-oz-118-ml': catalogShot('pf-b400-sarsaparilla-smilax-ornata-4-fl-oz-118-ml.jpg'),
+  'pf-b400-sarsaparilla-smilax-ornata-16-fl-oz-473-ml': catalogShot('pf-b400-sarsaparilla-smilax-ornata-16-fl-oz-473-ml.jpg'),
+  'pf-b400-sage-salvia-officinalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-sage-salvia-officinalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-sage-salvia-officinalis-4-fl-oz-118-ml': catalogShot('pf-b400-sage-salvia-officinalis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-sage-salvia-officinalis-16-fl-oz-473-ml': catalogShot('pf-b400-sage-salvia-officinalis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-rosemary-rosmarinus-officinalis-8-4-fl-oz-250-ml': catalogShot('pf-b400-rosemary-rosmarinus-officinalis-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-rosemary-rosmarinus-officinalis-4-fl-oz-118-ml': catalogShot('pf-b400-rosemary-rosmarinus-officinalis-4-fl-oz-118-ml.jpg'),
+  'pf-b400-rosemary-rosmarinus-officinalis-16-fl-oz-473-ml': catalogShot('pf-b400-rosemary-rosmarinus-officinalis-16-fl-oz-473-ml.jpg'),
+  'pf-b400-rhubarb-rheum-palmatum-8-4-fl-oz-250-ml': catalogShot('pf-b400-rhubarb-rheum-palmatum-8-4-fl-oz-250-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
