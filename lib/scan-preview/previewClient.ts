@@ -26886,6 +26886,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-rauwolfia-rauwolfia-spp-8-4-fl-oz-250-ml': catalogShot('pf-b400-rauwolfia-rauwolfia-spp-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-rauwolfia-rauwolfia-spp-4-fl-oz-118-ml': catalogShot('pf-b400-rauwolfia-rauwolfia-spp-4-fl-oz-118-ml.jpg'),
   'pf-b400-rauwolfia-rauwolfia-spp-16-fl-oz-473-ml': catalogShot('pf-b400-rauwolfia-rauwolfia-spp-16-fl-oz-473-ml.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas glycerites. Each bottle prints its own herb and size.
+  'pf-b400-raspberry-rubus-idaeus-8-4-fl-oz-250-ml': catalogShot('pf-b400-raspberry-rubus-idaeus-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-raspberry-rubus-idaeus-4-fl-oz-118-ml': catalogShot('pf-b400-raspberry-rubus-idaeus-4-fl-oz-118-ml.jpg'),
+  'pf-b400-raspberry-rubus-idaeus-16-fl-oz-473-ml': catalogShot('pf-b400-raspberry-rubus-idaeus-16-fl-oz-473-ml.jpg'),
+  'pf-b400-queens-delight-stillingia-sylvatica-16-fl-oz-473-ml': catalogShot('pf-b400-queens-delight-stillingia-sylvatica-16-fl-oz-473-ml.jpg'),
+  'pf-b400-pygeum-pygeum-africanum-8-4-fl-oz-250-ml': catalogShot('pf-b400-pygeum-pygeum-africanum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-pygeum-pygeum-africanum-16-fl-oz-473-ml': catalogShot('pf-b400-pygeum-pygeum-africanum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-pygeum-pygeum-africanum-4-fl-oz-118-ml': catalogShot('pf-b400-pygeum-pygeum-africanum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-puncture-vine-tribulus-terrestris-8-4-fl-oz-250-ml': catalogShot('pf-b400-puncture-vine-tribulus-terrestris-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-puncture-vine-tribulus-terrestris-4-fl-oz-118-ml': catalogShot('pf-b400-puncture-vine-tribulus-terrestris-4-fl-oz-118-ml.jpg'),
+  'pf-b400-puncture-vine-tribulus-terrestris-16-fl-oz-473-ml': catalogShot('pf-b400-puncture-vine-tribulus-terrestris-16-fl-oz-473-ml.jpg'),
+  'pf-b400-pulsatilla-anemone-pulsatilla-8-4-fl-oz-250-ml': catalogShot('pf-b400-pulsatilla-anemone-pulsatilla-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-pulsatilla-anemone-pulsatilla-16-fl-oz-473-ml': catalogShot('pf-b400-pulsatilla-anemone-pulsatilla-16-fl-oz-473-ml.jpg'),
+  'pf-b400-prickly-ash-zanthoxylum-americanum': catalogShot('pf-b400-prickly-ash-zanthoxylum-americanum.jpg'),
+  'pf-b400-polygonum-polygonum-multiflorum-8-4-fl-oz-250-ml': catalogShot('pf-b400-polygonum-polygonum-multiflorum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-polygonum-polygonum-multiflorum-4-fl-oz-118-ml': catalogShot('pf-b400-polygonum-polygonum-multiflorum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-polygonum-polygonum-multiflorum-16-fl-oz-473-ml': catalogShot('pf-b400-polygonum-polygonum-multiflorum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-polygala-polygala-tenuifolia-16-fl-oz-473-ml': catalogShot('pf-b400-polygala-polygala-tenuifolia-16-fl-oz-473-ml.jpg'),
+  'pf-b400-poke-root-phytolacca-decandra-8-4-fl-oz-250-ml': catalogShot('pf-b400-poke-root-phytolacca-decandra-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-poke-root-phytolacca-decandra-4-fl-oz-118-ml': catalogShot('pf-b400-poke-root-phytolacca-decandra-4-fl-oz-118-ml.jpg'),
+  'pf-b400-poke-root-phytolacca-decandra-16-fl-oz-473-ml': catalogShot('pf-b400-poke-root-phytolacca-decandra-16-fl-oz-473-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
