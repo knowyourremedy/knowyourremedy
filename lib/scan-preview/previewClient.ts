@@ -26442,6 +26442,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-same-liquescence': catalogShot('pf-b400-same-liquescence.jpg'),
   'pf-b400-pituitary-liquescence': catalogShot('pf-b400-pituitary-liquescence.jpg'),
   'pf-b400-pineal-liquescence': catalogShot('pf-b400-pineal-liquescence.jpg'),
+  // Herbs night run 2026-12-10 1:45 AM PT batch 2.
+  // Professional Formulas 4 fl oz liquescence bottles. Each front prints
+  // its own name and 4 FL. OZ. (118 mL).
+  'pf-b400-pancreas-db-liquescence': catalogShot('pf-b400-pancreas-db-liquescence.jpg'),
+  'pf-b400-oxy-bee-pollen-liquescence': catalogShot('pf-b400-oxy-bee-pollen-liquescence.jpg'),
+  'pf-b400-neuro-recover-liquescence': catalogShot('pf-b400-neuro-recover-liquescence.jpg'),
+  'pf-b400-nerve-drainage-liquescence': catalogShot('pf-b400-nerve-drainage-liquescence.jpg'),
+  'pf-b400-mucolytic-drainage-liquescence': catalogShot('pf-b400-mucolytic-drainage-liquescence.jpg'),
+  'pf-b400-male-balance-liquescence': catalogShot('pf-b400-male-balance-liquescence.jpg'),
+  'pf-b400-lymph-stim-liquescence': catalogShot('pf-b400-lymph-stim-liquescence.jpg'),
+  'pf-b400-lung-stim-liquescence': catalogShot('pf-b400-lung-stim-liquescence.jpg'),
+  'pf-b400-liver-stim-liquescence': catalogShot('pf-b400-liver-stim-liquescence.jpg'),
+  'pf-b400-libido-stim-liquescence': catalogShot('pf-b400-libido-stim-liquescence.jpg'),
+  'pf-b400-kidney-stim-liquescence': catalogShot('pf-b400-kidney-stim-liquescence.jpg'),
+  'pf-b400-immune-enhancement-liquescence': catalogShot('pf-b400-immune-enhancement-liquescence.jpg'),
+  'pf-b400-high-energy-ginseng-liquescence': catalogShot('pf-b400-high-energy-ginseng-liquescence.jpg'),
+  'pf-b400-high-energy-echinacea-liquescence': catalogShot('pf-b400-high-energy-echinacea-liquescence.jpg'),
+  'pf-b400-herbal-diuretic-liquescence': catalogShot('pf-b400-herbal-diuretic-liquescence.jpg'),
+  'pf-b400-heart-stim-liquescence': catalogShot('pf-b400-heart-stim-liquescence.jpg'),
+  'pf-b400-female-balance-liquescence': catalogShot('pf-b400-female-balance-liquescence.jpg'),
+  'pf-b400-digestive-enzyme-liquescence': catalogShot('pf-b400-digestive-enzyme-liquescence.jpg'),
+  'pf-b400-degex-liquescence': catalogShot('pf-b400-degex-liquescence.jpg'),
+  'pf-b400-connective-tissue-liquescence': catalogShot('pf-b400-connective-tissue-liquescence.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
