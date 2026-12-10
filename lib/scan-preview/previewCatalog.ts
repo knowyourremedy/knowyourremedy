@@ -25493,8 +25493,9 @@ function previewCatalogHerbsNight530Batch3() {
     if (!image || urls.has(image.url)) throw new Error(`Herbs 5:30 batch 3 reused ${file}`);
     urls.add(image.url);
   }
+  // The Shiitake dropper prints 2 fl oz. The other liquids stay on the wordmark.
+  assertExactCarton('ph-b390-shiitake-full-spectrum-liquid-2', 'Planetary Herbals', 'ph-b390-shiitake-full-spectrum-liquid-2.jpg');
   for (const id of [
-    'ph-b390-shiitake-full-spectrum-liquid-2',
     'ph-b390-st-john-s-wort-extract-full-spectrum-liquid-1',
     'ph-b390-st-john-s-wort-extract-full-spectrum-liquid-2',
     'ph-b390-turmeric-extract-full-spectrum-liquid-1',
