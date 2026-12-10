@@ -26725,6 +26725,31 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-l-taurine-high': catalogShot('pf-b400-l-taurine-high.jpg'),
   'pf-b400-l-taurine': catalogShot('pf-b400-l-taurine.jpg'),
   'pf-b400-l-methionine-high': catalogShot('pf-b400-l-methionine-high.jpg'),
+  // Herbs night run 2026-12-10 6:45 AM PT batch 2.
+  // Professional Formulas upright fronts from professionalformulas.com.
+  // Amino acids print 2 fl oz. High rows print High.
+  // Allersodes print the mix name and 2 fl oz. Trees 1 and Trees 2
+  // each print that numeral.
+  'pf-b400-l-methionine': catalogShot('pf-b400-l-methionine.jpg'),
+  'pf-b400-l-lysine-high': catalogShot('pf-b400-l-lysine-high.jpg'),
+  'pf-b400-l-lysine': catalogShot('pf-b400-l-lysine.jpg'),
+  'pf-b400-l-leucine-high': catalogShot('pf-b400-l-leucine-high.jpg'),
+  'pf-b400-l-histidine-high': catalogShot('pf-b400-l-histidine-high.jpg'),
+  'pf-b400-l-glycine-high': catalogShot('pf-b400-l-glycine-high.jpg'),
+  'pf-b400-l-glycine': catalogShot('pf-b400-l-glycine.jpg'),
+  'pf-b400-l-glutamine-high': catalogShot('pf-b400-l-glutamine-high.jpg'),
+  'pf-b400-l-cysteine': catalogShot('pf-b400-l-cysteine.jpg'),
+  'pf-b400-l-arginine-high': catalogShot('pf-b400-l-arginine-high.jpg'),
+  'pf-b400-l-arginine': catalogShot('pf-b400-l-arginine.jpg'),
+  'pf-b400-wheat-allersode': catalogShot('pf-b400-wheat-allersode.jpg'),
+  'pf-b400-vegetable-mix-allersode': catalogShot('pf-b400-vegetable-mix-allersode.jpg'),
+  'pf-b400-trees-2': catalogShot('pf-b400-trees-2.jpg'),
+  'pf-b400-trees-1': catalogShot('pf-b400-trees-1.jpg'),
+  'pf-b400-sugar-mix-allersode': catalogShot('pf-b400-sugar-mix-allersode.jpg'),
+  'pf-b400-southwest-regional': catalogShot('pf-b400-southwest-regional.jpg'),
+  'pf-b400-southeast-regional': catalogShot('pf-b400-southeast-regional.jpg'),
+  'pf-b400-smoke-mix-allersode': catalogShot('pf-b400-smoke-mix-allersode.jpg'),
+  'pf-b400-shellfish-fish-mix-allersode': catalogShot('pf-b400-shellfish-fish-mix-allersode.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
