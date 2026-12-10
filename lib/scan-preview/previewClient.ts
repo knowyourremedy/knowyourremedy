@@ -26630,6 +26630,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-growth-hormone-spray': catalogShot('pf-b400-growth-hormone-spray.jpg'),
   'pf-b400-low-potency-growth-hormone-plus-drops': catalogShot('pf-b400-low-potency-growth-hormone-plus-drops.jpg'),
   'pf-b400-high-potency-growth-hormone-plus-drops': catalogShot('pf-b400-high-potency-growth-hormone-plus-drops.jpg'),
+  // Herbs night run 2026-12-10 5:30 AM PT batch 1.
+  // Professional Formulas upright fronts from professionalformulas.com.
+  // Each front prints 2 fl oz and its own name.
+  'pf-b400-growth-hormone-drops': catalogShot('pf-b400-growth-hormone-drops.jpg'),
+  'pf-b400-gout-drops': catalogShot('pf-b400-gout-drops.jpg'),
+  'pf-b400-gi-flu-symptom-drops': catalogShot('pf-b400-gi-flu-symptom-drops.jpg'),
+  'pf-b400-geopathic-stress-drops': catalogShot('pf-b400-geopathic-stress-drops.jpg'),
+  'pf-b400-flu-immune-drops': catalogShot('pf-b400-flu-immune-drops.jpg'),
+  'pf-b400-flex-drops': catalogShot('pf-b400-flex-drops.jpg'),
+  'pf-b400-fibrous-breast-drops': catalogShot('pf-b400-fibrous-breast-drops.jpg'),
+  'pf-b400-fever-flu-symptom-drops': catalogShot('pf-b400-fever-flu-symptom-drops.jpg'),
+  'pf-b400-fertility-drops': catalogShot('pf-b400-fertility-drops.jpg'),
+  'pf-b400-fem-pro-drops': catalogShot('pf-b400-fem-pro-drops.jpg'),
+  'pf-b400-facial-pain-drops': catalogShot('pf-b400-facial-pain-drops.jpg'),
+  'pf-b400-essential-fatty-acid-drops': catalogShot('pf-b400-essential-fatty-acid-drops.jpg'),
+  'pf-b400-epstein-barr-drops': catalogShot('pf-b400-epstein-barr-drops.jpg'),
+  'pf-b400-epilepsy-drops': catalogShot('pf-b400-epilepsy-drops.jpg'),
+  'pf-b400-endotoxin-terrain-drops': catalogShot('pf-b400-endotoxin-terrain-drops.jpg'),
+  'pf-b400-dysfunctional-bleeding-drops': catalogShot('pf-b400-dysfunctional-bleeding-drops.jpg'),
+  'pf-b400-dry-eczema-drops': catalogShot('pf-b400-dry-eczema-drops.jpg'),
+  'pf-b400-dna-insulin-drops': catalogShot('pf-b400-dna-insulin-drops.jpg'),
+  'pf-b400-distress-drops': catalogShot('pf-b400-distress-drops.jpg'),
+  'pf-b400-digestive-enzyme-drops': catalogShot('pf-b400-digestive-enzyme-drops.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
