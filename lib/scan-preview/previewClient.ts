@@ -4421,6 +4421,10 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // GCO fronts on cellcore.com print 120 capsules. This row is 90
   // (SKU CC-GLUCO-090, servings per container 90). Do not use the 120 bottle.
   'cellcore-b397-gco': brandMark('cellcore-mark.png'),
+  // Herbs night run 2026-12-10 3:00 AM PT batch 3.
+  // Throat Spray's only brand-site photo prints 1 FL. OZ. This row is 2 fl oz.
+  // A quick retailer look did not turn up a clean 2 oz front. Official mark.
+  'pf-b400-throat-spray': brandMark('professional-formulas-mark.png'),
 };
 
 // No standalone official 365 mark file on wholefoodsmarket.com (brand page
@@ -26534,6 +26538,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-pyrite': catalogShot('pf-b400-pyrite.jpg'),
   'pf-b400-obsidian': catalogShot('pf-b400-obsidian.jpg'),
   'pf-b400-moonstone': catalogShot('pf-b400-moonstone.jpg'),
+  // Herbs night run 2026-12-10 3:00 AM PT batch 3.
+  // Professional Formulas upright fronts. Gemstones and drops print 2 fl oz
+  // and their own name. Throat Spray stays on the mark: its photo prints 1 fl oz.
+  'pf-b400-lepidolite': catalogShot('pf-b400-lepidolite.jpg'),
+  'pf-b400-lapis-lazuli': catalogShot('pf-b400-lapis-lazuli.jpg'),
+  'pf-b400-herkimer-diamond': catalogShot('pf-b400-herkimer-diamond.jpg'),
+  'pf-b400-fire-opal': catalogShot('pf-b400-fire-opal.jpg'),
+  'pf-b400-emerald': catalogShot('pf-b400-emerald.jpg'),
+  'pf-b400-wet-eczema-drops': catalogShot('pf-b400-wet-eczema-drops.jpg'),
+  'pf-b400-weight-off-drops': catalogShot('pf-b400-weight-off-drops.jpg'),
+  'pf-b400-wart-drops': catalogShot('pf-b400-wart-drops.jpg'),
+  'pf-b400-vertigo-syncope-drops': catalogShot('pf-b400-vertigo-syncope-drops.jpg'),
+  'pf-b400-varicose-vein-drops': catalogShot('pf-b400-varicose-vein-drops.jpg'),
+  'pf-b400-urinary-tract-drops': catalogShot('pf-b400-urinary-tract-drops.jpg'),
+  'pf-b400-ulcer-drops': catalogShot('pf-b400-ulcer-drops.jpg'),
+  'pf-b400-tuberculinum-miasm-drops': catalogShot('pf-b400-tuberculinum-miasm-drops.jpg'),
+  'pf-b400-travel-sickness-drops': catalogShot('pf-b400-travel-sickness-drops.jpg'),
+  'pf-b400-tmj-drops': catalogShot('pf-b400-tmj-drops.jpg'),
+  'pf-b400-tinnitus-drops': catalogShot('pf-b400-tinnitus-drops.jpg'),
+  'pf-b400-teething-drops': catalogShot('pf-b400-teething-drops.jpg'),
+  'pf-b400-syphilinum-miasm-drops': catalogShot('pf-b400-syphilinum-miasm-drops.jpg'),
+  'pf-b400-sycosis-miasm-drops': catalogShot('pf-b400-sycosis-miasm-drops.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
