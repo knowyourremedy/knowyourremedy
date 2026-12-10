@@ -26004,6 +26004,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-staph-strep-60x': catalogShot('pf-b400-staph-strep-60x.jpg'),
   'pf-b400-sepia-60x': catalogShot('pf-b400-sepia-60x.jpg'),
   'pf-b400-rna-dna-30x60x': catalogShot('pf-b400-rna-dna-30x60x.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas 2 oz droppers. Each bottle prints its own name and potency.
+  'pf-b400-brown-recluse-30x60x': catalogShot('pf-b400-brown-recluse-30x60x.jpg'),
+  'pf-b400-mold-mix': catalogShot('pf-b400-mold-mix.jpg'),
+  'pf-b400-lipoma-30x': catalogShot('pf-b400-lipoma-30x.jpg'),
+  'pf-b400-klebsiella-pneumoniae-30x60x100x': catalogShot('pf-b400-klebsiella-pneumoniae-30x60x100x.jpg'),
+  'pf-b400-klebsiella-pneumoniae-30x60x': catalogShot('pf-b400-klebsiella-pneumoniae-30x60x.jpg'),
+  'pf-b400-juniper-6x12x30x': catalogShot('pf-b400-juniper-6x12x30x.jpg'),
+  'pf-b400-interferon-6x': catalogShot('pf-b400-interferon-6x.jpg'),
+  'pf-b400-hypothalamus-6x12x': catalogShot('pf-b400-hypothalamus-6x12x.jpg'),
+  'pf-b400-hypothalamus-10x': catalogShot('pf-b400-hypothalamus-10x.jpg'),
+  'pf-b400-herpes-simplex-zoster-30x60x': catalogShot('pf-b400-herpes-simplex-zoster-30x60x.jpg'),
+  'pf-b400-gluten-6x': catalogShot('pf-b400-gluten-6x.jpg'),
+  'pf-b400-flea-tick-allersode': catalogShot('pf-b400-flea-tick-allersode.jpg'),
+  'pf-b400-estradiol-6x': catalogShot('pf-b400-estradiol-6x.jpg'),
+  'pf-b400-entamoeba-histolytica-30x60x': catalogShot('pf-b400-entamoeba-histolytica-30x60x.jpg'),
+  'pf-b400-dust-mites-6x': catalogShot('pf-b400-dust-mites-6x.jpg'),
+  'pf-b400-diphtheria-30x60x100x': catalogShot('pf-b400-diphtheria-30x60x100x.jpg'),
+  'pf-b400-cryptosporidium-30x60x': catalogShot('pf-b400-cryptosporidium-30x60x.jpg'),
+  'pf-b400-clostridium-difficile-30x60x': catalogShot('pf-b400-clostridium-difficile-30x60x.jpg'),
+  'pf-b400-chem-trails-6x12x30x60x': catalogShot('pf-b400-chem-trails-6x12x30x60x.jpg'),
+  'pf-b400-aspergillus-mix': catalogShot('pf-b400-aspergillus-mix.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
