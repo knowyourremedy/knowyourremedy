@@ -26324,6 +26324,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-thymus-drops': catalogShot('pf-b400-thymus-drops.jpg'),
   'pf-b400-spinal-drops': catalogShot('pf-b400-spinal-drops.jpg'),
   'pf-b400-renal-drops': catalogShot('pf-b400-renal-drops.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas 2 fl oz organ droppers. Each bottle prints its own formula.
+  // Pituitary Drops here is the 2 oz bottle, separate from Pituitary 12X.
+  'pf-b400-pneumo-drops': catalogShot('pf-b400-pneumo-drops.jpg'),
+  'pf-b400-pituitary-pancreas-kidney-drops': catalogShot('pf-b400-pituitary-pancreas-kidney-drops.jpg'),
+  'pf-b400-pituitary-drops': catalogShot('pf-b400-pituitary-drops.jpg'),
+  'pf-b400-pineal-pituitary-hypothalamus-drops': catalogShot('pf-b400-pineal-pituitary-hypothalamus-drops.jpg'),
+  'pf-b400-pancreas-stomach-drops': catalogShot('pf-b400-pancreas-stomach-drops.jpg'),
+  'pf-b400-pancreas-drops': catalogShot('pf-b400-pancreas-drops.jpg'),
+  'pf-b400-ovarian-drops': catalogShot('pf-b400-ovarian-drops.jpg'),
+  'pf-b400-myocardial-drops': catalogShot('pf-b400-myocardial-drops.jpg'),
+  'pf-b400-muscle-ligament-cartilage-drops': catalogShot('pf-b400-muscle-ligament-cartilage-drops.jpg'),
+  'pf-b400-male-endocrine-axis-drops': catalogShot('pf-b400-male-endocrine-axis-drops.jpg'),
+  'pf-b400-lymph-spleen-mammary-drops': catalogShot('pf-b400-lymph-spleen-mammary-drops.jpg'),
+  'pf-b400-lumbar-drops': catalogShot('pf-b400-lumbar-drops.jpg'),
+  'pf-b400-liver-gallbladder-drops': catalogShot('pf-b400-liver-gallbladder-drops.jpg'),
+  'pf-b400-kidney-prostate-adrenal-drops': catalogShot('pf-b400-kidney-prostate-adrenal-drops.jpg'),
+  'pf-b400-kidney-ovarian-adrenal-drops': catalogShot('pf-b400-kidney-ovarian-adrenal-drops.jpg'),
+  'pf-b400-intestine-drops': catalogShot('pf-b400-intestine-drops.jpg'),
+  'pf-b400-hypothalamus-adrenal-pituitary-drops': catalogShot('pf-b400-hypothalamus-adrenal-pituitary-drops.jpg'),
+  'pf-b400-hepaticol-drops': catalogShot('pf-b400-hepaticol-drops.jpg'),
+  'pf-b400-heart-lung-drops': catalogShot('pf-b400-heart-lung-drops.jpg'),
+  'pf-b400-gallbladder-drops': catalogShot('pf-b400-gallbladder-drops.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
