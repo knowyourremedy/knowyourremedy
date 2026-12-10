@@ -25493,14 +25493,15 @@ function previewCatalogHerbsNight530Batch3() {
     if (!image || urls.has(image.url)) throw new Error(`Herbs 5:30 batch 3 reused ${file}`);
     urls.add(image.url);
   }
-  // The Shiitake dropper prints 2 fl oz. The other liquids stay on the wordmark.
+  // The Shiitake dropper prints 2 fl oz. Turmeric 1, 2, and 4 fl oz each print that size.
+  // St John's Wort liquids stay on the wordmark.
   assertExactCarton('ph-b390-shiitake-full-spectrum-liquid-2', 'Planetary Herbals', 'ph-b390-shiitake-full-spectrum-liquid-2.jpg');
+  assertExactCarton('ph-b390-turmeric-extract-full-spectrum-liquid-1', 'Planetary Herbals', 'ph-b390-turmeric-extract-full-spectrum-liquid-1.jpg');
+  assertExactCarton('ph-b390-turmeric-extract-full-spectrum-liquid-2', 'Planetary Herbals', 'ph-b390-turmeric-extract-full-spectrum-liquid-2.jpg');
+  assertExactCarton('ph-b390-turmeric-extract-full-spectrum-liquid-4', 'Planetary Herbals', 'ph-b390-turmeric-extract-full-spectrum-liquid-4.jpg');
   for (const id of [
     'ph-b390-st-john-s-wort-extract-full-spectrum-liquid-1',
     'ph-b390-st-john-s-wort-extract-full-spectrum-liquid-2',
-    'ph-b390-turmeric-extract-full-spectrum-liquid-1',
-    'ph-b390-turmeric-extract-full-spectrum-liquid-2',
-    'ph-b390-turmeric-extract-full-spectrum-liquid-4',
   ]) {
     assertBrandMark(id, 'Planetary Herbals', 'planetary-herbals-mark.png');
   }

@@ -4270,18 +4270,18 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-triphala-capsule-180': catalogShot('ph-b390-triphala-capsule-180.jpg'),
   'ph-b390-triphala-liquid-2': brandMark('planetary-herbals-mark.png'),
   'ph-b390-triphala-liquid-4': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-triphala-powder-16': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-triphala-powder-6': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-powder-16': catalogShot('ph-b390-triphala-powder-16.jpg'),
+  'ph-b390-triphala-powder-6': catalogShot('ph-b390-triphala-powder-6.jpg'),
   'ph-b390-triphala-tablet-90': brandMark('planetary-herbals-mark.png'),
   'ph-b390-triphala-tablet-180': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-triphala-tablet-270': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-tablet-270': catalogShot('ph-b390-triphala-tablet-270.jpg'),
   'ph-b390-triphala-garcinia-program-tablet-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-triphala-garcinia-program-tablet-120': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-uva-ursi-diurite-tablet-72': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-garcinia-program-tablet-120': catalogShot('ph-b390-triphala-garcinia-program-tablet-120.jpg'),
+  'ph-b390-uva-ursi-diurite-tablet-72': catalogShot('ph-b390-uva-ursi-diurite-tablet-72.jpg'),
   'ph-b390-uva-ursi-diurite-tablet-150': brandMark('planetary-herbals-mark.png'),
   'ph-b390-valerian-easy-sleep-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-valerian-easy-sleep-tablet-120': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-wild-yam-black-cohosh-complex-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-wild-yam-black-cohosh-complex-tablet-60': catalogShot('ph-b390-wild-yam-black-cohosh-complex-tablet-60.jpg'),
   'ph-b390-wild-yam-black-cohosh-complex-tablet-120': brandMark('planetary-herbals-mark.png'),
   'ph-b390-willow-aid-tablet-30': brandMark('planetary-herbals-mark.png'),
   // Herbs night run 2026-12-09 4:15 AM PT batch 3.
@@ -4322,9 +4322,9 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-shiitake-full-spectrum-liquid-2': catalogShot('ph-b390-shiitake-full-spectrum-liquid-2.jpg'),
   'ph-b390-st-john-s-wort-extract-full-spectrum-liquid-1': brandMark('planetary-herbals-mark.png'),
   'ph-b390-st-john-s-wort-extract-full-spectrum-liquid-2': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-turmeric-extract-full-spectrum-liquid-1': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-turmeric-extract-full-spectrum-liquid-2': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-turmeric-extract-full-spectrum-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-turmeric-extract-full-spectrum-liquid-1': catalogShot('ph-b390-turmeric-extract-full-spectrum-liquid-1.jpg'),
+  'ph-b390-turmeric-extract-full-spectrum-liquid-2': catalogShot('ph-b390-turmeric-extract-full-spectrum-liquid-2.jpg'),
+  'ph-b390-turmeric-extract-full-spectrum-liquid-4': catalogShot('ph-b390-turmeric-extract-full-spectrum-liquid-4.jpg'),
   // Herbs night run 2026-12-09 6:45 AM PT batch 1.
   // Calm Child's only brand-site bottle prints 2 FL. OZ. The 1, 4, and 8 oz
   // liquids do not match. The tablet rows are not that syrup bottle.
@@ -4353,8 +4353,8 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Herbs daytime session batch 1.
   // Triphala Laxative's only brand-site bottle prints TABLETS.
   // Do not glue it onto the capsule rows. Official wordmark. Per-id only.
-  'ph-b390-triphala-laxative-capsule-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-triphala-laxative-capsule-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-triphala-laxative-capsule-60': catalogShot('ph-b390-triphala-laxative-capsule-60.jpg'),
+  'ph-b390-triphala-laxative-capsule-120': catalogShot('ph-b390-triphala-laxative-capsule-120.jpg'),
   // Herbs daytime session batch 2.
   // Cinnamon's only brand-site bottle prints TABLETS.
   // Kids' Immune Protect prints 2 fl oz. Do not glue either onto the other form or size.
