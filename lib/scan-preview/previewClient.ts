@@ -27437,6 +27437,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-pure-spleen': catalogShot('pf-b400-pure-spleen.jpg'),
   'pf-b400-pure-pituitary': catalogShot('pf-b400-pure-pituitary.jpg'),
   'pf-b400-pure-pancreas': catalogShot('pf-b400-pure-pancreas.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas capsules. 180-count bottles are different from the 60-count bottles.
+  'pf-b400-pure-parathyroid': catalogShot('pf-b400-pure-parathyroid.jpg'),
+  'pf-b400-pure-orchic': catalogShot('pf-b400-pure-orchic.jpg'),
+  'pf-b400-pure-liver': catalogShot('pf-b400-pure-liver.jpg'),
+  'pf-b400-pure-kidney': catalogShot('pf-b400-pure-kidney.jpg'),
+  'pf-b400-pure-adrenal-400': catalogShot('pf-b400-pure-adrenal-400.jpg'),
+  'pf-b400-pure-adrenal-200-60-capsules': catalogShot('pf-b400-pure-adrenal-200-60-capsules.jpg'),
+  'pf-b400-pure-adrenal-200-180-capsules': catalogShot('pf-b400-pure-adrenal-200-180-capsules.jpg'),
+  'pf-b400-tranquil-complex': catalogShot('pf-b400-tranquil-complex.jpg'),
+  'pf-b400-thyro-complex-180-capsules': catalogShot('pf-b400-thyro-complex-180-capsules.jpg'),
+  'pf-b400-thyro-complex-60-capsules': catalogShot('pf-b400-thyro-complex-60-capsules.jpg'),
+  'pf-b400-renal-complex': catalogShot('pf-b400-renal-complex.jpg'),
+  'pf-b400-prostate-complex': catalogShot('pf-b400-prostate-complex.jpg'),
+  'pf-b400-pneumo-complex': catalogShot('pf-b400-pneumo-complex.jpg'),
+  'pf-b400-pituitary-complex': catalogShot('pf-b400-pituitary-complex.jpg'),
+  'pf-b400-parathyroid-complex': catalogShot('pf-b400-parathyroid-complex.jpg'),
+  'pf-b400-pancreas-complex': catalogShot('pf-b400-pancreas-complex.jpg'),
+  'pf-b400-ovarian-complex': catalogShot('pf-b400-ovarian-complex.jpg'),
+  'pf-b400-osseous-apatite-complex-60-capsules': catalogShot('pf-b400-osseous-apatite-complex-60-capsules.jpg'),
+  'pf-b400-osseous-apatite-complex-180-capsules': catalogShot('pf-b400-osseous-apatite-complex-180-capsules.jpg'),
+  'pf-b400-neuro-medulla-complex': catalogShot('pf-b400-neuro-medulla-complex.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
