@@ -26750,6 +26750,30 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-southeast-regional': catalogShot('pf-b400-southeast-regional.jpg'),
   'pf-b400-smoke-mix-allersode': catalogShot('pf-b400-smoke-mix-allersode.jpg'),
   'pf-b400-shellfish-fish-mix-allersode': catalogShot('pf-b400-shellfish-fish-mix-allersode.jpg'),
+  // Herbs night run 2026-12-10 6:45 AM PT batch 3.
+  // Professional Formulas upright fronts from professionalformulas.com.
+  // Allersodes and Weight Management print 2 fl oz and their own name.
+  // Yucca prints 8.4 fl oz. Do not use it for the 4 oz or 16 oz rows.
+  'pf-b400-poison-ivy-oak': catalogShot('pf-b400-poison-ivy-oak.jpg'),
+  'pf-b400-nut-mix-allersode': catalogShot('pf-b400-nut-mix-allersode.jpg'),
+  'pf-b400-northwest-regional': catalogShot('pf-b400-northwest-regional.jpg'),
+  'pf-b400-northeast-regional': catalogShot('pf-b400-northeast-regional.jpg'),
+  'pf-b400-nightshade-mix-allersode': catalogShot('pf-b400-nightshade-mix-allersode.jpg'),
+  'pf-b400-meat-poultry-mix-allersode': catalogShot('pf-b400-meat-poultry-mix-allersode.jpg'),
+  'pf-b400-household-dust-mold-mix-allersode': catalogShot('pf-b400-household-dust-mold-mix-allersode.jpg'),
+  'pf-b400-grass-weeds': catalogShot('pf-b400-grass-weeds.jpg'),
+  'pf-b400-grain-seed-mix-allersode': catalogShot('pf-b400-grain-seed-mix-allersode.jpg'),
+  'pf-b400-gluten-allersode': catalogShot('pf-b400-gluten-allersode.jpg'),
+  'pf-b400-fruit-berry-mix-allersode': catalogShot('pf-b400-fruit-berry-mix-allersode.jpg'),
+  'pf-b400-flower-mix': catalogShot('pf-b400-flower-mix.jpg'),
+  'pf-b400-eastern-trees': catalogShot('pf-b400-eastern-trees.jpg'),
+  'pf-b400-dairy-mix-allersode': catalogShot('pf-b400-dairy-mix-allersode.jpg'),
+  'pf-b400-caffeine-mix-allersode': catalogShot('pf-b400-caffeine-mix-allersode.jpg'),
+  'pf-b400-biting-insect-mix-allersode': catalogShot('pf-b400-biting-insect-mix-allersode.jpg'),
+  'pf-b400-pets': catalogShot('pf-b400-pets.jpg'),
+  'pf-b400-airborne': catalogShot('pf-b400-airborne.jpg'),
+  'pf-b400-weight-management-formula': catalogShot('pf-b400-weight-management-formula.jpg'),
+  'pf-b400-yucca-yucca-schidigera-8-4-fl-oz-250-ml': catalogShot('pf-b400-yucca-yucca-schidigera-8-4-fl-oz-250-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
