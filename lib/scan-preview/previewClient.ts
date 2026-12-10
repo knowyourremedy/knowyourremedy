@@ -26211,6 +26211,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-tartarus-combination': catalogShot('pf-b400-tartarus-combination.jpg'),
   'pf-b400-sulphur-combination': catalogShot('pf-b400-sulphur-combination.jpg'),
   'pf-b400-sepia-combination': catalogShot('pf-b400-sepia-combination.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas 1 fl oz combination droppers. Each bottle prints its own name.
+  'pf-b400-selenium-combination': catalogShot('pf-b400-selenium-combination.jpg'),
+  'pf-b400-secale-combination': catalogShot('pf-b400-secale-combination.jpg'),
+  'pf-b400-sabal-combination': catalogShot('pf-b400-sabal-combination.jpg'),
+  'pf-b400-rhus-tox-combination': catalogShot('pf-b400-rhus-tox-combination.jpg'),
+  'pf-b400-rhododendron-combination': catalogShot('pf-b400-rhododendron-combination.jpg'),
+  'pf-b400-rheum-combination': catalogShot('pf-b400-rheum-combination.jpg'),
+  'pf-b400-rauwolfia-combination': catalogShot('pf-b400-rauwolfia-combination.jpg'),
+  'pf-b400-pyrogenium-combination': catalogShot('pf-b400-pyrogenium-combination.jpg'),
+  'pf-b400-pulsatilla-combination': catalogShot('pf-b400-pulsatilla-combination.jpg'),
+  'pf-b400-psorinum-combination': catalogShot('pf-b400-psorinum-combination.jpg'),
+  'pf-b400-populus-combination': catalogShot('pf-b400-populus-combination.jpg'),
+  'pf-b400-nux-vomica-combination': catalogShot('pf-b400-nux-vomica-combination.jpg'),
+  'pf-b400-myosotis-combination': catalogShot('pf-b400-myosotis-combination.jpg'),
+  'pf-b400-mercurius-combination': catalogShot('pf-b400-mercurius-combination.jpg'),
+  'pf-b400-magnesium-combination': catalogShot('pf-b400-magnesium-combination.jpg'),
+  'pf-b400-lycopodium-combination': catalogShot('pf-b400-lycopodium-combination.jpg'),
+  'pf-b400-leptandra-combination': catalogShot('pf-b400-leptandra-combination.jpg'),
+  'pf-b400-ledum-combination': catalogShot('pf-b400-ledum-combination.jpg'),
+  'pf-b400-lachesis-combination': catalogShot('pf-b400-lachesis-combination.jpg'),
+  'pf-b400-kalmia-combination': catalogShot('pf-b400-kalmia-combination.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
