@@ -27349,6 +27349,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-raspberry-echinacea-goldenseal-16-fl-oz-473-ml': catalogShot('pf-b400-raspberry-echinacea-goldenseal-16-fl-oz-473-ml.jpg'),
   'pf-b400-phytolymex': catalogShot('pf-b400-phytolymex.jpg'),
   'pf-b400-phytochemo': catalogShot('pf-b400-phytochemo.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas formulas. Each bottle prints its own name and size.
+  'pf-b400-phyllanthus-complex': catalogShot('pf-b400-phyllanthus-complex.jpg'),
+  'pf-b400-panax-crataegus-complex': catalogShot('pf-b400-panax-crataegus-complex.jpg'),
+  'pf-b400-mushroom-complex': catalogShot('pf-b400-mushroom-complex.jpg'),
+  'pf-b400-iris-complex': catalogShot('pf-b400-iris-complex.jpg'),
+  'pf-b400-hypericum-complex': catalogShot('pf-b400-hypericum-complex.jpg'),
+  'pf-b400-hoxsey-like-formula': catalogShot('pf-b400-hoxsey-like-formula.jpg'),
+  'pf-b400-herbal-bitters': catalogShot('pf-b400-herbal-bitters.jpg'),
+  'pf-b400-h-e-m-p-formula-8-4-fl-oz-250-ml': catalogShot('pf-b400-h-e-m-p-formula-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-h-e-m-p-formula-4-fl-oz-118-ml': catalogShot('pf-b400-h-e-m-p-formula-4-fl-oz-118-ml.jpg'),
+  'pf-b400-h-e-m-p-formula-16-fl-oz-473-ml': catalogShot('pf-b400-h-e-m-p-formula-16-fl-oz-473-ml.jpg'),
+  'pf-b400-gymnema-complex': catalogShot('pf-b400-gymnema-complex.jpg'),
+  'pf-b400-guaiacum-complex': catalogShot('pf-b400-guaiacum-complex.jpg'),
+  'pf-b400-glycyrrhiza-complex': catalogShot('pf-b400-glycyrrhiza-complex.jpg'),
+  'pf-b400-gentiana-complex': catalogShot('pf-b400-gentiana-complex.jpg'),
+  'pf-b400-euphrasia-complex': catalogShot('pf-b400-euphrasia-complex.jpg'),
+  'pf-b400-crataegus-complex': catalogShot('pf-b400-crataegus-complex.jpg'),
+  'pf-b400-coleus-complex': catalogShot('pf-b400-coleus-complex.jpg'),
+  'pf-b400-immune-health-botanical': catalogShot('pf-b400-immune-health-botanical.jpg'),
+  'pf-b400-cilantro-2': catalogShot('pf-b400-cilantro-2.jpg'),
+  'pf-b400-capsella-complex': catalogShot('pf-b400-capsella-complex.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
