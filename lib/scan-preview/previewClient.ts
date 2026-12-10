@@ -27217,6 +27217,28 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-chamomile-matricaria-recutita-8-4-fl-oz-250-ml': catalogShot('pf-b400-chamomile-matricaria-recutita-8-4-fl-oz-250-ml.jpg'),
   'pf-b400-chamomile-matricaria-recutita-4-fl-oz-118-ml': catalogShot('pf-b400-chamomile-matricaria-recutita-4-fl-oz-118-ml.jpg'),
   'pf-b400-chamomile-matricaria-recutita-16-fl-oz-473-ml': catalogShot('pf-b400-chamomile-matricaria-recutita-16-fl-oz-473-ml.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas glycerites. Cat's Claw, Cascara Sagrada, and California Poppy are different bottles.
+  'pf-b400-celery-apium-graveolens-8-4-fl-oz-250-ml': catalogShot('pf-b400-celery-apium-graveolens-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-celery-apium-graveolens-4-fl-oz-118-ml': catalogShot('pf-b400-celery-apium-graveolens-4-fl-oz-118-ml.jpg'),
+  'pf-b400-celery-apium-graveolens-16-fl-oz-473-ml': catalogShot('pf-b400-celery-apium-graveolens-16-fl-oz-473-ml.jpg'),
+  'pf-b400-cayenne-capsicum-annuum-8-4-fl-oz-250-ml': catalogShot('pf-b400-cayenne-capsicum-annuum-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-cayenne-capsicum-annuum-4-fl-oz-118-ml': catalogShot('pf-b400-cayenne-capsicum-annuum-4-fl-oz-118-ml.jpg'),
+  'pf-b400-cayenne-capsicum-annuum-16-fl-oz-473-ml': catalogShot('pf-b400-cayenne-capsicum-annuum-16-fl-oz-473-ml.jpg'),
+  'pf-b400-cats-claw-uncaria-tomentosa-8-4-fl-oz-250-ml': catalogShot('pf-b400-cats-claw-uncaria-tomentosa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-cats-claw-uncaria-tomentosa-4-fl-oz-118-ml': catalogShot('pf-b400-cats-claw-uncaria-tomentosa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-cats-claw-uncaria-tomentosa-16-fl-oz-473-ml': catalogShot('pf-b400-cats-claw-uncaria-tomentosa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-cascara-sagrada-rhamnus-purshiana-8-4-fl-oz-250-ml': catalogShot('pf-b400-cascara-sagrada-rhamnus-purshiana-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-cascara-sagrada-rhamnus-purshiana-4-fl-oz-118-ml': catalogShot('pf-b400-cascara-sagrada-rhamnus-purshiana-4-fl-oz-118-ml.jpg'),
+  'pf-b400-cascara-sagrada-rhamnus-purshiana-16-fl-oz-473-ml': catalogShot('pf-b400-cascara-sagrada-rhamnus-purshiana-16-fl-oz-473-ml.jpg'),
+  'pf-b400-california-poppy-eschscholzia-californica-8-4-fl-oz-250-ml': catalogShot('pf-b400-california-poppy-eschscholzia-californica-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-california-poppy-eschscholzia-californica-4-fl-oz-118-ml': catalogShot('pf-b400-california-poppy-eschscholzia-californica-4-fl-oz-118-ml.jpg'),
+  'pf-b400-california-poppy-eschscholzia-californica-16-fl-oz-473-ml': catalogShot('pf-b400-california-poppy-eschscholzia-californica-16-fl-oz-473-ml.jpg'),
+  'pf-b400-burdock-arctium-lappa-8-4-fl-oz-250-ml': catalogShot('pf-b400-burdock-arctium-lappa-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-burdock-arctium-lappa-4-fl-oz-118-ml': catalogShot('pf-b400-burdock-arctium-lappa-4-fl-oz-118-ml.jpg'),
+  'pf-b400-burdock-arctium-lappa-16-fl-oz-473-ml': catalogShot('pf-b400-burdock-arctium-lappa-16-fl-oz-473-ml.jpg'),
+  'pf-b400-bupleurum-bupleurum-chinense-8-4-fl-oz-250-ml': catalogShot('pf-b400-bupleurum-bupleurum-chinense-8-4-fl-oz-250-ml.jpg'),
+  'pf-b400-bupleurum-bupleurum-chinense-4-fl-oz-118-ml': catalogShot('pf-b400-bupleurum-bupleurum-chinense-4-fl-oz-118-ml.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
