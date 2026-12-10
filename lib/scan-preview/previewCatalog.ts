@@ -25436,13 +25436,10 @@ function previewCatalogHerbsNight530Batch2() {
     if (!image || urls.has(image.url)) throw new Error(`Herbs 5:30 batch 2 reused ${file}`);
     urls.add(image.url);
   }
-  for (const id of [
-    'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1',
-    'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-2',
-    'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-4',
-  ]) {
-    assertBrandMark(id, 'Planetary Herbals', 'planetary-herbals-mark.png');
-  }
+  // Each Maitake Beta-Factor dropper prints its own fluid ounces.
+  assertExactCarton('ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1', 'Planetary Herbals', 'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1.jpg');
+  assertExactCarton('ph-b390-maitake-beta-factor-dr-nanba-s-liquid-2', 'Planetary Herbals', 'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-2.jpg');
+  assertExactCarton('ph-b390-maitake-beta-factor-dr-nanba-s-liquid-4', 'Planetary Herbals', 'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-4.jpg');
   const tablet = previewOverlayImage({
     id: 'ph-b390-maitake-beta-factor-dr-nanba-s-tablet-120',
     formulaId: 'ph-b390-maitake-beta-factor-dr-nanba-s-tablet-120',

@@ -4219,19 +4219,19 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-hawthorn-heart-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-hawthorn-heart-tablet-120': catalogShot('ph-b390-hawthorn-heart-tablet-120.jpg'),
   'ph-b390-horse-chestnut-vein-strength-tablet-42': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-horse-chestnut-vein-strength-tablet-90': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-horse-chestnut-vein-strength-tablet-90': catalogShot('ph-b390-horse-chestnut-vein-strength-tablet-90.jpg'),
   'ph-b390-chamomile-sleep-tablet-30': catalogShot('ph-b390-chamomile-sleep-tablet-30.jpg'),
   'ph-b390-chamomile-sleep-tablet-60': catalogShot('ph-b390-chamomile-sleep-tablet-60.jpg'),
   'ph-b390-chamomile-sleep-tablet-120': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-kudzu-recovery-tablet-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-kudzu-recovery-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-kudzu-recovery-tablet-60': catalogShot('ph-b390-kudzu-recovery-tablet-60.jpg'),
+  'ph-b390-kudzu-recovery-tablet-120': catalogShot('ph-b390-kudzu-recovery-tablet-120.jpg'),
   'ph-b390-menochange-tablet-50': brandMark('planetary-herbals-mark.png'),
   'ph-b390-menochange-tablet-100': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-mullein-lung-complex-tablet-90': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-mullein-lung-complex-tablet-180': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-myelin-sheath-support-tablet-45': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-myelin-sheath-support-tablet-90': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-myelin-sheath-support-tablet-180': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-mullein-lung-complex-tablet-90': catalogShot('ph-b390-mullein-lung-complex-tablet-90.jpg'),
+  'ph-b390-mullein-lung-complex-tablet-180': catalogShot('ph-b390-mullein-lung-complex-tablet-180.jpg'),
+  'ph-b390-myelin-sheath-support-tablet-45': catalogShot('ph-b390-myelin-sheath-support-tablet-45.jpg'),
+  'ph-b390-myelin-sheath-support-tablet-90': catalogShot('ph-b390-myelin-sheath-support-tablet-90.jpg'),
+  'ph-b390-myelin-sheath-support-tablet-180': catalogShot('ph-b390-myelin-sheath-support-tablet-180.jpg'),
   'ph-b390-neck-and-shoulders-support-tablet-60': brandMark('planetary-herbals-mark.png'),
   'ph-b390-neck-and-shoulders-support-tablet-120': brandMark('planetary-herbals-mark.png'),
   'ph-b390-pau-d-arco-deep-cleansing-tablet-72': brandMark('planetary-herbals-mark.png'),
@@ -4313,9 +4313,9 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Herbs night run 2026-12-09 5:30 AM PT batch 2.
   // The only brand-site bottle for Maitake Beta-Factor prints 163 mg and
   // TABLETS. It does not print 1, 2, or 4 fl oz. Official wordmark. Per-id only.
-  'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-2': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1': catalogShot('ph-b390-maitake-beta-factor-dr-nanba-s-liquid-1.jpg'),
+  'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-2': catalogShot('ph-b390-maitake-beta-factor-dr-nanba-s-liquid-2.jpg'),
+  'ph-b390-maitake-beta-factor-dr-nanba-s-liquid-4': catalogShot('ph-b390-maitake-beta-factor-dr-nanba-s-liquid-4.jpg'),
   // Herbs night run 2026-12-09 5:30 AM PT batch 3.
   // The only brand-site bottle prints milligrams and TABLETS. It does not
   // print fl oz. Official wordmark. Per-id only. Not the tablet rows.
@@ -4362,17 +4362,17 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-cinnamon-extract-full-spectrum-capsule-60': catalogShot('ph-b390-cinnamon-extract-full-spectrum-capsule-60.jpg'),
   'ph-b390-cinnamon-extract-full-spectrum-capsule-120': catalogShot('ph-b390-cinnamon-extract-full-spectrum-capsule-120.jpg'),
   'ph-b390-cinnamon-extract-full-spectrum-capsule-240': catalogShot('ph-b390-cinnamon-extract-full-spectrum-capsule-240.jpg'),
-  'ph-b390-kids-immune-protect-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-kids-immune-protect-liquid-4': catalogShot('ph-b390-kids-immune-protect-liquid-4.jpg'),
   // Herbs daytime session batch 3.
   // Loquat Respiratory Syrup prints 8 fl oz. Albizia Calm prints 2 fl oz.
   // Do not glue those bottles onto the other size. Official wordmark. Per-id only.
-  'ph-b390-loquat-respiratory-syrup-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-loquat-respiratory-syrup-liquid-4': catalogShot('ph-b390-loquat-respiratory-syrup-liquid-4.jpg'),
   'ph-b390-albizia-calm-liquid-4': brandMark('planetary-herbals-mark.png'),
   // Herbs daytime session batch 1.
   // Loquat Respiratory Syrup for Kids prints 8 fl oz.
   // The kids wild-cherry bottle prints Old Indian Syrup for Kids, 8 fl oz.
   // The 4 oz rows do not match. Official wordmark. Per-id only.
-  'ph-b390-loquat-respiratory-syrup-for-kids-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-loquat-respiratory-syrup-for-kids-liquid-4': catalogShot('ph-b390-loquat-respiratory-syrup-for-kids-liquid-4.jpg'),
   'ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-4': catalogShot('ph-b390-dr-tierra-s-wild-cherry-bark-syrup-for-kids-liquid-4.jpg'),
   // Herbs daytime session batch 3.
   // Slippery Elm lozenges print UNFLAVORED and 100 LOZENGES.
