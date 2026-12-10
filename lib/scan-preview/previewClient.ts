@@ -26141,6 +26141,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-silver-25-ppm': catalogShot('pf-b400-silver-25-ppm.jpg'),
   'pf-b400-molybdenum-oligo': catalogShot('pf-b400-molybdenum-oligo.jpg'),
   'pf-b400-manganese-copper-cobalt-oligo': catalogShot('pf-b400-manganese-copper-cobalt-oligo.jpg'),
+  // Herbs daytime session batch 1.
+  // Professional Formulas upright fronts. Mineral Complex 60 and 180,
+  // and Magnesium Complex 180, each print their own count.
+  'pf-b400-manganese-copper-oligo': catalogShot('pf-b400-manganese-copper-oligo.jpg'),
+  'pf-b400-manganese-oligo': catalogShot('pf-b400-manganese-oligo.jpg'),
+  'pf-b400-magnesium-oligo': catalogShot('pf-b400-magnesium-oligo.jpg'),
+  'pf-b400-lithium-oligo': catalogShot('pf-b400-lithium-oligo.jpg'),
+  'pf-b400-iron-oligo': catalogShot('pf-b400-iron-oligo.jpg'),
+  'pf-b400-iodine-oligo': catalogShot('pf-b400-iodine-oligo.jpg'),
+  'pf-b400-gold-oligo': catalogShot('pf-b400-gold-oligo.jpg'),
+  'pf-b400-germanium-oligo': catalogShot('pf-b400-germanium-oligo.jpg'),
+  'pf-b400-copper-gold-silver-oligo': catalogShot('pf-b400-copper-gold-silver-oligo.jpg'),
+  'pf-b400-copper-oligo': catalogShot('pf-b400-copper-oligo.jpg'),
+  'pf-b400-cobalt-oligo': catalogShot('pf-b400-cobalt-oligo.jpg'),
+  'pf-b400-chromium-oligo': catalogShot('pf-b400-chromium-oligo.jpg'),
+  'pf-b400-calcium-oligo': catalogShot('pf-b400-calcium-oligo.jpg'),
+  'pf-b400-boron-oligo': catalogShot('pf-b400-boron-oligo.jpg'),
+  'pf-b400-zinc-plus-lozenges': catalogShot('pf-b400-zinc-plus-lozenges.jpg'),
+  'pf-b400-tri-k-balance': catalogShot('pf-b400-tri-k-balance.jpg'),
+  'pf-b400-osteo-complex': catalogShot('pf-b400-osteo-complex.jpg'),
+  'pf-b400-mineral-complex-60-capsules': catalogShot('pf-b400-mineral-complex-60-capsules.jpg'),
+  'pf-b400-mineral-complex-180-capsules': catalogShot('pf-b400-mineral-complex-180-capsules.jpg'),
+  'pf-b400-magnesium-complex-180-capsules': catalogShot('pf-b400-magnesium-complex-180-capsules.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
