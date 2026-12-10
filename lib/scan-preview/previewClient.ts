@@ -4156,22 +4156,22 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // The brand bottle does not print a tablet count. 30, 60, and 120
   // are different rows. Do not glue one face to all three.
   // Official wordmark from the brand header. Per-id only.
-  'ph-b390-bilberry-eye-complex-tablet-30': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-bilberry-eye-complex-tablet-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-bilberry-eye-complex-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bilberry-eye-complex-tablet-30': catalogShot('ph-b390-bilberry-eye-complex-tablet-30.jpg'),
+  'ph-b390-bilberry-eye-complex-tablet-60': catalogShot('ph-b390-bilberry-eye-complex-tablet-60.jpg'),
+  'ph-b390-bilberry-eye-complex-tablet-120': catalogShot('ph-b390-bilberry-eye-complex-tablet-120.jpg'),
   // Same count problem. The live bottle does not print 60 versus 120 or 240.
-  'ph-b390-bupleurum-calmative-compound-tablet-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bupleurum-calmative-compound-tablet-60': catalogShot('ph-b390-bupleurum-calmative-compound-tablet-60.jpg'),
   // Herbs night run 2026-12-09 3:00 AM PT batch 1.
   // planetaryherbals.com/bottles/bottles_lg is one upright front per formula.
   // That face is shared by every count. It prints the name and sometimes
   // milligrams plus "TABLETS", and it does not print the tablet count.
   // Do not glue one face across 16, 42, 60, 72, 90, 120, 150, 180, 240, or 300.
   // Official wordmark. Per-id only.
-  'ph-b390-bupleurum-calmative-compound-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bupleurum-calmative-compound-tablet-120': catalogShot('ph-b390-bupleurum-calmative-compound-tablet-120.jpg'),
   'ph-b390-bupleurum-calmative-compound-tablet-240': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-bupleurum-liver-cleanse-tablet-72': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-bupleurum-liver-cleanse-tablet-150': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-bupleurum-liver-cleanse-tablet-300': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bupleurum-liver-cleanse-tablet-72': catalogShot('ph-b390-bupleurum-liver-cleanse-tablet-72.jpg'),
+  'ph-b390-bupleurum-liver-cleanse-tablet-150': catalogShot('ph-b390-bupleurum-liver-cleanse-tablet-150.jpg'),
+  'ph-b390-bupleurum-liver-cleanse-tablet-300': catalogShot('ph-b390-bupleurum-liver-cleanse-tablet-300.jpg'),
   'ph-b390-candida-digest-tablet-90': brandMark('planetary-herbals-mark.png'),
   'ph-b390-candida-digest-tablet-180': brandMark('planetary-herbals-mark.png'),
   'ph-b390-cholestgar-garlic-guggul-compound-tablet-60': brandMark('planetary-herbals-mark.png'),
@@ -4303,11 +4303,11 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   'ph-b390-yin-chiao-echinacea-complex-tablet-120': brandMark('planetary-herbals-mark.png'),
   'ph-b390-antler-velvet-full-spectrum-tablet-30': brandMark('planetary-herbals-mark.png'),
   'ph-b390-antler-velvet-full-spectrum-tablet-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-bilberry-vision-tablet-60': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-bilberry-vision-tablet-120': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-bilberry-vision-tablet-60': catalogShot('ph-b390-bilberry-vision-tablet-60.jpg'),
+  'ph-b390-bilberry-vision-tablet-120': catalogShot('ph-b390-bilberry-vision-tablet-120.jpg'),
   'ph-b390-black-cohosh-extract-2-5-standardized-tablet-45': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-black-cohosh-extract-2-5-standardized-tablet-90': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-borage-super-gla-300-softgel-60': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-black-cohosh-extract-2-5-standardized-tablet-90': catalogShot('ph-b390-black-cohosh-extract-2-5-standardized-tablet-90.jpg'),
+  'ph-b390-borage-super-gla-300-softgel-60': catalogShot('ph-b390-borage-super-gla-300-softgel-60.jpg'),
   'ph-b390-cat-s-claw-liquid-2': brandMark('planetary-herbals-mark.png'),
   'ph-b390-cat-s-claw-liquid-4': brandMark('planetary-herbals-mark.png'),
   // Herbs night run 2026-12-09 5:30 AM PT batch 2.
@@ -4329,8 +4329,8 @@ const PREVIEW_ID_BRAND_MARK: Record<string, ProductImage> = {
   // Calm Child's only brand-site bottle prints 2 FL. OZ. The 1, 4, and 8 oz
   // liquids do not match. The tablet rows are not that syrup bottle.
   // Official wordmark. Per-id only.
-  'ph-b390-calm-child-liquid-1': brandMark('planetary-herbals-mark.png'),
-  'ph-b390-calm-child-liquid-4': brandMark('planetary-herbals-mark.png'),
+  'ph-b390-calm-child-liquid-1': catalogShot('ph-b390-calm-child-liquid-1.jpg'),
+  'ph-b390-calm-child-liquid-4': catalogShot('ph-b390-calm-child-liquid-4.jpg'),
   'ph-b390-calm-child-liquid-8': brandMark('planetary-herbals-mark.png'),
   'ph-b390-calm-child-tablet-72': brandMark('planetary-herbals-mark.png'),
   'ph-b390-calm-child-tablet-150': brandMark('planetary-herbals-mark.png'),
