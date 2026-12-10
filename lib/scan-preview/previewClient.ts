@@ -26702,6 +26702,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-silicea': catalogShot('pf-b400-silicea.jpg'),
   'pf-b400-natrum-sulphuricum': catalogShot('pf-b400-natrum-sulphuricum.jpg'),
   'pf-b400-natrum-phosphoricum': catalogShot('pf-b400-natrum-phosphoricum.jpg'),
+  // Herbs night run 2026-12-10 6:45 AM PT batch 1.
+  // Professional Formulas upright fronts from professionalformulas.com.
+  // Each front prints 2 fl oz and its own name. High rows print High.
+  'pf-b400-natrum-muriaticum': catalogShot('pf-b400-natrum-muriaticum.jpg'),
+  'pf-b400-magnesia-phosphorica': catalogShot('pf-b400-magnesia-phosphorica.jpg'),
+  'pf-b400-kali-sulphuricum': catalogShot('pf-b400-kali-sulphuricum.jpg'),
+  'pf-b400-kali-phosphoricum': catalogShot('pf-b400-kali-phosphoricum.jpg'),
+  'pf-b400-kali-muriaticum': catalogShot('pf-b400-kali-muriaticum.jpg'),
+  'pf-b400-ferrum-phosphoricum': catalogShot('pf-b400-ferrum-phosphoricum.jpg'),
+  'pf-b400-cell-salt-combination': catalogShot('pf-b400-cell-salt-combination.jpg'),
+  'pf-b400-calcarea-sulphurica': catalogShot('pf-b400-calcarea-sulphurica.jpg'),
+  'pf-b400-calcarea-phosphorica': catalogShot('pf-b400-calcarea-phosphorica.jpg'),
+  'pf-b400-calcarea-fluorica': catalogShot('pf-b400-calcarea-fluorica.jpg'),
+  'pf-b400-l-valine-high': catalogShot('pf-b400-l-valine-high.jpg'),
+  'pf-b400-l-valine': catalogShot('pf-b400-l-valine.jpg'),
+  'pf-b400-l-tyrosine-high': catalogShot('pf-b400-l-tyrosine-high.jpg'),
+  'pf-b400-l-tyrosine': catalogShot('pf-b400-l-tyrosine.jpg'),
+  'pf-b400-l-tryptophan-high': catalogShot('pf-b400-l-tryptophan-high.jpg'),
+  'pf-b400-l-tryptophan': catalogShot('pf-b400-l-tryptophan.jpg'),
+  'pf-b400-l-threonine-high': catalogShot('pf-b400-l-threonine-high.jpg'),
+  'pf-b400-l-taurine-high': catalogShot('pf-b400-l-taurine-high.jpg'),
+  'pf-b400-l-taurine': catalogShot('pf-b400-l-taurine.jpg'),
+  'pf-b400-l-methionine-high': catalogShot('pf-b400-l-methionine-high.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
