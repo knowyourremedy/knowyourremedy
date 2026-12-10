@@ -26049,6 +26049,29 @@ const PREVIEW_IMAGE_OVERLAY: Record<string, ProductImage> = {
   'pf-b400-epstein-barr-virus-500x': catalogShot('pf-b400-epstein-barr-virus-500x.jpg'),
   'pf-b400-dust-mold-500x': catalogShot('pf-b400-dust-mold-500x.jpg'),
   'pf-b400-dairy-mix-500x': catalogShot('pf-b400-dairy-mix-500x.jpg'),
+  // Herbs daytime session batch 3.
+  // Professional Formulas upright fronts. Vitamin C Ascorbate 180 and 90,
+  // and Naturalvite 180 and 60, each print their own count.
+  'pf-b400-cytomegalovirus-500x': catalogShot('pf-b400-cytomegalovirus-500x.jpg'),
+  'pf-b400-coxsackie-500x': catalogShot('pf-b400-coxsackie-500x.jpg'),
+  'pf-b400-animal-mix-500x': catalogShot('pf-b400-animal-mix-500x.jpg'),
+  'pf-b400-adenovirus-500x': catalogShot('pf-b400-adenovirus-500x.jpg'),
+  'pf-b400-vitamin-e-emulsion': catalogShot('pf-b400-vitamin-e-emulsion.jpg'),
+  'pf-b400-vitamin-d3-5000': catalogShot('pf-b400-vitamin-d3-5000.jpg'),
+  'pf-b400-vitamin-c-ascorbate-caps-180-capsules': catalogShot('pf-b400-vitamin-c-ascorbate-caps-180-capsules.jpg'),
+  'pf-b400-vitamin-c-ascorbate-caps-90-capsules': catalogShot('pf-b400-vitamin-c-ascorbate-caps-90-capsules.jpg'),
+  'pf-b400-vitamin-c-1000-plus': catalogShot('pf-b400-vitamin-c-1000-plus.jpg'),
+  'pf-b400-vitamin-c-chewable': catalogShot('pf-b400-vitamin-c-chewable.jpg'),
+  'pf-b400-vitamin-b6': catalogShot('pf-b400-vitamin-b6.jpg'),
+  'pf-b400-vitamin-b5': catalogShot('pf-b400-vitamin-b5.jpg'),
+  'pf-b400-vitamin-b12': catalogShot('pf-b400-vitamin-b12.jpg'),
+  'pf-b400-dissolvable-b12': catalogShot('pf-b400-dissolvable-b12.jpg'),
+  'pf-b400-homocysteine-spray': catalogShot('pf-b400-homocysteine-spray.jpg'),
+  'pf-b400-vitamin-a-mulsion': catalogShot('pf-b400-vitamin-a-mulsion.jpg'),
+  'pf-b400-vitamin-b-complex': catalogShot('pf-b400-vitamin-b-complex.jpg'),
+  'pf-b400-naturalvite-180-capsules': catalogShot('pf-b400-naturalvite-180-capsules.jpg'),
+  'pf-b400-naturalvite-60-capsules': catalogShot('pf-b400-naturalvite-60-capsules.jpg'),
+  'pf-b400-red-alaskan-sea-dulse-spray': catalogShot('pf-b400-red-alaskan-sea-dulse-spray.jpg'),
 };
 
 // Tile lookup: exact SKU overlay → per-id mark or brand-name text tile →
