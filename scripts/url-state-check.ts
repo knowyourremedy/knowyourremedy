@@ -33,6 +33,11 @@ if (!history.includes('tab=history') || !history.includes('barcode=025866592988'
 same('bad tab', parseViewSearch('?tab=nope&cat=Allergies').tab, 'home');
 same('missing tab', parseViewSearch('?q=aleve').tab, 'home');
 same('home stays', parseViewSearch('?tab=home').tab, 'home');
+same('deals tab', parseViewSearch('?tab=deals').tab, 'deals');
+const deals = applyViewToSearch('?barcode=1', { ...parsed, tab: 'deals', item: null });
+if (!deals.includes('tab=deals') || /[?&](cat|q|verdict|form|kids|item)=/.test(deals)) {
+  throw new Error(`deals url ${deals}`);
+}
 same('bad verdicts', parseViewSearch('?tab=search&verdict=usable,notclean').verdicts, []);
 same('search hidden off tab', parseViewSearch('?tab=cabinet&cat=Allergies&q=aleve').category, null);
 

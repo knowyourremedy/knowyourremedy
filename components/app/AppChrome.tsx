@@ -12,7 +12,7 @@ const SAGE = '#7a9e7e';
 const CANVAS = '#faf7f2';
 const MUTED = '#8a938e';
 
-export type ScannerTab = 'home' | 'history' | 'search' | 'cabinet';
+export type ScannerTab = 'home' | 'search' | 'deals' | 'history' | 'cabinet';
 export type AppTab = ScannerTab | 'master';
 
 export function KnowYourRemedyWordmark({ size = '1.35rem' }: { size?: string }) {
@@ -33,7 +33,38 @@ export function KnowYourRemedyWordmark({ size = '1.35rem' }: { size?: string }) 
   );
 }
 
-export function AppHeader() {
+function masterPillStyle(active: boolean): CSSProperties {
+  return {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    height: 34,
+    maxWidth: '100%',
+    padding: '0 9px',
+    borderRadius: 999,
+    border: `1.5px solid ${GREEN}`,
+    background: active ? GREEN : 'transparent',
+    color: active ? '#eef5ef' : GREEN,
+    textDecoration: 'none',
+    fontFamily: 'inherit',
+    fontWeight: 700,
+    fontSize: '0.68rem',
+    letterSpacing: '0.01em',
+    lineHeight: 1,
+    whiteSpace: 'nowrap',
+    boxSizing: 'border-box',
+  };
+}
+
+export function AppHeader({
+  isMaster = false,
+  active = null,
+}: {
+  isMaster?: boolean;
+  active?: AppTab | null;
+}) {
+  const masterOn = active === 'master';
   return (
     <header style={{
       position: 'relative',
@@ -54,7 +85,17 @@ export function AppHeader() {
         boxSizing: 'border-box',
         minWidth: 0,
       }}>
-        <div aria-hidden="true" style={{ minWidth: 0 }} />
+        <div style={{ minWidth: 0, display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
+          {isMaster ? (
+            <Link href="/master" aria-current={masterOn ? 'page' : undefined} style={masterPillStyle(masterOn)}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3.6l6.4 2.4v5.1c0 3.7-2.6 6.6-6.4 8.3-3.8-1.7-6.4-4.6-6.4-8.3V6z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                <path d="M9.2 12.1l1.8 1.8 3.8-3.9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Master
+            </Link>
+          ) : null}
+        </div>
         <Link href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none', justifySelf: 'center', minWidth: 0, maxWidth: '100%' }}>
           <KnowYourRemedyWordmark size="clamp(0.84rem, 4.15vw, 1.18rem)" />
         </Link>
@@ -91,7 +132,7 @@ export function AppHeader() {
   );
 }
 
-function TabGlyph({ tab }: { tab: ScannerTab | 'master' }) {
+function TabGlyph({ tab }: { tab: ScannerTab }) {
   const stroke = 'currentColor';
   if (tab === 'home') {
     return (
@@ -120,6 +161,14 @@ function TabGlyph({ tab }: { tab: ScannerTab | 'master' }) {
       </svg>
     );
   }
+  if (tab === 'deals') {
+    return (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M10.2 4.8h6.2a1.4 1.4 0 0 1 1.4 1.4v6.2a1.6 1.6 0 0 1-.5 1.1l-7.2 7.2a1.6 1.6 0 0 1-2.3 0l-5.3-5.3a1.6 1.6 0 0 1 0-2.3l7.2-7.2a1.6 1.6 0 0 1 1.1-.5z" stroke={stroke} strokeWidth="1.6" strokeLinejoin="round" />
+        <circle cx="15.2" cy="8.2" r="1.15" fill={stroke} />
+      </svg>
+    );
+  }
   if (tab === 'cabinet') {
     return (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -131,91 +180,89 @@ function TabGlyph({ tab }: { tab: ScannerTab | 'master' }) {
       </svg>
     );
   }
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 3.6l6.4 2.4v5.1c0 3.7-2.6 6.6-6.4 8.3-3.8-1.7-6.4-4.6-6.4-8.3V6z" stroke={stroke} strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M9.2 12.1l1.8 1.8 3.8-3.9" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  return null;
 }
 
-const TAB_HREF: Record<AppTab, string> = {
+const TAB_HREF: Record<ScannerTab, string> = {
   home: '/?tab=home',
-  history: '/?tab=history',
   search: '/?tab=search',
+  deals: '/?tab=deals',
+  history: '/?tab=history',
   cabinet: '/?tab=cabinet',
-  master: '/master',
 };
+
+const TAB_ITEMS: { key: ScannerTab; label: string }[] = [
+  { key: 'home', label: 'Scan' },
+  { key: 'search', label: 'Search' },
+  { key: 'deals', label: 'Deal$' },
+  { key: 'history', label: 'History' },
+  { key: 'cabinet', label: 'Cabinet' },
+];
 
 function tabStyle(active: boolean): CSSProperties {
   return {
     flex: '1 1 0',
     minWidth: 0,
-    background: 'none',
+    background: active ? GREEN : 'transparent',
     border: 'none',
-    padding: '0.65rem 0.15rem 0.75rem',
-    minHeight: 56,
+    borderRadius: 16,
+    margin: '6px 2px',
+    padding: '6px 1px 7px',
+    minHeight: 52,
     cursor: 'pointer',
-    color: active ? GREEN : MUTED,
+    color: active ? '#eef5ef' : MUTED,
+    boxShadow: active ? '0 4px 10px rgba(45, 74, 62, 0.18)' : 'none',
     fontFamily: 'inherit',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    gap: 3,
+    justifyContent: 'center',
+    gap: 2,
     textDecoration: 'none',
   };
 }
 
 export function AppTabBar({
   active,
-  isMaster,
   onSelect,
 }: {
   active: AppTab | null;
-  isMaster: boolean;
   onSelect?: (tab: ScannerTab) => void;
 }) {
-  const items: { key: ScannerTab; label: string }[] = [
-    { key: 'home', label: 'Scan' },
-    { key: 'history', label: 'History' },
-    { key: 'search', label: 'Search' },
-    { key: 'cabinet', label: 'Cabinet' },
-  ];
   return (
     <nav aria-label="App" style={{
       display: 'flex',
-      borderTop: '1px solid #e8e0d0',
-      background: '#fff',
+      borderTop: '1px solid #e1dace',
+      background: CANVAS,
       flexShrink: 0,
       zIndex: 2,
       paddingBottom: 'env(safe-area-inset-bottom)',
     }}>
-      {items.map((item) => {
+      {TAB_ITEMS.map((item) => {
         const selected = active === item.key;
         const label = (
-          <span style={{ fontSize: '0.68rem', fontWeight: selected ? 700 : 500, letterSpacing: '0.01em' }}>{item.label}</span>
+          <span style={{ fontSize: '0.64rem', fontWeight: selected ? 700 : 500, letterSpacing: '0.01em', lineHeight: 1.1 }}>{item.label}</span>
+        );
+        const icon = (
+          <span style={{ color: selected ? '#a9cfa9' : 'currentColor', display: 'flex' }}>
+            <TabGlyph tab={item.key} />
+          </span>
         );
         if (onSelect) {
           return (
             <button key={item.key} type="button" onClick={() => onSelect(item.key)} aria-current={selected ? 'page' : undefined} style={tabStyle(selected)}>
-              <TabGlyph tab={item.key} />
+              {icon}
               {label}
             </button>
           );
         }
         return (
           <a key={item.key} href={TAB_HREF[item.key]} aria-current={selected ? 'page' : undefined} style={tabStyle(selected)}>
-            <TabGlyph tab={item.key} />
+            {icon}
             {label}
           </a>
         );
       })}
-      {isMaster ? (
-        <a href="/master" aria-current={active === 'master' ? 'page' : undefined} style={tabStyle(active === 'master')}>
-          <TabGlyph tab="master" />
-          <span style={{ fontSize: '0.68rem', fontWeight: active === 'master' ? 700 : 500 }}>Master</span>
-        </a>
-      ) : null}
     </nav>
   );
 }
@@ -278,9 +325,9 @@ export function AppShell({ active = null, children }: { active?: AppTab | null; 
           display: 'flex',
           flexDirection: 'column',
         }}>
-          <AppHeader />
-          <div style={{ flex: 1, minHeight: 0, overflow: 'auto' }}>{children}</div>
-          <AppTabBar active={active} isMaster={isMaster} />
+          <AppHeader isMaster={isMaster} active={active} />
+          <div style={{ flex: 1, minHeight: 0, overflow: 'auto', WebkitOverflowScrolling: 'touch' }}>{children}</div>
+          <AppTabBar active={active} />
         </div>
       </div>
     </main>
