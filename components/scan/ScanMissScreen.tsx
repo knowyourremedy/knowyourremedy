@@ -23,10 +23,20 @@ function Magnifier() {
   );
 }
 
+function BarcodeMark() {
+  return (
+    <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">
+      <path d="M1 1.5v13M4 1.5v13M6.2 1.5v13M9.2 1.5v13M11 1.5v13M14.2 1.5v13M16.4 1.5v13M19 1.5v13M21 1.5v13" stroke="#2d4a3e" strokeWidth="1.4" strokeLinecap="butt" />
+    </svg>
+  );
+}
+
 export function ScanMissScreen({
   onSearchByName,
   onInstantGrade,
   onScanAnother,
+  onScanAgain,
+  storeBarcode,
   outOfScope,
   onCheckAnyway,
 }: {
@@ -34,9 +44,39 @@ export function ScanMissScreen({
   onSearchByName: () => void;
   onInstantGrade: () => void;
   onScanAnother?: () => void;
+  onScanAgain?: () => void;
+  storeBarcode?: string | null;
   outOfScope?: { category: string; productName: string; brandName: string } | null;
   onCheckAnyway?: () => void;
 }) {
+  if (storeBarcode) {
+    return (
+      <div style={storeScreen}>
+        <h1 style={missHeadline}>That looks like a store sticker, not the product’s barcode.</h1>
+        <div style={stickerPill}>
+          <BarcodeMark />
+          <span style={stickerCode}>{storeBarcode}</span>
+          <span style={stickerDivider} />
+          <span style={stickerKind}>Amazon X00 label</span>
+        </div>
+        <div style={stickerCard}>
+          <strong style={{ color: GREEN }}>X00</strong>
+          {' '}stickers are Amazon warehouse labels, not the product’s real barcode. Scan the brand’s own barcode with numbers underneath instead.
+        </div>
+        <p style={storeGradeLine}>Or grade it from the label.</p>
+        <button type="button" onClick={onInstantGrade} style={instantHero}>
+          Tap here for an Instant Grade
+        </button>
+        <button type="button" onClick={onSearchByName} style={searchSecondary}>
+          Search by name
+        </button>
+        <button type="button" onClick={onScanAgain} style={scanAgain}>
+          Scan another barcode
+        </button>
+        <p style={scopeReminder}>{SCOPE_REMINDER}</p>
+      </div>
+    );
+  }
   if (outOfScope) {
     const named = [outOfScope.brandName, outOfScope.productName].filter(Boolean).join(' ');
     return (
@@ -157,6 +197,77 @@ const scopeCopy: CSSProperties = {
   fontSize: '0.92rem',
   color: '#3a433e',
   lineHeight: 1.45,
+};
+
+const storeScreen: CSSProperties = {
+  ...screen,
+  padding: '1.05rem 1.1rem 1rem',
+};
+
+const stickerPill: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 8,
+  alignSelf: 'flex-start',
+  maxWidth: '100%',
+  margin: '0.15rem 0 0.75rem',
+  background: '#fff',
+  borderRadius: 999,
+  padding: '0.4rem 0.75rem',
+  border: '1px solid #e6dfd4',
+};
+
+const stickerCode: CSSProperties = {
+  fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+  fontWeight: 700,
+  fontSize: '0.92rem',
+  color: BLACK,
+  letterSpacing: '0.02em',
+};
+
+const stickerDivider: CSSProperties = {
+  width: 1,
+  alignSelf: 'stretch',
+  background: '#e4ddd2',
+};
+
+const stickerKind: CSSProperties = {
+  color: GRAY,
+  fontSize: '0.78rem',
+  fontWeight: 600,
+};
+
+const stickerCard: CSSProperties = {
+  background: '#fff',
+  borderRadius: 16,
+  padding: '0.8rem 0.9rem',
+  margin: '0 0 0.7rem',
+  fontSize: '0.92rem',
+  lineHeight: 1.4,
+  color: '#1a1a1a',
+};
+
+const storeGradeLine: CSSProperties = {
+  margin: '0 0 0.7rem',
+  fontSize: '1rem',
+  fontWeight: 700,
+  color: GREEN,
+  lineHeight: 1.3,
+};
+
+const scanAgain: CSSProperties = {
+  width: '100%',
+  margin: '0.15rem 0 0',
+  padding: '0.55rem 0.5rem',
+  background: 'transparent',
+  color: '#1D4ED8',
+  border: 'none',
+  fontWeight: 700,
+  fontSize: '0.98rem',
+  lineHeight: 1.3,
+  fontFamily: 'inherit',
+  textAlign: 'center',
+  cursor: 'pointer',
 };
 
 const scopeReminder: CSSProperties = {
