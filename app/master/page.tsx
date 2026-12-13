@@ -228,10 +228,10 @@ export default function MasterInvitesPage() {
     setInvites((rows) => rows.filter((row) => row.id !== id));
   }
 
-  if (gate === 'checking') return <AppShell active="master"><BrandLoadingScreen fill /></AppShell>;
+  if (gate === 'checking') return <AppShell active="master" initialMaster={false}><BrandLoadingScreen fill /></AppShell>;
   if (gate === 'denied') {
     return (
-      <AppShell active="master">
+      <AppShell active="master" initialMaster={false}>
         <div className="min-h-full bg-[#f1ece2] px-4 py-6 text-[#1a1a1a]">
           <p>This page is for the admin account.</p>
           <Link href="/account" className="text-[#2d4a3e] underline">Sign in</Link>
@@ -241,7 +241,7 @@ export default function MasterInvitesPage() {
   }
 
   return (
-    <AppShell active="master">
+    <AppShell active="master" initialMaster>
       <div className="min-h-full min-w-0 max-w-full overflow-x-clip bg-[#f1ece2] px-4 pt-4 pb-6 text-[#1a1a1a] [overflow-wrap:anywhere]">
         <h1 className="font-serif text-2xl mb-3">Master</h1>
         <div className="grid grid-cols-2 gap-2 mb-4">
