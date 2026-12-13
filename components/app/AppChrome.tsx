@@ -279,25 +279,37 @@ function useDesktopFrame() {
   );
 }
 
-export function AppShell({ active = null, children }: { active?: AppTab | null; children: ReactNode }) {
+export function AppShell({
+  active = null,
+  initialMaster,
+  children,
+}: {
+  active?: AppTab | null;
+  initialMaster?: boolean;
+  children: ReactNode;
+}) {
   const desktop = useDesktopFrame();
-  const [isMaster, setIsMaster] = useState(false);
+  const [fetchedMaster, setFetchedMaster] = useState(false);
+  const isMaster = initialMaster !== undefined ? initialMaster : fetchedMaster;
   useEffect(() => {
+    if (initialMaster !== undefined) return;
     let cancelled = false;
     void supabase.auth.getSession().then(async ({ data }) => {
       const token = data.session?.access_token;
       if (!token) return;
       const response = await fetch('/api/master', { headers: { Authorization: `Bearer ${token}` } });
       const body = await response.json().catch(() => ({})) as { master?: boolean };
-      if (!cancelled) setIsMaster(Boolean(body.master));
+      if (!cancelled) setFetchedMaster(Boolean(body.master));
     });
     return () => { cancelled = true; };
-  }, []);
+  }, [initialMaster]);
   return (
     <main style={{
+      position: 'fixed',
+      inset: 0,
+      width: '100%',
+      zIndex: 1,
       background: CANVAS,
-      height: '100dvh',
-      maxHeight: '100dvh',
       boxSizing: 'border-box',
       display: 'flex',
       flexDirection: 'column',
