@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { createClient } from '@supabase/supabase-js';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { touchLastActive } from '@/lib/account/lastActive';
+import { normalizeAmazonFnsku } from '@/lib/scan/amazonFnsku';
 import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import { normalizeBarcode } from '@/lib/scan/outOfScope';
 import { fetchRatingByBarcode, fetchRatingById } from '@/lib/ratings/supabaseRatings';
@@ -122,7 +123,9 @@ export default function ScanPreviewApp({
   const family = useFamilyProfiles();
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const cabinetScopeRef = useRef<ReturnType<typeof familyScope> | null>(null);
-  const [productOpen, setProductOpen] = useState(Boolean(start?.item) || Boolean(initialBarcode));
+  const [productOpen, setProductOpen] = useState(
+    Boolean(start?.item) || (Boolean(initialBarcode?.trim()) && !normalizeAmazonFnsku(initialBarcode ?? '')),
+  );
   const [toast, setToast] = useState<string | null>(null);
   const [searchState, setSearchState] = useState<SearchViewState>({
     query: start?.tab === 'search' ? start.query : '',
@@ -134,8 +137,10 @@ export default function ScanPreviewApp({
   });
   const [cabinetLandKey, setCabinetLandKey] = useState(0);
   const [extra, setExtra] = useState<ReadonlyMap<string, RatingRecord>>(() => new Map());
+  const initialStoreBarcode = normalizeAmazonFnsku(initialBarcode ?? '');
   const [isMasterUser, setIsMasterUser] = useState(initialMaster);
-  const [missCode, setMissCode] = useState<string | null>(null);
+  const [missCode, setMissCode] = useState<string | null>(initialStoreBarcode ? '' : null);
+  const [storeBarcode, setStoreBarcode] = useState<string | null>(initialStoreBarcode);
   const [photoOpen, setPhotoOpen] = useState(false);
   const [instantOpen, setInstantOpen] = useState(false);
   const [screenshotOpen, setScreenshotOpen] = useState(false);
@@ -284,6 +289,16 @@ export default function ScanPreviewApp({
   useEffect(() => {
     const code = initialBarcode?.trim();
     if (!code) return;
+    const fnsku = normalizeAmazonFnsku(code);
+    if (fnsku) {
+      setStoreBarcode(fnsku);
+      setMissCode('');
+      setProductOpen(false);
+      setCameraOpen(false);
+      setLookupBusy(false);
+      setTab('home');
+      return;
+    }
     let cancelled = false;
     fetchRatingByBarcode(code).then((result) => {
       if (cancelled) return;
@@ -321,6 +336,7 @@ export default function ScanPreviewApp({
   }, []);
 
   function noteMiss(code: string) {
+    setStoreBarcode(null);
     const serial = missSerial.current + 1;
     missSerial.current = serial;
     console.info('scan miss', { upc: code, at: new Date().toISOString() });
@@ -362,7 +378,23 @@ export default function ScanPreviewApp({
     })();
   }
 
+  function showStoreSticker(fnsku: string) {
+    missSerial.current += 1;
+    setStoreBarcode(fnsku);
+    setMissCode('');
+    setKnownOutOfScope(null);
+    setScopeOverride(false);
+    setProductOpen(false);
+    setCameraOpen(false);
+    setInstantOpen(false);
+    setPhotoOpen(false);
+    setLookupBusy(false);
+    setCameraError(null);
+    setTab('home');
+  }
+
   function lookupBarcode(code: string) {
+    setStoreBarcode(null);
     void touchLastActive();
     const candidates = barcodeCandidates(code);
     if (candidates.length === 0) return;
@@ -417,6 +449,7 @@ export default function ScanPreviewApp({
     setInstantOpen(false);
     setProductOpen(false);
     setMissCode(null);
+    setStoreBarcode(null);
     setCameraOpen(true);
   }
 
@@ -480,6 +513,7 @@ export default function ScanPreviewApp({
     setProductOpen(false);
     setCameraOpen(false);
     setScreenshotOpen(false);
+    setStoreBarcode(null);
     setToast(null);
     if (next === 'home') {
       setMissCode(null);
@@ -632,6 +666,7 @@ export default function ScanPreviewApp({
                       setCameraOpen(false);
                       lookupBarcode(code);
                     }}
+                    onStoreBarcode={showStoreSticker}
                     onError={(message) => {
                       setCameraOpen(false);
                       setCameraError(message || CAMERA_ERROR);
@@ -709,15 +744,15 @@ export default function ScanPreviewApp({
                 onCatalogMatch={openCatalogMatch}
               />
             ) : tab === 'home' ? (
-              photoOpen && missCode ? (
+              photoOpen && (storeBarcode || missCode) ? (
                 <PhotoSubmitScreen
-                  upc={missCode}
+                  upc={storeBarcode ? '' : missCode ?? ''}
                   isMaster={isMasterUser}
                   onClose={() => setPhotoOpen(false)}
                 />
-              ) : instantOpen && missCode ? (
+              ) : instantOpen && (storeBarcode || missCode) ? (
                 <InstantGradeFlow
-                  upc={missCode}
+                  upc={storeBarcode ? '' : missCode ?? ''}
                   catalog={catalog.records}
                   isMaster={isMasterUser}
                   scopeOverride={scopeOverride}
@@ -735,17 +770,20 @@ export default function ScanPreviewApp({
                   }}
                   onCatalogMatch={openCatalogMatch}
                 />
-              ) : missCode ? (
+              ) : (storeBarcode || missCode) ? (
                 <ScanMissScreen
                   isMaster={isMasterUser}
+                  storeBarcode={storeBarcode}
                   outOfScope={knownOutOfScope}
                   onSearchByName={() => {
+                    setStoreBarcode(null);
                     setPhotoOpen(false);
                     setInstantOpen(false);
                     setTab('search');
                   }}
                   onInstantGrade={() => openInstantGrade(false)}
                   onScanAnother={openCamera}
+                  onScanAgain={openCamera}
                   onCheckAnyway={() => openInstantGrade(true)}
                 />
               ) : (
@@ -781,7 +819,7 @@ export default function ScanPreviewApp({
                   state={searchState}
                   onStateChange={patchSearch}
                   onOpenProduct={selectProduct}
-                  missCode={missCode}
+                  missCode={storeBarcode ? null : missCode}
                   isMaster={isMasterUser}
                   onAddPhotos={openPhotos}
                   onGradeFromScreenshots={() => setScreenshotOpen(true)}

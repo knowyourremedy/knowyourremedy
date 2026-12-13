@@ -17,6 +17,7 @@ import {
   zoomStops,
   type ZoomRange,
 } from '@/lib/scan/cameraControls';
+import { normalizeAmazonFnsku } from '@/lib/scan/amazonFnsku';
 import { readWasmBarcode, warmWasmBarcode } from '@/lib/scan/wasmBarcode';
 
 const RETAIL_FORMATS = [
@@ -71,14 +72,17 @@ const GREEN = '#2d4a3e';
 export default function ScanCamera({
   onCode,
   onError,
+  onStoreBarcode,
 }: {
   onCode: (code: string) => void;
   onError: (message: string) => void;
+  onStoreBarcode?: (fnsku: string) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const trackRef = useRef<MediaStreamTrack | null>(null);
   const onCodeRef = useRef(onCode);
   const onErrorRef = useRef(onError);
+  const onStoreBarcodeRef = useRef(onStoreBarcode);
   const [ready, setReady] = useState(false);
   const [torchOn, setTorchOn] = useState(false);
   const [torchAvailable, setTorchAvailable] = useState(false);
@@ -87,6 +91,7 @@ export default function ScanCamera({
   const [focusRing, setFocusRing] = useState<{ x: number; y: number } | null>(null);
   onCodeRef.current = onCode;
   onErrorRef.current = onError;
+  onStoreBarcodeRef.current = onStoreBarcode;
 
   function toggleTorch() {
     const track = trackRef.current;
@@ -211,8 +216,16 @@ export default function ScanCamera({
     video.addEventListener('playing', onMedia);
 
     const accept = (text: string) => {
+      if (stopped) return false;
+      const fnsku = normalizeAmazonFnsku(text);
+      if (fnsku) {
+        stopped = true;
+        stopCamera?.();
+        onStoreBarcodeRef.current?.(fnsku);
+        return true;
+      }
       const digits = retailDigits(text);
-      if (!digits || stopped) return false;
+      if (!digits) return false;
       stopped = true;
       stopCamera?.();
       onCodeRef.current(digits);

@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { isAmazonFnsku } from '@/lib/scan/amazonFnsku';
 import { INSTANT_GRADE_PHOTO_ERROR, instantGradePhotosReady } from '@/lib/scan/instantGradePhotos';
 import { mergeTallyPayload, parseTallyPayload, tallyDedupeKey, tallyPayloadFromCapture, type TallyPayload } from '@/lib/scan/tallyPayload';
 
@@ -182,7 +183,8 @@ export async function POST(request: Request) {
   }
 
   const form = await request.formData();
-  const upc = String(form.get('upc') ?? '').trim();
+  const submittedUpc = String(form.get('upc') ?? '').trim();
+  const upc = isAmazonFnsku(submittedUpc) ? '' : submittedUpc;
   const verdictRaw = String(form.get('verdict') ?? '').trim();
   const verdict = VERDICTS.has(verdictRaw) ? verdictRaw : null;
   const inactiveLines = linesOf(form.get('inactiveLines'));

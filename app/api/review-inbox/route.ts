@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { isMaster } from '@/lib/auth/master';
+import { isAmazonFnsku } from '@/lib/scan/amazonFnsku';
 import { reviewGate } from '@/lib/scan/reviewGate';
 import {
   CATALOG_FRONT_BUCKET,
@@ -85,6 +86,7 @@ async function verifiedConflict(
   admin: NonNullable<ReturnType<typeof adminClient>>,
   upc: string,
 ): Promise<boolean | null> {
+  if (!upc) return false;
   const { data, error } = await admin
     .from('rating_records')
     .select('id, barcode, recordStatus')
@@ -115,7 +117,8 @@ export async function POST(request: Request) {
   }
 
   const form = await request.formData();
-  const upc = String(form.get('upc') ?? '').trim();
+  const submittedUpc = String(form.get('upc') ?? '').trim();
+  const upc = isAmazonFnsku(submittedUpc) ? '' : submittedUpc;
   const brand = canonicalBrand(String(form.get('brand') ?? '').trim());
   const productName = String(form.get('productName') ?? '').trim();
   const category = String(form.get('category') ?? '').trim();
