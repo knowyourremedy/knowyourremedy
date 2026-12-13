@@ -8,20 +8,6 @@ const BLUE = '#1D4ED8';
 const INK = '#2d4a3e';
 const MUTED = '#5d675f';
 
-const CATEGORIES = [
-  'Vitamins',
-  'Herbs',
-  'Pain & Fever',
-  'Digestive',
-  'Cold & Flu',
-  'Allergies',
-  'Sleep',
-  'Prenatal',
-  'Immune Support',
-  'First Aid',
-  'Eye & Ear',
-] as const;
-
 const PERKS = [
   {
     title: 'Only Clean-Graded Deals',
@@ -98,6 +84,7 @@ export default function DealsBannerScreen({ onOpenSearch }: { onOpenSearch: () =
         padding: '1.15rem 1.05rem 1.25rem',
         background: `linear-gradient(160deg, ${GREEN} 0%, #233c32 100%)`,
         color: '#eef5ef',
+        flexShrink: 0,
       }}>
         <span aria-hidden="true" style={{
           position: 'absolute',
@@ -154,7 +141,7 @@ export default function DealsBannerScreen({ onOpenSearch }: { onOpenSearch: () =
         </p>
       </section>
 
-      <section style={cardStyle}>
+      <section style={{ ...cardStyle, flexShrink: 0 }}>
         <div style={kickerStyle}>What&apos;s coming here</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 12 }}>
           {PERKS.map((perk) => (
@@ -180,31 +167,6 @@ export default function DealsBannerScreen({ onOpenSearch }: { onOpenSearch: () =
         </div>
       </section>
 
-      <section style={cardStyle}>
-        <div style={kickerStyle}>Categories we&apos;ll feature</div>
-        <div style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: 8,
-          marginTop: 12,
-        }}>
-          {CATEGORIES.map((name) => (
-            <span key={name} style={{
-              flex: '1 1 22%',
-              boxSizing: 'border-box',
-              textAlign: 'center',
-              background: '#f7f3ec',
-              color: INK,
-              borderRadius: 999,
-              padding: '8px 8px',
-              fontSize: '0.74rem',
-              fontWeight: 650,
-              lineHeight: 1.25,
-            }}>{name}</span>
-          ))}
-        </div>
-      </section>
-
       <button
         type="button"
         onClick={onOpenSearch}
@@ -220,6 +182,7 @@ export default function DealsBannerScreen({ onOpenSearch }: { onOpenSearch: () =
           padding: '0.9rem 1rem',
           cursor: 'pointer',
           minHeight: 48,
+          flexShrink: 0,
         }}
       >
         Browse Clean Products in Search →
