@@ -44,9 +44,10 @@ import ScanCamera from './ScanCamera';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import ScannerStage from './ScannerStage';
 import SearchScreen, { type SearchViewState } from './SearchScreen';
-import { parseViewSearch, pushViewUrl, replaceViewUrl, sanitizeCategory, type ViewUrlState } from '@/lib/scan/viewUrl';
+import { parseViewSearch, pushViewUrl, replaceViewUrl, sanitizeCategory, type ViewTab, type ViewUrlState } from '@/lib/scan/viewUrl';
 import { isSearchIndexStub } from '@/lib/search/searchIndex';
 import { AppHeader, AppTabBar } from '@/components/app/AppChrome';
+import DealsBannerScreen from './DealsBannerScreen';
 import { ScanMissScreen } from './ScanMissScreen';
 import PhotoSubmitScreen from './PhotoSubmitScreen';
 import InstantGradeFlow from './InstantGradeFlow';
@@ -55,7 +56,7 @@ const BRAND_GREEN = '#2d4a3e';
 const CANVAS = '#f1ece2';
 const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in your browser settings and try again.';
 
-type ChromeTab = 'home' | 'history' | 'search' | 'cabinet';
+type ChromeTab = ViewTab;
 
 type Props = {
   initialBarcode?: string;
@@ -478,6 +479,7 @@ export default function ScanPreviewApp({
     setTab(next);
     setProductOpen(false);
     setCameraOpen(false);
+    setScreenshotOpen(false);
     setToast(null);
     if (next === 'home') {
       setMissCode(null);
@@ -599,10 +601,12 @@ export default function ScanPreviewApp({
           flexDirection: 'column',
           position: 'relative',
         }}>
-          {!cameraOpen ? <AppHeader /> : null}
+          {!cameraOpen ? <AppHeader isMaster={isMasterUser} active={tab} /> : null}
           <div style={{
             flex: 1,
             overflow: cameraOpen || productOpen || instantOpen || screenshotOpen || tab === 'search' ? 'hidden' : 'auto',
+            WebkitOverflowScrolling: 'touch',
+            overscrollBehavior: 'contain',
             overflowX: 'clip',
             minHeight: 0,
             width: '100%',
@@ -753,6 +757,8 @@ export default function ScanPreviewApp({
                   cameraError={cameraError}
                 />
               )
+            ) : tab === 'deals' ? (
+              <DealsBannerScreen onOpenSearch={() => goTab('search')} />
             ) : tab === 'history' ? (
               <HistoryScreen
                 viewed={viewedEntries}
@@ -864,7 +870,7 @@ export default function ScanPreviewApp({
           )}
 
           {!cameraOpen && !needsProfilePick && !holdForProfiles ? (
-            <AppTabBar active={tab} isMaster={isMasterUser} onSelect={goTab} />
+            <AppTabBar active={tab} onSelect={goTab} />
           ) : null}
         </div>
       </div>

@@ -1,7 +1,7 @@
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { FORM_BUCKETS, type FormBucket } from '@/lib/scan-preview/searchDisplay';
 
-export const VIEW_TABS = ['home', 'history', 'search', 'cabinet'] as const;
+export const VIEW_TABS = ['home', 'search', 'deals', 'history', 'cabinet'] as const;
 export type ViewTab = (typeof VIEW_TABS)[number];
 
 const VERDICTS: readonly Verdict[] = ['clean', 'caution', 'avoid'];
