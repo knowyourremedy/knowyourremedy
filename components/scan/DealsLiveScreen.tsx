@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import DealProductImage from '@/components/scan/DealProductImage';
+import FilterLabel from '@/components/scan/FilterLabel';
 import { loadActiveDeals, loadDealProducts } from '@/lib/deals/loadDeals';
 import { noteTrend } from '@/lib/deals/noteTrend';
 import { offerHelper, offerLabel } from '@/lib/deals/offers';
@@ -87,15 +88,17 @@ const offerPillStyle: CSSProperties = {
 function chipStyle(selected: boolean): CSSProperties {
   return {
     height: 32,
-    padding: '0 12px',
+    padding: '0 clamp(7px, calc(7px + (100vw - 360px) * 0.0962), 12px)',
     borderRadius: 999,
     boxSizing: 'border-box',
     border: selected ? '1.5px solid #2d4a3e' : '1px solid #dad2c3',
     background: selected ? '#eef5ef' : '#fff',
     color: GREEN,
     fontWeight: 700,
-    fontSize: '0.8rem',
+    fontSize: 'clamp(12px, calc(12px + (100vw - 360px) * 0.01538), 12.8px)',
     fontFamily: 'inherit',
+    whiteSpace: 'nowrap',
+    flexShrink: 0,
     WebkitAppearance: 'none',
   };
 }
@@ -318,6 +321,52 @@ function filterFeed(item: FeedItem, category: string): FeedItem[] {
   return products.length > 0 ? [{ ...item, products }] : [];
 }
 
+function rememberStore(names: Map<string, string>, storeName: string) {
+  const trimmed = storeName.trim();
+  if (!trimmed) return;
+  const key = trimmed.toLocaleLowerCase('en');
+  if (!names.has(key)) names.set(key, trimmed);
+}
+
+function rememberDeal(names: Map<string, string>, row: RankedDeal) {
+  rememberStore(names, row.offer.storeName);
+  for (const extra of row.also) rememberStore(names, extra.storeName);
+}
+
+function checkedStores(hold: Hold): string {
+  const names = new Map<string, string>();
+  for (const item of hold.top) {
+    if (item.kind === 'brand') {
+      rememberStore(names, item.promo.storeName);
+      for (const row of item.products) rememberDeal(names, row);
+    } else {
+      rememberDeal(names, item.deal);
+    }
+  }
+  for (const row of [...hold.picked, ...hold.onSale, ...hold.similar]) rememberDeal(names, row);
+  return [...names.values()]
+    .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+    .join(', ');
+}
+
+function DealFootnote({ stores }: { stores: string }) {
+  if (!stores) return null;
+  return (
+    <p style={{
+      margin: '16px 0 0',
+      padding: 0,
+      fontSize: '11px',
+      fontWeight: 400,
+      color: '#6b756f',
+      lineHeight: 1.45,
+      textAlign: 'left',
+    }}
+    >
+      {`Deals from the stores we check: ${stores}. Prices and stock can change, so confirm at checkout.`}
+    </p>
+  );
+}
+
 function BrandPromoCard({ item }: { item: Extract<FeedItem, { kind: 'brand' }> }) {
   const [open, setOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -505,6 +554,8 @@ export default function DealsLiveScreen({
   const affiliate = feedProducts(topItems).some((row) => row.offer.isAffiliate)
     || (snapshot?.onSale ?? []).some((row) => row.offer.isAffiliate)
     || (snapshot?.similar ?? []).some((row) => row.offer.isAffiliate);
+  const stores = snapshot ? checkedStores(snapshot) : '';
+  const cabinetHasDeals = (snapshot?.onSale.length ?? 0) + (snapshot?.similar.length ?? 0) > 0;
 
   function showCopied() {
     setToast(true);
@@ -542,7 +593,7 @@ export default function DealsLiveScreen({
                 style={{
                   height: '100%',
                   border: 'none',
-                  background: selected ? BLUE : 'transparent',
+                  background: selected ? GREEN : 'transparent',
                   color: selected ? '#fff' : GREEN,
                   fontWeight: selected ? 700 : 600,
                   fontSize: '0.92rem',
@@ -563,7 +614,23 @@ export default function DealsLiveScreen({
 
         {ready && subtab === 'clean' ? (
           <>
-            <div style={{ display: 'flex', gap: 8, marginTop: 14, alignItems: 'center', flexWrap: 'wrap' }}>
+            <style>{`
+              .kyr-deals-filters::-webkit-scrollbar { display: none; }
+            `}</style>
+            <div
+              className="kyr-deals-filters"
+              style={{
+                display: 'flex',
+                flexWrap: 'nowrap',
+                alignItems: 'center',
+                gap: 'clamp(5px, calc(5px + (100vw - 360px) * 0.0577), 8px)',
+                marginTop: 14,
+                minWidth: 0,
+                overflowX: 'auto',
+                scrollbarWidth: 'none',
+              }}
+            >
+              <FilterLabel />
               {([
                 ['top', 'Top Deals'],
                 ['picked', 'Picked for You'],
@@ -581,7 +648,7 @@ export default function DealsLiveScreen({
                   {label}
                 </button>
               ))}
-              <div style={{ position: 'relative' }}>
+              <div style={{ position: 'relative', flexShrink: 0 }}>
                 <button
                   type="button"
                   aria-expanded={menuOpen}
@@ -647,6 +714,7 @@ export default function DealsLiveScreen({
                     : <DealCard key={item.deal.product.id} row={item.deal} showGrade onCopied={showCopied} />)}
               </div>
             )}
+            {(chip === 'picked' ? shownPicked.length : shownTop.length) > 0 ? <DealFootnote stores={stores} /> : null}
           </>
         ) : null}
 
@@ -668,6 +736,7 @@ export default function DealsLiveScreen({
                 </div>
               </>
             ) : null}
+            {cabinetHasDeals ? <DealFootnote stores={stores} /> : null}
           </div>
         ) : null}
 
