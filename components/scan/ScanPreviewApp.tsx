@@ -37,6 +37,7 @@ import { useFamilyProfiles, WhoChecking } from '@/components/account/FamilyProfi
 import { nextProfileId, pickerNeeded, sameCabinetScope } from '@/lib/account/familyCabinet';
 import { chooseFamilyProfile, familyScope, readCabinetScope, writeCabinetScope } from '@/lib/account/familyStore';
 import { startAccountSync, swapCabinetScope } from '@/lib/account/syncCabinetHistory';
+import { readSession } from '@/lib/account/readSession';
 import { supabase } from '@/lib/supabase';
 import CabinetScreen from './CabinetScreen';
 import HistoryScreen from './HistoryScreen';
@@ -366,7 +367,7 @@ export default function ScanPreviewApp({
     if (digits.length < 8) return;
     void (async () => {
       try {
-        const { data } = await supabase.auth.getSession();
+        const { data } = await readSession();
         const access = data.session?.access_token;
         if (!access || missSerial.current !== serial) return;
         const response = await fetch(`/api/out-of-scope?barcode=${encodeURIComponent(digits)}`, {
@@ -575,7 +576,7 @@ export default function ScanPreviewApp({
     const apply = (token: string | null) => {
       if (!cancelled) setAccessToken(token);
     };
-    void supabase.auth.getSession().then(({ data }) => apply(data.session?.access_token ?? null));
+    void readSession().then(({ data }) => apply(data.session?.access_token ?? null));
     const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
       apply(session?.access_token ?? null);
     });

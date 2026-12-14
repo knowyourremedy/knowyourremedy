@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { readSession } from '@/lib/account/readSession';
 import { supabase } from '@/lib/supabase';
 import { guideSeen, markGuideSeen, queuedGuide } from '@/lib/account/guideStore';
 
@@ -29,7 +30,7 @@ export default function QuickGuide() {
   useEffect(() => {
     let cancelled = false;
     const consider = async () => {
-      const { data } = await supabase.auth.getSession();
+      const { data } = await readSession();
       const userId = data.session?.user?.id;
       if (!userId || cancelled) return;
       const pending = queuedGuide();
@@ -41,7 +42,7 @@ export default function QuickGuide() {
     void consider();
     const onOpen = () => {
       forced.current = true;
-      void supabase.auth.getSession().then(({ data }) => {
+      void readSession().then(({ data }) => {
         const userId = data.session?.user?.id ?? 'signed-out';
         scopeRef.current = `user:${userId}`;
         setOpen(true);

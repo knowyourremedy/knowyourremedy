@@ -1,3 +1,4 @@
+import { readSession } from '@/lib/account/readSession';
 import { supabase } from '@/lib/supabase';
 import { localDay } from '@/lib/account/lastUsed';
 
@@ -14,7 +15,7 @@ export async function touchLastActive(): Promise<void> {
   } catch {
     // Private mode can block storage. The server still refuses a second write today.
   }
-  const { data } = await supabase.auth.getSession();
+  const { data } = await readSession();
   const id = data.session?.user?.id;
   if (!id) return;
   const { data: row, error } = await supabase

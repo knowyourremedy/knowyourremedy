@@ -1,5 +1,10 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+
+const GREEN = '#2d4a3e';
+const SLOW_MS = 10000;
+
 const RING = `
 @keyframes kyr-load-spin { to { transform: rotate(360deg); } }
 @keyframes kyr-load-pulse {
@@ -26,6 +31,11 @@ export default function BrandLoadingScreen({
   subtitle?: string;
   fill?: boolean;
 }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), SLOW_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
   return (
     <div style={{
       minHeight: fill ? 0 : '60vh',
@@ -38,7 +48,7 @@ export default function BrandLoadingScreen({
       background: '#faf7f2',
       padding: fill ? '0.6rem' : '2.5rem 1.25rem',
       boxSizing: 'border-box',
-      overflow: 'hidden',
+      overflow: slow ? 'visible' : 'hidden',
     }}>
       <style>{RING}</style>
       <div style={{ textAlign: 'center' }}>
@@ -69,6 +79,44 @@ export default function BrandLoadingScreen({
         }}>
           Loading...
         </p>
+        {slow ? (
+          <>
+            <p style={{
+              margin: fill ? '0.4rem 0 0' : '0.55rem 0 0',
+              color: '#5c574e',
+              fontSize: fill ? '0.82rem' : 'clamp(0.85rem, 3.4vw, 0.9rem)',
+              fontWeight: 500,
+              lineHeight: 1.3,
+              fontFamily: 'var(--font-inter), sans-serif',
+            }}
+            >
+              Taking longer than usual
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              style={{
+                marginTop: fill ? '0.7rem' : '0.85rem',
+                minHeight: 44,
+                height: 44,
+                padding: '0 22px',
+                border: 'none',
+                borderRadius: 999,
+                background: GREEN,
+                color: '#fff',
+                fontWeight: 700,
+                fontSize: fill ? '0.9rem' : '0.95rem',
+                fontFamily: 'var(--font-inter), sans-serif',
+                WebkitAppearance: 'none',
+                WebkitTapHighlightColor: 'transparent',
+                touchAction: 'manipulation',
+                cursor: 'pointer',
+              }}
+            >
+              Reload
+            </button>
+          </>
+        ) : null}
         {subtitle ? (
           <p style={{
             margin: '0.35rem 0 0',
