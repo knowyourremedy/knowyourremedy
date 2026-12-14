@@ -122,48 +122,37 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
       if (data.user) {
         queueGuide(`user:${data.user.id}`)
         const now = new Date().toISOString()
-
-        // Build the update payload and log it so we can see what's being sent
-        const updatePayload = {
+        const profileFields = {
           date_of_birth: dateOfBirth,
           is_guardian: isMinor ? false : isGuardian,
           terms_agreed_at: now,
           terms_version: 1,
           privacy_agreed_at: now,
           privacy_version: 1,
-          subscription_tier: null,
-          selected_tier_at_signup: null,
         }
-        console.log('🟢 Signup payload:', updatePayload)
-        console.log('🟢 User ID:', data.user.id)
-        console.log('🟢 dateOfBirth value at write time:', dateOfBirth)
 
-       // Use upsert to handle race condition with the auto-create trigger.
-        // If the trigger has already created the profile row, this updates it.
-        // If the trigger hasn't fired yet, this creates the row.
-        const upsertPayload = {
-            id: data.user.id,
-            email: data.user.email,
-            ...updatePayload,
-          }
-  
-          const { data: updateData, error: profileError } = await supabase
-            .from('profiles')
-            .upsert(upsertPayload, { onConflict: 'id' })
-            .select()
-
-        console.log('🟢 Update returned data:', updateData)
-        console.log('🟢 Update returned error:', profileError)
+        const { error: profileError } = await supabase
+          .from('profiles')
+          .update(profileFields)
+          .eq('id', data.user.id)
 
         if (profileError) {
-          console.error('❌ Profile update error:', profileError)
+          console.error('Profile update error:', profileError)
         }
         const access = data.session?.access_token
         if (access) {
           await fetch('/api/account/accept-terms', {
             method: 'POST',
             headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ termsAcceptedAt }),
+            body: JSON.stringify({
+              termsAcceptedAt,
+              dateOfBirth,
+              isGuardian: isMinor ? false : isGuardian,
+              termsAgreedAt: now,
+              termsVersion: 1,
+              privacyAgreedAt: now,
+              privacyVersion: 1,
+            }),
           })
           const token = inviteToken.trim()
           if (token) {
