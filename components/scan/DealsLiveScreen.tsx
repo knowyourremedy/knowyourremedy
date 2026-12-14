@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import DealProductImage from '@/components/scan/DealProductImage';
 import FilterLabel from '@/components/scan/FilterLabel';
 import { loadActiveDeals, loadDealProducts } from '@/lib/deals/loadDeals';
@@ -84,6 +85,18 @@ const offerPillStyle: CSSProperties = {
   borderRadius: 999,
   padding: '2px 8px',
 };
+
+const MENU_WIDTH = 210;
+
+function categoryMenuPlace(button: HTMLButtonElement): { top: number; left: number } {
+  const rect = button.getBoundingClientRect();
+  const margin = 16;
+  let left = rect.right - MENU_WIDTH;
+  if (left < margin) left = margin;
+  const maxLeft = window.innerWidth - margin - MENU_WIDTH;
+  if (left > maxLeft) left = Math.max(margin, maxLeft);
+  return { top: rect.bottom + 4, left };
+}
 
 function chipStyle(selected: boolean): CSSProperties {
   return {
@@ -509,10 +522,48 @@ export default function DealsLiveScreen({
   const [chip, setChip] = useState<Chip>('top');
   const [category, setCategory] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuBox, setMenuBox] = useState<{ top: number; left: number } | null>(null);
+  const categoryButtonRef = useRef<HTMLButtonElement>(null);
+  const categoryMenuRef = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState(false);
   const [loading, setLoading] = useState(seed == null);
   const [ready, setReady] = useState(seed != null);
   const [hold, setHold] = useState<Hold | null>(seed ?? null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const button = categoryButtonRef.current;
+    const move = () => {
+      if (!button) return;
+      setMenuBox(categoryMenuPlace(button));
+    };
+    const frame = window.requestAnimationFrame(move);
+    const scrollers: HTMLElement[] = [];
+    let node: HTMLElement | null = button?.parentElement ?? null;
+    while (node) {
+      const style = getComputedStyle(node);
+      if (/(auto|scroll)/.test(style.overflowY) || /(auto|scroll)/.test(style.overflowX)) {
+        node.addEventListener('scroll', move, { passive: true });
+        scrollers.push(node);
+      }
+      node = node.parentElement;
+    }
+    window.addEventListener('resize', move);
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (categoryButtonRef.current?.contains(target)) return;
+      if (categoryMenuRef.current?.contains(target)) return;
+      setMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointer);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      for (const scroller of scrollers) scroller.removeEventListener('scroll', move);
+      window.removeEventListener('resize', move);
+      document.removeEventListener('pointerdown', onPointer);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!visible || seed) return undefined;
@@ -660,60 +711,23 @@ export default function DealsLiveScreen({
                   {label}
                 </button>
               ))}
-              <div style={{ position: 'relative', flexShrink: 0 }}>
-                <button
-                  type="button"
-                  aria-expanded={menuOpen}
-                  onClick={() => setMenuOpen((open) => !open)}
-                  style={chipStyle(Boolean(category))}
-                >
-                  {category ?? 'Categories ▾'}
-                </button>
-                {menuOpen ? (
-                  <div style={{
-                    position: 'absolute',
-                    zIndex: 5,
-                    top: 36,
-                    right: 0,
-                    minWidth: 210,
-                    background: '#fff',
-                    borderRadius: 12,
-                    border: '1px solid #dad2c3',
-                    boxShadow: '0 10px 24px rgba(45, 74, 62, 0.12)',
-                    padding: 6,
-                  }}
-                  >
-                    {categories.length === 0 ? (
-                      <div style={{ padding: '8px 10px', fontSize: '0.82rem', color: MUTED }}>No categories yet</div>
-                    ) : categories.map((item) => (
-                      <button
-                        key={item.name}
-                        type="button"
-                        onClick={() => {
-                          setCategory(item.name);
-                          setMenuOpen(false);
-                        }}
-                        style={{
-                          display: 'flex',
-                          width: '100%',
-                          justifyContent: 'space-between',
-                          gap: 12,
-                          minHeight: 40,
-                          padding: '0 10px',
-                          border: 'none',
-                          background: 'transparent',
-                          fontFamily: 'inherit',
-                          fontSize: '0.86rem',
-                          color: INK,
-                        }}
-                      >
-                        <span>{item.name}</span>
-                        <span style={{ color: MUTED }}>{item.count}</span>
-                      </button>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
+              <button
+                ref={categoryButtonRef}
+                type="button"
+                aria-expanded={menuOpen}
+                onClick={() => {
+                  const button = categoryButtonRef.current;
+                  if (menuOpen) {
+                    setMenuOpen(false);
+                    return;
+                  }
+                  if (button) setMenuBox(categoryMenuPlace(button));
+                  setMenuOpen(true);
+                }}
+                style={{ ...chipStyle(Boolean(category)), flexShrink: 0 }}
+              >
+                {category ?? 'Categories ▾'}
+              </button>
               </div>
             </div>
             {(chip === 'picked' ? shownPicked.length : shownTop.length) === 0 ? (
@@ -775,6 +789,53 @@ export default function DealsLiveScreen({
         >
           Copied
         </div>
+      ) : null}
+      {menuOpen && menuBox ? createPortal(
+        <div
+          ref={categoryMenuRef}
+          style={{
+            position: 'fixed',
+            zIndex: 40,
+            top: menuBox.top,
+            left: menuBox.left,
+            width: MENU_WIDTH,
+            background: '#fff',
+            borderRadius: 12,
+            border: '1px solid #dad2c3',
+            boxShadow: '0 10px 24px rgba(45, 74, 62, 0.12)',
+            padding: 6,
+          }}
+        >
+          {categories.length === 0 ? (
+            <div style={{ padding: '8px 10px', fontSize: '0.82rem', color: MUTED }}>No categories yet</div>
+          ) : categories.map((item) => (
+            <button
+              key={item.name}
+              type="button"
+              onClick={() => {
+                setCategory(item.name);
+                setMenuOpen(false);
+              }}
+              style={{
+                display: 'flex',
+                width: '100%',
+                justifyContent: 'space-between',
+                gap: 12,
+                minHeight: 40,
+                padding: '0 10px',
+                border: 'none',
+                background: 'transparent',
+                fontFamily: 'inherit',
+                fontSize: '0.86rem',
+                color: INK,
+              }}
+            >
+              <span>{item.name}</span>
+              <span style={{ color: MUTED }}>{item.count}</span>
+            </button>
+          ))}
+        </div>,
+        document.body,
       ) : null}
     </div>
   );
