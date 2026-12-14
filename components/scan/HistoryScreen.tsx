@@ -15,6 +15,7 @@ import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
 import { buildHistoryList, historyRemovalTargets, historyResult, remoteHistoryIds, type HistoryRow, type ResultFilter } from '@/lib/scan/historyList';
 import { supabase } from '@/lib/supabase';
+import FilterLabel from '@/components/scan/FilterLabel';
 import {
   instantGradeResultImage,
   rememberPreviewViewedFront,
@@ -361,22 +362,7 @@ export default function HistoryScreen({
           scrollbarWidth: 'none',
         }}
       >
-        <span style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 3,
-          flexShrink: 0,
-          color: '#6b756f',
-          fontSize: '11px',
-          fontWeight: 600,
-          lineHeight: 1,
-          whiteSpace: 'nowrap',
-        }}>
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 5h16l-6 7.2V19l-4 2v-8.8L4 5z" stroke="#6b756f" strokeWidth="1.8" strokeLinejoin="round" />
-          </svg>
-          Filter:
-        </span>
+        <FilterLabel />
         {FILTERS.map((chip) => {
           const selected = filter === chip.id;
           return (
