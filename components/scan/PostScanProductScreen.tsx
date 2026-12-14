@@ -9,6 +9,7 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { ActiveIngredient, ActiveSafetyFlag, ProductImage, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import { fetchRatingById } from '@/lib/ratings/supabaseRatings';
+import { noteTrend } from '@/lib/deals/noteTrend';
 import { orderShownAlternatives } from '@/lib/retailChainCoverage';
 import {
   ingredientWhy,
@@ -408,7 +409,16 @@ function AlternativeCard({
   return (
     <button
       type="button"
-      onClick={() => onOpen?.(alt.id)}
+      onClick={() => {
+        noteTrend({
+          kind: 'clean_alternative',
+          productId: alt.id,
+          brand: alt.brand,
+          category: alt.category,
+          activeName: alt.activeIngredients[0]?.name ?? '',
+        });
+        onOpen?.(alt.id);
+      }}
       style={{
         flex: peeking ? '0 0 78%' : '1 1 auto',
         width: peeking ? undefined : '100%',

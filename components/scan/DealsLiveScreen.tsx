@@ -1,0 +1,502 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import DealProductImage from '@/components/scan/DealProductImage';
+import { loadActiveDeals, loadDealProducts } from '@/lib/deals/loadDeals';
+import { noteTrend } from '@/lib/deals/noteTrend';
+import { categoryCounts, keyText, rankCabinetDeals, rankCleanDeals, type DealSignals } from '@/lib/deals/rankDeals';
+import type { DealOffer, DealProduct, RankedDeal } from '@/lib/deals/types';
+const GREEN = '#2d4a3e';
+const BLUE = '#1D4ED8';
+const CANVAS = '#f1ece2';
+const INK = '#24312b';
+const MUTED = '#5d675f';
+const OAK = '#e4d2b0';
+const OAK_INK = '#6b4f2a';
+
+type Subtab = 'clean' | 'cabinet';
+type Chip = 'top' | 'picked';
+
+type Hold = {
+  top: RankedDeal[];
+  picked: RankedDeal[];
+  onSale: RankedDeal[];
+  similar: RankedDeal[];
+};
+
+function rankSnapshot(
+  products: DealProduct[],
+  offers: DealOffer[],
+  cabinetIds: string[],
+  scanned: { id: string; verdict: string | null }[],
+  searchQuery: string,
+  popularity: Map<string, number>,
+): Hold {
+  const byId = new Map(products.map((product) => [product.id, product]));
+  const cabinetProducts = cabinetIds
+    .map((id) => byId.get(id))
+    .filter((product): product is DealProduct => product != null);
+  const brands = new Set<string>();
+  const categories = new Set<string>();
+  for (const product of cabinetProducts) {
+    brands.add(keyText(product.brand));
+    categories.add(keyText(product.category));
+  }
+  for (const item of scanned) {
+    const product = byId.get(item.id);
+    if (!product) continue;
+    brands.add(keyText(product.brand));
+    categories.add(keyText(product.category));
+  }
+  const dealSignals: DealSignals = {
+    cabinetIds: new Set(cabinetIds),
+    brands,
+    categories,
+    queries: [searchQuery.trim().toLowerCase()].filter((query) => query.length >= 2),
+    popularity,
+  };
+  const scannedNotClean = scanned
+    .filter((item) => item.verdict === 'avoid' || item.verdict === 'caution')
+    .map((item) => byId.get(item.id))
+    .filter((product): product is DealProduct => product != null);
+  const cabinet = rankCabinetDeals(products, offers, cabinetProducts, dealSignals);
+  return {
+    top: rankCleanDeals(products, offers, dealSignals, 'top', scannedNotClean),
+    picked: rankCleanDeals(products, offers, dealSignals, 'picked', scannedNotClean),
+    onSale: cabinet.onSale,
+    similar: cabinet.similar,
+  };
+}
+
+function money(value: number): string {
+  return `$${value.toFixed(2)}`;
+}
+
+function sizeLine(name: string, form: string): string {
+  const match = name.match(/(\d[\d,.]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|oz|fl\.?\s*oz|ml))/i);
+  return [form.trim(), match?.[1]].filter(Boolean).join(' · ');
+}
+
+function copyName(text: string): void {
+  const clipboard = navigator.clipboard;
+  if (clipboard?.writeText) {
+    void clipboard.writeText(text).catch(() => undefined);
+    return;
+  }
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.left = '-9999px';
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand('copy');
+  area.remove();
+}
+
+function DealCard({
+  row,
+  showGrade,
+  onCopied,
+}: {
+  row: RankedDeal;
+  showGrade: boolean;
+  onCopied: () => void;
+}) {
+  const timer = useRef<number | null>(null);
+  const size = sizeLine(row.product.productName, row.product.form);
+  const usable = row.product.verdict === 'caution';
+  function clearHold() {
+    if (timer.current != null) window.clearTimeout(timer.current);
+    timer.current = null;
+  }
+  return (
+    <article
+      style={{
+        background: row.inCabinet ? OAK : '#fff',
+        border: row.inCabinet ? '1px solid #c4a574' : '1px solid rgba(45, 74, 62, 0.08)',
+        borderRadius: 16,
+        padding: '0.85rem',
+        boxShadow: '0 8px 22px rgba(45, 74, 62, 0.05)',
+      }}
+    >
+      {row.inCabinet ? (
+        <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em', color: OAK_INK, marginBottom: 8 }}>
+          In Your Cabinet · On Sale
+        </div>
+      ) : null}
+      <div style={{ display: 'flex', gap: 12 }}>
+        <DealProductImage
+          id={row.product.id}
+          brand={row.product.brand}
+          productName={row.product.productName}
+          imageUrl={row.product.imageUrl}
+        />
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'baseline' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: MUTED }}>
+              {row.product.brand}
+            </div>
+            {showGrade ? (
+              <span style={{
+                fontSize: '0.68rem',
+                fontWeight: 700,
+                borderRadius: 999,
+                padding: '2px 8px',
+                background: usable ? '#f3ead8' : '#eef5ef',
+                color: usable ? OAK_INK : GREEN,
+              }}
+              >
+                {usable ? 'Usable' : 'Clean'}
+              </span>
+            ) : null}
+          </div>
+          <h3
+            style={{
+              margin: '4px 0 0',
+              fontSize: '1rem',
+              lineHeight: 1.25,
+              color: INK,
+              userSelect: 'none',
+              WebkitUserSelect: 'none',
+              WebkitTouchCallout: 'none',
+            }}
+            onPointerDown={() => {
+              clearHold();
+              timer.current = window.setTimeout(() => {
+                copyName(row.product.productName);
+                onCopied();
+              }, 500);
+            }}
+            onPointerUp={clearHold}
+            onPointerCancel={clearHold}
+            onPointerLeave={clearHold}
+            onContextMenu={(event) => event.preventDefault()}
+          >
+            {row.product.productName}
+          </h3>
+          {size ? <div style={{ marginTop: 4, fontSize: '0.78rem', color: MUTED }}>{size}</div> : null}
+          {row.cleanSwap && !showGrade ? (
+            <div style={{ marginTop: 6, fontSize: '0.72rem', fontWeight: 700, color: GREEN }}>Clean swap</div>
+          ) : null}
+          <div style={{ marginTop: 8, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '1.15rem', fontWeight: 750, color: INK }}>{money(row.offer.salePrice)}</span>
+            {row.offer.regularPrice != null && row.offer.regularPrice > row.offer.salePrice ? (
+              <span style={{ fontSize: '0.85rem', color: MUTED, textDecoration: 'line-through' }}>{money(row.offer.regularPrice)}</span>
+            ) : null}
+            {row.offer.pctOff >= 1 ? (
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: BLUE }}>{Math.round(row.offer.pctOff)}% off</span>
+            ) : null}
+          </div>
+          {row.offer.couponNote ? (
+            <div style={{ marginTop: 4, fontSize: '0.75rem', color: MUTED }}>{row.offer.couponNote}</div>
+          ) : null}
+        </div>
+      </div>
+      {row.also.length > 0 ? (
+        <p style={{ margin: '10px 0 0', fontSize: '0.75rem', color: MUTED }}>
+          Also at {row.also.map((item) => `${item.storeName} ${money(item.salePrice)}`).join(' · ')}
+        </p>
+      ) : null}
+      <div style={{ marginTop: 12, fontSize: '0.78rem', fontWeight: 650, color: MUTED }}>{row.offer.storeName}</div>
+      <a
+        href={row.offer.productUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={() => noteTrend({
+          kind: 'deal_click',
+          productId: row.product.id,
+          brand: row.product.brand,
+          category: row.product.category,
+          activeName: row.product.actives[0] ?? '',
+        })}
+        style={{
+          marginTop: 6,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          minHeight: 44,
+          borderRadius: 12,
+          background: BLUE,
+          color: '#fff',
+          fontWeight: 700,
+          textDecoration: 'none',
+        }}
+      >
+        View deal
+      </a>
+    </article>
+  );
+}
+
+export default function DealsLiveScreen({
+  visible,
+  cabinetIds,
+  scanned,
+  searchQuery,
+  seed,
+}: {
+  visible: boolean;
+  cabinetIds: string[];
+  scanned: { id: string; verdict: string | null }[];
+  searchQuery: string;
+  seed?: Hold;
+}) {
+  const [subtab, setSubtab] = useState<Subtab>('clean');
+  const [chip, setChip] = useState<Chip>('top');
+  const [category, setCategory] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [toast, setToast] = useState(false);
+  const [loading, setLoading] = useState(seed == null);
+  const [ready, setReady] = useState(seed != null);
+  const [hold, setHold] = useState<Hold | null>(seed ?? null);
+
+  useEffect(() => {
+    if (!visible || seed) return undefined;
+    let cancel = false;
+    void loadActiveDeals().then(async (loaded) => {
+      const ids = new Set(loaded.offers.map((offer) => offer.productId));
+      for (const id of cabinetIds) ids.add(id);
+      for (const item of scanned) ids.add(item.id);
+      const [rows, popular] = await Promise.all([
+        loadDealProducts([...ids]),
+        fetch('/api/trends').then((response) => response.json()).catch(() => ({ counts: {} })),
+      ]);
+      if (cancel) return;
+      const counts = popular && typeof popular === 'object' && popular.counts && typeof popular.counts === 'object'
+        ? popular.counts as Record<string, number>
+        : {};
+      setHold(rankSnapshot(rows, loaded.offers, cabinetIds, scanned, searchQuery, new Map(Object.entries(counts))));
+      setReady(true);
+      setLoading(false);
+    }).catch(() => {
+      if (cancel) return;
+      setHold({ top: [], picked: [], onSale: [], similar: [] });
+      setReady(true);
+      setLoading(false);
+    });
+    return () => {
+      cancel = true;
+    };
+    // Rank once when Deal$ opens. Leaving the tab unmounts this page, so the next open ranks again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]);
+
+  const snapshot = hold;
+  const cleanRows = chip === 'picked' ? snapshot?.picked ?? [] : snapshot?.top ?? [];
+  const categories = categoryCounts(cleanRows);
+  const shown = category ? cleanRows.filter((row) => row.product.category === category) : cleanRows;
+  const affiliate = (snapshot?.top ?? []).some((row) => row.offer.isAffiliate)
+    || (snapshot?.onSale ?? []).some((row) => row.offer.isAffiliate)
+    || (snapshot?.similar ?? []).some((row) => row.offer.isAffiliate);
+
+  function showCopied() {
+    setToast(true);
+    window.setTimeout(() => setToast(false), 1400);
+  }
+
+  return (
+    <div style={{ height: '100%', overflow: 'auto', background: CANVAS, WebkitOverflowScrolling: 'touch' }}>
+      <div style={{ padding: '16px 16px 28px', maxWidth: 560, margin: '0 auto' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          {([
+            ['clean', 'Clean Deal$'],
+            ['cabinet', 'Cabinet Deal$'],
+          ] as const).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => {
+                setSubtab(key);
+                setMenuOpen(false);
+              }}
+              style={{
+                minHeight: 44,
+                borderRadius: 999,
+                border: 'none',
+                background: subtab === key ? BLUE : '#fff',
+                color: subtab === key ? '#fff' : GREEN,
+                fontWeight: 700,
+                fontFamily: 'inherit',
+                boxShadow: '0 1px 0 rgba(45, 74, 62, 0.06)',
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {loading && !ready ? (
+          <p style={{ marginTop: 28, color: MUTED, textAlign: 'center' }}>Loading deals…</p>
+        ) : null}
+
+        {ready && subtab === 'clean' ? (
+          <>
+            <div style={{ display: 'flex', gap: 8, marginTop: 14, alignItems: 'center', flexWrap: 'wrap' }}>
+              {([
+                ['top', 'Top Deals'],
+                ['picked', 'Picked for You'],
+              ] as const).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    setChip(key);
+                    setCategory(null);
+                    setMenuOpen(false);
+                  }}
+                  style={{
+                    minHeight: 36,
+                    padding: '0 12px',
+                    borderRadius: 999,
+                    border: chip === key && !category ? 'none' : '1px solid #dad2c3',
+                    background: chip === key && !category ? BLUE : '#fff',
+                    color: chip === key && !category ? '#fff' : GREEN,
+                    fontWeight: 700,
+                    fontSize: '0.82rem',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+              <div style={{ position: 'relative' }}>
+                <button
+                  type="button"
+                  aria-expanded={menuOpen}
+                  onClick={() => setMenuOpen((open) => !open)}
+                  style={{
+                    minHeight: 36,
+                    padding: '0 12px',
+                    borderRadius: 999,
+                    border: category ? 'none' : '1px solid #dad2c3',
+                    background: category ? BLUE : '#fff',
+                    color: category ? '#fff' : GREEN,
+                    fontWeight: 700,
+                    fontSize: '0.82rem',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  {category ?? 'Categories ▾'}
+                </button>
+                {menuOpen ? (
+                  <div style={{
+                    position: 'absolute',
+                    zIndex: 5,
+                    top: 42,
+                    right: 0,
+                    minWidth: 210,
+                    background: '#fff',
+                    borderRadius: 12,
+                    border: '1px solid #dad2c3',
+                    boxShadow: '0 10px 24px rgba(45, 74, 62, 0.12)',
+                    padding: 6,
+                  }}
+                  >
+                    {categories.length === 0 ? (
+                      <div style={{ padding: '8px 10px', fontSize: '0.82rem', color: MUTED }}>No categories yet</div>
+                    ) : categories.map((item) => (
+                      <button
+                        key={item.name}
+                        type="button"
+                        onClick={() => {
+                          setCategory(item.name);
+                          setMenuOpen(false);
+                        }}
+                        style={{
+                          display: 'flex',
+                          width: '100%',
+                          justifyContent: 'space-between',
+                          gap: 12,
+                          minHeight: 40,
+                          padding: '0 10px',
+                          border: 'none',
+                          background: 'transparent',
+                          fontFamily: 'inherit',
+                          fontSize: '0.86rem',
+                          color: INK,
+                        }}
+                      >
+                        <span>{item.name}</span>
+                        <span style={{ color: MUTED }}>{item.count}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            </div>
+            {shown.length === 0 ? (
+              <Empty text="No deals yet. Check back soon." />
+            ) : (
+              <div style={{ display: 'grid', gap: 12, marginTop: 14 }}>
+                {shown.map((row) => <DealCard key={row.product.id} row={row} showGrade={false} onCopied={showCopied} />)}
+              </div>
+            )}
+          </>
+        ) : null}
+
+        {ready && subtab === 'cabinet' ? (
+          <div style={{ marginTop: 16 }}>
+            <h2 style={{ margin: '0 0 10px', fontSize: '1.05rem', color: GREEN }}>On sale from your Cabinet</h2>
+            {(snapshot?.onSale.length ?? 0) === 0 ? (
+              <Empty text="Nothing in your Cabinet is on sale right now." />
+            ) : (
+              <div style={{ display: 'grid', gap: 12 }}>
+                {snapshot?.onSale.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} />)}
+              </div>
+            )}
+            {(snapshot?.similar.length ?? 0) > 0 ? (
+              <>
+                <h2 style={{ margin: '22px 0 10px', fontSize: '1.05rem', color: GREEN }}>Similar to what&apos;s in your cabinet</h2>
+                <div style={{ display: 'grid', gap: 12 }}>
+                  {snapshot?.similar.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} />)}
+                </div>
+              </>
+            ) : null}
+          </div>
+        ) : null}
+
+        {ready && affiliate ? (
+          <p style={{ marginTop: 22, fontSize: '0.75rem', lineHeight: 1.4, color: MUTED }}>
+            Ratings stay 100% independent; we may earn a commission.
+          </p>
+        ) : null}
+      </div>
+      {toast ? (
+        <div style={{
+          position: 'sticky',
+          bottom: 12,
+          margin: '0 auto',
+          width: 'fit-content',
+          background: GREEN,
+          color: '#eef5ef',
+          borderRadius: 999,
+          padding: '8px 14px',
+          fontSize: '0.82rem',
+          fontWeight: 700,
+        }}
+        >
+          Copied
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function Empty({ text }: { text: string }) {
+  return (
+    <div style={{
+      marginTop: 14,
+      background: '#faf7f2',
+      border: '1px solid rgba(45, 74, 62, 0.08)',
+      borderRadius: 16,
+      padding: '22px 16px',
+      textAlign: 'center',
+      color: MUTED,
+      lineHeight: 1.45,
+    }}
+    >
+      {text}
+    </div>
+  );
+}

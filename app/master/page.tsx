@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { AppShell } from '@/components/app/AppChrome';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import TallyReviewSheet from '@/components/master/TallyReviewSheet';
+import MasterDealsPanel from '@/components/master/MasterDealsPanel';
+import MasterTrendsPanel from '@/components/master/MasterTrendsPanel';
 import { lastUsedLine } from '@/lib/account/lastActive';
 import { supabase } from '@/lib/supabase';
 
@@ -19,7 +21,7 @@ type Invite = {
   last_active_at: string | null;
 };
 
-type Tab = 'invites' | 'tally' | 'tokens' | 'feedback';
+type Tab = 'invites' | 'tally' | 'tokens' | 'feedback' | 'deals' | 'trends';
 
 type TallyRow = {
   id: string;
@@ -275,7 +277,13 @@ export default function MasterInvitesPage() {
             </button>
           ))}
         </div>
-        {error && tab !== 'invites' ? <p className="text-sm text-[#8a2a1f] mb-4">{error}</p> : null}
+        <div className="grid grid-cols-2 gap-2 mb-4">
+          <button type="button" onClick={() => setTab('deals')} className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold ${tab === 'deals' ? 'bg-[#1D4ED8] text-white' : 'bg-white border border-[#dad2c3] text-[#3a3a3a]'}`}>Deal$</button>
+          <button type="button" onClick={() => setTab('trends')} className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold ${tab === 'trends' ? 'bg-[#1D4ED8] text-white' : 'bg-white border border-[#dad2c3] text-[#3a3a3a]'}`}>Trends</button>
+        </div>
+        {error && tab !== 'invites' && tab !== 'deals' && tab !== 'trends' ? <p className="text-sm text-[#8a2a1f] mb-4">{error}</p> : null}
+        {tab === 'deals' ? <MasterDealsPanel /> : null}
+        {tab === 'trends' ? <MasterTrendsPanel /> : null}
         {tab !== 'invites' ? null : (
         <>
         <h2 className="font-serif text-2xl mb-2">Invite links</h2>

@@ -31,6 +31,7 @@ export default async function HomePage({
         initialBarcode={initialBarcode}
         initialMaster={isMaster(null)}
         initialView={parseViewSearch(query.toString())}
+        dealsPreview={process.env.VERCEL_ENV === 'preview'}
       />
     </ScannerAuthGate>
   );
