@@ -9,7 +9,10 @@ import {
 } from '@/lib/clean-picks/verdictLabels';
 import type { ActiveIngredient, ActiveSafetyFlag, ProductImage, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import { fetchRatingById } from '@/lib/ratings/supabaseRatings';
+import { loadBestDeal } from '@/lib/deals/loadDeals';
 import { noteTrend } from '@/lib/deals/noteTrend';
+import { offerLabel } from '@/lib/deals/offers';
+import type { DealOffer } from '@/lib/deals/types';
 import { orderShownAlternatives } from '@/lib/retailChainCoverage';
 import {
   ingredientWhy,
@@ -56,6 +59,8 @@ type Props = {
   omitAlternatives?: boolean;
   onSearchCatalog?: () => void;
   masterCapture?: InstantGradeMasterCapture;
+  showDeals?: boolean;
+  onSeeDeal?: (productId: string) => void;
 };
 
 function riskDotColor(level: RiskLevel): string {
@@ -1063,6 +1068,87 @@ function AlternativesBlock({
   );
 }
 
+function GoldStar() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z" fill="#F5B301" />
+    </svg>
+  );
+}
+
+function money(value: number): string {
+  return `$${value.toFixed(2)}`;
+}
+
+function OnSaleStrip({ offer, onSee }: { offer: DealOffer; onSee: () => void }) {
+  const percent = offer.offerType === 'percent';
+  const label = offerLabel(offer.offerType, offer.offerText);
+  return (
+    <section style={{
+      background: '#fff',
+      border: `1px solid ${CARD_BORDER}`,
+      borderRadius: 16,
+      padding: '0.85rem 0.9rem',
+    }}
+    >
+      <div style={{ fontSize: '0.72rem', fontWeight: 800, letterSpacing: '0.06em', color: '#8a6a12' }}>ON SALE NOW</div>
+      <div style={{ marginTop: 6, fontSize: '0.95rem', fontWeight: 750, color: '#1a1a1a' }}>{offer.storeName}</div>
+      {percent ? (
+        <div style={{ marginTop: 6, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+          {offer.salePrice != null ? <span style={{ fontSize: '1.15rem', fontWeight: 750 }}>{money(offer.salePrice)}</span> : null}
+          {offer.regularPrice != null && offer.salePrice != null && offer.regularPrice > offer.salePrice ? (
+            <span style={{ color: '#6b756f', textDecoration: 'line-through' }}>{money(offer.regularPrice)}</span>
+          ) : null}
+          {offer.pctOff >= 1 ? <span style={{ fontWeight: 700, color: '#1D4ED8' }}>{`${Math.round(offer.pctOff)}% off`}</span> : null}
+        </div>
+      ) : (
+        <div style={{ marginTop: 6, fontWeight: 700, color: '#1a1a1a' }}>{label}</div>
+      )}
+      {offer.couponNote ? <div style={{ marginTop: 4, fontSize: '0.78rem', color: '#6b756f' }}>{offer.couponNote}</div> : null}
+      <div style={{ marginTop: 10, display: 'flex', gap: 8 }}>
+        <a
+          href={offer.productUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minHeight: 42,
+            borderRadius: 12,
+            background: '#1D4ED8',
+            color: '#fff',
+            fontWeight: 700,
+            textDecoration: 'none',
+            fontSize: '0.82rem',
+          }}
+        >
+          View deal
+        </a>
+        <button
+          type="button"
+          onClick={onSee}
+          style={{
+            flex: 1,
+            minHeight: 42,
+            borderRadius: 12,
+            border: `1.5px solid ${BRAND_GREEN}`,
+            background: '#fff',
+            color: BRAND_GREEN,
+            fontWeight: 700,
+            fontFamily: 'inherit',
+            fontSize: '0.82rem',
+            cursor: 'pointer',
+          }}
+        >
+          See on Deal$
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export default function PostScanProductScreen({
   record,
   catalog,
@@ -1078,11 +1164,25 @@ export default function PostScanProductScreen({
   omitAlternatives = false,
   onSearchCatalog,
   masterCapture,
+  showDeals = false,
+  onSeeDeal,
 }: Props) {
   const [savedLocal, setSavedLocal] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [starBounce, setStarBounce] = useState(false);
+  const [sale, setSale] = useState<DealOffer | null>(null);
   const saved = savedProp ?? savedLocal;
+
+  useEffect(() => {
+    if (!showDeals) return undefined;
+    let cancel = false;
+    void loadBestDeal(record.id).then((offer) => {
+      if (!cancel) setSale(offer);
+    });
+    return () => {
+      cancel = true;
+    };
+  }, [record.id, showDeals]);
 
   const inactives = useMemo(() => sortedInactives(record), [record]);
   const sizePacks = useMemo(
@@ -1155,18 +1255,25 @@ export default function PostScanProductScreen({
         style={{
           flex: 1,
           minWidth: 0,
-          background: '#fff',
+          background: saved ? '#eef5ef' : '#fff',
           color: BRAND_GREEN,
-          border: `1px solid ${BRAND_GREEN}`,
+          border: saved ? `1.5px solid ${BRAND_GREEN}` : `1px solid ${CARD_BORDER}`,
           borderRadius: 12,
           padding: '0.72rem 0.6rem',
           fontWeight: 700,
           fontSize: '0.82rem',
           fontFamily: 'inherit',
           cursor: 'pointer',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 6,
+          transform: starBounce ? 'scale(1.03)' : 'scale(1)',
+          transition: 'transform 0.18s ease',
         }}
       >
-        {saved ? 'Saved in Cabinet ★' : 'Save to Cabinet ☆'}
+        <GoldStar />
+        {saved ? 'Saved' : 'Save to Cabinet'}
       </button>
       <button
         type="button"
@@ -1285,37 +1392,7 @@ export default function PostScanProductScreen({
             </div>
           )}
         </div>
-        <button
-          type="button"
-          onClick={toggleSaved}
-          aria-label={saved ? 'Remove from cabinet' : 'Save to cabinet'}
-          style={{
-            width: 36,
-            height: 36,
-            borderRadius: '50%',
-            background: '#fff',
-            border: 'none',
-            cursor: 'pointer',
-            padding: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            justifySelf: 'end',
-            transform: starBounce ? 'scale(1.22)' : 'scale(1)',
-            transition: 'transform 0.18s ease',
-            flexShrink: 0,
-          }}
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
-              fill={saved ? BRAND_GREEN : 'none'}
-              stroke={BRAND_GREEN}
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
+        <div aria-hidden="true" style={{ width: 44, height: 44, justifySelf: 'end' }} />
       </div>
 
       <div style={{ padding: '0.7rem 0.9rem 1.4rem', background: CANVAS, display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -1435,6 +1512,8 @@ export default function PostScanProductScreen({
             </div>
           ) : null}
         </div> : null}
+
+        {showDeals && sale ? <OnSaleStrip offer={sale} onSee={() => onSeeDeal?.(record.id)} /> : null}
 
         {!omitAlternatives && (record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
           <AlternativesBlock

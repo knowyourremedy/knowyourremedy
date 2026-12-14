@@ -498,6 +498,8 @@ export default function CabinetScreen({
   onOpenProduct,
   onUnsave,
   onSearchCatalog,
+  showDeals = false,
+  onSeeDeal,
   profileName,
   profileIds = [],
   activeProfileId,
@@ -509,6 +511,8 @@ export default function CabinetScreen({
   onOpenProduct: (id: string) => void;
   onUnsave: (id: string) => void;
   onSearchCatalog?: () => void;
+  showDeals?: boolean;
+  onSeeDeal?: (productId: string) => void;
   profileName?: string | null;
   profileIds?: string[];
   activeProfileId?: string | null;
@@ -562,6 +566,8 @@ export default function CabinetScreen({
         }}
         photoNote={instantGradePhotoNote(openScan)}
         onSearchCatalog={onSearchCatalog}
+        showDeals={showDeals}
+        onSeeDeal={onSeeDeal}
       />
     );
   }

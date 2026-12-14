@@ -15,6 +15,7 @@ same('parse', parsed, {
   forms: ['Liquid & Drops'],
   kids: false,
   item: 'aleve-liquid-gels',
+  deal: null,
 });
 
 const round = applyViewToSearch('?barcode=025866592988&extra=1', parsed);
@@ -25,7 +26,7 @@ if (!round.includes('barcode=025866592988') || !round.includes('extra=1')) {
 }
 
 const history = applyViewToSearch(round, { ...parsed, tab: 'history', item: null });
-if (/[?&](cat|q|verdict|form|kids|item)=/.test(history)) throw new Error(`search params stayed ${history}`);
+if (/[?&](cat|q|verdict|form|kids|item|deal)=/.test(history)) throw new Error(`search params stayed ${history}`);
 if (!history.includes('tab=history') || !history.includes('barcode=025866592988')) {
   throw new Error(`history url ${history}`);
 }
@@ -35,7 +36,7 @@ same('missing tab', parseViewSearch('?q=aleve').tab, 'home');
 same('home stays', parseViewSearch('?tab=home').tab, 'home');
 same('deals tab', parseViewSearch('?tab=deals').tab, 'deals');
 const deals = applyViewToSearch('?barcode=1', { ...parsed, tab: 'deals', item: null });
-if (!deals.includes('tab=deals') || /[?&](cat|q|verdict|form|kids|item)=/.test(deals)) {
+if (!deals.includes('tab=deals') || /[?&](cat|q|verdict|form|kids|item|deal)=/.test(deals)) {
   throw new Error(`deals url ${deals}`);
 }
 same('bad verdicts', parseViewSearch('?tab=search&verdict=usable,notclean').verdicts, []);
@@ -53,6 +54,7 @@ const filtered = applyViewToSearch('', {
   forms: ['Liquid & Drops'],
   kids: true,
   item: null,
+  deal: null,
 });
 const cleared = applyViewToSearch(filtered, {
   tab: 'search',
@@ -62,6 +64,7 @@ const cleared = applyViewToSearch(filtered, {
   forms: [],
   kids: false,
   item: null,
+  deal: null,
 });
 const clearedView = parseViewSearch(cleared);
 if (clearedView.category !== null || clearedView.verdicts.length > 0 || clearedView.forms.length > 0 || clearedView.kids) {
@@ -71,5 +74,10 @@ if (cleared.includes('cat=') || cleared.includes('verdict=') || cleared.includes
   throw new Error(`cleared url kept filters ${cleared}`);
 }
 if (!filtered.includes('kids=1')) throw new Error(`kids filter was dropped ${filtered}`);
+const highlighted = applyViewToSearch('?barcode=1', { ...parsed, tab: 'deals', item: null, deal: 'gol-vitamin-code-raw-b12' });
+if (!highlighted.includes('tab=deals') || !highlighted.includes('deal=gol-vitamin-code-raw-b12')) {
+  throw new Error(`deal highlight url ${highlighted}`);
+}
+same('deal param', parseViewSearch(highlighted).deal, 'gol-vitamin-code-raw-b12');
 
 console.log('url state checks ok');

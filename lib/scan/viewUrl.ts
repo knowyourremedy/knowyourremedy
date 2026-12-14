@@ -14,6 +14,7 @@ export type ViewUrlState = {
   forms: FormBucket[];
   kids: boolean;
   item: string | null;
+  deal: string | null;
 };
 
 export const EMPTY_VIEW: ViewUrlState = {
@@ -24,6 +25,7 @@ export const EMPTY_VIEW: ViewUrlState = {
   forms: [],
   kids: false,
   item: null,
+  deal: null,
 };
 
 function isTab(value: string | null): value is ViewTab {
@@ -56,6 +58,7 @@ export function parseViewSearch(search: string): ViewUrlState {
     forms: onSearch ? splitList(params.get('form')).filter(isForm) : [],
     kids: onSearch && params.get('kids') === '1',
     item: params.get('item')?.trim() || null,
+    deal: params.get('deal')?.trim() || null,
   };
 }
 
@@ -91,6 +94,8 @@ export function applyViewToSearch(current: string, view: ViewUrlState): string {
   }
   if (view.item) params.set('item', view.item);
   else params.delete('item');
+  if (view.deal) params.set('deal', view.deal);
+  else params.delete('deal');
   const query = params.toString();
   return query ? `?${query}` : '';
 }

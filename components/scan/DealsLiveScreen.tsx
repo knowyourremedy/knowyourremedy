@@ -154,16 +154,29 @@ function copyName(text: string): void {
   area.remove();
 }
 
+function DealChevron() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }}>
+      <path d="M9 6l6 6-6 6" fill="none" stroke="#8a938e" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function DealCard({
   row,
   showGrade,
   onCopied,
+  onOpen,
+  lit = false,
 }: {
   row: RankedDeal;
   showGrade: boolean;
   onCopied: () => void;
+  onOpen?: (id: string) => void;
+  lit?: boolean;
 }) {
   const timer = useRef<number | null>(null);
+  const copied = useRef(false);
   const usedFor = dealUseLabel(row.product.category, row.product.actives);
   const usable = row.product.verdict === 'caution';
   const checked = updatedAgo(row.offer.lastCheckedAt) ?? updatedAgo(row.offer.createdAt);
@@ -173,12 +186,22 @@ function DealCard({
   }
   return (
     <article
+      id={`deal-card-${row.product.id}`}
+      data-deal-products={row.product.id}
+      onClick={() => {
+        if (copied.current) {
+          copied.current = false;
+          return;
+        }
+        onOpen?.(row.product.id);
+      }}
       style={{
         background: row.inCabinet ? OAK : '#fff',
         border: row.inCabinet ? '1px solid #c4a574' : '1px solid rgba(45, 74, 62, 0.08)',
         borderRadius: 16,
         padding: '0.85rem',
-        boxShadow: '0 8px 22px rgba(45, 74, 62, 0.05)',
+        boxShadow: lit ? '0 0 0 2px #2d4a3e' : '0 8px 22px rgba(45, 74, 62, 0.05)',
+        cursor: onOpen ? 'pointer' : 'default',
       }}
     >
       {row.inCabinet ? (
@@ -217,9 +240,12 @@ function DealCard({
           <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: MUTED }}>
             {row.product.brand}
           </div>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 4 }}>
           <h3
             style={{
-              margin: '4px 0 0',
+              margin: 0,
+              flex: 1,
+              minWidth: 0,
               fontSize: '1rem',
               lineHeight: 1.25,
               color: INK,
@@ -229,7 +255,9 @@ function DealCard({
             }}
             onPointerDown={() => {
               clearHold();
+              copied.current = false;
               timer.current = window.setTimeout(() => {
+                copied.current = true;
                 copyName(row.product.productName);
                 onCopied();
               }, 500);
@@ -241,6 +269,8 @@ function DealCard({
           >
             {row.product.productName}
           </h3>
+          {onOpen ? <DealChevron /> : null}
+          </div>
           {usedFor ? (
             <div style={{ marginTop: 4, fontSize: '0.78rem', fontWeight: 600, color: '#3f6150' }}>{usedFor}</div>
           ) : null}
@@ -295,13 +325,16 @@ function DealCard({
         href={row.offer.productUrl}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => noteTrend({
-          kind: 'deal_click',
-          productId: row.product.id,
-          brand: row.product.brand,
-          category: row.product.category,
-          activeName: row.product.actives[0] ?? '',
-        })}
+        onClick={(event) => {
+          event.stopPropagation();
+          noteTrend({
+            kind: 'deal_click',
+            productId: row.product.id,
+            brand: row.product.brand,
+            category: row.product.category,
+            activeName: row.product.actives[0] ?? '',
+          });
+        }}
         style={{
           marginTop: 6,
           display: 'flex',
@@ -380,7 +413,15 @@ function DealFootnote({ stores }: { stores: string }) {
   );
 }
 
-function BrandPromoCard({ item }: { item: Extract<FeedItem, { kind: 'brand' }> }) {
+function BrandPromoCard({
+  item,
+  onOpen,
+  lit = false,
+}: {
+  item: Extract<FeedItem, { kind: 'brand' }>;
+  onOpen?: (id: string) => void;
+  lit?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const products = item.products;
@@ -389,20 +430,30 @@ function BrandPromoCard({ item }: { item: Extract<FeedItem, { kind: 'brand' }> }
   const label = offerLabel(item.promo.offerType, item.promo.offerText);
   const helper = offerHelper(item.promo.offerType);
   const checked = updatedAgo(item.promo.lastCheckedAt) ?? updatedAgo(item.promo.createdAt);
+  const single = count === 1 ? products[0] : null;
   return (
-    <article style={{
+    <article
+      data-deal-products={products.map((row) => row.product.id).join(' ')}
+      onClick={() => {
+        if (single) onOpen?.(single.product.id);
+      }}
+      style={{
       background: '#fff',
       border: '1px solid rgba(45, 74, 62, 0.08)',
       borderRadius: 16,
       padding: '0.85rem',
-      boxShadow: '0 8px 22px rgba(45, 74, 62, 0.05)',
+      boxShadow: lit ? '0 0 0 2px #2d4a3e' : '0 8px 22px rgba(45, 74, 62, 0.05)',
+      cursor: single && onOpen ? 'pointer' : 'default',
     }}
     >
       <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', color: MUTED }}>BRAND-WIDE PROMO</div>
       <div style={{ display: 'flex', gap: 12, marginTop: 8, alignItems: 'flex-start' }}>
         <DealProductImage id={item.promo.id} brand={item.promo.brand} productName={item.promo.brand} imageUrl="" />
         <div style={{ minWidth: 0, flex: 1 }}>
-          <h3 style={{ margin: 0, fontSize: '1rem', lineHeight: 1.25, color: INK }}>{`${item.promo.brand} · ${label}`}</h3>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+            <h3 style={{ margin: 0, flex: 1, minWidth: 0, fontSize: '1rem', lineHeight: 1.25, color: INK }}>{`${item.promo.brand} · ${label}`}</h3>
+            {single && onOpen ? <DealChevron /> : null}
+          </div>
           <div style={{ marginTop: 4, fontSize: '0.78rem', color: MUTED }}>{`at ${item.promo.storeName} · ${count} Clean products`}</div>
           {helper ? <div style={{ marginTop: 4, fontSize: '0.75rem', color: MUTED }}>{helper}</div> : null}
         </div>
@@ -413,7 +464,10 @@ function BrandPromoCard({ item }: { item: Extract<FeedItem, { kind: 'brand' }> }
       </div>
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={(event) => {
+          event.stopPropagation();
+          setOpen((value) => !value);
+        }}
         style={{
           marginTop: 6,
           width: '100%',
@@ -464,13 +518,16 @@ function BrandPromoCard({ item }: { item: Extract<FeedItem, { kind: 'brand' }> }
                   href={row.offer.productUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => noteTrend({
-                    kind: 'deal_click',
-                    productId: row.product.id,
-                    brand: row.product.brand,
-                    category: row.product.category,
-                    activeName: row.product.actives[0] ?? '',
-                  })}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    noteTrend({
+                      kind: 'deal_click',
+                      productId: row.product.id,
+                      brand: row.product.brand,
+                      category: row.product.category,
+                      activeName: row.product.actives[0] ?? '',
+                    });
+                  }}
                   style={{
                     marginTop: 6,
                     display: 'inline-flex',
@@ -494,7 +551,7 @@ function BrandPromoCard({ item }: { item: Extract<FeedItem, { kind: 'brand' }> }
           {count > 4 && !showAll ? (
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
               <span style={{ fontSize: '0.75rem', color: MUTED }}>{`Showing 4 of ${count} Clean products`}</span>
-              <button type="button" onClick={() => setShowAll(true)} style={{ border: 'none', background: 'transparent', color: GREEN, fontWeight: 700, fontFamily: 'inherit', minHeight: 32 }}>
+              <button type="button" onClick={(event) => { event.stopPropagation(); setShowAll(true); }} style={{ border: 'none', background: 'transparent', color: GREEN, fontWeight: 700, fontFamily: 'inherit', minHeight: 32 }}>
                 Show all
               </button>
             </div>
@@ -511,12 +568,16 @@ export default function DealsLiveScreen({
   scanned,
   searchQuery,
   seed,
+  highlightId = null,
+  onOpenProduct,
 }: {
   visible: boolean;
   cabinetIds: string[];
   scanned: { id: string; verdict: string | null }[];
   searchQuery: string;
   seed?: Hold;
+  highlightId?: string | null;
+  onOpenProduct?: (id: string) => void;
 }) {
   const [subtab, setSubtab] = useState<Subtab>('clean');
   const [chip, setChip] = useState<Chip>('top');
@@ -529,6 +590,32 @@ export default function DealsLiveScreen({
   const [loading, setLoading] = useState(seed == null);
   const [ready, setReady] = useState(seed != null);
   const [hold, setHold] = useState<Hold | null>(seed ?? null);
+  const [lit, setLit] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!visible || !highlightId) return undefined;
+    const timer = window.setTimeout(() => {
+      setSubtab('clean');
+      setChip('top');
+      setCategory(null);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [visible, highlightId]);
+
+  useEffect(() => {
+    if (!visible || !highlightId || !ready || subtab !== 'clean' || chip !== 'top' || category) return undefined;
+    const timer = window.setTimeout(() => {
+      const node = document.querySelector(`[data-deal-products~="${CSS.escape(highlightId)}"]`);
+      if (!node) return;
+      node.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      setLit(highlightId);
+    }, 60);
+    const clear = window.setTimeout(() => setLit(null), 1700);
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(clear);
+    };
+  }, [visible, highlightId, ready, subtab, chip, category, hold]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -735,10 +822,10 @@ export default function DealsLiveScreen({
             ) : (
               <div style={{ display: 'grid', gap: 12, marginTop: 14 }}>
                 {chip === 'picked'
-                  ? shownPicked.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} />)
+                  ? shownPicked.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} onOpen={onOpenProduct} lit={lit === row.product.id} />)
                   : shownTop.map((item) => item.kind === 'brand'
-                    ? <BrandPromoCard key={item.promo.id} item={item} />
-                    : <DealCard key={item.deal.product.id} row={item.deal} showGrade onCopied={showCopied} />)}
+                    ? <BrandPromoCard key={item.promo.id} item={item} onOpen={onOpenProduct} lit={item.products.some((row) => row.product.id === lit)} />
+                    : <DealCard key={item.deal.product.id} row={item.deal} showGrade onCopied={showCopied} onOpen={onOpenProduct} lit={lit === item.deal.product.id} />)}
               </div>
             )}
             {(chip === 'picked' ? shownPicked.length : shownTop.length) > 0 ? <DealFootnote stores={stores} /> : null}
@@ -752,14 +839,14 @@ export default function DealsLiveScreen({
               <Empty text="Nothing in your Cabinet is on sale right now." />
             ) : (
               <div style={{ display: 'grid', gap: 12 }}>
-                {snapshot?.onSale.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} />)}
+                {snapshot?.onSale.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} onOpen={onOpenProduct} lit={lit === row.product.id} />)}
               </div>
             )}
             {(snapshot?.similar.length ?? 0) > 0 ? (
               <>
                 <h2 style={{ margin: '22px 0 10px', fontSize: '1.05rem', color: GREEN }}>Similar to what&apos;s in your cabinet</h2>
                 <div style={{ display: 'grid', gap: 12 }}>
-                  {snapshot?.similar.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} />)}
+                  {snapshot?.similar.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} onOpen={onOpenProduct} lit={lit === row.product.id} />)}
                 </div>
               </>
             ) : null}
