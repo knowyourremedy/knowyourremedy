@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { isProductPageUrl, percentOff, qualifiesDeal } from '../lib/deals/productUrl';
-import { groupOffers, rankCabinetDeals, rankCleanDeals } from '../lib/deals/rankDeals';
-import type { DealOffer, DealProduct } from '../lib/deals/types';
+import { groupOffers, rankCabinetDeals, rankCleanDeals, rankTopDeals } from '../lib/deals/rankDeals';
+import type { DealOffer, DealProduct, DealPromo } from '../lib/deals/types';
 
 assert.equal(isProductPageUrl('https://www.amazon.com/dp/B00TEST1234'), true);
 assert.equal(isProductPageUrl('https://www.amazon.com/'), false);
@@ -37,6 +37,10 @@ function offer(id: string, productId: string, sale: number, regular: number, aff
     salePrice: sale,
     regularPrice: regular,
     pctOff: Math.round(((regular - sale) / regular) * 1000) / 10,
+    effectivePctOff: Math.round(((regular - sale) / regular) * 1000) / 10,
+    offerType: 'percent',
+    offerText: null,
+    promoId: null,
     couponNote: null,
     lastCheckedAt: new Date().toISOString(),
     expiresAt: null,
@@ -83,4 +87,40 @@ const cabinet = rankCabinetDeals(products, offers, [product('d', 'Gamma', 'cauti
 assert.equal(cabinet.onSale[0]?.product.id, 'd');
 assert.equal(cabinet.similar.every((row) => row.product.verdict === 'clean'), true);
 assert.ok(cabinet.onSale.length + cabinet.similar.length <= 10);
+
+const ritual = product('r1', 'Ritual', 'clean');
+const ritualTwo = product('r2', 'Ritual', 'clean');
+const other = product('o1', 'Other', 'clean');
+const bogo = offer('rb', 'r1', 20, 20);
+bogo.offerType = 'bogo_free';
+bogo.effectivePctOff = 50;
+bogo.promoId = 'promo-1';
+bogo.salePrice = null;
+const bogoTwo = offer('rb2', 'r2', 20, 20);
+bogoTwo.offerType = 'bogo_free';
+bogoTwo.effectivePctOff = 50;
+bogoTwo.promoId = 'promo-1';
+bogoTwo.salePrice = null;
+const plain = offer('ob', 'o1', 7, 10);
+const promo: DealPromo = {
+  id: 'promo-1',
+  brand: 'Ritual',
+  storeName: 'Target',
+  offerType: 'bogo_50',
+  offerText: 'Buy 1, get 1 50% off',
+  promoUrl: null,
+  lastCheckedAt: new Date().toISOString(),
+  expiresAt: null,
+  createdAt: new Date().toISOString(),
+};
+const top = rankTopDeals(
+  [ritual, ritualTwo, other],
+  [bogo, bogoTwo, plain],
+  { cabinetIds: new Set(), brands: new Set(), categories: new Set(), queries: [], popularity: new Map() },
+  [promo],
+);
+assert.equal(top[0]?.kind, 'brand');
+assert.equal(top.filter((item) => item.kind === 'brand').length, 1);
+if (top[0]?.kind === 'brand') assert.equal(top[0].products.length, 2);
+assert.equal(top.filter((item) => item.kind === 'product' && item.deal.product.brand === 'Ritual').length, 0);
 console.log('deals-check ok');
