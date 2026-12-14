@@ -618,7 +618,6 @@ export default function DealsLiveScreen({
               .kyr-deals-filters::-webkit-scrollbar { display: none; }
             `}</style>
             <div
-              className="kyr-deals-filters"
               style={{
                 display: 'flex',
                 flexWrap: 'nowrap',
@@ -626,11 +625,24 @@ export default function DealsLiveScreen({
                 gap: 'clamp(5px, calc(5px + (100vw - 360px) * 0.0577), 8px)',
                 marginTop: 14,
                 minWidth: 0,
-                overflowX: 'auto',
-                scrollbarWidth: 'none',
               }}
             >
-              <FilterLabel />
+              <span style={{ position: 'relative', zIndex: 1, flexShrink: 0, background: CANVAS }}>
+                <FilterLabel />
+              </span>
+              <div
+                className="kyr-deals-filters"
+                style={{
+                  display: 'flex',
+                  flexWrap: 'nowrap',
+                  alignItems: 'center',
+                  gap: 'clamp(5px, calc(5px + (100vw - 360px) * 0.0577), 8px)',
+                  flex: '1 1 auto',
+                  minWidth: 0,
+                  overflowX: 'auto',
+                  scrollbarWidth: 'none',
+                }}
+              >
               {([
                 ['top', 'Top Deals'],
                 ['picked', 'Picked for You'],
@@ -701,6 +713,7 @@ export default function DealsLiveScreen({
                     ))}
                   </div>
                 ) : null}
+              </div>
               </div>
             </div>
             {(chip === 'picked' ? shownPicked.length : shownTop.length) === 0 ? (
