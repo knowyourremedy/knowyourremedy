@@ -38,6 +38,7 @@ import { nextProfileId, pickerNeeded, sameCabinetScope } from '@/lib/account/fam
 import { chooseFamilyProfile, familyScope, readCabinetScope, writeCabinetScope } from '@/lib/account/familyStore';
 import { startAccountSync, swapCabinetScope } from '@/lib/account/syncCabinetHistory';
 import { readSession } from '@/lib/account/readSession';
+import { isFoundingPlan, showLiveDeals } from '@/lib/deals/dealsGate';
 import { supabase } from '@/lib/supabase';
 import CabinetScreen from './CabinetScreen';
 import HistoryScreen from './HistoryScreen';
@@ -144,6 +145,7 @@ export default function ScanPreviewApp({
   const [extra, setExtra] = useState<ReadonlyMap<string, RatingRecord>>(() => new Map());
   const initialStoreBarcode = normalizeAmazonFnsku(initialBarcode ?? '');
   const [isMasterUser, setIsMasterUser] = useState(initialMaster);
+  const [isFoundingMember, setIsFoundingMember] = useState(false);
   const [missCode, setMissCode] = useState<string | null>(initialStoreBarcode ? '' : null);
   const [storeBarcode, setStoreBarcode] = useState<string | null>(initialStoreBarcode);
   const [photoOpen, setPhotoOpen] = useState(false);
@@ -586,6 +588,37 @@ export default function ScanPreviewApp({
     };
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    if (!accessToken) {
+      void Promise.resolve().then(() => {
+        if (!cancelled) setIsFoundingMember(false);
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+    void readSession().then(async ({ data }) => {
+      const id = data.session?.user?.id;
+      if (!id) {
+        if (!cancelled) setIsFoundingMember(false);
+        return;
+      }
+      const { data: row, error } = await supabase
+        .from('profiles')
+        .select('plan_status')
+        .eq('id', id)
+        .maybeSingle();
+      if (cancelled) return;
+      setIsFoundingMember(!error && isFoundingPlan(row?.plan_status));
+    }).catch(() => {
+      if (!cancelled) setIsFoundingMember(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [accessToken]);
+
   const profileKey = family.profiles.map((profile) => `${profile.id}:${profile.created_at}`).join('|');
   const needsProfilePick = family.ready && pickerNeeded(family.profiles.length, family.activeId);
   const holdForProfiles = Boolean(accessToken) && !family.ready;
@@ -824,7 +857,12 @@ export default function ScanPreviewApp({
                 />
               )
             ) : tab === 'deals' ? (
-              dealsPreview || isMasterUser ? (
+              showLiveDeals({
+                isMaster: isMasterUser,
+                isFounding: isFoundingMember,
+                signedIn: Boolean(accessToken),
+                dealsPreview,
+              }) ? (
                 <DealsLiveScreen
                   visible
                   cabinetIds={cabinetIds}
