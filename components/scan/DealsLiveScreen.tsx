@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import DealProductImage from '@/components/scan/DealProductImage';
 import { loadActiveDeals, loadDealProducts } from '@/lib/deals/loadDeals';
 import { noteTrend } from '@/lib/deals/noteTrend';
@@ -68,6 +68,22 @@ function rankSnapshot(
   };
 }
 
+function chipStyle(selected: boolean): CSSProperties {
+  return {
+    height: 32,
+    padding: '0 12px',
+    borderRadius: 999,
+    boxSizing: 'border-box',
+    border: selected ? '1.5px solid #2d4a3e' : '1px solid #dad2c3',
+    background: selected ? '#eef5ef' : '#fff',
+    color: GREEN,
+    fontWeight: 700,
+    fontSize: '0.8rem',
+    fontFamily: 'inherit',
+    WebkitAppearance: 'none',
+  };
+}
+
 function money(value: number): string {
   return `$${value.toFixed(2)}`;
 }
@@ -75,6 +91,20 @@ function money(value: number): string {
 function sizeLine(name: string, form: string): string {
   const match = name.match(/(\d[\d,.]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|oz|fl\.?\s*oz|ml))/i);
   return [form.trim(), match?.[1]].filter(Boolean).join(' · ');
+}
+
+function updatedAgo(iso: string | null): string | null {
+  if (!iso) return null;
+  const then = new Date(iso).getTime();
+  if (!Number.isFinite(then)) return null;
+  const elapsed = Date.now() - then;
+  if (elapsed < 60_000) return 'just now';
+  const minutes = Math.floor(elapsed / 60_000);
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours === 1 ? '1 hr ago' : `${hours} hrs ago`;
+  const days = Math.floor(hours / 24);
+  return days === 1 ? '1 day ago' : `${days} days ago`;
 }
 
 function copyName(text: string): void {
@@ -106,6 +136,7 @@ function DealCard({
   const timer = useRef<number | null>(null);
   const size = sizeLine(row.product.productName, row.product.form);
   const usable = row.product.verdict === 'caution';
+  const checked = updatedAgo(row.offer.lastCheckedAt) ?? updatedAgo(row.offer.createdAt);
   function clearHold() {
     if (timer.current != null) window.clearTimeout(timer.current);
     timer.current = null;
@@ -176,7 +207,7 @@ function DealCard({
             {row.product.productName}
           </h3>
           {size ? <div style={{ marginTop: 4, fontSize: '0.78rem', color: MUTED }}>{size}</div> : null}
-          {row.cleanSwap && !showGrade ? (
+          {row.cleanSwap ? (
             <div style={{ marginTop: 6, fontSize: '0.72rem', fontWeight: 700, color: GREEN }}>Clean swap</div>
           ) : null}
           <div style={{ marginTop: 8, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
@@ -198,7 +229,12 @@ function DealCard({
           Also at {row.also.map((item) => `${item.storeName} ${money(item.salePrice)}`).join(' · ')}
         </p>
       ) : null}
-      <div style={{ marginTop: 12, fontSize: '0.78rem', fontWeight: 650, color: MUTED }}>{row.offer.storeName}</div>
+      <div style={{ marginTop: 12, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
+        <span style={{ fontSize: '15.5px', fontWeight: 700, color: GREEN }}>{row.offer.storeName}</span>
+        {checked ? (
+          <span style={{ fontSize: 12, color: MUTED, flexShrink: 0 }}>{`Updated ${checked}`}</span>
+        ) : null}
+      </div>
       <a
         href={row.offer.productUrl}
         target="_blank"
@@ -215,12 +251,15 @@ function DealCard({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          minHeight: 44,
+          width: '100%',
+          height: 42,
+          boxSizing: 'border-box',
           borderRadius: 12,
           background: BLUE,
           color: '#fff',
           fontWeight: 700,
           textDecoration: 'none',
+          WebkitAppearance: 'none',
         }}
       >
         View deal
@@ -298,32 +337,47 @@ export default function DealsLiveScreen({
   return (
     <div style={{ height: '100%', overflow: 'auto', background: CANVAS, WebkitOverflowScrolling: 'touch' }}>
       <div style={{ padding: '16px 16px 28px', maxWidth: 560, margin: '0 auto' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          width: '100%',
+          height: 44,
+          boxSizing: 'border-box',
+          background: '#faf7f2',
+          border: '1px solid #dad2c3',
+          borderRadius: 999,
+          overflow: 'hidden',
+        }}
+        >
           {([
             ['clean', 'Clean Deal$'],
             ['cabinet', 'Cabinet Deal$'],
-          ] as const).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => {
-                setSubtab(key);
-                setMenuOpen(false);
-              }}
-              style={{
-                minHeight: 44,
-                borderRadius: 999,
-                border: 'none',
-                background: subtab === key ? BLUE : '#fff',
-                color: subtab === key ? '#fff' : GREEN,
-                fontWeight: 700,
-                fontFamily: 'inherit',
-                boxShadow: '0 1px 0 rgba(45, 74, 62, 0.06)',
-              }}
-            >
-              {label}
-            </button>
-          ))}
+          ] as const).map(([key, label]) => {
+            const selected = subtab === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setSubtab(key);
+                  setMenuOpen(false);
+                }}
+                style={{
+                  height: '100%',
+                  border: 'none',
+                  background: selected ? BLUE : 'transparent',
+                  color: selected ? '#fff' : GREEN,
+                  fontWeight: selected ? 700 : 600,
+                  fontSize: '0.92rem',
+                  fontFamily: 'inherit',
+                  padding: 0,
+                  WebkitAppearance: 'none',
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
 
         {loading && !ready ? (
@@ -345,17 +399,7 @@ export default function DealsLiveScreen({
                     setCategory(null);
                     setMenuOpen(false);
                   }}
-                  style={{
-                    minHeight: 36,
-                    padding: '0 12px',
-                    borderRadius: 999,
-                    border: chip === key && !category ? 'none' : '1px solid #dad2c3',
-                    background: chip === key && !category ? BLUE : '#fff',
-                    color: chip === key && !category ? '#fff' : GREEN,
-                    fontWeight: 700,
-                    fontSize: '0.82rem',
-                    fontFamily: 'inherit',
-                  }}
+                  style={chipStyle(chip === key && !category)}
                 >
                   {label}
                 </button>
@@ -365,17 +409,7 @@ export default function DealsLiveScreen({
                   type="button"
                   aria-expanded={menuOpen}
                   onClick={() => setMenuOpen((open) => !open)}
-                  style={{
-                    minHeight: 36,
-                    padding: '0 12px',
-                    borderRadius: 999,
-                    border: category ? 'none' : '1px solid #dad2c3',
-                    background: category ? BLUE : '#fff',
-                    color: category ? '#fff' : GREEN,
-                    fontWeight: 700,
-                    fontSize: '0.82rem',
-                    fontFamily: 'inherit',
-                  }}
+                  style={chipStyle(Boolean(category))}
                 >
                   {category ?? 'Categories ▾'}
                 </button>
@@ -383,7 +417,7 @@ export default function DealsLiveScreen({
                   <div style={{
                     position: 'absolute',
                     zIndex: 5,
-                    top: 42,
+                    top: 36,
                     right: 0,
                     minWidth: 210,
                     background: '#fff',
@@ -429,7 +463,7 @@ export default function DealsLiveScreen({
               <Empty text="No deals yet. Check back soon." />
             ) : (
               <div style={{ display: 'grid', gap: 12, marginTop: 14 }}>
-                {shown.map((row) => <DealCard key={row.product.id} row={row} showGrade={false} onCopied={showCopied} />)}
+                {shown.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} />)}
               </div>
             )}
           </>
