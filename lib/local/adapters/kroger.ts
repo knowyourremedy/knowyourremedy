@@ -93,7 +93,7 @@ function priceFromItem(item: Record<string, unknown>, productId: string, descrip
   if (regular == null || regular <= 0) return null;
   const promo = numberAt((price as { promo?: unknown }).promo);
   // A missing, zero, or equal promo is a successful read with no sale.
-  // Dec 14, 2026: a free store loyalty-card price counts. The card says "with free store card".
+  // Dec 14, 2026: a free store loyalty-card price counts. The card says "with free store rewards card".
   // Prime-only and other paid memberships stay out.
   const sale = promo == null || promo <= 0 ? regular : promo;
   return {
