@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { chooseFamilyProfile, getFamilySnapshot, refreshFamily, saveSelfProfileName, subscribeFamily, type FamilyProfile } from '@/lib/account/familyStore';
 import { profileSubtitle } from '@/lib/account/familyCabinet';
 import { HEADER_COMPACT_NAME_PX, normalizeProfileName, PROFILE_MENU_MAX_HEIGHT, PROFILE_MENU_WIDTH } from '@/lib/account/profileName';
+import { readSession } from '@/lib/account/readSession';
 import { supabase } from '@/lib/supabase';
 
 const GREEN = '#2d4a3e';
@@ -42,7 +43,7 @@ export function useFamilyProfiles() {
     const boot = (userId: string | null) => {
       if (!cancelled) void refreshFamily(userId);
     };
-    void supabase.auth.getSession().then(({ data }) => boot(data.session?.user.id ?? null));
+    void readSession().then(({ data }) => boot(data.session?.user.id ?? null));
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       boot(session?.user.id ?? null);
     });

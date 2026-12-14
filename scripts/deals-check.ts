@@ -11,6 +11,15 @@ assert.equal(isProductPageUrl('https://www.walmart.com/search?q=vitamin'), false
 assert.equal(isProductPageUrl('https://www.walmart.com/ip/Vitamin-D/123456789'), true);
 assert.equal(isProductPageUrl('https://www.target.com/p/vitamin/-/A-12345678'), true);
 assert.equal(isProductPageUrl('https://www.target.com/s?searchTerm=vitamin'), false);
+assert.equal(isProductPageUrl('https://www.cvs.com/shop/loratadine-tablets-prodid-1012145'), true);
+assert.equal(isProductPageUrl('https://www.cvs.com/shop/vitamins/nature-s-bounty/prodid-883421'), true);
+assert.equal(isProductPageUrl('https://www.cvs.com/shop'), false);
+assert.equal(isProductPageUrl('https://www.cvs.com/shop/vitamins'), false);
+assert.equal(isProductPageUrl('https://www.cvs.com/search?searchTerm=loratadine'), false);
+assert.equal(isProductPageUrl('https://www.walmart.com/ip/107831527'), true);
+assert.equal(isProductPageUrl('https://www.walmart.com/ip/Garden-of-Life-RAW-B-12/107831527'), true);
+assert.equal(isProductPageUrl('https://www.vitaminshoppe.com/p/garden-of-life-raw-b-12/GO-107831'), true);
+assert.equal(isProductPageUrl('https://www.amazon.com/s?k=vitamin'), false);
 assert.equal(percentOff(8.49, 11.99, null) >= 15, true);
 assert.equal(qualifiesDeal(10, 'SAVE5'), true);
 assert.equal(qualifiesDeal(10, ''), false);

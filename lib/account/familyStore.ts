@@ -115,22 +115,46 @@ export function familyScope(state: Snapshot = snapshot): CabinetScope {
   return cabinetScopeFor(state.profiles, state.activeId);
 }
 
+function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('timeout')), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error: unknown) => {
+        clearTimeout(timer);
+        reject(error);
+      },
+    );
+  });
+}
+
 export async function refreshFamily(userId: string | null): Promise<void> {
   if (!userId) {
     clearFamilySession(snapshot.userId);
     return;
   }
-  const { data, error } = await supabase
-    .from('family_profiles')
-    .select('id, name, created_at, date_of_birth, relationship, is_pregnant')
-    .eq('user_id', userId)
-    .order('created_at', { ascending: true });
-  if (error) {
+  try {
+    const { data, error } = await withTimeout(
+      supabase
+        .from('family_profiles')
+        .select('id, name, created_at, date_of_birth, relationship, is_pregnant')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: true }),
+      8000,
+    );
+    if (error) {
+      snapshot = { ready: true, userId, profiles: [], activeId: null };
+      emit();
+      return;
+    }
+    applyProfiles(userId, (data ?? []) as FamilyProfile[]);
+  } catch {
     snapshot = { ready: true, userId, profiles: [], activeId: null };
     emit();
-    return;
   }
-  applyProfiles(userId, (data ?? []) as FamilyProfile[]);
 }
 
 export async function saveSelfProfileName(userId: string, rawName: string): Promise<string | null> {
