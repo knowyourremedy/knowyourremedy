@@ -24,6 +24,15 @@ function formKey(form: string): string {
   return baseForm(form) || keyText(form);
 }
 
+/** Collapse category labels that name the same shelf, such as Allergies and Allergy. */
+export function categoryKey(value: string): string {
+  let text = value.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  text = text.replace(/ support$/, '');
+  if (text.endsWith('ies')) text = `${text.slice(0, -3)}y`;
+  else if (text.endsWith('s') && !text.endsWith('ss')) text = text.slice(0, -1);
+  return text;
+}
+
 function kids(audience: string): boolean {
   return isKidsAudience(audience);
 }
@@ -245,26 +254,32 @@ export function rankCabinetDeals(
   }
   onSale.sort((a, b) => b.offer.effectivePctOff - a.offer.effectivePctOff);
   const used = new Set(onSale.map((row) => row.product.id));
-  const similar: RankedDeal[] = [];
-  const cabinetActives = cabinetProducts.flatMap((product) => product.actives.map(activeKey).filter(Boolean));
+  const similarPicks: { row: RankedDeal; active: boolean; form: boolean }[] = [];
   for (const product of products) {
-    if (similar.length + onSale.length >= 10) break;
     if (product.verdict !== 'clean' || used.has(product.id)) continue;
     const pack = grouped.get(product.id);
     if (!pack) continue;
+    const shelf = categoryKey(product.category);
+    if (!shelf) continue;
+    const drivers = cabinetProducts.filter((cabinet) => (
+      categoryKey(cabinet.category) === shelf && audienceMatches(cabinet.audience, product.audience)
+    ));
+    if (drivers.length === 0) continue;
     const names = new Set(product.actives.map(activeKey).filter(Boolean));
-    const shared = cabinetActives.some((name) => names.has(name));
-    if (!shared) continue;
+    const active = drivers.some((cabinet) => (
+      cabinet.actives.map(activeKey).some((name) => name.length > 0 && names.has(name))
+    ));
     const form = formKey(product.form);
-    const audienceOk = cabinetProducts.some((cabinet) => {
-      const sameActive = cabinet.actives.map(activeKey).some((name) => names.has(name));
-      return sameActive && formKey(cabinet.form) === form && audienceMatches(cabinet.audience, product.audience);
-    });
-    if (!audienceOk) continue;
-    similar.push(card(product, pack, signals, false));
+    const sameForm = form.length > 0 && drivers.some((cabinet) => formKey(cabinet.form) === form);
+    similarPicks.push({ row: card(product, pack, signals, false), active, form: sameForm });
     used.add(product.id);
   }
-  similar.sort((a, b) => b.offer.effectivePctOff - a.offer.effectivePctOff);
+  similarPicks.sort((a, b) => {
+    if (a.active !== b.active) return a.active ? -1 : 1;
+    if (a.form !== b.form) return a.form ? -1 : 1;
+    return b.row.offer.effectivePctOff - a.row.offer.effectivePctOff;
+  });
+  const similar = similarPicks.slice(0, Math.max(0, 10 - onSale.length)).map((item) => item.row);
   return { onSale, similar };
 }
 

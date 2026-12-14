@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { parseCabinetKey } from '../lib/account/familyCabinet';
 import { isProductPageUrl, percentOff, qualifiesDeal } from '../lib/deals/productUrl';
-import { groupOffers, rankCabinetDeals, rankCleanDeals, rankTopDeals } from '../lib/deals/rankDeals';
+import { categoryKey, groupOffers, rankCabinetDeals, rankCleanDeals, rankTopDeals } from '../lib/deals/rankDeals';
 import type { DealOffer, DealProduct, DealPromo } from '../lib/deals/types';
 
 assert.equal(isProductPageUrl('https://www.amazon.com/dp/B00TEST1234'), true);
@@ -96,6 +97,70 @@ const cabinet = rankCabinetDeals(products, offers, [product('d', 'Gamma', 'cauti
 assert.equal(cabinet.onSale[0]?.product.id, 'd');
 assert.equal(cabinet.similar.every((row) => row.product.verdict === 'clean'), true);
 assert.ok(cabinet.onSale.length + cabinet.similar.length <= 10);
+assert.equal(categoryKey('Allergies'), categoryKey('Allergy'));
+assert.equal(categoryKey('Immune Support'), categoryKey('Immune'));
+assert.equal(parseCabinetKey('profile-1::kirkland-aller-fex').rawKey, 'kirkland-aller-fex');
+
+const allerFex = product('aller-fex', 'Kirkland', 'avoid', {
+  category: 'Allergies',
+  actives: ['Fexofenadine'],
+  form: 'tablet',
+  audience: 'adult',
+});
+const loratadine = product('loratadine', 'Claritin', 'clean', {
+  category: 'Allergy',
+  actives: ['Loratadine'],
+  form: 'tablet',
+  audience: 'adult',
+});
+const sameActive = product('fexo-clean', 'Allegra', 'clean', {
+  category: 'Allergies',
+  actives: ['Fexofenadine'],
+  form: 'tablet',
+  audience: 'adult',
+});
+const otherForm = product('cetirizine', 'Zyrtec', 'clean', {
+  category: 'Allergies',
+  actives: ['Cetirizine'],
+  form: 'liquid',
+  audience: 'adult',
+});
+const vitamin = product('vitamin-d', 'Now', 'clean', {
+  category: 'Vitamins',
+  actives: ['Vitamin D'],
+  form: 'softgel',
+  audience: 'adult',
+});
+const kidsAllergy = product('kids-loratadine', 'Claritin', 'clean', {
+  category: 'Allergies',
+  actives: ['Loratadine'],
+  form: 'gummy',
+  audience: 'kids',
+});
+const allergyOffers = [
+  offer('lor', 'loratadine', 8, 10),
+  offer('fexo', 'fexo-clean', 9, 10),
+  offer('cet', 'cetirizine', 5, 10),
+  offer('vit', 'vitamin-d', 4, 10),
+  offer('kid', 'kids-loratadine', 3, 10),
+];
+const emptySignals = {
+  cabinetIds: new Set<string>(),
+  brands: new Set<string>(),
+  categories: new Set<string>(),
+  queries: [],
+  popularity: new Map<string, number>(),
+};
+const similarAllergy = rankCabinetDeals(
+  [loratadine, sameActive, otherForm, vitamin, kidsAllergy],
+  allergyOffers,
+  [allerFex],
+  emptySignals,
+);
+assert.equal(similarAllergy.onSale.length, 0);
+assert.deepEqual(similarAllergy.similar.map((row) => row.product.id), ['fexo-clean', 'loratadine', 'cetirizine']);
+assert.equal(similarAllergy.similar.some((row) => row.product.id === 'vitamin-d'), false);
+assert.equal(similarAllergy.similar.some((row) => row.product.id === 'kids-loratadine'), false);
 
 const ritual = product('r1', 'Ritual', 'clean');
 const ritualTwo = product('r2', 'Ritual', 'clean');
