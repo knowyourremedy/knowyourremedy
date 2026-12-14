@@ -156,31 +156,36 @@ function DealCard({
           In Your Cabinet · On Sale
         </div>
       ) : null}
-      <div style={{ display: 'flex', gap: 12 }}>
-        <DealProductImage
-          id={row.product.id}
-          brand={row.product.brand}
-          productName={row.product.productName}
-          imageUrl={row.product.imageUrl}
-        />
+      <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0, minWidth: 72, gap: 6 }}>
+          <DealProductImage
+            id={row.product.id}
+            brand={row.product.brand}
+            productName={row.product.productName}
+            imageUrl={row.product.imageUrl}
+          />
+          {showGrade ? (
+            <span style={{
+              fontSize: '11.5px',
+              fontWeight: 700,
+              lineHeight: 1.2,
+              borderRadius: 999,
+              padding: '2px 6px',
+              maxWidth: '100%',
+              textAlign: 'center',
+              whiteSpace: 'nowrap',
+              background: usable ? '#f3ead8' : '#eef5ef',
+              border: usable ? '1px solid #e0d0b4' : '1px solid rgba(45, 74, 62, 0.28)',
+              color: usable ? OAK_INK : GREEN,
+            }}
+            >
+              {usable ? 'Usable' : 'Clean'}
+            </span>
+          ) : null}
+        </div>
         <div style={{ minWidth: 0, flex: 1 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'baseline' }}>
-            <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: MUTED }}>
-              {row.product.brand}
-            </div>
-            {showGrade ? (
-              <span style={{
-                fontSize: '0.68rem',
-                fontWeight: 700,
-                borderRadius: 999,
-                padding: '2px 8px',
-                background: usable ? '#f3ead8' : '#eef5ef',
-                color: usable ? OAK_INK : GREEN,
-              }}
-              >
-                {usable ? 'Usable' : 'Clean'}
-              </span>
-            ) : null}
+          <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: MUTED }}>
+            {row.product.brand}
           </div>
           <h3
             style={{

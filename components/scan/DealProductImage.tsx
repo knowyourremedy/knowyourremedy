@@ -32,8 +32,11 @@ export default function DealProductImage({
       style={{
         width: size,
         height: size,
+        boxSizing: 'border-box',
+        padding: 4,
         borderRadius: 14,
-        background: '#f4f1ea',
+        background: '#fff',
+        border: '1px solid rgba(45, 74, 62, 0.12)',
         overflow: 'hidden',
         flexShrink: 0,
         display: 'flex',
