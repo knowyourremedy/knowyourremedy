@@ -49,6 +49,8 @@ import { parseViewSearch, pushViewUrl, replaceViewUrl, sanitizeCategory, type Vi
 import { isSearchIndexStub } from '@/lib/search/searchIndex';
 import { AppHeader, AppTabBar } from '@/components/app/AppChrome';
 import DealsBannerScreen from './DealsBannerScreen';
+import DealsLiveScreen from './DealsLiveScreen';
+import { noteTrend } from '@/lib/deals/noteTrend';
 import { ScanMissScreen } from './ScanMissScreen';
 import PhotoSubmitScreen from './PhotoSubmitScreen';
 import InstantGradeFlow from './InstantGradeFlow';
@@ -63,6 +65,7 @@ type Props = {
   initialBarcode?: string;
   initialMaster?: boolean;
   initialView?: ViewUrlState;
+  dealsPreview?: boolean;
 };
 
 function recordsForIds(
@@ -115,6 +118,7 @@ export default function ScanPreviewApp({
   initialBarcode,
   initialMaster = false,
   initialView,
+  dealsPreview = false,
 }: Props) {
   const catalog = useSearchIndex();
   const start = initialView;
@@ -214,6 +218,15 @@ export default function ScanPreviewApp({
   }, []);
 
   const categoryCursor = useRef(searchState.selectedCategory);
+
+  useEffect(() => {
+    const query = searchState.query.trim();
+    if (tab !== 'search' || query.length < 2) return undefined;
+    const timer = window.setTimeout(() => {
+      noteTrend({ kind: 'search', category: searchState.selectedCategory ?? '' });
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, [searchState.query, searchState.selectedCategory, tab]);
 
   useEffect(() => {
     const onPop = () => {
@@ -412,6 +425,13 @@ export default function ScanPreviewApp({
           setMissCode(null);
           setCameraError(null);
           remember(hit);
+          noteTrend({
+            kind: 'scan',
+            productId: hit.id,
+            brand: hit.brand,
+            category: hit.category,
+            activeName: hit.activeIngredients[0]?.name ?? '',
+          });
           selectProduct(hit.id);
         });
         return;
@@ -432,6 +452,13 @@ export default function ScanPreviewApp({
         setMissCode(null);
         setCameraError(null);
         remember(result.record);
+        noteTrend({
+          kind: 'scan',
+          productId: result.record.id,
+          brand: result.record.brand,
+          category: result.record.category,
+          activeName: result.record.activeIngredients[0]?.name ?? '',
+        });
         selectProduct(result.record.id);
       });
     };
@@ -796,7 +823,16 @@ export default function ScanPreviewApp({
                 />
               )
             ) : tab === 'deals' ? (
-              <DealsBannerScreen onOpenSearch={() => goTab('search')} />
+              dealsPreview || isMasterUser ? (
+                <DealsLiveScreen
+                  visible
+                  cabinetIds={cabinetIds}
+                  scanned={scanned.map((item) => ({ id: item.id, verdict: item.verdict }))}
+                  searchQuery={searchState.query}
+                />
+              ) : (
+                <DealsBannerScreen onOpenSearch={() => goTab('search')} />
+              )
             ) : tab === 'history' ? (
               <HistoryScreen
                 viewed={viewedEntries}

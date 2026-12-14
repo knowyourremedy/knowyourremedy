@@ -1,0 +1,209 @@
+import { baseForm } from '@/lib/scan/catalogMatch';
+import { isKidsAudience } from '@/lib/scan/brandNames';
+import type { DealOffer, DealProduct, RankedDeal } from '@/lib/deals/types';
+
+export type DealSignals = {
+  cabinetIds: ReadonlySet<string>;
+  brands: ReadonlySet<string>;
+  categories: ReadonlySet<string>;
+  queries: readonly string[];
+  popularity: ReadonlyMap<string, number>;
+};
+
+const NEAR_TIE_CENTS = 5;
+
+export function keyText(value: string): string {
+  return value.trim().toLowerCase();
+}
+
+export function activeKey(name: string): string {
+  return name.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function formKey(form: string): string {
+  return baseForm(form) || keyText(form);
+}
+
+function kids(audience: string): boolean {
+  return isKidsAudience(audience);
+}
+
+function freshness(iso: string | null): number {
+  if (!iso) return 0;
+  const age = Date.now() - new Date(iso).getTime();
+  if (!Number.isFinite(age) || age < 0) return 8;
+  const days = age / 86_400_000;
+  if (days <= 2) return 18;
+  if (days <= 7) return 12;
+  if (days <= 21) return 6;
+  return 0;
+}
+
+function personal(product: DealProduct, signals: DealSignals): number {
+  let score = 0;
+  if (signals.cabinetIds.has(product.id)) score += 24;
+  if (signals.brands.has(keyText(product.brand))) score += 12;
+  if (signals.categories.has(keyText(product.category))) score += 8;
+  const hay = `${product.brand} ${product.productName} ${product.category}`.toLowerCase();
+  if (signals.queries.some((query) => query.length >= 2 && hay.includes(query))) score += 10;
+  return score;
+}
+
+function globalScore(offer: DealOffer, product: DealProduct, signals: DealSignals): number {
+  const pop = Math.min(16, signals.popularity.get(product.id) ?? 0);
+  return offer.pctOff + freshness(offer.lastCheckedAt) + pop + personal(product, signals) * 0.35;
+}
+
+function betterOffer(left: DealOffer, right: DealOffer): DealOffer {
+  const gap = Math.round((left.salePrice - right.salePrice) * 100);
+  if (Math.abs(gap) > NEAR_TIE_CENTS) return gap < 0 ? left : right;
+  if (left.isAffiliate !== right.isAffiliate) return left.isAffiliate ? left : right;
+  return gap <= 0 ? left : right;
+}
+
+export function groupOffers(offers: DealOffer[]): Map<string, { offer: DealOffer; also: DealOffer[] }> {
+  const grouped = new Map<string, DealOffer[]>();
+  for (const offer of offers) {
+    const list = grouped.get(offer.productId) ?? [];
+    list.push(offer);
+    grouped.set(offer.productId, list);
+  }
+  const out = new Map<string, { offer: DealOffer; also: DealOffer[] }>();
+  for (const [productId, list] of grouped) {
+    const best = list.reduce(betterOffer);
+    out.set(productId, { offer: best, also: list.filter((row) => row.id !== best.id) });
+  }
+  return out;
+}
+
+function diversify(rows: RankedDeal[], windowSize = 6, cap = 1): RankedDeal[] {
+  const kept: RankedDeal[] = [];
+  const deferred: RankedDeal[] = [];
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    const brand = keyText(row.product.brand);
+    const used = counts.get(brand) ?? 0;
+    if (kept.length < windowSize && used >= cap) deferred.push(row);
+    else {
+      kept.push(row);
+      counts.set(brand, used + 1);
+    }
+  }
+  return [...kept, ...deferred];
+}
+
+function card(product: DealProduct, grouped: { offer: DealOffer; also: DealOffer[] }, signals: DealSignals, cleanSwap: boolean): RankedDeal {
+  return {
+    product,
+    offer: grouped.offer,
+    also: grouped.also.map((row) => ({ storeName: row.storeName, salePrice: row.salePrice })),
+    inCabinet: signals.cabinetIds.has(product.id),
+    cleanSwap,
+  };
+}
+
+function swapIds(products: DealProduct[], scannedNotClean: readonly DealProduct[]): Set<string> {
+  const ids = new Set<string>();
+  for (const product of products) {
+    if (product.verdict !== 'clean') continue;
+    const actives = new Set(product.actives.map(activeKey).filter(Boolean));
+    const form = formKey(product.form);
+    const hit = scannedNotClean.some((scanned) => {
+      if (scanned.id === product.id) return false;
+      if (keyText(scanned.category) !== keyText(product.category)) return false;
+      const scannedActives = scanned.actives.map(activeKey).filter(Boolean);
+      const shared = scannedActives.some((name) => actives.has(name));
+      const sameForm = form && formKey(scanned.form) === form;
+      return shared || sameForm;
+    });
+    if (hit) ids.add(product.id);
+  }
+  return ids;
+}
+
+export function rankCleanDeals(
+  products: DealProduct[],
+  offers: DealOffer[],
+  signals: DealSignals,
+  mode: 'top' | 'picked',
+  scannedNotClean: readonly DealProduct[] = [],
+): RankedDeal[] {
+  const grouped = groupOffers(offers);
+  const swaps = swapIds(products, scannedNotClean);
+  const rows: { row: RankedDeal; score: number; personalScore: number }[] = [];
+  for (const product of products) {
+    if (product.verdict !== 'clean') continue;
+    const pack = grouped.get(product.id);
+    if (!pack) continue;
+    rows.push({
+      row: card(product, pack, signals, swaps.has(product.id)),
+      score: globalScore(pack.offer, product, signals),
+      personalScore: personal(product, signals),
+    });
+  }
+  rows.sort((a, b) => (mode === 'picked' ? b.personalScore - a.personalScore : b.score - a.score) || b.row.offer.pctOff - a.row.offer.pctOff);
+  const ordered = diversify(rows.map((item) => item.row));
+  const early = ordered.findIndex((row) => row.cleanSwap);
+  if (early > 3) {
+    const [swap] = ordered.splice(early, 1);
+    ordered.splice(2, 0, swap);
+  }
+  return ordered;
+}
+
+function audienceMatches(left: string, right: string): boolean {
+  return kids(left) === kids(right);
+}
+
+export function rankCabinetDeals(
+  products: DealProduct[],
+  offers: DealOffer[],
+  cabinetProducts: readonly DealProduct[],
+  signals: DealSignals,
+): { onSale: RankedDeal[]; similar: RankedDeal[] } {
+  const grouped = groupOffers(offers);
+  const byId = new Map(products.map((product) => [product.id, product]));
+  const onSale: RankedDeal[] = [];
+  for (const cabinet of cabinetProducts) {
+    if (cabinet.verdict !== 'clean' && cabinet.verdict !== 'caution') continue;
+    const pack = grouped.get(cabinet.id);
+    const product = byId.get(cabinet.id) ?? cabinet;
+    if (!pack) continue;
+    onSale.push(card(product, pack, signals, false));
+  }
+  onSale.sort((a, b) => b.offer.pctOff - a.offer.pctOff);
+  const used = new Set(onSale.map((row) => row.product.id));
+  const similar: RankedDeal[] = [];
+  const cabinetActives = cabinetProducts.flatMap((product) => product.actives.map(activeKey).filter(Boolean));
+  for (const product of products) {
+    if (similar.length + onSale.length >= 10) break;
+    if (product.verdict !== 'clean' || used.has(product.id)) continue;
+    const pack = grouped.get(product.id);
+    if (!pack) continue;
+    const names = new Set(product.actives.map(activeKey).filter(Boolean));
+    const shared = cabinetActives.some((name) => names.has(name));
+    if (!shared) continue;
+    const form = formKey(product.form);
+    const audienceOk = cabinetProducts.some((cabinet) => {
+      const sameActive = cabinet.actives.map(activeKey).some((name) => names.has(name));
+      return sameActive && formKey(cabinet.form) === form && audienceMatches(cabinet.audience, product.audience);
+    });
+    if (!audienceOk) continue;
+    similar.push(card(product, pack, signals, false));
+    used.add(product.id);
+  }
+  similar.sort((a, b) => b.offer.pctOff - a.offer.pctOff);
+  return { onSale, similar };
+}
+
+export function categoryCounts(rows: RankedDeal[]): { name: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    const name = row.product.category.trim();
+    if (!name) continue;
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
