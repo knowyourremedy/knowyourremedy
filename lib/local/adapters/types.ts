@@ -7,6 +7,8 @@ export type LocalStore = {
   lng: number;
   zip: string;
   state: string;
+  /** Kroger Locations `chain` value, such as FRED or RALPHS. */
+  banner: string;
 };
 
 export type LocalPrice = {

@@ -27,6 +27,7 @@ create table if not exists public.local_stores (
   lng double precision,
   zip text,
   state text,
+  banner text,
   last_seen_at timestamptz,
   primary key (chain, store_id)
 );

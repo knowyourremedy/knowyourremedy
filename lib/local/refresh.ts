@@ -60,6 +60,7 @@ export async function loadLocalDeals(
         lng: store.lng,
         zip: store.zip,
         state: store.state,
+        banner: store.banner,
         last_seen_at: new Date().toISOString(),
       });
     }
@@ -140,6 +141,8 @@ async function refreshStore(
     tried += 1;
     const price = prices ? prices[target.upc] : null;
     const saved = await applyPrice(admin, target, store, row, price);
+    // A returned price is a successful read, even when it is not a deal.
+    // Null means the product was missing or the request failed.
     if (price) ok += 1;
     if (saved) deals.push(saved);
   }

@@ -44,38 +44,66 @@ function numberAt(value: unknown): number | null {
   return null;
 }
 
-function memberOnly(price: unknown): boolean {
-  const text = JSON.stringify(price ?? '').toLowerCase();
-  return text.includes('member') || text.includes('loyalty');
+const BANNER_DOMAIN: Record<string, string> = {
+  KROGER: 'kroger.com',
+  FRED: 'fredmeyer.com',
+  RALPHS: 'ralphs.com',
+  KINGSOOPERS: 'kingsoopers.com',
+  QFC: 'qfc.com',
+  SMITHS: 'smithsfoodanddrug.com',
+  FRYS: 'frysfood.com',
+  HARRISTEETER: 'harristeeter.com',
+  DILLONS: 'dillons.com',
+  CITYMARKET: 'citymarket.com',
+  MARIANOS: 'marianos.com',
+  GERBES: 'gerbes.com',
+  JAYC: 'jaycfoods.com',
+  PAYLESS: 'pay-less.com',
+  BAKERS: 'bakersplus.com',
+  FOOD4LESS: 'food4less.com',
+  FOODSCO: 'foodsco.net',
+  METROMARKET: 'metromarket.net',
+};
+
+const storeBanners = new Map<string, string>();
+
+export function krogerBannerDomain(banner: string): string {
+  return BANNER_DOMAIN[banner.trim().toUpperCase()] ?? 'kroger.com';
 }
 
-function stockKnown(item: Record<string, unknown>): boolean | null {
+export function krogerProductPage(banner: string, description: string, productId: string): string {
+  const slug = description
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'item';
+  return `https://www.${krogerBannerDomain(banner)}/p/${slug}/${productId}`;
+}
+
+function inStock(item: Record<string, unknown>): boolean {
   const inventory = item.inventory as { stockLevel?: unknown } | undefined;
-  const fulfillment = item.fulfillment as { stockLevel?: unknown; inStore?: unknown } | undefined;
-  const level = inventory?.stockLevel ?? fulfillment?.stockLevel ?? fulfillment?.inStore;
-  if (level == null) return null;
-  if (level === true) return true;
-  if (level === false || level === 0) return false;
-  const text = String(level).toUpperCase();
-  if (text.includes('OUT')) return false;
-  if (text === 'HIGH' || text === 'LOW' || text === 'IN_STOCK') return true;
-  return null;
+  const fulfillment = item.fulfillment as { inStore?: unknown } | undefined;
+  if (fulfillment?.inStore === true) return true;
+  const level = String(inventory?.stockLevel ?? '').toUpperCase();
+  return level === 'HIGH' || level === 'LOW';
 }
 
-function priceFromItem(item: Record<string, unknown>, productId: string): LocalPrice | null {
+function priceFromItem(item: Record<string, unknown>, productId: string, description: string, banner: string): LocalPrice | null {
   const price = item.price;
-  if (!price || typeof price !== 'object' || memberOnly(price)) return null;
+  if (!price || typeof price !== 'object') return null;
   const regular = numberAt((price as { regular?: unknown }).regular);
-  const sale = numberAt((price as { promo?: unknown }).promo);
-  const inStock = stockKnown(item);
-  if (regular == null || sale == null || inStock == null) return null;
+  if (regular == null || regular <= 0) return null;
+  const promo = numberAt((price as { promo?: unknown }).promo);
+  // A missing, zero, or equal promo is a successful read with no sale.
+  // Kroger promo can be a loyalty-card price; that policy is pending with Brandon.
+  const sale = promo == null || promo <= 0 ? regular : promo;
   return {
     regular,
     sale,
-    inStock,
+    inStock: inStock(item),
     offerType: 'percent',
     offerText: null,
-    productUrl: `https://www.kroger.com/p/${productId}`,
+    productUrl: krogerProductPage(banner, description, productId),
   };
 }
 
@@ -102,11 +130,14 @@ export const krogerAdapter: LocalChainAdapter = {
       if (!row || typeof row !== 'object') continue;
       const store = row as {
         locationId?: string;
+        chain?: string;
         name?: string;
         address?: { addressLine1?: string; city?: string; state?: string; zipCode?: string };
         geolocation?: { latitude?: number; longitude?: number };
       };
       if (!store.locationId || typeof store.geolocation?.latitude !== 'number' || typeof store.geolocation.longitude !== 'number') continue;
+      const banner = store.chain?.trim().toUpperCase() || 'KROGER';
+      storeBanners.set(store.locationId, banner);
       const address = [store.address?.addressLine1, store.address?.city, store.address?.state].filter(Boolean).join(', ');
       stores.push({
         chain: 'kroger',
@@ -117,6 +148,7 @@ export const krogerAdapter: LocalChainAdapter = {
         lng: store.geolocation.longitude,
         zip: store.address?.zipCode?.slice(0, 5) || zip,
         state: store.address?.state || '',
+        banner,
       });
     }
     return stores;
@@ -137,13 +169,17 @@ export const krogerAdapter: LocalChainAdapter = {
       const url = `${PRODUCTS_URL}?filter.productId=${encodeURIComponent(productIds)}&filter.locationId=${encodeURIComponent(storeId)}&filter.limit=${BATCH}`;
       const body = await krogerGet(url) as { data?: unknown[] } | null;
       if (!body || !Array.isArray(body.data)) return null;
+      const banner = storeBanners.get(storeId) ?? 'KROGER';
       for (const row of body.data) {
         if (!row || typeof row !== 'object') continue;
-        const product = row as { productId?: string; items?: Record<string, unknown>[] };
+        const product = row as { productId?: string; description?: string; items?: Record<string, unknown>[] };
         const match = slice.find((item) => item.id === product.productId);
         const first = product.items?.[0];
         if (!match || !first) continue;
-        out[match.upc] = priceFromItem(first, product.productId || match.id || '');
+        const description = typeof product.description === 'string'
+          ? product.description
+          : typeof first.description === 'string' ? first.description : '';
+        out[match.upc] = priceFromItem(first, product.productId || match.id || '', description, banner);
       }
     }
     return out;

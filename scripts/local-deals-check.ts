@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { krogerProductPage } from '../lib/local/adapters/kroger';
 import { krogerProductId, percentOffRounded, qualifiesLocalPrice } from '../lib/local/upc';
 import { milesBetween, zipCentroid } from '../lib/local/zip';
 
@@ -9,6 +10,11 @@ assert.equal(percentOffRounded(10, 8), 20);
 assert.equal(qualifiesLocalPrice(10, 9, true), false);
 assert.equal(qualifiesLocalPrice(10, 8, true), true);
 assert.equal(qualifiesLocalPrice(10, 8, false), false);
+assert.equal(
+  krogerProductPage('FRED', 'Vitamin D3 125 mcg', '0001234567890'),
+  'https://www.fredmeyer.com/p/vitamin-d3-125-mcg/0001234567890',
+);
+assert.equal(krogerProductPage('UNKNOWN', 'Milk', '1').startsWith('https://www.kroger.com/p/'), true);
 
 const portland = zipCentroid('97201');
 assert.ok(portland);
