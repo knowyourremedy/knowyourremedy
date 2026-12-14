@@ -164,10 +164,9 @@ export default function QuickGuide() {
           borderRadius: 14,
           padding: '12px 14px',
         }}>
-          <p style={{ margin: 0, fontWeight: 800, fontSize: '1rem', lineHeight: 1.3 }}>Not in our catalog?</p>
-          <p style={{ margin: '0.3rem 0 0', fontWeight: 800, fontSize: '1rem', lineHeight: 1.3 }}>You still get an answer.</p>
+          <p style={{ margin: 0, fontWeight: 800, fontSize: '1rem', lineHeight: 1.3 }}>Can&apos;t find a product?</p>
           <p style={{ margin: '0.35rem 0 0', fontSize: '0.95rem', lineHeight: 1.4 }}>
-            Snap a label on Scan for an Instant Grade, or grade screenshots from Search — even if we don&apos;t have the product or barcode yet.
+            On Scan, tap Instant Grade and photograph the ingredient label. On Search, tap Grade from screenshots. We&apos;ll grade it right away, even if it isn&apos;t in our catalog yet.
           </p>
         </div>
         <button type="button" onClick={finish} style={done}>Done</button>

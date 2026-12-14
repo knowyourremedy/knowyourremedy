@@ -1,5 +1,6 @@
 import type { ActiveIngredient, RatingRecord } from '@/lib/ratingRecord';
 import { supabase } from '@/lib/supabase';
+import { pickBestOffer } from '@/lib/deals/rankDeals';
 import { effectivePercent, offerTypeOf } from '@/lib/deals/offers';
 import { isProductPageUrl, percentOff, qualifiesDeal } from '@/lib/deals/productUrl';
 import type { DealOffer, DealProduct, DealPromo } from '@/lib/deals/types';
@@ -90,6 +91,22 @@ function promoFromRow(row: Record<string, unknown>): DealPromo | null {
     expiresAt: typeof row.expires_at === 'string' ? row.expires_at : null,
     createdAt: typeof row.created_at === 'string' ? row.created_at : '',
   };
+}
+
+export async function loadBestDeal(productId: string): Promise<DealOffer | null> {
+  if (!productId) return null;
+  const extended = await supabase.from('deals').select(DEAL_OFFER_COLUMNS).eq('product_id', productId);
+  let offers: DealOffer[] = [];
+  if (extended.error && /offer_type|promo_id|effective_pct_off|schema cache|column/i.test(extended.error.message)) {
+    const plain = await supabase.from('deals').select(DEAL_COLUMNS).eq('product_id', productId);
+    if (plain.error) return null;
+    offers = rowsToOffers(plain.data);
+  } else if (extended.error) {
+    return null;
+  } else {
+    offers = rowsToOffers(extended.data);
+  }
+  return pickBestOffer(offers);
 }
 
 export async function loadActiveDeals(): Promise<{ offers: DealOffer[]; promos: DealPromo[]; missing: boolean }> {

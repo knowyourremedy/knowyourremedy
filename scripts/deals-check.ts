@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { parseCabinetKey } from '../lib/account/familyCabinet';
 import { isProductPageUrl, percentOff, qualifiesDeal } from '../lib/deals/productUrl';
-import { categoryKey, groupOffers, rankCabinetDeals, rankCleanDeals, rankTopDeals } from '../lib/deals/rankDeals';
+import { categoryKey, groupOffers, pickBestOffer, rankCabinetDeals, rankCleanDeals, rankTopDeals } from '../lib/deals/rankDeals';
 import type { DealOffer, DealProduct, DealPromo } from '../lib/deals/types';
 
 assert.equal(isProductPageUrl('https://www.amazon.com/dp/B00TEST1234'), true);
@@ -77,6 +77,9 @@ const offers = [
 ];
 const grouped = groupOffers(offers);
 assert.equal(grouped.get('a')?.offer.isAffiliate, true);
+assert.equal(pickBestOffer([offers[0], offers[1]])?.id, 'a2');
+assert.equal(pickBestOffer([offers[0], { ...offers[0], id: 'cheap', salePrice: 6 }])?.id, 'cheap');
+assert.equal(pickBestOffer([]), null);
 const ranked = rankCleanDeals(products, offers, {
   cabinetIds: new Set(['a']),
   brands: new Set(['alpha']),

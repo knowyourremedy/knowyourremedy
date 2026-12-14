@@ -55,6 +55,8 @@ export default function HistoryScreen({
   onToggleCabinet,
   onOpenProduct,
   onSearchCatalog,
+  showDeals = false,
+  onSeeDeal,
 }: {
   viewed: ViewedEntry[];
   findRecord: (id: string) => RatingRecord | undefined;
@@ -65,6 +67,8 @@ export default function HistoryScreen({
   onToggleCabinet: (id: string) => void;
   onOpenProduct: (id: string) => void;
   onSearchCatalog?: () => void;
+  showDeals?: boolean;
+  onSeeDeal?: (productId: string) => void;
 }) {
   const [filter, setFilter] = useState<ResultFilter | null>(null);
   const [upgrades, setUpgrades] = useState<ReadonlyMap<string, RatingRecord | null>>(() => new Map());
@@ -220,6 +224,8 @@ export default function HistoryScreen({
         onToggleSaved={() => toggleSavedScanId(openScan.id).saved}
         photoNote={instantGradePhotoNote(openScan)}
         onSearchCatalog={onSearchCatalog}
+        showDeals={showDeals}
+        onSeeDeal={onSeeDeal}
       />
     );
   }

@@ -212,6 +212,8 @@ export default function InstantGradeFlow({
   scopeOverride = false,
   onScanAnother,
   onSearchCatalog,
+  showDeals = false,
+  onSeeDeal,
   entry = 'camera',
 }: {
   upc: string;
@@ -223,6 +225,8 @@ export default function InstantGradeFlow({
   scopeOverride?: boolean;
   onScanAnother?: () => void;
   onSearchCatalog?: () => void;
+  showDeals?: boolean;
+  onSeeDeal?: (productId: string) => void;
   entry?: 'camera' | 'screenshots';
 }) {
   const [step, setStep] = useState<Step>(entry === 'screenshots' ? 'upload' : 'front');
@@ -671,6 +675,8 @@ export default function InstantGradeFlow({
           onSearchCatalog={onSearchCatalog}
           onScanAnother={onClose}
           masterCapture={masterCapture}
+          showDeals={showDeals}
+          onSeeDeal={onSeeDeal}
         />
         </div>
       ) : null}

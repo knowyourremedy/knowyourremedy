@@ -126,6 +126,7 @@ export default function ScanPreviewApp({
   const start = initialView;
   const [selectedId, setSelectedId] = useState(start?.item ?? '');
   const [tab, setTab] = useState<ChromeTab>(start?.tab ?? 'home');
+  const [dealHighlight, setDealHighlight] = useState<string | null>(start?.deal ?? null);
   const family = useFamilyProfiles();
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const cabinetScopeRef = useRef<ReturnType<typeof familyScope> | null>(null);
@@ -252,6 +253,7 @@ export default function ScanPreviewApp({
       } else {
         setProductOpen(false);
       }
+      setDealHighlight(parsed.deal);
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -266,6 +268,7 @@ export default function ScanPreviewApp({
       forms: searchState.selectedForms ?? [],
       kids: searchState.kidsOnly === true,
       item: productOpen && selectedId ? selectedId : null,
+      deal: tab === 'deals' ? dealHighlight : null,
     };
     const previous = categoryCursor.current;
     const next = searchState.selectedCategory;
@@ -275,7 +278,7 @@ export default function ScanPreviewApp({
       return;
     }
     replaceViewUrl(view);
-  }, [tab, searchState, productOpen, selectedId]);
+  }, [tab, searchState, productOpen, selectedId, dealHighlight]);
 
   useEffect(() => {
     const category = sanitizeCategory(searchState.selectedCategory, catalog.categories);
@@ -538,6 +541,7 @@ export default function ScanPreviewApp({
   }
 
   function goTab(next: ChromeTab) {
+    if (next !== 'deals') setDealHighlight(null);
     stripPreviewId();
     setTab(next);
     setProductOpen(false);
@@ -551,6 +555,11 @@ export default function ScanPreviewApp({
       setInstantOpen(false);
     }
     if (next === 'cabinet') setCabinetLandKey((value) => value + 1);
+  }
+
+  function seeOnDeal(id: string) {
+    setDealHighlight(id);
+    goTab('deals');
   }
 
   function handleToggleSaved(id: string) {
@@ -651,6 +660,13 @@ export default function ScanPreviewApp({
     const timer = window.setTimeout(() => setToast(null), 1800);
     return () => window.clearTimeout(timer);
   }, [toast]);
+
+  const liveDeals = showLiveDeals({
+    isMaster: isMasterUser,
+    isFounding: isFoundingMember,
+    signedIn: Boolean(accessToken),
+    dealsPreview,
+  });
 
   const desktopFrame = useSyncExternalStore(
     (onChange) => {
@@ -756,6 +772,8 @@ export default function ScanPreviewApp({
                   setTab('home');
                   openCamera();
                 }}
+                showDeals={liveDeals}
+                onSeeDeal={seeOnDeal}
               />
             )}
             {lookupBusy && !cameraOpen && !productOpen && !needsProfilePick && !holdForProfiles && (
@@ -826,6 +844,8 @@ export default function ScanPreviewApp({
                     setInstantOpen(false);
                     setTab('search');
                   }}
+                  showDeals={liveDeals}
+                  onSeeDeal={seeOnDeal}
                   onOpenProduct={(id) => {
                     selectProduct(id);
                   }}
@@ -857,17 +877,17 @@ export default function ScanPreviewApp({
                 />
               )
             ) : tab === 'deals' ? (
-              showLiveDeals({
-                isMaster: isMasterUser,
-                isFounding: isFoundingMember,
-                signedIn: Boolean(accessToken),
-                dealsPreview,
-              }) ? (
+              liveDeals ? (
                 <DealsLiveScreen
                   visible
                   cabinetIds={cabinetIds}
                   scanned={scanned.map((item) => ({ id: item.id, verdict: item.verdict }))}
                   searchQuery={searchState.query}
+                  highlightId={dealHighlight}
+                  onOpenProduct={(id) => {
+                    setDealHighlight(null);
+                    selectProduct(id);
+                  }}
                 />
               ) : (
                 <DealsBannerScreen onOpenSearch={() => goTab('search')} />
@@ -883,6 +903,8 @@ export default function ScanPreviewApp({
                 onToggleCabinet={handleToggleSaved}
                 onOpenProduct={selectProduct}
                 onSearchCatalog={() => setTab('search')}
+                showDeals={liveDeals}
+                onSeeDeal={seeOnDeal}
               />
             ) : tab === 'search' ? (
               <div style={{ flex: 1, minHeight: 0, height: '100%', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -917,6 +939,8 @@ export default function ScanPreviewApp({
                 }}
                 onOpenProduct={selectProduct}
                 onSearchCatalog={() => setTab('search')}
+                showDeals={liveDeals}
+                onSeeDeal={seeOnDeal}
                 onUnsave={(id) => {
                   if (cabinetIds.includes(id)) handleToggleSaved(id);
                   setToast('Removed.');

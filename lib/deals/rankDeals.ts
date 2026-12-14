@@ -77,6 +77,11 @@ function betterOffer(left: DealOffer, right: DealOffer): DealOffer {
   return left;
 }
 
+export function pickBestOffer(offers: readonly DealOffer[]): DealOffer | null {
+  if (offers.length === 0) return null;
+  return offers.reduce((best, row) => betterOffer(best, row));
+}
+
 export function groupOffers(offers: DealOffer[]): Map<string, { offer: DealOffer; also: DealOffer[] }> {
   const grouped = new Map<string, DealOffer[]>();
   for (const offer of offers) {
@@ -86,7 +91,8 @@ export function groupOffers(offers: DealOffer[]): Map<string, { offer: DealOffer
   }
   const out = new Map<string, { offer: DealOffer; also: DealOffer[] }>();
   for (const [productId, list] of grouped) {
-    const best = list.reduce(betterOffer);
+    const best = pickBestOffer(list);
+    if (!best) continue;
     out.set(productId, { offer: best, also: list.filter((row) => row.id !== best.id) });
   }
   return out;
