@@ -1,6 +1,6 @@
 import { takeLocalBudget } from '@/lib/local/budget';
 import { krogerProductId } from '@/lib/local/upc';
-import type { LocalChainAdapter, LocalPrice, LocalStore } from '@/lib/local/adapters/types';
+import type { LocalChainAdapter, LocalPrice, LocalPriceRead, LocalStore } from '@/lib/local/adapters/types';
 
 const TOKEN_URL = 'https://api.kroger.com/v1/connect/oauth2/token';
 const LOCATIONS_URL = 'https://api.kroger.com/v1/locations';
@@ -153,20 +153,32 @@ export const krogerAdapter: LocalChainAdapter = {
   },
   async getPrice(storeId, upc, banner = 'KROGER') {
     const batch = await this.getPrices?.(storeId, [upc], banner);
-    return batch ? batch[upc] ?? null : null;
+    const read = batch?.[upc];
+    return read?.outcome === 'priced' ? read.price : null;
   },
   async getPrices(storeId, upcs, banner = 'KROGER') {
-    const ids = upcs.map((upc) => ({ upc, id: krogerProductId(upc) })).filter((row) => row.id);
-    if (ids.length === 0) return {};
-    const out: Record<string, LocalPrice | null> = {};
-    for (const upc of upcs) out[upc] = null;
+    const out: Record<string, LocalPriceRead> = {};
+    const ids: { upc: string; id: string }[] = [];
+    for (const upc of upcs) {
+      const id = krogerProductId(upc);
+      if (!id) out[upc] = { outcome: 'absent' };
+      else ids.push({ upc, id });
+    }
     for (let index = 0; index < ids.length; index += BATCH) {
       const slice = ids.slice(index, index + BATCH);
-      if (!takeLocalBudget('products', slice.length)) return null;
+      const rest = ids.slice(index);
+      if (!takeLocalBudget('products', slice.length)) {
+        for (const row of rest) out[row.upc] = { outcome: 'failed' };
+        return out;
+      }
       const productIds = slice.map((row) => row.id).join(',');
       const url = `${PRODUCTS_URL}?filter.productId=${encodeURIComponent(productIds)}&filter.locationId=${encodeURIComponent(storeId)}&filter.limit=${BATCH}`;
       const body = await krogerGet(url) as { data?: unknown[] } | null;
-      if (!body || !Array.isArray(body.data)) return null;
+      if (!body || !Array.isArray(body.data)) {
+        for (const row of slice) out[row.upc] = { outcome: 'failed' };
+        continue;
+      }
+      for (const row of slice) out[row.upc] = { outcome: 'absent' };
       for (const row of body.data) {
         if (!row || typeof row !== 'object') continue;
         const product = row as { productId?: string; description?: string; items?: Record<string, unknown>[] };
@@ -176,7 +188,8 @@ export const krogerAdapter: LocalChainAdapter = {
         const description = typeof product.description === 'string'
           ? product.description
           : typeof first.description === 'string' ? first.description : '';
-        out[match.upc] = priceFromItem(first, product.productId || match.id || '', description, banner);
+        const price = priceFromItem(first, product.productId || match.id, description, banner);
+        if (price) out[match.upc] = { outcome: 'priced', price };
       }
     }
     return out;

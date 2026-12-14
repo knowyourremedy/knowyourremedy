@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { krogerAdapter } from '@/lib/local/adapters/kroger';
-import type { LocalChainAdapter, LocalPrice } from '@/lib/local/adapters/types';
+import type { LocalChainAdapter, LocalPrice, LocalPriceRead } from '@/lib/local/adapters/types';
+import { tallyPriceReads, type PriceReadCounts } from '@/lib/local/priceReads';
 import { barcodeDigits, percentOffRounded, qualifiesLocalPrice } from '@/lib/local/upc';
 import { isZip, milesBetween, zipCentroid } from '@/lib/local/zip';
 
@@ -32,14 +33,16 @@ export async function loadLocalDeals(
   admin: SupabaseClient,
   zip: string,
   priorityIds: string[],
-): Promise<{ deals: LocalDealView[]; missing: boolean }> {
-  if (!isZip(zip)) return { deals: [], missing: false };
+): Promise<{ deals: LocalDealView[]; missing: boolean } & PriceReadCounts> {
+  const empty = { deals: [] as LocalDealView[], missing: false, priced: 0, absent: 0, failed: 0 };
+  if (!isZip(zip)) return empty;
   const origin = zipCentroid(zip);
-  if (!origin) return { deals: [], missing: false };
+  if (!origin) return empty;
   const status = await admin.from('local_chain_status').select('chain, enabled');
-  if (status.error) return { deals: [], missing: missing(status.error.message) };
+  if (status.error) return { ...empty, missing: missing(status.error.message) };
   const enabled = (status.data ?? []).filter((row) => row.enabled === true).map((row) => String(row.chain));
   const deals: LocalDealView[] = [];
+  const totals: PriceReadCounts = { priced: 0, absent: 0, failed: 0 };
   for (const chain of enabled) {
     const adapter = adapters[chain];
     if (!adapter?.enabled()) continue;
@@ -65,22 +68,26 @@ export async function loadLocalDeals(
       });
     }
     const targets = await targetProducts(admin, priorityIds);
-    let ok = 0;
-    let tried = 0;
+    const chainCounts: PriceReadCounts = { priced: 0, absent: 0, failed: 0 };
     for (const store of near) {
       const refreshed = await refreshStore(admin, adapter, store, targets);
-      tried += refreshed.tried;
-      ok += refreshed.ok;
+      chainCounts.priced += refreshed.priced;
+      chainCounts.absent += refreshed.absent;
+      chainCounts.failed += refreshed.failed;
       deals.push(...refreshed.deals.map((deal) => ({ ...deal, distanceMiles: Number(store.miles.toFixed(1)) })));
     }
+    totals.priced += chainCounts.priced;
+    totals.absent += chainCounts.absent;
+    totals.failed += chainCounts.failed;
+    const tried = chainCounts.priced + chainCounts.failed;
     if (tried > 0) {
       await admin.from('local_chain_status').update({
-        last_success_rate: Math.round((ok / tried) * 10000) / 100,
+        last_success_rate: Math.round((chainCounts.priced / tried) * 10000) / 100,
         last_test_at: new Date().toISOString(),
       }).eq('chain', chain);
     }
   }
-  return { deals, missing: false };
+  return { deals, missing: false, ...totals };
 }
 
 async function targetProducts(admin: SupabaseClient, priorityIds: string[]): Promise<ProductTarget[]> {
@@ -121,7 +128,7 @@ async function refreshStore(
   adapter: LocalChainAdapter,
   store: { chain: string; storeId: string; name: string; miles: number; banner?: string },
   targets: ProductTarget[],
-): Promise<{ deals: LocalDealView[]; tried: number; ok: number }> {
+): Promise<{ deals: LocalDealView[] } & PriceReadCounts> {
   const ids = targets.map((target) => target.id);
   const cached = ids.length === 0
     ? { data: [] }
@@ -132,14 +139,13 @@ async function refreshStore(
     if (!row?.last_checked_at) return true;
     return Date.now() - new Date(String(row.last_checked_at)).getTime() > FRESH_MS;
   });
-  let prices: Record<string, LocalPrice | null> | null = {};
+  let reads: Record<string, LocalPriceRead> | null = {};
   if (stale.length > 0 && adapter.getPrices) {
     const banner = await bannerFor(admin, store);
-    prices = await adapter.getPrices(store.storeId, stale.map((target) => target.upc), banner);
+    reads = await adapter.getPrices(store.storeId, stale.map((target) => target.upc), banner);
   }
+  const counts = tallyPriceReads(stale.map((target) => target.upc), reads);
   const deals: LocalDealView[] = [];
-  let tried = 0;
-  let ok = 0;
   for (const target of targets) {
     const row = byProduct.get(target.id);
     const fresh = row?.last_checked_at && Date.now() - new Date(String(row.last_checked_at)).getTime() <= FRESH_MS;
@@ -148,15 +154,42 @@ async function refreshStore(
       continue;
     }
     if (!stale.some((item) => item.id === target.id)) continue;
-    tried += 1;
-    const price = prices ? prices[target.upc] : null;
+    const read = reads?.[target.upc];
+    const outcome = !reads || !read || read.outcome === 'failed' ? 'failed' : read.outcome;
+    if (outcome === 'absent') {
+      await markNotCarried(admin, target, store, row);
+      continue;
+    }
+    const price = outcome === 'priced' && read?.outcome === 'priced' ? read.price : null;
     const saved = await applyPrice(admin, target, store, row, price);
-    // A returned price is a successful read, even when it is not a deal.
-    // Null means the product was missing or the request failed.
-    if (price) ok += 1;
     if (saved) deals.push(saved);
   }
-  return { deals, tried, ok };
+  return { deals, ...counts };
+}
+
+async function markNotCarried(
+  admin: SupabaseClient,
+  target: ProductTarget,
+  store: { chain: string; storeId: string; name: string },
+  previous: { sale_price?: number | string | null; regular_price?: number | string | null; fail_count?: number | null; product_url?: string | null; offer_type?: string | null; offer_text?: string | null; pct_off?: number | string | null } | undefined,
+): Promise<void> {
+  if (!previous) return;
+  await admin.from('local_deals').upsert({
+    product_id: target.id,
+    chain: store.chain,
+    store_id: store.storeId,
+    store_name: store.name,
+    sale_price: previous.sale_price ?? null,
+    regular_price: previous.regular_price ?? null,
+    pct_off: previous.pct_off ?? null,
+    offer_type: previous.offer_type ?? 'percent',
+    offer_text: previous.offer_text ?? null,
+    product_url: previous.product_url ?? null,
+    in_stock: false,
+    fail_count: previous.fail_count ?? 0,
+    last_checked_at: new Date().toISOString(),
+    expires_at: new Date().toISOString(),
+  }, { onConflict: 'product_id,chain,store_id' });
 }
 
 function viewFrom(
