@@ -238,7 +238,43 @@ export default function MasterDealsPanel() {
           </li>
         ))}
       </ul>
+      <LocalChainStatus />
     </section>
+  );
+}
+
+function LocalChainStatus() {
+  const [chains, setChains] = useState<{ chain: string; enabled: boolean; last_success_rate: number | null; last_test_at: string | null; notes: string | null }[]>([]);
+  const [deals, setDeals] = useState(0);
+  const [missing, setMissing] = useState(false);
+  useEffect(() => {
+    void supabase.auth.getSession().then(({ data }) => {
+      const access = data.session?.access_token;
+      if (!access) return;
+      void fetch('/api/master/local-status', { headers: { Authorization: `Bearer ${access}` } })
+        .then((response) => response.json())
+        .then((body: { chains?: typeof chains; deals?: number; missing?: boolean }) => {
+          setChains(body.chains ?? []);
+          setDeals(body.deals ?? 0);
+          setMissing(Boolean(body.missing));
+        })
+        .catch(() => setMissing(true));
+    });
+  }, []);
+  return (
+    <div className="mt-8">
+      <h3 className="font-serif text-xl mb-2">In-store chains</h3>
+      <p className="text-sm text-[#5c665f] mb-3">{missing ? 'The local deals table is not on the database yet.' : `${deals} in-store deals in stock.`}</p>
+      <ul className="space-y-2">
+        {chains.map((chain) => (
+          <li key={chain.chain} className="bg-white border border-[#dad2c3] rounded-xl p-4 text-sm">
+            <p className="font-semibold">{chain.chain} · {chain.enabled ? 'Enabled' : 'Off'}</p>
+            <p className="text-[#5c665f]">Last success {chain.last_success_rate == null ? '—' : `${chain.last_success_rate}%`}{chain.last_test_at ? ` · ${chain.last_test_at.slice(0, 10)}` : ''}</p>
+            {chain.notes ? <p className="text-[#5c665f] mt-1">{chain.notes}</p> : null}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

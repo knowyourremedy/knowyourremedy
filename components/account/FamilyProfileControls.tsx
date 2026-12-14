@@ -156,6 +156,7 @@ export function FamilyProfileMenu() {
             <SetYourNameForm userId={userId} onSaved={() => setOpen(false)} />
           ) : null}
           <a href="/account#add-person" style={addPersonLink}>+ Add person</a>
+          <a href="/account#deal-zip" style={{ ...addPersonLink, fontWeight: 650 }}>Deal$ ZIP code</a>
           <a href="/account#family" style={{ ...addPersonLink, fontWeight: 650 }}>
             {profiles.length === 0 ? 'Set your name on Account' : 'Manage profiles'}
           </a>

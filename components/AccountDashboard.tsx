@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import InstallAppBanner from '@/components/account/InstallAppBanner'
+import DealZipAccount from '@/components/account/DealZipAccount'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
 import { clearFamilySession, noteFamilyProfileDeleted, refreshFamily, renameFamilyProfile, saveSelfProfileName } from '@/lib/account/familyStore'
@@ -294,6 +295,8 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
           )}
         </div>
         ) : null}
+
+        <DealZipAccount />
 
         {/* Family profiles section */}
         <section id="family" className="mb-10 scroll-mt-24">

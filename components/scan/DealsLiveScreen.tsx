@@ -4,7 +4,9 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import DealProductImage from '@/components/scan/DealProductImage';
 import { loadActiveDeals, loadDealProducts } from '@/lib/deals/loadDeals';
 import { noteTrend } from '@/lib/deals/noteTrend';
-import { offerHelper, offerLabel } from '@/lib/deals/offers';
+import { offerHelper, offerLabel, offerTypeOf } from '@/lib/deals/offers';
+import { ZipBanner, ZipPill, ZipSheet } from '@/components/scan/DealZipChrome';
+import { bannerDismissed, clearDealZip, dismissZipBanner, dismissZipSheet, fetchSavedDealZip, readDealZip, sheetDismissed, syncDealZip, writeDealZip } from '@/lib/local/dealZipClient';
 import { categoryCounts, keyText, rankCabinetDeals, rankCleanDeals, rankTopDeals, type DealSignals } from '@/lib/deals/rankDeals';
 import type { DealOffer, DealProduct, DealPromo, FeedItem, RankedDeal } from '@/lib/deals/types';
 const GREEN = '#2d4a3e';
@@ -269,12 +271,20 @@ function DealCard({
           Also at {row.also.map((item) => `${item.storeName} ${money(item.salePrice)}`).join(' · ')}
         </p>
       ) : null}
-      <div style={{ marginTop: 12, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
+      {row.local ? (
+        <div style={{ marginTop: 10, fontSize: '0.75rem', fontWeight: 700, color: GREEN }}>
+          {`In store near you · ${row.local.distanceMiles.toFixed(1)} mi`}
+        </div>
+      ) : null}
+      <div style={{ marginTop: row.local ? 4 : 12, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
         <span style={{ fontSize: '15.5px', fontWeight: 700, color: GREEN }}>{row.offer.storeName}</span>
         {checked ? (
           <span style={{ fontSize: 12, color: MUTED, flexShrink: 0 }}>{`Updated ${checked}`}</span>
         ) : null}
       </div>
+      {row.local ? (
+        <div style={{ marginTop: 4, marginBottom: 2, fontSize: '0.75rem', color: MUTED }}>Price at this store · may differ at other stores.</div>
+      ) : null}
       <a
         href={row.offer.productUrl}
         target="_blank"
@@ -306,6 +316,34 @@ function DealCard({
       </a>
     </article>
   );
+}
+
+type LocalDealPayload = {
+  productId: string;
+  chain: string;
+  storeId: string;
+  storeName: string;
+  salePrice: number;
+  regularPrice: number;
+  pctOff: number;
+  offerType: string;
+  offerText: string | null;
+  productUrl: string;
+  distanceMiles: number;
+  lastCheckedAt: string | null;
+};
+
+function mixLocal(top: FeedItem[], local: RankedDeal[]): FeedItem[] {
+  if (local.length === 0) return top;
+  const scored = top.map((item) => ({
+    item,
+    score: item.kind === 'brand'
+      ? Math.max(0, ...item.products.map((row) => row.offer.effectivePctOff))
+      : item.deal.offer.effectivePctOff,
+  }));
+  for (const deal of local) scored.push({ item: { kind: 'product', deal }, score: deal.offer.effectivePctOff });
+  scored.sort((a, b) => b.score - a.score);
+  return scored.map((row) => row.item);
 }
 
 function feedProducts(items: FeedItem[]): RankedDeal[] {
@@ -464,6 +502,81 @@ export default function DealsLiveScreen({
   const [loading, setLoading] = useState(seed == null);
   const [ready, setReady] = useState(seed != null);
   const [hold, setHold] = useState<Hold | null>(seed ?? null);
+  const [zip, setZip] = useState('');
+  const [zipReady, setZipReady] = useState(false);
+  const [sheetOff, setSheetOff] = useState(true);
+  const [bannerOff, setBannerOff] = useState(true);
+  const [zipOpen, setZipOpen] = useState(false);
+  const [channel, setChannel] = useState<'all' | 'online' | 'store'>('all');
+  const [localRows, setLocalRows] = useState<RankedDeal[]>([]);
+  const priorityKey = `${cabinetIds.join(',')}|${scanned.map((item) => item.id).join(',')}`;
+
+  useEffect(() => {
+    void fetchSavedDealZip().then((remote) => {
+      const saved = remote || readDealZip();
+      if (saved) {
+        writeDealZip(saved);
+        setZip(saved);
+        setSheetOff(true);
+      } else {
+        setSheetOff(sheetDismissed());
+        setBannerOff(bannerDismissed());
+      }
+      setZipReady(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!zip) return undefined;
+    let cancel = false;
+    const priority = priorityKey.split('|').join(',');
+    void fetch(`/api/local-deals?zip=${zip}&priority=${encodeURIComponent(priority)}`)
+      .then((response) => response.json())
+      .then(async (body: { deals?: LocalDealPayload[] }) => {
+        const deals = Array.isArray(body.deals) ? body.deals : [];
+        const products = await loadDealProducts(deals.map((deal) => deal.productId));
+        if (cancel) return;
+        const byId = new Map(products.map((product) => [product.id, product]));
+        const next: RankedDeal[] = [];
+        for (const deal of deals) {
+          const product = byId.get(deal.productId);
+          if (!product || product.verdict !== 'clean' || !deal.productUrl) continue;
+          next.push({
+            product,
+            offer: {
+              id: `local-${deal.chain}-${deal.storeId}-${deal.productId}`,
+              productId: deal.productId,
+              storeName: deal.storeName,
+              productUrl: deal.productUrl,
+              salePrice: deal.salePrice,
+              regularPrice: deal.regularPrice,
+              pctOff: deal.pctOff,
+              effectivePctOff: deal.pctOff,
+              offerType: offerTypeOf(deal.offerType),
+              offerText: deal.offerText,
+              promoId: null,
+              couponNote: null,
+              lastCheckedAt: deal.lastCheckedAt,
+              expiresAt: null,
+              inStock: true,
+              isAffiliate: false,
+              createdAt: deal.lastCheckedAt ?? '',
+            },
+            also: [],
+            inCabinet: cabinetIds.includes(deal.productId),
+            cleanSwap: false,
+            local: { distanceMiles: deal.distanceMiles },
+          });
+        }
+        setLocalRows(next);
+      })
+      .catch(() => {
+        if (!cancel) setLocalRows([]);
+      });
+    return () => {
+      cancel = true;
+    };
+  }, [zip, priorityKey, cabinetIds]);
 
   useEffect(() => {
     if (!visible || seed) return undefined;
@@ -498,10 +611,12 @@ export default function DealsLiveScreen({
 
   const snapshot = hold;
   const pickedRows = snapshot?.picked ?? [];
-  const topItems = snapshot?.top ?? [];
-  const categories = categoryCounts(chip === 'picked' ? pickedRows : feedProducts(topItems));
+  const topItems = mixLocal(snapshot?.top ?? [], channel === 'online' ? [] : localRows);
+  const storeItems = localRows.map((deal): FeedItem => ({ kind: 'product', deal }));
+  const feed = channel === 'store' ? storeItems : topItems;
+  const categories = categoryCounts(chip === 'picked' ? pickedRows : feedProducts(feed));
   const shownPicked = category ? pickedRows.filter((row) => row.product.category === category) : pickedRows;
-  const shownTop = category ? topItems.flatMap((item) => filterFeed(item, category)) : topItems;
+  const shownTop = category ? feed.flatMap((item) => filterFeed(item, category)) : feed;
   const affiliate = feedProducts(topItems).some((row) => row.offer.isAffiliate)
     || (snapshot?.onSale ?? []).some((row) => row.offer.isAffiliate)
     || (snapshot?.similar ?? []).some((row) => row.offer.isAffiliate);
@@ -514,6 +629,10 @@ export default function DealsLiveScreen({
   return (
     <div style={{ height: '100%', overflow: 'auto', background: CANVAS, WebkitOverflowScrolling: 'touch' }}>
       <div style={{ padding: '16px 16px 28px', maxWidth: 560, margin: '0 auto' }}>
+        {zipReady && !zip && sheetOff && !bannerOff ? (
+          <ZipBanner onAdd={() => setZipOpen(true)} onDismiss={() => { dismissZipBanner(); setBannerOff(true); }} />
+        ) : null}
+        {zip ? <ZipPill zip={zip} onPress={() => setZipOpen(true)} /> : null}
         <div style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
@@ -556,6 +675,15 @@ export default function DealsLiveScreen({
             );
           })}
         </div>
+        {zip ? (
+          <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+            {(['all', 'online', 'store'] as const).map((key) => (
+              <button key={key} type="button" onClick={() => setChannel(key)} style={chipStyle(channel === key)}>
+                {key === 'all' ? 'All' : key === 'online' ? 'Online' : 'In store'}
+              </button>
+            ))}
+          </div>
+        ) : null}
 
         {loading && !ready ? (
           <p style={{ marginTop: 28, color: MUTED, textAlign: 'center' }}>Loading deals…</p>
@@ -636,7 +764,9 @@ export default function DealsLiveScreen({
                 ) : null}
               </div>
             </div>
-            {(chip === 'picked' ? shownPicked.length : shownTop.length) === 0 ? (
+            {channel === 'store' && localRows.length === 0 ? (
+              <Empty text="No in-store deals near you right now. Online deals are still in All." />
+            ) : (chip === 'picked' ? shownPicked.length : shownTop.length) === 0 ? (
               <Empty text="No deals yet. Check back soon." />
             ) : (
               <div style={{ display: 'grid', gap: 12, marginTop: 14 }}>
@@ -677,6 +807,32 @@ export default function DealsLiveScreen({
           </p>
         ) : null}
       </div>
+      {zipReady && ((!zip && !sheetOff) || zipOpen) ? (
+        <ZipSheet
+          initial={zip}
+          onClose={() => setZipOpen(false)}
+          onSkip={!zip ? () => { dismissZipSheet(); setSheetOff(true); setZipOpen(false); } : undefined}
+          onRemove={zip ? () => {
+            clearDealZip();
+            void syncDealZip(null);
+            setZip('');
+            setZipOpen(false);
+            setLocalRows([]);
+            setChannel('all');
+            setBannerOff(false);
+            setSheetOff(true);
+          } : undefined}
+          onSave={(next) => {
+            writeDealZip(next);
+            void syncDealZip(next);
+            setZip(next);
+            setSheetOff(true);
+            setBannerOff(false);
+            setZipOpen(false);
+            setChannel('all');
+          }}
+        />
+      ) : null}
       {toast ? (
         <div style={{
           position: 'sticky',

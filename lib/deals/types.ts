@@ -50,6 +50,7 @@ export type RankedDeal = {
   also: { storeName: string; salePrice: number }[];
   inCabinet: boolean;
   cleanSwap: boolean;
+  local?: { distanceMiles: number };
 };
 
 export type FeedItem =
