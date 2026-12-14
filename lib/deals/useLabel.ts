@@ -76,9 +76,11 @@ function activeLabel(name: string): string | null {
 
 /** Use label for a Deal$ card. Null means the card shows no line under the name. */
 export function dealUseLabel(category: string, actives: readonly string[]): string | null {
+  const fromCategory = CATEGORY_LABELS[categoryKey(category)];
+  if (fromCategory) return fromCategory;
   for (const active of actives) {
     const label = activeLabel(active);
     if (label) return label;
   }
-  return CATEGORY_LABELS[categoryKey(category)] ?? null;
+  return null;
 }
