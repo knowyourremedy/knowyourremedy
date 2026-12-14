@@ -86,3 +86,8 @@ drop policy if exists local_deals_read on public.local_deals;
 create policy local_deals_read on public.local_deals for select to authenticated using (true);
 drop policy if exists local_chain_status_read on public.local_chain_status;
 create policy local_chain_status_read on public.local_chain_status for select to authenticated using (true);
+
+-- Column privilege for the signed-in ZIP save. Needed when profile writes
+-- are limited to named columns (20261214160000). Harmless if that revoke
+-- has not run yet.
+grant update (deal_zip) on public.profiles to authenticated;
