@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
+import { parseCabinetKey } from '@/lib/account/familyCabinet';
 import DealProductImage from '@/components/scan/DealProductImage';
 import FilterLabel from '@/components/scan/FilterLabel';
 import { loadActiveDeals, loadDealProducts } from '@/lib/deals/loadDeals';
@@ -37,7 +38,8 @@ function rankSnapshot(
   popularity: Map<string, number>,
 ): Hold {
   const byId = new Map(products.map((product) => [product.id, product]));
-  const cabinetProducts = cabinetIds
+  const cabinetCatalogIds = cabinetIds.map((id) => parseCabinetKey(id).rawKey);
+  const cabinetProducts = cabinetCatalogIds
     .map((id) => byId.get(id))
     .filter((product): product is DealProduct => product != null);
   const brands = new Set<string>();
@@ -53,7 +55,7 @@ function rankSnapshot(
     categories.add(keyText(product.category));
   }
   const dealSignals: DealSignals = {
-    cabinetIds: new Set(cabinetIds),
+    cabinetIds: new Set(cabinetCatalogIds),
     brands,
     categories,
     queries: [searchQuery.trim().toLowerCase()].filter((query) => query.length >= 2),
@@ -570,7 +572,7 @@ export default function DealsLiveScreen({
     let cancel = false;
     void loadActiveDeals().then(async (loaded) => {
       const ids = new Set(loaded.offers.map((offer) => offer.productId));
-      for (const id of cabinetIds) ids.add(id);
+      for (const id of cabinetIds) ids.add(parseCabinetKey(id).rawKey);
       for (const item of scanned) ids.add(item.id);
       const [rows, popular] = await Promise.all([
         loadDealProducts([...ids]),
