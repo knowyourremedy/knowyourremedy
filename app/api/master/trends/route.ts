@@ -1,61 +1,59 @@
 import { adminClient, requireMaster } from '@/lib/supabase/serverAuth';
 
-type TrendRow = {
-  kind: string;
-  product_id: string | null;
-  brand: string | null;
-  category: string | null;
-  active_name: string | null;
+const EMPTY = {
+  missing: true,
+  scans: 0,
+  searches: 0,
+  alternatives: 0,
+  dealClicks: 0,
+  products: [] as { name: string; count: number }[],
+  brands: [] as { name: string; count: number }[],
+  categories: [] as { name: string; count: number }[],
+  actives: [] as { name: string; count: number }[],
 };
 
-function tally(rows: TrendRow[], field: keyof TrendRow, kind: string): { name: string; count: number }[] {
-  const counts = new Map<string, number>();
-  for (const row of rows) {
-    if (row.kind !== kind) continue;
-    const name = (row[field] ?? '').trim();
-    if (!name) continue;
-    counts.set(name, (counts.get(name) ?? 0) + 1);
-  }
-  return [...counts.entries()]
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-    .slice(0, 20);
+function daysFrom(request: Request): number {
+  const raw = new URL(request.url).searchParams.get('days');
+  const parsed = raw == null || raw === '' ? 30 : Number(raw);
+  if (!Number.isFinite(parsed)) return 30;
+  return Math.min(365, Math.max(1, Math.round(parsed)));
+}
+
+function counts(value: unknown): { name: string; count: number }[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((item) => {
+    if (!item || typeof item !== 'object') return [];
+    const name = (item as { name?: unknown }).name;
+    const count = Number((item as { count?: unknown }).count);
+    if (typeof name !== 'string' || !name.trim() || !Number.isFinite(count)) return [];
+    return [{ name, count }];
+  });
 }
 
 export async function GET(request: Request) {
   const master = await requireMaster(request);
   if (master instanceof Response) return master;
   const admin = adminClient();
-  if (!admin) return Response.json({ error: 'Trends are unavailable until the server key is set.', rows: [] }, { status: 503 });
-  const listed = await admin
-    .from('deal_trend_events')
-    .select('kind, product_id, brand, category, active_name')
-    .order('created_at', { ascending: false })
-    .limit(5000);
-  if (listed.error) {
-    return Response.json({
-      missing: true,
-      scans: 0,
-      searches: 0,
-      alternatives: 0,
-      dealClicks: 0,
-      products: [],
-      brands: [],
-      categories: [],
-      actives: [],
-    });
+  if (!admin) return Response.json({ error: 'Trends are unavailable until the server key is set.', ...EMPTY }, { status: 503 });
+  const summary = await admin.rpc('deal_trends_summary', { p_days: daysFrom(request) });
+  if (summary.error || summary.data == null) return Response.json(EMPTY);
+  let body: Record<string, unknown>;
+  try {
+    const parsed = typeof summary.data === 'string' ? JSON.parse(summary.data) : summary.data;
+    if (!parsed || typeof parsed !== 'object') return Response.json(EMPTY);
+    body = parsed as Record<string, unknown>;
+  } catch {
+    return Response.json(EMPTY);
   }
-  const rows = (listed.data ?? []) as TrendRow[];
-  const count = (kind: string) => rows.filter((row) => row.kind === kind).length;
   return Response.json({
     missing: false,
-    scans: count('scan'),
-    searches: count('search'),
-    alternatives: count('clean_alternative'),
-    dealClicks: count('deal_click'),
-    products: tally(rows, 'product_id', 'scan'),
-    brands: tally(rows, 'brand', 'scan'),
-    categories: tally(rows, 'category', 'scan'),
-    actives: tally(rows, 'active_name', 'scan'),
+    scans: Number(body.scans) || 0,
+    searches: Number(body.searches) || 0,
+    alternatives: Number(body.alternatives) || 0,
+    dealClicks: Number(body.dealClicks) || 0,
+    products: counts(body.products),
+    brands: counts(body.brands),
+    categories: counts(body.categories),
+    actives: counts(body.actives),
   });
 }

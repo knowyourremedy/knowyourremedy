@@ -30,6 +30,12 @@ function missingTable(message: string): boolean {
   return /does not exist|schema cache|PGRST205|42P01|relation/i.test(message);
 }
 
+const DUPLICATE_STORE = 'This product already has a deal at that store; edit it instead.';
+
+function duplicateStore(error: { code?: string; message?: string } | null): boolean {
+  return error?.code === '23505' || /23505|duplicate key/i.test(error?.message ?? '');
+}
+
 export async function GET(request: Request) {
   const master = await requireMaster(request);
   if (master instanceof Response) return master;
@@ -84,6 +90,7 @@ function dealPatch(body: DealBody): { error: string } | { row: Record<string, un
       in_stock: body.inStock !== false,
       is_affiliate: body.isAffiliate === true,
       last_checked_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
     },
   };
 }
@@ -103,6 +110,7 @@ export async function POST(request: Request) {
   if ('error' in built) return Response.json({ error: built.error }, { status: 400 });
   const inserted = await admin.from('deals').insert({ ...built.row, product_id: productId });
   if (inserted.error) {
+    if (duplicateStore(inserted.error)) return Response.json({ error: DUPLICATE_STORE }, { status: 409 });
     return Response.json({ error: missingTable(inserted.error.message) ? 'The deals table is not on the database yet.' : 'Could not save that deal.' }, { status: 503 });
   }
   return Response.json({ ok: true });
@@ -121,6 +129,7 @@ export async function PATCH(request: Request) {
       expires_at: new Date().toISOString(),
       in_stock: false,
       last_checked_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
     }).eq('id', id);
     if (expired.error) return Response.json({ error: 'Could not expire that deal.' }, { status: 503 });
     return Response.json({ ok: true });
@@ -132,6 +141,9 @@ export async function PATCH(request: Request) {
   const built = dealPatch(body);
   if ('error' in built) return Response.json({ error: built.error }, { status: 400 });
   const updated = await admin.from('deals').update({ ...built.row, product_id: productId }).eq('id', id);
-  if (updated.error) return Response.json({ error: 'Could not update that deal.' }, { status: 503 });
+  if (updated.error) {
+    if (duplicateStore(updated.error)) return Response.json({ error: DUPLICATE_STORE }, { status: 409 });
+    return Response.json({ error: 'Could not update that deal.' }, { status: 503 });
+  }
   return Response.json({ ok: true });
 }

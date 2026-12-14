@@ -96,7 +96,9 @@ export default function MasterDealsPanel() {
     });
     const body = await response.json().catch(() => ({})) as { error?: string };
     if (!response.ok) {
-      setError(body.error || 'Could not save that deal.');
+      setError(response.status === 409
+        ? (body.error || 'This product already has a deal at that store; edit it instead.')
+        : (body.error || 'Could not save that deal.'));
       return;
     }
     setForm(EMPTY);
