@@ -7,6 +7,7 @@ import FilterLabel from '@/components/scan/FilterLabel';
 import { loadActiveDeals, loadDealProducts } from '@/lib/deals/loadDeals';
 import { noteTrend } from '@/lib/deals/noteTrend';
 import { offerHelper, offerLabel } from '@/lib/deals/offers';
+import { dealUseLabel } from '@/lib/deals/useLabel';
 import { categoryCounts, keyText, rankCabinetDeals, rankCleanDeals, rankTopDeals, type DealSignals } from '@/lib/deals/rankDeals';
 import type { DealOffer, DealProduct, DealPromo, FeedItem, RankedDeal } from '@/lib/deals/types';
 const GREEN = '#2d4a3e';
@@ -120,11 +121,6 @@ function money(value: number): string {
   return `$${value.toFixed(2)}`;
 }
 
-function sizeLine(name: string, form: string): string {
-  const match = name.match(/(\d[\d,.]*\s*(?:ct|count|capsules?|tablets?|softgels?|gummies|caplets?|oz|fl\.?\s*oz|ml))/i);
-  return [form.trim(), match?.[1]].filter(Boolean).join(' · ');
-}
-
 function updatedAgo(iso: string | null): string | null {
   if (!iso) return null;
   const then = new Date(iso).getTime();
@@ -166,7 +162,7 @@ function DealCard({
   onCopied: () => void;
 }) {
   const timer = useRef<number | null>(null);
-  const size = sizeLine(row.product.productName, row.product.form);
+  const usedFor = dealUseLabel(row.product.category, row.product.actives);
   const usable = row.product.verdict === 'caution';
   const checked = updatedAgo(row.offer.lastCheckedAt) ?? updatedAgo(row.offer.createdAt);
   function clearHold() {
@@ -243,7 +239,9 @@ function DealCard({
           >
             {row.product.productName}
           </h3>
-          {size ? <div style={{ marginTop: 4, fontSize: '0.78rem', color: MUTED }}>{size}</div> : null}
+          {usedFor ? (
+            <div style={{ marginTop: 4, fontSize: '0.78rem', fontWeight: 600, color: '#3f6150' }}>{usedFor}</div>
+          ) : null}
           {row.cleanSwap ? (
             <div style={{ marginTop: 6, fontSize: '0.72rem', fontWeight: 700, color: GREEN }}>Clean swap</div>
           ) : null}
