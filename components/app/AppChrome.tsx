@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { FamilyProfileMenu } from '@/components/account/FamilyProfileControls';
 import { openQuickGuide } from '@/components/app/QuickGuide';
 import { HEADER_CONTENT_ROW_PX } from '@/lib/account/profileName';
-import { supabase } from '@/lib/supabase';
+import { readSession } from '@/lib/account/readSession';
 
 const GREEN = '#2d4a3e';
 const SAGE = '#7a9e7e';
@@ -294,7 +294,7 @@ export function AppShell({
   useEffect(() => {
     if (initialMaster !== undefined) return;
     let cancelled = false;
-    void supabase.auth.getSession().then(async ({ data }) => {
+    void readSession().then(async ({ data }) => {
       const token = data.session?.access_token;
       if (!token) return;
       const response = await fetch('/api/master', { headers: { Authorization: `Bearer ${token}` } });

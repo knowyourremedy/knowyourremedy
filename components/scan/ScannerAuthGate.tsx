@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import AuthForm from '@/components/AuthForm';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
+import { readSession } from '@/lib/account/readSession';
 import { supabase } from '@/lib/supabase';
 
 export default function ScannerAuthGate({ children }: { children: ReactNode }) {
@@ -11,11 +12,18 @@ export default function ScannerAuthGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    supabase.auth.getSession().then(({ data }) => {
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      setSignedIn(false);
+      setReady(true);
+    }, 8000);
+    readSession().then(({ data }) => {
+      window.clearTimeout(timer);
       if (cancelled) return;
       setSignedIn(Boolean(data.session));
       setReady(true);
     }).catch(() => {
+      window.clearTimeout(timer);
       if (cancelled) return;
       setSignedIn(false);
       setReady(true);
@@ -26,6 +34,7 @@ export default function ScannerAuthGate({ children }: { children: ReactNode }) {
     });
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
       data.subscription.unsubscribe();
     };
   }, []);
