@@ -16,7 +16,12 @@ type DealRow = {
   expires_at: string | null;
   in_stock: boolean;
   is_affiliate: boolean;
+  offer_type?: string | null;
+  offer_text?: string | null;
+  promo_id?: string | null;
 };
+
+type PromoRow = { id: string; brand: string; store_name: string };
 
 const EMPTY = {
   id: '',
@@ -29,6 +34,11 @@ const EMPTY = {
   expiresAt: '',
   inStock: true,
   isAffiliate: false,
+  offerType: 'percent',
+  offerText: '',
+  promoId: '',
+  promoBrand: '',
+  promoUrl: '',
 };
 
 async function token(): Promise<string | null> {
@@ -38,6 +48,7 @@ async function token(): Promise<string | null> {
 
 export default function MasterDealsPanel() {
   const [rows, setRows] = useState<DealRow[]>([]);
+  const [promos, setPromos] = useState<PromoRow[]>([]);
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -47,8 +58,9 @@ export default function MasterDealsPanel() {
     const access = await token();
     if (!access) return;
     const response = await fetch('/api/master/deals', { headers: { Authorization: `Bearer ${access}` } });
-    const body = await response.json().catch(() => ({})) as { rows?: DealRow[]; error?: string };
+    const body = await response.json().catch(() => ({})) as { rows?: DealRow[]; promos?: PromoRow[]; error?: string };
     setRows(body.rows ?? []);
+    setPromos(body.promos ?? []);
     setMissing(!response.ok);
     if (!response.ok) setError(body.error || 'The deals table is not on the database yet.');
   }
@@ -58,9 +70,10 @@ export default function MasterDealsPanel() {
       const access = data.session?.access_token;
       if (!access) return;
       void fetch('/api/master/deals', { headers: { Authorization: `Bearer ${access}` } })
-        .then(async (response) => ({ response, body: await response.json() as { rows?: DealRow[]; error?: string } }))
+        .then(async (response) => ({ response, body: await response.json() as { rows?: DealRow[]; promos?: PromoRow[]; error?: string } }))
         .then(({ response, body }) => {
           setRows(body.rows ?? []);
+          setPromos(body.promos ?? []);
           setMissing(!response.ok);
           if (!response.ok) setError(body.error || 'The deals table is not on the database yet.');
         });
@@ -88,6 +101,11 @@ export default function MasterDealsPanel() {
       expiresAt: form.expiresAt,
       inStock: form.inStock,
       isAffiliate: form.isAffiliate,
+      offerType: form.offerType,
+      offerText: form.offerText,
+      promoId: form.promoId === 'new' ? '' : form.promoId,
+      promoBrand: form.promoId === 'new' ? form.promoBrand : '',
+      promoUrl: form.promoId === 'new' ? form.promoUrl : '',
     };
     const response = await fetch('/api/master/deals', {
       method: form.id ? 'PATCH' : 'POST',
@@ -126,8 +144,42 @@ export default function MasterDealsPanel() {
         <Field label="Catalog product id" value={form.productId} onChange={(productId) => setForm({ ...form, productId })} />
         <Field label="Store" value={form.storeName} onChange={(storeName) => setForm({ ...form, storeName })} />
         <Field label="Product page URL" value={form.productUrl} onChange={(productUrl) => setForm({ ...form, productUrl })} />
-        <Field label="Sale price" value={form.salePrice} onChange={(salePrice) => setForm({ ...form, salePrice })} />
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-3">
+          Offer
+          <select
+            value={form.offerType}
+            onChange={(event) => setForm({ ...form, offerType: event.target.value })}
+            className="mt-1.5 w-full px-3 py-2.5 border border-[#d5ccb9] rounded-md text-sm font-normal normal-case tracking-normal"
+          >
+            <option value="percent">Percent off</option>
+            <option value="bogo_50">Buy 1, get 1 50% off</option>
+            <option value="bogo_free">Buy 1, get 1 free</option>
+            <option value="b2g1">Buy 2, get 1 free</option>
+          </select>
+        </label>
+        <Field label="Offer text" value={form.offerText} onChange={(offerText) => setForm({ ...form, offerText })} />
+        <Field label={form.offerType === 'percent' ? 'Sale price' : 'Sale price (optional)'} value={form.salePrice} onChange={(salePrice) => setForm({ ...form, salePrice })} />
         <Field label="Regular price" value={form.regularPrice} onChange={(regularPrice) => setForm({ ...form, regularPrice })} />
+        <label className="block text-xs font-semibold uppercase tracking-wide mb-3">
+          Brand promo
+          <select
+            value={form.promoId}
+            onChange={(event) => setForm({ ...form, promoId: event.target.value })}
+            className="mt-1.5 w-full px-3 py-2.5 border border-[#d5ccb9] rounded-md text-sm font-normal normal-case tracking-normal"
+          >
+            <option value="">None</option>
+            {promos.map((promo) => (
+              <option key={promo.id} value={promo.id}>{promo.brand} · {promo.store_name}</option>
+            ))}
+            <option value="new">New brand promo</option>
+          </select>
+        </label>
+        {form.promoId === 'new' ? (
+          <>
+            <Field label="Promo brand" value={form.promoBrand} onChange={(promoBrand) => setForm({ ...form, promoBrand })} />
+            <Field label="Promo page URL" value={form.promoUrl} onChange={(promoUrl) => setForm({ ...form, promoUrl })} />
+          </>
+        ) : null}
         <Field label="Coupon note" value={form.couponNote} onChange={(couponNote) => setForm({ ...form, couponNote })} />
         <Field label="Ends" value={form.expiresAt} onChange={(expiresAt) => setForm({ ...form, expiresAt })} />
         <label className="flex items-center gap-2 text-sm mb-2">
@@ -152,7 +204,7 @@ export default function MasterDealsPanel() {
       <ul className="space-y-3">
         {rows.map((row) => (
           <li key={row.id} className="bg-white border border-[#dad2c3] rounded-xl p-4 text-sm">
-            <p className="font-semibold">{row.store_name} · ${Number(row.sale_price).toFixed(2)}</p>
+            <p className="font-semibold">{row.store_name} · {row.sale_price == null ? (row.offer_type ?? 'Multi-buy') : `$${Number(row.sale_price).toFixed(2)}`}</p>
             <p className="text-[#5c665f] break-all">{row.product_id}</p>
             <p className="text-[#5c665f]">{row.in_stock ? 'In stock' : 'Ended'}{row.pct_off != null ? ` · ${row.pct_off}% off` : ''}</p>
             <div className="mt-2 flex gap-4">
@@ -164,12 +216,17 @@ export default function MasterDealsPanel() {
                   productId: row.product_id,
                   storeName: row.store_name,
                   productUrl: row.product_url,
-                  salePrice: String(row.sale_price),
+                  salePrice: row.sale_price == null ? '' : String(row.sale_price),
                   regularPrice: row.regular_price == null ? '' : String(row.regular_price),
                   couponNote: row.coupon_note ?? '',
                   expiresAt: row.expires_at ? row.expires_at.slice(0, 10) : '',
                   inStock: row.in_stock,
                   isAffiliate: row.is_affiliate,
+                  offerType: row.offer_type || 'percent',
+                  offerText: row.offer_text ?? '',
+                  promoId: row.promo_id ?? '',
+                  promoBrand: '',
+                  promoUrl: '',
                 })}
               >
                 Edit

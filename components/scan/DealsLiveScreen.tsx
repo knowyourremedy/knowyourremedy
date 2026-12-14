@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import DealProductImage from '@/components/scan/DealProductImage';
 import { loadActiveDeals, loadDealProducts } from '@/lib/deals/loadDeals';
 import { noteTrend } from '@/lib/deals/noteTrend';
-import { categoryCounts, keyText, rankCabinetDeals, rankCleanDeals, type DealSignals } from '@/lib/deals/rankDeals';
-import type { DealOffer, DealProduct, RankedDeal } from '@/lib/deals/types';
+import { offerHelper, offerLabel } from '@/lib/deals/offers';
+import { categoryCounts, keyText, rankCabinetDeals, rankCleanDeals, rankTopDeals, type DealSignals } from '@/lib/deals/rankDeals';
+import type { DealOffer, DealProduct, DealPromo, FeedItem, RankedDeal } from '@/lib/deals/types';
 const GREEN = '#2d4a3e';
 const BLUE = '#1D4ED8';
 const CANVAS = '#f1ece2';
@@ -18,7 +19,7 @@ type Subtab = 'clean' | 'cabinet';
 type Chip = 'top' | 'picked';
 
 type Hold = {
-  top: RankedDeal[];
+  top: FeedItem[];
   picked: RankedDeal[];
   onSale: RankedDeal[];
   similar: RankedDeal[];
@@ -27,6 +28,7 @@ type Hold = {
 function rankSnapshot(
   products: DealProduct[],
   offers: DealOffer[],
+  promos: DealPromo[],
   cabinetIds: string[],
   scanned: { id: string; verdict: string | null }[],
   searchQuery: string,
@@ -61,12 +63,26 @@ function rankSnapshot(
     .filter((product): product is DealProduct => product != null);
   const cabinet = rankCabinetDeals(products, offers, cabinetProducts, dealSignals);
   return {
-    top: rankCleanDeals(products, offers, dealSignals, 'top', scannedNotClean),
+    top: rankTopDeals(products, offers, dealSignals, promos, scannedNotClean),
     picked: rankCleanDeals(products, offers, dealSignals, 'picked', scannedNotClean),
     onSale: cabinet.onSale,
     similar: cabinet.similar,
   };
 }
+
+const offerPillStyle: CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  maxWidth: '100%',
+  fontSize: '0.78rem',
+  fontWeight: 700,
+  lineHeight: 1.3,
+  color: GREEN,
+  background: '#eef5ef',
+  border: '1px solid #2d4a3e',
+  borderRadius: 999,
+  padding: '2px 8px',
+};
 
 function chipStyle(selected: boolean): CSSProperties {
   return {
@@ -215,15 +231,34 @@ function DealCard({
           {row.cleanSwap ? (
             <div style={{ marginTop: 6, fontSize: '0.72rem', fontWeight: 700, color: GREEN }}>Clean swap</div>
           ) : null}
-          <div style={{ marginTop: 8, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '1.15rem', fontWeight: 750, color: INK }}>{money(row.offer.salePrice)}</span>
-            {row.offer.regularPrice != null && row.offer.regularPrice > row.offer.salePrice ? (
-              <span style={{ fontSize: '0.85rem', color: MUTED, textDecoration: 'line-through' }}>{money(row.offer.regularPrice)}</span>
-            ) : null}
-            {row.offer.pctOff >= 1 ? (
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: BLUE }}>{Math.round(row.offer.pctOff)}% off</span>
-            ) : null}
-          </div>
+          {row.offer.offerType === 'percent' ? (
+            <div style={{ marginTop: 8, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+              {row.offer.salePrice != null ? (
+                <span style={{ fontSize: '1.15rem', fontWeight: 750, color: INK }}>{money(row.offer.salePrice)}</span>
+              ) : null}
+              {row.offer.regularPrice != null && row.offer.salePrice != null && row.offer.regularPrice > row.offer.salePrice ? (
+                <span style={{ fontSize: '0.85rem', color: MUTED, textDecoration: 'line-through' }}>{money(row.offer.regularPrice)}</span>
+              ) : null}
+              {row.offer.pctOff >= 1 ? (
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: BLUE }}>{Math.round(row.offer.pctOff)}% off</span>
+              ) : null}
+            </div>
+          ) : (
+            <div style={{ marginTop: 8 }}>
+              {row.offer.regularPrice != null ? (
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '1.15rem', fontWeight: 750, color: INK }}>{money(row.offer.regularPrice)}</span>
+                  <span style={{ fontSize: '0.75rem', color: MUTED }}>Regular price</span>
+                </div>
+              ) : null}
+              <div style={{ marginTop: 6 }}>
+                <span style={offerPillStyle}>{offerLabel(row.offer.offerType, row.offer.offerText)}</span>
+              </div>
+              {offerHelper(row.offer.offerType) ? (
+                <div style={{ marginTop: 4, fontSize: '0.75rem', color: MUTED }}>{offerHelper(row.offer.offerType)}</div>
+              ) : null}
+            </div>
+          )}
           {row.offer.couponNote ? (
             <div style={{ marginTop: 4, fontSize: '0.75rem', color: MUTED }}>{row.offer.couponNote}</div>
           ) : null}
@@ -273,6 +308,141 @@ function DealCard({
   );
 }
 
+function feedProducts(items: FeedItem[]): RankedDeal[] {
+  return items.flatMap((item) => (item.kind === 'brand' ? item.products : [item.deal]));
+}
+
+function filterFeed(item: FeedItem, category: string): FeedItem[] {
+  if (item.kind === 'product') return item.deal.product.category === category ? [item] : [];
+  const products = item.products.filter((row) => row.product.category === category);
+  return products.length > 0 ? [{ ...item, products }] : [];
+}
+
+function BrandPromoCard({ item }: { item: Extract<FeedItem, { kind: 'brand' }> }) {
+  const [open, setOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const products = item.products;
+  const count = products.length;
+  const visible = showAll ? products : products.slice(0, 4);
+  const label = offerLabel(item.promo.offerType, item.promo.offerText);
+  const helper = offerHelper(item.promo.offerType);
+  const checked = updatedAgo(item.promo.lastCheckedAt) ?? updatedAgo(item.promo.createdAt);
+  return (
+    <article style={{
+      background: '#fff',
+      border: '1px solid rgba(45, 74, 62, 0.08)',
+      borderRadius: 16,
+      padding: '0.85rem',
+      boxShadow: '0 8px 22px rgba(45, 74, 62, 0.05)',
+    }}
+    >
+      <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', color: MUTED }}>BRAND-WIDE PROMO</div>
+      <div style={{ display: 'flex', gap: 12, marginTop: 8, alignItems: 'flex-start' }}>
+        <DealProductImage id={item.promo.id} brand={item.promo.brand} productName={item.promo.brand} imageUrl="" />
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <h3 style={{ margin: 0, fontSize: '1rem', lineHeight: 1.25, color: INK }}>{`${item.promo.brand} · ${label}`}</h3>
+          <div style={{ marginTop: 4, fontSize: '0.78rem', color: MUTED }}>{`at ${item.promo.storeName} · ${count} Clean products`}</div>
+          {helper ? <div style={{ marginTop: 4, fontSize: '0.75rem', color: MUTED }}>{helper}</div> : null}
+        </div>
+      </div>
+      <div style={{ marginTop: 12, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
+        <span style={{ fontSize: '15.5px', fontWeight: 700, color: GREEN }}>{item.promo.storeName}</span>
+        {checked ? <span style={{ fontSize: 12, color: MUTED, flexShrink: 0 }}>{`Updated ${checked}`}</span> : null}
+      </div>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        style={{
+          marginTop: 6,
+          width: '100%',
+          height: 42,
+          boxSizing: 'border-box',
+          borderRadius: 12,
+          border: '1.5px solid #2d4a3e',
+          background: 'transparent',
+          color: GREEN,
+          fontWeight: 700,
+          fontFamily: 'inherit',
+          WebkitAppearance: 'none',
+        }}
+      >
+        {open ? 'Hide products ▴' : `See ${count} products ▾`}
+      </button>
+      {open ? (
+        <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
+          {visible.map((row) => (
+            <div key={row.product.id} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+              <DealProductImage
+                id={row.product.id}
+                brand={row.product.brand}
+                productName={row.product.productName}
+                imageUrl={row.product.imageUrl}
+                size={44}
+              />
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div style={{ fontSize: '0.86rem', lineHeight: 1.3, color: INK }}>{row.product.productName}</div>
+                <div style={{ marginTop: 4, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <span style={{ fontWeight: 700, color: INK }}>
+                    {money(row.offer.offerType === 'percent' ? (row.offer.salePrice ?? row.offer.regularPrice ?? 0) : (row.offer.regularPrice ?? 0))}
+                  </span>
+                  <span style={{
+                    fontSize: '11.5px',
+                    fontWeight: 700,
+                    color: GREEN,
+                    background: '#eef5ef',
+                    border: '1px solid rgba(45, 74, 62, 0.28)',
+                    borderRadius: 999,
+                    padding: '1px 6px',
+                  }}
+                  >
+                    Clean
+                  </span>
+                </div>
+                <a
+                  href={row.offer.productUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => noteTrend({
+                    kind: 'deal_click',
+                    productId: row.product.id,
+                    brand: row.product.brand,
+                    category: row.product.category,
+                    activeName: row.product.actives[0] ?? '',
+                  })}
+                  style={{
+                    marginTop: 6,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    minHeight: 32,
+                    padding: '0 12px',
+                    borderRadius: 8,
+                    background: BLUE,
+                    color: '#fff',
+                    fontWeight: 700,
+                    fontSize: '0.78rem',
+                    textDecoration: 'none',
+                  }}
+                >
+                  View deal
+                </a>
+              </div>
+            </div>
+          ))}
+          {count > 4 && !showAll ? (
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
+              <span style={{ fontSize: '0.75rem', color: MUTED }}>{`Showing 4 of ${count} Clean products`}</span>
+              <button type="button" onClick={() => setShowAll(true)} style={{ border: 'none', background: 'transparent', color: GREEN, fontWeight: 700, fontFamily: 'inherit', minHeight: 32 }}>
+                Show all
+              </button>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
 export default function DealsLiveScreen({
   visible,
   cabinetIds,
@@ -310,7 +480,7 @@ export default function DealsLiveScreen({
       const counts = popular && typeof popular === 'object' && popular.counts && typeof popular.counts === 'object'
         ? popular.counts as Record<string, number>
         : {};
-      setHold(rankSnapshot(rows, loaded.offers, cabinetIds, scanned, searchQuery, new Map(Object.entries(counts))));
+      setHold(rankSnapshot(rows, loaded.offers, loaded.promos, cabinetIds, scanned, searchQuery, new Map(Object.entries(counts))));
       setReady(true);
       setLoading(false);
     }).catch(() => {
@@ -327,10 +497,12 @@ export default function DealsLiveScreen({
   }, [visible]);
 
   const snapshot = hold;
-  const cleanRows = chip === 'picked' ? snapshot?.picked ?? [] : snapshot?.top ?? [];
-  const categories = categoryCounts(cleanRows);
-  const shown = category ? cleanRows.filter((row) => row.product.category === category) : cleanRows;
-  const affiliate = (snapshot?.top ?? []).some((row) => row.offer.isAffiliate)
+  const pickedRows = snapshot?.picked ?? [];
+  const topItems = snapshot?.top ?? [];
+  const categories = categoryCounts(chip === 'picked' ? pickedRows : feedProducts(topItems));
+  const shownPicked = category ? pickedRows.filter((row) => row.product.category === category) : pickedRows;
+  const shownTop = category ? topItems.flatMap((item) => filterFeed(item, category)) : topItems;
+  const affiliate = feedProducts(topItems).some((row) => row.offer.isAffiliate)
     || (snapshot?.onSale ?? []).some((row) => row.offer.isAffiliate)
     || (snapshot?.similar ?? []).some((row) => row.offer.isAffiliate);
 
@@ -464,11 +636,15 @@ export default function DealsLiveScreen({
                 ) : null}
               </div>
             </div>
-            {shown.length === 0 ? (
+            {(chip === 'picked' ? shownPicked.length : shownTop.length) === 0 ? (
               <Empty text="No deals yet. Check back soon." />
             ) : (
               <div style={{ display: 'grid', gap: 12, marginTop: 14 }}>
-                {shown.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} />)}
+                {chip === 'picked'
+                  ? shownPicked.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} />)
+                  : shownTop.map((item) => item.kind === 'brand'
+                    ? <BrandPromoCard key={item.promo.id} item={item} />
+                    : <DealCard key={item.deal.product.id} row={item.deal} showGrade onCopied={showCopied} />)}
               </div>
             )}
           </>

@@ -1,6 +1,6 @@
 import { baseForm } from '@/lib/scan/catalogMatch';
 import { isKidsAudience } from '@/lib/scan/brandNames';
-import type { DealOffer, DealProduct, RankedDeal } from '@/lib/deals/types';
+import type { DealOffer, DealProduct, DealPromo, FeedItem, RankedDeal } from '@/lib/deals/types';
 
 export type DealSignals = {
   cabinetIds: ReadonlySet<string>;
@@ -51,14 +51,21 @@ function personal(product: DealProduct, signals: DealSignals): number {
 
 function globalScore(offer: DealOffer, product: DealProduct, signals: DealSignals): number {
   const pop = Math.min(16, signals.popularity.get(product.id) ?? 0);
-  return offer.pctOff + freshness(offer.lastCheckedAt) + pop + personal(product, signals) * 0.35;
+  return offer.effectivePctOff + freshness(offer.lastCheckedAt) + pop + personal(product, signals) * 0.35;
 }
 
 function betterOffer(left: DealOffer, right: DealOffer): DealOffer {
-  const gap = Math.round((left.salePrice - right.salePrice) * 100);
-  if (Math.abs(gap) > NEAR_TIE_CENTS) return gap < 0 ? left : right;
+  if (left.salePrice != null && right.salePrice != null) {
+    const gap = Math.round((left.salePrice - right.salePrice) * 100);
+    if (Math.abs(gap) > NEAR_TIE_CENTS) return gap < 0 ? left : right;
+    if (left.isAffiliate !== right.isAffiliate) return left.isAffiliate ? left : right;
+    return gap <= 0 ? left : right;
+  }
+  if (left.effectivePctOff !== right.effectivePctOff) {
+    return left.effectivePctOff > right.effectivePctOff ? left : right;
+  }
   if (left.isAffiliate !== right.isAffiliate) return left.isAffiliate ? left : right;
-  return gap <= 0 ? left : right;
+  return left;
 }
 
 export function groupOffers(offers: DealOffer[]): Map<string, { offer: DealOffer; also: DealOffer[] }> {
@@ -96,7 +103,9 @@ function card(product: DealProduct, grouped: { offer: DealOffer; also: DealOffer
   return {
     product,
     offer: grouped.offer,
-    also: grouped.also.map((row) => ({ storeName: row.storeName, salePrice: row.salePrice })),
+    also: grouped.also.flatMap((row) => (
+      row.salePrice == null ? [] : [{ storeName: row.storeName, salePrice: row.salePrice }]
+    )),
     inCabinet: signals.cabinetIds.has(product.id),
     cleanSwap,
   };
@@ -141,9 +150,72 @@ export function rankCleanDeals(
       personalScore: personal(product, signals),
     });
   }
-  rows.sort((a, b) => (mode === 'picked' ? b.personalScore - a.personalScore : b.score - a.score) || b.row.offer.pctOff - a.row.offer.pctOff);
+  rows.sort((a, b) => (mode === 'picked' ? b.personalScore - a.personalScore : b.score - a.score) || b.row.offer.effectivePctOff - a.row.offer.effectivePctOff);
   const ordered = diversify(rows.map((item) => item.row));
   const early = ordered.findIndex((row) => row.cleanSwap);
+  if (early > 3) {
+    const [swap] = ordered.splice(early, 1);
+    ordered.splice(2, 0, swap);
+  }
+  return ordered;
+}
+
+function brandOf(item: FeedItem): string {
+  return keyText(item.kind === 'brand' ? item.promo.brand : item.deal.product.brand);
+}
+
+function diversifyFeed(rows: FeedItem[], windowSize = 6, cap = 1): FeedItem[] {
+  const kept: FeedItem[] = [];
+  const deferred: FeedItem[] = [];
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    const brand = brandOf(row);
+    const used = counts.get(brand) ?? 0;
+    if (kept.length < windowSize && used >= cap) deferred.push(row);
+    else {
+      kept.push(row);
+      counts.set(brand, used + 1);
+    }
+  }
+  return [...kept, ...deferred];
+}
+
+/** Top Deals folds a brand promo into one card. That card counts once for the brand cap. */
+export function rankTopDeals(
+  products: DealProduct[],
+  offers: DealOffer[],
+  signals: DealSignals,
+  promos: readonly DealPromo[] = [],
+  scannedNotClean: readonly DealProduct[] = [],
+): FeedItem[] {
+  const grouped = groupOffers(offers);
+  const swaps = swapIds(products, scannedNotClean);
+  const scored: { row: RankedDeal; score: number }[] = [];
+  for (const product of products) {
+    if (product.verdict !== 'clean') continue;
+    const pack = grouped.get(product.id);
+    if (!pack) continue;
+    const row = card(product, pack, signals, swaps.has(product.id));
+    scored.push({ row, score: globalScore(pack.offer, product, signals) });
+  }
+  scored.sort((a, b) => b.score - a.score || b.row.offer.effectivePctOff - a.row.offer.effectivePctOff);
+  const promoById = new Map(promos.map((promo) => [promo.id, promo]));
+  const seenPromo = new Set<string>();
+  const items: FeedItem[] = [];
+  for (const item of scored) {
+    const promoId = item.row.offer.promoId;
+    const promo = promoId ? promoById.get(promoId) : undefined;
+    if (promo) {
+      if (seenPromo.has(promo.id)) continue;
+      seenPromo.add(promo.id);
+      const members = scored.filter((row) => row.row.offer.promoId === promo.id).map((row) => row.row);
+      items.push({ kind: 'brand', promo, products: members });
+      continue;
+    }
+    items.push({ kind: 'product', deal: item.row });
+  }
+  const ordered = diversifyFeed(items);
+  const early = ordered.findIndex((row) => row.kind === 'product' && row.deal.cleanSwap);
   if (early > 3) {
     const [swap] = ordered.splice(early, 1);
     ordered.splice(2, 0, swap);
@@ -171,7 +243,7 @@ export function rankCabinetDeals(
     if (!pack) continue;
     onSale.push(card(product, pack, signals, false));
   }
-  onSale.sort((a, b) => b.offer.pctOff - a.offer.pctOff);
+  onSale.sort((a, b) => b.offer.effectivePctOff - a.offer.effectivePctOff);
   const used = new Set(onSale.map((row) => row.product.id));
   const similar: RankedDeal[] = [];
   const cabinetActives = cabinetProducts.flatMap((product) => product.actives.map(activeKey).filter(Boolean));
@@ -192,7 +264,7 @@ export function rankCabinetDeals(
     similar.push(card(product, pack, signals, false));
     used.add(product.id);
   }
-  similar.sort((a, b) => b.offer.pctOff - a.offer.pctOff);
+  similar.sort((a, b) => b.offer.effectivePctOff - a.offer.effectivePctOff);
   return { onSale, similar };
 }
 
