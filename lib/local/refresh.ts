@@ -107,10 +107,19 @@ async function targetProducts(admin: SupabaseClient, priorityIds: string[]): Pro
   return targets.slice(0, 40);
 }
 
+async function bannerFor(
+  admin: SupabaseClient,
+  store: { chain: string; storeId: string; banner?: string },
+): Promise<string> {
+  if (store.banner?.trim()) return store.banner.trim();
+  const row = await admin.from('local_stores').select('banner').eq('chain', store.chain).eq('store_id', store.storeId).maybeSingle();
+  return typeof row.data?.banner === 'string' && row.data.banner.trim() ? row.data.banner.trim() : 'KROGER';
+}
+
 async function refreshStore(
   admin: SupabaseClient,
   adapter: LocalChainAdapter,
-  store: { chain: string; storeId: string; name: string; miles: number },
+  store: { chain: string; storeId: string; name: string; miles: number; banner?: string },
   targets: ProductTarget[],
 ): Promise<{ deals: LocalDealView[]; tried: number; ok: number }> {
   const ids = targets.map((target) => target.id);
@@ -125,7 +134,8 @@ async function refreshStore(
   });
   let prices: Record<string, LocalPrice | null> | null = {};
   if (stale.length > 0 && adapter.getPrices) {
-    prices = await adapter.getPrices(store.storeId, stale.map((target) => target.upc));
+    const banner = await bannerFor(admin, store);
+    prices = await adapter.getPrices(store.storeId, stale.map((target) => target.upc), banner);
   }
   const deals: LocalDealView[] = [];
   let tried = 0;

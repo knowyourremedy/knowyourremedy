@@ -238,6 +238,9 @@ function DealCard({
               {row.offer.salePrice != null ? (
                 <span style={{ fontSize: '1.15rem', fontWeight: 750, color: INK }}>{money(row.offer.salePrice)}</span>
               ) : null}
+              {row.local && row.offer.salePrice != null && row.offer.regularPrice != null && row.offer.salePrice < row.offer.regularPrice ? (
+                <span style={{ fontSize: '0.75rem', color: MUTED }}>with free store card</span>
+              ) : null}
               {row.offer.regularPrice != null && row.offer.salePrice != null && row.offer.regularPrice > row.offer.salePrice ? (
                 <span style={{ fontSize: '0.85rem', color: MUTED, textDecoration: 'line-through' }}>{money(row.offer.regularPrice)}</span>
               ) : null}

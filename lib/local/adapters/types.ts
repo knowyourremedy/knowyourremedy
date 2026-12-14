@@ -24,6 +24,6 @@ export type LocalChainAdapter = {
   chain: string;
   enabled: () => boolean;
   findStores: (zip: string, radiusMiles: number) => Promise<LocalStore[] | null>;
-  getPrice: (storeId: string, upc: string) => Promise<LocalPrice | null>;
-  getPrices?: (storeId: string, upcs: string[]) => Promise<Record<string, LocalPrice | null> | null>;
+  getPrice: (storeId: string, upc: string, banner?: string) => Promise<LocalPrice | null>;
+  getPrices?: (storeId: string, upcs: string[], banner?: string) => Promise<Record<string, LocalPrice | null> | null>;
 };

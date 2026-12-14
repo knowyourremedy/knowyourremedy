@@ -65,8 +65,6 @@ const BANNER_DOMAIN: Record<string, string> = {
   METROMARKET: 'metromarket.net',
 };
 
-const storeBanners = new Map<string, string>();
-
 export function krogerBannerDomain(banner: string): string {
   return BANNER_DOMAIN[banner.trim().toUpperCase()] ?? 'kroger.com';
 }
@@ -95,7 +93,8 @@ function priceFromItem(item: Record<string, unknown>, productId: string, descrip
   if (regular == null || regular <= 0) return null;
   const promo = numberAt((price as { promo?: unknown }).promo);
   // A missing, zero, or equal promo is a successful read with no sale.
-  // Kroger promo can be a loyalty-card price; that policy is pending with Brandon.
+  // Dec 14, 2026: a free store loyalty-card price counts. The card says "with free store card".
+  // Prime-only and other paid memberships stay out.
   const sale = promo == null || promo <= 0 ? regular : promo;
   return {
     regular,
@@ -137,7 +136,6 @@ export const krogerAdapter: LocalChainAdapter = {
       };
       if (!store.locationId || typeof store.geolocation?.latitude !== 'number' || typeof store.geolocation.longitude !== 'number') continue;
       const banner = store.chain?.trim().toUpperCase() || 'KROGER';
-      storeBanners.set(store.locationId, banner);
       const address = [store.address?.addressLine1, store.address?.city, store.address?.state].filter(Boolean).join(', ');
       stores.push({
         chain: 'kroger',
@@ -153,11 +151,11 @@ export const krogerAdapter: LocalChainAdapter = {
     }
     return stores;
   },
-  async getPrice(storeId, upc) {
-    const batch = await this.getPrices?.(storeId, [upc]);
+  async getPrice(storeId, upc, banner = 'KROGER') {
+    const batch = await this.getPrices?.(storeId, [upc], banner);
     return batch ? batch[upc] ?? null : null;
   },
-  async getPrices(storeId, upcs) {
+  async getPrices(storeId, upcs, banner = 'KROGER') {
     const ids = upcs.map((upc) => ({ upc, id: krogerProductId(upc) })).filter((row) => row.id);
     if (ids.length === 0) return {};
     const out: Record<string, LocalPrice | null> = {};
@@ -169,7 +167,6 @@ export const krogerAdapter: LocalChainAdapter = {
       const url = `${PRODUCTS_URL}?filter.productId=${encodeURIComponent(productIds)}&filter.locationId=${encodeURIComponent(storeId)}&filter.limit=${BATCH}`;
       const body = await krogerGet(url) as { data?: unknown[] } | null;
       if (!body || !Array.isArray(body.data)) return null;
-      const banner = storeBanners.get(storeId) ?? 'KROGER';
       for (const row of body.data) {
         if (!row || typeof row !== 'object') continue;
         const product = row as { productId?: string; description?: string; items?: Record<string, unknown>[] };
