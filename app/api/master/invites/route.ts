@@ -21,11 +21,19 @@ export async function GET(request: Request) {
   if (error) return Response.json({ error: 'Invite list is not ready yet.' }, { status: 503 });
   const userIds = [...new Set((data ?? []).map((row) => row.used_by).filter((id): id is string => typeof id === 'string' && id.length > 0))];
   const active = new Map<string, string | null>();
+  const acknowledged = new Map<string, string | null>();
   if (userIds.length > 0) {
     const profiles = await admin.from('profiles').select('id, last_active_at').in('id', userIds);
     if (!profiles.error) {
       for (const profile of profiles.data ?? []) {
         active.set(profile.id, typeof profile.last_active_at === 'string' ? profile.last_active_at : null);
+      }
+    }
+    const notices = await admin.from('profiles').select('id, grade_notice_acknowledged_at').in('id', userIds);
+    if (!notices.error) {
+      for (const profile of notices.data ?? []) {
+        const at = profile.grade_notice_acknowledged_at;
+        acknowledged.set(profile.id, typeof at === 'string' ? at : null);
       }
     }
   }
@@ -36,6 +44,7 @@ export async function GET(request: Request) {
       return {
         ...rest,
         last_active_at: used_by ? active.get(used_by) ?? null : null,
+        grade_notice_acknowledged_at: used_by && acknowledged.has(used_by) ? acknowledged.get(used_by) ?? null : null,
         link: `${origin}/account?invite=${row.token}`,
         status: row.revoked_at ? 'revoked' : row.used_at ? 'used' : 'unused',
       };
