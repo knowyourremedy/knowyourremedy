@@ -8,6 +8,7 @@ import TallyReviewSheet from '@/components/master/TallyReviewSheet';
 import MasterDealsPanel from '@/components/master/MasterDealsPanel';
 import MasterTrendsPanel from '@/components/master/MasterTrendsPanel';
 import { lastUsedLine } from '@/lib/account/lastActive';
+import InviteAckNote from '@/components/master/InviteAckNote';
 import { supabase } from '@/lib/supabase';
 
 type Invite = {
@@ -19,6 +20,7 @@ type Invite = {
   used_by_email: string | null;
   used_at: string | null;
   last_active_at: string | null;
+  grade_notice_acknowledged_at: string | null;
 };
 
 type Tab = 'invites' | 'tally' | 'tokens' | 'feedback' | 'launches' | 'deals' | 'trends';
@@ -391,9 +393,12 @@ export default function MasterInvitesPage() {
                 </span>
               </div>
               {invite.status === 'used' ? (
-                <p className="text-[#1a1a1a] mt-2">
-                  {lastUsedLine(invite.used_by_email, invite.last_active_at, invite.used_at)}
-                </p>
+                <>
+                  <p className="text-[#1a1a1a] mt-2">
+                    {lastUsedLine(invite.used_by_email, invite.last_active_at, invite.used_at)}
+                  </p>
+                  <InviteAckNote at={invite.grade_notice_acknowledged_at} />
+                </>
               ) : (
                 <p className="text-[#5c665f] mt-2">{invite.status === 'revoked' ? 'This link can no longer be used.' : 'Still available.'}</p>
               )}
