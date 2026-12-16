@@ -11,5 +11,7 @@ check('explicit login', resolveAuthMode({ initialMode: 'login', invite: 'abc' })
 check('explicit signup', resolveAuthMode({ initialMode: 'signup' }), 'signup');
 check('signup path', resolveAuthMode({ pathname: '/signup' }), 'signup');
 check('home path', resolveAuthMode({ pathname: '/' }), 'login');
+check('signup flag', resolveAuthMode({ signup: true }), 'signup');
+check('explicit login wins', resolveAuthMode({ signup: true, initialMode: 'login' }), 'login');
 
 console.log('auth mode checks ok');

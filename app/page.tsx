@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import LandingPage from '@/components/landing/LandingPage';
 import ScanPreviewApp from '@/components/scan/ScanPreviewApp';
 import ScannerAuthGate from '@/components/scan/ScannerAuthGate';
 import { isMaster } from '@/lib/auth/master';
@@ -26,7 +27,7 @@ export default async function HomePage({
   }
 
   return (
-    <ScannerAuthGate>
+    <ScannerAuthGate signedOut={<LandingPage />}>
       <ScanPreviewApp
         initialBarcode={initialBarcode}
         initialMaster={isMaster(null)}

@@ -55,12 +55,14 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
     !loading
 
   useEffect(() => {
-    const invite = new URLSearchParams(window.location.search).get('invite')?.trim() ?? ''
+    const params = new URLSearchParams(window.location.search)
+    const invite = params.get('invite')?.trim() ?? ''
     if (invite) setInviteToken(invite)
     setMode(resolveAuthMode({
       initialMode,
       invite,
       pathname: window.location.pathname,
+      signup: params.get('signup') === '1',
     }))
   }, [initialMode])
 
