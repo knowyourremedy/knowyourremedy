@@ -21,7 +21,12 @@ type Invite = {
   last_active_at: string | null;
 };
 
-type Tab = 'invites' | 'tally' | 'tokens' | 'feedback' | 'deals' | 'trends';
+type Tab = 'invites' | 'tally' | 'tokens' | 'feedback' | 'launches' | 'deals' | 'trends';
+
+type LaunchSignup = {
+  email: string;
+  created_at: string;
+};
 
 type TallyRow = {
   id: string;
@@ -50,6 +55,12 @@ type FeedbackRow = {
   status: 'new' | 'resolved';
   created_at: string;
 };
+
+function signupWhen(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return 'Signed up';
+  return `Signed up ${date.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' })}`;
+}
 
 function downloadCsv(name: string, header: string[], rows: string[][]) {
   const lines = [header, ...rows].map((row) => row.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(','));
@@ -83,6 +94,8 @@ export default function MasterInvitesPage() {
   const [tokens, setTokens] = useState<TokenRow[]>([]);
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [counts, setCounts] = useState({ tally: 0, tokens: 0, feedback: 0 });
+  const [launches, setLaunches] = useState<LaunchSignup[]>([]);
+  const [launchNote, setLaunchNote] = useState('');
 
   async function load() {
     const access = await token();
@@ -118,6 +131,15 @@ export default function MasterInvitesPage() {
     if (countsRes.ok) {
       const open = await countsRes.json() as { tally?: number; tokens?: number; feedback?: number };
       setCounts({ tally: open.tally ?? 0, tokens: open.tokens ?? 0, feedback: open.feedback ?? 0 });
+    }
+    const launchRes = await fetch('/api/launch-signup', { headers: { Authorization: `Bearer ${access}` } });
+    if (launchRes.ok) {
+      const launchBody = await launchRes.json() as { signups?: LaunchSignup[] };
+      setLaunches(launchBody.signups ?? []);
+      setLaunchNote('');
+    } else {
+      const launchBody = await launchRes.json().catch(() => ({})) as { error?: string };
+      setLaunchNote(launchBody.error || 'Launch emails are not ready yet.');
     }
     setGate('ready');
   }
@@ -277,11 +299,53 @@ export default function MasterInvitesPage() {
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          onClick={() => { setTab('launches'); setError(''); }}
+          className={`w-full mb-2 px-3 py-2.5 rounded-xl text-sm font-semibold leading-tight ${tab === 'launches' ? 'bg-[#2d4a3e] text-white border border-[#c4a574]' : 'bg-white text-[#3a3a3a] border border-dashed border-[#c4a574]'}`}
+        >
+          <span className="block">Launch emails</span>
+          <span className={`block text-[11px] font-medium mt-0.5 ${tab === 'launches' ? 'text-white/80' : 'text-[#6b756f]'}`}>
+            {`"Notify me" list · ${launches.length}`}
+          </span>
+        </button>
         <div className="grid grid-cols-2 gap-2 mb-4">
           <button type="button" onClick={() => setTab('deals')} className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold ${tab === 'deals' ? 'bg-[#1D4ED8] text-white' : 'bg-white border border-[#dad2c3] text-[#3a3a3a]'}`}>Deal$</button>
           <button type="button" onClick={() => setTab('trends')} className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold ${tab === 'trends' ? 'bg-[#1D4ED8] text-white' : 'bg-white border border-[#dad2c3] text-[#3a3a3a]'}`}>Trends</button>
         </div>
         {error && tab !== 'invites' && tab !== 'deals' && tab !== 'trends' ? <p className="text-sm text-[#8a2a1f] mb-4">{error}</p> : null}
+        {tab === 'launches' ? (
+          <section>
+            <h2 className="font-serif text-2xl mb-2">Launch emails</h2>
+            <p className="text-sm text-[#5c665f] mb-4">
+              Emails left on the landing page &ldquo;Notify me&rdquo; form. These people asked to hear when Know Your Remedy opens. None of them created an account.
+            </p>
+            <div className="bg-white border border-[#dad2c3] rounded-xl p-4 mb-4 text-sm space-y-2">
+              <p className="flex items-center gap-3">
+                <span className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#f6e7c1] text-[#8a6a12]">Notify me</span>
+                <span className="text-[#5c665f]">Asked to be emailed at launch</span>
+              </p>
+              <p className="flex items-center gap-3">
+                <span className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#2d4a3e] text-white">Created account</span>
+                <span className="text-[#5c665f]">Signed up and can log in</span>
+              </p>
+            </div>
+            {launchNote ? <p className="text-sm text-[#8a2a1f] mb-4">{launchNote}</p> : null}
+            {!launchNote && launches.length === 0 ? <p className="text-sm text-[#5c665f]">No launch emails yet.</p> : null}
+            <ul className="space-y-3">
+              {launches.map((row) => (
+                <li key={row.email} className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="font-semibold break-all">{row.email}</p>
+                    <span className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#f6e7c1] text-[#8a6a12]">Notify me</span>
+                  </div>
+                  <p className="text-[#3a3a3a] mt-2">Asked to be emailed at launch. Did not create an account.</p>
+                  <p className="text-[#5c665f] mt-2">{signupWhen(row.created_at)}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
         {tab === 'deals' ? <MasterDealsPanel /> : null}
         {tab === 'trends' ? <MasterTrendsPanel /> : null}
         {tab !== 'invites' ? null : (
@@ -323,7 +387,7 @@ export default function MasterInvitesPage() {
               <div className="flex items-start justify-between gap-3">
                 <p className="font-semibold">{invite.label || 'Untitled invite'}</p>
                 <span className={`shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${invite.status === 'used' ? 'bg-[#2d4a3e] text-white' : invite.status === 'revoked' ? 'bg-[#f3e6e2] text-[#8a3b32]' : 'bg-[#f4f1ea] text-[#5c574e]'}`}>
-                  {invite.status === 'used' ? 'Used' : invite.status === 'revoked' ? 'Revoked' : 'Unused'}
+                  {invite.status === 'used' ? 'Created account' : invite.status === 'revoked' ? 'Revoked' : 'Unused'}
                 </span>
               </div>
               {invite.status === 'used' ? (
