@@ -6,7 +6,13 @@ import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import { readSession } from '@/lib/account/readSession';
 import { supabase } from '@/lib/supabase';
 
-export default function ScannerAuthGate({ children }: { children: ReactNode }) {
+export default function ScannerAuthGate({
+  children,
+  signedOut,
+}: {
+  children: ReactNode;
+  signedOut?: ReactNode;
+}) {
   const [ready, setReady] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
 
@@ -47,6 +53,6 @@ export default function ScannerAuthGate({ children }: { children: ReactNode }) {
     );
   }
 
-  if (!signedIn) return <AuthForm showBackLink={false} />;
+  if (!signedIn) return signedOut ?? <AuthForm showBackLink={false} />;
   return children;
 }
