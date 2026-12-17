@@ -10,6 +10,7 @@ import MasterTrendsPanel from '@/components/master/MasterTrendsPanel';
 import { lastUsedLine } from '@/lib/account/lastActive';
 import InviteAckNote from '@/components/master/InviteAckNote';
 import BarcodeLinkQueue from '@/components/master/BarcodeLinkQueue';
+import AutoLinkedBarcodes from '@/components/master/AutoLinkedBarcodes';
 import { supabase } from '@/lib/supabase';
 
 type Invite = {
@@ -24,7 +25,7 @@ type Invite = {
   grade_notice_acknowledged_at: string | null;
 };
 
-type Tab = 'invites' | 'tally' | 'tokens' | 'feedback' | 'launches' | 'deals' | 'trends' | 'links';
+type Tab = 'invites' | 'tally' | 'tokens' | 'feedback' | 'launches' | 'deals' | 'trends' | 'links' | 'linked';
 
 type LaunchSignup = {
   email: string;
@@ -96,7 +97,7 @@ export default function MasterInvitesPage() {
   const [reviewRow, setReviewRow] = useState<TallyRow | null>(null);
   const [tokens, setTokens] = useState<TokenRow[]>([]);
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
-  const [counts, setCounts] = useState({ tally: 0, tokens: 0, feedback: 0, links: 0 });
+  const [counts, setCounts] = useState({ tally: 0, tokens: 0, feedback: 0, links: 0, autoLinks: 0 });
   const [launches, setLaunches] = useState<LaunchSignup[]>([]);
   const [launchNote, setLaunchNote] = useState('');
 
@@ -132,8 +133,8 @@ export default function MasterInvitesPage() {
     if (tokenRows) setTokens(tokenRows as TokenRow[]);
     if (feedbackRows) setFeedback(feedbackRows as FeedbackRow[]);
     if (countsRes.ok) {
-      const open = await countsRes.json() as { tally?: number; tokens?: number; feedback?: number; links?: number };
-      setCounts({ tally: open.tally ?? 0, tokens: open.tokens ?? 0, feedback: open.feedback ?? 0, links: open.links ?? 0 });
+      const open = await countsRes.json() as { tally?: number; tokens?: number; feedback?: number; links?: number; autoLinks?: number };
+      setCounts({ tally: open.tally ?? 0, tokens: open.tokens ?? 0, feedback: open.feedback ?? 0, links: open.links ?? 0, autoLinks: open.autoLinks ?? 0 });
     }
     const launchRes = await fetch('/api/launch-signup', { headers: { Authorization: `Bearer ${access}` } });
     if (launchRes.ok) {
@@ -152,8 +153,8 @@ export default function MasterInvitesPage() {
     if (!access) return;
     const res = await fetch('/api/master/counts', { headers: { Authorization: `Bearer ${access}` } });
     if (!res.ok) return;
-    const open = await res.json() as { tally?: number; tokens?: number; feedback?: number; links?: number };
-    setCounts({ tally: open.tally ?? 0, tokens: open.tokens ?? 0, feedback: open.feedback ?? 0, links: open.links ?? 0 });
+    const open = await res.json() as { tally?: number; tokens?: number; feedback?: number; links?: number; autoLinks?: number };
+    setCounts({ tally: open.tally ?? 0, tokens: open.tokens ?? 0, feedback: open.feedback ?? 0, links: open.links ?? 0, autoLinks: open.autoLinks ?? 0 });
   }
 
   useEffect(() => { void load(); }, []);
@@ -272,6 +273,8 @@ export default function MasterInvitesPage() {
       <div className="min-h-full min-w-0 max-w-full overflow-x-clip bg-[#f1ece2] px-4 pt-4 pb-6 text-[#1a1a1a] [overflow-wrap:anywhere]">
         {tab === 'links' ? (
           <BarcodeLinkQueue onBack={() => setTab('invites')} />
+        ) : tab === 'linked' ? (
+          <AutoLinkedBarcodes onBack={() => setTab('invites')} />
         ) : (
         <>
         <h1 className="font-serif text-2xl mb-3">Master</h1>
@@ -323,6 +326,14 @@ export default function MasterInvitesPage() {
         >
           Proposed barcode links
           {counts.links > 0 ? <span className="min-w-5 px-1.5 rounded-full bg-[#2d4a3e] text-white text-[11px] leading-5 font-bold">{counts.links}</span> : null}
+        </button>
+        <button
+          type="button"
+          onClick={() => { setTab('linked'); setError(''); }}
+          className="w-full mb-2 px-3 py-2.5 rounded-xl text-sm font-semibold bg-white border border-[#dad2c3] text-[#3a3a3a] inline-flex items-center justify-center gap-2"
+        >
+          Auto-linked barcodes
+          {counts.autoLinks > 0 ? <span className="min-w-5 px-1.5 rounded-full bg-[#2d4a3e] text-white text-[11px] leading-5 font-bold">{counts.autoLinks}</span> : null}
         </button>
         <div className="grid grid-cols-2 gap-2 mb-4">
           <button type="button" onClick={() => setTab('deals')} className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold ${tab === 'deals' ? 'bg-[#1D4ED8] text-white' : 'bg-white border border-[#dad2c3] text-[#3a3a3a]'}`}>Deal$</button>

@@ -106,7 +106,7 @@ function isProductImage(value: unknown): value is ProductImage {
   if (!value || typeof value !== 'object') return false;
   const image = value as ProductImage;
   return typeof image.url === 'string'
-    && (image.source === 'catalog' || image.source === 'user')
+    && (image.source === 'catalog' || image.source === 'user' || image.source === 'shopper-scan')
     && typeof image.verifiedSku === 'boolean';
 }
 
