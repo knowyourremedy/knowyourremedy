@@ -16,15 +16,75 @@
 
 import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
-import { countingLimitedLockMark } from '@/lib/scan-preview/limitedStackEligibility';
+import { countingLimitedLockMark, ingredientCountsTowardLimitedStack } from '@/lib/scan-preview/limitedStackEligibility';
+import { t412uResolve } from '@/lib/scan-preview/t412uLocks';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
+import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
 
-function limitedSource(name: string, fallback: string): string {
-  const mark = countingLimitedLockMark(name);
-  return mark
-    ? `Methodology §5 Limited (founder lock ${mark}) (instant grade lock map)`
-    : fallback;
+const NONCOUNTING_SOURCE = 'Methodology exact token (instant grade lock map)';
+const pageAlignCache = new Map<string, { count: boolean; risk: RiskLevel }>();
+let aligningPage = false;
+
+/** What the product page does with this name before an instant-grade Limited stamp. */
+function pageAlignment(name: string): { count: boolean; risk: RiskLevel } {
+  const key = name.trim().toLowerCase();
+  const cached = pageAlignCache.get(key);
+  if (cached) return cached;
+  if (aligningPage) return { count: true, risk: 'limited' };
+  aligningPage = true;
+  try {
+    const page = presentRatingRecord({
+      id: 'instant-page-align',
+      productName: 'Instant',
+      brand: 'Instant',
+      category: 'Vitamins',
+      form: 'tablet',
+      verdict: 'caution',
+      activeIngredients: [],
+      retailers: [],
+      inactiveIngredients: [{ name, riskLevel: 'limited', source: 'Panel' }],
+    });
+    const flag = page.inactiveIngredients.find((item) => item.name === name) ?? page.inactiveIngredients[0];
+    const aligned = {
+      count: !!flag && ingredientCountsTowardLimitedStack(flag),
+      risk: flag?.riskLevel ?? 'limited',
+    };
+    pageAlignCache.set(key, aligned);
+    return aligned;
+  } finally {
+    aligningPage = false;
+  }
+}
+
+/**
+ * A t160u–t171u counting tag applies only when that list is still the newest
+ * word. A later resolver grade that is Cleared, Caution, or non-counting wins.
+ * The product page can also clear a token the lock map still calls Limited.
+ */
+function limitedFlag(name: string, tier: RiskLevel, plainSource: string): { riskLevel: RiskLevel; source: string; stackCountExempt?: boolean } {
+  if (tier !== 'limited') {
+    return { riskLevel: tier, source: plainSource, stackCountExempt: true };
+  }
+  const page = pageAlignment(name);
+  const resolved = t412uResolve(name, 'tablet');
+  const newerSupersedes = !!resolved && (resolved.lock.grade !== 'limited' || resolved.lock.counts === false);
+  if (!page.count) {
+    const riskLevel = page.risk === 'high' ? tier : page.risk;
+    return {
+      riskLevel,
+      source: NONCOUNTING_SOURCE,
+      stackCountExempt: true,
+    };
+  }
+  const mark = !newerSupersedes || page.risk === 'limited' ? countingLimitedLockMark(name) : undefined;
+  if (mark && page.risk === 'limited') {
+    return {
+      riskLevel: 'limited',
+      source: `Methodology §5 Limited (founder lock ${mark}) (instant grade lock map)`,
+    };
+  }
+  return { riskLevel: 'limited', source: 'Methodology §5 Limited (instant grade lock map)' };
 }
 
 export type ConfirmCandidate = {
@@ -174,11 +234,7 @@ function classify(raw: string, unclear: boolean): Classified {
       kind: 'locked',
       flag: {
         name: raw.trim(),
-        riskLevel: exact,
-        source: exact === 'limited'
-          ? limitedSource(raw.trim(), 'Methodology §5 Limited (instant grade lock map)')
-          : 'Methodology exact token (instant grade lock map)',
-        ...(exact === 'cleared' || exact === 'moderate' ? { stackCountExempt: true } : {}),
+        ...limitedFlag(raw.trim(), exact, 'Methodology exact token (instant grade lock map)'),
       },
     };
   }
@@ -189,13 +245,13 @@ function classify(raw: string, unclear: boolean): Classified {
         kind: 'locked',
         flag: {
           name: raw.trim(),
-          riskLevel: inherited,
-          source: inherited === 'cleared'
-            ? 'Methodology exact token (instant grade juice or base)'
-            : inherited === 'limited'
-              ? limitedSource(raw.trim(), 'Methodology exact token (instant grade inherited lock)')
+          ...limitedFlag(
+            raw.trim(),
+            inherited,
+            inherited === 'cleared'
+              ? 'Methodology exact token (instant grade juice or base)'
               : 'Methodology exact token (instant grade inherited lock)',
-          ...(inherited === 'cleared' || inherited === 'moderate' ? { stackCountExempt: true } : {}),
+          ),
         },
       };
     }
@@ -214,11 +270,7 @@ function classify(raw: string, unclear: boolean): Classified {
         kind: 'locked',
         flag: {
           name: raw.trim(),
-          riskLevel: tier,
-          source: tier === 'limited'
-            ? limitedSource(raw.trim(), 'Methodology exact token (instant grade close match)')
-            : 'Methodology exact token (instant grade close match)',
-          ...(tier === 'cleared' || tier === 'moderate' ? { stackCountExempt: true } : {}),
+          ...limitedFlag(raw.trim(), tier, 'Methodology exact token (instant grade close match)'),
         },
       };
     }

@@ -173,6 +173,15 @@ for (const name of ['sorbitol', 'sodium benzoate', 'mannitol']) {
   });
   if (generic) throw new Error(`${name} generic source counted`);
 }
+const sucroseStack = show('sucrose-stack', ['sucrose', 'sorbitol', 'sodium benzoate']);
+if (!sucroseStack.graded || sucroseStack.verdict !== 'caution') {
+  throw new Error(`sucrose stack ${JSON.stringify(sucroseStack)}`);
+}
+const tapioca = show('tapioca-syrup', ['tapioca syrup']);
+const tapiocaFlag = tapioca.flags.find((flag) => /tapioca syrup/i.test(flag.name));
+if (!tapiocaFlag || ingredientCountsTowardLimitedStack(tapiocaFlag)) {
+  throw new Error(`tapioca syrup counted ${JSON.stringify(tapioca)}`);
+}
 const twoLimited = show('two-counted-limited', ['sorbitol', 'sodium benzoate']);
 if (!twoLimited.graded || twoLimited.verdict !== 'caution') {
   throw new Error(`two counted limited ${JSON.stringify(twoLimited)}`);
