@@ -61,10 +61,7 @@ export function BeforeYouStartCard({
         </p>
         <div style={{ height: 1, background: '#e4ddd0', margin: '16px 0' }} />
         <p style={{ margin: 0 }}>
-          If you aren&apos;t sure whether a product is right for you, or whether you can take it with something else, check with your <strong>physician or pharmacist</strong> first.
-        </p>
-        <p style={{ margin: '14px 0 0' }}>
-          <strong>Do this no matter what grade the product has.</strong>
+          <strong>Always ask your physician or pharmacist</strong> whether a product is right for you, or whether you can take it with something else, regardless of how it&apos;s graded on Know Your Remedy.
         </p>
         {error ? <p role="alert" style={{ margin: '12px 0 0', color: '#8a3a32', fontSize: 14 }}>{error}</p> : null}
         <button

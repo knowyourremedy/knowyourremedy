@@ -29,6 +29,10 @@ assert.match(notice, /#27ae60/);
 assert.match(notice, /#c4a035/);
 assert.match(notice, /#c0392b/);
 assert.match(notice, /Before you start/);
+assert.match(notice, /Always ask your physician or pharmacist/);
+assert.match(notice, /regardless of how it&apos;s graded on Know Your Remedy/);
+assert.doesNotMatch(notice, /Do this no matter what grade/);
+assert.doesNotMatch(notice, /check with your/);
 assert.match(notice, /I understand/);
 assert.doesNotMatch(notice, /Escape/);
 
