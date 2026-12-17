@@ -26,7 +26,7 @@ export async function GET(request: Request) {
   if (!admin) return Response.json({ error: 'Barcode links are unavailable until the server key is set.' }, { status: 503 });
   const proposals = await admin
     .from('barcode_link_proposals')
-    .select('id, scanned_code, candidate_row_ids, match_results, reason, label_title, front_photo_path, created_at')
+    .select('id, scanned_code, candidate_row_ids, match_results, reason, label_title, front_photo_path, missing_photos, created_at')
     .eq('status', 'pending')
     .order('created_at', { ascending: false })
     .limit(50);
@@ -59,6 +59,7 @@ export async function GET(request: Request) {
         scannedCode: row.scanned_code,
         labelTitle: row.label_title ?? '',
         frontUrl,
+        missingPhotos: Array.isArray(row.missing_photos) ? row.missing_photos.filter((item: unknown): item is string => typeof item === 'string') : [],
         reason: row.reason,
         candidates: candidateIds.map((id) => {
           const record = byId.get(id);

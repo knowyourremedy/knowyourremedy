@@ -1,4 +1,4 @@
-import { labelFromStoredRead, planBarcodeLink, type BarcodeLinkRow } from '@/lib/scan/barcodeLink';
+import { AUTO_LINK_DAILY_LIMIT, labelFromStoredRead, planBarcodeLink, type BarcodeLinkPlan, type BarcodeLinkRow, type ScoredCandidate } from '@/lib/scan/barcodeLink';
 import { barcodeLookupKeys } from '@/lib/scan/liveCatalog';
 import { adminClient, bearerUser } from '@/lib/supabase/serverAuth';
 
@@ -79,21 +79,25 @@ function sameCandidates(stored: unknown, ids: string[]): boolean {
   return left.length === right.length && left.every((id, index) => id === right[index]);
 }
 
-export async function POST(request: Request) {
-  const user = await bearerUser(request);
+export async function postBarcodeLink(request: Request, injected?: {
+  user: { id: string; email: string };
+  admin: NonNullable<ReturnType<typeof adminClient>>;
+}): Promise<Response> {
+  const user = injected?.user ?? await bearerUser(request);
   if (!user) return Response.json({ error: 'Sign in first.' }, { status: 401 });
-  const admin = adminClient();
+  const admin = injected?.admin ?? adminClient();
   if (!admin) return Response.json({ action: 'skip' });
   const body = await request.json().catch(() => ({})) as { ref?: string };
   const ref = typeof body.ref === 'string' ? body.ref : '';
   if (!ref) return Response.json({ action: 'skip' });
   const stored = await admin
     .from('barcode_link_reads')
-    .select('id, user_id, scanned_code, brand, product_name, count_text, form, actives, inactives, front_photo_path, ingredients_photo_path, facts_photo_path, missing_photos')
+    .update({ used_at: new Date().toISOString() })
     .eq('id', ref)
     .eq('user_id', user.id)
-    .is('consumed_at', null)
+    .is('used_at', null)
     .gt('expires_at', new Date().toISOString())
+    .select('id, user_id, scanned_code, brand, product_name, count_text, form, actives, inactives, front_photo_path, ingredients_photo_path, facts_photo_path, missing_photos')
     .maybeSingle();
   if (stored.error || !stored.data) return Response.json({ action: 'skip' });
   const read = stored.data as StoredRead;
@@ -102,17 +106,33 @@ export async function POST(request: Request) {
   const brand = facts.label.brand.trim();
   const [brandRows, takenRows] = await Promise.all([
     brand
-      ? pageRows(admin, async (from, to) => admin.from('rating_records').select(COLUMNS).ilike('brand', brand).range(from, to))
+      ? pageRows(admin, async (from, to) => admin.from('rating_records').select(COLUMNS).ilike('brand', brand).order('id', { ascending: true }).range(from, to))
       : Promise.resolve({ rows: [] as BarcodeLinkRow[], error: false }),
     keys.length
-      ? pageRows(admin, async (from, to) => admin.from('rating_records').select(COLUMNS).or(keys.map((key) => `barcode.ilike.%${key}%`).join(',')).range(from, to))
+      ? pageRows(admin, async (from, to) => admin.from('rating_records').select(COLUMNS).or(keys.map((key) => `barcode.ilike.%${key}%`).join(',')).order('id', { ascending: true }).range(from, to))
       : Promise.resolve({ rows: [] as BarcodeLinkRow[], error: false }),
   ]);
   if (brandRows.error || takenRows.error) return Response.json({ action: 'skip' });
   const byId = new Map<string, BarcodeLinkRow>();
   for (const row of [...brandRows.rows, ...takenRows.rows]) byId.set(row.id, row);
-  const plan = planBarcodeLink(facts.code, facts.label, [...byId.values()]);
-  await admin.from('barcode_link_reads').update({ consumed_at: new Date().toISOString() }).eq('id', read.id).eq('user_id', user.id);
+  let plan: BarcodeLinkPlan = planBarcodeLink(facts.code, facts.label, [...byId.values()]);
+  if (plan.action === 'auto') {
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const recent = await admin
+      .from('barcode_link_log')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', user.id)
+      .eq('source', 'auto')
+      .gte('created_at', since);
+    const used = recent.count ?? 0;
+    if (!recent.error && used >= AUTO_LINK_DAILY_LIMIT) {
+      const held: ScoredCandidate = {
+        row: plan.row,
+        fields: { brand: true, name: true, sizeCount: true, actives: true, inactives: true, labelCount: '', rowCount: '' },
+      };
+      plan = { action: 'propose', code: plan.code, candidates: [held], reason: 'More than 20 automatic links in the last 24 hours' };
+    }
+  }
   if (plan.action === 'skip') return Response.json({ action: 'skip' });
   if (plan.action === 'auto') {
     const linked = await admin.rpc('link_empty_barcode', {
@@ -126,17 +146,20 @@ export async function POST(request: Request) {
     return Response.json({ action: 'linked' });
   }
   const candidateIds = plan.candidates.map((item) => item.row.id);
+  const candidateKey = [...candidateIds].sort().join('|');
   const pending = await admin
     .from('barcode_link_proposals')
     .select('id, candidate_row_ids')
     .eq('status', 'pending')
-    .eq('scanned_code', plan.code);
+    .eq('scanned_code', plan.code)
+    .eq('candidate_key', candidateKey);
   const existing = (pending.data ?? []).find((row) => sameCandidates(row.candidate_row_ids, candidateIds));
   if (existing) return Response.json({ action: 'proposed', id: existing.id });
   const missing = textList(read.missing_photos);
   const inserted = await admin.from('barcode_link_proposals').insert({
     scanned_code: plan.code,
     candidate_row_ids: candidateIds,
+    candidate_key: candidateKey,
     match_results: plan.candidates.map((item) => ({
       rowId: item.row.id,
       brand: item.fields.brand,
@@ -156,6 +179,22 @@ export async function POST(request: Request) {
     user_id: user.id,
     status: 'pending',
   });
-  if (inserted.error) return Response.json({ action: 'skip' });
+  if (inserted.error) {
+    if (inserted.error.code === '23505') {
+      const again = await admin
+        .from('barcode_link_proposals')
+        .select('id')
+        .eq('status', 'pending')
+        .eq('scanned_code', plan.code)
+        .eq('candidate_key', candidateKey)
+        .maybeSingle();
+      if (again.data?.id) return Response.json({ action: 'proposed', id: again.data.id });
+    }
+    return Response.json({ action: 'skip' });
+  }
   return Response.json({ action: 'proposed' });
+}
+
+export async function POST(request: Request) {
+  return postBarcodeLink(request);
 }

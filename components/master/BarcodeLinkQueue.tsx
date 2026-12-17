@@ -27,6 +27,7 @@ type Proposal = {
   scannedCode: string;
   labelTitle: string;
   frontUrl?: string;
+  missingPhotos?: string[];
   reason: string;
   candidates: Candidate[];
 };
@@ -37,6 +38,16 @@ function formatCode(digits: string): string {
   if (digits.length === 12) return `${digits.slice(0, 1)} ${digits.slice(1, 6)} ${digits.slice(6, 11)} ${digits.slice(11)}`;
   if (digits.length === 13) return `${digits.slice(0, 1)} ${digits.slice(1, 7)} ${digits.slice(7, 12)} ${digits.slice(12)}`;
   return digits;
+}
+
+const MISSING_PHOTO: Record<string, string> = {
+  front: 'Front photo missing',
+  ingredients: 'Ingredients photo missing',
+  facts: 'Facts photo missing',
+};
+
+function missingLines(names: string[] | undefined): string[] {
+  return (names ?? []).map((name) => MISSING_PHOTO[name] ?? `${name} photo missing`);
 }
 
 function isVerdict(value: string): value is Verdict {
@@ -72,11 +83,13 @@ function PhotoViewer({
   title,
   code,
   photos,
+  missing,
   onClose,
 }: {
   title: string;
   code: string;
   photos: ViewerPhoto[];
+  missing?: string[];
   onClose: () => void;
 }) {
   const [index, setIndex] = useState(0);
@@ -92,7 +105,7 @@ function PhotoViewer({
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  if (!photo) return null;
+  if (!photo && missingLines(missing).length === 0) return null;
   const frame = (
     <div className="fixed inset-0 z-[1800] bg-[#14201c] text-white flex flex-col" role="dialog" aria-modal="true" aria-label="Shopper photos">
       <div className="flex items-start justify-between gap-3 px-4 pt-[max(16px,env(safe-area-inset-top))] pb-2">
@@ -100,6 +113,7 @@ function PhotoViewer({
           <p className="text-[11px] tracking-wide text-white/70">SHOPPER PHOTOS · INSTANT GRADE</p>
           <h2 className="text-2xl font-serif leading-tight mt-1">{title}</h2>
           <p className="text-sm text-white/80 mt-1">Scanned barcode {formatCode(code)}</p>
+          {missingLines(missing).map((line) => <p key={line} className="text-sm text-[#f0c7c2] mt-1">{line}</p>)}
         </div>
         <button type="button" onClick={onClose} aria-label="Close" className="shrink-0 w-11 h-11 rounded-full text-2xl leading-none">×</button>
       </div>
@@ -137,25 +151,25 @@ function PhotoViewer({
       >
         {/* Signed review-inbox URLs are temporary and are not in the image config. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        {photo ? <img
           src={photo.url}
           alt={photo.label}
           draggable={false}
           style={{ transform: `scale(${scale})`, maxHeight: '100%', maxWidth: '100%', objectFit: 'contain', background: '#fff', borderRadius: 12 }}
-        />
-        {index < photos.length - 1 ? (
+        /> : <p className="text-lg">{missingLines(missing)[0]}</p>}
+        {photo && index < photos.length - 1 ? (
           <button type="button" aria-label="Next photo" onClick={() => { setScale(1); setIndex(index + 1); }} className="absolute right-3 w-10 h-10 rounded-full bg-black/35">›</button>
         ) : null}
       </div>
       <div className="pb-[max(18px,env(safe-area-inset-bottom))] text-center">
         <p className="text-xs text-white/70 mb-2">Pinch to zoom</p>
-        <p className="inline-block rounded-full bg-white/15 px-3 py-1 text-sm">{photo.label}</p>
+        {photo ? <p className="inline-block rounded-full bg-white/15 px-3 py-1 text-sm">{photo.label}</p> : null}
         <div className="flex justify-center gap-1.5 mt-3" aria-hidden="true">
           {photos.map((item, dot) => (
             <span key={item.label} className={`h-1.5 rounded-full ${dot === index ? 'w-5 bg-white' : 'w-1.5 bg-white/40'}`} />
           ))}
         </div>
-        <p className="text-sm mt-2">{index + 1} of {photos.length}</p>
+        {photos.length > 0 ? <p className="text-sm mt-2">{index + 1} of {photos.length}</p> : null}
         <p className="text-xs text-white/70">Swipe to see the other photos</p>
       </div>
     </div>
@@ -168,7 +182,7 @@ export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
   const [rows, setRows] = useState<Proposal[]>([]);
   const [note, setNote] = useState('');
   const [picked, setPicked] = useState<Record<string, string>>({});
-  const [viewer, setViewer] = useState<{ title: string; code: string; photos: ViewerPhoto[] } | null>(null);
+  const [viewer, setViewer] = useState<{ title: string; code: string; photos: ViewerPhoto[]; missing?: string[] } | null>(null);
   const [busy, setBusy] = useState('');
 
   useEffect(() => {
@@ -194,12 +208,17 @@ export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
     const response = await fetch(`/api/master/barcode-links/photos?id=${encodeURIComponent(proposal.id)}`, {
       headers: { Authorization: `Bearer ${access}` },
     });
-    const body = await response.json() as { photos?: ViewerPhoto[]; title?: string; scannedCode?: string; error?: string };
-    if (!response.ok || !body.photos?.length) {
+    const body = await response.json() as { photos?: ViewerPhoto[]; title?: string; scannedCode?: string; missing?: string[]; error?: string };
+    if (!response.ok || (!body.photos?.length && !body.missing?.length)) {
       setNote(body.error || 'Those photos are not available.');
       return;
     }
-    setViewer({ title: body.title || proposal.labelTitle, code: body.scannedCode || proposal.scannedCode, photos: body.photos });
+    setViewer({
+      title: body.title || proposal.labelTitle,
+      code: body.scannedCode || proposal.scannedCode,
+      photos: body.photos ?? [],
+      missing: body.missing ?? proposal.missingPhotos,
+    });
   }
 
   async function decide(proposal: Proposal, decision: 'approve' | 'reject') {
@@ -256,6 +275,7 @@ export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
                   <p className="text-[10px] tracking-wide text-[#6b756f]">SCANNED LABEL · FRONT PHOTO</p>
                   <p className="font-semibold leading-snug">{proposal.labelTitle}</p>
                   <p className="text-sm text-[#3a3a3a] mt-0.5">Scanned barcode {formatCode(proposal.scannedCode)}</p>
+                  {missingLines(proposal.missingPhotos).map((line) => <p key={line} className="text-sm text-[#a33b32] mt-1">{line}</p>)}
                 </div>
               </div>
               <p className="text-[10px] tracking-wide text-[#6b756f] mt-3">
@@ -310,7 +330,7 @@ export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
           );
         })}
       </ul>
-      {viewer ? <PhotoViewer title={viewer.title} code={viewer.code} photos={viewer.photos} onClose={() => setViewer(null)} /> : null}
+      {viewer ? <PhotoViewer title={viewer.title} code={viewer.code} photos={viewer.photos} missing={viewer.missing} onClose={() => setViewer(null)} /> : null}
     </section>
   );
 }

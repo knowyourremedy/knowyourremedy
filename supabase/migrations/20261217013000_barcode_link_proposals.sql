@@ -15,6 +15,7 @@ create table if not exists public.barcode_link_proposals (
   id uuid primary key default gen_random_uuid(),
   scanned_code text not null,
   candidate_row_ids jsonb not null,
+  candidate_key text not null default '',
   match_results jsonb not null,
   reason text not null,
   label_title text,
@@ -39,6 +40,10 @@ create table if not exists public.barcode_link_proposals (
 
 create index if not exists barcode_link_proposals_status_idx
   on public.barcode_link_proposals (status);
+
+create unique index if not exists barcode_link_proposals_pending_key_idx
+  on public.barcode_link_proposals (scanned_code, candidate_key)
+  where status = 'pending';
 
 create table if not exists public.barcode_link_log (
   id uuid primary key default gen_random_uuid(),
@@ -126,7 +131,7 @@ create table if not exists public.barcode_link_reads (
   facts_photo_path text,
   missing_photos jsonb not null default '[]'::jsonb,
   expires_at timestamptz not null,
-  consumed_at timestamptz,
+  used_at timestamptz,
   created_at timestamptz not null default now()
 );
 

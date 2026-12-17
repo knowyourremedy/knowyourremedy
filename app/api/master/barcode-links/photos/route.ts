@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   if (!id) return Response.json({ error: 'Missing proposal.' }, { status: 400 });
   const proposal = await admin
     .from('barcode_link_proposals')
-    .select('front_photo_path, ingredients_photo_path, facts_photo_path, label_title, scanned_code')
+    .select('front_photo_path, ingredients_photo_path, facts_photo_path, missing_photos, label_title, scanned_code')
     .eq('id', id)
     .maybeSingle();
   if (proposal.error || !proposal.data) return Response.json({ error: 'Those photos were not found.' }, { status: 404 });
@@ -27,9 +27,13 @@ export async function GET(request: Request) {
     if (signed.error || !signed.data?.signedUrl) continue;
     photos.push({ label, url: signed.data.signedUrl });
   }
+  const missing = Array.isArray(proposal.data.missing_photos)
+    ? proposal.data.missing_photos.filter((item: unknown): item is string => typeof item === 'string')
+    : [];
   return Response.json({
     title: proposal.data.label_title ?? '',
     scannedCode: proposal.data.scanned_code,
+    missing,
     photos,
   });
 }

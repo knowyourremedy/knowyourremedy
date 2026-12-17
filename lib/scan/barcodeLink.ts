@@ -36,6 +36,8 @@ export type ScoredCandidate = {
   fields: FieldFlags;
 };
 
+export const AUTO_LINK_DAILY_LIMIT = 20;
+
 export type BarcodeLinkPlan =
   | { action: 'skip' }
   | { action: 'auto'; row: BarcodeLinkRow; code: string }
@@ -60,9 +62,28 @@ const FORM_WORD = new Set([
   'count', 'ct', 'piece', 'pieces', 'packet', 'packets',
 ]);
 
+const VARIANT = new Set([
+  'er', 'xr', 'sr',
+  'cherry', 'grape', 'berry', 'orange', 'lemon', 'lime', 'mint', 'vanilla',
+  'chocolate', 'strawberry', 'unflavored', 'cinnamon', 'honey', 'apple',
+  'watermelon', 'raspberry', 'peppermint', 'spearmint', 'original', 'tropical',
+  'mixed', 'blueberry', 'mango', 'peach', 'banana', 'flavor', 'flavoured', 'flavored',
+]);
+
+/** Drop the pack count and package size. Keep 24 Hour, 3-in-1, B12, and 200 mg. */
+function nameSource(value: string): string {
+  let text = norm(value.replace(/['’]/g, ''));
+  text = text.replace(/\d+(?:\.\d+)?\s*fl\s*oz/g, ' ');
+  text = text.replace(/\d+(?:\.\d+)?\s*oz/g, ' ');
+  text = text.replace(/\d+(?:\.\d+)?\s*(?:ml|milliliters?)/g, ' ');
+  text = text.replace(new RegExp(`\\b\\d{1,4}\\s*(?:${COUNT_WORD.source})\\b`, 'g'), ' ');
+  text = text.replace(/(?<!in\s)\b\d{1,4}\s*$/g, ' ');
+  return text.replace(/\s+/g, ' ').trim();
+}
+
 function nameTokens(value: string): string[] {
-  return norm(value.replace(/['’]/g, '')).split(' ').filter((word) => (
-    word && !FILLER.has(word) && !FORM_WORD.has(word) && !UNIT.has(word) && !/^\d+(?:\.\d+)?$/.test(word)
+  return nameSource(value).split(' ').filter((word) => (
+    word && !FILLER.has(word) && !FORM_WORD.has(word) && !UNIT.has(word)
   ));
 }
 
@@ -79,9 +100,16 @@ export function nameFit(labelName: string, rowName: string, brand: string): 'exa
   const row = nameTokens(rowName);
   if (label.length === 0 || row.length === 0) return 'different';
   if (sameTokens(label, row)) return 'exact';
+  const onlyLabel = label.filter((token) => !row.includes(token));
+  const onlyRow = row.filter((token) => !label.includes(token));
+  const shared = label.filter((token) => row.includes(token));
+  const variantOrNumber = (token: string) => VARIANT.has(token) || /\d/.test(token);
+  if (shared.length > 0 && onlyLabel.length + onlyRow.length > 0 && [...onlyLabel, ...onlyRow].every(variantOrNumber)) {
+    return 'close';
+  }
   const brandWords = new Set(nameTokens(brand));
-  const shared = label.filter((token) => row.includes(token) && !brandWords.has(token));
-  if (shared.length === 0) return 'different';
+  const sharedProduct = label.filter((token) => row.includes(token) && !brandWords.has(token));
+  if (sharedProduct.length === 0) return 'different';
   return 'close';
 }
 
@@ -94,12 +122,25 @@ function addMeasure(found: Measure[], kind: Measure['kind'], value: number) {
   found.push({ kind, value });
 }
 
-/** Counts, and package sizes in fl oz, oz, mL, g, and mg. */
-export function readMeasures(text: string): Measure[] {
+const OZ_TO_MG = 28.3495 * 1000;
+
+function weightOunces(form: string, name: string): boolean {
+  const blob = `${form} ${name}`.toLowerCase();
+  if (/fl\.?\s*oz/.test(blob)) return false;
+  if (/\b(liquid|spray|syrup|solution|drops?|suspension)\b/.test(blob)) return false;
+  return /\b(creams?|ointments?|gels?|powders?)\b/.test(blob);
+}
+
+/** Counts, and package sizes in fl oz, oz, mL, g, and mg. Plain oz on a cream, ointment, gel, or powder is weight. */
+export function readMeasures(text: string, weightOz = false): Measure[] {
   const found: Measure[] = [];
   const source = text.replace(/fl\.?\s*oz/gi, ' floz ');
   for (const match of source.matchAll(/\b(\d+(?:\.\d+)?)\s*floz\b/gi)) addMeasure(found, 'ml', Number(match[1]) * ML_PER_FL_OZ);
-  for (const match of source.matchAll(/\b(\d+(?:\.\d+)?)\s*oz\b/gi)) addMeasure(found, 'ml', Number(match[1]) * ML_PER_FL_OZ);
+  for (const match of source.matchAll(/\b(\d+(?:\.\d+)?)\s*oz\b/gi)) {
+    const amount = Number(match[1]);
+    if (weightOz) addMeasure(found, 'mg', amount * OZ_TO_MG);
+    else addMeasure(found, 'ml', amount * ML_PER_FL_OZ);
+  }
   for (const match of source.matchAll(/\b(\d+(?:\.\d+)?)\s*(?:ml|milliliters?)\b/gi)) addMeasure(found, 'ml', Number(match[1]));
   for (const match of source.matchAll(/\b(\d+(?:\.\d+)?)\s*mg\b/gi)) addMeasure(found, 'mg', Number(match[1]));
   for (const match of source.matchAll(/\b(\d+(?:\.\d+)?)\s*g\b/gi)) addMeasure(found, 'mg', Number(match[1]) * 1000);
@@ -138,15 +179,22 @@ function shortSize(text: string): string {
   return bare ? bare[1] : '';
 }
 
-function sizeCompare(labelText: string, rowText: string): { match: boolean | null; label: string; row: string } {
-  const label = readMeasures(labelText);
-  const row = readMeasures(rowText);
-  const phrases = { label: shortSize(labelText), row: shortSize(rowText) };
-  if (label.length === 0 || row.length === 0) return { match: null, ...phrases };
-  const kinds = new Set<Measure['kind']>([...label.map((item) => item.kind), ...row.map((item) => item.kind)]);
+function sizeCompare(label: BarcodeLinkLabel, row: BarcodeLinkRow): { match: boolean | null; label: string; row: string } {
+  const labelWeight = weightOunces(label.form ?? '', label.productName);
+  const rowWeight = weightOunces(row.form ?? '', row.productName);
+  const labelMeasures = [...readMeasures(label.count, labelWeight), ...readMeasures(label.productName, labelWeight)];
+  const rowMeasures = readMeasures(row.productName, rowWeight);
+  const phrases = {
+    label: shortSize(label.count) || shortSize(label.productName),
+    row: shortSize(row.productName),
+  };
+  const labelSizes = labelMeasures;
+  const rowSizes = rowMeasures;
+  if (labelSizes.length === 0 || rowSizes.length === 0) return { match: null, ...phrases };
+  const kinds = new Set<Measure['kind']>([...labelSizes.map((item) => item.kind), ...rowSizes.map((item) => item.kind)]);
   for (const kind of kinds) {
-    const left = label.filter((item) => item.kind === kind);
-    const right = row.filter((item) => item.kind === kind);
+    const left = labelSizes.filter((item) => item.kind === kind);
+    const right = rowSizes.filter((item) => item.kind === kind);
     if (left.length === 0 || right.length === 0) return { match: false, ...phrases };
     const agreed = left.some((item) => right.some((other) => sameMeasure(kind, item.value, other.value)));
     if (!agreed) return { match: false, ...phrases };
@@ -214,6 +262,26 @@ function emptyBarcode(value: string | null | undefined): boolean {
   return !value || value.trim() === '';
 }
 
+/** First 6 digits of the 12-digit UPC, after a leading zero on EAN-13 or GTIN-14 is dropped. */
+export function manufacturerPrefix(raw: string): string | null {
+  let digits = raw.replace(/\D/g, '');
+  if (digits.length === 13 && digits.startsWith('0')) digits = digits.slice(1);
+  else if (digits.length === 14 && digits.startsWith('00')) digits = digits.slice(2);
+  else if (digits.length === 14) digits = digits.slice(1, 13);
+  else if (digits.length === 13) digits = digits.slice(0, 12);
+  if (digits.length < 6) return null;
+  return digits.slice(0, 6);
+}
+
+function prefixSeen(code: string, brand: string, rows: readonly BarcodeLinkRow[]): boolean {
+  const prefix = manufacturerPrefix(code);
+  if (!prefix || norm(brand) === '') return false;
+  return rows.some((row) => {
+    if (emptyBarcode(row.barcode) || norm(row.brand) !== norm(brand)) return false;
+    return (row.barcode ?? '').split(/\s+/).some((token) => manufacturerPrefix(token) === prefix);
+  });
+}
+
 function formsConflict(labelForm: string | undefined, rowForm: string | undefined): boolean {
   const left = baseForm(labelForm ?? '');
   const right = baseForm(rowForm ?? '');
@@ -223,7 +291,7 @@ function formsConflict(labelForm: string | undefined, rowForm: string | undefine
 
 function score(label: BarcodeLinkLabel, row: BarcodeLinkRow): FieldFlags {
   const fit = nameFit(label.productName, row.productName, label.brand);
-  const size = sizeCompare(`${label.count} ${label.productName}`, row.productName);
+  const size = sizeCompare(label, row);
   const name = fit === 'exact' && !formsConflict(label.form, row.form);
   return {
     brand: norm(label.brand) !== '' && norm(label.brand) === norm(row.brand),
@@ -281,6 +349,14 @@ export function planBarcodeLink(
     .filter((item) => item.fields.brand && item.fit !== 'different');
   if (candidates.length === 0 || candidates.length > 2) return { action: 'skip' };
   if (candidates.length === 1 && allMatch(candidates[0].fields)) {
+    if (!prefixSeen(code, label.brand, rows)) {
+      return {
+        action: 'propose',
+        code,
+        candidates: [{ row: candidates[0].row, fields: candidates[0].fields }],
+        reason: 'Barcode prefix not seen for this brand',
+      };
+    }
     return { action: 'auto', row: candidates[0].row, code };
   }
   return { action: 'propose', code, candidates, reason: reasonFor(candidates) };
