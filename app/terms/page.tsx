@@ -9,7 +9,7 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <AppShell>
-    <LegalPageLayout title="Terms of Service" lastUpdated="December 1, 2026">
+    <LegalPageLayout title="Terms of Service" lastUpdated="December 17, 2026">
 
       <p>
         These Terms of Service (&ldquo;Terms&rdquo;) are a contract between you and Know Your Remedy (&ldquo;Know Your Remedy,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) for the website at KnowYourRemedy.com, including the barcode scanner, search, Medicine Cabinet, Scan History, Instant Grade, and account features (the &ldquo;Services&rdquo;). By using the Services, or by creating an account, you agree to these Terms and to our Privacy Policy. If you do not agree, do not use the Services.
@@ -102,7 +102,7 @@ export default function TermsPage() {
         If you upload a product photo for Instant Grade or for catalog review, you represent that you took the photo, that you have the right to submit it, and that it does not include a person&rsquo;s face, a prescription label, or another personal document. Please photograph the product only.
       </p>
       <p>
-        You grant Know Your Remedy a non-exclusive, worldwide, royalty-free license to host, review, and store the photo, to read ingredient text from it, and to use the factual product data (such as the product name, barcode, and inactive ingredients) in the catalog. You keep ownership of your photo. We may decline or delete a photo that is not a product label. A user photo is not a public catalog grade until we review it. An Instant Grade result stays on that scan.
+        You grant Know Your Remedy a non-exclusive, worldwide, royalty-free license to host, review, and store the photo, to read ingredient text from it, and to use the factual product data (such as the product name, barcode, and inactive ingredients) in the catalog. You keep ownership of your photo. That license includes displaying a submitted product photo, after review, as the catalog image for that product. We may decline or delete a photo that is not a product label. A user photo is not a public catalog grade until we review it. An Instant Grade result stays on that scan.
       </p>
 
       <h2>9. Accounts, soft-launch invites, and subscriptions</h2>

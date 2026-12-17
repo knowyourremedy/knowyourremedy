@@ -9,7 +9,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <AppShell>
-    <LegalPageLayout title="Privacy Policy" lastUpdated="December 1, 2026">
+    <LegalPageLayout title="Privacy Policy" lastUpdated="December 17, 2026">
 
       <p>
         This Privacy Policy explains what Know Your Remedy (&ldquo;Know Your Remedy,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects when you use KnowYourRemedy.com, the barcode scanner, search, Medicine Cabinet, Scan History, Instant Grade, and accounts (the &ldquo;Services&rdquo;), and how we use it. If you do not agree, do not use the Services.
@@ -85,6 +85,9 @@ export default function PrivacyPage() {
       <h2>7. Security and retention</h2>
       <p>
         Pages are served over HTTPS. Passwords are hashed by Supabase Auth. Row-level security limits Cabinet and History rows to the signed-in account that owns them. Review-inbox photos sit in private storage that is not a public catalog.
+      </p>
+      <p>
+        A front-of-package photo you submit with a scan may, after review, be shown publicly as that product&rsquo;s image. Photos that show people are not used.
       </p>
       <p>
         We keep account information while the account is open. If you email <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a> and ask us to delete the account, we delete the personal information we hold for it within 30 days, except for records we must keep to comply with law, resolve a dispute, or prevent fraud. Local Cabinet and History on a signed-out browser stay on that device until you clear site data. No method of storage or transmission is perfectly secure.

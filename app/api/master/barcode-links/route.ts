@@ -1,4 +1,5 @@
 import { adminClient, requireMaster } from '@/lib/supabase/serverAuth';
+import { recordLogoFrontOffer } from '@/lib/scan/barcodePhotoOffer';
 
 const ROW_COLUMNS = 'id, "productName", brand, barcode, verdict';
 
@@ -95,7 +96,7 @@ export async function POST(request: Request) {
   }
   const proposal = await admin
     .from('barcode_link_proposals')
-    .select('id, scanned_code, candidate_row_ids, status')
+    .select('id, scanned_code, candidate_row_ids, front_photo_path, status')
     .eq('id', body.id)
     .maybeSingle();
   if (proposal.error || !proposal.data) return Response.json({ error: 'That proposal was not found.' }, { status: 404 });
@@ -143,5 +144,11 @@ export async function POST(request: Request) {
     decided_by: master.id,
     decided_at: now,
   }).eq('id', body.id).eq('status', 'pending');
+  await recordLogoFrontOffer(admin, {
+    rowId,
+    barcode: proposal.data.scanned_code,
+    source: 'master_approved',
+    frontPath: typeof proposal.data.front_photo_path === 'string' ? proposal.data.front_photo_path : null,
+  });
   return Response.json({ ok: true, status: 'approved' });
 }

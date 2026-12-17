@@ -3,13 +3,19 @@ import type { IngredientFlag, ProductImage } from '@/lib/ratingRecord';
 /** Public bucket for a front photo on a brand-new catalog row. Review-inbox stays private. */
 export const CATALOG_FRONT_BUCKET = 'product-photos';
 
+const SAFE_CATALOG_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 /**
- * Object key for a new `photo-<upc>` publish.
- * Any other id, including an existing catalog id, has no public path.
+ * Object key for a public front.
+ * A new `photo-<upc>` row keeps `photo-<upc>/front`.
+ * An existing catalog id gets `shopper/<id>/front` when the id is a single safe slug.
+ * Slashes, dots, and uppercase stay out, so a caller cannot climb out of the bucket.
  */
 export function catalogFrontObjectPath(ratingId: string): string | null {
-  if (!/^photo-\d{8,14}$/.test(ratingId)) return null;
-  return `${ratingId}/front`;
+  if (/^photo-\d{8,14}$/.test(ratingId)) return `${ratingId}/front`;
+  if (ratingId.startsWith('photo-')) return null;
+  if (!SAFE_CATALOG_ID.test(ratingId) || ratingId.length > 120) return null;
+  return `shopper/${ratingId}/front`;
 }
 
 export function catalogFrontPublicUrl(supabaseUrl: string, ratingId: string): string | null {
@@ -24,6 +30,7 @@ export function catalogFrontPublicUrl(supabaseUrl: string, ratingId: string): st
  * Master publish is the catalog shot for that new barcode, so the flag is true.
  */
 const CATALOG_FRONT_MARKER = `/storage/v1/object/public/${CATALOG_FRONT_BUCKET}/photo-`;
+const SHOPPER_FRONT_MARKER = `/storage/v1/object/public/${CATALOG_FRONT_BUCKET}/shopper/`;
 
 export function isCatalogFrontUrl(url: string | null | undefined): url is string {
   if (!url) return false;
@@ -37,13 +44,32 @@ export function catalogFrontProductImage(url: string): ProductImage | null {
   return { url: trimmed, source: 'catalog', verifiedSku: true };
 }
 
+export function isShopperFrontUrl(url: string | null | undefined): url is string {
+  if (!url) return false;
+  const trimmed = url.trim();
+  return trimmed.startsWith('https://') && trimmed.includes(SHOPPER_FRONT_MARKER) && !trimmed.includes('..');
+}
+
+/** Master-approved shopper front. `verifiedSku` is what lets the product page show it. */
+export function shopperFrontProductImage(url: string): ProductImage | null {
+  const trimmed = url.trim();
+  if (!isShopperFrontUrl(trimmed)) return null;
+  return { url: trimmed, source: 'shopper-scan', verifiedSku: true };
+}
+
+export function publishedFrontImage(url: string): ProductImage | null {
+  return catalogFrontProductImage(url) ?? shopperFrontProductImage(url);
+}
+
 /** Catalog pack photo for a history or search card. A letter tile and a scan thumb are not this. */
 export function catalogHistoryFront(
   record: { productImage?: ProductImage | null } | null | undefined,
 ): string {
   const image = record?.productImage;
-  if (!image || image.verifiedSku !== true || image.source !== 'catalog') return '';
-  return isCatalogFrontUrl(image.url) ? image.url : '';
+  if (!image || image.verifiedSku !== true) return '';
+  if (image.source === 'catalog' && isCatalogFrontUrl(image.url)) return image.url;
+  if (image.source === 'shopper-scan' && isShopperFrontUrl(image.url)) return image.url;
+  return '';
 }
 
 export type PublishedRatingInsert = {

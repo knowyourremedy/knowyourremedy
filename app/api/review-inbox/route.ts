@@ -5,8 +5,8 @@ import { reviewGate } from '@/lib/scan/reviewGate';
 import {
   CATALOG_FRONT_BUCKET,
   catalogFrontObjectPath,
-  catalogFrontProductImage,
   catalogFrontPublicUrl,
+  publishedFrontImage,
   publishedRatingInsert,
 } from '@/lib/scan/catalogFrontPhoto';
 import { canonicalBrand } from '@/lib/scan/brandNames';
@@ -56,7 +56,7 @@ function activesOf(value: FormDataEntryValue | null): { name: string; strength?:
   });
 }
 
-async function publicCatalogFront(
+export async function publicCatalogFront(
   admin: NonNullable<ReturnType<typeof adminClient>>,
   ratingId: string,
   frontPath: string,
@@ -79,7 +79,7 @@ async function publicCatalogFront(
     console.error('catalog front upload failed', uploaded.error.message);
     return null;
   }
-  return catalogFrontProductImage(publicUrl);
+  return publishedFrontImage(publicUrl);
 }
 
 async function verifiedConflict(

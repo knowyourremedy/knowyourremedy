@@ -1,4 +1,5 @@
 import { AUTO_LINK_DAILY_LIMIT, labelFromStoredRead, planBarcodeLink, type BarcodeLinkPlan, type BarcodeLinkRow, type ScoredCandidate } from '@/lib/scan/barcodeLink';
+import { recordLogoFrontOffer } from '@/lib/scan/barcodePhotoOffer';
 import { barcodeLookupKeys } from '@/lib/scan/liveCatalog';
 import { adminClient, bearerUser } from '@/lib/supabase/serverAuth';
 
@@ -143,6 +144,12 @@ export async function postBarcodeLink(request: Request, injected?: {
       actor: user.id,
     });
     if (linked.error || linked.data !== true) return Response.json({ action: 'skip' });
+    await recordLogoFrontOffer(admin, {
+      rowId: plan.row.id,
+      barcode: plan.code,
+      source: 'auto',
+      frontPath: read.front_photo_path,
+    });
     return Response.json({ action: 'linked' });
   }
   const candidateIds = plan.candidates.map((item) => item.row.id);

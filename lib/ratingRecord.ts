@@ -36,7 +36,7 @@ export type ActiveSafetyFlag = {
 // ─── Product images (Section 6 — catalog-first, hard requirement) ─
 export type ProductImage = {
   url: string;
-  source: 'catalog' | 'user';
+  source: 'catalog' | 'user' | 'shopper-scan';
   verifiedSku: boolean;  // true only if image is confirmed matched to exact barcode/SKU
 };
 
