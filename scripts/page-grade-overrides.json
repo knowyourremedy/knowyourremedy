@@ -1145,12 +1145,6 @@
     "agree": 0.973,
     "rows": 37
   },
-  "annatto extract": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 1,
-    "rows": 8
-  },
   "annatto extract for color": {
     "grade": "moderate",
     "counts": false,
@@ -1515,7 +1509,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 189
+    "rows": 190
   },
   "ascorbyl palmitate antioxidant": {
     "grade": "cleared",
@@ -2151,7 +2145,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 10
+    "rows": 11
   },
   "beta carotene coloring": {
     "grade": "cleared",
@@ -3993,7 +3987,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 496
+    "rows": 497
   },
   "carnauba wax organic": {
     "grade": "cleared",
@@ -4281,7 +4275,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 771
+    "rows": 772
   },
   "cellulose acetate": {
     "grade": "moderate",
@@ -5331,7 +5325,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 1133
+    "rows": 1134
   },
   "citric acid 0 1": {
     "grade": "cleared",
@@ -5536,12 +5530,6 @@
     "counts": false,
     "agree": 1,
     "rows": 2
-  },
-  "clove bud oil": {
-    "grade": "cleared",
-    "counts": false,
-    "agree": 1,
-    "rows": 3
   },
   "clove flower bud essence oil": {
     "grade": "cleared",
@@ -5829,7 +5817,7 @@
     "grade": "moderate",
     "counts": false,
     "agree": 1,
-    "rows": 243
+    "rows": 244
   },
   "color added": {
     "grade": "limited",
@@ -5965,6 +5953,12 @@
   },
   "colors added fruit juice vegetable juice": {
     "grade": "cleared",
+    "counts": false,
+    "agree": 1,
+    "rows": 1
+  },
+  "colors added including carmine": {
+    "grade": "moderate",
     "counts": false,
     "agree": 1,
     "rows": 1
@@ -6429,7 +6423,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 573
+    "rows": 574
   },
   "cryptoxanthin": {
     "grade": "cleared",
@@ -8073,7 +8067,7 @@
     "grade": "high",
     "counts": false,
     "agree": 1,
-    "rows": 25
+    "rows": 26
   },
   "fd c blue 2 carmine": {
     "grade": "high",
@@ -8097,7 +8091,7 @@
     "grade": "high",
     "counts": false,
     "agree": 1,
-    "rows": 115
+    "rows": 116
   },
   "fd c blue no 1 aluminum lake": {
     "grade": "high",
@@ -8181,7 +8175,7 @@
     "grade": "high",
     "counts": false,
     "agree": 1,
-    "rows": 23
+    "rows": 24
   },
   "fd c red 40 lake": {
     "grade": "high",
@@ -8193,7 +8187,7 @@
     "grade": "high",
     "counts": false,
     "agree": 1,
-    "rows": 10
+    "rows": 11
   },
   "fd c red no 40": {
     "grade": "high",
@@ -8265,7 +8259,7 @@
     "grade": "high",
     "counts": false,
     "agree": 1,
-    "rows": 35
+    "rows": 36
   },
   "fd c yellow 6 lake": {
     "grade": "high",
@@ -8426,8 +8420,8 @@
   "ferric oxide": {
     "grade": "moderate",
     "counts": false,
-    "agree": 1,
-    "rows": 9
+    "agree": 0.9,
+    "rows": 10
   },
   "ferric oxide red": {
     "grade": "limited",
@@ -9267,7 +9261,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 1266
+    "rows": 1269
   },
   "gelatin bovine": {
     "grade": "cleared",
@@ -9645,13 +9639,13 @@
     "grade": "limited",
     "counts": true,
     "agree": 1,
-    "rows": 26
+    "rows": 27
   },
   "glucose syrup": {
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 103
+    "rows": 104
   },
   "glucose syrup corn": {
     "grade": "cleared",
@@ -9693,7 +9687,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 1256
+    "rows": 1258
   },
   "glycerin usp": {
     "grade": "cleared",
@@ -9795,7 +9789,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 27
+    "rows": 28
   },
   "glyceryl monostearate se": {
     "grade": "cleared",
@@ -10779,7 +10773,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 32
+    "rows": 33
   },
   "honey granules": {
     "grade": "cleared",
@@ -10908,7 +10902,7 @@
     "rows": 9
   },
   "hydrochloric acid and or sodium hydroxide": {
-    "grade": "cleared",
+    "grade": "moderate",
     "counts": false,
     "agree": 1,
     "rows": 1
@@ -11060,7 +11054,7 @@
   "hydroxypropyl cellulose": {
     "grade": "moderate",
     "counts": false,
-    "agree": 0.995,
+    "agree": 0.917,
     "rows": 193
   },
   "hydroxypropyl gamma cyclodextrin": {
@@ -11145,7 +11139,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 663
+    "rows": 664
   },
   "hypromellose 2910": {
     "grade": "cleared",
@@ -12189,7 +12183,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 186
+    "rows": 187
   },
   "lactospore": {
     "grade": "cleared",
@@ -12291,7 +12285,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 113
+    "rows": 114
   },
   "lecithin soy": {
     "grade": "cleared",
@@ -12394,6 +12388,12 @@
     "counts": false,
     "agree": 1,
     "rows": 2
+  },
+  "lemon fruit juice": {
+    "grade": "cleared",
+    "counts": false,
+    "agree": 1,
+    "rows": 1
   },
   "lemon fruit juice powder": {
     "grade": "cleared",
@@ -13101,7 +13101,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 2107
+    "rows": 2109
   },
   "magnesium stearate vegetable source": {
     "grade": "cleared",
@@ -13244,7 +13244,7 @@
   "maltitol": {
     "grade": "limited",
     "counts": true,
-    "agree": 1,
+    "agree": 0.978,
     "rows": 46
   },
   "maltitol solution": {
@@ -13430,7 +13430,7 @@
   "mannitol": {
     "grade": "limited",
     "counts": true,
-    "agree": 0.992,
+    "agree": 0.985,
     "rows": 266
   },
   "mannitol complex": {
@@ -13737,7 +13737,7 @@
     "grade": "moderate",
     "counts": false,
     "agree": 1,
-    "rows": 9
+    "rows": 10
   },
   "melatonin": {
     "grade": "cleared",
@@ -13840,12 +13840,6 @@
     "counts": false,
     "agree": 1,
     "rows": 4
-  },
-  "methacrylic acid and ethyl acrylate copolymer dispersion": {
-    "grade": "moderate",
-    "counts": false,
-    "agree": 1,
-    "rows": 5
   },
   "methacrylic acid and methyl methacrylate copolymer": {
     "grade": "moderate",
@@ -14031,7 +14025,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 1583
+    "rows": 1584
   },
   "microcrystalline cellulose and carboxymethylcellulose sodium": {
     "grade": "cleared",
@@ -14712,8 +14706,8 @@
     "rows": 1
   },
   "natural artificial wild berry flavor": {
-    "grade": "limited",
-    "counts": true,
+    "grade": "cleared",
+    "counts": false,
     "agree": 1,
     "rows": 1
   },
@@ -14728,12 +14722,6 @@
     "counts": false,
     "agree": 1,
     "rows": 1
-  },
-  "natural berry flavor": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 1,
-    "rows": 7
   },
   "natural berry flavoring": {
     "grade": "limited",
@@ -14775,7 +14763,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 18
+    "rows": 19
   },
   "natural cherry flavor with other natural flavors": {
     "grade": "moderate",
@@ -14843,12 +14831,6 @@
     "agree": 1,
     "rows": 1
   },
-  "natural flavor": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 1,
-    "rows": 167
-  },
   "natural flavor orange": {
     "grade": "cleared",
     "counts": false,
@@ -14870,7 +14852,7 @@
   "natural flavors": {
     "grade": "limited",
     "counts": true,
-    "agree": 1,
+    "agree": 0.994,
     "rows": 637
   },
   "natural flavors blackberry raspberry strawberry": {
@@ -14958,8 +14940,8 @@
     "rows": 1
   },
   "natural ginger flavor": {
-    "grade": "limited",
-    "counts": true,
+    "grade": "cleared",
+    "counts": false,
     "agree": 1,
     "rows": 1
   },
@@ -14968,12 +14950,6 @@
     "counts": false,
     "agree": 1,
     "rows": 1
-  },
-  "natural grape flavor": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 1,
-    "rows": 5
   },
   "natural grape flavor with other natural flavors": {
     "grade": "cleared",
@@ -15017,12 +14993,6 @@
     "agree": 1,
     "rows": 1
   },
-  "natural lemon flavor": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 1,
-    "rows": 19
-  },
   "natural lemon flavor with other natural flavors": {
     "grade": "cleared",
     "counts": false,
@@ -15030,8 +15000,8 @@
     "rows": 3
   },
   "natural lemon lime flavor": {
-    "grade": "limited",
-    "counts": true,
+    "grade": "cleared",
+    "counts": false,
     "agree": 1,
     "rows": 2
   },
@@ -15124,12 +15094,6 @@
     "counts": false,
     "agree": 1,
     "rows": 7
-  },
-  "natural orange flavor": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 1,
-    "rows": 21
   },
   "natural orange flavor natural pink lemonade flavor": {
     "grade": "cleared",
@@ -15233,12 +15197,6 @@
     "agree": 1,
     "rows": 1
   },
-  "natural peppermint flavor": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 1,
-    "rows": 11
-  },
   "natural pineapple flavor": {
     "grade": "cleared",
     "counts": false,
@@ -15269,12 +15227,6 @@
     "agree": 1,
     "rows": 2
   },
-  "natural raspberry flavor": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 0.95,
-    "rows": 20
-  },
   "natural raspberry flavoring": {
     "grade": "cleared",
     "counts": false,
@@ -15298,12 +15250,6 @@
     "counts": false,
     "agree": 1,
     "rows": 1
-  },
-  "natural strawberry flavor": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 0.944,
-    "rows": 18
   },
   "natural strawberry flavor with other natural flavors": {
     "grade": "moderate",
@@ -15372,8 +15318,8 @@
     "rows": 2
   },
   "natural vanilla lavender flavor": {
-    "grade": "limited",
-    "counts": true,
+    "grade": "cleared",
+    "counts": false,
     "agree": 1,
     "rows": 3
   },
@@ -15384,8 +15330,8 @@
     "rows": 2
   },
   "natural watermelon flavor": {
-    "grade": "limited",
-    "counts": true,
+    "grade": "cleared",
+    "counts": false,
     "agree": 1,
     "rows": 1
   },
@@ -16841,18 +16787,6 @@
     "agree": 1,
     "rows": 1
   },
-  "organic flavor": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 1,
-    "rows": 6
-  },
-  "organic flavors": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 1,
-    "rows": 25
-  },
   "organic flax seed glycerin": {
     "grade": "limited",
     "counts": true,
@@ -17336,7 +17270,7 @@
   "organic natural flavors": {
     "grade": "moderate",
     "counts": false,
-    "agree": 1,
+    "agree": 0.917,
     "rows": 12
   },
   "organic natural lemon": {
@@ -18591,7 +18525,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 453
+    "rows": 454
   },
   "pectin apple citrus": {
     "grade": "cleared",
@@ -19191,7 +19125,7 @@
     "grade": "limited",
     "counts": true,
     "agree": 1,
-    "rows": 539
+    "rows": 541
   },
   "polyethylene glycol 300": {
     "grade": "limited",
@@ -19395,7 +19329,7 @@
     "grade": "limited",
     "counts": true,
     "agree": 1,
-    "rows": 252
+    "rows": 253
   },
   "polysorbate 85": {
     "grade": "limited",
@@ -19431,7 +19365,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 130
+    "rows": 131
   },
   "polyvinylpyrrolidone k90": {
     "grade": "cleared",
@@ -19845,7 +19779,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 192
+    "rows": 193
   },
   "pregelatinized starch maize": {
     "grade": "cleared",
@@ -20145,7 +20079,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 2474
+    "rows": 2475
   },
   "purified water usp": {
     "grade": "cleared",
@@ -20199,7 +20133,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 12
+    "rows": 13
   },
   "purple sweet potato juice color": {
     "grade": "cleared",
@@ -21320,7 +21254,7 @@
   "saccharin sodium": {
     "grade": "limited",
     "counts": true,
-    "agree": 1,
+    "agree": 0.974,
     "rows": 76
   },
   "saccharomyces cerevisiae": {
@@ -21711,7 +21645,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 33
+    "rows": 34
   },
   "shellac glaze": {
     "grade": "cleared",
@@ -21974,7 +21908,7 @@
   "sodium benzoate": {
     "grade": "limited",
     "counts": true,
-    "agree": 1,
+    "agree": 0.992,
     "rows": 258
   },
   "sodium benzoate preservative": {
@@ -22089,7 +22023,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 383
+    "rows": 384
   },
   "sodium citrate dihydrate": {
     "grade": "cleared",
@@ -22152,7 +22086,7 @@
     "rows": 51
   },
   "sodium hydroxide and or hydrochloric acid": {
-    "grade": "cleared",
+    "grade": "moderate",
     "counts": false,
     "agree": 1,
     "rows": 1
@@ -22185,7 +22119,7 @@
     "grade": "limited",
     "counts": true,
     "agree": 1,
-    "rows": 60
+    "rows": 61
   },
   "sodium lauryl sulphate": {
     "grade": "limited",
@@ -22511,12 +22445,6 @@
     "agree": 1,
     "rows": 10
   },
-  "sorbitol sorbitan solution": {
-    "grade": "limited",
-    "counts": true,
-    "agree": 1,
-    "rows": 44
-  },
   "sorbitol sorbitan solution usp": {
     "grade": "moderate",
     "counts": false,
@@ -22758,8 +22686,8 @@
     "rows": 2
   },
   "spirulina for color": {
-    "grade": "limited",
-    "counts": true,
+    "grade": "moderate",
+    "counts": false,
     "agree": 1,
     "rows": 2
   },
@@ -23199,7 +23127,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 0.981,
-    "rows": 566
+    "rows": 567
   },
   "sucrose distearate": {
     "grade": "moderate",
@@ -23265,7 +23193,7 @@
     "grade": "limited",
     "counts": true,
     "agree": 1,
-    "rows": 14
+    "rows": 15
   },
   "sugar spheres which contains liquid glucose starch maize and sucrose": {
     "grade": "moderate",
@@ -23421,7 +23349,7 @@
     "grade": "high",
     "counts": false,
     "agree": 0.993,
-    "rows": 278
+    "rows": 280
   },
   "tangeretin": {
     "grade": "cleared",
@@ -23733,7 +23661,7 @@
     "grade": "high",
     "counts": false,
     "agree": 1,
-    "rows": 634
+    "rows": 636
   },
   "titanium dioxide capsule coloring agent": {
     "grade": "high",
@@ -24021,7 +23949,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 87
+    "rows": 88
   },
   "triglycerides": {
     "grade": "limited",
@@ -24365,12 +24293,6 @@
     "agree": 1,
     "rows": 5
   },
-  "vegan capsule": {
-    "grade": "cleared",
-    "counts": false,
-    "agree": 1,
-    "rows": 14
-  },
   "vegan capsule hydroxypropyl methylcellulose water": {
     "grade": "cleared",
     "counts": false,
@@ -24436,12 +24358,6 @@
     "counts": false,
     "agree": 1,
     "rows": 1
-  },
-  "vegetable capsule": {
-    "grade": "cleared",
-    "counts": false,
-    "agree": 1,
-    "rows": 28
   },
   "vegetable capsule cellulose water": {
     "grade": "cleared",
@@ -24785,6 +24701,12 @@
     "agree": 1,
     "rows": 2
   },
+  "vegetable oil soybean oil and or medium chain triglycerides oil": {
+    "grade": "limited",
+    "counts": true,
+    "agree": 1,
+    "rows": 1
+  },
   "vegetable polysaccharide capsule": {
     "grade": "cleared",
     "counts": false,
@@ -24820,12 +24742,6 @@
     "counts": true,
     "agree": 1,
     "rows": 1
-  },
-  "vegetarian capsule": {
-    "grade": "cleared",
-    "counts": false,
-    "agree": 1,
-    "rows": 7
   },
   "vegetarian capsule cellulose water": {
     "grade": "cleared",
@@ -24888,7 +24804,7 @@
     "rows": 1
   },
   "veggie softgel": {
-    "grade": "cleared",
+    "grade": "moderate",
     "counts": false,
     "agree": 1,
     "rows": 1
@@ -25443,7 +25359,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 756
+    "rows": 758
   },
   "water aqua": {
     "grade": "cleared",
@@ -25947,7 +25863,7 @@
     "grade": "cleared",
     "counts": false,
     "agree": 1,
-    "rows": 79
+    "rows": 80
   },
   "yellow dock root": {
     "grade": "cleared",

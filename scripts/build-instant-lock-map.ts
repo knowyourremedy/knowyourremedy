@@ -77,6 +77,22 @@ function scopeOf(file: string, name: string, why = ''): Scope {
   return 'inactive';
 }
 
+const NAMED_FRUITS = [
+  'lemon', 'lime', 'orange', 'berry', 'berries', 'strawberry', 'raspberry', 'blueberry',
+  'blackberry', 'cherry', 'apple', 'grape', 'mango', 'peach', 'pineapple', 'watermelon',
+  'banana', 'cranberry', 'pomegranate', 'passionfruit', 'grapefruit', 'tangerine', 'pear',
+  'plum', 'apricot', 'kiwi', 'melon', 'guava', 'papaya', 'coconut', 'acai', 'citrus',
+];
+
+/** Dec 17, 2026. A flavor that names a fruit is Cleared on its own. Not natural flavors. */
+export function isNamedFruitFlavorKey(key: string): boolean {
+  if (!/\bflavou?r$/.test(key)) return false;
+  if (/^(organic |natural )?(and )?flavou?r$/.test(key)) return false;
+  if (key === 'natural flavor' || key === 'natural flavors' || key === 'organic flavor' || key === 'organic flavors' || key === 'flavor' || key === 'flavors') return false;
+  if (/\bartificial\b|\bother natural\b|\bnatural flavors\b/.test(key)) return false;
+  return NAMED_FRUITS.some((fruit) => key.includes(fruit));
+}
+
 function cleanToken(raw: string): string {
   return raw
     .replace(/["“”]/g, '')
@@ -589,16 +605,35 @@ for (const [key, counts] of catalogGrades) {
   }
 }
 
+// t519u. Brandon's token approvals. These win over a page override and a rebuild.
+const T519U_PINNED = new Map<string, Tier>([
+  ['natural peppermint flavor', 'cleared'],
+  ['spearmint flavor', 'cleared'],
+  ['hydrochloric acid and or sodium hydroxide', 'cleared'],
+  ['sodium hydroxide and or hydrochloric acid', 'cleared'],
+  ['spirulina for color', 'limited'],
+  ['methacrylic acid and ethyl acrylate copolymer dispersion', 'moderate'],
+]);
+
 // Product-page grades. A token whose page grade agrees on 90% or more of the
 // rows it appears on takes that grade. scripts/page-grade-scan.ts writes the file.
 const pageOverridePath = 'scripts/page-grade-overrides.json';
 const pageNoncounting: string[] = [];
 const pageCounting: string[] = [];
-const activeOrForm = new Set(excluded.filter((item) => item.scope === 'active' || item.scope === 'form').map((item) => item.token));
+const formOnly = new Set(excluded.filter((item) => item.scope === 'form').map((item) => item.token));
+const activeOnly = new Set(excluded.filter((item) => item.scope === 'active').map((item) => item.token));
 if (existsSync(pageOverridePath)) {
   const pageOverrides = JSON.parse(readFileSync(pageOverridePath, 'utf8')) as Record<string, { grade: Tier; counts: boolean }>;
   for (const [key, override] of Object.entries(pageOverrides)) {
-    if (key === 'beta carotene' || activeOrForm.has(key)) continue;
+    if (
+      key === 'beta carotene'
+      || key === 'caramel color'
+      || key === 'caramel liquid'
+      || key === 'natural caramel color'
+      || T519U_PINNED.has(key)
+      || formOnly.has(key)
+    ) continue;
+    if (activeOnly.has(key) && !locks.has(key)) continue;
     locks.set(key, override.grade);
     for (let index = conflicts.length - 1; index >= 0; index -= 1) {
       if (conflicts[index].token === key) conflicts.splice(index, 1);
@@ -631,6 +666,30 @@ for (const key of [
   }
 }
 locks.set('beta carotene', 'limited');
+// Live pages grade natural caramel color Avoid. Caramel liquid stays its own lock.
+locks.set('natural caramel color', 'high');
+// t514u. Plain caramel with no color word is cooked sugar, Cleared.
+// Caramel (Color) normalizes to "caramel color" and stays Avoid.
+locks.set('caramel', 'cleared');
+for (const shell of ['vegan capsule', 'veggie softgel', 'vegetable capsule', 'vegetarian capsule']) {
+  locks.set(shell, 'cleared');
+}
+for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+  if (conflicts[index].token === 'natural caramel color') conflicts.splice(index, 1);
+}
+for (const key of [...locks.keys()]) {
+  if (!isNamedFruitFlavorKey(key)) continue;
+  locks.set(key, 'cleared');
+  for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+    if (conflicts[index].token === key) conflicts.splice(index, 1);
+  }
+}
+for (const [key, grade] of T519U_PINNED) {
+  locks.set(key, grade);
+  for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+    if (conflicts[index].token === key) conflicts.splice(index, 1);
+  }
+}
 const noncounting = pageNoncounting
   .filter((key) => key !== 'beta carotene' && locks.get(key) === 'limited')
   .sort();

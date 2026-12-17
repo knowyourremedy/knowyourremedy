@@ -1,17 +1,21 @@
 /**
- * Read the product page grade for every catalog row in the repo.
+ * Read the product page grade for every catalog row.
  *
- * presentRatingRecord / withPreviewHonestNote is the page shoppers see.
- * A normalized inactive token whose grade and stack-count agree on 90% or
- * more of the rows it appears on is written to scripts/page-grade-overrides.json.
- * scripts/build-instant-lock-map.ts applies that file as the last lock layer.
+ * Live rating_records win when NEXT_PUBLIC_SUPABASE_URL and
+ * NEXT_PUBLIC_SUPABASE_ANON_KEY are set. --snapshot <json> uses that file.
+ * The repo catalog is the fallback when neither is present.
  *
- * The batch196 barcode check rejects a two-code field. This script skips that
- * check in memory so the rest of the catalog can load. It does not edit the catalog.
+ * presentRatingRecord is the page shoppers see. A normalized inactive token
+ * whose grade and stack-count agree on 90% or more of its rows is written to
+ * scripts/page-grade-overrides.json. The lock-map build applies that file last.
+ *
+ * The repo catalog's self-checks throw on a few draft rows. This script skips
+ * those throws in memory. It does not edit the catalog or rating_records.
  */
 import fs from 'node:fs';
 import { writeFileSync } from 'node:fs';
 import { computeVerdictFromInactiveIngredients } from '../lib/scan-preview/verdictFromFlags';
+import type { RatingRecord } from '../lib/ratingRecord';
 
 const readFileSync = fs.readFileSync;
 fs.readFileSync = function (path, options) {
@@ -30,6 +34,32 @@ type PageRow = {
   names: string[];
 };
 
+export type CatalogSource = 'live' | 'snapshot' | 'repo';
+
+function snapshotPath(argv: string[]): string | undefined {
+  const index = argv.indexOf('--snapshot');
+  return index >= 0 ? argv[index + 1] : undefined;
+}
+
+export async function loadCatalogRecords(argv = process.argv.slice(2)): Promise<{ records: RatingRecord[]; source: CatalogSource }> {
+  const snapshot = snapshotPath(argv);
+  if (snapshot) {
+    const parsed = JSON.parse(readFileSync(snapshot, 'utf8')) as RatingRecord[];
+    if (!Array.isArray(parsed)) throw new Error('--snapshot must be a JSON array of rating records');
+    return { records: parsed, source: 'snapshot' };
+  }
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (url && key) {
+    const { fetchAllRatingRecords } = await import('../lib/ratings/supabaseRatings');
+    const result = await fetchAllRatingRecords();
+    if (!result.ok) throw new Error(result.error);
+    return { records: result.records, source: 'live' };
+  }
+  const { allPreviewCatalogRecords } = await import('../lib/scan-preview/previewCatalog');
+  return { records: allPreviewCatalogRecords(), source: 'repo' };
+}
+
 function normalizeIngredient(raw: string): string {
   return raw
     .toLowerCase()
@@ -40,14 +70,15 @@ function normalizeIngredient(raw: string): string {
 }
 
 async function main() {
-  const [{ allPreviewCatalogRecords }, { presentRatingRecord }, { ingredientCountsTowardLimitedStack }, { instantGradeFromLines }] = await Promise.all([
-    import('../lib/scan-preview/previewCatalog'),
+  const [{ presentRatingRecord }, { ingredientCountsTowardLimitedStack }, { instantGradeFromLines }] = await Promise.all([
     import('../lib/ratings/useRatingCatalog'),
     import('../lib/scan-preview/limitedStackEligibility'),
     import('../lib/scan/gradeRules'),
   ]);
 
-  const records = allPreviewCatalogRecords().filter((record) => record.inactiveIngredients.length > 0);
+  const loaded = await loadCatalogRecords();
+  console.error(`catalog source ${loaded.source} rows ${loaded.records.length}`);
+  const records = loaded.records.filter((record) => record.inactiveIngredients.length > 0);
   const tallies = new Map<string, Map<string, number>>();
   const rows: PageRow[] = [];
   const mismatches: Array<{ id: string; page: string; scan: string | null; tokens: string[] }> = [];
@@ -68,7 +99,7 @@ async function main() {
       bucket.set(stamp, (bucket.get(stamp) ?? 0) + 1);
       tallies.set(key, bucket);
     }
-    const scan = instantGradeFromLines(names);
+    const scan = instantGradeFromLines(names, []);
     const scanVerdict = scan.graded ? scan.verdict : null;
     const fromFlags = computeVerdictFromInactiveIngredients(shown.inactiveIngredients, shown.activeSafetyFlag).verdict;
     if (fromFlags !== shown.verdict) frozenVerdict += 1;
@@ -122,13 +153,17 @@ async function main() {
     records: records.length,
     tokens: tallies.size,
     overrides: Object.keys(ordered).length,
+    source: loaded.source,
     scanPageMismatches: pageMismatches,
     frozenVerdict: frozenVerdict,
     seconds: Math.round((Date.now() - started) / 1000),
   }));
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+const entry = process.argv[1] ?? '';
+if (entry.endsWith('page-grade-scan.ts') || entry.endsWith('page-grade-scan.js')) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
