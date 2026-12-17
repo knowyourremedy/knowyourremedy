@@ -9,6 +9,8 @@ const STEVIA =
   'Stevia leaf extract. It adds sweetness to the product. Stevia leaf extract is graded Limited because it is a purified extract of the stevia leaf (EFSA 2010 re-evaluation of steviol glycosides; treated as Limited under the stevia-extract lock).';
 const STEVIOL =
   'Steviol glycosides from rebaudioside M. It adds sweetness to the product. Steviol glycosides are graded Limited because they are the purified sweet compounds from stevia (EFSA 2010 re-evaluation; same Limited lock as stevia leaf extract).';
+const COLOR_WHY =
+  'Beta-carotene used as a color. It gives the product its color. Beta-carotene used as a color is graded Caution, the same as Beta Carotene (For Color). It does not count as Limited.';
 
 export const T220U: Record<string, Lock> = {
   'Vegetable Cellulose (Capsule)': {
@@ -18,11 +20,9 @@ export const T220U: Record<string, Lock> = {
   },
   'L-Leucine Complex': { grade: 'cleared', counts: false, why: LEUCINE },
   'L- Leucine Complex': { grade: 'cleared', counts: false, why: LEUCINE },
-  'Beta-Carotene (color)': {
-    grade: 'cleared',
-    counts: false,
-    why: 'Beta-carotene used as a color. It is a plant-derived pigment that gives the product its color.',
-  },
+  'Beta-Carotene (color)': { grade: 'moderate', counts: false, why: COLOR_WHY },
+  'beta carotene (color)': { grade: 'moderate', counts: false, why: COLOR_WHY },
+  'beta-carotene color': { grade: 'moderate', counts: false, why: COLOR_WHY },
   'Crystallized Orange Flavor (citric acid, orange fruit juice, orange peel oil)': {
     grade: 'cleared',
     counts: false,
@@ -94,6 +94,11 @@ if (t220uLock('Stevia Leaf Extract')?.grade !== 'limited' || t220uLock('Stevia L
   throw new Error('t220u stevia');
 }
 if (t220uLock('Steviol Glycosides (Rebaudioside M)')?.why !== STEVIOL) throw new Error('t220u steviol');
-if (t220uLock('Beta-Carotene (color)')?.grade !== 'cleared') throw new Error('t220u carotene');
+if (t220uLock('Beta-Carotene (color)')?.grade !== 'moderate' || t220uLock('Beta-Carotene (color)')?.counts !== false) {
+  throw new Error('t220u carotene');
+}
+if (t220uLock('beta carotene (color)')?.grade !== 'moderate' || t220uLock('beta-carotene color')?.counts !== false) {
+  throw new Error('t220u carotene spelling');
+}
 if (t220uLock('rebaudioside m')) throw new Error('t220u bare reb');
 if (t220uLock('beta carotene')) throw new Error('t220u bare carotene');

@@ -20,7 +20,7 @@ assertClean('cellulose capsule (cellulose, water)');
 assertClean('hypromellose capsule (hypromellose, water)');
 
 const color = graded('Beta-Carotene (color)');
-if (!color.graded || color.verdict !== 'clean' || color.flags.length !== 1 || color.flags[0]?.riskLevel !== 'cleared') {
+if (!color.graded || color.verdict !== 'caution' || color.flags.length !== 1 || color.flags[0]?.riskLevel !== 'moderate') {
   throw new Error(`Beta-Carotene (color) changed ${color.verdict} ${color.flags.map((flag) => flag.name).join('|')}`);
 }
 if (splitLockedCompound('Beta-Carotene (color)') !== null) {

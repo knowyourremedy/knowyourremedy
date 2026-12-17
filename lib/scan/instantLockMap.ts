@@ -307,7 +307,7 @@ export const INSTANT_LOCKS: Record<string, RiskLevel> = {
   "berry flavors with other natural flavors": "limited",
   "beta carotene": "limited",
   "beta carotene as a color additive": "moderate",
-  "beta carotene color": "cleared",
+  "beta carotene color": "moderate",
   "beta carotene coloring": "limited",
   "beta carotene for color": "limited",
   "beta cyclodextrin": "cleared",

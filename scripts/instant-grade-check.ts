@@ -66,7 +66,7 @@ expectGrade('sodium hydroxide', 'caution', 'moderate');
 expectGrade('carmine color', 'caution', 'limited');
 expectGrade('polyvinylpyrrolidone', 'caution', 'limited');
 expectGrade('brown rice protein', 'caution', 'limited');
-expectGrade('Beta-Carotene (color)', 'clean', 'cleared');
+expectGrade('Beta-Carotene (color)', 'caution', 'moderate');
 expectGrade('grain alcohol (10%)', 'clean', 'cleared');
 expectGrade('Grain alcohol (40-45%)', 'clean', 'cleared');
 expectGrade('D-limonene oil', 'clean', 'cleared');
