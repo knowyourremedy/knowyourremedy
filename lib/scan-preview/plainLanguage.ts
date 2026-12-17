@@ -2822,6 +2822,23 @@ export function plainIngredientWhy(ingredient: IngredientFlag): string | null {
     );
   }
 
+  if (
+    n === 'beta carotene color'
+    || n === 'beta carotene coloring'
+    || n === 'beta carotene colour'
+    || n === 'beta carotene colouring'
+    || n === 'beta carotene for color'
+    || n === 'beta carotene for coloring'
+    || n === 'beta carotene for colour'
+    || n === 'beta carotene for colouring'
+    || n === 'beta carotene as a color additive'
+    || n === 'beta carotene as a colour additive'
+    || n === 'beta carotene as color'
+    || n === 'beta carotene as colour'
+  ) {
+    return 'Beta-carotene used as a color. It gives the product its color. No locked source flags it as harmful when used as a color, so it is Cleared and does not count.';
+  }
+
   if (/beta carotene|beta-carotene|carotene/.test(n) || /beta carotene/.test(n)) {
     return close(
       'Beta-carotene here is a color, not the vitamin dose. A large French study linked higher intake of some natural colors, including beta-carotene, with higher rates of cancer and type 2 diabetes. That link is not proof of cause.',

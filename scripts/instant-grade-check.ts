@@ -66,9 +66,31 @@ expectGrade('sodium hydroxide', 'caution', 'moderate');
 expectGrade('carmine color', 'caution', 'limited');
 expectGrade('polyvinylpyrrolidone', 'caution', 'limited');
 expectGrade('brown rice protein', 'caution', 'limited');
-expectGrade('Beta-Carotene (color)', 'caution', 'moderate');
-expectGrade('Beta Carotene (For Color)', 'caution', 'moderate');
-expectGrade('beta carotene coloring', 'caution', 'moderate');
+for (const spelling of [
+  'Beta Carotene (For Color)',
+  'beta carotene (for color)',
+  'beta-carotene (for color)',
+  'Beta-Carotene (color)',
+  'beta carotene (color)',
+  'beta carotene color',
+  'Beta Carotene (coloring)',
+  'beta carotene coloring',
+  'beta carotene as a color additive',
+  'Beta-carotene (colour)',
+  'beta carotene for colouring',
+]) {
+  expectGrade(spelling, 'clean', 'cleared');
+}
+expectGrade('beta carotene', 'caution', 'limited');
+expectGrade('Beta-Carotene', 'caution', 'limited');
+const colorStack = show('color-carotene-stack', [
+  'natural flavors',
+  'brown rice protein',
+  'Beta Carotene (For Color)',
+]);
+if (!colorStack.graded || colorStack.verdict !== 'caution') {
+  throw new Error(`color carotene stack ${JSON.stringify(colorStack)}`);
+}
 expectGrade('grain alcohol (10%)', 'clean', 'cleared');
 expectGrade('Grain alcohol (40-45%)', 'clean', 'cleared');
 expectGrade('D-limonene oil', 'clean', 'cleared');

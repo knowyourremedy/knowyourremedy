@@ -1303,7 +1303,6 @@ const T164U_LIMITED = new Set([
   'sorbitol sorbitan solution',
   'alcohol denat.',
   'ammonium hydroxide',
-  'beta carotene (for color)',
   'isopropyl alcohol',
   'rice bran wax',
   'annatto',
@@ -1418,7 +1417,6 @@ const T166U_LIMITED = new Set([
   'paraffin',
   'polyoxyl 20 cetostearyl ether',
   'artificial flavor',
-  'beta-carotene (for color)',
   'caprylyl glycol',
   'edible ink',
   'sorbitol sorbitan',
@@ -1661,6 +1659,24 @@ export function isT171uLimitedName(name: string): boolean {
   return T171U_LIMITED.has(t171uToken(name));
 }
 
+/** Dec 17, 2026. Beta-carotene printed only as a color. Bare beta carotene is not this. */
+export function isColorOnlyBetaCarotene(name: string): boolean {
+  const n = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!/^beta carotene\b/.test(n) || /\bvitamin\b/.test(n)) return false;
+  return n === 'beta carotene color'
+    || n === 'beta carotene coloring'
+    || n === 'beta carotene colour'
+    || n === 'beta carotene colouring'
+    || n === 'beta carotene for color'
+    || n === 'beta carotene for coloring'
+    || n === 'beta carotene for colour'
+    || n === 'beta carotene for colouring'
+    || n === 'beta carotene as a color additive'
+    || n === 'beta carotene as a colour additive'
+    || n === 'beta carotene as color'
+    || n === 'beta carotene as colour';
+}
+
 /** t332u. Vitamin A printed as beta carotene is the vitamin source, not the color lock. */
 export function isVitaminAFromBetaCarotene(name: string): boolean {
   const n = name.trim().toLowerCase();
@@ -1670,6 +1686,7 @@ export function isVitaminAFromBetaCarotene(name: string): boolean {
 
 export function ingredientCountsTowardLimitedStack(ingredient: IngredientFlag): boolean {
   if (isVitaminAFromBetaCarotene(ingredient.name)) return false;
+  if (isColorOnlyBetaCarotene(ingredient.name)) return false;
   if (/founder lock t317u/i.test(ingredient.source ?? '')) {
     return ingredient.riskLevel === 'limited' && !ingredient.stackCountExempt;
   }

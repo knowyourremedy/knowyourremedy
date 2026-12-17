@@ -1,4 +1,5 @@
 import type { IngredientFlag, RatingRecord, RiskLevel } from '../ratingRecord';
+import { isColorOnlyBetaCarotene } from './limitedStackEligibility';
 import { computeVerdictFromInactiveIngredients } from './verdictFromFlags';
 
 type Lock = { grade: RiskLevel; why: string; counts: boolean };
@@ -10,7 +11,7 @@ const STEVIA =
 const STEVIOL =
   'Steviol glycosides from rebaudioside M. It adds sweetness to the product. Steviol glycosides are graded Limited because they are the purified sweet compounds from stevia (EFSA 2010 re-evaluation; same Limited lock as stevia leaf extract).';
 const COLOR_WHY =
-  'Beta-carotene used as a color. It gives the product its color. Beta-carotene used as a color is graded Caution, the same as Beta Carotene (For Color). It does not count as Limited.';
+  'Beta-carotene used as a color. It gives the product its color. No locked source flags it as harmful when used as a color, so it is Cleared and does not count.';
 
 export const T220U: Record<string, Lock> = {
   'Vegetable Cellulose (Capsule)': {
@@ -20,9 +21,16 @@ export const T220U: Record<string, Lock> = {
   },
   'L-Leucine Complex': { grade: 'cleared', counts: false, why: LEUCINE },
   'L- Leucine Complex': { grade: 'cleared', counts: false, why: LEUCINE },
-  'Beta-Carotene (color)': { grade: 'moderate', counts: false, why: COLOR_WHY },
-  'beta carotene (color)': { grade: 'moderate', counts: false, why: COLOR_WHY },
-  'beta-carotene color': { grade: 'moderate', counts: false, why: COLOR_WHY },
+  'Beta-Carotene (color)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta carotene (color)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta-carotene color': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta carotene color': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'Beta Carotene (For Color)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta carotene (for color)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta-carotene (for color)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'Beta Carotene (coloring)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta carotene coloring': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta carotene as a color additive': { grade: 'cleared', counts: false, why: COLOR_WHY },
   'Crystallized Orange Flavor (citric acid, orange fruit juice, orange peel oil)': {
     grade: 'cleared',
     counts: false,
@@ -43,7 +51,10 @@ export const T220U: Record<string, Lock> = {
 };
 
 export function t220uLock(name: string): Lock | undefined {
-  return T220U[name.trim()];
+  const exact = T220U[name.trim()];
+  if (exact) return exact;
+  if (isColorOnlyBetaCarotene(name)) return { grade: 'cleared', counts: false, why: COLOR_WHY };
+  return undefined;
 }
 
 const SOURCE: Record<RiskLevel, string> = {
@@ -94,11 +105,23 @@ if (t220uLock('Stevia Leaf Extract')?.grade !== 'limited' || t220uLock('Stevia L
   throw new Error('t220u stevia');
 }
 if (t220uLock('Steviol Glycosides (Rebaudioside M)')?.why !== STEVIOL) throw new Error('t220u steviol');
-if (t220uLock('Beta-Carotene (color)')?.grade !== 'moderate' || t220uLock('Beta-Carotene (color)')?.counts !== false) {
-  throw new Error('t220u carotene');
-}
-if (t220uLock('beta carotene (color)')?.grade !== 'moderate' || t220uLock('beta-carotene color')?.counts !== false) {
-  throw new Error('t220u carotene spelling');
+for (const spelling of [
+  'Beta Carotene (For Color)',
+  'beta carotene (for color)',
+  'beta-carotene (for color)',
+  'Beta-Carotene (color)',
+  'beta carotene (color)',
+  'beta carotene color',
+  'beta-carotene color',
+  'Beta Carotene (coloring)',
+  'beta carotene coloring',
+  'beta carotene as a color additive',
+  'Beta-carotene (colour)',
+]) {
+  const lock = t220uLock(spelling);
+  if (lock?.grade !== 'cleared' || lock.counts !== false || lock.why !== COLOR_WHY) {
+    throw new Error(`t220u carotene ${spelling}`);
+  }
 }
 if (t220uLock('rebaudioside m')) throw new Error('t220u bare reb');
 if (t220uLock('beta carotene')) throw new Error('t220u bare carotene');

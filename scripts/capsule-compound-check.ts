@@ -19,12 +19,28 @@ assertClean('vegetarian capsule (cellulose, USP purified water)');
 assertClean('cellulose capsule (cellulose, water)');
 assertClean('hypromellose capsule (hypromellose, water)');
 
-const color = graded('Beta-Carotene (color)');
-if (!color.graded || color.verdict !== 'caution' || color.flags.length !== 1 || color.flags[0]?.riskLevel !== 'moderate') {
-  throw new Error(`Beta-Carotene (color) changed ${color.verdict} ${color.flags.map((flag) => flag.name).join('|')}`);
+for (const spelling of [
+  'Beta Carotene (For Color)',
+  'beta carotene (for color)',
+  'beta-carotene (for color)',
+  'Beta-Carotene (color)',
+  'beta carotene (color)',
+  'beta carotene color',
+  'Beta Carotene (coloring)',
+  'beta carotene coloring',
+  'beta carotene as a color additive',
+  'Beta-carotene (colour)',
+  'beta carotene for colouring',
+]) {
+  const color = graded(spelling);
+  if (!color.graded || color.verdict !== 'clean' || color.flags.length !== 1 || color.flags[0]?.riskLevel !== 'cleared') {
+    throw new Error(`${spelling} changed ${color.verdict} ${color.flags.map((flag) => `${flag.name}:${flag.riskLevel}`).join('|')}`);
+  }
+  if (splitLockedCompound(spelling) !== null) throw new Error(`${spelling} was split`);
 }
-if (splitLockedCompound('Beta-Carotene (color)') !== null) {
-  throw new Error('Beta-Carotene (color) was split');
+const bareCarotene = graded('beta carotene');
+if (!bareCarotene.graded || bareCarotene.verdict !== 'caution' || bareCarotene.flags[0]?.riskLevel !== 'limited') {
+  throw new Error(`bare beta carotene ${bareCarotene.verdict} ${bareCarotene.flags[0]?.riskLevel}`);
 }
 
 const unlocked = graded('vegetarian capsule (cellulose, mysterywax999)');

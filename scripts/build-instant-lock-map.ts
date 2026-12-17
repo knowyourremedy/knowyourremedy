@@ -589,12 +589,24 @@ for (const [key, counts] of catalogGrades) {
   }
 }
 
-// Dec 17, 2026. Beta Carotene (For Color) is Caution in §5 and does not count as Limited.
-// "beta carotene for color" was Limited because T164U_LIMITED and T166U_LIMITED name that
-// string, and those sets are newer than the methodology Caution row. "beta carotene coloring"
-// had no lock hit; Solaray drafts stored Beta Carotene (coloring) as limited.
-for (const key of ['beta carotene for color', 'beta carotene coloring']) {
-  locks.set(key, 'moderate');
+// Dec 17, 2026, about 1:51 AM PT. Beta-carotene used only as a color is Cleared.
+// The for-color strings were Limited in T164U_LIMITED and T166U_LIMITED. Those sets
+// are removed. This keeps every color spelling Cleared after catalog fill.
+for (const key of [
+  'beta carotene color',
+  'beta carotene coloring',
+  'beta carotene colour',
+  'beta carotene colouring',
+  'beta carotene for color',
+  'beta carotene for coloring',
+  'beta carotene for colour',
+  'beta carotene for colouring',
+  'beta carotene as a color additive',
+  'beta carotene as a colour additive',
+  'beta carotene as color',
+  'beta carotene as colour',
+]) {
+  locks.set(key, 'cleared');
   for (let index = conflicts.length - 1; index >= 0; index -= 1) {
     if (conflicts[index].token === key) conflicts.splice(index, 1);
   }
