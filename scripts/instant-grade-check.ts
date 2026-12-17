@@ -125,6 +125,17 @@ expectGrade('stearic acid', 'clean', 'cleared');
 expectGrade('rice bran', 'clean', 'cleared');
 expectGrade('talc', 'avoid', 'high');
 expectGrade('caramel color', 'avoid', 'high');
+expectGrade('caramel liquid', 'avoid', 'high');
+expectGrade('Caramel Liquid', 'avoid', 'high');
+const caramelLiquidWhy = ingredientWhy({ name: 'Caramel Liquid', riskLevel: 'limited', why: 'Caramel Liquid has its own line in the, old fallback.' });
+if (caramelLiquidWhy.body !== 'This is caramel color with no class named. Some types of caramel color can contain 4-methylimidazole, which the International Agency for Research on Cancer (IARC) classifies as possibly carcinogenic to humans.') {
+  throw new Error(`caramel liquid why ${caramelLiquidWhy.body}`);
+}
+if (caramelLiquidWhy.sourceName !== 'International Agency for Research on Cancer (IARC)' || caramelLiquidWhy.sourceHref !== 'https://monographs.iarc.who.int/list-of-classifications') {
+  throw new Error(`caramel liquid source ${caramelLiquidWhy.sourceName} ${caramelLiquidWhy.sourceHref}`);
+}
+const caramelColorWhy = ingredientWhy({ name: 'caramel color', riskLevel: 'high' });
+if (caramelColorWhy.body === caramelLiquidWhy.body) throw new Error('caramel color borrowed the caramel liquid sentence');
 expectGrade('Caramel (Color)', 'avoid', 'high');
 expectGrade('caramel', 'clean', 'cleared');
 expectGrade('natural peppermint flavor', 'clean', 'cleared');

@@ -18,6 +18,7 @@ import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { countingLimitedLockMark } from '@/lib/scan-preview/limitedStackEligibility';
 import { t412uResolve } from '@/lib/scan-preview/t412uLocks';
+import { CARAMEL_LIQUID_WHY } from '@/lib/scan-preview/consumerWhy';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
 import { INSTANT_LOCKS, INSTANT_PAGE_NONCOUNTING, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
 import lockDateTable from '../../scripts/instant-lock-dates.json';
@@ -213,13 +214,21 @@ function classify(raw: string, unclear: boolean): Classified {
   const exact = mapped;
   if (!exact && INSTANT_UNMATCHED[key]) return { kind: 'unsettled', text: raw.trim() };
   if (exact && !unclear) {
-    return {
-      kind: 'locked',
-      flag: {
-        name: raw.trim(),
-        ...limitedFlag(raw.trim(), exact, 'Methodology exact token (instant grade lock map)'),
-      },
+    const flag = {
+      name: raw.trim(),
+      ...limitedFlag(raw.trim(), exact, 'Methodology exact token (instant grade lock map)'),
     };
+    if (key === 'caramel liquid') {
+      return {
+        kind: 'locked',
+        flag: {
+          ...flag,
+          why: CARAMEL_LIQUID_WHY,
+          source: 'International Agency for Research on Cancer (IARC)',
+        },
+      };
+    }
+    return { kind: 'locked', flag };
   }
   if (!unclear) {
     const inherited = inheritedTier(key);

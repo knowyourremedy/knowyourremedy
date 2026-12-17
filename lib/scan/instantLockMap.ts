@@ -738,7 +738,7 @@ export const INSTANT_LOCKS: Record<string, RiskLevel> = {
   "caramel color class not stated": "high",
   "caramel color undisclosed class": "high",
   "caramel coloring": "high",
-  "caramel liquid": "limited",
+  "caramel liquid": "high",
   "caramel sugar syrup color": "cleared",
   "caramel sugar syrup named syrup": "cleared",
   "carbenia benedicta extract blessed thistle": "cleared",
