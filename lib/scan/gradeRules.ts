@@ -16,8 +16,16 @@
 
 import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import { countingLimitedLockMark } from '@/lib/scan-preview/limitedStackEligibility';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
+
+function limitedSource(name: string, fallback: string): string {
+  const mark = countingLimitedLockMark(name);
+  return mark
+    ? `Methodology §5 Limited (founder lock ${mark}) (instant grade lock map)`
+    : fallback;
+}
 
 export type ConfirmCandidate = {
   raw: string;
@@ -168,7 +176,7 @@ function classify(raw: string, unclear: boolean): Classified {
         name: raw.trim(),
         riskLevel: exact,
         source: exact === 'limited'
-          ? 'Methodology §5 Limited (instant grade lock map)'
+          ? limitedSource(raw.trim(), 'Methodology §5 Limited (instant grade lock map)')
           : 'Methodology exact token (instant grade lock map)',
         ...(exact === 'cleared' || exact === 'moderate' ? { stackCountExempt: true } : {}),
       },
@@ -184,7 +192,9 @@ function classify(raw: string, unclear: boolean): Classified {
           riskLevel: inherited,
           source: inherited === 'cleared'
             ? 'Methodology exact token (instant grade juice or base)'
-            : 'Methodology exact token (instant grade inherited lock)',
+            : inherited === 'limited'
+              ? limitedSource(raw.trim(), 'Methodology exact token (instant grade inherited lock)')
+              : 'Methodology exact token (instant grade inherited lock)',
           ...(inherited === 'cleared' || inherited === 'moderate' ? { stackCountExempt: true } : {}),
         },
       };
@@ -205,7 +215,9 @@ function classify(raw: string, unclear: boolean): Classified {
         flag: {
           name: raw.trim(),
           riskLevel: tier,
-          source: 'Methodology exact token (instant grade close match)',
+          source: tier === 'limited'
+            ? limitedSource(raw.trim(), 'Methodology exact token (instant grade close match)')
+            : 'Methodology exact token (instant grade close match)',
           ...(tier === 'cleared' || tier === 'moderate' ? { stackCountExempt: true } : {}),
         },
       };

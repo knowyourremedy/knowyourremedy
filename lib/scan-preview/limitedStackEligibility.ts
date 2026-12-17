@@ -1661,6 +1661,26 @@ export function isT171uLimitedName(name: string): boolean {
   return T171U_LIMITED.has(t171uToken(name));
 }
 
+/** Newest t160u–t171u list that names this token. A later Cleared or Caution list wins. */
+export function countingLimitedLockMark(name: string): string | undefined {
+  const rounds: Array<{ mark: string; limited: boolean; other: boolean }> = [
+    { mark: 't171u', limited: isT171uLimitedName(name), other: isT171uClearedName(name) || isT171uCautionName(name) },
+    { mark: 't170u', limited: isT170uLimitedName(name), other: isT170uClearedName(name) || isT170uCautionName(name) },
+    { mark: 't169u', limited: isT169uLimitedName(name), other: isT169uClearedName(name) || isT169uCautionName(name) },
+    { mark: 't167u', limited: isT167uLimitedName(name), other: isT167uClearedName(name) || isT167uCautionName(name) },
+    { mark: 't166u', limited: isT166uLimitedName(name), other: isT166uClearedName(name) || isT166uCautionName(name) },
+    { mark: 't165u', limited: isT165uLimitedName(name), other: isT165uClearedName(name) || isT165uCautionName(name) },
+    { mark: 't164u', limited: isT164uLimitedName(name), other: isT164uClearedName(name) || isT164uCautionName(name) },
+    { mark: 't162u', limited: isT162uLimitedName(name), other: isT162uClearedName(name) || isT162uCautionName(name) },
+    { mark: 't160u', limited: isT160uLimitedName(name), other: isT160uClearedName(name) || isT160uCautionName(name) },
+  ];
+  for (const round of rounds) {
+    if (round.limited) return round.mark;
+    if (round.other) return undefined;
+  }
+  return undefined;
+}
+
 /** Dec 17, 2026. Beta-carotene printed only as a color. Bare beta carotene is not this. */
 export function isColorOnlyBetaCarotene(name: string): boolean {
   const n = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();

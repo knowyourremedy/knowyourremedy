@@ -128,8 +128,8 @@ expectGrade('caramel color', 'avoid', 'high');
 expectGrade('titanium dioxide', 'avoid', 'high');
 expectGrade('sugar', 'clean', 'cleared');
 expectGrade('natural flavors', 'caution', 'limited');
-expectGrade('flavor', 'clean', 'limited');
-expectGrade('flavors', 'clean', 'limited');
+expectGrade('flavor', 'caution', 'limited');
+expectGrade('flavors', 'caution', 'limited');
 expectGrade('cassava syrup', 'caution', 'limited');
 expectGrade('coconut glycerin', 'caution', 'limited');
 expectGrade('cassava starch', 'caution', 'limited');
@@ -164,20 +164,35 @@ if (!unsettledSentence('magnesium oxide').startsWith('This ingredient doesn’t 
   throw new Error('settled sentence');
 }
 
-const nonCounting = ['sorbitol', 'sodium benzoate', 'mannitol'];
-for (const name of nonCounting) {
-  const counts = ingredientCountsTowardLimitedStack({
+for (const name of ['sorbitol', 'sodium benzoate', 'mannitol']) {
+  const generic = ingredientCountsTowardLimitedStack({
     name,
     riskLevel: 'limited',
     stackCountExempt: false,
     source: 'Methodology §5 Limited (instant grade lock map)',
   });
-  if (counts) throw new Error(`${name} counted toward the 3+ stack`);
+  if (generic) throw new Error(`${name} generic source counted`);
 }
-const quiet = show('non-counting-limiteds', nonCounting);
-if (!quiet.graded || quiet.verdict !== 'clean') throw new Error(`non-counting trio ${JSON.stringify(quiet)}`);
-const named = show('named-non-stack', ['sorbitol', 'sodium benzoate', 'potassium sorbate']);
-if (named.verdict === 'avoid') throw new Error('named trio became Not clean from the stack');
+const twoLimited = show('two-counted-limited', ['sorbitol', 'sodium benzoate']);
+if (!twoLimited.graded || twoLimited.verdict !== 'caution') {
+  throw new Error(`two counted limited ${JSON.stringify(twoLimited)}`);
+}
+const flavorStack = show('sorbitol-benzoate-flavor', ['sorbitol', 'sodium benzoate', 'flavor']);
+if (!flavorStack.graded || flavorStack.verdict !== 'avoid') {
+  throw new Error(`sorbitol stack ${JSON.stringify(flavorStack)}`);
+}
+const zyrtecStyle = show('zyrtec-style-syrup', ['flavors', 'sorbitol', 'sodium benzoate']);
+if (!zyrtecStyle.graded || zyrtecStyle.verdict !== 'avoid') {
+  throw new Error(`zyrtec-style syrup ${JSON.stringify(zyrtecStyle)}`);
+}
+const spirulinaStack = show('blue-spirulina-stack', ['blue spirulina (for color)', 'natural flavors', 'sucralose']);
+if (!spirulinaStack.graded || spirulinaStack.verdict !== 'avoid') {
+  throw new Error(`blue spirulina stack ${JSON.stringify(spirulinaStack)}`);
+}
+const moreCounted = show('more-counted-limited', ['maltitol', 'sorbitol solution', 'sorbitol sorbitan solution']);
+if (!moreCounted.graded || moreCounted.verdict !== 'avoid') {
+  throw new Error(`maltitol stack ${JSON.stringify(moreCounted)}`);
+}
 
 const nine = show('major-nine', [
   'carnauba wax',
