@@ -63,7 +63,7 @@ function expectGrade(name: string, verdict: string, tier?: string) {
 }
 
 expectGrade('carbomer', 'caution', 'moderate');
-expectGrade('sodium hydroxide', 'caution', 'moderate');
+expectGrade('sodium hydroxide', 'clean', 'cleared');
 expectGrade('carmine color', 'caution', 'limited');
 expectGrade('polyvinylpyrrolidone', 'caution', 'limited');
 expectGrade('brown rice protein', 'caution', 'limited');
@@ -173,17 +173,16 @@ for (const name of ['sorbitol', 'sodium benzoate', 'mannitol']) {
   });
   if (generic) throw new Error(`${name} generic source counted`);
 }
-for (const name of ['sucrose', 'tapioca syrup', 'crospovidone', 'lactic acid']) {
-  expectGrade(name, 'clean', 'cleared');
-}
+expectGrade('sucrose', 'clean', 'cleared');
 const sucroseStack = show('sucrose-stack', ['sucrose', 'sorbitol', 'sodium benzoate']);
 if (!sucroseStack.graded || sucroseStack.verdict !== 'caution') {
   throw new Error(`sucrose stack ${JSON.stringify(sucroseStack)}`);
 }
 for (const name of ['tapioca syrup', 'crospovidone', 'lactic acid']) {
+  expectGrade(name, 'caution', 'limited');
   const stacked = show(`${name}-stack`, [name, 'sorbitol', 'sodium benzoate']);
-  if (!stacked.graded || stacked.verdict !== 'caution') {
-    throw new Error(`${name} counted ${JSON.stringify(stacked)}`);
+  if (!stacked.graded || stacked.verdict !== 'avoid') {
+    throw new Error(`${name} did not stack ${JSON.stringify(stacked)}`);
   }
 }
 expectGrade('stevia rebaudiana leaf extract', 'caution', 'moderate');
@@ -191,7 +190,11 @@ const orajelStack = show('orajel-stevia', ['sorbitol', 'stevia rebaudiana leaf e
 if (!orajelStack.graded || orajelStack.verdict !== 'caution') {
   throw new Error(`orajel stevia stack ${JSON.stringify(orajelStack)}`);
 }
-for (const counted of ['stevia leaf extract', 'sorbic acid', 'xylitol', 'organic sugar']) {
+const xylitolStack = show('xylitol-stack', ['xylitol', 'sorbitol', 'sodium benzoate']);
+if (!xylitolStack.graded || xylitolStack.verdict !== 'caution') {
+  throw new Error(`xylitol stacked ${JSON.stringify(xylitolStack)}`);
+}
+for (const counted of ['stevia leaf extract', 'sorbic acid', 'organic sugar']) {
   const stacked = show(`${counted}-stack`, [counted, 'sorbitol', 'sodium benzoate']);
   if (!stacked.graded || stacked.verdict !== 'avoid') {
     throw new Error(`${counted} did not stack ${JSON.stringify(stacked)}`);

@@ -16,11 +16,10 @@
 
 import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
-import { brandScopedLockMark } from '@/lib/scan/brandScopedLockRounds';
 import { countingLimitedLockMark } from '@/lib/scan-preview/limitedStackEligibility';
 import { t412uResolve } from '@/lib/scan-preview/t412uLocks';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
-import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
+import { INSTANT_LOCKS, INSTANT_PAGE_COUNTS, INSTANT_PAGE_NONCOUNTING, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
 import lockDateTable from '../../scripts/instant-lock-dates.json';
 
 const lockDates = lockDateTable as Record<string, number>;
@@ -34,13 +33,13 @@ function lockFileDate(mark: string): number {
 }
 
 /**
- * A t160u–t171u counting tag stays unless a later global lock grades this
- * exact token Cleared or Caution, or does not count it. A brand-batch lock
- * and the stored fallback are not that later lock.
+ * A t160u–t171u counting tag stays unless a later lock grades this exact
+ * token Cleared or Caution, or does not count it. The stored fallback inside
+ * that resolver is the older list, not a newer lock.
  */
 function newerLockDropsCount(name: string, mark: string): boolean {
   const resolved = t412uResolve(name, 'tablet');
-  if (!resolved || resolved.mark === 'stored' || brandScopedLockMark(resolved.mark)) return false;
+  if (!resolved || resolved.mark === 'stored') return false;
   const nonCounting = resolved.lock.grade === 'cleared'
     || resolved.lock.grade === 'moderate'
     || resolved.lock.counts === false;
@@ -49,11 +48,18 @@ function newerLockDropsCount(name: string, mark: string): boolean {
 }
 
 function limitedFlag(name: string, tier: RiskLevel, plainSource: string): { riskLevel: RiskLevel; source: string; stackCountExempt?: boolean } {
+  if (tier === 'limited' && INSTANT_PAGE_NONCOUNTING.has(normalizeIngredient(name))) {
+    return {
+      riskLevel: 'limited',
+      source: plainSource,
+      stackCountExempt: true,
+    };
+  }
   if (tier !== 'limited') {
     return { riskLevel: tier, source: plainSource, stackCountExempt: true };
   }
   const mark = countingLimitedLockMark(name);
-  if (mark && !newerLockDropsCount(name, mark)) {
+  if (mark && INSTANT_PAGE_COUNTS.has(normalizeIngredient(name)) && !newerLockDropsCount(name, mark)) {
     return {
       riskLevel: 'limited',
       source: `Methodology §5 Limited (founder lock ${mark}) (instant grade lock map)`,
