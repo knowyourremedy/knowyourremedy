@@ -35,6 +35,7 @@ import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '../lib/scan/instantLockMap';
 import { ingredientCountsTowardLimitedStack } from '../lib/scan-preview/limitedStackEligibility';
 import { plainIngredientWhy } from '../lib/scan-preview/plainLanguage';
 import { ingredientWhy, withPreviewHonestNote } from '../lib/scan-preview/previewClient';
+import { COLOR_WHY } from '../lib/scan-preview/t220uLocks';
 import { presentRatingRecord } from '../lib/ratings/useRatingCatalog';
 import { searchIndexEntryToRecord } from '../lib/search/searchIndex';
 import { PUBLISHED_SOURCE_NAMES } from '../lib/scan-preview/consumerWhy';
@@ -90,6 +91,32 @@ const colorStack = show('color-carotene-stack', [
 ]);
 if (!colorStack.graded || colorStack.verdict !== 'caution') {
   throw new Error(`color carotene stack ${JSON.stringify(colorStack)}`);
+}
+for (const colorName of ['Beta Carotene (For Color)', 'Beta-Carotene (color)', 'Beta Carotene (coloring)']) {
+  const page = presentRatingRecord({
+    id: 'color-carotene-page',
+    productName: 'Color Carotene Test',
+    brand: 'Test',
+    category: 'Vitamins',
+    form: 'gummy',
+    verdict: 'avoid',
+    activeIngredients: [],
+    retailers: [],
+    honestNote: 'This product is Not Clean because it contains three or more ingredients that are each graded Limited. When three or more Limited ingredients appear together, the product is downgraded to Not Clean.',
+    inactiveIngredients: [
+      { name: 'natural flavors', riskLevel: 'limited', source: 'Panel; Methodology §5 Limited (test).' },
+      { name: 'sucralose', riskLevel: 'limited', source: 'Panel; Methodology §5 Limited (test).' },
+      { name: colorName, riskLevel: 'limited', source: 'Panel; Methodology §5 Limited (test).', why: 'Beta-carotene is graded Limited and counts toward a 3+ Limited stack.' },
+    ],
+  });
+  const flag = page.inactiveIngredients.find((item) => item.name === colorName);
+  const note = `${page.honestNote ?? ''} ${page.founderHonestNote ?? ''}`;
+  if (page.verdict !== 'caution') throw new Error(`${colorName} page verdict ${page.verdict} ${note}`);
+  if (!flag || flag.riskLevel !== 'cleared' || flag.why !== COLOR_WHY || flag.stackCountExempt !== true) {
+    throw new Error(`${colorName} page flag ${flag?.riskLevel} ${flag?.stackCountExempt} ${flag?.why}`);
+  }
+  if (ingredientWhy(flag).body !== COLOR_WHY) throw new Error(`${colorName} page why ${ingredientWhy(flag).body}`);
+  if (/beta-?carotene/i.test(note)) throw new Error(`${colorName} note counts the color ${note}`);
 }
 expectGrade('grain alcohol (10%)', 'clean', 'cleared');
 expectGrade('Grain alcohol (40-45%)', 'clean', 'cleared');

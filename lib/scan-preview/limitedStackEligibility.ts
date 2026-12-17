@@ -1283,6 +1283,7 @@ const T164U_CLEARED = new Set([
   'tocopheryl acetate',
   'tapioca dextrin',
   'hydroxyethyl cellulose',
+  'beta carotene (for color)',
 ]);
 
 const T164U_CAUTION = new Set([
@@ -1395,6 +1396,7 @@ const T166U_CLEARED = new Set([
   'boric acid',
   'orange juice concentrate',
   'organic rice flour',
+  'beta-carotene (for color)',
 ]);
 
 const T166U_CAUTION = new Set([

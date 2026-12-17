@@ -10,7 +10,7 @@ const STEVIA =
   'Stevia leaf extract. It adds sweetness to the product. Stevia leaf extract is graded Limited because it is a purified extract of the stevia leaf (EFSA 2010 re-evaluation of steviol glycosides; treated as Limited under the stevia-extract lock).';
 const STEVIOL =
   'Steviol glycosides from rebaudioside M. It adds sweetness to the product. Steviol glycosides are graded Limited because they are the purified sweet compounds from stevia (EFSA 2010 re-evaluation; same Limited lock as stevia leaf extract).';
-const COLOR_WHY =
+export const COLOR_WHY =
   'Beta-carotene used as a color. It gives the product its color. No locked source flags it as harmful when used as a color, so it is Cleared and does not count.';
 
 export const T220U: Record<string, Lock> = {
@@ -63,6 +63,27 @@ const SOURCE: Record<RiskLevel, string> = {
   limited: 'Methodology §5 Limited (founder lock t220u). Counts toward the 3+ Limited stack.',
   high: 'Methodology §5 Avoid (founder lock t220u).',
 };
+
+/** Last pass. A later re-leveler cannot leave a color-only beta-carotene Limited or Caution. */
+export function forceColorBetaCarotene(ingredients: readonly IngredientFlag[]): IngredientFlag[] {
+  let changed = false;
+  const next = ingredients.map((ingredient) => {
+    if (!isColorOnlyBetaCarotene(ingredient.name)) return ingredient;
+    const lock = t220uLock(ingredient.name);
+    if (!lock) return ingredient;
+    const exempt = !lock.counts;
+    if (
+      ingredient.riskLevel === lock.grade
+      && ingredient.stackCountExempt === exempt
+      && ingredient.why === lock.why
+    ) {
+      return ingredient;
+    }
+    changed = true;
+    return { ...ingredient, riskLevel: lock.grade, stackCountExempt: exempt, why: lock.why };
+  });
+  return changed ? next : ingredients as IngredientFlag[];
+}
 
 export function applyT220uIngredients(ingredients: readonly IngredientFlag[]): IngredientFlag[] {
   let changed = false;

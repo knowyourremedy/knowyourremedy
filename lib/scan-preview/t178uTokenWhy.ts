@@ -1,4 +1,5 @@
 import type { IngredientFlag, RatingRecord } from '../ratingRecord';
+import { COLOR_WHY } from './t220uLocks';
 
 const WHY: Record<string, string> = {
   "modified cellulose gum": "Modified cellulose gum is a chemically modified cellulose binder and emulsifier. The European Food Safety Authority and clinical and animal gut studies have raised questions about gut-barrier irritation and microbiome shifts with regular intake.",
@@ -31,7 +32,7 @@ const WHY: Record<string, string> = {
   "sorbitol sorbitan solution": "Sorbitol sorbitan solution is an emulsifier blend. It is a processed form of sugar alcohols used to stabilize mixtures.",
   "alcohol denat.": "Alcohol denat. is denatured alcohol used as a solvent. It is processed ethanol with additives that make it unfit for drinking.",
   "ammonium hydroxide": "Ammonium hydroxide is a pH adjuster used in trace amounts. It is a processed alkaline compound permitted by the FDA as a food additive.",
-  "beta carotene (for color)": "Beta carotene here is used as a color, not as a vitamin dose. It is a purified pigment.",
+  "beta carotene (for color)": COLOR_WHY,
   "isopropyl alcohol": "Isopropyl alcohol is a solvent used in some formulations. It is a synthetic alcohol.",
   "rice bran wax": "Rice bran wax is a wax extracted from rice bran and used as a coating or flow agent. It is a processed plant wax.",
   "gum base": "Gum base is an unnamed mixture of gums, resins, and waxes used in chewing products. The exact composition is rarely fully disclosed.",
@@ -85,7 +86,7 @@ const WHY: Record<string, string> = {
   "paraffin": "Paraffin is a mineral-oil-derived wax used as a coating or base. It is a refined petroleum product.",
   "polyoxyl 20 cetostearyl ether": "Polyoxyl 20 cetostearyl ether is an ethoxylated surfactant used as an emulsifier. Ethoxylation can leave residual 1,4-dioxane, an impurity noted by the FDA.",
   "artificial flavor": "Artificial flavor is a synthetic flavor blend. It is not a named fruit flavor.",
-  "beta-carotene (for color)": "Beta-carotene here is used as a color, not as a vitamin dose. It is a purified pigment.",
+  "beta-carotene (for color)": COLOR_WHY,
   "caprylyl glycol": "Caprylyl glycol is a synthetic skin-conditioning agent and preservative booster. It is a glycol.",
   "clove oil": "Clove oil is the essential oil distilled from clove buds, used as a scent or inactive ingredient. It is a concentrated plant oil.",
   "edible ink": "Edible ink is printing ink applied to tablets or capsules. The label rarely lists every pigment or solvent in the ink.",
