@@ -127,6 +127,12 @@ expectGrade('talc', 'avoid', 'high');
 expectGrade('caramel color', 'avoid', 'high');
 expectGrade('Caramel (Color)', 'avoid', 'high');
 expectGrade('caramel', 'clean', 'cleared');
+expectGrade('natural peppermint flavor', 'clean', 'cleared');
+expectGrade('spearmint flavor', 'clean', 'cleared');
+expectGrade('hydrochloric acid and or sodium hydroxide', 'clean', 'cleared');
+expectGrade('sodium hydroxide and or hydrochloric acid', 'clean', 'cleared');
+expectGrade('spirulina for color', 'caution', 'limited');
+expectGrade('methacrylic acid and ethyl acrylate copolymer dispersion', 'caution', 'moderate');
 expectGrade('natural caramel color', 'avoid', 'high');
 expectGrade('natural flavor', 'caution', 'limited');
 for (const id of ['plant-people-wonder-day', 'plant-people-wonder-greens', 'plant-people-wonder-greens-kids']) {
@@ -274,12 +280,15 @@ if (!namedParen.graded || namedParen.verdict !== 'caution' || parenFlavor?.riskL
 }
 expectGrade('Natural Mixed Berry Flavor', 'clean', 'cleared');
 const safflowerSoftgel = instantGradeFromLines(['organic safflower oil'], [], 'softgel');
-if (!safflowerSoftgel.graded || safflowerSoftgel.verdict !== 'caution' || safflowerSoftgel.flags[0]?.riskLevel !== 'moderate') {
-  throw new Error(`safflower softgel ${JSON.stringify(safflowerSoftgel)}`);
+const safflowerPlain = instantGradeFromLines(['organic safflower oil']);
+if (safflowerSoftgel.verdict !== safflowerPlain.verdict || safflowerSoftgel.flags[0]?.riskLevel !== safflowerPlain.flags[0]?.riskLevel) {
+  throw new Error(`form changed safflower ${JSON.stringify(safflowerSoftgel)}`);
 }
 const sunflowerSoftgel = instantGradeFromLines(['sunflower oil'], [], 'softgel');
-if (!sunflowerSoftgel.graded || sunflowerSoftgel.verdict !== 'caution' || sunflowerSoftgel.flags[0]?.riskLevel !== 'moderate') {
-  throw new Error(`sunflower softgel ${JSON.stringify(sunflowerSoftgel)}`);
+if (sunflowerSoftgel.graded) throw new Error(`softgel form graded sunflower oil ${JSON.stringify(sunflowerSoftgel)}`);
+const coconutGummy = instantGradeFromLines(['coconut oil'], [], 'gummy');
+if (!coconutGummy.graded || coconutGummy.verdict !== 'clean' || coconutGummy.flags[0]?.riskLevel !== 'cleared') {
+  throw new Error(`gummy form changed coconut oil ${JSON.stringify(coconutGummy)}`);
 }
 const twoLimited = show('two-counted-limited', ['sorbitol', 'sodium benzoate']);
 if (!twoLimited.graded || twoLimited.verdict !== 'caution') {

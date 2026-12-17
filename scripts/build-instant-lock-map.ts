@@ -605,6 +605,16 @@ for (const [key, counts] of catalogGrades) {
   }
 }
 
+// t519u. Brandon's token approvals. These win over a page override and a rebuild.
+const T519U_PINNED = new Map<string, Tier>([
+  ['natural peppermint flavor', 'cleared'],
+  ['spearmint flavor', 'cleared'],
+  ['hydrochloric acid and or sodium hydroxide', 'cleared'],
+  ['sodium hydroxide and or hydrochloric acid', 'cleared'],
+  ['spirulina for color', 'limited'],
+  ['methacrylic acid and ethyl acrylate copolymer dispersion', 'moderate'],
+]);
+
 // Product-page grades. A token whose page grade agrees on 90% or more of the
 // rows it appears on takes that grade. scripts/page-grade-scan.ts writes the file.
 const pageOverridePath = 'scripts/page-grade-overrides.json';
@@ -615,7 +625,14 @@ const activeOnly = new Set(excluded.filter((item) => item.scope === 'active').ma
 if (existsSync(pageOverridePath)) {
   const pageOverrides = JSON.parse(readFileSync(pageOverridePath, 'utf8')) as Record<string, { grade: Tier; counts: boolean }>;
   for (const [key, override] of Object.entries(pageOverrides)) {
-    if (key === 'beta carotene' || key === 'caramel color' || key === 'caramel liquid' || key === 'natural caramel color' || formOnly.has(key)) continue;
+    if (
+      key === 'beta carotene'
+      || key === 'caramel color'
+      || key === 'caramel liquid'
+      || key === 'natural caramel color'
+      || T519U_PINNED.has(key)
+      || formOnly.has(key)
+    ) continue;
     if (activeOnly.has(key) && !locks.has(key)) continue;
     locks.set(key, override.grade);
     for (let index = conflicts.length - 1; index >= 0; index -= 1) {
@@ -663,6 +680,12 @@ for (let index = conflicts.length - 1; index >= 0; index -= 1) {
 for (const key of [...locks.keys()]) {
   if (!isNamedFruitFlavorKey(key)) continue;
   locks.set(key, 'cleared');
+  for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+    if (conflicts[index].token === key) conflicts.splice(index, 1);
+  }
+}
+for (const [key, grade] of T519U_PINNED) {
+  locks.set(key, grade);
   for (let index = conflicts.length - 1; index >= 0; index -= 1) {
     if (conflicts[index].token === key) conflicts.splice(index, 1);
   }

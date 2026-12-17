@@ -205,22 +205,12 @@ type Classified =
   | { kind: 'unsettled'; text: string }
   | { kind: 'unknown'; text: string };
 
-function formTier(name: string, mapped: RiskLevel | undefined, form?: string): RiskLevel | undefined {
-  if (!form?.trim() || normalizeIngredient(name).includes('caramel')) return mapped;
-  const shaped = t412uResolve(name, form);
-  if (!shaped) return mapped;
-  const plain = t412uResolve(name, '');
-  if (plain && plain.lock.grade === shaped.lock.grade && Boolean(plain.lock.counts) === Boolean(shaped.lock.counts)) {
-    return mapped;
-  }
-  return shaped.lock.grade;
-}
-
-function classify(raw: string, unclear: boolean, form?: string): Classified {
+function classify(raw: string, unclear: boolean): Classified {
   const key = normalizeIngredient(raw);
   if (!key || isFootnote(raw)) return { kind: 'unknown', text: '' };
   const mapped = INSTANT_LOCKS[key];
-  const exact = formTier(raw.trim(), mapped, form) ?? mapped;
+  // t519u. Product form does not regrade a token. A softgel or gummy fill keeps the lock-map grade.
+  const exact = mapped;
   if (!exact && INSTANT_UNMATCHED[key]) return { kind: 'unsettled', text: raw.trim() };
   if (exact && !unclear) {
     return {
@@ -294,9 +284,9 @@ function splitCommasOutsideParens(line: string): string[] {
   return parts;
 }
 
-function explodeList(line: string, form?: string): string[] {
+function explodeList(line: string): string[] {
   if (!line.includes(',')) return [line];
-  if (classify(line, false, form).kind === 'locked') return [line];
+  if (classify(line, false).kind === 'locked') return [line];
   const parts = splitCommasOutsideParens(line);
   return parts.length > 1 ? parts : [line];
 }
@@ -464,10 +454,10 @@ export function splitLockedCompound(line: string): string[] | null {
   return lockedPieces(grouped[1], splitCommasOutsideParens(grouped[2]));
 }
 
-function prepare(lines: string[], form?: string): Array<string | IngredientFlag> {
+function prepare(lines: string[]): Array<string | IngredientFlag> {
   const split = lines
     .map(withoutFootnote)
-    .flatMap((line) => explodeList(line, form))
+    .flatMap((line) => explodeList(line))
     .map(withoutFootnote)
     .flatMap((line): Array<string | IngredientFlag> => {
       const named = namedInsideFlag(line);
@@ -555,7 +545,9 @@ function applyNamedFruitFlavors(flags: IngredientFlag[], lines: readonly string[
 }
 
 export function instantGradeFromLines(lines: string[], unclear: string[] = [], form?: string): InstantGradeResult {
-  const prepared = prepare(lines, form);
+  // Form stays on the signature so older callers compile. It does not change a grade (t519u).
+  void form;
+  const prepared = prepare(lines);
   const locked: IngredientFlag[] = [];
   const readFailures: string[] = [];
   const unknown: string[] = [];
@@ -565,7 +557,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = [], f
       locked.push(line);
       continue;
     }
-    const result = classify(line, false, form);
+    const result = classify(line, false);
     if (result.kind === 'locked') locked.push(result.flag);
     else if (result.kind === 'read-failure') readFailures.push(result.text);
     else if (result.kind === 'unsettled' && result.text) unsettled.push(result.text);
