@@ -112,8 +112,10 @@ export async function POST(request: Request) {
   const allowed = Array.isArray(proposal.data.candidate_row_ids)
     ? proposal.data.candidate_row_ids.filter((id): id is string => typeof id === 'string')
     : [];
-  const rowId = body.rowId && allowed.includes(body.rowId) ? body.rowId : allowed.length === 1 ? allowed[0] : '';
-  if (!rowId) return Response.json({ error: 'Pick the catalog row first.' }, { status: 400 });
+  if (!body.rowId || !allowed.includes(body.rowId)) {
+    return Response.json({ error: 'Pick the catalog row first.' }, { status: 400 });
+  }
+  const rowId = body.rowId;
   const linked = await admin.rpc('link_empty_barcode', {
     row_id: rowId,
     code: proposal.data.scanned_code,

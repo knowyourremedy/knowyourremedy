@@ -205,7 +205,8 @@ export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
   async function decide(proposal: Proposal, decision: 'approve' | 'reject') {
     const access = await accessToken();
     if (!access || busy) return;
-    const rowId = picked[proposal.id] || proposal.candidates[0]?.id;
+    const several = proposal.candidates.length > 1;
+    const rowId = picked[proposal.id] || (several ? '' : proposal.candidates[0]?.id);
     if (decision === 'approve' && !rowId) return;
     setBusy(proposal.id);
     setNote('');
@@ -235,8 +236,9 @@ export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
       {note ? <p className="text-sm text-[#8a2a1f] mb-3">{note}</p> : null}
       <ul className="space-y-3">
         {rows.map((proposal) => {
-          const selected = proposal.candidates.find((item) => item.id === (picked[proposal.id] || proposal.candidates[0]?.id)) ?? proposal.candidates[0];
           const several = proposal.candidates.length > 1;
+          const chosenId = picked[proposal.id] ?? (several ? '' : proposal.candidates[0]?.id ?? '');
+          const selected = proposal.candidates.find((item) => item.id === chosenId);
           return (
             <li key={proposal.id} className="bg-white border border-[#dad2c3] rounded-2xl p-3 shadow-[0_2px_8px_rgba(26,46,39,0.065)]">
               <div className="flex gap-3">
@@ -267,7 +269,7 @@ export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
                         type="radio"
                         name={proposal.id}
                         className="mt-1"
-                        checked={(picked[proposal.id] || proposal.candidates[0]?.id) === candidate.id}
+                        checked={chosenId === candidate.id}
                         onChange={() => setPicked((current) => ({ ...current, [proposal.id]: candidate.id }))}
                       />
                       <span className="min-w-0 flex-1">
@@ -300,7 +302,7 @@ export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
               </p>
               {selected ? <Checklist fields={selected.fields} /> : null}
               <div className="grid grid-cols-2 gap-2 mt-3">
-                <button type="button" disabled={busy === proposal.id} onClick={() => { void decide(proposal, 'approve'); }} className="min-h-11 rounded-xl bg-[#2d4a3e] text-white font-semibold">Approve link</button>
+                <button type="button" disabled={busy === proposal.id || (several && !selected)} onClick={() => { void decide(proposal, 'approve'); }} className="min-h-11 rounded-xl bg-[#2d4a3e] text-white font-semibold disabled:opacity-50">Approve link</button>
                 <button type="button" disabled={busy === proposal.id} onClick={() => { void decide(proposal, 'reject'); }} className="min-h-11 rounded-xl bg-white border border-[#eadfdf] text-[#c0392b] font-semibold">Reject</button>
               </div>
               <p className="text-xs text-[#6b756f] mt-2">Adds this barcode to the row. Never replaces an existing barcode or changes the grade.</p>

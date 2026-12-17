@@ -83,7 +83,7 @@ function dataUrlToFile(dataUrl: string, name: string): File {
 }
 
 type ReadOutcome =
-  | { status: 'ok'; read: LabelIdentity & LabelTitleInput & {
+  | { status: 'ok'; linkRef: string; read: LabelIdentity & LabelTitleInput & {
     inactiveLines: string[];
     unclear: string[];
     outOfScope: boolean;
@@ -100,9 +100,10 @@ async function preparedPhotos(photos: Photos): Promise<Photos> {
   return { front, ingredients, facts };
 }
 
-async function readLabel(photos: Photos, headers: HeadersInit): Promise<ReadOutcome> {
+async function readLabel(photos: Photos, headers: HeadersInit, upc: string): Promise<ReadOutcome> {
   const body = new FormData();
   const frontShot = photos.front || photos.ingredients;
+  body.set('barcode', upc);
   body.set('front', dataUrlToFile(frontShot, 'front.jpg'));
   body.set('facts', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
   if (photos.facts) body.set('supplement', dataUrlToFile(photos.facts, 'facts.jpg'));
@@ -116,6 +117,7 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<ReadOutc
   if (!response.ok) return { status: 'network' };
   const payload = await response.json() as {
     ok?: boolean;
+    linkRef?: string;
     read?: {
       inactiveLines?: string[];
       unclear?: string[];
@@ -145,29 +147,17 @@ async function readLabel(photos: Photos, headers: HeadersInit): Promise<ReadOutc
   };
   const readable = Boolean(parsed.productName || parsed.inactiveLines.length > 0 || parsed.actives.length > 0 || parsed.outOfScope);
   if (!readable) return { status: 'empty' };
-  return { status: 'ok', read: parsed };
+  return { status: 'ok', read: parsed, linkRef: typeof payload.linkRef === 'string' ? payload.linkRef : '' };
 }
 
-async function considerBarcodeLink(
-  headers: HeadersInit,
-  photos: Photos,
-  upc: string,
-  label: { brand: string; productName: string; count: string; actives: string[]; inactiveLines: string[] },
-  title: string,
-) {
+async function considerBarcodeLink(headers: HeadersInit, linkRef: string) {
+  if (!linkRef) return;
   try {
-    const body = new FormData();
-    body.set('code', upc);
-    body.set('brand', label.brand);
-    body.set('productName', label.productName);
-    body.set('count', label.count);
-    body.set('actives', JSON.stringify(label.actives));
-    body.set('inactives', JSON.stringify(label.inactiveLines));
-    body.set('title', title);
-    if (photos.front) body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
-    if (photos.ingredients) body.set('ingredients', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
-    if (photos.facts) body.set('facts', dataUrlToFile(photos.facts, 'facts.jpg'));
-    await fetch('/api/barcode-link', { method: 'POST', headers, body });
+    await fetch('/api/barcode-link', {
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: linkRef }),
+    });
   } catch {
     // The shopper still lands on the product page or the instant grade.
   }
@@ -291,6 +281,7 @@ export default function InstantGradeFlow({
     let readIdentity: LabelIdentity | null = null;
     let readFields: LabelFields | null = null;
     let title = '';
+    let linkRef = '';
     let gradeNoteText = '';
     let unknownTokens: string[] = [];
     let blockedTokens: string[] = [];
@@ -299,7 +290,7 @@ export default function InstantGradeFlow({
     const thumb = await compressFrontThumbnail(thumbSource).catch(() => thumbSource);
     try {
       if (headers) {
-        const outcome = await readLabel(photosForRead, headers);
+        const outcome = await readLabel(photosForRead, headers, upc);
         if (outcome.status !== 'ok') {
           if (entry === 'screenshots') {
             try {
@@ -327,6 +318,7 @@ export default function InstantGradeFlow({
           return;
         }
         const read = outcome.read;
+        linkRef = outcome.linkRef;
         if (read) {
           const digits = normalizeBarcode(upc);
           if (read.outOfScope) {
@@ -365,13 +357,7 @@ export default function InstantGradeFlow({
           });
           if (match) {
             title = instantGradeTitle(read);
-            await considerBarcodeLink(headers, photosForRead, upc, {
-              brand: read.brand ?? '',
-              productName: read.productName ?? '',
-              count: read.count ?? '',
-              actives: read.actives ?? [],
-              inactiveLines: read.inactiveLines,
-            }, title);
+            await considerBarcodeLink(headers, outcome.linkRef);
             rememberPreviouslyScanned({
               id: `${upc}-${Date.now()}`,
               upc,
@@ -455,15 +441,7 @@ export default function InstantGradeFlow({
       ...(gradeNoteText ? { honestNote: gradeNoteText } : {}),
       ...(graded ? {} : { blocked: blockedLines }),
     });
-    if (headers && readFields) {
-      await considerBarcodeLink(headers, photosForRead, upc, {
-        brand: readFields.brand,
-        productName: readFields.productName,
-        count: readFields.count,
-        actives: readFields.actives,
-        inactiveLines: readFields.inactiveLines,
-      }, title);
-    }
+    if (headers && linkRef) await considerBarcodeLink(headers, linkRef);
     if (headers) {
       try {
         await savePrivateInbox(photosForRead, upc, graded, lines, headers, {

@@ -1,23 +1,38 @@
 import { createClient } from '@supabase/supabase-js';
 import { labelReaderMessages, parseRead, type LabelRead } from '@/lib/scan/labelReader';
+import { adminClient } from '@/lib/supabase/serverAuth';
 
 export const maxDuration = 60;
 
 const GROK_TIMEOUT_MS = 30_000;
 const OPENAI_TIMEOUT_MS = 25_000;
 
-async function signedIn(request: Request): Promise<boolean> {
+async function signedInUser(request: Request): Promise<string | null> {
   const header = request.headers.get('authorization') ?? '';
   const token = header.toLowerCase().startsWith('bearer ') ? header.slice(7).trim() : '';
-  if (!token) return false;
+  if (!token) return null;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !anon) return false;
+  if (!url || !anon) return null;
   const client = createClient(url, anon, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { data, error } = await client.auth.getUser(token);
-  return !error && Boolean(data.user);
+  if (error || !data.user?.id) return null;
+  return data.user.id;
+}
+
+async function storePhoto(
+  admin: NonNullable<ReturnType<typeof adminClient>>,
+  path: string,
+  file: File | null,
+): Promise<boolean> {
+  if (!file) return false;
+  const saved = await admin.storage.from('review-inbox').upload(path, Buffer.from(await file.arrayBuffer()), {
+    contentType: file.type || 'image/jpeg',
+    upsert: false,
+  });
+  return !saved.error;
 }
 
 async function dataUrl(file: File): Promise<string> {
@@ -110,7 +125,8 @@ async function readProvider(options: {
 }
 
 export async function POST(request: Request) {
-  if (!await signedIn(request)) {
+  const userId = await signedInUser(request);
+  if (!userId) {
     return Response.json({ ok: false, error: 'Sign in to read a label.' }, { status: 401 });
   }
 
@@ -165,5 +181,40 @@ export async function POST(request: Request) {
       });
     }
   }
-  return Response.json({ ok: true, read });
+  const scanned = String(form.get('barcode') ?? '').replace(/\D/g, '');
+  let linkRef = '';
+  const admin = adminClient();
+  if (read && admin && /^\d{8}$|^\d{12}$|^\d{13}$|^\d{14}$/.test(scanned)) {
+    const id = crypto.randomUUID();
+    const folder = `${userId}/${id}`;
+    const slots = [
+      ['front', `${folder}/front`, frontFile],
+      ['ingredients', `${folder}/ingredients`, factsFile],
+      ['facts', `${folder}/facts`, supplementFile],
+    ] as const;
+    const missing: string[] = [];
+    const paths: Record<string, string | null> = { front: null, ingredients: null, facts: null };
+    for (const [name, path, file] of slots) {
+      if (await storePhoto(admin, path, file)) paths[name] = path;
+      else missing.push(name);
+    }
+    const saved = await admin.from('barcode_link_reads').insert({
+      id,
+      user_id: userId,
+      scanned_code: scanned,
+      brand: read.brand,
+      product_name: read.productName,
+      count_text: read.count,
+      form: read.form,
+      actives: read.actives,
+      inactives: read.inactiveLines,
+      front_photo_path: paths.front,
+      ingredients_photo_path: paths.ingredients,
+      facts_photo_path: paths.facts,
+      missing_photos: missing,
+      expires_at: new Date(Date.now() + 20 * 60 * 1000).toISOString(),
+    });
+    if (!saved.error) linkRef = id;
+  }
+  return Response.json({ ok: true, read, ...(linkRef ? { linkRef } : {}) });
 }
