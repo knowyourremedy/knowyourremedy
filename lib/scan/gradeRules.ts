@@ -16,69 +16,43 @@
 
 import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
-import { countingLimitedLockMark, ingredientCountsTowardLimitedStack } from '@/lib/scan-preview/limitedStackEligibility';
+import { countingLimitedLockMark } from '@/lib/scan-preview/limitedStackEligibility';
 import { t412uResolve } from '@/lib/scan-preview/t412uLocks';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
-import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
+import lockDateTable from '../../scripts/instant-lock-dates.json';
 
-const NONCOUNTING_SOURCE = 'Methodology exact token (instant grade lock map)';
-const pageAlignCache = new Map<string, { count: boolean; risk: RiskLevel }>();
-let aligningPage = false;
+const lockDates = lockDateTable as Record<string, number>;
 
-/** What the product page does with this name before an instant-grade Limited stamp. */
-function pageAlignment(name: string): { count: boolean; risk: RiskLevel } {
-  const key = name.trim().toLowerCase();
-  const cached = pageAlignCache.get(key);
-  if (cached) return cached;
-  if (aligningPage) return { count: true, risk: 'limited' };
-  aligningPage = true;
-  try {
-    const page = presentRatingRecord({
-      id: 'instant-page-align',
-      productName: 'Instant',
-      brand: 'Instant',
-      category: 'Vitamins',
-      form: 'tablet',
-      verdict: 'caution',
-      activeIngredients: [],
-      retailers: [],
-      inactiveIngredients: [{ name, riskLevel: 'limited', source: 'Panel' }],
-    });
-    const flag = page.inactiveIngredients.find((item) => item.name === name) ?? page.inactiveIngredients[0];
-    const aligned = {
-      count: !!flag && ingredientCountsTowardLimitedStack(flag),
-      risk: flag?.riskLevel ?? 'limited',
-    };
-    pageAlignCache.set(key, aligned);
-    return aligned;
-  } finally {
-    aligningPage = false;
-  }
+function lockFileDate(mark: string): number {
+  const round = /^t(\d+)[ue]$/.exec(mark)?.[1];
+  if (!round) return 0;
+  return lockDates[`lib/scan-preview/t${round}uLocks.ts`]
+    ?? lockDates[`lib/scan-preview/t${round}eLocks.ts`]
+    ?? 0;
 }
 
 /**
- * A t160u–t171u counting tag applies only when that list is still the newest
- * word. A later resolver grade that is Cleared, Caution, or non-counting wins.
- * The product page can also clear a token the lock map still calls Limited.
+ * A t160u–t171u counting tag stays unless a later lock, by commit date or by
+ * t412uResolve, grades this exact token Cleared or Caution, or does not count it.
+ * The stored fallback inside that resolver is the older list, not a newer lock.
  */
+function newerLockDropsCount(name: string, mark: string): boolean {
+  const resolved = t412uResolve(name, 'tablet');
+  if (!resolved || resolved.mark === 'stored') return false;
+  const nonCounting = resolved.lock.grade === 'cleared'
+    || resolved.lock.grade === 'moderate'
+    || resolved.lock.counts === false;
+  if (!nonCounting) return false;
+  return lockFileDate(resolved.mark) > lockFileDate(mark);
+}
+
 function limitedFlag(name: string, tier: RiskLevel, plainSource: string): { riskLevel: RiskLevel; source: string; stackCountExempt?: boolean } {
   if (tier !== 'limited') {
     return { riskLevel: tier, source: plainSource, stackCountExempt: true };
   }
-  const page = pageAlignment(name);
-  const resolved = t412uResolve(name, 'tablet');
-  const newerSupersedes = !!resolved && (resolved.lock.grade !== 'limited' || resolved.lock.counts === false);
-  if (!page.count) {
-    const riskLevel = page.risk === 'high' ? tier : page.risk;
-    return {
-      riskLevel,
-      source: NONCOUNTING_SOURCE,
-      stackCountExempt: true,
-    };
-  }
-  const mark = !newerSupersedes || page.risk === 'limited' ? countingLimitedLockMark(name) : undefined;
-  if (mark && page.risk === 'limited') {
+  const mark = countingLimitedLockMark(name);
+  if (mark && !newerLockDropsCount(name, mark)) {
     return {
       riskLevel: 'limited',
       source: `Methodology §5 Limited (founder lock ${mark}) (instant grade lock map)`,

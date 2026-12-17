@@ -174,14 +174,24 @@ for (const name of ['sorbitol', 'sodium benzoate', 'mannitol']) {
   if (generic) throw new Error(`${name} generic source counted`);
 }
 const sucroseStack = show('sucrose-stack', ['sucrose', 'sorbitol', 'sodium benzoate']);
-if (!sucroseStack.graded || sucroseStack.verdict !== 'caution') {
+if (!sucroseStack.graded || sucroseStack.verdict !== 'avoid') {
   throw new Error(`sucrose stack ${JSON.stringify(sucroseStack)}`);
 }
-const tapioca = show('tapioca-syrup', ['tapioca syrup']);
-const tapiocaFlag = tapioca.flags.find((flag) => /tapioca syrup/i.test(flag.name));
-if (!tapiocaFlag || ingredientCountsTowardLimitedStack(tapiocaFlag)) {
-  throw new Error(`tapioca syrup counted ${JSON.stringify(tapioca)}`);
+const tapiocaStack = show('tapioca-stack', ['tapioca syrup', 'sorbitol', 'sodium benzoate']);
+if (!tapiocaStack.graded || tapiocaStack.verdict !== 'avoid') {
+  throw new Error(`tapioca syrup did not count ${JSON.stringify(tapiocaStack)}`);
 }
+for (const counted of ['stevia leaf extract', 'sorbic acid', 'organic sugar']) {
+  const stacked = show(`${counted}-stack`, [counted, 'sorbitol', 'sodium benzoate']);
+  if (!stacked.graded || stacked.verdict !== 'avoid') {
+    throw new Error(`${counted} did not stack ${JSON.stringify(stacked)}`);
+  }
+}
+const xylitolStack = show('xylitol-stack', ['xylitol', 'sorbitol', 'sodium benzoate']);
+if (!xylitolStack.graded || xylitolStack.verdict !== 'caution') {
+  throw new Error(`xylitol stacked ${JSON.stringify(xylitolStack)}`);
+}
+expectGrade('coconut oil', 'clean', 'cleared');
 const twoLimited = show('two-counted-limited', ['sorbitol', 'sodium benzoate']);
 if (!twoLimited.graded || twoLimited.verdict !== 'caution') {
   throw new Error(`two counted limited ${JSON.stringify(twoLimited)}`);
