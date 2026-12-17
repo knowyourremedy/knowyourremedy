@@ -2,16 +2,10 @@ import { createClient } from '@supabase/supabase-js';
 import { isMaster } from '@/lib/auth/master';
 import { isAmazonFnsku } from '@/lib/scan/amazonFnsku';
 import { reviewGate } from '@/lib/scan/reviewGate';
-import {
-  CATALOG_FRONT_BUCKET,
-  catalogFrontObjectPath,
-  catalogFrontPublicUrl,
-  publishedFrontImage,
-  publishedRatingInsert,
-} from '@/lib/scan/catalogFrontPhoto';
+import { publishedRatingInsert } from '@/lib/scan/catalogFrontPhoto';
+import { publicCatalogFront } from '@/lib/scan/publishCatalogFront';
 import { canonicalBrand } from '@/lib/scan/brandNames';
 import { tallyFrontStoragePath } from '@/lib/scan/tallyPayload';
-import type { ProductImage } from '@/lib/ratingRecord';
 import {
   computeVerdictFromInactiveIngredients,
   replaceLimitedStackHonestNote,
@@ -54,32 +48,6 @@ function activesOf(value: FormDataEntryValue | null): { name: string; strength?:
     if (parts.length >= 2 && parts[0] && parts[1]) return { name: parts[0], strength: parts[1] };
     return { name: line };
   });
-}
-
-export async function publicCatalogFront(
-  admin: NonNullable<ReturnType<typeof adminClient>>,
-  ratingId: string,
-  frontPath: string,
-): Promise<ProductImage | null> {
-  const objectPath = catalogFrontObjectPath(ratingId);
-  const publicUrl = catalogFrontPublicUrl(process.env.NEXT_PUBLIC_SUPABASE_URL ?? '', ratingId);
-  if (!objectPath || !publicUrl) return null;
-  const downloaded = await admin.storage.from('review-inbox').download(frontPath);
-  if (downloaded.error || !downloaded.data) {
-    console.error('catalog front download failed', downloaded.error?.message ?? 'empty');
-    return null;
-  }
-  const contentType = downloaded.data.type.startsWith('image/') ? downloaded.data.type : 'image/jpeg';
-  const uploaded = await admin.storage.from(CATALOG_FRONT_BUCKET).upload(objectPath, downloaded.data, {
-    contentType,
-    // Only called when this photo-<upc> row does not exist yet. A retry can replace a file left by a failed insert.
-    upsert: true,
-  });
-  if (uploaded.error) {
-    console.error('catalog front upload failed', uploaded.error.message);
-    return null;
-  }
-  return publishedFrontImage(publicUrl);
 }
 
 async function verifiedConflict(

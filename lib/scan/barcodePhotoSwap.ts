@@ -30,13 +30,10 @@ export function displayImageUrl(record: LogoRow): string {
   })?.url ?? '';
 }
 
-/** Undo writes this value back. Null stays null. Any other stored image is returned unchanged. */
-export function productImageAfterUndo(previous: unknown): ProductImage | null {
+/** Undo writes this value back. Null stays null. Any other stored value is returned verbatim. */
+export function productImageAfterUndo(previous: unknown): unknown {
   if (previous == null) return null;
-  if (!previous || typeof previous !== 'object') return null;
-  const image = previous as ProductImage;
-  if (typeof image.url !== 'string' || typeof image.source !== 'string' || typeof image.verifiedSku !== 'boolean') return null;
-  return image;
+  return previous;
 }
 
 export function safeReviewFrontPath(path: string): boolean {

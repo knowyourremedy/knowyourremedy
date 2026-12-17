@@ -221,11 +221,16 @@ if (publicFront !== 'https://example.supabase.co/storage/v1/object/public/produc
 if (!frontImage || frontImage.source !== 'catalog' || frontImage.verifiedSku !== true) {
   throw new Error('catalog front would stay on the letter tile');
 }
-if (catalogFrontObjectPath('aleve-liquid-gels') !== 'shopper/aleve-liquid-gels/front') {
-  throw new Error('existing catalog id did not get a shopper front path');
+const alevePath = catalogFrontObjectPath('aleve-liquid-gels');
+if (!alevePath || !/^shopper\/aleve-liquid-gels-[0-9a-f]{8}\/front$/.test(alevePath)) {
+  throw new Error(`existing catalog id did not get a shopper front path: ${alevePath}`);
 }
 for (const id of ['photo-123', '../secret', 'photo-766298018218/front', 'Aleve', 'aleve/liquid']) {
-  if (catalogFrontObjectPath(id) !== null) throw new Error(`unsafe id got a public path: ${id}`);
+  const path = catalogFrontObjectPath(id);
+  const slug = path?.slice('shopper/'.length, -'/front'.length) ?? '';
+  if (!path?.startsWith('shopper/') || slug.includes('.') || slug.includes('/') || slug !== slug.toLowerCase()) {
+    throw new Error(`unsafe id got a public path: ${id} ${path}`);
+  }
 }
 const inserted = publishedRatingInsert({
   id: bComplexId,

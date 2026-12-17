@@ -1,5 +1,5 @@
 import { adminClient, requireMaster } from '@/lib/supabase/serverAuth';
-import { displayImageUrl, formatLinkedBarcode, splitCount, type LogoRow } from '@/lib/scan/barcodePhotoSwap';
+import { displayImageUrl, formatLinkedBarcode, safeReviewFrontPath, splitCount, type LogoRow } from '@/lib/scan/barcodePhotoSwap';
 import type { ProductImage } from '@/lib/ratingRecord';
 
 const ROW_COLUMNS = 'id, "productName", brand, "formulaId", "productImage", "userPhotos"';
@@ -45,14 +45,19 @@ export async function GET(request: Request) {
     .order('created_at', { ascending: false })
     .order('id', { ascending: true })
     .limit(200);
-  if (since) logs = logs.gte('created_at', since);
-  const [listed, missing, week] = await Promise.all([
+  let totals = admin.from('barcode_link_log').select('id', { count: 'exact', head: true });
+  if (since) {
+    logs = logs.gte('created_at', since);
+    totals = totals.gte('created_at', since);
+  }
+  const [listed, totalCount, missing, week] = await Promise.all([
     logs,
+    totals,
     admin.from('rating_records').select('id', { count: 'exact', head: true }).or('barcode.is.null,barcode.eq.'),
     admin.from('barcode_link_log').select('id', { count: 'exact', head: true }).gte('created_at', weekAgo),
   ]);
   if (listed.error) {
-    if (missingTable(listed.error)) return Response.json({ ready: false, rows: [], missingBarcodes: 0, weekLinks: 0 });
+    if (missingTable(listed.error)) return Response.json({ ready: false, rows: [], total: 0, missingBarcodes: 0, weekLinks: 0 });
     return Response.json({ error: 'Auto-linked barcodes are not ready yet.' }, { status: 503 });
   }
   const ids = [...new Set((listed.data ?? []).map((row) => row.row_id).filter((id): id is string => typeof id === 'string'))];
@@ -75,7 +80,7 @@ export async function GET(request: Request) {
     const status = row.photo_status === 'available' || row.photo_status === 'approved' ? row.photo_status : null;
     let afterUrl = '';
     if (status === 'approved' && logoRow.productImage?.source === 'shopper-scan') afterUrl = logoRow.productImage.url;
-    if (status && !afterUrl && typeof row.front_photo_path === 'string' && row.front_photo_path) {
+    if (status && !afterUrl && typeof row.front_photo_path === 'string' && safeReviewFrontPath(row.front_photo_path)) {
       const signed = await admin.storage.from('review-inbox').createSignedUrl(row.front_photo_path, 600);
       afterUrl = signed.data?.signedUrl ?? '';
     }
@@ -99,6 +104,7 @@ export async function GET(request: Request) {
   }));
   return Response.json({
     ready: true,
+    total: totalCount.error ? rows.length : totalCount.count ?? rows.length,
     missingBarcodes: missing.error ? 0 : missing.count ?? 0,
     weekLinks: week.error ? 0 : week.count ?? 0,
     rows,

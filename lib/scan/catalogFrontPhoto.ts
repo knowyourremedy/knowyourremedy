@@ -3,19 +3,36 @@ import type { IngredientFlag, ProductImage } from '@/lib/ratingRecord';
 /** Public bucket for a front photo on a brand-new catalog row. Review-inbox stays private. */
 export const CATALOG_FRONT_BUCKET = 'product-photos';
 
-const SAFE_CATALOG_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** Stable 8-hex suffix so two raw ids that slug the same way stay apart. */
+function shortIdHash(value: string): string {
+  let hash = 2166136261;
+  for (let i = 0; i < value.length; i += 1) {
+    hash ^= value.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
+/**
+ * Middle segment of a shopper front key.
+ * Lowercase, and every character outside [a-z0-9-] becomes a dash, so the key has no dots or slashes.
+ */
+export function shopperFrontSlug(ratingId: string): string {
+  const safe = ratingId.toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 80);
+  return `${safe || 'row'}-${shortIdHash(ratingId)}`;
+}
 
 /**
  * Object key for a public front.
  * A new `photo-<upc>` row keeps `photo-<upc>/front`.
- * An existing catalog id gets `shopper/<id>/front` when the id is a single safe slug.
- * Slashes, dots, and uppercase stay out, so a caller cannot climb out of the bucket.
+ * Any other id, including underscores and capitals, becomes `shopper/<slug>-<hash>/front`.
  */
 export function catalogFrontObjectPath(ratingId: string): string | null {
+  if (!ratingId || ratingId.length > 200) return null;
   if (/^photo-\d{8,14}$/.test(ratingId)) return `${ratingId}/front`;
-  if (ratingId.startsWith('photo-')) return null;
-  if (!SAFE_CATALOG_ID.test(ratingId) || ratingId.length > 120) return null;
-  return `shopper/${ratingId}/front`;
+  const slug = shopperFrontSlug(ratingId);
+  if (slug.includes('.') || slug.includes('/')) return null;
+  return `shopper/${slug}/front`;
 }
 
 export function catalogFrontPublicUrl(supabaseUrl: string, ratingId: string): string | null {
@@ -23,6 +40,13 @@ export function catalogFrontPublicUrl(supabaseUrl: string, ratingId: string): st
   const base = supabaseUrl.trim().replace(/\/+$/, '');
   if (!path || !/^https:\/\//.test(base)) return null;
   return `${base}/storage/v1/object/public/${CATALOG_FRONT_BUCKET}/${path}`;
+}
+
+/** Query suffix so a second approval of the same object is not a stale cached image. */
+export function cacheBustPublicUrl(url: string, version: string): string {
+  const stamp = version.replace(/[^a-zA-Z0-9-]/g, '');
+  const base = url.split('?')[0];
+  return stamp ? `${base}?v=${stamp}` : base;
 }
 
 /**

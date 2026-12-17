@@ -69,6 +69,7 @@ function PhotoPair({ beforeUrl, afterUrl }: { beforeUrl: string; afterUrl: strin
 export default function AutoLinkedBarcodes({ onBack }: { onBack: () => void }) {
   const [range, setRange] = useState<Range>('week');
   const [rows, setRows] = useState<LinkedRow[]>([]);
+  const [total, setTotal] = useState(0);
   const [missing, setMissing] = useState(0);
   const [weekLinks, setWeekLinks] = useState(0);
   const [note, setNote] = useState('');
@@ -85,6 +86,7 @@ export default function AutoLinkedBarcodes({ onBack }: { onBack: () => void }) {
       const body = await response.json() as {
         ready?: boolean;
         rows?: LinkedRow[];
+        total?: number;
         missingBarcodes?: number;
         weekLinks?: number;
         error?: string;
@@ -97,10 +99,12 @@ export default function AutoLinkedBarcodes({ onBack }: { onBack: () => void }) {
       if (body.ready === false) {
         setNote('Auto-linked barcodes are not ready yet.');
         setRows([]);
+        setTotal(0);
         return;
       }
       setNote('');
       setRows(body.rows ?? []);
+      setTotal(body.total ?? body.rows?.length ?? 0);
       setMissing(body.missingBarcodes ?? 0);
       setWeekLinks(body.weekLinks ?? 0);
     })();
@@ -127,7 +131,7 @@ export default function AutoLinkedBarcodes({ onBack }: { onBack: () => void }) {
       <button type="button" onClick={onBack} className="text-sm font-semibold text-[#2d4a3e] mb-2">‹ Master</button>
       <div className="flex items-center gap-2 mb-1">
         <h2 className="font-serif text-[1.7rem] leading-tight">Auto-linked barcodes</h2>
-        <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-[#2d4a3e] px-2 text-sm font-bold text-white">{rows.length}</span>
+        <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-[#2d4a3e] px-2 text-sm font-bold text-white">{total}</span>
       </div>
       <p className="text-sm text-[#5c665f] mb-4">Barcodes added to catalog rows by an exact match or by your approval. Tap a row to open the product.</p>
       <div className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-[#dad2c3] bg-white px-3 py-3">
