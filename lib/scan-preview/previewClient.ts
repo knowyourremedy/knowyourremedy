@@ -29431,14 +29431,17 @@ export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
     && (ingredient.riskLevel !== 'cleared' || ingredient.stackCountExempt !== true)
   ));
   const withT228Why = forceColorBetaCarotene(withT228Raw);
-  const colorRollup = colorWasOff
-    ? computeVerdictFromInactiveIngredients(withT228Why, record.activeSafetyFlag)
-    : undefined;
+  const beforeLaterClears = computeVerdictFromInactiveIngredients(withT171.inactiveIngredients, record.activeSafetyFlag);
+  const afterLaterClears = computeVerdictFromInactiveIngredients(withT228Why, record.activeSafetyFlag);
+  const stackClearedLater = (beforeLaterClears.limitedStackTokens?.length ?? 0) > (afterLaterClears.limitedStackTokens?.length ?? 0);
+  const colorRollup = colorWasOff ? afterLaterClears : undefined;
   const pfVerdict = colorRollup
     ? colorRollup.verdict
     : record.brand === 'Professional Formulas'
-    ? computeVerdictFromInactiveIngredients(withT228Why, record.activeSafetyFlag).verdict
-    : withT171.verdict;
+    ? afterLaterClears.verdict
+    : stackClearedLater
+      ? afterLaterClears.verdict
+      : withT171.verdict;
   const base = { ...withT171, inactiveIngredients: withT228Why, verdict: pfVerdict };
   const decision = t190uDecision(base);
   const follow = t192uDecision(base, decision);
@@ -29473,7 +29476,8 @@ export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
             ? follow.note
             : displayHonestNote(base);
   const stackNote = 'This product is Not Clean because it contains three or more ingredients that are each graded Limited. When three or more Limited ingredients appear together, the product is downgraded to Not Clean.';
-  const honestNoteShown = colorRollup && colorRollup.cause !== 'limited_stack' && honestNote === stackNote
+  const laterRollup = colorRollup ?? (stackClearedLater ? afterLaterClears : undefined);
+  const honestNoteShown = laterRollup && laterRollup.cause !== 'limited_stack' && honestNote === stackNote
     ? ''
     : honestNote;
   const productImage = previewOverlayImage(merged);

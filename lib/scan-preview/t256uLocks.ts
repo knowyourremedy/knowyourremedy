@@ -23,7 +23,7 @@ import { t314uAlias, t314uLock } from './t314uLocks';
 import { t315uAlias, t315uLock } from './t315uLocks';
 import { t316uLock } from './t316uLocks';
 import { t317uLock } from './t317uLocks';
-import { t251uLock } from './t251uLocks';
+import { t251uLock, t512uIsPlainCaramelColor } from './t251uLocks';
 import { t252uLock } from './t252uLocks';
 import { t253uLock } from './t253uLocks';
 import { t254uLock } from './t254uLocks';
@@ -223,6 +223,7 @@ export function applyT256uRow(record: RatingRecord): RatingRecord {
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
     const hit = t256uResolve(ingredient.name, record.form, panel);
     if (!hit || hit.mark === 'stored' || !SOURCE[hit.mark]) return ingredient;
+    if (hit.mark === 't251u' && t512uIsPlainCaramelColor(ingredient.name)) return ingredient;
     const own = hit.lock;
     const exempt = !own.counts;
     const stamp = SOURCE[hit.mark](own.grade);

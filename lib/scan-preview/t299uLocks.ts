@@ -79,6 +79,7 @@ export function applyT299uRow(record: RatingRecord): RatingRecord {
   if (!record.id.startsWith('renew-life-b444-')) return record;
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
     const own = t299uLock(ingredient.name, record.form);
+    if (own?.why === CARAMEL) return ingredient;
     if (own) return withGrade(ingredient, own);
     if (t240uNorm(ingredient.name) === 'xylitol') {
       const xylitol = t250uLock(ingredient.name);

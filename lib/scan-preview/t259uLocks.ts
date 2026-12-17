@@ -1,6 +1,7 @@
 import type { RatingRecord, RiskLevel } from '../ratingRecord';
 import { t240uNorm } from './t240uLocks';
 import { t256uResolve, t256uSpellingVariants } from './t256uLocks';
+import { t512uIsPlainCaramelColor } from './t251uLocks';
 import { computeVerdictFromInactiveIngredients, ingredientCountsTowardLimitedStack } from './verdictFromFlags';
 
 type Lock = { grade: RiskLevel; counts: boolean; why: string };
@@ -283,6 +284,7 @@ export function applyT259uRow(record: RatingRecord): RatingRecord {
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
     const hit = t259uGrade(ingredient.name, record.form, panel);
     if (!hit || !SOURCE[hit.mark]) return ingredient;
+    if (hit.mark === 't251u' && t512uIsPlainCaramelColor(ingredient.name)) return ingredient;
     const own = hit.lock;
     const exempt = !own.counts;
     const stamp = SOURCE[hit.mark](own.grade);

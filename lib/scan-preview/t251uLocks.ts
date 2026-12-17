@@ -100,6 +100,12 @@ const SOURCE: Record<RiskLevel, string> = {
   high: 'Methodology §5 Avoid (founder lock t251u).',
 };
 
+/** t512u. Plain caramel color stays the global Avoid lock. This file still describes the old Limited why for other readers. */
+export function t512uIsPlainCaramelColor(name: string): boolean {
+  const key = tokenKey(name);
+  return key === tokenKey('caramel color') || key === tokenKey('caramel (color)');
+}
+
 /** Barlean's batch412 only. Liquid flaxseed oil counts. A softgel fill does not. */
 export function t251uLock(name: string, form?: string): Lock | undefined {
   const key = tokenKey(name);
@@ -128,6 +134,7 @@ export function applyT251uRow(record: RatingRecord): RatingRecord {
   if (!record.id.startsWith('barleans-b412-')) return record;
   let changed = false;
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
+    if (t512uIsPlainCaramelColor(ingredient.name)) return ingredient;
     const own = t251uLock(ingredient.name, record.form) ?? t250uLock(ingredient.name);
     if (!own) return ingredient;
     const exempt = !own.counts;

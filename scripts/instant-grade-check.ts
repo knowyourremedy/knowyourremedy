@@ -125,6 +125,58 @@ expectGrade('stearic acid', 'clean', 'cleared');
 expectGrade('rice bran', 'clean', 'cleared');
 expectGrade('talc', 'avoid', 'high');
 expectGrade('caramel color', 'avoid', 'high');
+expectGrade('Caramel (Color)', 'avoid', 'high');
+expectGrade('caramel', 'clean', 'cleared');
+expectGrade('natural caramel color', 'avoid', 'high');
+expectGrade('natural flavor', 'caution', 'limited');
+for (const id of ['plant-people-wonder-day', 'plant-people-wonder-greens', 'plant-people-wonder-greens-kids']) {
+  const flavor = id === 'plant-people-wonder-day' ? 'Organic raspberry flavor' : 'Organic apple flavor';
+  const shown = presentRatingRecord({
+    id,
+    productName: id,
+    brand: 'Plant People',
+    category: 'Vitamins',
+    form: 'gummy',
+    verdict: 'caution',
+    honestNote: '',
+    retailers: [],
+    activeIngredients: [],
+    inactiveIngredients: [
+      { name: 'Maltitol', riskLevel: 'limited', source: 'Panel' },
+      { name: 'Isomalt', riskLevel: 'limited', source: 'Panel' },
+      { name: flavor, riskLevel: 'limited', source: 'Panel' },
+      { name: 'Water', riskLevel: 'cleared', source: 'Panel' },
+    ],
+  });
+  const flavorFlag = shown.inactiveIngredients.find((item) => item.name === flavor);
+  if (shown.verdict !== 'caution' || flavorFlag?.riskLevel !== 'cleared') {
+    throw new Error(`${id} page ${shown.verdict} ${flavorFlag?.riskLevel}`);
+  }
+}
+for (const sample of [
+  { id: 'barleans-b417-joint-remedy-30-softgel-s', name: 'Caramel color' },
+  { id: 'barleans-b418-cbd-more-25-mg-30-softgel-s', name: 'Caramel color' },
+  { id: 'renew-life-b444-critical-omega-120', name: 'Caramel (color)' },
+]) {
+  const shown = presentRatingRecord({
+    id: sample.id,
+    productName: sample.id,
+    brand: sample.id.startsWith('barleans') ? "Barlean's" : 'Renew Life',
+    category: 'Vitamins',
+    form: 'softgel',
+    verdict: 'avoid',
+    retailers: [],
+    activeIngredients: [],
+    inactiveIngredients: [
+      { name: sample.name, riskLevel: 'high', source: 'Panel' },
+      { name: 'Gelatin', riskLevel: 'cleared', source: 'Panel' },
+    ],
+  });
+  const caramel = shown.inactiveIngredients.find((item) => item.name === sample.name);
+  if (shown.verdict !== 'avoid' || caramel?.riskLevel !== 'high') {
+    throw new Error(`${sample.id} caramel ${shown.verdict} ${caramel?.riskLevel}`);
+  }
+}
 expectGrade('titanium dioxide', 'avoid', 'high');
 expectGrade('sugar', 'clean', 'cleared');
 expectGrade('natural flavors', 'caution', 'limited');
@@ -201,6 +253,34 @@ for (const counted of ['stevia leaf extract', 'sorbic acid', 'organic sugar']) {
   }
 }
 expectGrade('coconut oil', 'clean', 'cleared');
+const namedLemon = instantGradeFromLines(['Natural Lemon Flavor', 'Glycerin']);
+if (!namedLemon.graded || namedLemon.verdict !== 'clean') {
+  throw new Error(`named lemon flavor ${JSON.stringify(namedLemon)}`);
+}
+if (namedLemon.flags.some((flag) => flag.riskLevel !== 'cleared')) {
+  throw new Error(`named lemon flavor flags ${JSON.stringify(namedLemon.flags)}`);
+}
+const namedWithCarrier = instantGradeFromLines(['Natural Lemon Flavor', 'Maltodextrin']);
+const lemonFlag = namedWithCarrier.flags.find((flag) => /lemon/i.test(flag.name));
+const maltFlag = namedWithCarrier.flags.find((flag) => /maltodextrin/i.test(flag.name));
+if (!namedWithCarrier.graded || namedWithCarrier.verdict !== 'caution' || lemonFlag?.riskLevel !== 'cleared' || maltFlag?.riskLevel !== 'limited') {
+  throw new Error(`named lemon plus maltodextrin ${JSON.stringify(namedWithCarrier.flags)} ${namedWithCarrier.verdict}`);
+}
+const namedParen = instantGradeFromLines(['Natural Lemon Flavor (maltodextrin)']);
+const parenFlavor = namedParen.flags.find((flag) => /lemon/i.test(flag.name));
+const parenCarrier = namedParen.flags.find((flag) => /maltodextrin/i.test(flag.name));
+if (!namedParen.graded || namedParen.verdict !== 'caution' || parenFlavor?.riskLevel !== 'cleared' || parenCarrier?.riskLevel !== 'limited') {
+  throw new Error(`named lemon paren ${JSON.stringify(namedParen.flags)} ${namedParen.verdict}`);
+}
+expectGrade('Natural Mixed Berry Flavor', 'clean', 'cleared');
+const safflowerSoftgel = instantGradeFromLines(['organic safflower oil'], [], 'softgel');
+if (!safflowerSoftgel.graded || safflowerSoftgel.verdict !== 'caution' || safflowerSoftgel.flags[0]?.riskLevel !== 'moderate') {
+  throw new Error(`safflower softgel ${JSON.stringify(safflowerSoftgel)}`);
+}
+const sunflowerSoftgel = instantGradeFromLines(['sunflower oil'], [], 'softgel');
+if (!sunflowerSoftgel.graded || sunflowerSoftgel.verdict !== 'caution' || sunflowerSoftgel.flags[0]?.riskLevel !== 'moderate') {
+  throw new Error(`sunflower softgel ${JSON.stringify(sunflowerSoftgel)}`);
+}
 const twoLimited = show('two-counted-limited', ['sorbitol', 'sodium benzoate']);
 if (!twoLimited.graded || twoLimited.verdict !== 'caution') {
   throw new Error(`two counted limited ${JSON.stringify(twoLimited)}`);

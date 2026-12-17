@@ -1,0 +1,4 @@
+{
+  "mismatches": 747,
+  "note": "Live rating_records, Dec 17, 2026, after the scan map was rebuilt from those rows. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5. Rebuild overrides from the live database, not the repo catalog copy."
+}

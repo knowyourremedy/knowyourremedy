@@ -19,7 +19,7 @@ import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { countingLimitedLockMark } from '@/lib/scan-preview/limitedStackEligibility';
 import { t412uResolve } from '@/lib/scan-preview/t412uLocks';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
-import { INSTANT_LOCKS, INSTANT_PAGE_COUNTS, INSTANT_PAGE_NONCOUNTING, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
+import { INSTANT_LOCKS, INSTANT_PAGE_NONCOUNTING, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
 import lockDateTable from '../../scripts/instant-lock-dates.json';
 
 const lockDates = lockDateTable as Record<string, number>;
@@ -59,7 +59,7 @@ function limitedFlag(name: string, tier: RiskLevel, plainSource: string): { risk
     return { riskLevel: tier, source: plainSource, stackCountExempt: true };
   }
   const mark = countingLimitedLockMark(name);
-  if (mark && INSTANT_PAGE_COUNTS.has(normalizeIngredient(name)) && !newerLockDropsCount(name, mark)) {
+  if (mark && !newerLockDropsCount(name, mark)) {
     return {
       riskLevel: 'limited',
       source: `Methodology §5 Limited (founder lock ${mark}) (instant grade lock map)`,
@@ -205,11 +205,23 @@ type Classified =
   | { kind: 'unsettled'; text: string }
   | { kind: 'unknown'; text: string };
 
-function classify(raw: string, unclear: boolean): Classified {
+function formTier(name: string, mapped: RiskLevel | undefined, form?: string): RiskLevel | undefined {
+  if (!form?.trim() || normalizeIngredient(name).includes('caramel')) return mapped;
+  const shaped = t412uResolve(name, form);
+  if (!shaped) return mapped;
+  const plain = t412uResolve(name, '');
+  if (plain && plain.lock.grade === shaped.lock.grade && Boolean(plain.lock.counts) === Boolean(shaped.lock.counts)) {
+    return mapped;
+  }
+  return shaped.lock.grade;
+}
+
+function classify(raw: string, unclear: boolean, form?: string): Classified {
   const key = normalizeIngredient(raw);
   if (!key || isFootnote(raw)) return { kind: 'unknown', text: '' };
-  const exact = INSTANT_LOCKS[key];
-  if (INSTANT_UNMATCHED[key]) return { kind: 'unsettled', text: raw.trim() };
+  const mapped = INSTANT_LOCKS[key];
+  const exact = formTier(raw.trim(), mapped, form) ?? mapped;
+  if (!exact && INSTANT_UNMATCHED[key]) return { kind: 'unsettled', text: raw.trim() };
   if (exact && !unclear) {
     return {
       kind: 'locked',
@@ -282,9 +294,9 @@ function splitCommasOutsideParens(line: string): string[] {
   return parts;
 }
 
-function explodeList(line: string): string[] {
+function explodeList(line: string, form?: string): string[] {
   if (!line.includes(',')) return [line];
-  if (classify(line, false).kind === 'locked') return [line];
+  if (classify(line, false, form).kind === 'locked') return [line];
   const parts = splitCommasOutsideParens(line);
   return parts.length > 1 ? parts : [line];
 }
@@ -377,8 +389,6 @@ function namedPieceTier(piece: string, vagueOil: boolean): RiskLevel | null {
  */
 function namedInsideFlag(line: string): IngredientFlag | null {
   const trimmed = line.trim();
-  const whole = normalizeIngredient(trimmed);
-  if (whole && INSTANT_LOCKS[whole]) return null;
   const grouped = trimmed.match(/^(.+?)\s*\(([^)]*)\)\s*$/);
   if (!grouped) return null;
   const inner = grouped[2].trim();
@@ -454,10 +464,10 @@ export function splitLockedCompound(line: string): string[] | null {
   return lockedPieces(grouped[1], splitCommasOutsideParens(grouped[2]));
 }
 
-function prepare(lines: string[]): Array<string | IngredientFlag> {
+function prepare(lines: string[], form?: string): Array<string | IngredientFlag> {
   const split = lines
     .map(withoutFootnote)
-    .flatMap(explodeList)
+    .flatMap((line) => explodeList(line, form))
     .map(withoutFootnote)
     .flatMap((line): Array<string | IngredientFlag> => {
       const named = namedInsideFlag(line);
@@ -488,8 +498,64 @@ function honestNoteFrom(flags: IngredientFlag[]): string {
   return flags.map((flag) => flag.why?.trim() ?? '').filter(Boolean).join(' ');
 }
 
-export function instantGradeFromLines(lines: string[], unclear: string[] = []): InstantGradeResult {
-  const prepared = prepare(lines);
+const NAMED_FRUITS = [
+  'lemon', 'lime', 'orange', 'berry', 'berries', 'strawberry', 'raspberry', 'blueberry',
+  'blackberry', 'cherry', 'apple', 'grape', 'mango', 'peach', 'pineapple', 'watermelon',
+  'banana', 'cranberry', 'pomegranate', 'passionfruit', 'grapefruit', 'tangerine', 'pear',
+  'plum', 'apricot', 'kiwi', 'melon', 'guava', 'papaya', 'coconut', 'acai', 'citrus',
+];
+
+const LIMITED_FLAVOR_CARRIERS = [
+  'maltodextrin',
+  'propylene glycol',
+  'polyethylene glycol',
+  'polysorbate',
+  'sucralose',
+  'acesulfame potassium',
+  'saccharin',
+];
+
+function isNamedFruitFlavor(raw: string): boolean {
+  const key = normalizeIngredient(raw);
+  if (!/\bflavou?r$/.test(key)) return false;
+  if (key === 'natural flavor' || key === 'natural flavors' || key === 'organic flavor' || key === 'organic flavors' || key === 'flavor' || key === 'flavors') return false;
+  if (/\bartificial\b|\bother natural\b|\bnatural flavors\b/.test(key)) return false;
+  return NAMED_FRUITS.some((fruit) => key.includes(fruit));
+}
+
+function parenLimitedCarrier(raw: string, panelKeys: string[]): string | undefined {
+  const self = normalizeIngredient(raw);
+  const groups = raw.match(/\(([^)]*)\)/g) ?? [];
+  for (const group of groups) {
+    const inner = normalizeIngredient(group);
+    for (const carrier of LIMITED_FLAVOR_CARRIERS) {
+      if (!inner.includes(carrier)) continue;
+      const listed = panelKeys.some((key) => key !== self && (key === carrier || key.includes(carrier)));
+      if (!listed) return carrier;
+    }
+  }
+  return undefined;
+}
+
+function applyNamedFruitFlavors(flags: IngredientFlag[], lines: readonly string[]): void {
+  const panelKeys = lines.map((line) => normalizeIngredient(line)).filter(Boolean);
+  for (const flag of flags) {
+    if (!isNamedFruitFlavor(flag.name)) continue;
+    const carrier = parenLimitedCarrier(flag.name, panelKeys);
+    if (carrier) {
+      flag.riskLevel = 'limited';
+      flag.stackCountExempt = false;
+      flag.source = `Methodology §5 Limited (named fruit flavor lists ${carrier})`;
+      continue;
+    }
+    flag.riskLevel = 'cleared';
+    flag.stackCountExempt = true;
+    flag.source = 'Methodology §5 Cleared (named fruit flavor, Dec 17, 2026)';
+  }
+}
+
+export function instantGradeFromLines(lines: string[], unclear: string[] = [], form?: string): InstantGradeResult {
+  const prepared = prepare(lines, form);
   const locked: IngredientFlag[] = [];
   const readFailures: string[] = [];
   const unknown: string[] = [];
@@ -499,7 +565,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
       locked.push(line);
       continue;
     }
-    const result = classify(line, false);
+    const result = classify(line, false, form);
     if (result.kind === 'locked') locked.push(result.flag);
     else if (result.kind === 'read-failure') readFailures.push(result.text);
     else if (result.kind === 'unsettled' && result.text) unsettled.push(result.text);
@@ -510,6 +576,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = []): 
   }
   const blocked = [...readFailures, ...unsettled, ...unknown];
   const matched = locked.map((flag) => flag.name);
+  applyNamedFruitFlavors(locked, lines);
   const honestNote = honestNoteFrom(locked);
   const high = locked.some((flag) => flag.riskLevel === 'high');
   if (high) {
@@ -576,6 +643,7 @@ export function gradeWithConfirmedCandidate(
   lines: string[],
   unclear: string[],
   confirmed: ConfirmCandidate,
+  form?: string,
 ): InstantGradeResult {
   const rawKey = normalizeIngredient(confirmed.raw);
   let replaced = false;
@@ -586,7 +654,7 @@ export function gradeWithConfirmedCandidate(
   });
   if (!replaced) nextLines.push(confirmed.candidate);
   const nextUnclear = unclear.filter((line) => normalizeIngredient(line) !== rawKey);
-  return instantGradeFromLines(nextLines, nextUnclear);
+  return instantGradeFromLines(nextLines, nextUnclear, form);
 }
 
 export function readFailureSentence(token: string): string {
