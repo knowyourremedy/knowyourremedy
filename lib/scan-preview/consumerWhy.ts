@@ -26,6 +26,11 @@ const IARC: PublishedCitation = {
   sourceName: 'International Agency for Research on Cancer',
   sourceHref: 'https://monographs.iarc.who.int/list-of-classifications',
 };
+
+/** Shopper copy for the exact token Caramel Liquid. Other caramel spellings keep their own lines. */
+export const CARAMEL_LIQUID_WHY =
+  'This is caramel color with no class named. Some types of caramel color can contain 4-methylimidazole, which the International Agency for Research on Cancer (IARC) classifies as possibly carcinogenic to humans.';
+export const CARAMEL_LIQUID_SOURCE = IARC;
 const PROP65: PublishedCitation = {
   sourceName: 'California Proposition 65',
   sourceHref: 'https://oehha.ca.gov/proposition-65/proposition-65-list',
@@ -76,6 +81,7 @@ export const PUBLISHED_SOURCE_NAMES = new Set([
   EMA.sourceName,
   NTP.sourceName,
   IARC.sourceName,
+  `${IARC.sourceName} (IARC)`,
   PROP65.sourceName,
   CIR.sourceName,
   FDA.sourceName,

@@ -2226,6 +2226,10 @@ export function plainIngredientWhy(ingredient: IngredientFlag): string | null {
     );
   }
 
+  if (n === 'caramel liquid') {
+    return 'This is caramel color with no class named. Some types of caramel color can contain 4-methylimidazole, which the International Agency for Research on Cancer (IARC) classifies as possibly carcinogenic to humans.';
+  }
+
   if (/caramel/.test(n) && !/sugar syrup|caramel sugar/.test(n) && level === 'high') {
     return close(
       'This is caramel color, and the label does not name a class that is free of ammonia. The ammonia process can leave 4-MEI, which the World Health Organization\'s cancer research agency classifies as possibly carcinogenic.',

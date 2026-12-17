@@ -9,6 +9,8 @@ import type { IngredientFlag, ProductImage, RatingRecord, RiskLevel } from '@/li
 import {
   consumerFallback,
   needsPublishedSource,
+  CARAMEL_LIQUID_SOURCE,
+  CARAMEL_LIQUID_WHY,
   publishedCitation,
   scrubConsumerWhy,
 } from '@/lib/scan-preview/consumerWhy';
@@ -29426,17 +29428,34 @@ export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
   const withT222Why = applyT222uIngredients(withT220Why);
   const withT225Why = applyT225uIngredients(withT222Why, record);
   const withT228Raw = applyT228uIngredients(withT225Why, record);
-  const colorWasOff = withT228Raw.some((ingredient) => (
+  const caramelLiquidRaised = withT228Raw.some((ingredient) => {
+    const key = ingredient.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return key === 'caramel liquid' && ingredient.riskLevel !== 'high';
+  });
+  const withCaramelLiquid = withT228Raw.map((ingredient) => {
+    const key = ingredient.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (key !== 'caramel liquid') return ingredient;
+    return {
+      ...ingredient,
+      riskLevel: 'high' as const,
+      stackCountExempt: true,
+      why: CARAMEL_LIQUID_WHY,
+      source: `${CARAMEL_LIQUID_SOURCE.sourceName} (IARC)`,
+    };
+  });
+  const colorWasOff = withCaramelLiquid.some((ingredient) => (
     isColorOnlyBetaCarotene(ingredient.name)
     && (ingredient.riskLevel !== 'cleared' || ingredient.stackCountExempt !== true)
   ));
-  const withT228Why = forceColorBetaCarotene(withT228Raw);
+  const withT228Why = forceColorBetaCarotene(withCaramelLiquid);
   const beforeLaterClears = computeVerdictFromInactiveIngredients(withT171.inactiveIngredients, record.activeSafetyFlag);
   const afterLaterClears = computeVerdictFromInactiveIngredients(withT228Why, record.activeSafetyFlag);
   const stackClearedLater = (beforeLaterClears.limitedStackTokens?.length ?? 0) > (afterLaterClears.limitedStackTokens?.length ?? 0);
   const colorRollup = colorWasOff ? afterLaterClears : undefined;
   const pfVerdict = colorRollup
     ? colorRollup.verdict
+    : caramelLiquidRaised
+    ? afterLaterClears.verdict
     : record.brand === 'Professional Formulas'
     ? afterLaterClears.verdict
     : stackClearedLater
@@ -30564,6 +30583,14 @@ function sourceForWhy(ingredient: IngredientFlag, body: string): Pick<Ingredient
 }
 
 export function ingredientWhy(ingredient: IngredientFlag): IngredientWhy {
+  const caramelKey = ingredient.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (caramelKey === 'caramel liquid') {
+    return {
+      body: CARAMEL_LIQUID_WHY,
+      sourceName: `${CARAMEL_LIQUID_SOURCE.sourceName} (IARC)`,
+      sourceHref: CARAMEL_LIQUID_SOURCE.sourceHref,
+    };
+  }
   if (isColorOnlyBetaCarotene(ingredient.name)) {
     return { body: COLOR_WHY, sourceName: null, sourceHref: null };
   }

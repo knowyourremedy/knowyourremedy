@@ -33,11 +33,6 @@ const EXACT = new Map<string, Lock>([
     counts: false,
     why: 'Yellow beeswax. It is used as a coating and to help the softgel hold its shape.',
   }],
-  ['caramel liquid', {
-    grade: 'limited',
-    counts: true,
-    why: 'Caramel liquid, a caramel color. It is used to color the product. Caramel color is graded Limited as a processed color (existing caramel lock).',
-  }],
   ['aspartic acid', {
     grade: 'limited',
     counts: true,
@@ -114,7 +109,7 @@ export function applyT228uRow(record: RatingRecord): RatingRecord {
 if (t228uLock('herbal flavoring mixture containing extracts of licorice')?.grade !== 'moderate') throw new Error('t228u herbal');
 if (t228uLock('herbal flavoring mixture containing extracts of licorice')?.counts !== false) throw new Error('t228u herbal stack');
 if (t228uLock('alpha lipoic acid')?.grade !== 'cleared') throw new Error('t228u ala');
-if (t228uLock('caramel liquid')?.counts !== true) throw new Error('t228u caramel');
+if (t228uLock('caramel liquid')) throw new Error('t228u caramel');
 if (t228uLock('aspartic acid')?.counts !== true) throw new Error('t228u aspartic');
 if (t228uLock('CanTab Plus® (dextrose and magnesium stearate)')?.grade !== 'limited') throw new Error('t228u cantab');
 if (t228uLock('CanTab Plus (dextrose and magnesium stearate)')) throw new Error('t228u cantab bare');

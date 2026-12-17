@@ -666,8 +666,10 @@ for (const key of [
   }
 }
 locks.set('beta carotene', 'limited');
-// Live pages grade natural caramel color Avoid. Caramel liquid stays its own lock.
+// Undisclosed-class caramel color is Avoid, including Caramel Liquid (Dec 17, 2026).
+// Plain caramel with no color word stays the cooked-sugar Cleared lock below.
 locks.set('natural caramel color', 'high');
+locks.set('caramel liquid', 'high');
 // t514u. Plain caramel with no color word is cooked sugar, Cleared.
 // Caramel (Color) normalizes to "caramel color" and stays Avoid.
 locks.set('caramel', 'cleared');
