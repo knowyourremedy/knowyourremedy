@@ -35,6 +35,7 @@ import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '../lib/scan/instantLockMap';
 import { ingredientCountsTowardLimitedStack } from '../lib/scan-preview/limitedStackEligibility';
 import { plainIngredientWhy } from '../lib/scan-preview/plainLanguage';
 import { ingredientWhy, withPreviewHonestNote } from '../lib/scan-preview/previewClient';
+import { COLOR_WHY } from '../lib/scan-preview/t220uLocks';
 import { presentRatingRecord } from '../lib/ratings/useRatingCatalog';
 import { searchIndexEntryToRecord } from '../lib/search/searchIndex';
 import { PUBLISHED_SOURCE_NAMES } from '../lib/scan-preview/consumerWhy';
@@ -62,11 +63,61 @@ function expectGrade(name: string, verdict: string, tier?: string) {
 }
 
 expectGrade('carbomer', 'caution', 'moderate');
-expectGrade('sodium hydroxide', 'caution', 'moderate');
+expectGrade('sodium hydroxide', 'clean', 'cleared');
 expectGrade('carmine color', 'caution', 'limited');
 expectGrade('polyvinylpyrrolidone', 'caution', 'limited');
 expectGrade('brown rice protein', 'caution', 'limited');
-expectGrade('Beta-Carotene (color)', 'clean', 'cleared');
+for (const spelling of [
+  'Beta Carotene (For Color)',
+  'beta carotene (for color)',
+  'beta-carotene (for color)',
+  'Beta-Carotene (color)',
+  'beta carotene (color)',
+  'beta carotene color',
+  'Beta Carotene (coloring)',
+  'beta carotene coloring',
+  'beta carotene as a color additive',
+  'Beta-carotene (colour)',
+  'beta carotene for colouring',
+]) {
+  expectGrade(spelling, 'clean', 'cleared');
+}
+expectGrade('beta carotene', 'caution', 'limited');
+expectGrade('Beta-Carotene', 'caution', 'limited');
+const colorStack = show('color-carotene-stack', [
+  'natural flavors',
+  'brown rice protein',
+  'Beta Carotene (For Color)',
+]);
+if (!colorStack.graded || colorStack.verdict !== 'caution') {
+  throw new Error(`color carotene stack ${JSON.stringify(colorStack)}`);
+}
+for (const colorName of ['Beta Carotene (For Color)', 'Beta-Carotene (color)', 'Beta Carotene (coloring)']) {
+  const page = presentRatingRecord({
+    id: 'color-carotene-page',
+    productName: 'Color Carotene Test',
+    brand: 'Test',
+    category: 'Vitamins',
+    form: 'gummy',
+    verdict: 'avoid',
+    activeIngredients: [],
+    retailers: [],
+    honestNote: 'This product is Not Clean because it contains three or more ingredients that are each graded Limited. When three or more Limited ingredients appear together, the product is downgraded to Not Clean.',
+    inactiveIngredients: [
+      { name: 'natural flavors', riskLevel: 'limited', source: 'Panel; Methodology §5 Limited (test).' },
+      { name: 'sucralose', riskLevel: 'limited', source: 'Panel; Methodology §5 Limited (test).' },
+      { name: colorName, riskLevel: 'limited', source: 'Panel; Methodology §5 Limited (test).', why: 'Beta-carotene is graded Limited and counts toward a 3+ Limited stack.' },
+    ],
+  });
+  const flag = page.inactiveIngredients.find((item) => item.name === colorName);
+  const note = `${page.honestNote ?? ''} ${page.founderHonestNote ?? ''}`;
+  if (page.verdict !== 'caution') throw new Error(`${colorName} page verdict ${page.verdict} ${note}`);
+  if (!flag || flag.riskLevel !== 'cleared' || flag.why !== COLOR_WHY || flag.stackCountExempt !== true) {
+    throw new Error(`${colorName} page flag ${flag?.riskLevel} ${flag?.stackCountExempt} ${flag?.why}`);
+  }
+  if (ingredientWhy(flag).body !== COLOR_WHY) throw new Error(`${colorName} page why ${ingredientWhy(flag).body}`);
+  if (/beta-?carotene/i.test(note)) throw new Error(`${colorName} note counts the color ${note}`);
+}
 expectGrade('grain alcohol (10%)', 'clean', 'cleared');
 expectGrade('Grain alcohol (40-45%)', 'clean', 'cleared');
 expectGrade('D-limonene oil', 'clean', 'cleared');
@@ -77,8 +128,8 @@ expectGrade('caramel color', 'avoid', 'high');
 expectGrade('titanium dioxide', 'avoid', 'high');
 expectGrade('sugar', 'clean', 'cleared');
 expectGrade('natural flavors', 'caution', 'limited');
-expectGrade('flavor', 'clean', 'limited');
-expectGrade('flavors', 'clean', 'limited');
+expectGrade('flavor', 'caution', 'limited');
+expectGrade('flavors', 'caution', 'limited');
 expectGrade('cassava syrup', 'caution', 'limited');
 expectGrade('coconut glycerin', 'caution', 'limited');
 expectGrade('cassava starch', 'caution', 'limited');
@@ -113,20 +164,63 @@ if (!unsettledSentence('magnesium oxide').startsWith('This ingredient doesn’t 
   throw new Error('settled sentence');
 }
 
-const nonCounting = ['sorbitol', 'sodium benzoate', 'mannitol'];
-for (const name of nonCounting) {
-  const counts = ingredientCountsTowardLimitedStack({
+for (const name of ['sorbitol', 'sodium benzoate', 'mannitol']) {
+  const generic = ingredientCountsTowardLimitedStack({
     name,
     riskLevel: 'limited',
     stackCountExempt: false,
     source: 'Methodology §5 Limited (instant grade lock map)',
   });
-  if (counts) throw new Error(`${name} counted toward the 3+ stack`);
+  if (generic) throw new Error(`${name} generic source counted`);
 }
-const quiet = show('non-counting-limiteds', nonCounting);
-if (!quiet.graded || quiet.verdict !== 'clean') throw new Error(`non-counting trio ${JSON.stringify(quiet)}`);
-const named = show('named-non-stack', ['sorbitol', 'sodium benzoate', 'potassium sorbate']);
-if (named.verdict === 'avoid') throw new Error('named trio became Not clean from the stack');
+expectGrade('sucrose', 'clean', 'cleared');
+const sucroseStack = show('sucrose-stack', ['sucrose', 'sorbitol', 'sodium benzoate']);
+if (!sucroseStack.graded || sucroseStack.verdict !== 'caution') {
+  throw new Error(`sucrose stack ${JSON.stringify(sucroseStack)}`);
+}
+for (const name of ['tapioca syrup', 'crospovidone', 'lactic acid']) {
+  expectGrade(name, 'caution', 'limited');
+  const stacked = show(`${name}-stack`, [name, 'sorbitol', 'sodium benzoate']);
+  if (!stacked.graded || stacked.verdict !== 'avoid') {
+    throw new Error(`${name} did not stack ${JSON.stringify(stacked)}`);
+  }
+}
+expectGrade('stevia rebaudiana leaf extract', 'caution', 'moderate');
+const orajelStack = show('orajel-stevia', ['sorbitol', 'stevia rebaudiana leaf extract', 'natural flavor']);
+if (!orajelStack.graded || orajelStack.verdict !== 'caution') {
+  throw new Error(`orajel stevia stack ${JSON.stringify(orajelStack)}`);
+}
+const xylitolStack = show('xylitol-stack', ['xylitol', 'sorbitol', 'sodium benzoate']);
+if (!xylitolStack.graded || xylitolStack.verdict !== 'caution') {
+  throw new Error(`xylitol stacked ${JSON.stringify(xylitolStack)}`);
+}
+for (const counted of ['stevia leaf extract', 'sorbic acid', 'organic sugar']) {
+  const stacked = show(`${counted}-stack`, [counted, 'sorbitol', 'sodium benzoate']);
+  if (!stacked.graded || stacked.verdict !== 'avoid') {
+    throw new Error(`${counted} did not stack ${JSON.stringify(stacked)}`);
+  }
+}
+expectGrade('coconut oil', 'clean', 'cleared');
+const twoLimited = show('two-counted-limited', ['sorbitol', 'sodium benzoate']);
+if (!twoLimited.graded || twoLimited.verdict !== 'caution') {
+  throw new Error(`two counted limited ${JSON.stringify(twoLimited)}`);
+}
+const flavorStack = show('sorbitol-benzoate-flavor', ['sorbitol', 'sodium benzoate', 'flavor']);
+if (!flavorStack.graded || flavorStack.verdict !== 'avoid') {
+  throw new Error(`sorbitol stack ${JSON.stringify(flavorStack)}`);
+}
+const zyrtecStyle = show('zyrtec-style-syrup', ['flavors', 'sorbitol', 'sodium benzoate']);
+if (!zyrtecStyle.graded || zyrtecStyle.verdict !== 'avoid') {
+  throw new Error(`zyrtec-style syrup ${JSON.stringify(zyrtecStyle)}`);
+}
+const spirulinaStack = show('blue-spirulina-stack', ['blue spirulina (for color)', 'natural flavors', 'sucralose']);
+if (!spirulinaStack.graded || spirulinaStack.verdict !== 'avoid') {
+  throw new Error(`blue spirulina stack ${JSON.stringify(spirulinaStack)}`);
+}
+const moreCounted = show('more-counted-limited', ['maltitol', 'sorbitol solution', 'sorbitol sorbitan solution']);
+if (!moreCounted.graded || moreCounted.verdict !== 'avoid') {
+  throw new Error(`maltitol stack ${JSON.stringify(moreCounted)}`);
+}
 
 const nine = show('major-nine', [
   'carnauba wax',

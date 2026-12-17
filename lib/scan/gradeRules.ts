@@ -16,8 +16,57 @@
 
 import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import { countingLimitedLockMark } from '@/lib/scan-preview/limitedStackEligibility';
+import { t412uResolve } from '@/lib/scan-preview/t412uLocks';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
-import { INSTANT_LOCKS, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
+import { INSTANT_LOCKS, INSTANT_PAGE_COUNTS, INSTANT_PAGE_NONCOUNTING, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
+import lockDateTable from '../../scripts/instant-lock-dates.json';
+
+const lockDates = lockDateTable as Record<string, number>;
+
+function lockFileDate(mark: string): number {
+  const round = /^t(\d+)[ue]$/.exec(mark)?.[1];
+  if (!round) return 0;
+  return lockDates[`lib/scan-preview/t${round}uLocks.ts`]
+    ?? lockDates[`lib/scan-preview/t${round}eLocks.ts`]
+    ?? 0;
+}
+
+/**
+ * A t160u–t171u counting tag stays unless a later lock grades this exact
+ * token Cleared or Caution, or does not count it. The stored fallback inside
+ * that resolver is the older list, not a newer lock.
+ */
+function newerLockDropsCount(name: string, mark: string): boolean {
+  const resolved = t412uResolve(name, 'tablet');
+  if (!resolved || resolved.mark === 'stored') return false;
+  const nonCounting = resolved.lock.grade === 'cleared'
+    || resolved.lock.grade === 'moderate'
+    || resolved.lock.counts === false;
+  if (!nonCounting) return false;
+  return lockFileDate(resolved.mark) > lockFileDate(mark);
+}
+
+function limitedFlag(name: string, tier: RiskLevel, plainSource: string): { riskLevel: RiskLevel; source: string; stackCountExempt?: boolean } {
+  if (tier === 'limited' && INSTANT_PAGE_NONCOUNTING.has(normalizeIngredient(name))) {
+    return {
+      riskLevel: 'limited',
+      source: plainSource,
+      stackCountExempt: true,
+    };
+  }
+  if (tier !== 'limited') {
+    return { riskLevel: tier, source: plainSource, stackCountExempt: true };
+  }
+  const mark = countingLimitedLockMark(name);
+  if (mark && INSTANT_PAGE_COUNTS.has(normalizeIngredient(name)) && !newerLockDropsCount(name, mark)) {
+    return {
+      riskLevel: 'limited',
+      source: `Methodology §5 Limited (founder lock ${mark}) (instant grade lock map)`,
+    };
+  }
+  return { riskLevel: 'limited', source: 'Methodology §5 Limited (instant grade lock map)' };
+}
 
 export type ConfirmCandidate = {
   raw: string;
@@ -166,11 +215,7 @@ function classify(raw: string, unclear: boolean): Classified {
       kind: 'locked',
       flag: {
         name: raw.trim(),
-        riskLevel: exact,
-        source: exact === 'limited'
-          ? 'Methodology §5 Limited (instant grade lock map)'
-          : 'Methodology exact token (instant grade lock map)',
-        ...(exact === 'cleared' || exact === 'moderate' ? { stackCountExempt: true } : {}),
+        ...limitedFlag(raw.trim(), exact, 'Methodology exact token (instant grade lock map)'),
       },
     };
   }
@@ -181,11 +226,13 @@ function classify(raw: string, unclear: boolean): Classified {
         kind: 'locked',
         flag: {
           name: raw.trim(),
-          riskLevel: inherited,
-          source: inherited === 'cleared'
-            ? 'Methodology exact token (instant grade juice or base)'
-            : 'Methodology exact token (instant grade inherited lock)',
-          ...(inherited === 'cleared' || inherited === 'moderate' ? { stackCountExempt: true } : {}),
+          ...limitedFlag(
+            raw.trim(),
+            inherited,
+            inherited === 'cleared'
+              ? 'Methodology exact token (instant grade juice or base)'
+              : 'Methodology exact token (instant grade inherited lock)',
+          ),
         },
       };
     }
@@ -204,9 +251,7 @@ function classify(raw: string, unclear: boolean): Classified {
         kind: 'locked',
         flag: {
           name: raw.trim(),
-          riskLevel: tier,
-          source: 'Methodology exact token (instant grade close match)',
-          ...(tier === 'cleared' || tier === 'moderate' ? { stackCountExempt: true } : {}),
+          ...limitedFlag(raw.trim(), tier, 'Methodology exact token (instant grade close match)'),
         },
       };
     }

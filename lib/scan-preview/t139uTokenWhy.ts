@@ -1,4 +1,5 @@
 import type { IngredientFlag, RatingRecord } from '../ratingRecord';
+import { isColorOnlyBetaCarotene } from './limitedStackEligibility';
 
 const ADHESIVE = 'Adhesive is the material that holds a patch on the skin.';
 const FERMENT = 'This is a yeast ferment medium used as a food-state base for the nutrients.';
@@ -254,8 +255,6 @@ const EXTRA: Record<string, T139uGroup> = {
   'ceteth phosphate': 'steareth',
   'carmine (color)': 'carmine',
   'organic erythritol': 'erythritol',
-  'beta carotene (color)': 'beta carotene',
-  'beta carotene (coloring)': 'beta carotene',
   'organic rice extract': 'rice extract',
   'bamboo extract (bambusa vulgaris, shoot)': 'bamboo',
   'aloe vera gel (powder)': 'aloe',
@@ -388,12 +387,12 @@ function oilApplies(kind: T139uGroup, form: string | undefined): boolean {
 }
 
 export function t139uGroup(name: string, form?: string): T139uGroup | undefined {
+  if (isColorOnlyBetaCarotene(name)) return undefined;
   const key = norm(name);
   const oil = t139uOilKind(name);
   if (oil) return oilApplies(oil, form) ? oil : undefined;
   if (/high fructose|corn syrup solids|maltodextrin|hydrogenated lecithin|xylitol/.test(key)) return undefined;
   if (key === 'beta carotene' || key === 'beta carotene (for color)' || /\bbeta carotene\b/.test(key)) {
-    if (/\b(for color|coloring|color)\b/.test(key)) return 'beta carotene';
     return undefined;
   }
   const direct = KEY_GROUP.get(key) ?? KEY_GROUP.get(stripFunctionParen(key));
@@ -471,8 +470,10 @@ const MUST: Array<[string, string | undefined, T139uGroup | undefined]> = [
   ['Diazolidinyl urea', undefined, 'formaldehyde'],
   ['Erythritol', undefined, 'erythritol'],
   ['Xylitol / erythritol', undefined, undefined],
-  ['Beta carotene (for color)', undefined, 'beta carotene'],
-  ['Beta-carotene (for color)', undefined, 'beta carotene'],
+  ['Beta carotene (for color)', undefined, undefined],
+  ['Beta-carotene (for color)', undefined, undefined],
+  ['Beta Carotene (coloring)', undefined, undefined],
+  ['Beta-Carotene (color)', undefined, undefined],
   ['Beta carotene', undefined, undefined],
   ['Organic Rice Extract Blend', undefined, 'rice extract'],
   ['Rice extract', undefined, 'rice extract'],

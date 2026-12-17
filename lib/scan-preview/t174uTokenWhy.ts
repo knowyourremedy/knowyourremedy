@@ -1,4 +1,5 @@
 import type { IngredientFlag, RatingRecord } from '../ratingRecord';
+import { COLOR_WHY } from './t220uLocks';
 
 const WHY: Record<string, string> = {
   "silica": "Silica is a mineral powder used as an anti-caking agent to keep powders from clumping. Some forms may contain nanoparticles that raise questions about absorption.",
@@ -43,7 +44,7 @@ const WHY: Record<string, string> = {
   "sorbitol sorbitan solution": "Sorbitol sorbitan solution is an emulsifier blend. It is a processed form of sugar alcohols used to stabilize mixtures.",
   "alcohol denat.": "Alcohol denat. is denatured alcohol used as a solvent. It is processed ethanol with additives that make it unfit for drinking.",
   "ammonium hydroxide": "Ammonium hydroxide is a pH adjuster used in trace amounts. It is a processed alkaline compound.",
-  "beta carotene (for color)": "Beta carotene here is used as a color, not as a vitamin dose. It is a purified pigment.",
+  "beta carotene (for color)": COLOR_WHY,
   "isopropyl alcohol": "Isopropyl alcohol is a solvent used in some formulations. It is a synthetic alcohol.",
   "polyethylene glycol 400": "Polyethylene glycol 400 is a specific molecular-weight form of polyethylene glycol used as a solvent. Manufacturing can leave residual ethylene oxide and 1,4-dioxane.",
   "rice bran wax": "Rice bran wax is a wax extracted from rice bran and used as a coating or flow agent. It is a processed plant wax.",

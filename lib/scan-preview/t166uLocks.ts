@@ -1,6 +1,7 @@
 import type { IngredientFlag, RatingRecord, RiskLevel } from '../ratingRecord';
 import {
   ingredientCountsTowardLimitedStack,
+  isColorOnlyBetaCarotene,
   isT166uCautionName,
   isT166uClearedName,
   isT166uLimitedName,
@@ -55,6 +56,7 @@ function token(name: string): string {
 }
 
 export function t166uGrade(name: string): RiskLevel | undefined {
+  if (isColorOnlyBetaCarotene(name)) return 'cleared';
   if (isT166uClearedName(name)) return 'cleared';
   if (isT166uCautionName(name)) return 'moderate';
   if (isT166uLimitedName(name)) return 'limited';
@@ -183,7 +185,6 @@ if (
   || t166uGrade('sorbitol sorbitan solution')
   || t166uGrade('high oleic sunflower oil')
   || t166uGrade('organic sunflower seed oil')
-  || t166uGrade('beta carotene (for color)')
   || t166uGrade('iron oxide black')
   || t166uGrade('ferric oxide yellow')
   || t166uGrade('steareth-21')
@@ -193,3 +194,7 @@ if (
 ) {
   throw new Error('t166u over-matched');
 }
+if (t166uGrade('beta carotene (for color)') !== 'cleared' || t166uGrade('Beta Carotene (coloring)') !== 'cleared') {
+  throw new Error('t166u color carotene');
+}
+if (t166uGrade('beta carotene') || t166uGrade('beta-carotene')) throw new Error('t166u bare carotene');

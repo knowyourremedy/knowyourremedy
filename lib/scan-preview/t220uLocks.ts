@@ -1,4 +1,5 @@
 import type { IngredientFlag, RatingRecord, RiskLevel } from '../ratingRecord';
+import { isColorOnlyBetaCarotene } from './limitedStackEligibility';
 import { computeVerdictFromInactiveIngredients } from './verdictFromFlags';
 
 type Lock = { grade: RiskLevel; why: string; counts: boolean };
@@ -9,6 +10,8 @@ const STEVIA =
   'Stevia leaf extract. It adds sweetness to the product. Stevia leaf extract is graded Limited because it is a purified extract of the stevia leaf (EFSA 2010 re-evaluation of steviol glycosides; treated as Limited under the stevia-extract lock).';
 const STEVIOL =
   'Steviol glycosides from rebaudioside M. It adds sweetness to the product. Steviol glycosides are graded Limited because they are the purified sweet compounds from stevia (EFSA 2010 re-evaluation; same Limited lock as stevia leaf extract).';
+export const COLOR_WHY =
+  'Beta-carotene used as a color. It gives the product its color. No locked source flags it as harmful when used as a color, so it is Cleared and does not count.';
 
 export const T220U: Record<string, Lock> = {
   'Vegetable Cellulose (Capsule)': {
@@ -18,11 +21,16 @@ export const T220U: Record<string, Lock> = {
   },
   'L-Leucine Complex': { grade: 'cleared', counts: false, why: LEUCINE },
   'L- Leucine Complex': { grade: 'cleared', counts: false, why: LEUCINE },
-  'Beta-Carotene (color)': {
-    grade: 'cleared',
-    counts: false,
-    why: 'Beta-carotene used as a color. It is a plant-derived pigment that gives the product its color.',
-  },
+  'Beta-Carotene (color)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta carotene (color)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta-carotene color': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta carotene color': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'Beta Carotene (For Color)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta carotene (for color)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta-carotene (for color)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'Beta Carotene (coloring)': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta carotene coloring': { grade: 'cleared', counts: false, why: COLOR_WHY },
+  'beta carotene as a color additive': { grade: 'cleared', counts: false, why: COLOR_WHY },
   'Crystallized Orange Flavor (citric acid, orange fruit juice, orange peel oil)': {
     grade: 'cleared',
     counts: false,
@@ -43,7 +51,10 @@ export const T220U: Record<string, Lock> = {
 };
 
 export function t220uLock(name: string): Lock | undefined {
-  return T220U[name.trim()];
+  const exact = T220U[name.trim()];
+  if (exact) return exact;
+  if (isColorOnlyBetaCarotene(name)) return { grade: 'cleared', counts: false, why: COLOR_WHY };
+  return undefined;
 }
 
 const SOURCE: Record<RiskLevel, string> = {
@@ -52,6 +63,27 @@ const SOURCE: Record<RiskLevel, string> = {
   limited: 'Methodology §5 Limited (founder lock t220u). Counts toward the 3+ Limited stack.',
   high: 'Methodology §5 Avoid (founder lock t220u).',
 };
+
+/** Last pass. A later re-leveler cannot leave a color-only beta-carotene Limited or Caution. */
+export function forceColorBetaCarotene(ingredients: readonly IngredientFlag[]): IngredientFlag[] {
+  let changed = false;
+  const next = ingredients.map((ingredient) => {
+    if (!isColorOnlyBetaCarotene(ingredient.name)) return ingredient;
+    const lock = t220uLock(ingredient.name);
+    if (!lock) return ingredient;
+    const exempt = !lock.counts;
+    if (
+      ingredient.riskLevel === lock.grade
+      && ingredient.stackCountExempt === exempt
+      && ingredient.why === lock.why
+    ) {
+      return ingredient;
+    }
+    changed = true;
+    return { ...ingredient, riskLevel: lock.grade, stackCountExempt: exempt, why: lock.why };
+  });
+  return changed ? next : ingredients as IngredientFlag[];
+}
 
 export function applyT220uIngredients(ingredients: readonly IngredientFlag[]): IngredientFlag[] {
   let changed = false;
@@ -94,6 +126,23 @@ if (t220uLock('Stevia Leaf Extract')?.grade !== 'limited' || t220uLock('Stevia L
   throw new Error('t220u stevia');
 }
 if (t220uLock('Steviol Glycosides (Rebaudioside M)')?.why !== STEVIOL) throw new Error('t220u steviol');
-if (t220uLock('Beta-Carotene (color)')?.grade !== 'cleared') throw new Error('t220u carotene');
+for (const spelling of [
+  'Beta Carotene (For Color)',
+  'beta carotene (for color)',
+  'beta-carotene (for color)',
+  'Beta-Carotene (color)',
+  'beta carotene (color)',
+  'beta carotene color',
+  'beta-carotene color',
+  'Beta Carotene (coloring)',
+  'beta carotene coloring',
+  'beta carotene as a color additive',
+  'Beta-carotene (colour)',
+]) {
+  const lock = t220uLock(spelling);
+  if (lock?.grade !== 'cleared' || lock.counts !== false || lock.why !== COLOR_WHY) {
+    throw new Error(`t220u carotene ${spelling}`);
+  }
+}
 if (t220uLock('rebaudioside m')) throw new Error('t220u bare reb');
 if (t220uLock('beta carotene')) throw new Error('t220u bare carotene');

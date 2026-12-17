@@ -1,4 +1,5 @@
 import type { IngredientFlag, RatingRecord, RiskLevel } from '../ratingRecord';
+import { isColorOnlyBetaCarotene } from './limitedStackEligibility';
 
 const COATING = 'This is a vegetarian coating. The label does not name hypromellose or glycerin.';
 const CELLULOSE_GUM = 'Cellulose gum is a plant-fiber thickener or coating.';
@@ -262,6 +263,7 @@ export function t146uIsGummyBase(form: string | undefined): boolean {
 
 /** Whole printed token only. Case and surrounding space are ignored. */
 export function t146uGroup(name: string, riskLevel?: RiskLevel): T146uGroup | undefined {
+  if (isColorOnlyBetaCarotene(name)) return undefined;
   const key = norm(name);
   if (key === 'corn syrup solids') {
     if (riskLevel === 'moderate') return 'corn syrup caution';

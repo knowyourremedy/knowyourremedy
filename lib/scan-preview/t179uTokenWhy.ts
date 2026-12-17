@@ -1,4 +1,5 @@
 import type { IngredientFlag, RatingRecord } from '../ratingRecord';
+import { COLOR_WHY } from './t220uLocks';
 
 const WHY: Record<string, string> = {
   "flavor": "Flavor is an unnamed blend of flavor compounds. The label does not disclose the solvents or carriers inside the mixture (FDA 21 CFR 101.22 does not require full component disclosure for flavors).",
@@ -18,7 +19,7 @@ const WHY: Record<string, string> = {
   "simethicone": "Simethicone is a silicone-based anti-gas agent. On an other-ingredients line it is not the labeled active drug.",
   "sorbitol sorbitan solution": "Sorbitol sorbitan solution is an emulsifier blend. It is a processed form of sugar alcohols used to stabilize mixtures.",
   "alcohol denat.": "Alcohol denat. is denatured alcohol used as a solvent. It is processed ethanol with additives that make it unfit for drinking.",
-  "beta carotene (for color)": "Beta carotene here is used as a color, not as a vitamin dose. It is a purified pigment permitted by the FDA as a color additive.",
+  "beta carotene (for color)": COLOR_WHY,
   "isopropyl alcohol": "Isopropyl alcohol is a solvent used in some formulations. It is a synthetic alcohol.",
   "rice bran wax": "Rice bran wax is a wax extracted from rice bran and used as a coating or flow agent. It is a processed plant wax.",
   "gum base": "Gum base is an unnamed mixture of gums, resins, and waxes used in chewing products. The exact composition is rarely fully disclosed.",
@@ -56,7 +57,7 @@ const WHY: Record<string, string> = {
   "dextrates": "Dextrates are a starch sugar used as a filler. They are a processed carbohydrate form.",
   "paraffin": "Paraffin is a mineral-oil-derived wax used as a coating or base. It is a refined petroleum product.",
   "artificial flavor": "Artificial flavor is a synthetic flavor blend. It is not a named fruit flavor (FDA 21 CFR 101.22 does not require full component disclosure).",
-  "beta-carotene (for color)": "Beta-carotene here is used as a color, not as a vitamin dose. It is a purified pigment permitted by the FDA as a color additive.",
+  "beta-carotene (for color)": COLOR_WHY,
   "caprylyl glycol": "Caprylyl glycol is a synthetic skin-conditioning agent and preservative booster. It is a glycol.",
   "clove oil": "Clove oil is the essential oil distilled from clove buds, used as a scent or inactive ingredient. It is a concentrated plant oil.",
   "edible ink": "Edible ink is printing ink applied to tablets or capsules. The label rarely lists every pigment or solvent in the ink (FDA labeling rules for inactive ingredients do not require full ink composition disclosure).",

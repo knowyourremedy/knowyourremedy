@@ -1,6 +1,7 @@
 import type { IngredientFlag, RatingRecord, RiskLevel } from '../ratingRecord';
 import {
   ingredientCountsTowardLimitedStack,
+  isColorOnlyBetaCarotene,
   isT164uCautionName,
   isT164uClearedName,
   isT164uLimitedName,
@@ -73,6 +74,7 @@ function token(name: string): string {
 }
 
 export function t164uGrade(name: string): RiskLevel | undefined {
+  if (isColorOnlyBetaCarotene(name)) return 'cleared';
   if (isT164uClearedName(name)) return 'cleared';
   if (isT164uCautionName(name)) return 'moderate';
   if (isT164uLimitedName(name)) return 'limited';
@@ -223,3 +225,6 @@ if (t164uPartAWhy('sodium alginate', 'limited') !== undefined) throw new Error('
 if (t164uPartAWhy('benzalkonium chloride', 'limited') !== BKC) throw new Error('t164u bkc');
 if (t164uPartAWhy('benzalkonium chloride', 'moderate') !== undefined) throw new Error('t164u bkc grade');
 if (t164uPartAWhy('sodium alginate solution', 'cleared') !== undefined) throw new Error('t164u alginate boundary');
+if (t164uGrade('beta carotene (for color)') !== 'cleared' || t164uGrade('Beta-Carotene (color)') !== 'cleared') {
+  throw new Error('t164u color carotene');
+}

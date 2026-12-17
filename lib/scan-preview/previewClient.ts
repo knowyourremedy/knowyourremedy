@@ -71,7 +71,7 @@ import { applyT205uIngredients } from '@/lib/scan-preview/t205uLocks';
 import { applyT207uIngredients } from '@/lib/scan-preview/t207uLocks';
 import { applyT211uIngredients } from '@/lib/scan-preview/t211uLocks';
 import { applyT215uIngredients } from '@/lib/scan-preview/t215uLocks';
-import { applyT220uIngredients } from '@/lib/scan-preview/t220uLocks';
+import { applyT220uIngredients, COLOR_WHY, forceColorBetaCarotene } from '@/lib/scan-preview/t220uLocks';
 import { applyT222uIngredients } from '@/lib/scan-preview/t222uLocks';
 import { applyT225uIngredients } from '@/lib/scan-preview/t225uLocks';
 import { applyT228uIngredients, T228U_VITAMIN_C_NOTE } from '@/lib/scan-preview/t228uLocks';
@@ -125,7 +125,7 @@ import { applyT310uRow } from '@/lib/scan-preview/t310uRows';
 import { applyT312uRow } from '@/lib/scan-preview/t312uRows';
 import { applyT314uRow } from '@/lib/scan-preview/t314uRows';
 import { applyT315uRow } from '@/lib/scan-preview/t315uRows';
-import { shouldDemoteFalseLimited } from '@/lib/scan-preview/limitedStackEligibility';
+import { isColorOnlyBetaCarotene, shouldDemoteFalseLimited } from '@/lib/scan-preview/limitedStackEligibility';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
 import { t190uDecision } from '@/lib/scan-preview/t190uHonestNotes';
 import { t192uDecision } from '@/lib/scan-preview/t192uHonestNotes';
@@ -29425,8 +29425,18 @@ export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
   const withT220Why = applyT220uIngredients(withT215Why);
   const withT222Why = applyT222uIngredients(withT220Why);
   const withT225Why = applyT225uIngredients(withT222Why, record);
-  const withT228Why = applyT228uIngredients(withT225Why, record);
-  const pfVerdict = record.brand === 'Professional Formulas'
+  const withT228Raw = applyT228uIngredients(withT225Why, record);
+  const colorWasOff = withT228Raw.some((ingredient) => (
+    isColorOnlyBetaCarotene(ingredient.name)
+    && (ingredient.riskLevel !== 'cleared' || ingredient.stackCountExempt !== true)
+  ));
+  const withT228Why = forceColorBetaCarotene(withT228Raw);
+  const colorRollup = colorWasOff
+    ? computeVerdictFromInactiveIngredients(withT228Why, record.activeSafetyFlag)
+    : undefined;
+  const pfVerdict = colorRollup
+    ? colorRollup.verdict
+    : record.brand === 'Professional Formulas'
     ? computeVerdictFromInactiveIngredients(withT228Why, record.activeSafetyFlag).verdict
     : withT171.verdict;
   const base = { ...withT171, inactiveIngredients: withT228Why, verdict: pfVerdict };
@@ -29462,14 +29472,20 @@ export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
           : follow.kind === 'write'
             ? follow.note
             : displayHonestNote(base);
+  const stackNote = 'This product is Not Clean because it contains three or more ingredients that are each graded Limited. When three or more Limited ingredients appear together, the product is downgraded to Not Clean.';
+  const honestNoteShown = colorRollup && colorRollup.cause !== 'limited_stack' && honestNote === stackNote
+    ? ''
+    : honestNote;
   const productImage = previewOverlayImage(merged);
   if (record.id.startsWith('sundown-b407-')) {
     return applyT243uRow({
       ...merged,
       inactiveIngredients: withT228Why,
-      honestNote: record.honestNote,
+      honestNote: colorRollup && colorRollup.cause !== 'limited_stack' && record.honestNote === 'This product is Not Clean because it contains three or more ingredients that are each graded Limited. When three or more Limited ingredients appear together, the product is downgraded to Not Clean.'
+        ? ''
+        : record.honestNote,
       founderHonestNote: record.founderHonestNote,
-      verdict: record.verdict,
+      verdict: colorRollup ? colorRollup.verdict : record.verdict,
       ...(productImage ? { productImage } : {}),
     });
   }
@@ -29477,9 +29493,11 @@ export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
     return applyT242uRow({
       ...merged,
       inactiveIngredients: withT228Why,
-      honestNote: record.honestNote,
+      honestNote: colorRollup && colorRollup.cause !== 'limited_stack' && record.honestNote === 'This product is Not Clean because it contains three or more ingredients that are each graded Limited. When three or more Limited ingredients appear together, the product is downgraded to Not Clean.'
+        ? ''
+        : record.honestNote,
       founderHonestNote: record.founderHonestNote,
-      verdict: record.verdict,
+      verdict: colorRollup ? colorRollup.verdict : record.verdict,
       ...(productImage ? { productImage } : {}),
     });
   }
@@ -29502,7 +29520,7 @@ export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
   }
   return {
     ...merged,
-    honestNote,
+    honestNote: honestNoteShown,
     ...(record.id === 'pf-b400-vitamin-c-chewable' || record.id === 'pf-b402-alka-calm' ? { founderHonestNote: T228U_VITAMIN_C_NOTE } : {}),
     ...(productImage ? { productImage } : {}),
   };
@@ -30542,6 +30560,9 @@ function sourceForWhy(ingredient: IngredientFlag, body: string): Pick<Ingredient
 }
 
 export function ingredientWhy(ingredient: IngredientFlag): IngredientWhy {
+  if (isColorOnlyBetaCarotene(ingredient.name)) {
+    return { body: COLOR_WHY, sourceName: null, sourceHref: null };
+  }
   const raw = typeof ingredient.why === 'string'
     ? ingredient.why
     : (plainIngredientWhy(ingredient) ?? '');

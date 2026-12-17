@@ -20,8 +20,8 @@ if (/export const INSTANT_LOCKS/.test(rules)) {
 }
 
 const unmatched = Object.keys(INSTANT_UNMATCHED);
-if (unmatched.length !== 16) {
-  throw new Error(`INSTANT_UNMATCHED allowlist is ${unmatched.length}, expected 16`);
+if (unmatched.length !== 13) {
+  throw new Error(`INSTANT_UNMATCHED allowlist is ${unmatched.length}, expected 13`);
 }
 for (const token of unmatched) {
   if (INSTANT_LOCKS[token]) throw new Error(`${token} is locked and unmatched`);

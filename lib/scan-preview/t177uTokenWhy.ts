@@ -1,4 +1,5 @@
 import type { IngredientFlag, RatingRecord } from '../ratingRecord';
+import { COLOR_WHY } from './t220uLocks';
 
 const WHY: Record<string, string> = {
   "silica": "Silica is a mineral powder used as an anti-caking agent to keep powders from clumping. Some forms may contain nanoparticles; EFSA and FDA have noted absorption questions for certain nano-silica forms.",
@@ -34,7 +35,7 @@ const WHY: Record<string, string> = {
   "sorbitol sorbitan solution": "Sorbitol sorbitan solution is an emulsifier blend. It is a processed form of sugar alcohols used to stabilize mixtures.",
   "alcohol denat.": "Alcohol denat. is denatured alcohol used as a solvent. It is processed ethanol with additives that make it unfit for drinking.",
   "ammonium hydroxide": "Ammonium hydroxide is a pH adjuster used in trace amounts. It is a processed alkaline compound.",
-  "beta carotene (for color)": "Beta carotene here is used as a color, not as a vitamin dose. It is a purified pigment.",
+  "beta carotene (for color)": COLOR_WHY,
   "isopropyl alcohol": "Isopropyl alcohol is a solvent used in some formulations. It is a synthetic alcohol.",
   "polyethylene glycol 400": "Polyethylene glycol 400 is a specific molecular-weight form of polyethylene glycol used as a solvent. Manufacturing can leave residual ethylene oxide and 1,4-dioxane, impurities noted by the FDA.",
   "rice bran wax": "Rice bran wax is a wax extracted from rice bran and used as a coating or flow agent. It is a processed plant wax.",
@@ -93,7 +94,7 @@ const WHY: Record<string, string> = {
   "polyoxyl 20 cetostearyl ether": "Polyoxyl 20 cetostearyl ether is an ethoxylated surfactant used as an emulsifier. Ethoxylation can leave residual impurities.",
   "potassium benzoate": "Potassium benzoate is a synthetic preservative. It is the potassium salt of benzoic acid; when combined with vitamin C it can form trace benzene, noted by the FDA.",
   "artificial flavor": "Artificial flavor is a synthetic flavor blend. It is not a named fruit flavor.",
-  "beta-carotene (for color)": "Beta-carotene here is used as a color, not as a vitamin dose. It is a purified pigment.",
+  "beta-carotene (for color)": COLOR_WHY,
   "caprylyl glycol": "Caprylyl glycol is a synthetic skin-conditioning agent and preservative booster. It is a glycol.",
   "clove oil": "Clove oil is the essential oil distilled from clove buds, used as a scent or inactive ingredient. It is a concentrated plant oil.",
   "edible ink": "Edible ink is printing ink applied to tablets or capsules. The label rarely lists every pigment or solvent in the ink.",

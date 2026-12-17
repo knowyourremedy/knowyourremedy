@@ -1283,6 +1283,7 @@ const T164U_CLEARED = new Set([
   'tocopheryl acetate',
   'tapioca dextrin',
   'hydroxyethyl cellulose',
+  'beta carotene (for color)',
 ]);
 
 const T164U_CAUTION = new Set([
@@ -1303,7 +1304,6 @@ const T164U_LIMITED = new Set([
   'sorbitol sorbitan solution',
   'alcohol denat.',
   'ammonium hydroxide',
-  'beta carotene (for color)',
   'isopropyl alcohol',
   'rice bran wax',
   'annatto',
@@ -1396,6 +1396,7 @@ const T166U_CLEARED = new Set([
   'boric acid',
   'orange juice concentrate',
   'organic rice flour',
+  'beta-carotene (for color)',
 ]);
 
 const T166U_CAUTION = new Set([
@@ -1418,7 +1419,6 @@ const T166U_LIMITED = new Set([
   'paraffin',
   'polyoxyl 20 cetostearyl ether',
   'artificial flavor',
-  'beta-carotene (for color)',
   'caprylyl glycol',
   'edible ink',
   'sorbitol sorbitan',
@@ -1661,6 +1661,44 @@ export function isT171uLimitedName(name: string): boolean {
   return T171U_LIMITED.has(t171uToken(name));
 }
 
+/** Newest t160u–t171u list that names this token. A later Cleared or Caution list wins. */
+export function countingLimitedLockMark(name: string): string | undefined {
+  const rounds: Array<{ mark: string; limited: boolean; other: boolean }> = [
+    { mark: 't171u', limited: isT171uLimitedName(name), other: isT171uClearedName(name) || isT171uCautionName(name) },
+    { mark: 't170u', limited: isT170uLimitedName(name), other: isT170uClearedName(name) || isT170uCautionName(name) },
+    { mark: 't169u', limited: isT169uLimitedName(name), other: isT169uClearedName(name) || isT169uCautionName(name) },
+    { mark: 't167u', limited: isT167uLimitedName(name), other: isT167uClearedName(name) || isT167uCautionName(name) },
+    { mark: 't166u', limited: isT166uLimitedName(name), other: isT166uClearedName(name) || isT166uCautionName(name) },
+    { mark: 't165u', limited: isT165uLimitedName(name), other: isT165uClearedName(name) || isT165uCautionName(name) },
+    { mark: 't164u', limited: isT164uLimitedName(name), other: isT164uClearedName(name) || isT164uCautionName(name) },
+    { mark: 't162u', limited: isT162uLimitedName(name), other: isT162uClearedName(name) || isT162uCautionName(name) },
+    { mark: 't160u', limited: isT160uLimitedName(name), other: isT160uClearedName(name) || isT160uCautionName(name) },
+  ];
+  for (const round of rounds) {
+    if (round.limited) return round.mark;
+    if (round.other) return undefined;
+  }
+  return undefined;
+}
+
+/** Dec 17, 2026. Beta-carotene printed only as a color. Bare beta carotene is not this. */
+export function isColorOnlyBetaCarotene(name: string): boolean {
+  const n = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!/^beta carotene\b/.test(n) || /\bvitamin\b/.test(n)) return false;
+  return n === 'beta carotene color'
+    || n === 'beta carotene coloring'
+    || n === 'beta carotene colour'
+    || n === 'beta carotene colouring'
+    || n === 'beta carotene for color'
+    || n === 'beta carotene for coloring'
+    || n === 'beta carotene for colour'
+    || n === 'beta carotene for colouring'
+    || n === 'beta carotene as a color additive'
+    || n === 'beta carotene as a colour additive'
+    || n === 'beta carotene as color'
+    || n === 'beta carotene as colour';
+}
+
 /** t332u. Vitamin A printed as beta carotene is the vitamin source, not the color lock. */
 export function isVitaminAFromBetaCarotene(name: string): boolean {
   const n = name.trim().toLowerCase();
@@ -1670,6 +1708,7 @@ export function isVitaminAFromBetaCarotene(name: string): boolean {
 
 export function ingredientCountsTowardLimitedStack(ingredient: IngredientFlag): boolean {
   if (isVitaminAFromBetaCarotene(ingredient.name)) return false;
+  if (isColorOnlyBetaCarotene(ingredient.name)) return false;
   if (/founder lock t317u/i.test(ingredient.source ?? '')) {
     return ingredient.riskLevel === 'limited' && !ingredient.stackCountExempt;
   }
