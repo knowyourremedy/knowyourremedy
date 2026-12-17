@@ -4,16 +4,17 @@
  * Every lock-file grade format is read. The latest lock by commit date wins.
  * Dates come from scripts/instant-lock-dates.json so the map rebuilds the
  * same way without a git checkout. t160u–t171u still beat older §5 text.
- * An active-only or single-form lock is not an inactive grade.
+ * An active-only, single-form, or brand-batch lock is not a global inactive grade.
  * Catalog grades fill tokens those locks do not cover.
  */
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { BRAND_SCOPED_LOCK_ROUNDS } from '../lib/scan/brandScopedLockRounds';
 import { exactLockedInactive } from '../lib/scan/exactLockedInactive';
 
 type Tier = 'cleared' | 'moderate' | 'limited' | 'high';
-type Scope = 'inactive' | 'active' | 'form';
+type Scope = 'inactive' | 'active' | 'form' | 'brand';
 type Hit = { tier: Tier; round: number | null; at: number; source: string; scope: Scope };
 
 const dateTable = JSON.parse(readFileSync('scripts/instant-lock-dates.json', 'utf8')) as Record<string, number>;
@@ -74,6 +75,8 @@ function scopeOf(file: string, name: string, why = ''): Scope {
   if (/only when the form is|gummy only|chewable only|fast-dissolve tablet only|leave-on cream only|topical only|\(gummy\)|\(chewable|\(softgel fill\)|\(topical\)/i.test(text)) {
     return 'form';
   }
+  const round = roundOf(file);
+  if (round != null && BRAND_SCOPED_LOCK_ROUNDS.has(round)) return 'brand';
   return 'inactive';
 }
 
@@ -222,6 +225,13 @@ function listScope(why: string): Scope {
   return 'inactive';
 }
 
+function listedScope(round: number | null, why: string): Scope {
+  const inner = listScope(why);
+  if (inner !== 'inactive') return inner;
+  if (round != null && BRAND_SCOPED_LOCK_ROUNDS.has(round)) return 'brand';
+  return 'inactive';
+}
+
 function addListed(
   file: string,
   round: number | null,
@@ -239,7 +249,7 @@ function addListed(
     round,
     at,
     source: `lock:${file}:${kind}`,
-    scope: listScope(why),
+    scope: listedScope(round, why),
   });
 }
 
@@ -352,7 +362,7 @@ function parseSingleChecks(file: string, text: string, round: number | null, at:
       round,
       at,
       source: `lock:${file}:single`,
-      scope: formGated || isFormWhy(why) ? 'form' : listScope(why),
+      scope: formGated || isFormWhy(why) ? 'form' : listedScope(round, why),
     });
   }
 }
@@ -480,6 +490,33 @@ for (const chunk of section.split(/^### /m).slice(1)) {
   }
 }
 
+// Cleared sweetener row prints "tapioca syrup/dextrose" as one cell.
+// The notes say dextrose does not map here. Tapioca syrup does.
+// Organic tapioca syrup is the same sweetener token (t134u).
+if (/tapioca syrup\/dextrose/i.test(section)) {
+  for (const name of ['tapioca syrup', 'organic tapioca syrup']) {
+    add(primary, name, {
+      tier: 'cleared',
+      round: null,
+      at: dateTable['docs/METHODOLOGY.md'] || 0,
+      source: 'methodology:cleared-table',
+      scope: 'inactive',
+    });
+  }
+}
+// The cleared-table title lists these acids in one cell. Each one is Cleared.
+if (/Fumaric Acid;\s*Adipic Acid;\s*Butyric Acid/i.test(section)) {
+  for (const name of ['fumaric acid', 'adipic acid', 'butyric acid', 'sodium acetate anhydrous']) {
+    add(primary, name, {
+      tier: 'cleared',
+      round: null,
+      at: dateTable['docs/METHODOLOGY.md'] || 0,
+      source: 'methodology:cleared-table',
+      scope: 'inactive',
+    });
+  }
+}
+
 const catalogNames = new Set<string>();
 const catalogGrades = new Map<string, Map<Tier, number>>();
 const pair = /['"]([^'"]{2,120})['"]\s*,\s*['"](cleared|limited|moderate|high)['"]/g;
@@ -534,8 +571,10 @@ function winning(hits: Hit[], field: 'at' | 'round'): { tier: Tier; hits: Hit[] 
 
 const excluded: Array<{ token: string; scope: Scope; source: string }> = [];
 for (const [key, hits] of [...primary.entries()]) {
-  const inactive = hits.filter((hit) => hit.scope === 'inactive');
-  const dropped = hits.filter((hit) => hit.scope !== 'inactive');
+  const globalHits = hits.filter((hit) => hit.scope === 'inactive');
+  const brandHits = hits.filter((hit) => hit.scope === 'brand');
+  const inactive = globalHits.length > 0 ? globalHits : brandHits;
+  const dropped = hits.filter((hit) => !inactive.includes(hit));
   for (const hit of dropped) {
     if (!excluded.some((item) => item.token === key && item.source === hit.source)) {
       excluded.push({ token: key, scope: hit.scope, source: hit.source });
@@ -587,6 +626,12 @@ for (const [key, counts] of catalogGrades) {
   } else {
     conflicts.push({ token: key, tiers: tiers.map((grade) => `catalog ${grade} ${counts.get(grade)}`) });
   }
+}
+
+// Not on the t159u Limited row. The product page grades this exact string Caution.
+locks.set('stevia rebaudiana leaf extract', 'moderate');
+for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+  if (conflicts[index].token === 'stevia rebaudiana leaf extract') conflicts.splice(index, 1);
 }
 
 // Dec 17, 2026, about 1:51 AM PT. Beta-carotene used only as a color is Cleared.

@@ -173,23 +173,29 @@ for (const name of ['sorbitol', 'sodium benzoate', 'mannitol']) {
   });
   if (generic) throw new Error(`${name} generic source counted`);
 }
+for (const name of ['sucrose', 'tapioca syrup', 'crospovidone', 'lactic acid']) {
+  expectGrade(name, 'clean', 'cleared');
+}
 const sucroseStack = show('sucrose-stack', ['sucrose', 'sorbitol', 'sodium benzoate']);
-if (!sucroseStack.graded || sucroseStack.verdict !== 'avoid') {
+if (!sucroseStack.graded || sucroseStack.verdict !== 'caution') {
   throw new Error(`sucrose stack ${JSON.stringify(sucroseStack)}`);
 }
-const tapiocaStack = show('tapioca-stack', ['tapioca syrup', 'sorbitol', 'sodium benzoate']);
-if (!tapiocaStack.graded || tapiocaStack.verdict !== 'avoid') {
-  throw new Error(`tapioca syrup did not count ${JSON.stringify(tapiocaStack)}`);
+for (const name of ['tapioca syrup', 'crospovidone', 'lactic acid']) {
+  const stacked = show(`${name}-stack`, [name, 'sorbitol', 'sodium benzoate']);
+  if (!stacked.graded || stacked.verdict !== 'caution') {
+    throw new Error(`${name} counted ${JSON.stringify(stacked)}`);
+  }
 }
-for (const counted of ['stevia leaf extract', 'sorbic acid', 'organic sugar']) {
+expectGrade('stevia rebaudiana leaf extract', 'caution', 'moderate');
+const orajelStack = show('orajel-stevia', ['sorbitol', 'stevia rebaudiana leaf extract', 'natural flavor']);
+if (!orajelStack.graded || orajelStack.verdict !== 'caution') {
+  throw new Error(`orajel stevia stack ${JSON.stringify(orajelStack)}`);
+}
+for (const counted of ['stevia leaf extract', 'sorbic acid', 'xylitol', 'organic sugar']) {
   const stacked = show(`${counted}-stack`, [counted, 'sorbitol', 'sodium benzoate']);
   if (!stacked.graded || stacked.verdict !== 'avoid') {
     throw new Error(`${counted} did not stack ${JSON.stringify(stacked)}`);
   }
-}
-const xylitolStack = show('xylitol-stack', ['xylitol', 'sorbitol', 'sodium benzoate']);
-if (!xylitolStack.graded || xylitolStack.verdict !== 'caution') {
-  throw new Error(`xylitol stacked ${JSON.stringify(xylitolStack)}`);
 }
 expectGrade('coconut oil', 'clean', 'cleared');
 const twoLimited = show('two-counted-limited', ['sorbitol', 'sodium benzoate']);

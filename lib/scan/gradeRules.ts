@@ -16,6 +16,7 @@
 
 import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import { brandScopedLockMark } from '@/lib/scan/brandScopedLockRounds';
 import { countingLimitedLockMark } from '@/lib/scan-preview/limitedStackEligibility';
 import { t412uResolve } from '@/lib/scan-preview/t412uLocks';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
@@ -33,13 +34,13 @@ function lockFileDate(mark: string): number {
 }
 
 /**
- * A t160u–t171u counting tag stays unless a later lock, by commit date or by
- * t412uResolve, grades this exact token Cleared or Caution, or does not count it.
- * The stored fallback inside that resolver is the older list, not a newer lock.
+ * A t160u–t171u counting tag stays unless a later global lock grades this
+ * exact token Cleared or Caution, or does not count it. A brand-batch lock
+ * and the stored fallback are not that later lock.
  */
 function newerLockDropsCount(name: string, mark: string): boolean {
   const resolved = t412uResolve(name, 'tablet');
-  if (!resolved || resolved.mark === 'stored') return false;
+  if (!resolved || resolved.mark === 'stored' || brandScopedLockMark(resolved.mark)) return false;
   const nonCounting = resolved.lock.grade === 'cleared'
     || resolved.lock.grade === 'moderate'
     || resolved.lock.counts === false;
