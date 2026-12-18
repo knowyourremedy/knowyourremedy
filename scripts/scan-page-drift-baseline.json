@@ -1,4 +1,4 @@
 {
-  "mismatches": 516,
-  "note": "Live rating_records, Dec 17, 2026, after Phase 1a form grades. Previous baseline was 874 (619 ungraded, 255 disagree). This run is 516 (189 ungraded, 327 disagree). No previously matching row changed. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
+  "mismatches": 438,
+  "note": "Live rating_records, Dec 17, 2026, after Phase 2 stale page overrides (t535u). Previous baseline was 516. After the 78 approved row updates and before this code, the live count was 465 (189 ungraded, 276 disagree). This run is 438 (189 ungraded, 249 disagree), down 78 from 516. 27 previously mismatching rows now match. No previously matching row changed. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
 }
