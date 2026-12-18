@@ -206,12 +206,55 @@ type Classified =
   | { kind: 'unsettled'; text: string }
   | { kind: 'unknown'; text: string };
 
-function classify(raw: string, unclear: boolean): Classified {
+/**
+ * Unsettled seed and industrial oils. An oil that already has a lock is not here.
+ * Flaxseed fill stays unsettled: the stored fill grade and its why disagree, and
+ * neither side was chosen. A blank or unrecognized form does not guess.
+ */
+const UNSETTLED_SEED_OILS = new Set([
+  'sunflower oil',
+  'organic sunflower oil',
+  'organic sunflower seed oil',
+  'soybean oil',
+  'palm oil',
+  'organic palm oil',
+  'corn oil',
+  'canola oil',
+  'sesame oil',
+  'flaxseed oil',
+  'organic flaxseed oil',
+  'linseed oil',
+]);
+
+const FLAX_FILL_UNSETTLED = new Set(['flaxseed oil', 'organic flaxseed oil', 'linseed oil']);
+
+function oilFormRole(form?: string): 'chew' | 'fill' | 'topical' | null {
+  const text = (form ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!text) return null;
+  if (/\b(cream|lotion|ointment|salve)\b/.test(text) || /\broll on\b/.test(text) || /\btopical\b/.test(text)) return 'topical';
+  if (/\b(gummies|gummy|lozenges|lozenge|soft chews|soft chew|chewable|chews|chew|cough drops|cough drop)\b/.test(text)) return 'chew';
+  if (/\b(softgels|softgel|soft gels|soft gel|capsules|capsule|tablets|tablet|caplets|caplet|beads|bead|pearls|pearl|perles|perle)\b/.test(text)) return 'fill';
+  return null;
+}
+
+/** Standing oil form rule, only for an unsettled oil and a recognized form. */
+function formLockedTier(key: string, form?: string): RiskLevel | undefined {
+  if (key === 'magnesium oxide') return 'moderate';
+  if (!UNSETTLED_SEED_OILS.has(key)) return undefined;
+  const role = oilFormRole(form);
+  if (!role) return undefined;
+  if (role === 'chew') return 'high';
+  if (role === 'topical') return 'cleared';
+  if (role === 'fill' && !FLAX_FILL_UNSETTLED.has(key)) return 'moderate';
+  return undefined;
+}
+
+function classify(raw: string, unclear: boolean, form?: string): Classified {
   const key = normalizeIngredient(raw);
   if (!key || isFootnote(raw)) return { kind: 'unknown', text: '' };
   const mapped = INSTANT_LOCKS[key];
-  // t519u. Product form does not regrade a token. A softgel or gummy fill keeps the lock-map grade.
-  const exact = mapped;
+  // A locked token keeps its lock. Form grades only an unsettled oil.
+  const exact = mapped ?? formLockedTier(key, form);
   if (!exact && INSTANT_UNMATCHED[key]) return { kind: 'unsettled', text: raw.trim() };
   if (exact && !unclear) {
     const flag = {
@@ -293,9 +336,9 @@ function splitCommasOutsideParens(line: string): string[] {
   return parts;
 }
 
-function explodeList(line: string): string[] {
+function explodeList(line: string, form?: string): string[] {
   if (!line.includes(',')) return [line];
-  if (classify(line, false).kind === 'locked') return [line];
+  if (classify(line, false, form).kind === 'locked') return [line];
   const parts = splitCommasOutsideParens(line);
   return parts.length > 1 ? parts : [line];
 }
@@ -463,10 +506,10 @@ export function splitLockedCompound(line: string): string[] | null {
   return lockedPieces(grouped[1], splitCommasOutsideParens(grouped[2]));
 }
 
-function prepare(lines: string[]): Array<string | IngredientFlag> {
+function prepare(lines: string[], form?: string): Array<string | IngredientFlag> {
   const split = lines
     .map(withoutFootnote)
-    .flatMap((line) => explodeList(line))
+    .flatMap((line) => explodeList(line, form))
     .map(withoutFootnote)
     .flatMap((line): Array<string | IngredientFlag> => {
       const named = namedInsideFlag(line);
@@ -481,8 +524,12 @@ function prepare(lines: string[]): Array<string | IngredientFlag> {
     const current = split[index];
     const next = split[index + 1];
     if (typeof current === 'string' && typeof next === 'string') {
+      const left = normalizeIngredient(current);
+      const right = normalizeIngredient(next);
       const combo = normalizeIngredient(`${current} ${next}`);
-      if (INSTANT_LOCKS[combo]) {
+      // Two ingredients that each already have a lock stay separate.
+      // Sorbitol + Sorbitan and Paraffin + Petrolatum are that case.
+      if (INSTANT_LOCKS[combo] && !(INSTANT_LOCKS[left] && INSTANT_LOCKS[right])) {
         joined.push(`${current} ${next}`);
         index += 1;
         continue;
@@ -554,9 +601,7 @@ function applyNamedFruitFlavors(flags: IngredientFlag[], lines: readonly string[
 }
 
 export function instantGradeFromLines(lines: string[], unclear: string[] = [], form?: string): InstantGradeResult {
-  // Form stays on the signature so older callers compile. It does not change a grade (t519u).
-  void form;
-  const prepared = prepare(lines);
+  const prepared = prepare(lines, form);
   const locked: IngredientFlag[] = [];
   const readFailures: string[] = [];
   const unknown: string[] = [];
@@ -566,7 +611,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = [], f
       locked.push(line);
       continue;
     }
-    const result = classify(line, false);
+    const result = classify(line, false, form);
     if (result.kind === 'locked') locked.push(result.flag);
     else if (result.kind === 'read-failure') readFailures.push(result.text);
     else if (result.kind === 'unsettled' && result.text) unsettled.push(result.text);

@@ -99,7 +99,7 @@ async function main() {
       bucket.set(stamp, (bucket.get(stamp) ?? 0) + 1);
       tallies.set(key, bucket);
     }
-    const scan = instantGradeFromLines(names, []);
+    const scan = instantGradeFromLines(names, [], record.form);
     const scanVerdict = scan.graded ? scan.verdict : null;
     const fromFlags = computeVerdictFromInactiveIngredients(shown.inactiveIngredients, shown.activeSafetyFlag).verdict;
     if (fromFlags !== shown.verdict) frozenVerdict += 1;
