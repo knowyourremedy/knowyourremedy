@@ -59,6 +59,13 @@ function limitedFlag(name: string, tier: RiskLevel, plainSource: string): { risk
   if (tier !== 'limited') {
     return { riskLevel: tier, source: plainSource, stackCountExempt: true };
   }
+  // t250u is Barlean's batch411 only. It does not drop the t162u count in the scanner.
+  if (normalizeIngredient(name) === 'xylitol') {
+    return {
+      riskLevel: 'limited',
+      source: 'Methodology §5 Limited (founder lock t162u) (instant grade lock map)',
+    };
+  }
   const mark = countingLimitedLockMark(name);
   if (mark && !newerLockDropsCount(name, mark)) {
     return {
@@ -208,8 +215,7 @@ type Classified =
 
 /**
  * Unsettled seed and industrial oils. An oil that already has a lock is not here.
- * Flaxseed fill stays unsettled: the stored fill grade and its why disagree, and
- * neither side was chosen. A blank or unrecognized form does not guess.
+ * A blank or unrecognized form does not guess.
  */
 const UNSETTLED_SEED_OILS = new Set([
   'sunflower oil',
@@ -226,26 +232,63 @@ const UNSETTLED_SEED_OILS = new Set([
   'linseed oil',
 ]);
 
-const FLAX_FILL_UNSETTLED = new Set(['flaxseed oil', 'organic flaxseed oil', 'linseed oil']);
+/** Flaxseed and linseed, including the spaced and cold-pressed prints (t544u). */
+const FLAX_OILS = new Set([
+  'flaxseed oil',
+  'organic flaxseed oil',
+  'linseed oil',
+  'flax seed oil',
+  'organic flax seed oil',
+  'cold pressed organic flaxseed oil',
+  'cold pressed flaxseed oil',
+  'organic cold pressed flaxseed oil',
+]);
 
-function oilFormRole(form?: string): 'chew' | 'fill' | 'topical' | null {
+const SUNFLOWER_OILS = new Set([
+  'sunflower oil',
+  'organic sunflower oil',
+  'organic sunflower seed oil',
+]);
+
+type OilFormRole = 'chew' | 'fill' | 'drops' | 'topical' | 'spray' | 'liquid' | 'powder' | 'wafer';
+
+function oilFormRole(form?: string): OilFormRole | null {
   const text = (form ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
   if (!text) return null;
-  if (/\b(cream|lotion|ointment|salve)\b/.test(text) || /\broll on\b/.test(text) || /\btopical\b/.test(text)) return 'topical';
   if (/\b(gummies|gummy|lozenges|lozenge|soft chews|soft chew|chewable|chews|chew|cough drops|cough drop)\b/.test(text)) return 'chew';
-  if (/\b(softgels|softgel|soft gels|soft gel|capsules|capsule|tablets|tablet|caplets|caplet|beads|bead|pearls|pearl|perles|perle)\b/.test(text)) return 'fill';
+  if (/\bspray\b/.test(text)) return 'spray';
+  if (/\b(cream|lotion|ointment|salve)\b/.test(text) || /\broll on\b/.test(text) || /\btopical\b/.test(text)) return 'topical';
+  if (/\b(softgels|softgel|soft gels|soft gel|liquid gels|liquid gel|liquigels|liquigel|liqui gels|liqui gel|capsules|capsule|tablets|tablet|caplets|caplet|beads|bead|pearls|pearl|perles|perle)\b/.test(text)) return 'fill';
+  if (/\bdrops\b/.test(text)) return 'drops';
+  if (/\bliquids\b/.test(text) || /\bliquid\b/.test(text)) return 'liquid';
+  if (/\bpowders\b/.test(text) || /\bpowder\b/.test(text)) return 'powder';
+  if (/\bwafers\b/.test(text) || /\bwafer\b/.test(text)) return 'wafer';
   return null;
 }
 
-/** Standing oil form rule, only for an unsettled oil and a recognized form. */
+/**
+ * Standing oil form rule for an unsettled seed or industrial oil, and for
+ * flaxseed or linseed oil when the form is recognized (t544u). A blank or
+ * unrecognized form does not guess. An oil that already has a lock is not
+ * regraded, except those flax and linseed prints.
+ */
 function formLockedTier(key: string, form?: string): RiskLevel | undefined {
   if (key === 'magnesium oxide') return 'moderate';
-  if (!UNSETTLED_SEED_OILS.has(key)) return undefined;
+  const flax = FLAX_OILS.has(key);
+  if (!flax && !UNSETTLED_SEED_OILS.has(key)) return undefined;
   const role = oilFormRole(form);
   if (!role) return undefined;
   if (role === 'chew') return 'high';
+  if (role === 'spray') return flax ? 'moderate' : undefined;
   if (role === 'topical') return 'cleared';
-  if (role === 'fill' && !FLAX_FILL_UNSETTLED.has(key)) return 'moderate';
+  if (role === 'fill' || role === 'drops') return 'moderate';
+  if (role === 'liquid') return flax ? 'moderate' : 'high';
+  if (role === 'powder') {
+    if (SUNFLOWER_OILS.has(key)) return 'cleared';
+    if (flax) return 'moderate';
+    return undefined;
+  }
+  if (role === 'wafer') return key === 'corn oil' ? 'cleared' : undefined;
   return undefined;
 }
 
@@ -253,8 +296,10 @@ function classify(raw: string, unclear: boolean, form?: string): Classified {
   const key = normalizeIngredient(raw);
   if (!key || isFootnote(raw)) return { kind: 'unknown', text: '' };
   const mapped = INSTANT_LOCKS[key];
-  // A locked token keeps its lock. Form grades only an unsettled oil.
-  const exact = mapped ?? formLockedTier(key, form);
+  // A locked token keeps its lock. Form grades an unsettled oil, and it
+  // grades flaxseed or linseed oil when the form is recognized (t544u).
+  const formed = formLockedTier(key, form);
+  const exact = FLAX_OILS.has(key) && formed ? formed : (mapped ?? formed);
   if (!exact && INSTANT_UNMATCHED[key]) return { kind: 'unsettled', text: raw.trim() };
   if (exact && !unclear) {
     const flag = {

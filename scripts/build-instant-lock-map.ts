@@ -692,6 +692,37 @@ for (const [key, grade] of T519U_PINNED) {
     if (conflicts[index].token === key) conflicts.splice(index, 1);
   }
 }
+
+// t544u. Brand-only locks do not set the global scanner grade.
+// t271u is Purely Inspired batch424 only. t250u is Barlean's batch411 only.
+const T544U_CLEAN = [
+  'cane sugar',
+  'tapioca syrup',
+  'crospovidone',
+  'cellulose coating',
+  'oat fiber',
+  'lactic acid',
+  'organic sugar',
+  'croscarmellose',
+  'ethylcellulose',
+  'tapioca fiber',
+  'fumaric acid',
+];
+const T544U_PINNED = new Map<string, Tier>([
+  ...T544U_CLEAN.map((key) => [key, 'cleared'] as const),
+  ['xylitol', 'limited'],
+  ['potassium sorbate', 'moderate'],
+  ['pea starch', 'moderate'],
+  ['safflower oil as softgel fill', 'moderate'],
+  ['safflower oil softgel fill', 'moderate'],
+  ['flax seed oil as fill oi', 'moderate'],
+]);
+for (const [key, grade] of T544U_PINNED) {
+  locks.set(key, grade);
+  for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+    if (conflicts[index].token === key) conflicts.splice(index, 1);
+  }
+}
 const noncounting = pageNoncounting
   .filter((key) => key !== 'beta carotene' && locks.get(key) === 'limited')
   .sort();
