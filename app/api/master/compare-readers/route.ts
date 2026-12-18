@@ -84,7 +84,7 @@ function usageOf(value: unknown): Usage | null {
 
 function gradeOf(read: LabelRead | null): ReaderResult['instantGrade'] {
   if (!read) return null;
-  const result = instantGradeFromLines(read.inactiveLines, read.unclear);
+  const result = instantGradeFromLines(read.inactiveLines, read.unclear, read.form);
   return {
     verdict: result.verdict,
     retake: result.retake,

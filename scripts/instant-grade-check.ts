@@ -226,7 +226,7 @@ if (INSTANT_LOCKS['magnesium oxide'] || INSTANT_LOCKS['caramel colour']) {
   throw new Error('active-only magnesium oxide or caramel colour is in the inactive map');
 }
 const oxide = show('magnesium oxide', ['magnesium oxide']);
-if (oxide.graded || oxide.unsettled.join(' ') !== 'magnesium oxide') {
+if (!oxide.graded || oxide.verdict !== 'caution' || oxide.flags[0]?.riskLevel !== 'moderate') {
   throw new Error(`magnesium oxide ${JSON.stringify(oxide)}`);
 }
 if (!unsettledSentence('magnesium oxide').startsWith('This ingredient doesn’t have a settled grade yet:')) {
@@ -296,7 +296,33 @@ if (safflowerSoftgel.verdict !== safflowerPlain.verdict || safflowerSoftgel.flag
   throw new Error(`form changed safflower ${JSON.stringify(safflowerSoftgel)}`);
 }
 const sunflowerSoftgel = instantGradeFromLines(['sunflower oil'], [], 'softgel');
-if (sunflowerSoftgel.graded) throw new Error(`softgel form graded sunflower oil ${JSON.stringify(sunflowerSoftgel)}`);
+if (!sunflowerSoftgel.graded || sunflowerSoftgel.verdict !== 'caution' || sunflowerSoftgel.flags[0]?.riskLevel !== 'moderate') {
+  throw new Error(`sunflower softgel ${JSON.stringify(sunflowerSoftgel)}`);
+}
+const sunflowerBare = instantGradeFromLines(['sunflower oil']);
+if (sunflowerBare.graded) throw new Error(`blank form graded sunflower oil ${JSON.stringify(sunflowerBare)}`);
+const sunflowerGummy = instantGradeFromLines(['sunflower oil'], [], 'gummy');
+if (!sunflowerGummy.graded || sunflowerGummy.verdict !== 'avoid' || sunflowerGummy.flags[0]?.riskLevel !== 'high') {
+  throw new Error(`sunflower gummy ${JSON.stringify(sunflowerGummy)}`);
+}
+const flaxFill = instantGradeFromLines(['flaxseed oil'], [], 'softgel');
+if (flaxFill.graded) throw new Error(`flaxseed fill was graded ${JSON.stringify(flaxFill)}`);
+const magOx = instantGradeFromLines(['magnesium oxide'], [], 'capsule');
+if (!magOx.graded || magOx.verdict !== 'caution' || magOx.flags[0]?.riskLevel !== 'moderate') {
+  throw new Error(`magnesium oxide ${JSON.stringify(magOx)}`);
+}
+const sorbitolPair = instantGradeFromLines(['Sorbitol', 'Sorbitan']);
+if (sorbitolPair.flags.length !== 2 || sorbitolPair.flags.some((flag) => normalizeIngredient(flag.name) === 'sorbitol sorbitan')) {
+  throw new Error(`sorbitol joined ${sorbitolPair.flags.map((flag) => flag.name).join('|')}`);
+}
+const paraffinPair = instantGradeFromLines(['Paraffin', 'Petrolatum']);
+if (paraffinPair.flags.length !== 2 || paraffinPair.flags.some((flag) => normalizeIngredient(flag.name) === 'paraffin petrolatum')) {
+  throw new Error(`paraffin joined ${paraffinPair.flags.map((flag) => flag.name).join('|')}`);
+}
+const sorbitolSolution = instantGradeFromLines(['sorbitol sorbitan solution']);
+if (sorbitolSolution.flags.length !== 1 || normalizeIngredient(sorbitolSolution.flags[0]?.name ?? '') !== 'sorbitol sorbitan solution') {
+  throw new Error(`sorbitol solution split ${sorbitolSolution.flags.map((flag) => flag.name).join('|')}`);
+}
 const coconutGummy = instantGradeFromLines(['coconut oil'], [], 'gummy');
 if (!coconutGummy.graded || coconutGummy.verdict !== 'clean' || coconutGummy.flags[0]?.riskLevel !== 'cleared') {
   throw new Error(`gummy form changed coconut oil ${JSON.stringify(coconutGummy)}`);
