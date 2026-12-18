@@ -247,11 +247,11 @@ const sucroseStack = show('sucrose-stack', ['sucrose', 'sorbitol', 'sodium benzo
 if (!sucroseStack.graded || sucroseStack.verdict !== 'caution') {
   throw new Error(`sucrose stack ${JSON.stringify(sucroseStack)}`);
 }
-for (const name of ['tapioca syrup', 'crospovidone', 'lactic acid']) {
-  expectGrade(name, 'caution', 'limited');
+for (const name of ['tapioca syrup', 'crospovidone', 'lactic acid', 'cane sugar', 'cellulose coating', 'oat fiber', 'organic sugar', 'croscarmellose', 'ethylcellulose', 'tapioca fiber', 'fumaric acid']) {
+  expectGrade(name, 'clean', 'cleared');
   const stacked = show(`${name}-stack`, [name, 'sorbitol', 'sodium benzoate']);
-  if (!stacked.graded || stacked.verdict !== 'avoid') {
-    throw new Error(`${name} did not stack ${JSON.stringify(stacked)}`);
+  if (!stacked.graded || stacked.verdict !== 'caution') {
+    throw new Error(`${name} stack ${JSON.stringify(stacked)}`);
   }
 }
 expectGrade('stevia rebaudiana leaf extract', 'caution', 'moderate');
@@ -259,11 +259,19 @@ const orajelStack = show('orajel-stevia', ['sorbitol', 'stevia rebaudiana leaf e
 if (!orajelStack.graded || orajelStack.verdict !== 'caution') {
   throw new Error(`orajel stevia stack ${JSON.stringify(orajelStack)}`);
 }
+expectGrade('xylitol', 'caution', 'limited');
 const xylitolStack = show('xylitol-stack', ['xylitol', 'sorbitol', 'sodium benzoate']);
-if (!xylitolStack.graded || xylitolStack.verdict !== 'caution') {
+if (!xylitolStack.graded || xylitolStack.verdict !== 'avoid' || xylitolStack.flags[0]?.stackCountExempt) {
   throw new Error(`xylitol stacked ${JSON.stringify(xylitolStack)}`);
 }
-for (const counted of ['stevia leaf extract', 'sorbic acid', 'organic sugar']) {
+for (const usable of ['potassium sorbate', 'pea starch']) {
+  expectGrade(usable, 'caution', 'moderate');
+  const stacked = show(`${usable}-stack`, [usable, usable, usable]);
+  if (!stacked.graded || stacked.verdict !== 'caution' || stacked.flags.some((flag) => !flag.stackCountExempt)) {
+    throw new Error(`${usable} stack ${JSON.stringify(stacked)}`);
+  }
+}
+for (const counted of ['stevia leaf extract', 'sorbic acid']) {
   const stacked = show(`${counted}-stack`, [counted, 'sorbitol', 'sodium benzoate']);
   if (!stacked.graded || stacked.verdict !== 'avoid') {
     throw new Error(`${counted} did not stack ${JSON.stringify(stacked)}`);
@@ -305,8 +313,66 @@ const sunflowerGummy = instantGradeFromLines(['sunflower oil'], [], 'gummy');
 if (!sunflowerGummy.graded || sunflowerGummy.verdict !== 'avoid' || sunflowerGummy.flags[0]?.riskLevel !== 'high') {
   throw new Error(`sunflower gummy ${JSON.stringify(sunflowerGummy)}`);
 }
-const flaxFill = instantGradeFromLines(['flaxseed oil'], [], 'softgel');
-if (flaxFill.graded) throw new Error(`flaxseed fill was graded ${JSON.stringify(flaxFill)}`);
+function expectForm(name: string, form: string | undefined, verdict: string | null, tier?: string) {
+  const result = instantGradeFromLines([name], [], form);
+  const flag = result.flags[0];
+  if (verdict == null) {
+    if (result.graded) throw new Error(`${name} ${form ?? 'blank'} graded ${JSON.stringify(result)}`);
+    return;
+  }
+  if (!result.graded || result.verdict !== verdict || flag?.riskLevel !== tier) {
+    throw new Error(`${name} ${form ?? 'blank'} ${JSON.stringify(result)}`);
+  }
+  if (tier === 'moderate' && !flag?.stackCountExempt) throw new Error(`${name} ${form} counted`);
+  if (tier === 'limited' && flag?.stackCountExempt) throw new Error(`${name} ${form} did not count`);
+  if (tier === 'cleared' && !flag?.stackCountExempt) throw new Error(`${name} ${form} counted`);
+}
+for (const oil of ['flaxseed oil', 'organic flaxseed oil', 'linseed oil', 'flax seed oil', 'cold pressed organic flaxseed oil']) {
+  expectForm(oil, 'softgel', 'caution', 'moderate');
+  expectForm(oil, 'capsule', 'caution', 'moderate');
+  expectForm(oil, 'liquid', 'caution', 'moderate');
+  expectForm(oil, 'liquids', 'caution', 'moderate');
+  expectForm(oil, 'powder', 'caution', 'moderate');
+  expectForm(oil, 'topical spray', 'caution', 'moderate');
+  expectForm(oil, 'gummy', 'avoid', 'high');
+  expectForm(oil, 'cream', 'clean', 'cleared');
+}
+expectForm('flaxseed oil', undefined, null);
+expectForm('linseed oil', 'mystery', null);
+const flaxSprayClean = instantGradeFromLines(['linseed oil', 'glycerin'], [], 'spray');
+if (!flaxSprayClean.graded || flaxSprayClean.verdict !== 'caution') {
+  throw new Error(`flax spray product ${JSON.stringify(flaxSprayClean)}`);
+}
+const flaxSprayAvoid = instantGradeFromLines(['linseed oil', 'titanium dioxide'], [], 'topical spray');
+if (!flaxSprayAvoid.graded || flaxSprayAvoid.verdict !== 'avoid') {
+  throw new Error(`flax spray with avoid ${JSON.stringify(flaxSprayAvoid)}`);
+}
+const flaxSprayStack = instantGradeFromLines(['linseed oil', 'sorbitol', 'sodium benzoate', 'flavor'], [], 'spray');
+if (!flaxSprayStack.graded || flaxSprayStack.verdict !== 'avoid') {
+  throw new Error(`flax spray stack ${JSON.stringify(flaxSprayStack)}`);
+}
+for (const oil of ['sunflower oil', 'canola oil', 'palm oil', 'soybean oil', 'corn oil', 'sesame oil']) {
+  expectForm(oil, 'drops', 'caution', 'moderate');
+  expectForm(oil, 'liquid', 'avoid', 'high');
+  expectForm(oil, 'liquid gel', 'caution', 'moderate');
+  expectForm(oil, undefined, null);
+}
+expectForm('sunflower oil', 'cough drops', 'avoid', 'high');
+expectForm('sunflower oil', 'powder', 'clean', 'cleared');
+expectForm('organic sunflower oil', 'powders', 'clean', 'cleared');
+expectForm('palm oil', 'powder', null);
+expectForm('corn oil', 'powder', null);
+expectForm('corn oil', 'wafer', 'clean', 'cleared');
+expectForm('corn oil', 'wafers', 'clean', 'cleared');
+expectForm('sunflower oil', 'wafer', null);
+expectForm('sunflower oil', 'spray', null);
+expectForm('evening primrose oil', 'liquid', 'clean', 'cleared');
+expectForm('pumpkin seed oil', 'liquid', 'clean', 'cleared');
+expectForm('safflower oil', 'softgel', 'caution', 'moderate');
+expectForm('organic safflower oil', 'softgel', 'caution', 'moderate');
+expectGrade('safflower oil as softgel fill', 'caution', 'moderate');
+expectGrade('safflower oil softgel fill', 'caution', 'moderate');
+expectGrade('flax seed oil as fill oi', 'caution', 'moderate');
 const magOx = instantGradeFromLines(['magnesium oxide'], [], 'capsule');
 if (!magOx.graded || magOx.verdict !== 'caution' || magOx.flags[0]?.riskLevel !== 'moderate') {
   throw new Error(`magnesium oxide ${JSON.stringify(magOx)}`);
