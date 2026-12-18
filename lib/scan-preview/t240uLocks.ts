@@ -31,8 +31,6 @@ const POTATO = 'Potato starch, a plant starch. It is used as a filler and binder
 const BEESWAX = 'Beeswax. It is used as a coating.';
 const COATING =
   'Cellulose coating (or bare coating). It coats the tablet or capsule. Bare coatings are graded Limited (FDA 21 CFR 172; refined cellulose derivatives used as coatings).';
-const CARAMEL =
-  'Natural caramel color. It is used to color the product. Caramel color is graded Limited as a processed color (EFSA 2011 re-evaluation of caramel colours).';
 const GLAZE =
   'Food glaze. It coats the product. Food glaze is graded Limited as a processed glaze (FDA 21 CFR 172.615; confectioner’s glaze is a refined shellac).';
 const LACTIC =
@@ -125,7 +123,6 @@ const FIXED = new Map<string, Omit<Lock, 'kind'>>([
   ['crospovidone', { grade: 'limited', counts: true, why: disintegrant('Crospovidone') }],
   ['cellulose coating', { grade: 'limited', counts: true, why: COATING }],
   ['coating', { grade: 'limited', counts: true, why: COATING }],
-  ['natural caramel color', { grade: 'limited', counts: true, why: CARAMEL }],
   ['food glaze', { grade: 'limited', counts: true, why: GLAZE }],
   ['lactic acid', { grade: 'limited', counts: true, why: LACTIC }],
   ['organic soy flour', { grade: 'limited', counts: true, why: SOY_FLOUR }],

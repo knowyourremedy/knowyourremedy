@@ -1035,6 +1035,7 @@ export function isMethCautionIngredientName(name: string): boolean {
   if (/\bpotassium benzoate\b|\bsodium benzoate\b/.test(n)) return true;
   if (/natural flavor|artificial flavor|flavor\)/.test(n) && !/^natural\s+[\w\s/&+-]+\s+flavor$/i.test(name.trim())) {
     if (n === 'natural flavors' || n === 'natural flavor') return false;
+    if (n === 'organic natural flavor') return false;
     if (n === 'artificial flavor' || n === 'artificial flavoring') return false;
     if (n.startsWith('natural and artificial')) return false;
     if (/^natural\s+[\w\s/&+-]+\s+flavor$/i.test(name.trim())) return false;
@@ -1518,7 +1519,6 @@ const T169U_CAUTION = new Set([
   'sodium pyruvate',
   'cajuput oil',
   'lanolin alcohol',
-  'organic cherry flavor',
   'thymol',
   'vanillyl butyl ether',
 ]);
@@ -1535,7 +1535,6 @@ const T169U_LIMITED = new Set([
   'acetone',
   'annatto (color)',
   'beta carotene',
-  'cherry flavor',
   'grain alcohol',
   'mono- and diglycerides',
   'octyldodecanol',
@@ -1577,7 +1576,6 @@ const T170U_CLEARED = new Set([
 
 const T170U_CAUTION = new Set([
   'dimethyl isosorbide',
-  'organic lemon flavor',
   'sorbitan oleate',
   'sorbitan sesquioleate',
 ]);

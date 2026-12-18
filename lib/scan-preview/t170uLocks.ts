@@ -132,7 +132,6 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['silica (silicon dioxide)', 'cleared', false],
   ['disodium edetate', 'cleared', false],
   ['dimethyl isosorbide', 'moderate', false],
-  ['organic lemon flavor', 'moderate', false],
 ];
 
 for (const [name, grade, counts] of STACK_CHECK) {
