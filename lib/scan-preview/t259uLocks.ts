@@ -27,6 +27,11 @@ function fishConc(fish: string): string {
 function baseWhy(name: string): string {
   return `${name}. It is the base of this product (or used as a coating). ${name} is graded Limited when it is the base of the product or a surface coating, and Caution when it is only a fill (highly processed oil; EFSA and FDA treat refined seed and coconut oils as distinct from whole-food oils).`;
 }
+const FLAX_GUMMY =
+  'Flaxseed oil. It is the base of this gummy. Flaxseed oil in a gummy or chew is graded Not clean (highly processed oil; EFSA and FDA treat refined seed oils as distinct from whole-food oils).';
+const PALM_CHEW =
+  'Palm oil. It is the base of this gummy or chew. Palm oil in a gummy or chew is graded Not clean (highly processed oil; EFSA and FDA treat refined palm oil as distinct from whole palm).';
+
 function fillWhy(name: string): string {
   return `${name}. It is used as a fill in the softgel. ${name} is graded Caution as a fill and Limited or Avoid when it is the base of the product (highly processed oil; EFSA and FDA treat refined seed oils as distinct from whole-food oils).`;
 }
@@ -150,6 +155,12 @@ function fromKey(key: string, form?: string): Lock | undefined {
   if (qualified) {
     const kind = productKind(form);
     if (kind === 'softgel') return { grade: 'moderate', counts: false, why: fillWhy(qualified.name) };
+    if (qualified.name === 'Flaxseed Oil' && kind === 'liquid') {
+      return { grade: 'moderate', counts: false, why: fillWhy(qualified.name) };
+    }
+    if (qualified.name === 'Flaxseed Oil' && kind === 'gummy') {
+      return { grade: 'high', counts: false, why: FLAX_GUMMY };
+    }
     if (qualified.bases.includes(kind as 'liquid' | 'gummy')) {
       return { grade: 'limited', counts: true, why: baseWhy(qualified.name) };
     }
@@ -158,6 +169,9 @@ function fromKey(key: string, form?: string): Lock | undefined {
   const dual = DUAL.get(key);
   if (dual) {
     if (productKind(form) === 'softgel') return { grade: 'moderate', counts: false, why: fillWhy(dual) };
+    if (dual === 'Palm Oil' && /\b(gummy|gummies|chewable|chews?)\b/.test((form ?? '').toLowerCase())) {
+      return { grade: 'high', counts: false, why: PALM_CHEW };
+    }
     return { grade: 'limited', counts: true, why: baseWhy(dual) };
   }
   const limited = LIMITED.get(key);
@@ -323,8 +337,11 @@ if (t259uLock('organic Blueberry powder')) throw new Error('t259u blueberry mism
 if (t259uLock('organic Raspberry powder')) throw new Error('t259u raspberry mismatch');
 if (t259uLock('organic Acai')?.why !== fiber('organic Acai')) throw new Error('t259u acai');
 if (t259uLock('organic Strawberry')?.grade !== 'cleared') throw new Error('t259u strawberry');
-if (t259uLock('Flaxseed Oil', 'liquid')?.counts !== true) throw new Error('t259u flax liquid');
-if (t259uLock('Flaxseed Oil', 'gummy')?.grade !== 'limited') throw new Error('t259u flax gummy');
+if (t259uLock('Flaxseed Oil', 'liquid')?.grade !== 'moderate') throw new Error('t259u flax liquid');
+if (t259uLock('Flaxseed Oil', 'liquid')?.counts !== false) throw new Error('t259u flax liquid count');
+if (t259uLock('Flaxseed Oil', 'liquid')?.why !== fillWhy('Flaxseed Oil')) throw new Error('t259u flax liquid why');
+if (t259uLock('Flaxseed Oil', 'gummy')?.grade !== 'high') throw new Error('t259u flax gummy');
+if (t259uLock('Flaxseed Oil', 'gummy')?.counts !== false) throw new Error('t259u flax gummy count');
 if (t259uLock('Flaxseed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t259u flax softgel');
 if (t259uLock('Flaxseed Oil', 'softgel')?.counts !== false) throw new Error('t259u flax softgel count');
 if (t259uLock('Flaxseed Oil', 'powder')) throw new Error('t259u flax powder');
@@ -336,7 +353,8 @@ if (t259uLock('Styrian Pumpkin seed oil', 'softgel')?.grade !== 'moderate') thro
 if (t259uLock('Styrian Pumpkin seed oil', 'gummy')) throw new Error('t259u styrian gummy');
 if (t259uLock('Canola Oil', 'softgel')?.grade !== 'moderate') throw new Error('t259u canola softgel');
 if (t259uLock('Canola Oil', 'liquid')?.counts !== true) throw new Error('t259u canola liquid');
-if (t259uLock('Palm Oil', 'gummy')?.counts !== true) throw new Error('t259u palm gummy');
+if (t259uLock('Palm Oil', 'gummy')?.grade !== 'high') throw new Error('t259u palm gummy');
+if (t259uLock('Palm Oil', 'gummy')?.counts !== false) throw new Error('t259u palm gummy count');
 if (t259uLock('Palm Kernel', 'liquid')?.counts !== true) throw new Error('t259u palm kernel');
 if (t259uLock('Medium Chain Triglycerides (MCT) Oil', 'softgel')?.counts !== true) throw new Error('t259u mct');
 if (t259uLock('Sorbitol Sorbitan solution')?.why !== SORBITOL) throw new Error('t259u sorbitol');

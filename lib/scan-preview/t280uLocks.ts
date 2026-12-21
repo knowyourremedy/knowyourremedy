@@ -6,7 +6,7 @@ type Lock = { grade: RiskLevel; counts: boolean; why: string };
 const CARROT = 'Black carrot extract. It is added for color and plant compounds.';
 const VANILLA = 'Natural vanilla powder. It adds vanilla flavor to the product.';
 const HPC =
-  'Hydroxypropyl cellulose. It is used as a coating and binder. Hydroxypropyl cellulose is graded Limited as a processed cellulose derivative (FDA 21 CFR 172.870).';
+  'Hydroxypropyl cellulose. It is used as a coating and binder. Hydroxypropyl cellulose is graded Cleared (FDA 21 CFR 172.870; EFSA 2018).';
 const MCT =
   'Medium chain triglycerides from safflower oil. It is used as a fill or coating. Medium chain triglycerides are graded Limited as a processed oil (EFSA and FDA treat refined MCT oils as distinct from whole-food oils).';
 const PEG =
@@ -15,12 +15,12 @@ const PEG =
 const LOCKS = new Map<string, Lock>([
   [t240uNorm('Black Carrot Extract'), { grade: 'cleared', counts: false, why: CARROT }],
   [t240uNorm('natural vanilla powder'), { grade: 'cleared', counts: false, why: VANILLA }],
-  [t240uNorm('hydroxypropyl cellulose'), { grade: 'limited', counts: true, why: HPC }],
+  [t240uNorm('hydroxypropyl cellulose'), { grade: 'cleared', counts: false, why: HPC }],
   [t240uNorm('medium chain triglycerides (safflower oil)'), { grade: 'limited', counts: true, why: MCT }],
   [t240uNorm('polyethylene glycol'), { grade: 'limited', counts: true, why: PEG }],
 ]);
 
-/** Exact strings. Cleared locks do not count. The three Limited locks do. */
+/** Exact strings. Cleared locks do not count. The remaining Limited locks do. */
 export function t280uLock(name: string): Lock | undefined {
   return LOCKS.get(t240uNorm(name));
 }
@@ -71,7 +71,8 @@ if (t280uLock('hydroxypropyl cellulose')?.why !== HPC) throw new Error('t280u hp
 if (t280uLock('medium chain triglycerides (safflower oil)')?.why !== MCT) throw new Error('t280u mct');
 if (t280uLock('polyethylene glycol')?.why !== PEG) throw new Error('t280u peg');
 if (t280uLock('Black Carrot Extract')?.counts !== false) throw new Error('t280u carrot count');
-if (t280uLock('hydroxypropyl cellulose')?.counts !== true) throw new Error('t280u hpc count');
+if (t280uLock('hydroxypropyl cellulose')?.grade !== 'cleared') throw new Error('t280u hpc grade');
+if (t280uLock('hydroxypropyl cellulose')?.counts !== false) throw new Error('t280u hpc count');
 if (t280uLock('medium chain triglycerides (safflower oil)')?.grade !== 'limited') throw new Error('t280u mct grade');
 if (t280uLock('polyethylene glycol')?.counts !== true) throw new Error('t280u peg count');
 if (t280uLock('medium chain triglycerides')) throw new Error('t280u bare mct');

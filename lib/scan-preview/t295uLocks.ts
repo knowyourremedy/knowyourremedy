@@ -70,9 +70,9 @@ function seedFill(name: string): string {
 }
 
 const GELLAN = 'Gellan gum, a plant gum. It thickens and stabilizes the mixture.';
-const SUCROSE = 'Sucrose. It is used as a sweetener. Sucrose is graded Limited as a refined sugar (FDA and EFSA treat refined sucrose as a processed sweetener).';
+const SUCROSE = 'Sucrose. It is used as a sweetener. Sucrose is graded Cleared as table sugar (FDA and EFSA treat sucrose as a common sweetener).';
 const MCT_WHY = 'Medium chain triglycerides. It is used as a fill or carrier. Medium chain triglycerides are graded Limited as a processed oil (EFSA and FDA treat refined MCT oils as distinct from whole-food oils).';
-const FLAX_BASE = 'Certified organic flax seed oil. It is the base of this liquid. Flaxseed oil is graded Limited when it is the base of the product and Caution when it is only a fill (highly processed oil; EFSA and FDA treat refined seed oils as distinct from whole-food oils).';
+const FLAX_BASE = 'Certified organic flax seed oil. It is the base of this liquid. Flaxseed oil is graded Caution when it is the base of a liquid and Caution when it is only a fill (highly processed oil; EFSA and FDA treat refined seed oils as distinct from whole-food oils).';
 const SORBITOL = 'Liquid sorbitol simethicone. It is used as a softgel plasticizer. Sorbitol is graded Limited as a sugar alcohol (FDA 21 CFR 184.1835).';
 
 export const T295U_STACK_NOTE =
@@ -81,10 +81,10 @@ export const T295U_STACK_NOTE =
 const CLEARED = new Map<string, Lock>();
 for (const name of PLANT) CLEARED.set(t240uNorm(name), { grade: 'cleared', counts: false, why: plantWhy(name) });
 CLEARED.set(t240uNorm('gellan gum'), { grade: 'cleared', counts: false, why: GELLAN });
+CLEARED.set(t240uNorm('sucrose'), { grade: 'cleared', counts: false, why: SUCROSE });
 for (const name of MEDIA) CLEARED.set(t240uNorm(name), { grade: 'cleared', counts: false, why: mediaWhy(name) });
 
 const LIMITED = new Map<string, Lock>([
-  [t240uNorm('sucrose'), { grade: 'limited', counts: true, why: SUCROSE }],
   [t240uNorm('modified corn starch'), { grade: 'limited', counts: true, why: modifiedWhy('corn') }],
   [t240uNorm('modified food starch'), { grade: 'limited', counts: true, why: modifiedWhy('food') }],
   [t240uNorm('organic natural flavor'), { grade: 'limited', counts: true, why: flavorWhy('organic natural flavor') }],
@@ -108,7 +108,7 @@ export function t295uLock(name: string, form?: string): Lock | undefined {
   if (OILS.some((oil) => t240uNorm(oil) === key)) {
     const role = oilRole(form);
     if (role === 'base' && key === t240uNorm('Certified organic flax seed oil')) {
-      return { grade: 'limited', counts: true, why: FLAX_BASE };
+      return { grade: 'moderate', counts: false, why: FLAX_BASE };
     }
     if (role === 'base') return { grade: 'limited', counts: true, why: seedBase(name.trim()) };
     if (role === 'fill') return { grade: 'moderate', counts: false, why: seedFill(name.trim()) };
@@ -170,11 +170,14 @@ export function applyT295uRow(record: RatingRecord): RatingRecord {
 if (t295uLock('Cranberry powder')?.why !== plantWhy('Cranberry powder')) throw new Error('t295u cranberry');
 if (t295uLock('gellan gum')?.why !== GELLAN) throw new Error('t295u gellan');
 if (t295uLock('skim milk')?.why !== mediaWhy('skim milk')) throw new Error('t295u milk');
-if (t295uLock('sucrose')?.counts !== true) throw new Error('t295u sucrose');
+if (t295uLock('sucrose')?.grade !== 'cleared') throw new Error('t295u sucrose');
+if (t295uLock('sucrose')?.counts !== false) throw new Error('t295u sucrose count');
 if (t295uLock('Medium-chain triglycerides')?.why !== MCT_WHY) throw new Error('t295u mct');
 if (t295uLock('modified corn starch')?.why !== modifiedWhy('corn')) throw new Error('t295u corn');
 if (t295uLock('modified food starch')?.why !== modifiedWhy('food')) throw new Error('t295u food');
 if (t295uLock('Certified organic flax seed oil', 'liquid')?.why !== FLAX_BASE) throw new Error('t295u flax base');
+if (t295uLock('Certified organic flax seed oil', 'liquid')?.grade !== 'moderate') throw new Error('t295u flax base grade');
+if (t295uLock('Certified organic flax seed oil', 'liquid')?.counts !== false) throw new Error('t295u flax base count');
 if (t295uLock('Certified organic flax seed oil', 'softgel')?.grade !== 'moderate') throw new Error('t295u flax fill');
 if (t295uLock('sesame seed oil', 'liquid')?.why !== seedBase('sesame seed oil')) throw new Error('t295u sesame base');
 if (t295uLock('oat bran oil', 'capsule')?.why !== seedFill('oat bran oil')) throw new Error('t295u oat fill');
