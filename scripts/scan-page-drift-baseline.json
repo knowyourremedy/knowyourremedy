@@ -1,4 +1,4 @@
 {
-  "mismatches": 22,
-  "note": "Live rating_records, Dec 21, 2026, after moving 66 verified Supplement Facts active tokens into activeIngredients on 17 mixed Cymbiotika rows and pinning 29 already-locked Clean Other Ingredient strings for instant grade. Previous baseline was 50. This run is 22. No verdict, recordStatus, or note changed. The remaining 22 are 2 Flora Iron rows (molasses), 9 held C4 rows, and 11 leftover Bucket B one-offs. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
+  "mismatches": 15,
+  "note": "Live rating_records, Dec 21, 2026, after the KF-62 7-row Supplement Facts active-in-inactive moves. Previous baseline was 22. This run is 15. No verdict, recordStatus, or note changed. Four single-ingredient rows now have empty inactiveIngredients. The remaining 15 are 2 Flora Iron rows (molasses), 2 held C4 rows, and 11 leftover Bucket B one-offs. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
 }
