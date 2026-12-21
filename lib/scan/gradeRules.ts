@@ -371,9 +371,6 @@ function approvedScanTier(key: string, raw: string, form: string | undefined, co
   if (key === 'vegetable oil canola coconut' && context?.productId === 'vitalproteins-b409-womens-multi-gummies-raspberry') {
     return 'limited';
   }
-  if (key === 'organic natural flavor' && context?.productId === 'natures-way-sambucus-immune-lozenges-eucalyptus') {
-    return 'moderate';
-  }
   if (
     ['asteraceae thistle extracts', 'organic cold pressed black seed oil', 'organic red yeast rice extract', 'organic maple extract'].includes(key)
     && context?.productId === 'cymbiotika-b504-red-yeast-rice'

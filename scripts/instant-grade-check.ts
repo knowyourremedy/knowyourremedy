@@ -1718,8 +1718,16 @@ if (!vitalCoating.graded || vitalCoating.flags[0]?.riskLevel !== 'limited') {
 const sambucusFlavor = instantGradeFromLines(['organic natural flavor'], [], 'lozenge', {
   productId: 'natures-way-sambucus-immune-lozenges-eucalyptus',
 });
-if (!sambucusFlavor.graded || sambucusFlavor.flags[0]?.riskLevel !== 'moderate') {
+if (!sambucusFlavor.graded || sambucusFlavor.flags[0]?.riskLevel !== 'limited') {
   throw new Error(`sambucus natural flavor ${JSON.stringify(sambucusFlavor)}`);
+}
+const organicNaturalFlavors = instantGradeFromLines(['Organic natural flavors']);
+if (
+  !organicNaturalFlavors.graded
+  || organicNaturalFlavors.flags[0]?.riskLevel !== 'limited'
+  || organicNaturalFlavors.flags[0]?.stackCountExempt
+) {
+  throw new Error(`organic natural flavors ${JSON.stringify(organicNaturalFlavors)}`);
 }
 const manukaFlavor = instantGradeFromLines(['Natural flavors (lemon oil, ginger extract)'], [], 'lozenge', {
   productId: 'manuka-health-lemon-ginger-lozenges',

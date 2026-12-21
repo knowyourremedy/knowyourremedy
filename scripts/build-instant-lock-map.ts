@@ -773,6 +773,14 @@ for (let index = conflicts.length - 1; index >= 0; index -= 1) {
 if (!pageCounting.includes('natural flavors lemon oil ginger extract')) {
   pageCounting.push('natural flavors lemon oil ginger extract');
 }
+// Dec 21, 2026, t579u and t582u. Vague organic natural flavors is Limited and counting.
+locks.set('organic natural flavors', 'limited');
+for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+  if (conflicts[index].token === 'organic natural flavors') conflicts.splice(index, 1);
+}
+if (!pageCounting.includes('organic natural flavors')) {
+  pageCounting.push('organic natural flavors');
+}
 const noncounting = pageNoncounting
   .filter((key) => key !== 'beta carotene' && locks.get(key) === 'limited')
   .sort();

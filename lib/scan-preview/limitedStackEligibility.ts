@@ -1036,6 +1036,7 @@ export function isMethCautionIngredientName(name: string): boolean {
   if (/natural flavor|artificial flavor|flavor\)/.test(n) && !/^natural\s+[\w\s/&+-]+\s+flavor$/i.test(name.trim())) {
     if (n === 'natural flavors' || n === 'natural flavor') return false;
     if (n === 'organic natural flavor') return false;
+    if (n === 'organic natural flavors') return false;
     if (n === 'artificial flavor' || n === 'artificial flavoring') return false;
     if (n.startsWith('natural and artificial')) return false;
     if (/^natural\s+[\w\s/&+-]+\s+flavor$/i.test(name.trim())) return false;
