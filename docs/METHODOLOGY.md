@@ -38,7 +38,7 @@ Dec 17, 2026 (t544u), advisor-approved by Brandon. These are the current grades.
 - Wafer, and wafers: corn oil in a wafer is Cleared (Oct 21, 2026 t156u). Other oils in a wafer are not graded from the wafer word alone.
 - Safflower oil in a softgel is Caution and does not stack. The Sept 16, 2026 Cleared line for safflower oil as softgel fill is superseded.
 - Cane sugar, tapioca syrup, crospovidone, cellulose coating, oat fiber, lactic acid, organic sugar, croscarmellose, ethylcellulose, tapioca fiber, and fumaric acid are Cleared and do not stack. t271u is Purely Inspired batch424 only. It does not set those grades in the scanner.
-- Xylitol is Limited and counts (t162u). t250u is Barlean's batch411 only. It does not set xylitol to Caution in the scanner. Potassium sorbate is Caution and does not stack (t45u). Pea starch is Caution and does not stack (Sept 22, 2026 restamp).
+- Xylitol is Limited and counts (t162u). t250u is Barlean's batch411 only. It does not set xylitol to Caution in the scanner. Potassium sorbate is Caution and does not stack (t45u). Pea starch is Caution and does not stack (Sept 22, 2026 restamp). Superseded (Dec 20, 2026, t554u): the t250u xylitol Caution override on Barlean's batch411 is removed, so all 14 xylitol rows match t162u.
 
 3+ Limited honest note rule
 The 3+ Limited note is written only when the product's Avoid grade comes solely from three or more Limited ingredients that count.

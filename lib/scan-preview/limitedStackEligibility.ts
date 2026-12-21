@@ -1248,7 +1248,6 @@ const T162U_LIMITED = new Set([
   'medium chain triglycerides',
   'edetate disodium',
   'polydextrose',
-  'potassium sorbate',
   'pharmaceutical ink',
   'sodium lauryl sulfate',
   'fructose',
@@ -1707,6 +1706,12 @@ export function isVitaminAFromBetaCarotene(name: string): boolean {
 export function ingredientCountsTowardLimitedStack(ingredient: IngredientFlag): boolean {
   if (isVitaminAFromBetaCarotene(ingredient.name)) return false;
   if (isColorOnlyBetaCarotene(ingredient.name)) return false;
+  // t162u / t544u. Xylitol is Limited and counts. A bare "Methodology §5 Limited"
+  // stamp does not carry the t162u mark, and the sugar-alcohol caution row would
+  // otherwise drop the count on a brand page that returns before t162u.
+  if (ingredient.riskLevel === 'limited' && ingredient.name.trim().toLowerCase().replace(/\s+/g, ' ') === 'xylitol') {
+    return !ingredient.stackCountExempt;
+  }
   if (/founder lock t317u/i.test(ingredient.source ?? '')) {
     return ingredient.riskLevel === 'limited' && !ingredient.stackCountExempt;
   }

@@ -33,8 +33,6 @@ const COATING =
   'Cellulose coating (or bare coating). It coats the tablet or capsule. Bare coatings are graded Limited (FDA 21 CFR 172; refined cellulose derivatives used as coatings).';
 const GLAZE =
   'Food glaze. It coats the product. Food glaze is graded Limited as a processed glaze (FDA 21 CFR 172.615; confectioner’s glaze is a refined shellac).';
-const LACTIC =
-  'Lactic acid. It is added to adjust acidity. Lactic acid is graded Limited as a processed acid (FDA 21 CFR 184.1061; produced by fermentation and purified).';
 const SOY_FLOUR =
   'Organic soy flour. It is used as a filler. Soy flour is graded Limited as a processed soy ingredient (FDA and EFSA distinguish soy flour from whole soybeans).';
 const FERMENT =
@@ -70,9 +68,6 @@ function vitamin(name: string): string {
 }
 function extract(name: string): string {
   return `${name}. It adds flavor, color, or plant compounds.`;
-}
-function disintegrant(name: string): string {
-  return `${name}. It helps the tablet or capsule break apart. ${name} is graded Limited as a synthetic disintegrant (FDA 21 CFR 182.1745 and related disintegrant listings).`;
 }
 function acid(name: string): string {
   return `${name}. It is added to adjust acidity or as a preservative. ${name} is graded Limited as a processed acid or salt (FDA GRAS listings for purified acids and salts).`;
@@ -119,12 +114,8 @@ const FIXED = new Map<string, Omit<Lock, 'kind'>>([
   ['tahitian noni powder', { grade: 'cleared', counts: false, why: extract('Tahitian Noni powder') }],
   ['potato starch', { grade: 'cleared', counts: false, why: POTATO }],
   ['beeswax', { grade: 'cleared', counts: false, why: BEESWAX }],
-  ['croscarmellose', { grade: 'limited', counts: true, why: disintegrant('Croscarmellose') }],
-  ['crospovidone', { grade: 'limited', counts: true, why: disintegrant('Crospovidone') }],
-  ['cellulose coating', { grade: 'limited', counts: true, why: COATING }],
   ['coating', { grade: 'limited', counts: true, why: COATING }],
   ['food glaze', { grade: 'limited', counts: true, why: GLAZE }],
-  ['lactic acid', { grade: 'limited', counts: true, why: LACTIC }],
   ['organic soy flour', { grade: 'limited', counts: true, why: SOY_FLOUR }],
   ['fermentation blend', { grade: 'limited', counts: true, why: FERMENT }],
   ['sodium acid sulfate', { grade: 'limited', counts: true, why: acid('Sodium Acid Sulfate') }],
@@ -132,7 +123,6 @@ const FIXED = new Map<string, Omit<Lock, 'kind'>>([
   ['sorbic acid', { grade: 'limited', counts: true, why: acid('Sorbic Acid') }],
   ['sodium ascorbate', { grade: 'limited', counts: true, why: acid('Sodium Ascorbate') }],
   ['sodium gluconate', { grade: 'limited', counts: true, why: acid('Sodium Gluconate') }],
-  ['tapioca syrup', { grade: 'limited', counts: true, why: sugar('Tapioca Syrup') }],
   ['invert sugar', { grade: 'limited', counts: true, why: sugar('Invert Sugar') }],
   ['acetylated monoglycerides', { grade: 'limited', counts: true, why: MONO }],
   ['ethylcellulose', { grade: 'limited', counts: true, why: ETHYL }],
@@ -290,9 +280,10 @@ if (t240uLock('Soybean Oil', 'gummy')?.grade !== 'high') throw new Error('t240u 
 if (t240uLock('Soybean Oil', 'powder')) throw new Error('t240u soy powder');
 if (t240uLock('organic Palm Oil', 'softgel')) throw new Error('t240u organic palm graded');
 if (!t240uAmbiguousOil('organic Palm Oil')) throw new Error('t240u organic palm why');
-if (t240uLock('Croscarmellose')?.why !== disintegrant('Croscarmellose')) throw new Error('t240u croscarmellose why');
+if (t240uLock('Croscarmellose') || t240uLock('Crospovidone') || t240uLock('Cellulose Coating') || t240uLock('Lactic Acid') || t240uLock('Tapioca Syrup')) {
+  throw new Error('t240u stale sugar-family override');
+}
 if (t240uLock('Coating')?.why !== COATING) throw new Error('t240u coating why');
-if (t240uLock('Cellulose Coating')?.why.includes('[Name]')) throw new Error('t240u coating bracket');
 if (t240uLock('B. bifidum')?.why !== 'B. bifidum. It is added for its live bacteria.') throw new Error('t240u bifidum');
 if (t240uLock("Brewer's Yeast")?.grade !== 'cleared') throw new Error('t240u brewers');
 if (t240uLock('Vegetable Mangesium Stearate')?.counts !== true) throw new Error('t240u stearate');
