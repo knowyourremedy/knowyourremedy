@@ -298,6 +298,21 @@ function isSwallowedTabletOrSoftgel(form?: string): boolean {
   return /\b(tablets?|caplets?|softgels?|soft gels?)\b/.test(text);
 }
 
+function isTopicalForm(form?: string): boolean {
+  return oilFormRole(form) === 'topical';
+}
+
+function isOralForm(form?: string): boolean {
+  const role = oilFormRole(form);
+  return role === 'fill' || role === 'chew' || role === 'drops' || role === 'liquid' || role === 'powder' || role === 'wafer' || role === 'spray';
+}
+
+function isNutricost(context?: InstantGradeContext): boolean {
+  const id = context?.productId ?? '';
+  const name = `${context?.productName ?? ''}`.toLowerCase();
+  return id.startsWith('nutricost-') || name.includes('nutricost');
+}
+
 /** t558u. Plain vegetable oil only. Named vegetable-oil prints keep their own locks. */
 function vegetableOilTier(raw: string, form?: string): RiskLevel | undefined {
   const role = oilFormRole(form);
@@ -329,6 +344,15 @@ function approvedScanTier(key: string, raw: string, form: string | undefined, co
   if (key === 'corn oil' && context?.productId === 'boogie-bottoms-rash-spray') return 'high';
   if (key === 'sustainable palm oil' && context?.productId === 'rainbow-b205-beet-root-soft-chews-60') return 'moderate';
   if (key === 'sustainable palm oil' && context?.productId === 'solaray-b126-076280193251') return 'high';
+  // Dec 21, 2026, t574s2696. Oral Boswellia serrata extract is Cleared.
+  // A topical roll-on stays the existing Caution lock. A blank form does not guess.
+  if (key === 'boswellia serrata extract' && isOralForm(form) && !isTopicalForm(form)) return 'cleared';
+  // Nature's Truth Rice, Powder is Cleared on the approved Tribulus row (t355u).
+  // A brand-wide Nature's Truth clear regresses nt-b485-super-ginseng-complex-plus-royal-jelly-nt2690-60.
+  // Renew Life stays the t299u Limited lock.
+  if (key === 'rice powder' && context?.productId === 'nt-b486-tribulus-terrestris-1000-mg-nt2001-100') return 'cleared';
+  // Nutricost organic bamboo extract is Caution (Sept 22, 2026). Sundown stays Cleared.
+  if (key === 'organic bamboo extract' && isNutricost(context)) return 'moderate';
   return undefined;
 }
 
