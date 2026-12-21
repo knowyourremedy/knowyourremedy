@@ -353,6 +353,31 @@ function approvedScanTier(key: string, raw: string, form: string | undefined, co
   if (key === 'rice powder' && context?.productId === 'nt-b486-tribulus-terrestris-1000-mg-nt2001-100') return 'cleared';
   // Nutricost organic bamboo extract is Caution (Sept 22, 2026). Sundown stays Cleared.
   if (key === 'organic bamboo extract' && isNutricost(context)) return 'moderate';
+  // Dec 21, 2026, t578u. Product-scoped scan grades that match the approved page.
+  if (
+    key === 'spirulina for color'
+    && (
+      context?.productId === 'nutricost-d-aspartic-acid-powder-green-apple-75-servings'
+      || context?.productId === 'nutricost-l-glutamine-powder-green-apple-83-servings'
+    )
+  ) return 'moderate';
+  if (
+    key === 'organic sunflower oil'
+    && (
+      context?.productId === 'cymbiotika-b504-red-yeast-rice'
+      || context?.productId === 'natures-way-sambucus-immune-lozenges-eucalyptus'
+    )
+  ) return 'cleared';
+  if (key === 'vegetable oil canola coconut' && context?.productId === 'vitalproteins-b409-womens-multi-gummies-raspberry') {
+    return 'limited';
+  }
+  if (key === 'organic natural flavor' && context?.productId === 'natures-way-sambucus-immune-lozenges-eucalyptus') {
+    return 'moderate';
+  }
+  if (
+    ['asteraceae thistle extracts', 'organic cold pressed black seed oil', 'organic red yeast rice extract', 'organic maple extract'].includes(key)
+    && context?.productId === 'cymbiotika-b504-red-yeast-rice'
+  ) return 'cleared';
   return undefined;
 }
 
@@ -660,7 +685,14 @@ function prepare(lines: string[], form?: string, context?: InstantGradeContext):
     .flatMap((line) => explodeList(line, form, context))
     .map(withoutFootnote)
     .flatMap((line): Array<string | IngredientFlag> => {
-      const named = namedInsideFlag(line);
+      const skipNamedInside = (
+        context?.productId === 'vitalproteins-b409-womens-multi-gummies-raspberry'
+        && normalizeIngredient(line) === 'vegetable oil canola coconut'
+      ) || (
+        context?.productId === 'manuka-health-lemon-ginger-lozenges'
+        && normalizeIngredient(line) === 'natural flavors lemon oil ginger extract'
+      );
+      const named = skipNamedInside ? null : namedInsideFlag(line);
       if (named) return [named];
       const purpose = purposeRemainder(line);
       if (purpose) return [purpose];

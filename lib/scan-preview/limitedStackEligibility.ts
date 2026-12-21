@@ -1897,6 +1897,9 @@ export function ingredientCountsTowardLimitedStack(ingredient: IngredientFlag): 
 
   const src = ingredient.source ?? '';
   if (isMethodologyCautionStamp(src)) return false;
+  if (ingredient.name.trim().toLowerCase() === 'natural flavors (lemon oil, ginger extract)') {
+    return ingredient.riskLevel === 'limited' && !ingredient.stackCountExempt;
+  }
   if (isNeverStackLimitedName(ingredient.name)) {
     if (t138uFamilyLabel(ingredient.name) && /founder lock t138u/i.test(src)) {
       // fall through — this tab is the t138u Limited token
@@ -1938,6 +1941,7 @@ export function shouldDemoteFalseLimited(ingredient: IngredientFlag): boolean {
   if (ingredient.riskLevel !== 'limited') return false;
   if (ingredient.stackCountExempt) return false;
   if (isSiliconDioxideStackExempt(ingredient.name)) return false;
+  if (ingredient.name.trim().toLowerCase() === 'natural flavors (lemon oil, ginger extract)') return false;
   const src = ingredient.source ?? '';
   if (isNeverStackLimitedName(ingredient.name)) {
     if (t138uFamilyLabel(ingredient.name) && /founder lock t138u/i.test(src)) {

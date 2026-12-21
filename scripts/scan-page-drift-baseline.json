@@ -1,4 +1,4 @@
 {
-  "mismatches": 12,
-  "note": "Live rating_records, Dec 21, 2026, after the t574s2696 scanner syncs for oral Boswellia serrata extract, Nature's Truth Tribulus Rice Powder, and Nutricost organic bamboo extract. Previous baseline was 15. This run is 12. No rating_records row was written. The remaining 12 are the prior leftover mismatches minus those 3 rows. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
+  "mismatches": 0,
+  "note": "Live rating_records, Dec 21, 2026, after the t578u final scan-vs-page sync. Previous baseline was 12. This run is 0. The 7 approved rating_records updates were already applied before this code change. This PR writes no rating_records row. Flora Iron molasses is Cleared on the two approved rows only. Manuka Health Lemon Ginger keeps Natural flavors (lemon oil, ginger extract) Limited and counting. The other leftover rows are product-scoped scanner syncs. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
 }
