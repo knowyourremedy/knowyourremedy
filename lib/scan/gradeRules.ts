@@ -14,7 +14,7 @@
  * "Not clean" is the existing Avoid label (verdict `avoid`).
  */
 
-import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
+import type { IngredientFlag, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { countingLimitedLockMark } from '@/lib/scan-preview/limitedStackEligibility';
 import { t412uResolve } from '@/lib/scan-preview/t412uLocks';
@@ -272,6 +272,73 @@ function oilFormRole(form?: string): OilFormRole | null {
  * unrecognized form does not guess. An oil that already has a lock is not
  * regraded, except those flax and linseed prints.
  */
+/** Dec 21, 2026 (t561u). Bare caramel in a swallowed tablet or softgel. */
+export const SWALLOWED_CARAMEL_WHY =
+  'A swallowed tablet or softgel does not use caramel as a sweetener. Because of that, bare caramel is treated as caramel color with no class named, and that grade is Not clean, until the label or the manufacturer gives clearer specifics on the exact caramel type or class.';
+
+export type InstantGradeContext = {
+  productId?: string;
+  productName?: string;
+  activeSafetyFlag?: RatingRecord['activeSafetyFlag'];
+};
+
+function formText(form?: string): string {
+  return (form ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function isOralTabletOrCaplet(form?: string): boolean {
+  const text = formText(form);
+  if (!text || /\b(chewable|chew|gummy|lozenge)\b/.test(text)) return false;
+  return /\b(tablets?|caplets?)\b/.test(text);
+}
+
+function isSwallowedTabletOrSoftgel(form?: string): boolean {
+  const text = formText(form);
+  if (!text || /\b(chewable|chew|gummy|gummies|lozenge|capsule)\b/.test(text)) return false;
+  return /\b(tablets?|caplets?|softgels?|soft gels?)\b/.test(text);
+}
+
+/** t558u. Plain vegetable oil only. Named vegetable-oil prints keep their own locks. */
+function vegetableOilTier(raw: string, form?: string): RiskLevel | undefined {
+  const role = oilFormRole(form);
+  if (!role) return 'high';
+  const coating = /\bcoating\b/.test(normalizeIngredient(raw));
+  if ((coating || /\bvegetable oils? coating\b/.test(normalizeIngredient(raw))) && role === 'chew') return 'limited';
+  if (role === 'chew' || role === 'liquid') return 'high';
+  if (role === 'fill' || role === 'drops' || role === 'topical') return 'moderate';
+  return 'high';
+}
+
+/**
+ * Approved Dec 20–21, 2026 locks that the generated map cannot express alone.
+ * A blank vegetable-oil form stays the existing Not clean lock.
+ */
+function approvedScanTier(key: string, raw: string, form: string | undefined, context?: InstantGradeContext): RiskLevel | undefined {
+  if (key === 'enteric coating') return 'moderate';
+  if (key === 'mineral oil' && isOralTabletOrCaplet(form)) return 'moderate';
+  if (key === 'caramel' && isSwallowedTabletOrSoftgel(form)) {
+    // Catalog drift passes the product id. Only the two approved rows flip.
+    // A photo scan with no catalog id still uses the tablet/softgel form rule.
+    if (!context?.productId || context.productId === 'goodsense-b109-fiber-laxative-147-981f' || context.productId === 'lifeseasons-b303-pros-t-60') {
+      return 'high';
+    }
+  }
+  if (key === 'vegetable oil' || key === 'vegetable oils' || key === 'vegetable oil coating' || key === 'vegetable oils coating') {
+    return vegetableOilTier(raw, form);
+  }
+  if (key === 'corn oil' && context?.productId === 'boogie-bottoms-rash-spray') return 'high';
+  if (key === 'sustainable palm oil' && context?.productId === 'rainbow-b205-beet-root-soft-chews-60') return 'moderate';
+  if (key === 'sustainable palm oil' && context?.productId === 'solaray-b126-076280193251') return 'high';
+  return undefined;
+}
+
+function colloidalSilverCap(context?: InstantGradeContext): boolean {
+  const flag = context?.activeSafetyFlag;
+  if (flag?.cappedAt === 'caution' && /colloidal silver/i.test(flag.source ?? '')) return true;
+  const name = `${context?.productName ?? ''}`.toLowerCase();
+  return /\bsilver sol\b/.test(name) || /\bsovereign silver\b/.test(name);
+}
+
 function formLockedTier(key: string, form?: string): RiskLevel | undefined {
   if (key === 'magnesium oxide') return 'moderate';
   const flax = FLAX_OILS.has(key);
@@ -292,14 +359,15 @@ function formLockedTier(key: string, form?: string): RiskLevel | undefined {
   return undefined;
 }
 
-function classify(raw: string, unclear: boolean, form?: string): Classified {
+function classify(raw: string, unclear: boolean, form?: string, context?: InstantGradeContext): Classified {
   const key = normalizeIngredient(raw);
   if (!key || isFootnote(raw)) return { kind: 'unknown', text: '' };
   const mapped = INSTANT_LOCKS[key];
   // A locked token keeps its lock. Form grades an unsettled oil, and it
   // grades flaxseed or linseed oil when the form is recognized (t544u).
   const formed = formLockedTier(key, form);
-  const exact = FLAX_OILS.has(key) && formed ? formed : (mapped ?? formed);
+  const approved = approvedScanTier(key, raw, form, context);
+  const exact = approved ?? (FLAX_OILS.has(key) && formed ? formed : (mapped ?? formed));
   if (!exact && INSTANT_UNMATCHED[key]) return { kind: 'unsettled', text: raw.trim() };
   if (exact && !unclear) {
     const flag = {
@@ -312,6 +380,16 @@ function classify(raw: string, unclear: boolean, form?: string): Classified {
         flag: {
           ...flag,
           why: CARAMEL_LIQUID_WHY,
+          source: 'International Agency for Research on Cancer (IARC)',
+        },
+      };
+    }
+    if (key === 'caramel' && exact === 'high') {
+      return {
+        kind: 'locked',
+        flag: {
+          ...flag,
+          why: SWALLOWED_CARAMEL_WHY,
           source: 'International Agency for Research on Cancer (IARC)',
         },
       };
@@ -381,9 +459,9 @@ function splitCommasOutsideParens(line: string): string[] {
   return parts;
 }
 
-function explodeList(line: string, form?: string): string[] {
+function explodeList(line: string, form?: string, context?: InstantGradeContext): string[] {
   if (!line.includes(',')) return [line];
-  if (classify(line, false, form).kind === 'locked') return [line];
+  if (classify(line, false, form, context).kind === 'locked') return [line];
   const parts = splitCommasOutsideParens(line);
   return parts.length > 1 ? parts : [line];
 }
@@ -483,6 +561,7 @@ function namedInsideFlag(line: string): IngredientFlag | null {
   if (/^(?:used\s+to|used\s+as|added\s+to|added\s+for|to|for|as\s+a|as\s+an|as)\b/i.test(inner)) return null;
   const base = grouped[1].trim();
   const baseKey = normalizeIngredient(base);
+  if (baseKey === 'vegetable oil' && normalizeIngredient(inner) === 'coating') return null;
   if (!VAGUE_BASE.has(baseKey)) return null;
   const vagueOil = baseKey === 'oil' || baseKey === 'oils' || baseKey.endsWith(' oil') || baseKey.endsWith(' oils');
   const pieces = splitNamedInside(inner);
@@ -551,10 +630,10 @@ export function splitLockedCompound(line: string): string[] | null {
   return lockedPieces(grouped[1], splitCommasOutsideParens(grouped[2]));
 }
 
-function prepare(lines: string[], form?: string): Array<string | IngredientFlag> {
+function prepare(lines: string[], form?: string, context?: InstantGradeContext): Array<string | IngredientFlag> {
   const split = lines
     .map(withoutFootnote)
-    .flatMap((line) => explodeList(line, form))
+    .flatMap((line) => explodeList(line, form, context))
     .map(withoutFootnote)
     .flatMap((line): Array<string | IngredientFlag> => {
       const named = namedInsideFlag(line);
@@ -645,8 +724,8 @@ function applyNamedFruitFlavors(flags: IngredientFlag[], lines: readonly string[
   }
 }
 
-export function instantGradeFromLines(lines: string[], unclear: string[] = [], form?: string): InstantGradeResult {
-  const prepared = prepare(lines, form);
+export function instantGradeFromLines(lines: string[], unclear: string[] = [], form?: string, context?: InstantGradeContext): InstantGradeResult {
+  const prepared = prepare(lines, form, context);
   const locked: IngredientFlag[] = [];
   const readFailures: string[] = [];
   const unknown: string[] = [];
@@ -656,7 +735,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = [], f
       locked.push(line);
       continue;
     }
-    const result = classify(line, false, form);
+    const result = classify(line, false, form, context);
     if (result.kind === 'locked') locked.push(result.flag);
     else if (result.kind === 'read-failure') readFailures.push(result.text);
     else if (result.kind === 'unsettled' && result.text) unsettled.push(result.text);
@@ -715,9 +794,15 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = [], f
       honestNote,
     };
   }
+  const verdict = computeVerdictFromInactiveIngredients(
+    locked,
+    colloidalSilverCap(context)
+      ? { cappedAt: 'caution', source: 'Methodology §4 / §5 colloidal silver active-safety cap', description: 'Argyria risk' }
+      : undefined,
+  ).verdict;
   return {
     graded: true,
-    verdict: computeVerdictFromInactiveIngredients(locked).verdict,
+    verdict,
     blocked: [],
     readFailures: [],
     unknown: [],
@@ -735,6 +820,7 @@ export function gradeWithConfirmedCandidate(
   unclear: string[],
   confirmed: ConfirmCandidate,
   form?: string,
+  context?: InstantGradeContext,
 ): InstantGradeResult {
   const rawKey = normalizeIngredient(confirmed.raw);
   let replaced = false;
@@ -745,7 +831,7 @@ export function gradeWithConfirmedCandidate(
   });
   if (!replaced) nextLines.push(confirmed.candidate);
   const nextUnclear = unclear.filter((line) => normalizeIngredient(line) !== rawKey);
-  return instantGradeFromLines(nextLines, nextUnclear, form);
+  return instantGradeFromLines(nextLines, nextUnclear, form, context);
 }
 
 export function readFailureSentence(token: string): string {

@@ -29,7 +29,11 @@ async function main() {
   for (const record of records) {
     const shown = presentRatingRecord(record);
     const names = shown.inactiveIngredients.map((ingredient) => ingredient.name);
-    const scan = instantGradeFromLines(names, [], record.form);
+    const scan = instantGradeFromLines(names, [], record.form, {
+      productId: record.id,
+      productName: record.productName,
+      activeSafetyFlag: record.activeSafetyFlag,
+    });
     const scanVerdict = scan.graded ? scan.verdict : null;
     if (scanVerdict === shown.verdict) continue;
     mismatches += 1;

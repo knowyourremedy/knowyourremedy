@@ -178,24 +178,24 @@ function differenceSentence(where: string, plural: boolean): string {
   const oil = plural ? 'The oils are' : 'The oil is';
   const they = plural ? 'they' : 'it';
   if (where === 'softgel') {
-    return `This product is a softgel. ${oil} the fill that holds the vitamin, not a gummy you chew, so ${they} did not pull this grade down.`;
+    return `This product is a softgel. ${oil} the fill. That fill is Usable, and a Usable fill sets this grade to Usable.`;
   }
   if (where === 'capsule') {
-    return `This product is a capsule. ${oil} the fill inside the capsule, not a gummy you chew, so ${they} did not pull this grade down.`;
+    return `This product is a capsule. ${oil} the fill inside the capsule. That fill is Usable, and a Usable fill sets this grade to Usable.`;
   }
   if (where === 'cream') {
-    return `This product is a cream. ${oil} in the cream, not in a gummy you chew, so ${they} did not pull this grade down.`;
+    return `This product is a cream. ${oil} Usable (Caution) here, the same non-gummy fill rule as a softgel or capsule fill.`;
   }
   if (where === 'drop') {
-    return `This product is a liquid drop. ${oil} the carrier in the drop, not a gummy you chew, so ${they} did not pull this grade down.`;
+    return `This product is a liquid drop. ${oil} the carrier in the drop. That carrier is Usable, and a Usable fill sets this grade to Usable.`;
   }
   if (where === 'tablet') {
-    return `This product is a tablet. ${oil} not the base of a gummy you chew, so ${they} did not pull this grade down.`;
+    return `This product is a tablet. ${oil} a fill or carrier. That fill is Usable, and a Usable fill sets this grade to Usable.`;
   }
   if (where === 'lozenge') {
-    return `This product is a lozenge. ${oil} not the base of a gummy you chew, so ${they} did not pull this grade down.`;
+    return `This product is a lozenge. ${oil} not the base of a gummy you chew.`;
   }
-  return `This product is not a gummy. ${oil} not the base of a gummy you chew, so ${they} did not pull this grade down.`;
+  return `This product is not a gummy. ${oil} a fill or carrier. That fill is Usable, and a Usable fill sets this grade to Usable.`;
 }
 
 export function contradictionHonestNote(record: RatingRecord): string | null {
@@ -1660,6 +1660,9 @@ export function plainIngredientWhy(ingredient: IngredientFlag): string | null {
     );
   }
   if (n === 'caramel') {
+    if (ingredient.riskLevel === 'high') {
+      return 'A swallowed tablet or softgel does not use caramel as a sweetener. Because of that, bare caramel is treated as caramel color with no class named, and that grade is Not clean, until the label or the manufacturer gives clearer specifics on the exact caramel type or class.';
+    }
     return close(
       'Caramel printed alone is Caution under founder lock t106u. It does not count toward the three-or-more Limited stack. It is not caramel color, and it is not caramel sugar syrup.',
       ingredient.riskLevel,
@@ -2278,7 +2281,10 @@ export function plainIngredientWhy(ingredient: IngredientFlag): string | null {
       }
       return `${titleOil(oil)} is Not clean when it is the base of a gummy. That is the form this app flags. That is why it is High risk.`;
     }
-    return `${titleOil(oil)} is Not clean when it is the base of a gummy. That is the form this app flags. In this product the oil is not a gummy you chew, so it did not pull this grade down.`;
+    if (oil === 'vegetable oil' && level === 'moderate') {
+      return 'Vegetable oil is Usable (Caution) here. It is a fill or carrier, the same non-gummy fill rule as a softgel or capsule fill.';
+    }
+    return `${titleOil(oil)} is Usable here. It is a fill or carrier, not the base of a gummy. A Usable fill sets this grade to Usable.`;
   }
 
   if (/dipropylene glycol/.test(n)) {

@@ -30584,6 +30584,13 @@ function sourceForWhy(ingredient: IngredientFlag, body: string): Pick<Ingredient
 
 export function ingredientWhy(ingredient: IngredientFlag): IngredientWhy {
   const caramelKey = ingredient.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (caramelKey === 'caramel' && ingredient.riskLevel === 'high') {
+    return {
+      body: 'A swallowed tablet or softgel does not use caramel as a sweetener. Because of that, bare caramel is treated as caramel color with no class named, and that grade is Not clean, until the label or the manufacturer gives clearer specifics on the exact caramel type or class.',
+      sourceName: 'International Agency for Research on Cancer (IARC)',
+      sourceHref: null,
+    };
+  }
   if (caramelKey === 'caramel liquid') {
     return {
       body: CARAMEL_LIQUID_WHY,

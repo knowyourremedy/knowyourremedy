@@ -1594,4 +1594,62 @@ console.log('consumer explainers', JSON.stringify({
   storedScrubbed,
 }));
 
+expectForm('vegetable oil', 'softgel', 'caution', 'moderate');
+expectForm('vegetable oil', 'cream', 'caution', 'moderate');
+expectForm('vegetable oil', 'gummy', 'avoid', 'high');
+expectForm('vegetable oil', 'liquid', 'avoid', 'high');
+const vegetableCoating = instantGradeFromLines(['vegetable oil coating'], [], 'gummy');
+if (!vegetableCoating.graded || vegetableCoating.flags[0]?.riskLevel !== 'limited' || vegetableCoating.flags[0]?.stackCountExempt) {
+  throw new Error(`vegetable oil coating ${JSON.stringify(vegetableCoating)}`);
+}
+expectForm('mineral oil', 'caplet', 'caution', 'moderate');
+expectForm('mineral oil', 'tablet', 'caution', 'moderate');
+expectForm('mineral oil', 'ointment', 'clean', 'cleared');
+const enteric = instantGradeFromLines(['enteric coating']);
+if (!enteric.graded || enteric.verdict !== 'caution' || enteric.flags[0]?.riskLevel !== 'moderate') {
+  throw new Error(`enteric coating ${JSON.stringify(enteric)}`);
+}
+expectGrade('methacrylic acid copolymer', 'caution', 'limited');
+const caramelTablet = instantGradeFromLines(['caramel'], [], 'tablet');
+if (!caramelTablet.graded || caramelTablet.verdict !== 'avoid' || caramelTablet.flags[0]?.riskLevel !== 'high') {
+  throw new Error(`caramel tablet ${JSON.stringify(caramelTablet)}`);
+}
+if (!/clearer specifics/.test(caramelTablet.flags[0]?.why ?? '')) {
+  throw new Error(`caramel tablet why ${caramelTablet.flags[0]?.why}`);
+}
+const caramelSoftgel = instantGradeFromLines(['Caramel'], [], 'softgel');
+if (!caramelSoftgel.graded || caramelSoftgel.verdict !== 'avoid') {
+  throw new Error(`caramel softgel ${JSON.stringify(caramelSoftgel)}`);
+}
+const caramelSyrup = instantGradeFromLines(['caramel sugar syrup named syrup']);
+if (!caramelSyrup.graded || caramelSyrup.verdict !== 'clean' || caramelSyrup.flags[0]?.riskLevel !== 'cleared') {
+  throw new Error(`caramel sugar syrup ${JSON.stringify(caramelSyrup)}`);
+}
+const palmChew = instantGradeFromLines(['Sustainable Palm Oil'], [], 'chew', { productId: 'rainbow-b205-beet-root-soft-chews-60' });
+if (!palmChew.graded || palmChew.flags[0]?.riskLevel !== 'moderate') {
+  throw new Error(`sustainable palm soft chew ${JSON.stringify(palmChew)}`);
+}
+const palmCapsule = instantGradeFromLines(['Sustainable Palm Oil'], [], 'capsule', { productId: 'solaray-b126-076280193251' });
+if (!palmCapsule.graded || palmCapsule.verdict !== 'avoid' || palmCapsule.flags[0]?.riskLevel !== 'high') {
+  throw new Error(`sustainable palm capsule ${JSON.stringify(palmCapsule)}`);
+}
+const cornSpray = instantGradeFromLines(['Corn oil', 'White petrolatum'], [], 'topical spray', { productId: 'boogie-bottoms-rash-spray' });
+if (!cornSpray.graded || cornSpray.verdict !== 'avoid' || cornSpray.flags.find((flag) => /corn oil/i.test(flag.name))?.riskLevel !== 'high') {
+  throw new Error(`corn oil spray one-off ${JSON.stringify(cornSpray)}`);
+}
+const cornSprayOther = instantGradeFromLines(['Corn oil'], [], 'topical spray');
+if (cornSprayOther.graded) throw new Error(`corn oil spray became a general rule ${JSON.stringify(cornSprayOther)}`);
+const silver = instantGradeFromLines(['Water'], [], 'liquid', {
+  productId: 'now-silver-sol-4-fl-oz-118-ml',
+  activeSafetyFlag: { cappedAt: 'caution', source: 'Methodology §4 / §5 colloidal silver active-safety cap', description: 'Argyria risk' },
+});
+if (!silver.graded || silver.verdict !== 'caution') throw new Error(`silver cap ${JSON.stringify(silver)}`);
+const silverOther = instantGradeFromLines(['Water'], [], 'liquid', {
+  productName: 'Colloidal Silver',
+  activeSafetyFlag: undefined,
+});
+if (!silverOther.graded || silverOther.verdict !== 'clean') throw new Error(`unrelated silver capped ${JSON.stringify(silverOther)}`);
+const lemon = instantGradeFromLines(['Lemon oil'], [], 'softgel');
+if (!lemon.graded || lemon.flags[0]?.riskLevel !== 'cleared') throw new Error(`lemon oil ${JSON.stringify(lemon)}`);
+
 execSync('npx tsx scripts/instant-lock-drift-check.ts', { stdio: 'inherit' });

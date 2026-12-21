@@ -51,7 +51,7 @@ export function applyT277uRow(record: RatingRecord): RatingRecord {
     const own = t277uLock(ingredient.name);
     if (own) return withGrade(ingredient, own, 't277u');
     const key = t240uNorm(ingredient.name);
-    if (key === 'titanium dioxide' || key === 'lactic acid' || key === 'natural flavors') {
+    if (key === 'titanium dioxide' || key === 'natural flavors') {
       const prior = t240uLock(ingredient.name, record.form);
       if (prior) return withGrade(ingredient, { grade: prior.grade, counts: prior.counts, why: prior.why }, 't240u');
     }

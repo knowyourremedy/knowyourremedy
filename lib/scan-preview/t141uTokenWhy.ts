@@ -244,7 +244,9 @@ export function applyT141uIngredients(
 ): IngredientFlag[] {
   let changed = false;
   const next = ingredients.map((ingredient) => {
-    const why = t141uWhyForName(ingredient.name, record.form);
+    const why = ingredient.riskLevel === 'high' && ingredient.name.trim().toLowerCase() === 'caramel'
+      ? 'A swallowed tablet or softgel does not use caramel as a sweetener. Because of that, bare caramel is treated as caramel color with no class named, and that grade is Not clean, until the label or the manufacturer gives clearer specifics on the exact caramel type or class.'
+      : t141uWhyForName(ingredient.name, record.form);
     if (!why || ingredient.why === why) return ingredient;
     changed = true;
     return { ...ingredient, why };

@@ -4,12 +4,7 @@ import { computeVerdictFromInactiveIngredients } from './verdictFromFlags';
 
 type Lock = { grade: RiskLevel; counts: boolean; why: string };
 
-const XYLITOL =
-  'Xylitol, a sugar alcohol. It is used as a sweetener. Xylitol is graded Caution as a processed sugar alcohol (FDA 21 CFR 172.395; CIR safety assessment of xylitol).';
-
-const LOCKS = new Map<string, Lock>([
-  ['xylitol', { grade: 'moderate', counts: false, why: XYLITOL }],
-]);
+const LOCKS = new Map<string, Lock>();
 
 const SOURCE: Record<RiskLevel, string> = {
   cleared: 'Methodology §5 Cleared (founder lock t250u). Does not count toward the t137u stack.',
@@ -57,7 +52,5 @@ export function applyT250uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t250uLock('Xylitol')?.grade !== 'moderate') throw new Error('t250u xylitol grade');
-if (t250uLock('Xylitol')?.counts !== false) throw new Error('t250u xylitol counts');
-if (t250uLock('Xylitol')?.why !== XYLITOL) throw new Error('t250u xylitol why');
+if (t250uLock('Xylitol')) throw new Error('t250u xylitol override');
 if (t250uLock('Sorbitol')) throw new Error('t250u sorbitol');

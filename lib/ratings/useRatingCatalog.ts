@@ -9,6 +9,7 @@ import {
 } from '@/lib/scan-preview/previewClient';
 import { fetchAllRatingRecords } from '@/lib/ratings/supabaseRatings';
 import { canonicalBrand } from '@/lib/scan/brandNames';
+import { applyApprovedPageLocks } from '@/lib/scan-preview/approvedPageLocks';
 import { isSearchIndexStub } from '@/lib/search/searchIndex';
 
 export type RatingCatalogStatus = 'loading' | 'ready' | 'error';
@@ -38,7 +39,7 @@ function withCanonicalBrand(record: RatingRecord): RatingRecord {
 
 export function presentRatingRecord(record: RatingRecord): RatingRecord {
   try {
-    const shown = withCanonicalBrand(withPreviewHonestNote(record));
+    const shown = withCanonicalBrand(applyApprovedPageLocks(withPreviewHonestNote(record)));
     if (!isSearchIndexStub(record) && record.inactiveIngredients.length > 0) return shown;
     const verdict = record.verdict;
     const next = shown.verdict === verdict ? shown : { ...shown, verdict };

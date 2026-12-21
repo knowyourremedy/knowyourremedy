@@ -36,9 +36,7 @@ const CLEARED = [
   'Marine gelatin capsule',
 ];
 const SWEETS = [
-  'Organic tapioca syrup',
   'rice syrup',
-  'cane sugar',
   'stevia extract',
   'rebaudioside A (from stevia leaf extract)',
 ];
@@ -88,8 +86,8 @@ function restamp(ingredient: IngredientFlag, form: string | undefined): Ingredie
   const sorbate = t225uLock(stripped) ?? t225uLock(stripped.toLowerCase());
   if (sorbate?.why && /sorbate|benzoate/i.test(stripped)) return withGrade(ingredient, sorbate, 't225u');
   const sun = t240uLock(ingredient.name, form);
-  if (sun?.why && /sunflower seed oil|natural flavor|lactic acid/i.test(ingredient.name)) return withGrade(ingredient, sun, 't240u');
-  const later = t299uLock(ingredient.name, form) ?? t295uLock(ingredient.name, form) ?? t292uLock(ingredient.name, form) ?? t252uLock(ingredient.name, form) ?? t259uLock(ingredient.name);
+  if (sun?.why && /sunflower seed oil|natural flavor/i.test(ingredient.name)) return withGrade(ingredient, sun, 't240u');
+  const later = t299uLock(ingredient.name, form) ?? t295uLock(ingredient.name, form) ?? t292uLock(ingredient.name, form) ?? (t240uNorm(ingredient.name) === 'coconut oil' ? undefined : t252uLock(ingredient.name, form)) ?? t259uLock(ingredient.name);
   if (later?.why) {
     const mark = t299uLock(ingredient.name, form) ? 't299u' : t295uLock(ingredient.name, form) ? 't295u' : t292uLock(ingredient.name, form) ? 't292u' : t252uLock(ingredient.name, form) ? 't252u' : 't259u';
     return withGrade(ingredient, later, mark);
@@ -122,7 +120,7 @@ for (const oil of ['organic argan oil', 'wheat germ oil', 'grapeseed oil', 'orga
     throw new Error(`t303u unlocked ${oil}`);
   }
 }
-if (t303uLock('Organic tapioca syrup')?.why !== sweet('Organic tapioca syrup') || t303uLock('Organic tapioca syrup')?.counts !== true) throw new Error('t303u tapioca');
+if (t303uLock('Organic tapioca syrup') || t303uLock('cane sugar')) throw new Error('t303u sugar');
 if (t303uLock('rebaudioside A (from stevia leaf extract)')?.why !== sweet('rebaudioside A (from stevia leaf extract)')) throw new Error('t303u reb');
 if (t303uLock('sustainable palm oil', 'gummy')?.why !== PALM) throw new Error('t303u palm');
 if (t303uLock('sustainable palm oil', 'capsule')) throw new Error('t303u palm capsule');
