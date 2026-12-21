@@ -1651,5 +1651,41 @@ const silverOther = instantGradeFromLines(['Water'], [], 'liquid', {
 if (!silverOther.graded || silverOther.verdict !== 'clean') throw new Error(`unrelated silver capped ${JSON.stringify(silverOther)}`);
 const lemon = instantGradeFromLines(['Lemon oil'], [], 'softgel');
 if (!lemon.graded || lemon.flags[0]?.riskLevel !== 'cleared') throw new Error(`lemon oil ${JSON.stringify(lemon)}`);
+const boswelliaOral = instantGradeFromLines(['Boswellia serrata extract'], [], 'tablet', { productId: 'c21-b474-27708' });
+if (!boswelliaOral.graded || boswelliaOral.verdict !== 'clean' || boswelliaOral.flags[0]?.riskLevel !== 'cleared') {
+  throw new Error(`oral boswellia ${JSON.stringify(boswelliaOral)}`);
+}
+const boswelliaTopical = instantGradeFromLines(['Boswellia serrata extract'], [], 'roll-on', { productId: 'stopain-extra-strength-roll-on' });
+if (!boswelliaTopical.graded || boswelliaTopical.verdict !== 'caution' || boswelliaTopical.flags[0]?.riskLevel !== 'moderate') {
+  throw new Error(`topical boswellia ${JSON.stringify(boswelliaTopical)}`);
+}
+const riceTruth = instantGradeFromLines(['Rice, Powder'], [], 'capsule', {
+  productId: 'nt-b486-tribulus-terrestris-1000-mg-nt2001-100',
+  productName: "Nature's Truth Tribulus Terrestris",
+});
+if (!riceTruth.graded || riceTruth.verdict !== 'clean' || riceTruth.flags[0]?.riskLevel !== 'cleared') {
+  throw new Error(`nature's truth rice powder ${JSON.stringify(riceTruth)}`);
+}
+const riceRenew = instantGradeFromLines(['Rice Powder'], [], 'capsule', { productId: 'renew-life-b444-debloat-30' });
+if (!riceRenew.graded || riceRenew.flags[0]?.riskLevel !== 'limited') {
+  throw new Error(`renew life rice powder ${JSON.stringify(riceRenew)}`);
+}
+const riceOtherTruth = instantGradeFromLines(['Rice, Powder'], [], 'capsule', {
+  productId: 'nt-b485-super-ginseng-complex-plus-royal-jelly-nt2690-60',
+});
+if (!riceOtherTruth.graded || riceOtherTruth.flags[0]?.riskLevel !== 'limited') {
+  throw new Error(`other nature's truth rice powder ${JSON.stringify(riceOtherTruth)}`);
+}
+const bambooNutricost = instantGradeFromLines(['Organic bamboo extract'], [], 'capsule', {
+  productId: 'nutricost-b80-cordyceps-180-capsules',
+  productName: 'Nutricost Cordyceps',
+});
+if (!bambooNutricost.graded || bambooNutricost.verdict !== 'caution' || bambooNutricost.flags[0]?.riskLevel !== 'moderate') {
+  throw new Error(`nutricost bamboo ${JSON.stringify(bambooNutricost)}`);
+}
+const bambooSundown = instantGradeFromLines(['organic Bamboo extract'], [], 'tablet', { productId: 'sundown-b405-terrific-tummy-probiotic' });
+if (!bambooSundown.graded || bambooSundown.verdict !== 'clean' || bambooSundown.flags[0]?.riskLevel !== 'cleared') {
+  throw new Error(`sundown bamboo ${JSON.stringify(bambooSundown)}`);
+}
 
 execSync('npx tsx scripts/instant-lock-drift-check.ts', { stdio: 'inherit' });
