@@ -765,6 +765,14 @@ for (const [key, grade] of T570S2657_PINNED) {
     if (conflicts[index].token === key) conflicts.splice(index, 1);
   }
 }
+// Dec 21, 2026, t578u. Manuka Health Lemon Ginger keeps this named flavor Limited and counting.
+locks.set('natural flavors lemon oil ginger extract', 'limited');
+for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+  if (conflicts[index].token === 'natural flavors lemon oil ginger extract') conflicts.splice(index, 1);
+}
+if (!pageCounting.includes('natural flavors lemon oil ginger extract')) {
+  pageCounting.push('natural flavors lemon oil ginger extract');
+}
 const noncounting = pageNoncounting
   .filter((key) => key !== 'beta carotene' && locks.get(key) === 'limited')
   .sort();

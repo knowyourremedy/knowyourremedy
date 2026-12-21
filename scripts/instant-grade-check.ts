@@ -1687,5 +1687,45 @@ const bambooSundown = instantGradeFromLines(['organic Bamboo extract'], [], 'tab
 if (!bambooSundown.graded || bambooSundown.verdict !== 'clean' || bambooSundown.flags[0]?.riskLevel !== 'cleared') {
   throw new Error(`sundown bamboo ${JSON.stringify(bambooSundown)}`);
 }
+const spirulinaNutricost = instantGradeFromLines(['Spirulina (for color)'], [], 'powder', {
+  productId: 'nutricost-d-aspartic-acid-powder-green-apple-75-servings',
+});
+if (!spirulinaNutricost.graded || spirulinaNutricost.flags[0]?.riskLevel !== 'moderate') {
+  throw new Error(`nutricost spirulina ${JSON.stringify(spirulinaNutricost)}`);
+}
+const spirulinaOther = instantGradeFromLines(['Spirulina (for color)'], [], 'powder');
+if (!spirulinaOther.graded || spirulinaOther.flags[0]?.riskLevel !== 'limited') {
+  throw new Error(`other spirulina ${JSON.stringify(spirulinaOther)}`);
+}
+const sunflowerCymbiotika = instantGradeFromLines(['organic Sunflower Oil'], [], 'liquid', {
+  productId: 'cymbiotika-b504-red-yeast-rice',
+});
+if (!sunflowerCymbiotika.graded || sunflowerCymbiotika.flags[0]?.riskLevel !== 'cleared') {
+  throw new Error(`cymbiotika sunflower ${JSON.stringify(sunflowerCymbiotika)}`);
+}
+const mapleCymbiotika = instantGradeFromLines(['organic Maple extract'], [], 'liquid', {
+  productId: 'cymbiotika-b504-red-yeast-rice',
+});
+if (!mapleCymbiotika.graded || mapleCymbiotika.flags[0]?.riskLevel !== 'cleared') {
+  throw new Error(`cymbiotika maple ${JSON.stringify(mapleCymbiotika)}`);
+}
+const vitalCoating = instantGradeFromLines(['Vegetable Oil (Canola, Coconut)'], [], 'gummy', {
+  productId: 'vitalproteins-b409-womens-multi-gummies-raspberry',
+});
+if (!vitalCoating.graded || vitalCoating.flags[0]?.riskLevel !== 'limited') {
+  throw new Error(`vital proteins coating ${JSON.stringify(vitalCoating)}`);
+}
+const sambucusFlavor = instantGradeFromLines(['organic natural flavor'], [], 'lozenge', {
+  productId: 'natures-way-sambucus-immune-lozenges-eucalyptus',
+});
+if (!sambucusFlavor.graded || sambucusFlavor.flags[0]?.riskLevel !== 'moderate') {
+  throw new Error(`sambucus natural flavor ${JSON.stringify(sambucusFlavor)}`);
+}
+const manukaFlavor = instantGradeFromLines(['Natural flavors (lemon oil, ginger extract)'], [], 'lozenge', {
+  productId: 'manuka-health-lemon-ginger-lozenges',
+});
+if (!manukaFlavor.graded || manukaFlavor.flags[0]?.riskLevel !== 'limited') {
+  throw new Error(`manuka flavor ${JSON.stringify(manukaFlavor)}`);
+}
 
 execSync('npx tsx scripts/instant-lock-drift-check.ts', { stdio: 'inherit' });

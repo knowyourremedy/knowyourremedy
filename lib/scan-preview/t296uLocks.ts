@@ -53,6 +53,17 @@ export function applyT296uRow(record: RatingRecord): RatingRecord {
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
     const named = t296uLock(ingredient.name);
     if (named) return withGrade(ingredient, named, 't296u');
+    // Flora Iron only. Other Flora batches keep the shared t295u molasses lock.
+    if (
+      (record.id === 'flora-b442-iron-8-1oz' || record.id === 'flora-b442-iron-15oz')
+      && t240uNorm(ingredient.name) === 'molasses'
+    ) {
+      return withGrade(ingredient, {
+        grade: 'cleared',
+        counts: false,
+        why: 'molasses. It is used as a sweetener.',
+      }, 't98');
+    }
     const prior = t295uLock(ingredient.name, record.form);
     if (prior) return withGrade(ingredient, prior, 't295u');
     if (t240uNorm(ingredient.name) === 'maltodextrin') {
