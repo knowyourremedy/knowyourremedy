@@ -17,7 +17,7 @@ const BROWN_RICE =
 const RICE_SYRUP =
   'Rice syrup solids. It is used as a sweetener and binder. Rice syrup solids are graded Limited as a processed sugar (FDA and EFSA treat refined rice syrups as processed sweeteners).';
 const CANE =
-  'Cane sugar. It is used as a sweetener. Cane sugar is graded Limited as a refined sugar (FDA and EFSA treat refined cane sugar as a processed sweetener).';
+  'Cane sugar. It is used as a sweetener. Cane sugar is graded Cleared as table sugar (FDA and EFSA treat refined cane sugar as a common sweetener).';
 
 function plantOrSalt(name: string): string {
   return `${name}. It is added for its plant compounds or mineral content.`;
@@ -34,7 +34,7 @@ const LOCKS = new Map<string, Lock>([
   [t240uNorm('Steviol Glycosides'), { grade: 'limited', counts: true, why: STEVIOL }],
   [t240uNorm('Brown Rice Protein'), { grade: 'limited', counts: true, why: BROWN_RICE }],
   [t240uNorm('Rice Syrup Solids'), { grade: 'limited', counts: true, why: RICE_SYRUP }],
-  [t240uNorm('Cane Sugar'), { grade: 'limited', counts: true, why: CANE }],
+  [t240uNorm('Cane Sugar'), { grade: 'cleared', counts: false, why: CANE }],
 ]);
 
 /** Exact strings. "Rice Syrup, Solids" is the same token as "Rice Syrup Solids". */
@@ -103,6 +103,8 @@ if (t271uLock('Steviol Glycosides')?.why !== STEVIOL) throw new Error('t271u ste
 if (t271uLock('Steviol Glycosides')?.counts !== true) throw new Error('t271u steviol count');
 if (t271uLock('Brown Rice Protein')?.why !== BROWN_RICE) throw new Error('t271u rice protein');
 if (t271uLock('Cane Sugar')?.why !== CANE) throw new Error('t271u cane');
+if (t271uLock('Cane Sugar')?.grade !== 'cleared') throw new Error('t271u cane grade');
+if (t271uLock('Cane Sugar')?.counts !== false) throw new Error('t271u cane count');
 if (t271uLock('hydrolyzed Collagen Peptides')?.why !== COLLAGEN) throw new Error('t271u collagen');
 if (t271uLock('hydrolyzed Collagen Peptides')?.counts !== false) throw new Error('t271u collagen count');
 if (t271uLock('Cocoa')?.why !== COCOA) throw new Error('t271u cocoa');

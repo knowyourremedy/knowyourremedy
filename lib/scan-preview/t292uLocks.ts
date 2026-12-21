@@ -10,7 +10,7 @@ type Lock = { grade: RiskLevel; counts: boolean; why: string };
 const STARCH = 'Starch from potato and corn. It is used as a filler and binder.';
 const ALGINIC = 'Alginic acid from seaweed. It is used as a binder and thickener.';
 const PALM_BASE =
-  'Palm oil. It is used as a fill or coating. Palm oil is graded Limited when it is the base of the product or a surface coating, and Caution when it is only a fill (highly processed oil; EFSA and FDA treat refined palm oil as distinct from whole palm).';
+  'Palm oil. It is the base of this gummy or chew. Palm oil in a gummy or chew is graded Not clean (highly processed oil; EFSA and FDA treat refined palm oil as distinct from whole palm).';
 const PALM_FILL =
   'Palm oil. It is used as a fill. Palm oil is graded Caution as a fill and Limited or Avoid when it is the base of the product (highly processed oil; EFSA and FDA treat refined palm oil as distinct from whole palm).';
 const ALCOHOL =
@@ -34,7 +34,7 @@ export function t292uLock(name: string, form?: string): Lock | undefined {
   if (key === 'palm oil') {
     const role = palmRole(form);
     if (role === 'fill') return { grade: 'moderate', counts: false, why: PALM_FILL };
-    if (role === 'base') return { grade: 'limited', counts: true, why: PALM_BASE };
+    if (role === 'base') return { grade: 'high', counts: false, why: PALM_BASE };
     return undefined;
   }
   if (key === 'residual alcohol from extraction') return { grade: 'limited', counts: true, why: ALCOHOL };
@@ -109,6 +109,7 @@ if (t292uLock('palm oil', 'capsule')?.why !== PALM_FILL) throw new Error('t292u 
 if (t292uLock('palm oil', 'softgel')?.grade !== 'moderate') throw new Error('t292u palm softgel');
 if (t292uLock('palm oil', 'capsule')?.counts !== false) throw new Error('t292u palm fill count');
 if (t292uLock('palm oil', 'gummy')?.why !== PALM_BASE) throw new Error('t292u palm base');
-if (t292uLock('palm oil', 'gummy')?.counts !== true) throw new Error('t292u palm base count');
+if (t292uLock('palm oil', 'gummy')?.grade !== 'high') throw new Error('t292u palm base grade');
+if (t292uLock('palm oil', 'gummy')?.counts !== false) throw new Error('t292u palm base count');
 if (t292uLock('palm oil', 'tablet')) throw new Error('t292u palm tablet');
 if (t292uLock('palm oil')) throw new Error('t292u palm bare');

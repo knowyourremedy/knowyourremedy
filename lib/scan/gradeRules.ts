@@ -330,7 +330,10 @@ function vegetableOilTier(raw: string, form?: string): RiskLevel | undefined {
  */
 function approvedScanTier(key: string, raw: string, form: string | undefined, context?: InstantGradeContext): RiskLevel | undefined {
   if (key === 'enteric coating') return 'moderate';
+  if (key === 'mineral oil' && /\bchewable tablets?\b/.test(formText(form))) return 'moderate';
   if (key === 'mineral oil' && isOralTabletOrCaplet(form)) return 'moderate';
+  if (key === 'talc' && /\bpatch\b/.test(formText(form))) return 'moderate';
+  if (key === 'rice bran oil' && /\bgumm/.test(formText(form))) return 'high';
   if (key === 'caramel' && isSwallowedTabletOrSoftgel(form)) {
     // Catalog drift passes the product id. Only the two approved rows flip.
     // A photo scan with no catalog id still uses the tablet/softgel form rule.
@@ -347,10 +350,20 @@ function approvedScanTier(key: string, raw: string, form: string | undefined, co
   // Dec 21, 2026, t574s2696. Oral Boswellia serrata extract is Cleared.
   // A topical roll-on stays the existing Caution lock. A blank form does not guess.
   if (key === 'boswellia serrata extract' && isOralForm(form) && !isTopicalForm(form)) return 'cleared';
-  // Nature's Truth Rice, Powder is Cleared on the approved Tribulus row (t355u).
-  // A brand-wide Nature's Truth clear regresses nt-b485-super-ginseng-complex-plus-royal-jelly-nt2690-60.
-  // Renew Life stays the t299u Limited lock.
-  if (key === 'rice powder' && context?.productId === 'nt-b486-tribulus-terrestris-1000-mg-nt2001-100') return 'cleared';
+  // Rice powder is Cleared. These eight rows stay Limited (t299u plus the Batch 1 hold).
+  if (
+    key === 'rice powder'
+    && (
+      context?.productId === 'neocell-b447-biotin-collagen-keratin-60'
+      || context?.productId === 'neocell-b447-biotin-keratin-ala-90'
+      || context?.productId === 'neocell-b447-collagen-ha-90'
+      || context?.productId === 'neocell-b447-ha-complex-120'
+      || context?.productId === 'neocell-b447-joint-complex-120'
+      || context?.productId === 'neocell-b447-nad-60'
+      || context?.productId === 'renew-life-b444-debloat-30'
+      || context?.productId === 'nt-b485-super-ginseng-complex-plus-royal-jelly-nt2690-60'
+    )
+  ) return 'limited';
   // Nutricost organic bamboo extract is Caution (Sept 22, 2026). Sundown stays Cleared.
   if (key === 'organic bamboo extract' && isNutricost(context)) return 'moderate';
   // Dec 21, 2026, t578u. Product-scoped scan grades that match the approved page.

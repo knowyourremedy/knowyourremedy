@@ -10,12 +10,10 @@ const JUICE = 'Vegetable juice. It is added for color and plant compounds.';
 const SOFTGEL =
   'Softgel made from gelatin, glycerine, and water (with caramel color where listed). It forms the softgel that holds the ingredients.';
 const FLAX_PART = 'Flaxseed powder (or particulate). It is added for its plant fiber and compounds.';
-const FLAX_LIMITED =
-  'Flaxseed oil. It is the base of this liquid (or used as a fill). Flaxseed oil is graded Limited when it is the base of the product and Caution when it is only a fill (highly processed oil; EFSA and FDA treat refined seed oils as distinct from whole-food oils).';
 const FLAX_FILL =
   'Flaxseed oil. It is used as a fill in the softgel. Flaxseed oil is graded Caution as a fill and Limited or Avoid when it is the base of the product (highly processed oil; EFSA and FDA treat refined seed oils as distinct from whole-food oils).';
 const CARAMEL =
-  'Caramel color. It is used to color the product. Caramel color is graded Limited as a processed color (EFSA 2011 re-evaluation of caramel colours).';
+  'Caramel color. It is used to color the product. Caramel color is graded Not clean as an undisclosed-class processed color (EFSA 2011 re-evaluation of caramel colours).';
 const HEMP =
   'Full spectrum hemp extract. It is added for its hemp compounds. Hemp extract is graded Limited when the exact cannabinoid profile and processing are not fully specified (FDA guidance on hemp products).';
 const MALTO =
@@ -83,8 +81,11 @@ const CLEARED = new Map<string, string>([
   ['antioxidant blend ascorbyl palmitate canola oil rosemary extract vitamin e', oil('Antioxidant Blend (Ascorbyl Palmitate, Canola Oil, Rosemary extract, Vitamin E)')],
 ]);
 
-const LIMITED = new Map<string, string>([
+const HIGH = new Map<string, string>([
   ['caramel color', CARAMEL],
+]);
+
+const LIMITED = new Map<string, string>([
   ['full spectrum hemp extract', HEMP],
   ['potato maltodextrin', MALTO],
   ['rebaudioside a stevia rebaudiana', stevia('Rebaudioside A (Stevia rebaudiana)')],
@@ -100,7 +101,7 @@ const SOURCE: Record<RiskLevel, string> = {
   high: 'Methodology §5 Avoid (founder lock t251u).',
 };
 
-/** t512u. Plain caramel color stays the global Avoid lock. This file still describes the old Limited why for other readers. */
+/** t512u. Plain caramel color is Avoid. This lock matches that grade. */
 export function t512uIsPlainCaramelColor(name: string): boolean {
   const key = tokenKey(name);
   return key === tokenKey('caramel color') || key === tokenKey('caramel (color)');
@@ -112,7 +113,7 @@ export function t251uLock(name: string, form?: string): Lock | undefined {
   const text = (form ?? '').toLowerCase();
   const same = (left: string) => tokenKey(left) === key;
   if ([...FLAX].some(same)) {
-    if (/\bliquid\b/.test(text)) return { grade: 'limited', counts: true, why: FLAX_LIMITED };
+    if (/\bliquid\b/.test(text)) return { grade: 'moderate', counts: false, why: FLAX_FILL };
     if (/\bsoftgel\b/.test(text)) return { grade: 'moderate', counts: false, why: FLAX_FILL };
     return undefined;
   }
@@ -122,6 +123,9 @@ export function t251uLock(name: string, form?: string): Lock | undefined {
   }
   for (const [label, why] of CLEARED) {
     if (same(label)) return { grade: 'cleared', counts: false, why };
+  }
+  for (const [label, why] of HIGH) {
+    if (same(label)) return { grade: 'high', counts: false, why };
   }
   for (const [label, why] of LIMITED) {
     if (same(label)) return { grade: 'limited', counts: true, why };
@@ -134,7 +138,6 @@ export function applyT251uRow(record: RatingRecord): RatingRecord {
   if (!record.id.startsWith('barleans-b412-')) return record;
   let changed = false;
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
-    if (t512uIsPlainCaramelColor(ingredient.name)) return ingredient;
     const own = t251uLock(ingredient.name, record.form) ?? t250uLock(ingredient.name);
     if (!own) return ingredient;
     const exempt = !own.counts;
@@ -169,8 +172,11 @@ export function applyT251uRow(record: RatingRecord): RatingRecord {
 }
 
 if (t251uLock('Guar Gum')?.why !== GUAR) throw new Error('t251u guar');
-if (t251uLock('Flaxseed Oil', 'liquid')?.grade !== 'limited') throw new Error('t251u flax liquid');
-if (t251uLock('Flaxseed Oil', 'liquid')?.counts !== true) throw new Error('t251u flax liquid count');
+if (t251uLock('Flaxseed Oil', 'liquid')?.grade !== 'moderate') throw new Error('t251u flax liquid');
+if (t251uLock('Flaxseed Oil', 'liquid')?.counts !== false) throw new Error('t251u flax liquid count');
+if (t251uLock('Flaxseed Oil', 'liquid')?.why !== FLAX_FILL) throw new Error('t251u flax liquid why');
+if (t251uLock('caramel color')?.grade !== 'high') throw new Error('t251u caramel');
+if (t251uLock('caramel color')?.counts !== false) throw new Error('t251u caramel count');
 if (t251uLock('organic Flaxseed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t251u flax softgel');
 if (t251uLock('organic Flaxseed Oil', 'softgel')?.counts !== false) throw new Error('t251u flax softgel count');
 if (t251uLock('Flaxseed Oil', 'softgel')?.why !== FLAX_FILL) throw new Error('t251u flax fill why');

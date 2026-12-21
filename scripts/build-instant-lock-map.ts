@@ -781,6 +781,17 @@ for (let index = conflicts.length - 1; index >= 0; index -= 1) {
 if (!pageCounting.includes('organic natural flavors')) {
   pageCounting.push('organic natural flavors');
 }
+// Dec 21, 2026, t590s2813. Hydroxypropyl cellulose is Clean. Rice powder is Clean
+// except the eight product-scoped Limited rows in gradeRules.ts.
+for (const [token, grade] of [
+  ['hydroxypropyl cellulose', 'cleared'],
+  ['rice powder', 'cleared'],
+] as const) {
+  locks.set(token, grade);
+  for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+    if (conflicts[index].token === token) conflicts.splice(index, 1);
+  }
+}
 const noncounting = pageNoncounting
   .filter((key) => key !== 'beta carotene' && locks.get(key) === 'limited')
   .sort();

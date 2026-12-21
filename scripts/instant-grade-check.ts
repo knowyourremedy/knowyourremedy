@@ -1604,7 +1604,13 @@ if (!vegetableCoating.graded || vegetableCoating.flags[0]?.riskLevel !== 'limite
 }
 expectForm('mineral oil', 'caplet', 'caution', 'moderate');
 expectForm('mineral oil', 'tablet', 'caution', 'moderate');
+expectForm('mineral oil', 'chewable tablet', 'caution', 'moderate');
 expectForm('mineral oil', 'ointment', 'clean', 'cleared');
+expectForm('talc', 'patch', 'caution', 'moderate');
+expectForm('talc', 'tablet', 'avoid', 'high');
+expectForm('rice bran oil', 'gummy', 'avoid', 'high');
+expectGrade('hydroxypropyl cellulose', 'clean', 'cleared');
+expectGrade('rice powder', 'clean', 'cleared');
 const enteric = instantGradeFromLines(['enteric coating']);
 if (!enteric.graded || enteric.verdict !== 'caution' || enteric.flags[0]?.riskLevel !== 'moderate') {
   throw new Error(`enteric coating ${JSON.stringify(enteric)}`);
