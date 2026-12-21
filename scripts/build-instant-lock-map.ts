@@ -723,6 +723,48 @@ for (const [key, grade] of T544U_PINNED) {
     if (conflicts[index].token === key) conflicts.splice(index, 1);
   }
 }
+
+// Dec 21, 2026, t570s2657. Brandon approved these 29 already-locked Clean
+// Other Ingredient strings. This is a narrow exception to the Nov 30 t498u
+// and t499u build notes. isActiveWhy() and the t295u PLANT active-only scope
+// stay in place, so Supplement Facts actives stay out of inactive grading.
+const T570S2657_PINNED = new Map<string, Tier>([
+  ['citrus bioflavonoids', 'cleared'],
+  ['tangerine oil', 'cleared'],
+  ['bamboo leaf extract', 'cleared'],
+  ['organic hazelnut butter', 'cleared'],
+  ['konjac', 'cleared'],
+  ['almond oil', 'cleared'],
+  ['apple pectin', 'cleared'],
+  ['organic sprouted almond butter', 'cleared'],
+  ['tocopherol extract', 'cleared'],
+  ['beta pectin', 'cleared'],
+  ['blue green algae', 'cleared'],
+  ['berry fruit conc', 'cleared'],
+  ['citrus bioflavinoids', 'cleared'],
+  ['rose hip fruit extract rosa canina', 'cleared'],
+  ['lime extract', 'cleared'],
+  ['organic blackberry extract', 'cleared'],
+  ['organic raspberry extract', 'cleared'],
+  ['organic lemon extract', 'cleared'],
+  ['organic cardamom powder', 'cleared'],
+  ['vanilla extract concentrate', 'cleared'],
+  ['himalayan sea salt', 'cleared'],
+  ['organic cacao extract', 'cleared'],
+  ['silicate minerals', 'cleared'],
+  ['rosemary leaf extract', 'cleared'],
+  ['certified organic defatted flax seed', 'cleared'],
+  ['hibiscus extract', 'cleared'],
+  ['passion fruit flavor', 'cleared'],
+  ['pineapple puree', 'cleared'],
+  ['organic red beet juice crystals', 'cleared'],
+]);
+for (const [key, grade] of T570S2657_PINNED) {
+  locks.set(key, grade);
+  for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+    if (conflicts[index].token === key) conflicts.splice(index, 1);
+  }
+}
 const noncounting = pageNoncounting
   .filter((key) => key !== 'beta carotene' && locks.get(key) === 'limited')
   .sort();
