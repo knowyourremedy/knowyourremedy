@@ -1,4 +1,4 @@
 {
-  "mismatches": 152,
-  "note": "Live rating_records, Dec 21, 2026, after the t555u Bucket B locks, the t558u plain vegetable oil form lock, and the t561u swallowed caramel lock. Previous baseline was 183. Before this code the live count was 173. This run is 152. The corn-oil spray lock is a one-off for boogie-bottoms-rash-spray. The other 14 bare caramel rows were not changed. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
+  "mismatches": 50,
+  "note": "Live rating_records, Dec 21, 2026, after moving 173 verified Supplement Facts active tokens from inactiveIngredients to activeIngredients on 102 safe C2 rows. Previous baseline was 152. This run is 50. No verdict, recordStatus, or note changed. The remaining 50 are 30 held mixed/C3 rows, 9 held C4 rows, and 11 leftover Bucket B one-offs. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
 }
