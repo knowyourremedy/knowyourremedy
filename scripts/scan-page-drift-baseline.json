@@ -1,4 +1,4 @@
 {
   "mismatches": 0,
-  "note": "Live rating_records, Dec 21, 2026, after the t578u final scan-vs-page sync. Previous baseline was 12. This run is 0. The 7 approved rating_records updates were already applied before this code change. This PR writes no rating_records row. Flora Iron molasses is Cleared on the two approved rows only. Manuka Health Lemon Ginger keeps Natural flavors (lemon oil, ginger extract) Limited and counting. The other leftover rows are product-scoped scanner syncs. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
+  "note": "Live rating_records, Dec 21, 2026, after the t579u and t582u organic natural flavor(s) Limited sync. Baseline stays 0. The 9 approved rating_records updates were already applied before this code change. This PR writes no rating_records row. Vague organic natural flavor and organic natural flavors are Limited and counting on the page and the scanner. Nature's Way Sambucus Eucalyptus no longer scans organic natural flavor as Caution. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
 }
