@@ -389,7 +389,9 @@ export default function InstantGradeFlow({
             actives: read.actives,
             inactiveLines: read.inactiveLines,
           };
-          const result = instantGradeFromLines(read.inactiveLines, read.unclear, read.form);
+          const result = instantGradeFromLines(read.inactiveLines, read.unclear, read.form, {
+            productName: read.productName,
+          });
           unknownTokens = result.unknown;
           blockedTokens = [...result.readFailures, ...result.unknown, ...result.unsettled];
           if (result.graded && result.verdict) {

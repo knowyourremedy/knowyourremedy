@@ -26,7 +26,7 @@ const PPG = 'PPG-12-Buteth-16 is a synthetic ingredient used in cream formulas.'
 const XYLITOL_ERYTHRITOL = 'Xylitol and erythritol are sugar alcohols. Large amounts can cause bloating or loose stools. They are graded Limited and count toward a 3+ Limited stack.';
 const SPIRULINA = 'Blue spirulina is an algae color. It is graded Limited and counts toward a 3+ Limited stack.';
 const SORBATE_BENZOATE = 'Potassium sorbate and sodium benzoate are synthetic preservatives. On their own the risk is low, but they can form a trace of benzene when combined with vitamin C. They are graded Limited and count toward a 3+ Limited stack.';
-const LEMON = 'Lemon oil is a named essential oil from lemon peel. It is graded Limited and counts toward a 3+ Limited stack.';
+const LEMON = 'Lemon oil is a named essential oil from lemon peel. Bare lemon oil is Clean.';
 const DEXTRATES = 'Dextrates are a starch sugar used as a filler. They are graded Limited and count toward a 3+ Limited stack.';
 const MAGNESIUM_OXIDE = 'Magnesium oxide is a mineral filler. It is graded Limited and counts toward a 3+ Limited stack.';
 const ENTERIC_LIMITED = 'This is an enteric coating polymer. It is graded Limited and counts toward a 3+ Limited stack.';
@@ -168,7 +168,7 @@ export const T143U_EXPECTED_RISK: Record<T143uGroup, RiskLevel> = {
   'xylitol erythritol': 'limited',
   'blue spirulina': 'limited',
   'sorbate benzoate': 'limited',
-  'lemon oil': 'limited',
+  'lemon oil': 'cleared',
   dextrates: 'limited',
   'magnesium oxide': 'limited',
   'enteric limited': 'limited',
@@ -369,7 +369,7 @@ const MUST: Array<[string, string | undefined, RiskLevel | undefined, T143uGroup
   ['Acrylates/C10-30 Alkyl Acrylate Crosspolyer', undefined, 'moderate', undefined],
   ['SD alcohol 38-B', undefined, 'cleared', undefined],
   ['Natural lemon oil', undefined, 'limited', undefined],
-  ['Lemon Oil', undefined, 'limited', 'lemon oil'],
+  ['Lemon Oil', undefined, 'cleared', 'lemon oil'],
   ['Lemon Oil (lemon peel extract)', undefined, 'limited', undefined],
   ['Dextrates hydrated', undefined, 'cleared', undefined],
   ['Blue spirulina (for color)', undefined, 'cleared', 'blue spirulina'],

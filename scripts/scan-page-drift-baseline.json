@@ -1,4 +1,4 @@
 {
-  "mismatches": 183,
-  "note": "Live rating_records, Dec 20, 2026, after removing the stale Bucket A page overrides (t554u). Previous baseline was 362. After the Bucket A database update and before this code, the live count was 229. This run is 183. 48 previously mismatching rows now match. 2 previously matching Hyland's leg-cramp cream rows now mismatch, because potassium sorbate is no longer forced Limited and the scan still grades those creams Not clean. The expected 181 was not reached. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
+  "mismatches": 152,
+  "note": "Live rating_records, Dec 21, 2026, after the t555u Bucket B locks, the t558u plain vegetable oil form lock, and the t561u swallowed caramel lock. Previous baseline was 183. Before this code the live count was 173. This run is 152. The corn-oil spray lock is a one-off for boogie-bottoms-rash-spray. The other 14 bare caramel rows were not changed. This is a scanner-build baseline, not a methodology lock. Product grades follow METHODOLOGY.md section 5."
 }

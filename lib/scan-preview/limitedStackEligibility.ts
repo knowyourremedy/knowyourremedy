@@ -1363,7 +1363,6 @@ const T165U_LIMITED = new Set([
   'carmine',
   'methacrylic acid copolymer',
   'benzoic acid',
-  'lemon oil',
   'organic pea starch',
   'annatto extract (color)',
   'corn syrup solids',

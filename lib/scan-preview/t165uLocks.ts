@@ -21,8 +21,6 @@ const ENTERIC =
   'This is an enteric coating polymer. It is graded Limited and counts toward a 3+ Limited stack.';
 const BENZOIC =
   'Benzoic acid is a preservative. On its own the risk is low, but it can form a trace of benzene when combined with vitamin C. It is graded Limited and counts toward a 3+ Limited stack.';
-const LEMON =
-  'Lemon oil is a named essential oil from lemon peel. It is graded Limited and counts toward a 3+ Limited stack.';
 const PEA =
   'Pea starch is a starch filler. It is not pea protein. It is graded Limited and counts toward a 3+ Limited stack.';
 const CORN_SOLIDS =
@@ -44,7 +42,6 @@ const WHY_AT_LOCK: Record<string, string> = {
   'yellow iron oxide': IRON,
   'methacrylic acid copolymer': ENTERIC,
   'benzoic acid': BENZOIC,
-  'lemon oil': LEMON,
   'organic pea starch': PEA,
   'corn syrup solids': CORN_SOLIDS,
   'ferric oxide yellow': IRON,
