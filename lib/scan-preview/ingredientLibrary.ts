@@ -1,11 +1,13 @@
 import type { RiskLevel } from '@/lib/ratingRecord';
 import { sourceById, type SourceRecord } from '@/lib/scan-preview/sourceRegistry';
+import { lookupWave2Ingredient } from '@/lib/scan-preview/ingredientLibraryWave2';
 
 export type IngredientLibraryEntry = {
   id: string;
   role: string;
   whatItIs: string;
   why: string;
+  risks?: string[];
   sourceIds: string[];
 };
 
@@ -25,7 +27,7 @@ const RED3: IngredientLibraryEntry = {
   id: 'red-3',
   role: 'Synthetic food dye',
   whatItIs: 'FD&C Red No. 3 is a synthetic red dye used to color medicines and supplements. It is also called erythrosine.',
-  why: 'The U.S. Food and Drug Administration has a dedicated page for FD&C Red No. 3, and the Center for Science in the Public Interest flags synthetic red dyes. The European Food Safety Authority reviews food colours. Know Your Remedy grades Red No. 3 Not clean.',
+  why: 'On January 16, 2025, the U.S. Food and Drug Administration revoked authorization for FD&C Red No. 3 in food and ingested drugs under the Delaney Clause, after studies found it causes cancer in male laboratory rats. The Center for Science in the Public Interest has long flagged synthetic red dyes. Know Your Remedy grades Red No. 3 Not clean.',
   sourceIds: ['fda-red-3', 'cspi-cuisine', 'efsa-colours'],
 };
 
@@ -73,16 +75,16 @@ const BHT: IngredientLibraryEntry = {
   id: 'bht',
   role: 'Synthetic preservative',
   whatItIs: 'BHT, butylated hydroxytoluene, is a synthetic antioxidant. Manufacturers add it to keep oils fresh.',
-  why: 'The U.S. Food and Drug Administration lists BHT on the food additive status list, and the European Food Safety Authority reviews food additives used to preserve fats. Know Your Remedy grades BHT Not clean.',
-  sourceIds: ['fda-additives', 'efsa-additives'],
+  why: 'The Center for Science in the Public Interest flags BHT as a synthetic antioxidant of concern because animal studies have reported cancer, liver, and endocrine effects. The European Food Safety Authority and the U.S. Food and Drug Administration regulate BHT with strict use limits. Know Your Remedy grades BHT Not clean.',
+  sourceIds: ['cspi-cuisine', 'efsa-additives', 'fda-additives'],
 };
 
 const GALLATE: IngredientLibraryEntry = {
   id: 'propyl-gallate',
   role: 'Synthetic preservative',
   whatItIs: 'Propyl gallate is a synthetic antioxidant used to keep fats and oils from spoiling.',
-  why: 'The U.S. Food and Drug Administration lists propyl gallate on the food additive status list, and the European Food Safety Authority reviews food additives used as antioxidants. Know Your Remedy grades propyl gallate Not clean.',
-  sourceIds: ['fda-additives', 'efsa-additives'],
+  why: 'The Center for Science in the Public Interest flags propyl gallate as a synthetic antioxidant of concern because animal studies have reported cancer, liver, and endocrine effects. The European Food Safety Authority and the U.S. Food and Drug Administration regulate propyl gallate with strict use limits. Know Your Remedy grades propyl gallate Not clean.',
+  sourceIds: ['cspi-cuisine', 'efsa-additives', 'fda-additives'],
 };
 
 const PARABEN: IngredientLibraryEntry = {
@@ -96,7 +98,7 @@ const PARABEN: IngredientLibraryEntry = {
 const UREA: IngredientLibraryEntry = {
   id: 'diazolidinyl-urea',
   role: 'Synthetic preservative',
-  whatItIs: 'Diazolidinyl urea is a preservative that releases small amounts of formaldehyde. The catalog also carries the misspelling Diazolidnyl Urea.',
+  whatItIs: 'Diazolidinyl urea is a preservative that releases small amounts of formaldehyde. Manufacturers use it to keep a liquid or cream from growing mold or bacteria.',
   why: 'Formaldehyde-releasing preservatives are flagged because formaldehyde is a known sensitizer. The International Agency for Research on Cancer classifies formaldehyde as carcinogenic to humans. Know Your Remedy grades diazolidinyl urea Not clean.',
   sourceIds: ['iarc-classes', 'fda-additives'],
 };
@@ -121,7 +123,7 @@ const SEED_OIL: IngredientLibraryEntry = {
   id: 'refined-seed-oil',
   role: 'Refined seed oil',
   whatItIs: 'This is a refined seed or vegetable oil, such as soybean, sunflower, palm, canola, corn, or a blend. In a gummy, chew, lozenge, or liquid oil product it is often the base of the product, not a tiny fill.',
-  why: 'The grade depends on form. A refined seed oil used as the base of a chewable or liquid is Not clean. The same kind of oil used only as a softgel fill, or on a cream, is a different grade. The European Food Safety Authority reviews food additives and oils used in foods, and the U.S. Food and Drug Administration lists vegetable oils on its additive status list. Know Your Remedy grades this oil Not clean on this label.',
+  why: 'A refined or industrial seed oil is Not clean when it is the oil base of a chewable or a liquid dose, because that is a large share of what the person swallows. The same kind of oil used only as a softgel carrier is a smaller fill and is graded separately. The European Food Safety Authority reviews oils and food additives, and the U.S. Food and Drug Administration lists vegetable oils used in foods. Know Your Remedy grades this oil Not clean on this label.',
   sourceIds: ['efsa-additives', 'fda-additives'],
 };
 
@@ -155,6 +157,12 @@ export function lookupNotCleanIngredient(name: string, level: RiskLevel): Ingred
   if (isRed3(key)) return RED3;
   if (isDye(key)) return DYE;
   if (/\boil\b|blend of oils/.test(key)) return SEED_OIL;
+  return null;
+}
+
+export function lookupLibraryEntry(name: string, level: RiskLevel): IngredientLibraryEntry | null {
+  if (level === 'high') return lookupNotCleanIngredient(name, level);
+  if (level === 'limited' || level === 'moderate') return lookupWave2Ingredient(name, level);
   return null;
 }
 
