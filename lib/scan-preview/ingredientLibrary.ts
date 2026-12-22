@@ -1,6 +1,7 @@
 import type { RiskLevel } from '@/lib/ratingRecord';
 import { sourceById, type SourceRecord } from '@/lib/scan-preview/sourceRegistry';
 import { lookupWave2Ingredient } from '@/lib/scan-preview/ingredientLibraryWave2';
+import { lookupWave3Ingredient } from '@/lib/scan-preview/ingredientLibraryWave3';
 
 export type IngredientLibraryEntry = {
   id: string;
@@ -163,6 +164,7 @@ export function lookupNotCleanIngredient(name: string, level: RiskLevel): Ingred
 export function lookupLibraryEntry(name: string, level: RiskLevel): IngredientLibraryEntry | null {
   if (level === 'high') return lookupNotCleanIngredient(name, level);
   if (level === 'limited' || level === 'moderate') return lookupWave2Ingredient(name, level);
+  if (level === 'cleared') return lookupWave3Ingredient(name, level);
   return null;
 }
 

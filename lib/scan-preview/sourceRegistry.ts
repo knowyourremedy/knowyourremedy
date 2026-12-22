@@ -150,6 +150,18 @@ export const SOURCE_REGISTRY: Record<string, SourceRecord> = {
     name: 'U.S. Food and Drug Administration',
     href: 'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfCFR/CFRSearch.cfm?fr=101.22',
   },
+  'fda-gras': {
+    id: 'fda-gras',
+    chip: 'FDA GRAS',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.fda.gov/food/food-ingredients-packaging/generally-recognized-safe-gras',
+  },
+  'fda-scogs': {
+    id: 'fda-scogs',
+    chip: 'FDA SCOGS',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.fda.gov/food/generally-recognized-safe-gras/gras-substances-scogs-database',
+  },
   'oehha-prop65': {
     id: 'oehha-prop65',
     chip: 'Prop 65 list',
