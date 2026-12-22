@@ -23,7 +23,6 @@ import {
   instantGradeResultImage,
   previewOverlayImage,
   rememberPreviewViewedId,
-  restingTypeLine,
   storedProductAlternatives,
   togglePreviewCabinetId,
   type IngredientWhy,
@@ -32,8 +31,10 @@ import {
 import { packSizeLine, packsOnSearchTile } from '@/lib/scan-preview/searchTileCollapse';
 import { stripLeadingBrand } from '@/lib/scan/displayName';
 import { catalogHistoryFront } from '@/lib/scan/catalogFrontPhoto';
-import { activesStartOpen, defaultOpenInactiveGroups, postScanInactiveBuckets, type InactiveGroupKind } from '@/lib/scan/productResult';
+import { activesStartOpen, postScanInactiveBuckets } from '@/lib/scan/productResult';
 import InstantGradeMasterPublish, { type InstantGradeMasterCapture } from './InstantGradeMasterPublish';
+import IngredientDetailSheet, { GradePill } from './IngredientDetailSheet';
+import { ingredientRole, shopperGrade } from '@/lib/scan-preview/ingredientDetail';
 
 const BRAND_GREEN = '#2d4a3e';
 const BLUE_B = '#4a6781';
@@ -322,16 +323,12 @@ function WhyPanel({ why }: { why: IngredientWhy }) {
 function IngredientRow({
   name,
   riskLevel,
-  typeLine,
-  why,
+  onOpen,
 }: {
   name: string;
   riskLevel: RiskLevel;
-  typeLine: string;
-  why: IngredientWhy;
+  onOpen: () => void;
 }) {
-  const [open, setOpen] = useState(false);
-
   return (
     <div style={{
       borderBottom: `1px solid ${HAIRLINE}`,
@@ -339,8 +336,8 @@ function IngredientRow({
     }}>
       <button
         type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
+        onClick={onOpen}
+        aria-haspopup="dialog"
         style={{
           display: 'block',
           width: '100%',
@@ -352,27 +349,22 @@ function IngredientRow({
           fontFamily: 'inherit',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{
             width: 8,
             height: 8,
             borderRadius: '50%',
             background: riskDotColor(riskLevel),
             flexShrink: 0,
-            marginTop: 6,
           }} />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <div style={{
-                fontWeight: 700,
-                fontSize: '0.9rem',
-                color: '#1a2e27',
-                flex: 1,
-                lineHeight: 1.25,
-              }}>
-                {name}
-              </div>
-              <Chevron open={open} />
+            <div style={{
+              fontWeight: 700,
+              fontSize: '0.9rem',
+              color: '#1a2e27',
+              lineHeight: 1.25,
+            }}>
+              {name}
             </div>
             <div style={{
               fontSize: '0.74rem',
@@ -380,12 +372,13 @@ function IngredientRow({
               marginTop: 3,
               lineHeight: 1.3,
             }}>
-              {typeLine}
+              {ingredientRole(name)}
             </div>
           </div>
+          <GradePill grade={shopperGrade(riskLevel)} />
+          <span aria-hidden="true" style={{ color: '#8a938e', fontSize: '1.05rem', lineHeight: 1 }}>›</span>
         </div>
       </button>
-      {open && <WhyPanel why={why} />}
     </div>
   );
 }
@@ -754,45 +747,27 @@ function SizesRow({ packs }: { packs: RatingRecord[] }) {
   );
 }
 
-const INACTIVE_ROW_TINT: Record<InactiveGroupKind, { background: string; edge: string }> = {
-  high: { background: 'rgba(220, 38, 38, 0.055)', edge: 'rgba(220, 38, 38, 0.45)' },
-  limited: { background: 'rgba(217, 155, 22, 0.065)', edge: 'rgba(217, 155, 22, 0.5)' },
-  cleared: { background: 'rgba(22, 163, 74, 0.055)', edge: 'rgba(22, 163, 74, 0.42)' },
-};
-
 function InactiveColorGroup({
   label,
   color,
-  kind,
   ingredients,
-  defaultOpen = false,
+  onOpen,
 }: {
   label: string;
   color: string;
-  kind: InactiveGroupKind;
   ingredients: ReturnType<typeof sortedInactives>;
-  defaultOpen?: boolean;
+  onOpen: (ingredient: ReturnType<typeof sortedInactives>[number]) => void;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
-  const tint = INACTIVE_ROW_TINT[kind];
   if (ingredients.length === 0) return null;
   return (
     <div style={{ borderBottom: `1px solid ${HAIRLINE}` }}>
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
+      <div
         style={{
           display: 'flex',
           alignItems: 'center',
           gap: 10,
           width: '100%',
-          textAlign: 'left',
-          background: '#fff',
-          border: 'none',
-          padding: '0.72rem 0',
-          cursor: 'pointer',
-          fontFamily: 'inherit',
+          padding: '0.72rem 0 0.2rem',
         }}
       >
         <span style={{
@@ -817,29 +792,17 @@ function InactiveColorGroup({
         }}>
           {ingredients.length}
         </span>
-        <span style={{ marginLeft: 'auto' }}>
-          <Chevron open={open} />
-        </span>
-      </button>
-      {open ? (
-        <div style={{
-          background: tint.background,
-          borderLeft: `3px solid ${tint.edge}`,
-          borderRadius: '0 10px 10px 0',
-          margin: '0 0 0.4rem',
-          padding: '0.1rem 0.2rem 0.1rem 0.55rem',
-        }}>
-          {ingredients.map((ingredient, index) => (
-            <IngredientRow
-              key={`${ingredient.name}-${index}`}
-              name={ingredient.name}
-              riskLevel={ingredient.riskLevel}
-              typeLine={restingTypeLine(ingredient)}
-              why={ingredientWhy(ingredient)}
-            />
-          ))}
-        </div>
-      ) : null}
+      </div>
+      <div>
+        {ingredients.map((ingredient, index) => (
+          <IngredientRow
+            key={`${ingredient.name}-${index}`}
+            name={ingredient.name}
+            riskLevel={ingredient.riskLevel}
+            onOpen={() => onOpen(ingredient)}
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -1171,6 +1134,7 @@ export default function PostScanProductScreen({
   const [toast, setToast] = useState<string | null>(null);
   const [starBounce, setStarBounce] = useState(false);
   const [sale, setSale] = useState<DealOffer | null>(null);
+  const [detailIngredient, setDetailIngredient] = useState<RatingRecord['inactiveIngredients'][number] | null>(null);
   const saved = savedProp ?? savedLocal;
 
   useEffect(() => {
@@ -1240,11 +1204,6 @@ export default function PostScanProductScreen({
   const highInactives = buckets.high;
   const limitedInactives = buckets.limited;
   const clearedInactives = buckets.cleared;
-  const openInactiveGroups = defaultOpenInactiveGroups({
-    high: highInactives.length,
-    limited: limitedInactives.length,
-    cleared: clearedInactives.length,
-  });
 
   const actions = (
     <div style={{ display: 'flex', gap: 8 }}>
@@ -1470,27 +1429,24 @@ export default function PostScanProductScreen({
           <InactiveIngredientsLabel />
           <InactiveColorGroup
             key={`${record.id}-high`}
-            label="high risk"
-            kind="high"
+            label="Not clean"
             color={riskDotColor('high')}
             ingredients={highInactives}
-            defaultOpen={openInactiveGroups.includes('high')}
+            onOpen={setDetailIngredient}
           />
           <InactiveColorGroup
             key={`${record.id}-limited`}
-            label="limited"
-            kind="limited"
+            label="Limited & Usable"
             color={riskDotColor('limited')}
             ingredients={limitedInactives}
-            defaultOpen={openInactiveGroups.includes('limited')}
+            onOpen={setDetailIngredient}
           />
           <InactiveColorGroup
             key={`${record.id}-cleared`}
-            label="cleared"
-            kind="cleared"
+            label="Clean"
             color={riskDotColor('cleared')}
             ingredients={clearedInactives}
-            defaultOpen={openInactiveGroups.includes('cleared')}
+            onOpen={setDetailIngredient}
           />
           {photoNote ? (
             <div style={{
@@ -1530,6 +1486,14 @@ export default function PostScanProductScreen({
         {masterCapture ? <InstantGradeMasterPublish capture={masterCapture} /> : null}
       </div>
       </div>
+
+      {detailIngredient ? (
+        <IngredientDetailSheet
+          ingredient={detailIngredient}
+          form={record.form}
+          onClose={() => setDetailIngredient(null)}
+        />
+      ) : null}
 
       {toast && (
         <div style={{
