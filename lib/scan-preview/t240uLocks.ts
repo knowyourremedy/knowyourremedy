@@ -213,6 +213,10 @@ export function applyT240uRow(record: RatingRecord): RatingRecord {
   if (!record.id.startsWith('sundown-b405-')) return record;
   let changed = false;
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
+    if (record.id === 'sundown-b405-maximum-strength-d3-5000-iu' && t240uNorm(ingredient.name) === 'sunflower seed oil') {
+      changed = true;
+      return { ...ingredient, riskLevel: 'high' as const, stackCountExempt: true };
+    }
     const sorbate = t240uNorm(ingredient.name) === 'potassium sorbate' ? t225uLock('potassium sorbate') : undefined;
     const lock = sorbate
       ? { grade: sorbate.grade, counts: sorbate.counts, why: sorbate.why }

@@ -73,7 +73,7 @@ export function applyT283uRow(record: RatingRecord): RatingRecord {
     const silica = t283uSiliconDioxideVariant(ingredient.name);
     if (silica) return withGrade(ingredient, silica, 't160u');
     if (t240uNorm(ingredient.name) === 'mannitol' && t160uGrade(ingredient.name) === 'limited') {
-      return withGrade(ingredient, { grade: 'limited', counts: false, why: ingredient.why ?? '' }, 't160u');
+      return withGrade(ingredient, { grade: 'limited', counts: true, why: ingredient.why ?? '' }, 't160u');
     }
     const key = t240uNorm(ingredient.name);
     if (key === 'hydroxypropylcellulose' || key === 'hydroxypropyl cellulose') {

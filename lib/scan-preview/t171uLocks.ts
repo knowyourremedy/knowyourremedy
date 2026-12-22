@@ -137,7 +137,7 @@ export function applyT171uRow(record: RatingRecord): RatingRecord {
 const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['vanilla flavor', 'limited', true],
   ['propane', 'limited', true],
-  ['silicon', 'cleared', false],
+  ['silicon', 'moderate', false],
   ['white rice flour', 'cleared', false],
   ['thyme oil', 'moderate', false],
   ['ceteareth-20', 'moderate', false],

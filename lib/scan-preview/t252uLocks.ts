@@ -21,8 +21,6 @@ const FLAX_100 =
   '100% unrefined, unfiltered organic flaxseed oil. It is the base of this liquid. Flaxseed oil is graded Limited when it is the base of the product and Caution when it is only a fill (highly processed oil; EFSA and FDA treat refined seed oils as distinct from whole-food oils).';
 const MCT =
   'Medium chain triglyceride oil from coconut and palm. It is used as a fill. Medium chain triglycerides are graded Limited as a processed oil (existing MCT locks; EFSA and FDA treat refined MCT oils as distinct from whole-food oils).';
-const COCONUT_COAT =
-  'Coconut oil. It is used as a surface coating on the gummies. Coconut oil used as a coating is graded Limited as a processed oil (EFSA and FDA treat refined coconut oil as distinct from whole coconut).';
 
 function fish(fish: string): string {
   return `Fish oil from ${fish}. It is used as a fill or carrier. Fish oil is graded Cleared as a named oil fill.`;
@@ -73,9 +71,6 @@ export function t252uLock(name: string, form?: string): Lock | undefined {
   if (same('100% unrefined, unfiltered organic Flaxseed Oil')) {
     if (/\bliquid\b/.test(text)) return { grade: 'limited', counts: true, why: FLAX_100 };
     return undefined;
-  }
-  if (same('coconut oil') && /\bgummy\b/.test(text)) {
-    return { grade: 'limited', counts: true, why: COCONUT_COAT };
   }
   for (const [label, why] of CLEARED) {
     if (same(label)) return { grade: 'cleared', counts: false, why };
@@ -147,7 +142,7 @@ if (t252uLock('natural Citrus flavors')) throw new Error('t252u citrus plural');
 if (t252uLock('Fish Oil (Hake, Pollock)')?.why !== fish('Hake, Pollock')) throw new Error('t252u hake');
 if (t252uLock('100% unrefined, unfiltered organic Flaxseed Oil', 'liquid')?.counts !== true) throw new Error('t252u flax');
 if (t252uLock('100% unrefined, unfiltered organic Flaxseed Oil', 'softgel')) throw new Error('t252u flax softgel');
-if (t252uLock('Coconut Oil', 'gummy')?.counts !== true) throw new Error('t252u coconut gummy');
+if (t252uLock('Coconut Oil', 'gummy')) throw new Error('t252u coconut gummy must fall through to Clean');
 if (t252uLock('Coconut Oil', 'softgel')) throw new Error('t252u coconut softgel');
 if (t252uLock('Borage seed Oil')) throw new Error('t252u borage mismatch');
 if (t252uLock('organic Evening Primrose Oil', 'softgel')) throw new Error('t252u epo mismatch');

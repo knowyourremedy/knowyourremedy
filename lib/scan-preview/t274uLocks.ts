@@ -56,7 +56,7 @@ export function applyT274uRow(record: RatingRecord): RatingRecord {
       return withGrade(ingredient, { grade: 'high', counts: false, why: ingredient.why ?? '' }, 't135u');
     }
     if (t141uGroup(ingredient.name, record.form) === 'caramel') {
-      return withGrade(ingredient, { grade: 'moderate', counts: false, why: ingredient.why ?? '' }, 't141u');
+      return withGrade(ingredient, { grade: 'cleared', counts: false, why: ingredient.why ?? '' }, 't141u');
     }
     if (key === 'carmine' && t165uGrade(ingredient.name) === 'limited') {
       return withGrade(ingredient, { grade: 'limited', counts: true, why: ingredient.why ?? '' }, 't165u');
