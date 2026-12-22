@@ -1,7 +1,7 @@
 /**
- * Copy check. Every live Not clean, Limited, and Usable ingredient, and the
- * top 150 Clean ingredients, must match the shared library, cite a verified
- * source, and stay in shopper language.
+ * Copy check. Every live Not clean, Limited, Usable, and Clean ingredient on
+ * the product page and on a photo-scan grade must match the shared library,
+ * cite a verified source, and stay in shopper language.
  */
 import { loadCatalogRecords } from './page-grade-scan';
 import { librarySources, lookupLibraryEntry } from '../lib/scan-preview/ingredientLibrary';
@@ -97,14 +97,27 @@ async function main() {
       matchedCleanAppearances += row.count;
     }
   }
+  let specificCleanAppearances = 0;
+  let generalCleanAppearances = 0;
+  const specificCleanUnique = new Set<string>();
+  const generalCleanUnique = new Set<string>();
   for (const seen of cleanSeen) {
-    if (!topClean.has(keyOf(seen.name))) continue;
     const entry = inspect(seen.name, 'cleared');
-    if (!entry) misses.push(`${seen.pipeline} ${seen.id} ${seen.name}`);
+    if (!entry) {
+      misses.push(`${seen.pipeline} ${seen.id} ${seen.name}`);
+      continue;
+    }
+    if (entry.id === 'general-clean') {
+      generalCleanAppearances += 1;
+      generalCleanUnique.add(keyOf(seen.name));
+    } else {
+      specificCleanAppearances += 1;
+      specificCleanUnique.add(keyOf(seen.name));
+    }
   }
   const cleanAppearancePct = appearances.cleared === 0 ? 0 : (matchedCleanAppearances / appearances.cleared) * 100;
-  if (cleanAppearancePct < 85) {
-    misses.push(`Clean appearance coverage ${cleanAppearancePct.toFixed(2)}% is below 85%`);
+  if (matchedCleanUnique !== unique.cleared.size || matchedCleanAppearances !== appearances.cleared) {
+    misses.push(`Clean coverage ${matchedCleanUnique}/${unique.cleared.size} unique, ${matchedCleanAppearances}/${appearances.cleared} appearances`);
   }
 
   const report = {
@@ -124,6 +137,10 @@ async function main() {
       matchedCleanAppearances,
       totalCleanAppearances: appearances.cleared,
       appearanceCoveragePct: Number(cleanAppearancePct.toFixed(2)),
+      specificFamilyUnique: specificCleanUnique.size,
+      specificFamilyAppearances: specificCleanAppearances,
+      generalFamilyUnique: generalCleanUnique.size,
+      generalFamilyAppearances: generalCleanAppearances,
     },
     misses: misses.length,
     leaks: leaks.length,

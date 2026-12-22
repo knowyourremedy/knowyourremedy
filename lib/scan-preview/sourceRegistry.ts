@@ -118,7 +118,7 @@ export const SOURCE_REGISTRY: Record<string, SourceRecord> = {
     id: 'who-replace',
     chip: 'WHO REPLACE',
     name: 'World Health Organization',
-    href: 'https://www.who.int/teams/nutrition-and-food-safety/replace-trans-fat',
+    href: 'https://www.who.int/teams/nutrition-and-food-safety/replace-trans-fat/',
   },
   'efsa-additives': {
     id: 'efsa-additives',
