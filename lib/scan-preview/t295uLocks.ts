@@ -8,7 +8,6 @@ type Lock = { grade: RiskLevel; counts: boolean; why: string };
 const PLANT = [
   'Cranberry powder',
   'rosemary leaf extract',
-  'annatto',
   'mango fruit puree',
   'pear fruit juice concentrate',
   'pineapple fruit puree',
@@ -145,9 +144,9 @@ export function applyT295uRow(record: RatingRecord): RatingRecord {
       return {
         ...ingredient,
         riskLevel: 'limited' as const,
-        stackCountExempt: true,
+        stackCountExempt: false,
         why: T128U_SORBITOL_WHY,
-        source: 'Panel; Methodology §5 Limited (founder lock t160u). Does not count toward the t137u stack.',
+        source: 'Panel; Methodology §5 Limited (founder lock t160u). Counts toward the 3+ Limited stack.',
       };
     }
     const own = t295uLock(ingredient.name, record.form);

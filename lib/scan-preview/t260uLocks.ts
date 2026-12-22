@@ -79,6 +79,13 @@ export function applyT260uRow(record: RatingRecord): RatingRecord {
   const panel = record.inactiveIngredients.map((ingredient) => ingredient.name);
   let changed = false;
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
+    if (
+      record.id === 'barleans-b419-coq10-swirl-island-fruit-16-oz'
+      && /^canola oil$/i.test(ingredient.name.trim())
+    ) {
+      changed = true;
+      return { ...ingredient, riskLevel: 'high' as const, stackCountExempt: true };
+    }
     const hit = t260uGrade(ingredient.name, record.form, panel);
     const stamp = hit ? stampFor(hit.mark, hit.lock.grade) : undefined;
     if (!hit || !stamp) return ingredient;

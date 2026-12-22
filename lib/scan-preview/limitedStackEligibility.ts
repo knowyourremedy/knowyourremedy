@@ -1107,6 +1107,7 @@ export function hasExplicitLimitedLockSource(source: string | undefined): boolea
 /** §5 Caution-row names that must not stack even when a stale §5 Limited-risk stamp is on disk. */
 export function isNeverStackLimitedName(name: string): boolean {
   const n = name.trim().toLowerCase();
+  if (/^natural flavou?rs\s*\(/.test(n)) return false;
   if (isT83uBareShellLimitedName(name)) return false;
   if (n === 'natural flavors' || n === 'natural flavor') return false;
   if (isT50uRemainLimitedVanillaFlavorName(name)) return false;
@@ -1623,7 +1624,6 @@ const T171U_CLEARED = new Set([
   'natural citrus extract',
   'organic rice meal',
   'retinyl palmitate',
-  'silicon',
   'spearmint oil',
   'white rice flour',
 ]);
@@ -1631,6 +1631,7 @@ const T171U_CLEARED = new Set([
 const T171U_CAUTION = new Set([
   'thyme oil',
   'ceteareth-20',
+  'silicon',
 ]);
 
 const T171U_LIMITED = new Set([
@@ -1660,6 +1661,9 @@ export function isT171uLimitedName(name: string): boolean {
 
 /** Newest t160u–t171u list that names this token. A later Cleared or Caution list wins. */
 export function countingLimitedLockMark(name: string): string | undefined {
+  if (/^royal jelly$/i.test(name.trim())) return 't316u';
+  if (/^sodium benzoate \(for freshness\)$/i.test(name.trim())) return 't317u';
+  if (/^rice,? powder$/i.test(name.trim())) return 't299u';
   const rounds: Array<{ mark: string; limited: boolean; other: boolean }> = [
     { mark: 't171u', limited: isT171uLimitedName(name), other: isT171uClearedName(name) || isT171uCautionName(name) },
     { mark: 't170u', limited: isT170uLimitedName(name), other: isT170uClearedName(name) || isT170uCautionName(name) },

@@ -78,10 +78,13 @@ function restamp(ingredient: IngredientFlag, form: string | undefined): Ingredie
   const key = t240uNorm(ingredient.name);
   if (key === 'silica' || key === 'silicon dioxide') return withGrade(ingredient, { grade: 'moderate', counts: false, why: T128U_SILICA_WHY }, 't160u');
   if (key === 'mannitol' && t160uGrade(ingredient.name) === 'limited' && ingredient.why) {
-    return withGrade(ingredient, { grade: 'limited', counts: false, why: ingredient.why }, 't160u');
+    return withGrade(ingredient, { grade: 'limited', counts: true, why: ingredient.why }, 't160u');
   }
   const own = t303uLock(ingredient.name, form);
   if (own) return withGrade(ingredient, own, 't303u');
+  if (/^sodium benzoate \(for freshness\)$/i.test(ingredient.name.trim())) {
+    return withGrade(ingredient, { grade: 'limited', counts: true, why: ingredient.why ?? 'Sodium benzoate is a synthetic preservative.' }, 't317u');
+  }
   const stripped = ingredient.name.replace(/\s*\(for freshness\)/gi, '').trim();
   const sorbate = t225uLock(stripped) ?? t225uLock(stripped.toLowerCase());
   if (sorbate?.why && /sorbate|benzoate/i.test(stripped)) return withGrade(ingredient, sorbate, 't225u');

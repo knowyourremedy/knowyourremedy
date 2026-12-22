@@ -324,11 +324,165 @@ function vegetableOilTier(raw: string, form?: string): RiskLevel | undefined {
   return 'high';
 }
 
+const BARE_FRUIT_USABLE = new Set([
+  'banana flavor',
+  'cranberry as flavor',
+  'elderberry flavor',
+  'grape flavor',
+  'lemon as flavor',
+  'orange as flavor',
+  'orange flavor',
+  'raspberry flavor',
+  'spearmint flavor',
+]);
+
+function hasProduct(context: InstantGradeContext | undefined, ids: readonly string[]): boolean {
+  const id = context?.productId;
+  return !!id && ids.includes(id);
+}
+
+/**
+ * Dec 22, 2026, Batch 2. Product and form grades the lock map cannot express.
+ * A token that is Usable on one row and Limited on another stays its global lock
+ * except on the approved rows.
+ */
+function batch2ScanTier(key: string, form: string | undefined, context?: InstantGradeContext): RiskLevel | undefined {
+  if (key === 'safflower oil' && /\b(creams?|ointments?)\b/.test(formText(form))) return 'cleared';
+  if (key === 'organic mct oil' && oilFormRole(form) === 'liquid') return 'moderate';
+  if (key === 'polyvinylpyrrolidone' && /\bdelayed release\b/.test(formText(form))) return 'cleared';
+  if (key === 'borage seed oil' && /\b(softgels?|liquid gels?)\b/.test(formText(form))) return 'moderate';
+  if (key === 'organic stevia extract rebaudioside a' && oilFormRole(form) === 'powder') return 'cleared';
+  if (key === 'cinnamon oil' && oilFormRole(form) === 'liquid') return 'cleared';
+  if (key === 'organic evening primrose oil' && oilFormRole(form) === 'liquid') return 'cleared';
+  if (key === 'polyglycitol syrup' && /\b(softgels?|liquid gels?)\b/.test(formText(form))) return 'moderate';
+  if (key === 'cranberry' && oilFormRole(form) === 'powder') return 'moderate';
+  if (key === 'sodium ascorbate' && hasProduct(context, [
+    'align-b263-immunity-28',
+    'azo-b247-cranberry-caplets-50',
+    'lemme-b287-play-gummy-60',
+    'miragut-b180-30',
+    'phillips-b260-colon-health-30',
+    'phillips-b262-colon-health-45',
+    'phillips-b262-colon-health-60',
+    'springvalley-b272-c-gummy-500-120',
+    'springvalley-b275-prenatal-100',
+  ])) return 'cleared';
+  if (key === 'annatto color' && hasProduct(context, [
+    'natures-way-alive-premium-prenatal',
+    'naturewise-b115-b12-3000-60',
+    'naturewise-b115-b12-5000-60',
+    'neocell-b447-biotin-gummies-72',
+    'nt-b485-vitamin-d3-2000-iu-gummies-delicious-pineapple-nt16601-70',
+    'sundown-b405-q-sorb-co-q-10-150-mg',
+    'sundown-b405-q-sorb-co-q-10-30-mg',
+  ])) return 'moderate';
+  if (key === 'hydroxypropylcellulose' && hasProduct(context, [
+    '365-cal-mag-zinc-d3-tio2',
+    '365-calcium-d3-tio2',
+    'benadryl-b158-chewables-20',
+    'kyolic-b437-one-per-day-30-caplets',
+    'preservision-b432-areds-2-chewables-70',
+  ])) return 'cleared';
+  if (key === 'sodium hydroxide' && hasProduct(context, [
+    'asutra-melt-pain-away',
+    'biofreeze-foot-cream',
+    'biofreeze-overnight-relief-cream',
+    'biofreeze-pain-relief-cream',
+    'topricin-pain-relief-cream',
+  ])) return 'moderate';
+  if (key === 'potassium sorbate for freshness' && hasProduct(context, [
+    'neocell-b448-beauty-drops-2oz',
+    'neocell-b448-fruit-liquid-16',
+    'neocell-b448-fruit-punch-liquid-16',
+    'neocell-b448-vials-6',
+    'neocell-b449-biotin-liquid-2oz',
+  ])) return 'moderate';
+  if (key === 'carmine color' && hasProduct(context, [
+    'azo-b250-dual-protection-30',
+    'centrum-prenatal-complete',
+    'springvalley-b273-iron-prenatal-27-250',
+    'springvalley-b277-collagen-gummy-60',
+  ])) return 'moderate';
+  if (key === 'sunflower seed oil' && context?.productId === 'neocell-b448-biotin-chews-30') return 'high';
+  if (key === 'sunflower seed oil' && context?.productId === 'sundown-b405-maximum-strength-d3-5000-iu') return 'high';
+  if (key === 'sunflower seed oil' && context?.productId === 'neocell-b449-vitamin-e-oil-2-5oz') return 'moderate';
+  if (key === 'sunflower seed oil' && context?.productId === 'sundown-b405-astaxanthin-5-mg') return 'moderate';
+  if (key === 'sodium gluconate' && hasProduct(context, [
+    'theraflu-b175-flu-day-syrup-83',
+    'theraflu-b175-severe-day-chews-20',
+    'theraflu-b175-severe-night-chews-20',
+    'theraflu-b177-night-honey-elderberry-83',
+  ])) return 'cleared';
+  if (key === 'invert sugar' && hasProduct(context, [
+    'caltrate-b212-soft-chews-chocolate-60',
+    'caltrate-b213-gummy-bites-100',
+    'caltrate-b213-gummy-bites-50',
+  ])) return 'moderate';
+  if (key === 'annatto extract color' && hasProduct(context, [
+    'natures-way-calmaid',
+    'natures-way-vitamin-c-gummies',
+    'rainbow-b208-nad-advanced-gummies-60',
+  ])) return 'moderate';
+  if (key === 'organic oat hull fiber' && hasProduct(context, [
+    'rainbow-b205-all-zyme-double-strength-90',
+    'rainbow-b205-magnesium-ashwagandha-120',
+    'rainbow-b205-mushroom-complex-60',
+  ])) return 'moderate';
+  if (key === 'sustainable palm oil' && hasProduct(context, [
+    'solaray-b129-076280616903',
+    'solaray-b129-076280882896',
+    'solaray-b129-076280968682',
+  ])) return 'high';
+  if (key === 'pumpkin seed oil' && hasProduct(context, [
+    'c21-b477-28011',
+    'irwin-b464-mens-living-green-liquid-gel-multi',
+  ])) return 'moderate';
+  if (key === 'fulvic acid' && hasProduct(context, [
+    'cymbiotika-b504-b12-12',
+    'cymbiotika-b504-b12-28',
+  ])) return 'cleared';
+  if (key === 'silica silicon dioxide' && hasProduct(context, [
+    'equate-complete-multi',
+    'kirkland-daily-multi-no-tio2',
+  ])) return 'moderate';
+  if (key === 'cherry flavor' && hasProduct(context, [
+    'naturewise-b82-fast-dissolve-vitamin-b12',
+    'quantum-b285-therazinc-echinacea-14',
+    'quantum-b285-therazinc-echinacea-60',
+  ])) return 'moderate';
+  if (key === 'strawberry flavor' && hasProduct(context, [
+    'naturewise-b82-melatonin',
+    'naturewise-b82-melatonin-10-mg-100-count',
+  ])) return 'moderate';
+  if (key === 'natural vanilla powder' && context?.productId === 'azo-b248-pre-menopause-30') return 'moderate';
+  if (key === 'annatto' && context?.productId === 'flora-b441-omega-3-vegan-algae-60-softgels') return 'moderate';
+  if (key === 'carrot' && hasProduct(context, [
+    'naturewise-b84-liquid-collagen-berry',
+    'solaray-b123-076280031508',
+  ])) return 'moderate';
+  if (key === 'coating' && context?.productId === 'micro-ingredients-glucosamine-7in1-300') return 'moderate';
+  if (key === 'rice syrup' && context?.productId === 'natures-way-actifruit') return 'cleared';
+  if (key === 'grapeseed oil' && context?.productId === 'neocell-b449-vitamin-e-oil-2-5oz') return 'high';
+  if (key === 'brown rice protein' && context?.productId === 'now-liquid-multi-xylitol-tropical-orange-16') return 'cleared';
+  if (key === 'organic oat hull' && context?.productId === 'rainbow-b205-berberine-complex-60') return 'moderate';
+  if (key === 'annatto seed extract color' && context?.productId === 'natures-way-sambucus-cold-flu-relief-chewables') return 'moderate';
+  if (key === 'd limonene oil' && context?.productId === 'solaray-b126-076280824810') return 'moderate';
+  if (key === 'silicon dioxide silica' && context?.productId === 'members-mark-melatonin-10mg-tr') return 'moderate';
+  if (key === 'menthol' && context?.productId === 'sundown-b406-omega-squeeze-n-go-natural-orange-flavor') return 'cleared';
+  if (key === 'alpha lipoic acid' && hasProduct(context, [
+    'pf-b402-ubiquinol-100-60',
+    'solaray-b126-076280824810',
+  ])) return 'cleared';
+  return undefined;
+}
+
 /**
  * Approved Dec 20–21, 2026 locks that the generated map cannot express alone.
  * A blank vegetable-oil form stays the existing Not clean lock.
  */
 function approvedScanTier(key: string, raw: string, form: string | undefined, context?: InstantGradeContext): RiskLevel | undefined {
+  const batch2 = batch2ScanTier(key, form, context);
+  if (batch2) return batch2;
   if (key === 'enteric coating') return 'moderate';
   if (key === 'mineral oil' && /\bchewable tablets?\b/.test(formText(form))) return 'moderate';
   if (key === 'mineral oil' && isOralTabletOrCaplet(form)) return 'moderate';
@@ -350,7 +504,7 @@ function approvedScanTier(key: string, raw: string, form: string | undefined, co
   // Dec 21, 2026, t574s2696. Oral Boswellia serrata extract is Cleared.
   // A topical roll-on stays the existing Caution lock. A blank form does not guess.
   if (key === 'boswellia serrata extract' && isOralForm(form) && !isTopicalForm(form)) return 'cleared';
-  // Rice powder is Cleared. These eight rows stay Limited (t299u plus the Batch 1 hold).
+  // Rice powder is Cleared. These seven t299u rows stay Limited. Super Ginseng rice powder is Cleared.
   if (
     key === 'rice powder'
     && (
@@ -361,8 +515,11 @@ function approvedScanTier(key: string, raw: string, form: string | undefined, co
       || context?.productId === 'neocell-b447-joint-complex-120'
       || context?.productId === 'neocell-b447-nad-60'
       || context?.productId === 'renew-life-b444-debloat-30'
-      || context?.productId === 'nt-b485-super-ginseng-complex-plus-royal-jelly-nt2690-60'
     )
+  ) return 'limited';
+  if (
+    key === 'sodium benzoate for freshness'
+    && (context?.productId?.startsWith('neocell-b448-') || context?.productId?.startsWith('neocell-b449-'))
   ) return 'limited';
   // Nutricost organic bamboo extract is Caution (Sept 22, 2026). Sundown stays Cleared.
   if (key === 'organic bamboo extract' && isNutricost(context)) return 'moderate';
@@ -613,6 +770,7 @@ function namedPieceTier(piece: string, vagueOil: boolean): RiskLevel | null {
  */
 function namedInsideFlag(line: string): IngredientFlag | null {
   const trimmed = line.trim();
+  if (INSTANT_LOCKS[normalizeIngredient(trimmed)]) return null;
   const grouped = trimmed.match(/^(.+?)\s*\(([^)]*)\)\s*$/);
   if (!grouped) return null;
   const inner = grouped[2].trim();
@@ -620,6 +778,7 @@ function namedInsideFlag(line: string): IngredientFlag | null {
   if (/^(?:used\s+to|used\s+as|added\s+to|added\s+for|to|for|as\s+a|as\s+an|as)\b/i.test(inner)) return null;
   const base = grouped[1].trim();
   const baseKey = normalizeIngredient(base);
+  if (baseKey === 'natural flavors') return null;
   if (baseKey === 'vegetable oil' && normalizeIngredient(inner) === 'coating') return null;
   if (!VAGUE_BASE.has(baseKey)) return null;
   const vagueOil = baseKey === 'oil' || baseKey === 'oils' || baseKey.endsWith(' oil') || baseKey.endsWith(' oils');
@@ -773,15 +932,38 @@ function parenLimitedCarrier(raw: string, panelKeys: string[]): string | undefin
   return undefined;
 }
 
-function applyNamedFruitFlavors(flags: IngredientFlag[], lines: readonly string[]): void {
+function applyNamedFruitFlavors(
+  flags: IngredientFlag[],
+  lines: readonly string[],
+  form?: string,
+  context?: InstantGradeContext,
+): void {
   const panelKeys = lines.map((line) => normalizeIngredient(line)).filter(Boolean);
   for (const flag of flags) {
     if (!isNamedFruitFlavor(flag.name)) continue;
+    const key = normalizeIngredient(flag.name);
+    const approved = approvedScanTier(key, flag.name, form, context);
+    if (approved) {
+      flag.riskLevel = approved;
+      flag.stackCountExempt = approved !== 'limited';
+      flag.source = approved === 'moderate'
+        ? 'Methodology §5 Caution (bare fruit flavor without natural, Dec 21, 2026)'
+        : approved === 'limited'
+          ? 'Methodology §5 Limited (named fruit flavor, product lock)'
+          : 'Methodology §5 Cleared (named fruit flavor, Dec 17, 2026)';
+      continue;
+    }
     const carrier = parenLimitedCarrier(flag.name, panelKeys);
     if (carrier) {
       flag.riskLevel = 'limited';
       flag.stackCountExempt = false;
       flag.source = `Methodology §5 Limited (named fruit flavor lists ${carrier})`;
+      continue;
+    }
+    if (BARE_FRUIT_USABLE.has(key)) {
+      flag.riskLevel = 'moderate';
+      flag.stackCountExempt = true;
+      flag.source = 'Methodology §5 Caution (bare fruit flavor without natural, Dec 21, 2026)';
       continue;
     }
     flag.riskLevel = 'cleared';
@@ -812,7 +994,7 @@ export function instantGradeFromLines(lines: string[], unclear: string[] = [], f
   }
   const blocked = [...readFailures, ...unsettled, ...unknown];
   const matched = locked.map((flag) => flag.name);
-  applyNamedFruitFlavors(locked, lines);
+  applyNamedFruitFlavors(locked, lines, form, context);
   const honestNote = honestNoteFrom(locked);
   const high = locked.some((flag) => flag.riskLevel === 'high');
   if (high) {

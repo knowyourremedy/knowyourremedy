@@ -59,6 +59,9 @@ export function applyT304uRow(record: RatingRecord): RatingRecord {
     if (sun?.why && /sunflower seed oil|lemon oil|natural flavor/i.test(ingredient.name)) {
       return withGrade(ingredient, sun, 't240u');
     }
+    if (/^sodium benzoate \(for freshness\)$/i.test(ingredient.name.trim())) {
+      return withGrade(ingredient, { grade: 'limited', counts: true, why: ingredient.why ?? 'Sodium benzoate is a synthetic preservative.' }, 't317u');
+    }
     const stripped = ingredient.name.replace(/\s*\(for freshness\)/gi, '').trim();
     const sorbate = t225uLock(stripped) ?? t225uLock(stripped.toLowerCase());
     if (sorbate?.why && /sorbate|benzoate/i.test(stripped)) return withGrade(ingredient, sorbate, 't225u');

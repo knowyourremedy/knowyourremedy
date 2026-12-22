@@ -139,7 +139,10 @@ if (caramelColorWhy.body === caramelLiquidWhy.body) throw new Error('caramel col
 expectGrade('Caramel (Color)', 'avoid', 'high');
 expectGrade('caramel', 'clean', 'cleared');
 expectGrade('natural peppermint flavor', 'clean', 'cleared');
-expectGrade('spearmint flavor', 'clean', 'cleared');
+expectGrade('spearmint flavor', 'caution', 'moderate');
+expectGrade('banana flavor', 'caution', 'moderate');
+expectGrade('orange flavor', 'caution', 'moderate');
+expectGrade('Natural orange flavor', 'clean', 'cleared');
 expectGrade('hydrochloric acid and or sodium hydroxide', 'clean', 'cleared');
 expectGrade('sodium hydroxide and or hydrochloric acid', 'clean', 'cleared');
 expectGrade('spirulina for color', 'caution', 'limited');
@@ -369,6 +372,8 @@ expectForm('sunflower oil', 'spray', null);
 expectForm('evening primrose oil', 'liquid', 'clean', 'cleared');
 expectForm('pumpkin seed oil', 'liquid', 'clean', 'cleared');
 expectForm('safflower oil', 'softgel', 'caution', 'moderate');
+expectForm('safflower oil', 'cream', 'clean', 'cleared');
+expectForm('safflower oil', 'ointment', 'clean', 'cleared');
 expectForm('organic safflower oil', 'softgel', 'caution', 'moderate');
 expectGrade('safflower oil as softgel fill', 'caution', 'moderate');
 expectGrade('safflower oil softgel fill', 'caution', 'moderate');
@@ -1679,8 +1684,8 @@ if (!riceRenew.graded || riceRenew.flags[0]?.riskLevel !== 'limited') {
 const riceOtherTruth = instantGradeFromLines(['Rice, Powder'], [], 'capsule', {
   productId: 'nt-b485-super-ginseng-complex-plus-royal-jelly-nt2690-60',
 });
-if (!riceOtherTruth.graded || riceOtherTruth.flags[0]?.riskLevel !== 'limited') {
-  throw new Error(`other nature's truth rice powder ${JSON.stringify(riceOtherTruth)}`);
+if (!riceOtherTruth.graded || riceOtherTruth.verdict !== 'clean' || riceOtherTruth.flags[0]?.riskLevel !== 'cleared') {
+  throw new Error(`super ginseng rice powder ${JSON.stringify(riceOtherTruth)}`);
 }
 const bambooNutricost = instantGradeFromLines(['Organic bamboo extract'], [], 'capsule', {
   productId: 'nutricost-b80-cordyceps-180-capsules',

@@ -42,6 +42,24 @@ export function applyT242uRow(record: RatingRecord): RatingRecord {
   if (!record.id.startsWith('sundown-b406-')) return record;
   let changed = false;
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
+    if (['fumaric acid', 'ethylcellulose'].includes(t240uNorm(ingredient.name))) {
+      const lock = { grade: 'cleared' as const, counts: false, why: ingredient.why ?? '' };
+      const exempt = !lock.counts;
+      const stamp = 'Methodology §5 Cleared (founder lock t242u). Does not count toward the t137u stack.';
+      const source = (ingredient.source ?? '').includes('founder lock t242u')
+        ? ingredient.source
+        : `${ingredient.source ?? 'Panel'}; ${stamp}`;
+      if (
+        ingredient.riskLevel === lock.grade
+        && ingredient.stackCountExempt === exempt
+        && ingredient.why === lock.why
+        && source === ingredient.source
+      ) {
+        return ingredient;
+      }
+      changed = true;
+      return { ...ingredient, riskLevel: lock.grade, stackCountExempt: exempt, why: lock.why, source };
+    }
     const sorbate = t240uNorm(ingredient.name) === 'potassium sorbate' ? t225uLock('potassium sorbate') : undefined;
     const oil = t242uLock(ingredient.name, record.form);
     const prior = t240uLock(ingredient.name, record.form);

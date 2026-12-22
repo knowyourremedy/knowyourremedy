@@ -781,12 +781,78 @@ for (let index = conflicts.length - 1; index >= 0; index -= 1) {
 if (!pageCounting.includes('organic natural flavors')) {
   pageCounting.push('organic natural flavors');
 }
+// Dec 22, 2026, Batch 2. Plural natural flavors that name fruit stay Limited and counting.
+for (const token of [
+  'natural flavors blueberry cherry orange',
+  'natural flavors lemon orange strawberry',
+  'natural flavors pineapple coconut and orange',
+  'natural flavors raspberry lemon',
+]) {
+  locks.set(token, 'limited');
+  for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+    if (conflicts[index].token === token) conflicts.splice(index, 1);
+  }
+  if (!pageCounting.includes(token)) pageCounting.push(token);
+}
 // Dec 21, 2026, t590s2813. Hydroxypropyl cellulose is Clean. Rice powder is Clean
 // except the eight product-scoped Limited rows in gradeRules.ts.
 for (const [token, grade] of [
   ['hydroxypropyl cellulose', 'cleared'],
   ['rice powder', 'cleared'],
 ] as const) {
+  locks.set(token, grade);
+  for (let index = conflicts.length - 1; index >= 0; index -= 1) {
+    if (conflicts[index].token === token) conflicts.splice(index, 1);
+  }
+}
+// Dec 22, 2026, Batch 2. These tokens agree on the live page. Mixed tokens stay
+// product-scoped in gradeRules.ts. Bare fruit flavors without "natural" that are
+// Usable on every row are pinned here. Natural <fruit> flavor stays Cleared.
+const BATCH2_PINNED = new Map<string, Tier>([
+  ['alfalfa', 'cleared'],
+  ['barley grass powder', 'cleared'],
+  ['beta glucan', 'cleared'],
+  ['bifidobacterium bifidum', 'cleared'],
+  ['blood orange extract', 'cleared'],
+  ['broccoli sprout', 'cleared'],
+  ['chrysin', 'cleared'],
+  ['gamma oryzanol', 'cleared'],
+  ['hesperidin', 'cleared'],
+  ['kale', 'cleared'],
+  ['l glutamine', 'cleared'],
+  ['lactase', 'cleared'],
+  ['melatonin', 'cleared'],
+  ['molasses', 'cleared'],
+  ['msm methylsulfonylmethane', 'cleared'],
+  ['natural flavor organic orange oil', 'cleared'],
+  ['onion extract', 'cleared'],
+  ['phosphatidylserine', 'cleared'],
+  ['proline', 'cleared'],
+  ['prune', 'cleared'],
+  ['resveratrol', 'cleared'],
+  ['sweet orange extract', 'cleared'],
+  ['tremella mushroom extract tremella fuciformis fruiting body 200 1', 'cleared'],
+  ['vitamin a as beta carotene', 'cleared'],
+  ['wild bilberry extract', 'cleared'],
+  ['banana flavor', 'moderate'],
+  ['certified organic flax seed oil', 'moderate'],
+  ['colors added organic annatto extract organic black carrot juice concentrate', 'moderate'],
+  ['colors added organic annatto extract organic turmeric extract organic black carrot juice concentrate', 'moderate'],
+  ['cranberry as flavor', 'moderate'],
+  ['elderberry flavor', 'moderate'],
+  ['glutamic acid', 'moderate'],
+  ['grape flavor', 'moderate'],
+  ['l glutamic acid', 'moderate'],
+  ['lemon as flavor', 'moderate'],
+  ['natural color annatto and elderberry juice', 'moderate'],
+  ['orange as flavor', 'moderate'],
+  ['orange flavor', 'moderate'],
+  ['raspberry flavor', 'moderate'],
+  ['soy protein isolate', 'moderate'],
+  ['spearmint flavor', 'moderate'],
+  ['turmeric root extract', 'moderate'],
+]);
+for (const [token, grade] of BATCH2_PINNED) {
   locks.set(token, grade);
   for (let index = conflicts.length - 1; index >= 0; index -= 1) {
     if (conflicts[index].token === token) conflicts.splice(index, 1);

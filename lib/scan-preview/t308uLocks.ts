@@ -12,7 +12,6 @@ const LOCKS: Array<[string, string]> = [
   ['Albion® Zinc Bisglycinate Chelate', 'Zinc bisglycinate chelate is zinc bound to the amino acid glycine. It is included as a source of zinc.'],
   ['Magnesium Bisglycinate Chelate', 'Magnesium bisglycinate chelate is magnesium bound to the amino acid glycine. It is included as a source of magnesium.'],
   ['Cholecalciferol', 'Cholecalciferol is vitamin D3. It is included as a source of vitamin D.'],
-  ['Magnesium Oxide', 'Magnesium oxide is a mineral form of magnesium. It is included as a source of magnesium.'],
   ['Choline (as Choline L+Bitartrate)', 'Choline bitartrate is a salt form of choline. It is included as a source of choline.'],
   ['Vitamin C (as Ascorbic Acid from PureWay-C®)', 'Ascorbic acid is vitamin C. It is included as a source of vitamin C.'],
   ['R-Alpha Lipoic Acid', 'R-alpha lipoic acid is a form of lipoic acid. It is included for its antioxidant activity.'],
