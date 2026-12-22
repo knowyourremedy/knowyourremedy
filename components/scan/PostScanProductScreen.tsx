@@ -34,7 +34,7 @@ import { catalogHistoryFront } from '@/lib/scan/catalogFrontPhoto';
 import { activesStartOpen, postScanInactiveBuckets } from '@/lib/scan/productResult';
 import InstantGradeMasterPublish, { type InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 import IngredientDetailSheet, { GradePill } from './IngredientDetailSheet';
-import { ingredientRole, shopperGrade } from '@/lib/scan-preview/ingredientDetail';
+import { displayRole, shopperGrade } from '@/lib/scan-preview/ingredientDetail';
 
 const BRAND_GREEN = '#2d4a3e';
 const BLUE_B = '#4a6781';
@@ -372,7 +372,7 @@ function IngredientRow({
               marginTop: 3,
               lineHeight: 1.3,
             }}>
-              {ingredientRole(name)}
+              {displayRole(name, riskLevel)}
             </div>
           </div>
           <GradePill grade={shopperGrade(riskLevel)} />
