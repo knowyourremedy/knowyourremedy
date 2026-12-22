@@ -132,6 +132,24 @@ export const SOURCE_REGISTRY: Record<string, SourceRecord> = {
     name: 'European Medicines Agency',
     href: 'https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines/quality-guidelines/quality-guidelines-excipients',
   },
+  'fda-flavor-label': {
+    id: 'fda-flavor-label',
+    chip: 'FDA flavor labeling',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.fda.gov/food/dietary-supplements-guidance-documents-regulatory-information/dietary-supplement-labeling-guide-chapter-v-ingredient-labeling',
+  },
+  'fda-ingredient-types': {
+    id: 'fda-ingredient-types',
+    chip: 'FDA ingredient types',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.fda.gov/food/food-additives-and-gras-ingredients-information-consumers/types-food-ingredients',
+  },
+  'fda-cfr-101-22': {
+    id: 'fda-cfr-101-22',
+    chip: 'FDA 21 CFR § 101.22',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfCFR/CFRSearch.cfm?fr=101.22',
+  },
   'oehha-prop65': {
     id: 'oehha-prop65',
     chip: 'Prop 65 list',

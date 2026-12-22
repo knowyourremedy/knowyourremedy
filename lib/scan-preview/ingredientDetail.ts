@@ -1,7 +1,7 @@
 import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
 import { ingredientCountsTowardLimitedStack } from '@/lib/scan-preview/limitedStackEligibility';
 import { publishedCitation, scrubConsumerWhy, type PublishedCitation } from '@/lib/scan-preview/consumerWhy';
-import { librarySources, lookupNotCleanIngredient } from '@/lib/scan-preview/ingredientLibrary';
+import { librarySources, lookupLibraryEntry } from '@/lib/scan-preview/ingredientLibrary';
 
 export type ShopperGrade = 'Not clean' | 'Usable' | 'Limited' | 'Clean';
 
@@ -28,6 +28,7 @@ export type IngredientDetail = {
   whatItIs: string;
   whyHeading: string;
   whyBody: string;
+  risks: string[];
   opacity: boolean;
   countsTowardStack: boolean;
   comparison: GradeComparison | null;
@@ -38,7 +39,7 @@ export type IngredientDetail = {
 const FDA_FLAVOR: DetailSource = {
   chip: 'FDA 21 CFR § 101.22',
   name: 'U.S. Food and Drug Administration',
-  href: 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-B/section-101.22',
+  href: 'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfCFR/CFRSearch.cfm?fr=101.22',
 };
 
 const EFSA_TIO2: DetailSource = {
@@ -202,11 +203,11 @@ function caramelComparison(name: string, level: RiskLevel): GradeComparison | nu
 }
 
 export function displayRole(name: string, level: RiskLevel): string {
-  return lookupNotCleanIngredient(name, level)?.role ?? ingredientRole(name);
+  return lookupLibraryEntry(name, level)?.role ?? ingredientRole(name);
 }
 
 export function ingredientDetail(ingredient: IngredientFlag, form?: string, whyBody?: string): IngredientDetail {
-  const library = lookupNotCleanIngredient(ingredient.name, ingredient.riskLevel);
+  const library = lookupLibraryEntry(ingredient.name, ingredient.riskLevel);
   const role = library?.role ?? ingredientRole(ingredient.name);
   const grade = shopperGrade(ingredient.riskLevel);
   const raw = whyBody ?? ingredient.why ?? '';
@@ -248,6 +249,7 @@ export function ingredientDetail(ingredient: IngredientFlag, form?: string, whyB
     whatItIs: shopperCopy(whatItIs),
     whyHeading: whyHeading(ingredient.riskLevel),
     whyBody: shopperCopy(whyBodyText),
+    risks: library?.risks ?? [],
     opacity,
     countsTowardStack: ingredient.riskLevel === 'limited' && ingredientCountsTowardLimitedStack(ingredient),
     comparison,

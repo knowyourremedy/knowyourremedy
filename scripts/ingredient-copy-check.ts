@@ -1,13 +1,13 @@
 /**
- * Wave 1 copy check. Every live Not clean ingredient on the product page and
- * on a photo-scan grade must match the shared library, cite a verified source,
- * and stay in shopper language.
+ * Copy check. Every live Not clean, Limited, and Usable ingredient on the
+ * product page and on a photo-scan grade must match the shared library, cite a
+ * verified source, and stay in shopper language.
  */
 import { loadCatalogRecords } from './page-grade-scan';
-import { librarySources, lookupNotCleanIngredient } from '../lib/scan-preview/ingredientLibrary';
+import { librarySources, lookupLibraryEntry } from '../lib/scan-preview/ingredientLibrary';
 import { SOURCE_REGISTRY } from '../lib/scan-preview/sourceRegistry';
 
-const LEAK = /Caution|Cleared|Avoid|Methodology §|founder lock|t\d+u/;
+const LEAK = /\b(Caution|Cleared|Avoid|Methodology|rating_records|catalog|misspelling)\b|founder lock|t\d+u/i;
 const LABEL_DB = /dailymed|nih dsls|dietary supplement label database/i;
 
 function keyOf(name: string): string {
@@ -23,17 +23,20 @@ async function main() {
   const misses: string[] = [];
   const leaks: string[] = [];
   const badSources: string[] = [];
-  const unique = new Set<string>();
-  let appearances = 0;
+  const unique = { high: new Set<string>(), limited: new Set<string>(), moderate: new Set<string>() };
+  const appearances = { high: 0, limited: 0, moderate: 0 };
 
   const consider = (pipeline: string, id: string, name: string, level: string) => {
-    if (level !== 'high') return;
-    appearances += 1;
-    unique.add(keyOf(name));
-    const entry = lookupNotCleanIngredient(name, 'high');
+    if (level !== 'high' && level !== 'limited' && level !== 'moderate') return;
+    appearances[level] += 1;
+    unique[level].add(keyOf(name));
+    const entry = lookupLibraryEntry(name, level);
     if (!entry) {
       misses.push(`${pipeline} ${id} ${name}`);
       return;
+    }
+    if ((level === 'limited' || level === 'moderate') && (!entry.risks || entry.risks.length === 0)) {
+      misses.push(`${pipeline} ${id} ${name} missing risks`);
     }
     const sources = librarySources(entry);
     if (sources.length === 0 || sources.length !== entry.sourceIds.length) {
@@ -46,7 +49,7 @@ async function main() {
         badSources.push(`${entry.id} cites a label database`);
       }
     }
-    const copy = `${entry.role} ${entry.whatItIs} ${entry.why}`;
+    const copy = `${entry.role} ${entry.whatItIs} ${entry.why} ${(entry.risks ?? []).join(' ')}`;
     if (LEAK.test(copy)) leaks.push(`${entry.id} ${name}`);
     if (LABEL_DB.test(copy)) badSources.push(`${entry.id} copy cites a label database`);
   };
@@ -70,7 +73,11 @@ async function main() {
     source: loaded.source,
     rows: loaded.records.filter((record) => record.inactiveIngredients.length > 0).length,
     appearances,
-    unique: unique.size,
+    unique: {
+      notClean: unique.high.size,
+      limited: unique.limited.size,
+      usable: unique.moderate.size,
+    },
     misses: misses.length,
     leaks: leaks.length,
     invalidSources: badSources.length,
