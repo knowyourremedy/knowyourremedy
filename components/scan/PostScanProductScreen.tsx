@@ -31,7 +31,7 @@ import {
 import { packSizeLine, packsOnSearchTile } from '@/lib/scan-preview/searchTileCollapse';
 import { stripLeadingBrand } from '@/lib/scan/displayName';
 import { catalogHistoryFront } from '@/lib/scan/catalogFrontPhoto';
-import { activesStartOpen, postScanInactiveBuckets } from '@/lib/scan/productResult';
+import { activesStartOpen } from '@/lib/scan/productResult';
 import InstantGradeMasterPublish, { type InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 import IngredientDetailSheet, { GradePill } from './IngredientDetailSheet';
 import { displayRole, shopperGrade } from '@/lib/scan-preview/ingredientDetail';
@@ -76,18 +76,24 @@ function activeSafetyRisk(flag: ActiveSafetyFlag): RiskLevel {
 
 function inactiveSortRank(level: RiskLevel): number {
   if (level === 'high') return 0;
-  if (level === 'moderate' || level === 'limited') return 1;
-  return 2;
+  if (level === 'limited') return 1;
+  if (level === 'moderate') return 2;
+  return 3;
+}
+
+function inactiveDotColor(level: RiskLevel): string {
+  if (level === 'high') return '#c0392b';
+  if (level === 'limited') return '#6d5614';
+  if (level === 'moderate') return '#c4a035';
+  return '#27ae60';
 }
 
 function sortedInactives(record: RatingRecord) {
-  return record.inactiveIngredients
-    .map((ingredient, index) => ({ ingredient, index }))
-    .sort((a, b) => {
-      const rank = inactiveSortRank(a.ingredient.riskLevel) - inactiveSortRank(b.ingredient.riskLevel);
-      return rank !== 0 ? rank : a.index - b.index;
-    })
-    .map(({ ingredient }) => ingredient);
+  return [...record.inactiveIngredients].sort((a, b) => {
+    const rank = inactiveSortRank(a.riskLevel) - inactiveSortRank(b.riskLevel);
+    if (rank !== 0) return rank;
+    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+  });
 }
 
 // Record-level cap only. Match an existing active by name when the flag
@@ -354,7 +360,7 @@ function IngredientRow({
             width: 8,
             height: 8,
             borderRadius: '50%',
-            background: riskDotColor(riskLevel),
+            background: inactiveDotColor(riskLevel),
             flexShrink: 0,
           }} />
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -743,66 +749,6 @@ function SizesRow({ packs }: { packs: RatingRecord[] }) {
           ))}
         </div>
       )}
-    </div>
-  );
-}
-
-function InactiveColorGroup({
-  label,
-  color,
-  ingredients,
-  onOpen,
-}: {
-  label: string;
-  color: string;
-  ingredients: ReturnType<typeof sortedInactives>;
-  onOpen: (ingredient: ReturnType<typeof sortedInactives>[number]) => void;
-}) {
-  if (ingredients.length === 0) return null;
-  return (
-    <div style={{ borderBottom: `1px solid ${HAIRLINE}` }}>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 10,
-          width: '100%',
-          padding: '0.72rem 0 0.2rem',
-        }}
-      >
-        <span style={{
-          width: 8,
-          height: 8,
-          borderRadius: '50%',
-          background: color,
-          flexShrink: 0,
-        }} />
-        <span style={{
-          fontWeight: 700,
-          fontSize: '0.9rem',
-          color: '#1a2e27',
-          lineHeight: 1.25,
-        }}>
-          {label}
-        </span>
-        <span style={{
-          fontSize: '0.84rem',
-          fontWeight: 700,
-          color: '#5a635e',
-        }}>
-          {ingredients.length}
-        </span>
-      </div>
-      <div>
-        {ingredients.map((ingredient, index) => (
-          <IngredientRow
-            key={`${ingredient.name}-${index}`}
-            name={ingredient.name}
-            riskLevel={ingredient.riskLevel}
-            onOpen={() => onOpen(ingredient)}
-          />
-        ))}
-      </div>
     </div>
   );
 }
@@ -1200,11 +1146,6 @@ export default function PostScanProductScreen({
     showToast(next ? 'Saved to your cabinet.' : 'Removed.');
   }
 
-  const buckets = postScanInactiveBuckets(inactives);
-  const highInactives = buckets.high;
-  const limitedInactives = buckets.limited;
-  const clearedInactives = buckets.cleared;
-
   const actions = (
     <div style={{ display: 'flex', gap: 8 }}>
       <button
@@ -1427,27 +1368,14 @@ export default function PostScanProductScreen({
           }}
         >
           <InactiveIngredientsLabel />
-          <InactiveColorGroup
-            key={`${record.id}-high`}
-            label="Not clean"
-            color={riskDotColor('high')}
-            ingredients={highInactives}
-            onOpen={setDetailIngredient}
-          />
-          <InactiveColorGroup
-            key={`${record.id}-limited`}
-            label="Limited & Usable"
-            color={riskDotColor('limited')}
-            ingredients={limitedInactives}
-            onOpen={setDetailIngredient}
-          />
-          <InactiveColorGroup
-            key={`${record.id}-cleared`}
-            label="Clean"
-            color={riskDotColor('cleared')}
-            ingredients={clearedInactives}
-            onOpen={setDetailIngredient}
-          />
+          {inactives.map((ingredient, index) => (
+            <IngredientRow
+              key={`${ingredient.name}-${index}`}
+              name={ingredient.name}
+              riskLevel={ingredient.riskLevel}
+              onOpen={() => setDetailIngredient(ingredient)}
+            />
+          ))}
           {photoNote ? (
             <div style={{
               margin: '0.65rem 0 0.1rem',

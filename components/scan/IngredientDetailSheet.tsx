@@ -11,6 +11,26 @@ import {
 
 const GOLD = '#c4a035';
 const GOLD_TEXT = '#6d5614';
+const INK = '#111111';
+const CHARCOAL = '#1F2937';
+
+function sheetTheme(grade: ShopperGrade): {
+  background: string;
+  chipBackground: string;
+  chipBorder: string;
+  closeBorder: string;
+} {
+  if (grade === 'Not clean') {
+    return { background: '#FCECEA', chipBackground: '#FFFFFF', chipBorder: '#EBCBC5', closeBorder: '#EBCBC5' };
+  }
+  if (grade === 'Limited') {
+    return { background: '#F2E5D2', chipBackground: '#FFFCF7', chipBorder: '#D8C2A2', closeBorder: '#D8C2A2' };
+  }
+  if (grade === 'Usable') {
+    return { background: '#FCF6DA', chipBackground: '#FFFDF5', chipBorder: '#E6D7A0', closeBorder: '#E6D7A0' };
+  }
+  return { background: '#EDF7F1', chipBackground: '#FFFFFF', chipBorder: '#C6E2D1', closeBorder: '#C6E2D1' };
+}
 
 export function gradePillStyle(grade: ShopperGrade): {
   background: string;
@@ -55,7 +75,7 @@ function LinkedText({ text }: { text: string }) {
             href={part.href}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: '#2d4a3e', fontWeight: 650, textDecoration: 'underline' }}
+            style={{ color: INK, fontWeight: 650, textDecoration: 'underline' }}
           >
             {part.text}
           </a>
@@ -79,6 +99,7 @@ export default function IngredientDetailSheet({
   const panelRef = useRef<HTMLDivElement>(null);
   const why = ingredientWhy(ingredient);
   const detail = ingredientDetail(ingredient, form, why.body);
+  const theme = sheetTheme(detail.grade);
 
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -137,7 +158,7 @@ export default function IngredientDetailSheet({
           maxWidth: 560,
           maxHeight: '92vh',
           overflow: 'auto',
-          background: '#fff',
+          background: theme.background,
           borderRadius: '18px 18px 0 0',
           padding: '0.85rem 1rem 1.4rem',
           boxShadow: '0 -8px 28px rgba(26,46,39,0.18)',
@@ -151,7 +172,7 @@ export default function IngredientDetailSheet({
               background: 'none',
               border: 'none',
               padding: 0,
-              color: '#2d4a3e',
+              color: INK,
               fontWeight: 650,
               fontSize: '0.82rem',
               cursor: 'pointer',
@@ -165,7 +186,7 @@ export default function IngredientDetailSheet({
             fontSize: '0.68rem',
             fontWeight: 700,
             letterSpacing: '0.08em',
-            color: '#4a6781',
+            color: CHARCOAL,
           }}>
             INGREDIENT DETAILS
           </div>
@@ -178,12 +199,12 @@ export default function IngredientDetailSheet({
               width: 32,
               height: 32,
               borderRadius: 999,
-              border: '1px solid #dad2c3',
-              background: '#fff',
+              border: `1px solid ${theme.closeBorder}`,
+              background: '#FFFFFF',
               cursor: 'pointer',
               fontSize: '1.1rem',
               lineHeight: 1,
-              color: '#1a2e27',
+              color: INK,
             }}
           >
             ×
@@ -199,7 +220,7 @@ export default function IngredientDetailSheet({
               fontFamily: 'var(--font-playfair), serif',
               fontSize: '1.45rem',
               lineHeight: 1.2,
-              color: '#1a2e27',
+              color: INK,
               fontWeight: 600,
             }}
           >
@@ -207,7 +228,7 @@ export default function IngredientDetailSheet({
           </h2>
           <GradePill grade={detail.grade} />
         </div>
-        <p style={{ margin: '0.35rem 0 0', color: '#6b756f', fontSize: '0.84rem' }}>{detail.role}</p>
+        <p style={{ margin: '0.35rem 0 0', color: CHARCOAL, fontSize: '0.84rem' }}>{detail.role}</p>
 
         <section style={{ marginTop: '1.05rem' }}>
           <h3 style={sectionLabel}>WHAT IT IS & WHY IT&apos;S HERE</h3>
@@ -218,7 +239,7 @@ export default function IngredientDetailSheet({
           <h3 style={sectionLabel}>{detail.whyHeading}</h3>
           <p style={bodyText}><LinkedText text={detail.whyBody} /></p>
           {detail.risks.length > 0 ? (
-            <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', color: '#3a433e', fontSize: '0.84rem', lineHeight: 1.45 }}>
+            <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', color: INK, fontSize: '0.84rem', lineHeight: 1.45 }}>
               {detail.risks.map((risk) => <li key={risk}>{risk}</li>)}
             </ul>
           ) : null}
@@ -227,15 +248,15 @@ export default function IngredientDetailSheet({
         {detail.opacity ? (
           <section style={{
             marginTop: '0.9rem',
-            background: '#fbf6e8',
+            background: theme.chipBackground,
             borderLeft: `4px solid ${GOLD}`,
             borderRadius: 10,
             padding: '0.75rem 0.85rem',
           }}>
-            <h3 style={{ ...sectionLabel, color: GOLD_TEXT }}>Exact ingredients not disclosed</h3>
+            <h3 style={{ ...sectionLabel, color: CHARCOAL }}>Exact ingredients not disclosed</h3>
             <p style={bodyText}>
               The panel does not name the exact formula. Under{' '}
-              <a href={FDA_HREF} target="_blank" rel="noopener noreferrer" style={{ color: '#2d4a3e', fontWeight: 650 }}>
+              <a href={FDA_HREF} target="_blank" rel="noopener noreferrer" style={{ color: INK, fontWeight: 650 }}>
                 FDA 21 CFR § 101.22
               </a>
               , a brand does not have to list the exact flavor formula or the incidental solvents and carriers, so a shopper cannot verify every component.
@@ -252,7 +273,8 @@ export default function IngredientDetailSheet({
             border: `1px dashed ${GOLD}`,
             borderRadius: 999,
             padding: '0.28rem 0.65rem',
-            color: GOLD_TEXT,
+            background: theme.chipBackground,
+            color: INK,
             fontSize: '0.74rem',
             fontWeight: 650,
           }}>
@@ -264,9 +286,10 @@ export default function IngredientDetailSheet({
         {detail.comparison ? (
           <section style={{
             marginTop: '0.95rem',
-            border: '1px solid #ece7de',
+            border: `1px solid ${theme.chipBorder}`,
             borderRadius: 12,
             padding: '0.75rem 0.85rem',
+            background: theme.chipBackground,
           }}>
             <h3 style={sectionLabel}>{detail.comparison.title}</h3>
             <ul style={{ margin: '0.45rem 0 0', padding: 0, listStyle: 'none' }}>
@@ -278,9 +301,9 @@ export default function IngredientDetailSheet({
                     justifyContent: 'space-between',
                     gap: 8,
                     padding: '0.35rem 0',
-                    borderTop: '1px solid #f1ece2',
+                    borderTop: `1px solid ${theme.chipBorder}`,
                     fontSize: '0.82rem',
-                    color: '#1a2e27',
+                    color: INK,
                     fontWeight: row.current ? 700 : 500,
                   }}
                 >
@@ -303,14 +326,14 @@ export default function IngredientDetailSheet({
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
-                    border: '1px solid #dad2c3',
+                    border: `1px solid ${theme.chipBorder}`,
                     borderRadius: 999,
                     padding: '0.32rem 0.65rem',
-                    color: '#2d4a3e',
+                    color: INK,
                     fontSize: '0.74rem',
                     fontWeight: 650,
                     textDecoration: 'none',
-                    background: '#faf7f2',
+                    background: theme.chipBackground,
                   }}
                 >
                   {source.chip} ↗
@@ -321,7 +344,7 @@ export default function IngredientDetailSheet({
         ) : null}
 
         {detail.labelDatabaseNote ? (
-          <p style={{ margin: '0.9rem 0 0', color: '#8a938e', fontSize: '0.72rem', lineHeight: 1.4 }}>
+          <p style={{ margin: '0.9rem 0 0', color: CHARCOAL, fontSize: '0.72rem', lineHeight: 1.4 }}>
             {detail.labelDatabaseNote}
           </p>
         ) : null}
@@ -345,12 +368,12 @@ const sectionLabel = {
   fontSize: '0.68rem',
   fontWeight: 750,
   letterSpacing: '0.06em',
-  color: '#4a6781',
+  color: CHARCOAL,
 } as const;
 
 const bodyText = {
   margin: '0.4rem 0 0',
   fontSize: '0.88rem',
   lineHeight: 1.5,
-  color: '#3a433e',
+  color: INK,
 } as const;
