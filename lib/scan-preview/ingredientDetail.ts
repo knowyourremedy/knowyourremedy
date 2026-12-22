@@ -1,6 +1,7 @@
 import type { IngredientFlag, RiskLevel } from '@/lib/ratingRecord';
 import { ingredientCountsTowardLimitedStack } from '@/lib/scan-preview/limitedStackEligibility';
 import { publishedCitation, scrubConsumerWhy, type PublishedCitation } from '@/lib/scan-preview/consumerWhy';
+import { librarySources, lookupNotCleanIngredient } from '@/lib/scan-preview/ingredientLibrary';
 
 export type ShopperGrade = 'Not clean' | 'Usable' | 'Limited' | 'Clean';
 
@@ -200,16 +201,21 @@ function caramelComparison(name: string, level: RiskLevel): GradeComparison | nu
   return { title: "GRADE DEPENDS ON HOW IT'S PRINTED", rows };
 }
 
+export function displayRole(name: string, level: RiskLevel): string {
+  return lookupNotCleanIngredient(name, level)?.role ?? ingredientRole(name);
+}
+
 export function ingredientDetail(ingredient: IngredientFlag, form?: string, whyBody?: string): IngredientDetail {
-  const role = ingredientRole(ingredient.name);
+  const library = lookupNotCleanIngredient(ingredient.name, ingredient.riskLevel);
+  const role = library?.role ?? ingredientRole(ingredient.name);
   const grade = shopperGrade(ingredient.riskLevel);
   const raw = whyBody ?? ingredient.why ?? '';
   const cleaned = shopperCopy(scrubConsumerWhy(raw) || raw);
   const parts = sentences(cleaned);
-  const whatItIs = parts[0]
+  const whatItIs = library?.whatItIs || parts[0]
     || `${ingredient.name} is used here as ${role.charAt(0).toLowerCase()}${role.slice(1)}.`;
   const rest = parts.slice(1).join(' ');
-  const whyBodyText = rest
+  const whyBodyText = library?.why || rest
     || (isOpacityLimited(ingredient)
       ? `${ingredient.name} is Limited because the panel does not name every component.`
       : `${ingredient.name} is ${grade} on this label.`);
@@ -221,10 +227,16 @@ export function ingredientDetail(ingredient: IngredientFlag, form?: string, whyB
     if (sources.some((item) => item.href === source.href)) return;
     sources.push(source);
   };
-  if (/titanium dioxide|e171/i.test(ingredient.name)) push(EFSA_TIO2);
-  if (opacity) push(FDA_FLAVOR);
-  const cited = chipFor(citation);
-  if (cited && !sources.some((item) => item.name === cited.name)) push(cited);
+  if (library) {
+    for (const source of librarySources(library)) {
+      push({ chip: source.chip, name: source.name, href: source.href });
+    }
+  } else {
+    if (/titanium dioxide|e171/i.test(ingredient.name)) push(EFSA_TIO2);
+    if (opacity) push(FDA_FLAVOR);
+    const cited = chipFor(citation);
+    if (cited && !sources.some((item) => item.name === cited.name)) push(cited);
+  }
   const comparison = flavorComparison(ingredient.name, ingredient.riskLevel)
     ?? oilComparison(ingredient.name, ingredient.riskLevel, form)
     ?? caramelComparison(ingredient.name, ingredient.riskLevel);
@@ -247,13 +259,13 @@ export function ingredientDetail(ingredient: IngredientFlag, form?: string, whyB
 const LINKABLE: Array<{ pattern: RegExp; href: string }> = [
   { pattern: /European Food Safety Authority|\bEFSA\b/g, href: 'https://www.efsa.europa.eu/en/topics/topic/food-additives' },
   { pattern: /International Agency for Research on Cancer|\bIARC\b/g, href: 'https://monographs.iarc.who.int/list-of-classifications' },
-  { pattern: /Food and Drug Administration|\bFDA\b/g, href: 'https://www.fda.gov/food/food-additives-petitions' },
+  { pattern: /Food and Drug Administration|\bFDA\b/g, href: 'https://www.fda.gov/food/food-additives-petitions/food-additive-status-list' },
   { pattern: /Environmental Working Group|\bEWG\b/g, href: 'https://www.ewg.org/foodscores' },
-  { pattern: /Center for Science in the Public Interest|\bCSPI\b/g, href: 'https://www.cspi.org/chemical-cuisine' },
-  { pattern: /National Toxicology Program|\bNTP\b/g, href: 'https://ntp.niehs.nih.gov/research/assessments/cancer/roc' },
-  { pattern: /European Medicines Agency|\bEMA\b/g, href: 'https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines/quality/quality-excipients' },
-  { pattern: /European Union/g, href: 'https://eur-lex.europa.eu/' },
-  { pattern: /World Health Organization|\bWHO\b/g, href: 'https://www.who.int/' },
+  { pattern: /Center for Science in the Public Interest|\bCSPI\b/g, href: 'https://www.cspi.org/eating-healthy/chemical-cuisine' },
+  { pattern: /National Toxicology Program|\bNTP\b/g, href: 'https://ntp.niehs.nih.gov/whatwestudy/assessments/cancer/roc' },
+  { pattern: /European Medicines Agency|\bEMA\b/g, href: 'https://www.ema.europa.eu/en/human-regulatory-overview/research-development/scientific-guidelines/quality-guidelines/quality-guidelines-excipients' },
+  { pattern: /European Union/g, href: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R0063' },
+  { pattern: /World Health Organization|\bWHO\b/g, href: 'https://www.who.int/news-room/fact-sheets/detail/trans-fat' },
   { pattern: /Health Canada/g, href: 'https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives.html' },
   { pattern: /Proposition 65/g, href: 'https://oehha.ca.gov/proposition-65/proposition-65-list' },
 ];
@@ -273,7 +285,10 @@ export function linkedWhyParts(text: string): Array<{ text: string; href?: strin
   for (const hit of hits) {
     if (hit.start < cursor) continue;
     if (hit.start > cursor) parts.push({ text: text.slice(cursor, hit.start) });
-    parts.push({ text: text.slice(hit.start, hit.end), href: hit.href });
+    const href = /who|world health organization/i.test(text.slice(hit.start, hit.end)) && /aspartame/i.test(text)
+      ? 'https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released'
+      : hit.href;
+    parts.push({ text: text.slice(hit.start, hit.end), href });
     cursor = hit.end;
   }
   if (cursor < text.length) parts.push({ text: text.slice(cursor) });
