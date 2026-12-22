@@ -1,7 +1,7 @@
 /**
- * Copy check. Every live Not clean, Limited, and Usable ingredient on the
- * product page and on a photo-scan grade must match the shared library, cite a
- * verified source, and stay in shopper language.
+ * Copy check. Every live Not clean, Limited, and Usable ingredient, and the
+ * top 150 Clean ingredients, must match the shared library, cite a verified
+ * source, and stay in shopper language.
  */
 import { loadCatalogRecords } from './page-grade-scan';
 import { librarySources, lookupLibraryEntry } from '../lib/scan-preview/ingredientLibrary';
@@ -23,20 +23,19 @@ async function main() {
   const misses: string[] = [];
   const leaks: string[] = [];
   const badSources: string[] = [];
-  const unique = { high: new Set<string>(), limited: new Set<string>(), moderate: new Set<string>() };
-  const appearances = { high: 0, limited: 0, moderate: 0 };
+  const unique = { high: new Set<string>(), limited: new Set<string>(), moderate: new Set<string>(), cleared: new Set<string>() };
+  const appearances = { high: 0, limited: 0, moderate: 0, cleared: 0 };
+  const cleanCounts = new Map<string, { count: number; sample: string }>();
+  const cleanSeen: Array<{ pipeline: string; id: string; name: string }> = [];
 
-  const consider = (pipeline: string, id: string, name: string, level: string) => {
-    if (level !== 'high' && level !== 'limited' && level !== 'moderate') return;
-    appearances[level] += 1;
-    unique[level].add(keyOf(name));
+  const inspect = (name: string, level: 'high' | 'limited' | 'moderate' | 'cleared') => {
     const entry = lookupLibraryEntry(name, level);
-    if (!entry) {
-      misses.push(`${pipeline} ${id} ${name}`);
-      return;
-    }
+    if (!entry) return null;
     if ((level === 'limited' || level === 'moderate') && (!entry.risks || entry.risks.length === 0)) {
-      misses.push(`${pipeline} ${id} ${name} missing risks`);
+      misses.push(`${name} missing risks`);
+    }
+    if (level === 'cleared' && entry.risks && entry.risks.length > 0) {
+      misses.push(`${name} Clean entry has risk bullets`);
     }
     const sources = librarySources(entry);
     if (sources.length === 0 || sources.length !== entry.sourceIds.length) {
@@ -52,6 +51,25 @@ async function main() {
     const copy = `${entry.role} ${entry.whatItIs} ${entry.why} ${(entry.risks ?? []).join(' ')}`;
     if (LEAK.test(copy)) leaks.push(`${entry.id} ${name}`);
     if (LABEL_DB.test(copy)) badSources.push(`${entry.id} copy cites a label database`);
+    return entry;
+  };
+
+  const consider = (pipeline: string, id: string, name: string, level: string) => {
+    if (level === 'cleared') {
+      appearances.cleared += 1;
+      const key = keyOf(name);
+      unique.cleared.add(key);
+      const row = cleanCounts.get(key) ?? { count: 0, sample: name };
+      row.count += 1;
+      cleanCounts.set(key, row);
+      cleanSeen.push({ pipeline, id, name });
+      return;
+    }
+    if (level !== 'high' && level !== 'limited' && level !== 'moderate') return;
+    appearances[level] += 1;
+    unique[level].add(keyOf(name));
+    const entry = inspect(name, level);
+    if (!entry) misses.push(`${pipeline} ${id} ${name}`);
   };
 
   for (const record of loaded.records) {
@@ -69,6 +87,26 @@ async function main() {
     for (const flag of scan.flags) consider('scan', record.id, flag.name, flag.riskLevel);
   }
 
+  const rankedClean = [...cleanCounts.entries()].sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0]));
+  const topClean = new Set(rankedClean.slice(0, 150).map(([key]) => key));
+  let matchedCleanUnique = 0;
+  let matchedCleanAppearances = 0;
+  for (const [key, row] of rankedClean) {
+    if (lookupLibraryEntry(row.sample, 'cleared')) {
+      matchedCleanUnique += 1;
+      matchedCleanAppearances += row.count;
+    }
+  }
+  for (const seen of cleanSeen) {
+    if (!topClean.has(keyOf(seen.name))) continue;
+    const entry = inspect(seen.name, 'cleared');
+    if (!entry) misses.push(`${seen.pipeline} ${seen.id} ${seen.name}`);
+  }
+  const cleanAppearancePct = appearances.cleared === 0 ? 0 : (matchedCleanAppearances / appearances.cleared) * 100;
+  if (cleanAppearancePct < 85) {
+    misses.push(`Clean appearance coverage ${cleanAppearancePct.toFixed(2)}% is below 85%`);
+  }
+
   const report = {
     source: loaded.source,
     rows: loaded.records.filter((record) => record.inactiveIngredients.length > 0).length,
@@ -77,6 +115,15 @@ async function main() {
       notClean: unique.high.size,
       limited: unique.limited.size,
       usable: unique.moderate.size,
+      clean: unique.cleared.size,
+    },
+    clean: {
+      top150: topClean.size,
+      matchedCleanUnique,
+      totalCleanUnique: unique.cleared.size,
+      matchedCleanAppearances,
+      totalCleanAppearances: appearances.cleared,
+      appearanceCoveragePct: Number(cleanAppearancePct.toFixed(2)),
     },
     misses: misses.length,
     leaks: leaks.length,
