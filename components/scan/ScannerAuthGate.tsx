@@ -6,6 +6,25 @@ import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import { readSession } from '@/lib/account/readSession';
 import { supabase } from '@/lib/supabase';
 
+const SESSION_HINT_KEY = 'kyr_has_session_hint';
+
+function readHint(): boolean {
+  try {
+    return window.localStorage.getItem(SESSION_HINT_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeHint(on: boolean) {
+  try {
+    if (on) window.localStorage.setItem(SESSION_HINT_KEY, '1');
+    else window.localStorage.removeItem(SESSION_HINT_KEY);
+  } catch {
+    // The hint is only a display preference. Auth still decides access.
+  }
+}
+
 export default function ScannerAuthGate({
   children,
   signedOut,
@@ -15,40 +34,129 @@ export default function ScannerAuthGate({
 }) {
   const [ready, setReady] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const [recovering, setRecovering] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
-    const timer = window.setTimeout(() => {
+    const settle = (sessionPresent: boolean, transient: boolean) => {
       if (cancelled) return;
+      if (sessionPresent) {
+        writeHint(true);
+        setSignedIn(true);
+        setRecovering(false);
+        setReady(true);
+        return;
+      }
+      if (transient && readHint()) {
+        setSignedIn(false);
+        setRecovering(true);
+        setReady(true);
+        return;
+      }
+      writeHint(false);
       setSignedIn(false);
+      setRecovering(false);
       setReady(true);
-    }, 8000);
-    readSession().then(({ data }) => {
-      window.clearTimeout(timer);
-      if (cancelled) return;
-      setSignedIn(Boolean(data.session));
-      setReady(true);
+    };
+
+    void readSession().then((result) => {
+      const transient = result.timedOut || Boolean(result.error);
+      settle(Boolean(result.data.session), transient && !result.data.session);
     }).catch(() => {
-      window.clearTimeout(timer);
-      if (cancelled) return;
-      setSignedIn(false);
-      setReady(true);
+      settle(false, true);
     });
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSignedIn(Boolean(session));
-      setReady(true);
+
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') {
+        writeHint(false);
+        setSignedIn(false);
+        setRecovering(false);
+        setReady(true);
+        return;
+      }
+      if (session) {
+        writeHint(true);
+        setSignedIn(true);
+        setRecovering(false);
+        setReady(true);
+      }
     });
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
       data.subscription.unsubscribe();
     };
-  }, []);
+  }, [attempt]);
 
   if (!ready) {
     return (
       <main style={{ minHeight: '100dvh', background: '#faf7f2', paddingTop: 'env(safe-area-inset-top)' }}>
         <BrandLoadingScreen />
+      </main>
+    );
+  }
+
+  if (recovering) {
+    return (
+      <main style={{ minHeight: '100dvh', background: '#faf7f2', padding: '2.5rem 1.25rem', paddingTop: 'env(safe-area-inset-top)' }}>
+        <BrandLoadingScreen subtitle="Still signing you back in…" />
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, marginTop: 8 }}>
+          <button
+            type="button"
+            onClick={() => {
+              setReady(false);
+              setRecovering(false);
+              setAttempt((value) => value + 1);
+            }}
+            style={{
+              minHeight: 44,
+              padding: '0 22px',
+              border: 'none',
+              borderRadius: 999,
+              background: '#2d4a3e',
+              color: '#fff',
+              fontWeight: 700,
+              fontFamily: 'inherit',
+            }}
+          >
+            Try again
+          </button>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            style={{
+              minHeight: 40,
+              border: 'none',
+              background: 'transparent',
+              color: '#2d4a3e',
+              fontWeight: 700,
+              fontFamily: 'inherit',
+            }}
+          >
+            Reload
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              writeHint(false);
+              void supabase.auth.signOut().finally(() => {
+                setRecovering(false);
+                setSignedIn(false);
+                setReady(true);
+              });
+            }}
+            style={{
+              minHeight: 40,
+              border: 'none',
+              background: 'transparent',
+              color: '#5c574e',
+              fontWeight: 600,
+              fontFamily: 'inherit',
+            }}
+          >
+            Sign out
+          </button>
+        </div>
       </main>
     );
   }

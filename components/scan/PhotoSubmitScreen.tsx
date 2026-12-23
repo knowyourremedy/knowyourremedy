@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
-import { createClient } from '@supabase/supabase-js';
+import { readSession } from '@/lib/account/readSession';
 
 const GREEN = '#2d4a3e';
 
@@ -26,11 +26,7 @@ type LabelRead = {
 type FieldKey = 'brand' | 'productName' | 'form' | 'count' | 'category' | 'actives' | 'inactiveLines';
 
 async function authHeader(): Promise<HeadersInit | null> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
-  const client = createClient(url, key);
-  const { data } = await client.auth.getSession();
+  const { data } = await readSession();
   const token = data.session?.access_token;
   if (!token) return null;
   return { Authorization: `Bearer ${token}` };

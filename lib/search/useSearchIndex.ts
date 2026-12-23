@@ -48,21 +48,36 @@ export function useSearchIndex(): {
 
   useEffect(() => {
     let cancelled = false;
-    const load = () => {
+    let inFlight = false;
+    let lastSuccessAt = 0;
+    let signature = '';
+    const load = (background: boolean) => {
+      if (inFlight) return;
+      if (background && lastSuccessAt > 0 && Date.now() - lastSuccessAt < 60_000) return;
+      inFlight = true;
       fetchLiveProvisional().then((rows) => {
-        if (!cancelled) setLive(rows.map(presentRatingRecord));
+        const next = rows.map(presentRatingRecord);
+        const nextSignature = next.map((row) => `${row.id}:${row.verdict}:${row.productName}:${row.brand}`).join('|');
+        lastSuccessAt = Date.now();
+        if (!cancelled && nextSignature !== signature) {
+          signature = nextSignature;
+          setLive(next);
+        }
+      }).finally(() => {
+        inFlight = false;
       });
     };
-    load();
+    load(false);
     const onShow = () => {
-      if (document.visibilityState === 'visible') load();
+      if (document.visibilityState === 'visible') load(true);
     };
+    const onFocus = () => load(true);
     document.addEventListener('visibilitychange', onShow);
-    window.addEventListener('focus', load);
+    window.addEventListener('focus', onFocus);
     return () => {
       cancelled = true;
       document.removeEventListener('visibilitychange', onShow);
-      window.removeEventListener('focus', load);
+      window.removeEventListener('focus', onFocus);
     };
   }, []);
 

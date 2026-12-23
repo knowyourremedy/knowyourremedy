@@ -2,12 +2,30 @@ import { supabase } from '@/lib/supabase';
 
 type SessionResult = Awaited<ReturnType<typeof supabase.auth.getSession>>;
 
-let inflight: Promise<SessionResult> | null = null;
+export type SessionRead = SessionResult & { timedOut: boolean };
 
-/** One in-flight session read. A later call starts a new read after this one settles. */
-export function readSession(): Promise<SessionResult> {
+const SESSION_TIMEOUT_MS = 8000;
+
+let inflight: Promise<SessionRead> | null = null;
+
+function timeoutRead(): SessionRead {
+  return {
+    data: { session: null },
+    error: null,
+    timedOut: true,
+  };
+}
+
+/** One in-flight session read. A timeout clears the shared promise so a later retry can start fresh. */
+export function readSession(): Promise<SessionRead> {
   if (!inflight) {
-    inflight = supabase.auth.getSession().finally(() => {
+    const pending = supabase.auth.getSession().then((result) => ({ ...result, timedOut: false }));
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<SessionRead>((resolve) => {
+      timer = setTimeout(() => resolve(timeoutRead()), SESSION_TIMEOUT_MS);
+    });
+    inflight = Promise.race([pending, timeout]).finally(() => {
+      if (timer) clearTimeout(timer);
       inflight = null;
     });
   }
