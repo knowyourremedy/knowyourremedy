@@ -3,8 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { mergeProvisionalRecords } from '@/lib/scan/liveCatalog';
-import { categoriesFromRecords } from '@/lib/scan-preview/previewClient';
-import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
+import { categoriesFromRecords } from '@/lib/search/categories';
 import { fetchSearchIndex } from '@/lib/search/searchIndex';
 import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
 
@@ -55,14 +54,22 @@ export function useSearchIndex(): {
       if (inFlight) return;
       if (background && lastSuccessAt > 0 && Date.now() - lastSuccessAt < 60_000) return;
       inFlight = true;
-      fetchLiveProvisional().then((rows) => {
-        const next = rows.map(presentRatingRecord);
+      fetchLiveProvisional().then(async (rows) => {
+        let next = rows;
+        try {
+          const { presentRatingRecord } = await import('@/lib/ratings/useRatingCatalog');
+          next = rows.map(presentRatingRecord);
+        } catch (err) {
+          console.error('provisional display overlay failed', err instanceof Error ? err.message : 'unknown');
+        }
         const nextSignature = JSON.stringify(next);
         lastSuccessAt = Date.now();
         if (!cancelled && nextSignature !== signature) {
           signature = nextSignature;
           setLive(next);
         }
+      }).catch((err) => {
+        console.error('provisional refresh failed', err instanceof Error ? err.message : 'unknown');
       }).finally(() => {
         inFlight = false;
       });
