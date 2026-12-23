@@ -175,27 +175,60 @@ export function rankCleanDeals(
   return ordered;
 }
 
-function brandOf(item: FeedItem): string {
-  return keyText(item.kind === 'brand' ? item.promo.brand : item.deal.product.brand);
+function salePriceOf(row: RankedDeal): number {
+  return row.offer.salePrice ?? row.offer.regularPrice ?? 0;
 }
 
-function diversifyFeed(rows: FeedItem[], windowSize = 6, cap = 1): FeedItem[] {
-  const kept: FeedItem[] = [];
-  const deferred: FeedItem[] = [];
-  const counts = new Map<string, number>();
-  for (const row of rows) {
-    const brand = brandOf(row);
-    const used = counts.get(brand) ?? 0;
-    if (kept.length < windowSize && used >= cap) deferred.push(row);
-    else {
-      kept.push(row);
-      counts.set(brand, used + 1);
-    }
+/** Bigger effective discounts first. Ties use the higher sale price, then the product name. */
+export function compareDealDiscount(left: RankedDeal, right: RankedDeal): number {
+  return right.offer.effectivePctOff - left.offer.effectivePctOff
+    || salePriceOf(right) - salePriceOf(left)
+    || left.product.productName.localeCompare(right.product.productName);
+}
+
+export function brandStores(products: readonly RankedDeal[]): string[] {
+  const names = new Map<string, string>();
+  for (const row of products) {
+    const remember = (storeName: string) => {
+      const trimmed = storeName.trim();
+      if (!trimmed) return;
+      const key = trimmed.toLocaleLowerCase('en');
+      if (!names.has(key)) names.set(key, trimmed);
+    };
+    remember(row.offer.storeName);
+    for (const extra of row.also) remember(extra.storeName);
   }
-  return [...kept, ...deferred];
+  return [...names.values()];
 }
 
-/** Top Deals folds a brand promo into one card. That card counts once for the brand cap. */
+/** 1 store keeps the name. 2 stores list both. 3 or more show only the count. */
+export function brandStoreLine(stores: readonly string[]): string {
+  if (stores.length <= 1) return stores[0] ?? '';
+  if (stores.length === 2) return `${stores[0]} · ${stores[1]}`;
+  return `${stores.length} stores`;
+}
+
+export function bestEffectivePct(products: readonly RankedDeal[]): number {
+  return products.reduce((best, row) => Math.max(best, row.offer.effectivePctOff), 0);
+}
+
+function feedBestPct(item: FeedItem): number {
+  return item.kind === 'brand' ? bestEffectivePct(item.products) : item.deal.offer.effectivePctOff;
+}
+
+function feedName(item: FeedItem): string {
+  return item.kind === 'brand' ? item.brand : item.deal.product.productName;
+}
+
+/** The collapsed brand card that holds a deep-linked product, if that product is grouped. */
+export function collapsedBrandForProduct(items: readonly FeedItem[], productId: string): Extract<FeedItem, { kind: 'brand' }> | null {
+  for (const item of items) {
+    if (item.kind === 'brand' && item.products.some((row) => row.product.id === productId)) return item;
+  }
+  return null;
+}
+
+/** Top Deal$ folds every brand with 2 or more live deals into one card, then sorts by best effective % off. */
 export function rankTopDeals(
   products: DealProduct[],
   offers: DealOffer[],
@@ -205,37 +238,43 @@ export function rankTopDeals(
 ): FeedItem[] {
   const grouped = groupOffers(offers);
   const swaps = swapIds(products, scannedNotClean);
-  const scored: { row: RankedDeal; score: number }[] = [];
+  const rows: RankedDeal[] = [];
   for (const product of products) {
     if (product.verdict !== 'clean') continue;
     const pack = grouped.get(product.id);
     if (!pack) continue;
-    const row = card(product, pack, signals, swaps.has(product.id));
-    scored.push({ row, score: globalScore(pack.offer, product, signals) });
+    rows.push(card(product, pack, signals, swaps.has(product.id)));
   }
-  scored.sort((a, b) => b.score - a.score || b.row.offer.effectivePctOff - a.row.offer.effectivePctOff);
-  const promoById = new Map(promos.map((promo) => [promo.id, promo]));
-  const seenPromo = new Set<string>();
+  rows.sort(compareDealDiscount);
+  const byBrand = new Map<string, RankedDeal[]>();
+  for (const row of rows) {
+    const key = keyText(row.product.brand);
+    const list = byBrand.get(key) ?? [];
+    list.push(row);
+    byBrand.set(key, list);
+  }
+  const promoByBrand = new Map<string, DealPromo>();
+  for (const promo of promos) {
+    const key = keyText(promo.brand);
+    if (!promoByBrand.has(key)) promoByBrand.set(key, promo);
+  }
   const items: FeedItem[] = [];
-  for (const item of scored) {
-    const promoId = item.row.offer.promoId;
-    const promo = promoId ? promoById.get(promoId) : undefined;
-    if (promo) {
-      if (seenPromo.has(promo.id)) continue;
-      seenPromo.add(promo.id);
-      const members = scored.filter((row) => row.row.offer.promoId === promo.id).map((row) => row.row);
-      items.push({ kind: 'brand', promo, products: members });
+  for (const members of byBrand.values()) {
+    members.sort(compareDealDiscount);
+    if (members.length >= 2) {
+      const brand = members[0].product.brand;
+      items.push({
+        kind: 'brand',
+        brand,
+        promo: promoByBrand.get(keyText(brand)) ?? null,
+        products: members,
+      });
       continue;
     }
-    items.push({ kind: 'product', deal: item.row });
+    items.push({ kind: 'product', deal: members[0] });
   }
-  const ordered = diversifyFeed(items);
-  const early = ordered.findIndex((row) => row.kind === 'product' && row.deal.cleanSwap);
-  if (early > 3) {
-    const [swap] = ordered.splice(early, 1);
-    ordered.splice(2, 0, swap);
-  }
-  return ordered;
+  items.sort((left, right) => feedBestPct(right) - feedBestPct(left) || feedName(left).localeCompare(feedName(right)));
+  return items;
 }
 
 function audienceMatches(left: string, right: string): boolean {

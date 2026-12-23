@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { parseCabinetKey } from '../lib/account/familyCabinet';
 import { isProductPageUrl, percentOff, qualifiesDeal } from '../lib/deals/productUrl';
-import { categoryKey, groupOffers, pickBestOffer, rankCabinetDeals, rankCleanDeals, rankTopDeals } from '../lib/deals/rankDeals';
+import { brandStoreLine, categoryKey, collapsedBrandForProduct, groupOffers, pickBestOffer, rankCabinetDeals, rankCleanDeals, rankTopDeals } from '../lib/deals/rankDeals';
 import type { DealOffer, DealProduct, DealPromo } from '../lib/deals/types';
 
 assert.equal(isProductPageUrl('https://www.amazon.com/dp/B00TEST1234'), true);
@@ -214,4 +214,49 @@ assert.equal(top[0]?.kind, 'brand');
 assert.equal(top.filter((item) => item.kind === 'brand').length, 1);
 if (top[0]?.kind === 'brand') assert.equal(top[0].products.length, 2);
 assert.equal(top.filter((item) => item.kind === 'product' && item.deal.product.brand === 'Ritual').length, 0);
+if (top[0]?.kind === 'brand') {
+  assert.equal(top[0].products.length, 2);
+  assert.equal(top[0].promo?.id, 'promo-1');
+}
+
+const herbA = product('hp1', 'Herb Pharm', 'clean', { category: 'Herbs', actives: ['Herbal extract'] });
+const herbB = product('hp2', 'Herb Pharm', 'clean', { category: 'Herbs', actives: ['Herbal extract'] });
+const solo = product('solo', 'Solo Brand', 'clean');
+const offerA = offer('Herb Pharm (brand site)', 'hp1', 34.01, 56.98);
+const offerB = offer('Amazon', 'hp2', 20, 50);
+const offerSolo = offer('Amazon', 'solo', 5, 10);
+const collapsed = rankTopDeals(
+  [herbA, herbB, solo],
+  [offerA, offerB, offerSolo],
+  emptySignals,
+);
+assert.equal(collapsed[0]?.kind, 'brand');
+if (collapsed[0]?.kind === 'brand') {
+  assert.equal(collapsed[0].products.map((row) => row.product.id).join(','), 'hp2,hp1');
+}
+assert.equal(collapsed[1]?.kind, 'product');
+if (collapsed[1]?.kind === 'product') assert.equal(collapsed[1].deal.product.id, 'solo');
+if (collapsed[0]?.kind === 'brand') {
+  assert.equal(brandStoreLine(['Herb Pharm (brand site)', 'Amazon']), 'Herb Pharm (brand site) · Amazon');
+}
+assert.equal(brandStoreLine(['Amazon']), 'Amazon');
+assert.equal(brandStoreLine(['Amazon', 'CVS', 'Target']), '3 stores');
+assert.equal(collapsedBrandForProduct(collapsed, 'hp1')?.kind, 'brand');
+assert.equal(collapsedBrandForProduct(collapsed, 'solo'), null);
+
+const mixedPromo = product('r3', 'Ritual', 'clean');
+const mixedOffer = offer('Amazon', 'r3', 6, 10);
+const mixed = rankTopDeals(
+  [ritual, ritualTwo, mixedPromo],
+  [bogo, bogoTwo, mixedOffer],
+  emptySignals,
+  [promo],
+);
+assert.equal(mixed.length, 1);
+assert.equal(mixed[0]?.kind, 'brand');
+if (mixed[0]?.kind === 'brand') {
+  assert.equal(mixed[0].products.length, 3);
+  assert.equal(mixed[0].products.some((row) => row.offer.promoId === 'promo-1'), true);
+  assert.equal(mixed[0].products.some((row) => row.product.id === 'r3'), true);
+}
 console.log('deals-check ok');
