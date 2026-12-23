@@ -37,6 +37,7 @@ function ratingsClient(): { client: SupabaseClient } | { error: string } {
   if (!client) {
     try {
       client = createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
         global: {
           fetch: (input, init) => fetch(input, { ...init, cache: 'no-store' }),
         },

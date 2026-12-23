@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { createClient } from '@supabase/supabase-js';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { touchLastActive } from '@/lib/account/lastActive';
 import { normalizeAmazonFnsku } from '@/lib/scan/amazonFnsku';
@@ -95,17 +94,13 @@ function stripPreviewId() {
   window.history.replaceState(window.history.state, '', url);
 }
 
-async function readMasterFlag(): Promise<boolean> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return false;
+async function readMasterFlag(token: string): Promise<boolean> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 10000);
   try {
-    const client = createClient(url, key);
-    const { data } = await client.auth.getSession();
-    const token = data.session?.access_token;
-    if (!token) return false;
     const response = await fetch('/api/master', {
       headers: { Authorization: `Bearer ${token}` },
+      signal: controller.signal,
     });
     if (!response.ok) return false;
     const body = await response.json() as { master?: unknown };
@@ -113,6 +108,8 @@ async function readMasterFlag(): Promise<boolean> {
   } catch (err) {
     console.error('master check failed', err instanceof Error ? err.message : 'unknown');
     return false;
+  } finally {
+    window.clearTimeout(timer);
   }
 }
 
@@ -129,6 +126,9 @@ export default function ScanPreviewApp({
   const [dealHighlight, setDealHighlight] = useState<string | null>(start?.deal ?? null);
   const family = useFamilyProfiles();
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [sessionReady, setSessionReady] = useState(false);
+  const [masterCheckedToken, setMasterCheckedToken] = useState<string | null>(null);
+  const [planCheckedToken, setPlanCheckedToken] = useState<string | null>(null);
   const cabinetScopeRef = useRef<ReturnType<typeof familyScope> | null>(null);
   const [productOpen, setProductOpen] = useState(
     Boolean(start?.item) || (Boolean(initialBarcode?.trim()) && !normalizeAmazonFnsku(initialBarcode ?? '')),
@@ -346,13 +346,26 @@ export default function ScanPreviewApp({
 
   useEffect(() => {
     let cancelled = false;
-    readMasterFlag().then((master) => {
-      if (!cancelled) setIsMasterUser(master);
+    if (!sessionReady) return undefined;
+    if (!accessToken) {
+      void Promise.resolve().then(() => {
+        if (cancelled) return;
+        setIsMasterUser(false);
+        setMasterCheckedToken('');
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+    readMasterFlag(accessToken).then((master) => {
+      if (cancelled) return;
+      setIsMasterUser(master);
+      setMasterCheckedToken(accessToken);
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [accessToken, sessionReady]);
 
   function noteMiss(code: string) {
     setStoreBarcode(null);
@@ -587,9 +600,15 @@ export default function ScanPreviewApp({
     const apply = (token: string | null) => {
       if (!cancelled) setAccessToken(token);
     };
-    void readSession().then(({ data }) => apply(data.session?.access_token ?? null));
+    void readSession().then(({ data }) => {
+      apply(data.session?.access_token ?? null);
+      if (!cancelled) setSessionReady(true);
+    }).catch(() => {
+      if (!cancelled) setSessionReady(true);
+    });
     const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
       apply(session?.access_token ?? null);
+      if (!cancelled) setSessionReady(true);
     });
     return () => {
       cancelled = true;
@@ -601,7 +620,9 @@ export default function ScanPreviewApp({
     let cancelled = false;
     if (!accessToken) {
       void Promise.resolve().then(() => {
-        if (!cancelled) setIsFoundingMember(false);
+        if (cancelled) return;
+        setIsFoundingMember(false);
+        setPlanCheckedToken('');
       });
       return () => {
         cancelled = true;
@@ -610,7 +631,10 @@ export default function ScanPreviewApp({
     void readSession().then(async ({ data }) => {
       const id = data.session?.user?.id;
       if (!id) {
-        if (!cancelled) setIsFoundingMember(false);
+        if (!cancelled) {
+          setIsFoundingMember(false);
+          setPlanCheckedToken(accessToken);
+        }
         return;
       }
       const { data: row, error } = await supabase
@@ -620,8 +644,12 @@ export default function ScanPreviewApp({
         .maybeSingle();
       if (cancelled) return;
       setIsFoundingMember(!error && isFoundingPlan(row?.plan_status));
+      setPlanCheckedToken(accessToken);
     }).catch(() => {
-      if (!cancelled) setIsFoundingMember(false);
+      if (!cancelled) {
+        setIsFoundingMember(false);
+        setPlanCheckedToken(accessToken);
+      }
     });
     return () => {
       cancelled = true;
@@ -630,7 +658,7 @@ export default function ScanPreviewApp({
 
   const profileKey = family.profiles.map((profile) => `${profile.id}:${profile.created_at}`).join('|');
   const needsProfilePick = family.ready && pickerNeeded(family.profiles.length, family.activeId);
-  const holdForProfiles = Boolean(accessToken) && !family.ready;
+  const dealsAccessReady = dealsPreview || (sessionReady && (!accessToken || (masterCheckedToken === accessToken && planCheckedToken === accessToken)));
 
   useEffect(() => {
     if (!accessToken || !family.ready || needsProfilePick) return;
@@ -727,9 +755,7 @@ export default function ScanPreviewApp({
             flexDirection: 'column',
             position: 'relative',
           }}>
-            {holdForProfiles ? (
-              <BrandLoadingScreen fill />
-            ) : needsProfilePick ? (
+            {needsProfilePick ? (
               <WhoChecking profiles={family.profiles} />
             ) : cameraOpen && (
               <ScannerStage
@@ -753,7 +779,7 @@ export default function ScanPreviewApp({
                 )}
               />
             )}
-            {productOpen && fullRecord && !cameraOpen && !needsProfilePick && !holdForProfiles && (
+            {productOpen && fullRecord && !cameraOpen && !needsProfilePick && (
               <PostScanProductScreen
                 key={fullRecord.id}
                 record={fullRecord}
@@ -776,10 +802,10 @@ export default function ScanPreviewApp({
                 onSeeDeal={seeOnDeal}
               />
             )}
-            {lookupBusy && !cameraOpen && !productOpen && !needsProfilePick && !holdForProfiles && (
+            {lookupBusy && !cameraOpen && !productOpen && !needsProfilePick && (
               <BrandLoadingScreen fill />
             )}
-            {productOpen && !fullRecord && !cameraOpen && !needsProfilePick && !holdForProfiles && (
+            {productOpen && !fullRecord && !cameraOpen && !needsProfilePick && (
               productMissing ? (
                 <div style={{ padding: '1.25rem 1.1rem', fontSize: '0.92rem', color: '#3a433e', lineHeight: 1.5 }}>
                   This product is not in the catalog.
@@ -794,7 +820,7 @@ export default function ScanPreviewApp({
             )}
             <div
               style={{
-                display: productOpen || cameraOpen || lookupBusy || needsProfilePick || holdForProfiles ? 'none' : 'flex',
+                display: productOpen || cameraOpen || lookupBusy || needsProfilePick ? 'none' : 'flex',
                 flex: 1,
                 minHeight: 0,
                 height: '100%',
@@ -877,7 +903,9 @@ export default function ScanPreviewApp({
                 />
               )
             ) : tab === 'deals' ? (
-              liveDeals ? (
+              !dealsAccessReady ? (
+                <BrandLoadingScreen fill />
+              ) : liveDeals ? (
                 <DealsLiveScreen
                   visible
                   cabinetIds={cabinetIds}
@@ -950,7 +978,7 @@ export default function ScanPreviewApp({
             </div>
           </div>
 
-          {(tab === 'history' || tab === 'cabinet') && !needsProfilePick && !holdForProfiles && !productOpen && !cameraOpen && !photoOpen && !instantOpen && !screenshotOpen && (
+          {(tab === 'history' || tab === 'cabinet') && !needsProfilePick && !productOpen && !cameraOpen && !photoOpen && !instantOpen && !screenshotOpen && (
             <button
               type="button"
               aria-label="Tap to scan"
@@ -1006,7 +1034,7 @@ export default function ScanPreviewApp({
             </div>
           )}
 
-          {!cameraOpen && !needsProfilePick && !holdForProfiles ? (
+          {!cameraOpen && !needsProfilePick ? (
             <AppTabBar active={tab} onSelect={goTab} />
           ) : null}
         </div>

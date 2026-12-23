@@ -31,7 +31,9 @@ function cleanPicksClient(): { client: SupabaseClient } | { error: string } {
   }
   if (!client) {
     try {
-      client = createClient(url, key);
+      client = createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      });
     } catch (err) {
       const error = err instanceof Error ? err.message : 'Could not open Clean Picks.';
       console.error(error);
