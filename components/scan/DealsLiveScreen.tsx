@@ -583,14 +583,31 @@ function BrandDealCard({
   const count = products.length;
   const targetIndex = highlightId ? products.findIndex((row) => row.product.id === highlightId) : -1;
   const [open, setOpen] = useState(targetIndex >= 0);
-  const [showAll, setShowAll] = useState(targetIndex >= 4);
-  const visible = showAll ? products : products.slice(0, 4);
+  const cardRef = useRef<HTMLElement>(null);
+  const restorePlace = useRef(false);
   const allClean = products.every((row) => row.product.verdict === 'clean');
   const stores = brandStoreLine(brandStores(products));
   const best = Math.round(bestEffectivePct(products));
   const photo = products[0];
+  useEffect(() => {
+    if (open || !restorePlace.current) return;
+    restorePlace.current = false;
+    const node = cardRef.current;
+    if (!node) return;
+    let scroller: HTMLElement | null = node.parentElement;
+    while (scroller) {
+      const overflowY = getComputedStyle(scroller).overflowY;
+      if (/(auto|scroll)/.test(overflowY)) break;
+      scroller = scroller.parentElement;
+    }
+    const visibleTop = scroller ? scroller.getBoundingClientRect().top : 0;
+    if (node.getBoundingClientRect().top < visibleTop) {
+      node.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [open]);
   return (
     <article
+      ref={cardRef}
       data-deal-products={products.map((row) => row.product.id).join(' ')}
       style={{
         background: '#fff',
@@ -598,6 +615,7 @@ function BrandDealCard({
         borderRadius: 18,
         padding: '0.9rem',
         boxShadow: '0 8px 22px rgba(45, 74, 62, 0.05)',
+        scrollMarginTop: 8,
       }}
     >
       <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
@@ -646,7 +664,7 @@ function BrandDealCard({
         <>
           <button
             type="button"
-            onClick={() => { setOpen(false); setShowAll(false); }}
+            onClick={() => setOpen(false)}
             style={{
               marginTop: 12,
               width: '100%',
@@ -664,25 +682,31 @@ function BrandDealCard({
             Hide deal$ ▲
           </button>
           <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
-            {visible.map((row) => (
+            {products.map((row) => (
               <BrandDealRow key={row.product.id} row={row} onOpen={onOpen} lit={highlightId === row.product.id} />
             ))}
-            {count > 4 ? (
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
-                <span style={{ fontSize: '0.75rem', color: MUTED }}>
-                  {showAll
-                    ? `${count} of ${count} ${allClean ? 'Clean ' : ''}deal$`
-                    : `Showing 4 of ${count} ${allClean ? 'Clean ' : ''}deal$`}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowAll((value) => !value)}
-                  style={{ border: 'none', background: 'transparent', color: GREEN, fontWeight: 700, fontFamily: 'inherit', minHeight: 32 }}
-                >
-                  {showAll ? 'Show fewer' : `Show all ${count}`}
-                </button>
-              </div>
-            ) : null}
+            <div style={{ fontSize: '0.75rem', color: MUTED }}>{`${count} of ${count} ${allClean ? 'Clean ' : ''}deal$`}</div>
+            <button
+              type="button"
+              onClick={() => {
+                restorePlace.current = true;
+                setOpen(false);
+              }}
+              style={{
+                width: '100%',
+                height: 42,
+                boxSizing: 'border-box',
+                borderRadius: 12,
+                border: '1.5px solid #2d4a3e',
+                background: '#fff',
+                color: GREEN,
+                fontWeight: 700,
+                fontFamily: 'inherit',
+                WebkitAppearance: 'none',
+              }}
+            >
+              Collapse brand ▲
+            </button>
           </div>
         </>
       ) : null}
