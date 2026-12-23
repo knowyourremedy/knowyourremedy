@@ -127,8 +127,8 @@ export default function ScanPreviewApp({
   const family = useFamilyProfiles();
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
-  const [masterCheckDone, setMasterCheckDone] = useState(false);
-  const [planCheckDone, setPlanCheckDone] = useState(false);
+  const [masterCheckedToken, setMasterCheckedToken] = useState<string | null>(null);
+  const [planCheckedToken, setPlanCheckedToken] = useState<string | null>(null);
   const cabinetScopeRef = useRef<ReturnType<typeof familyScope> | null>(null);
   const [productOpen, setProductOpen] = useState(
     Boolean(start?.item) || (Boolean(initialBarcode?.trim()) && !normalizeAmazonFnsku(initialBarcode ?? '')),
@@ -351,19 +351,16 @@ export default function ScanPreviewApp({
       void Promise.resolve().then(() => {
         if (cancelled) return;
         setIsMasterUser(false);
-        setMasterCheckDone(true);
+        setMasterCheckedToken('');
       });
       return () => {
         cancelled = true;
       };
     }
-    void Promise.resolve().then(() => {
-      if (!cancelled) setMasterCheckDone(false);
-    });
     readMasterFlag(accessToken).then((master) => {
       if (cancelled) return;
       setIsMasterUser(master);
-      setMasterCheckDone(true);
+      setMasterCheckedToken(accessToken);
     });
     return () => {
       cancelled = true;
@@ -625,21 +622,18 @@ export default function ScanPreviewApp({
       void Promise.resolve().then(() => {
         if (cancelled) return;
         setIsFoundingMember(false);
-        setPlanCheckDone(true);
+        setPlanCheckedToken('');
       });
       return () => {
         cancelled = true;
       };
     }
-    void Promise.resolve().then(() => {
-      if (!cancelled) setPlanCheckDone(false);
-    });
     void readSession().then(async ({ data }) => {
       const id = data.session?.user?.id;
       if (!id) {
         if (!cancelled) {
           setIsFoundingMember(false);
-          setPlanCheckDone(true);
+          setPlanCheckedToken(accessToken);
         }
         return;
       }
@@ -650,11 +644,11 @@ export default function ScanPreviewApp({
         .maybeSingle();
       if (cancelled) return;
       setIsFoundingMember(!error && isFoundingPlan(row?.plan_status));
-      setPlanCheckDone(true);
+      setPlanCheckedToken(accessToken);
     }).catch(() => {
       if (!cancelled) {
         setIsFoundingMember(false);
-        setPlanCheckDone(true);
+        setPlanCheckedToken(accessToken);
       }
     });
     return () => {
@@ -664,7 +658,7 @@ export default function ScanPreviewApp({
 
   const profileKey = family.profiles.map((profile) => `${profile.id}:${profile.created_at}`).join('|');
   const needsProfilePick = family.ready && pickerNeeded(family.profiles.length, family.activeId);
-  const dealsAccessReady = dealsPreview || (sessionReady && (!accessToken || (masterCheckDone && planCheckDone)));
+  const dealsAccessReady = dealsPreview || (sessionReady && (!accessToken || (masterCheckedToken === accessToken && planCheckedToken === accessToken)));
 
   useEffect(() => {
     if (!accessToken || !family.ready || needsProfilePick) return;

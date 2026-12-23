@@ -57,7 +57,7 @@ export function useSearchIndex(): {
       inFlight = true;
       fetchLiveProvisional().then((rows) => {
         const next = rows.map(presentRatingRecord);
-        const nextSignature = next.map((row) => `${row.id}:${row.verdict}:${row.productName}:${row.brand}`).join('|');
+        const nextSignature = JSON.stringify(next);
         lastSuccessAt = Date.now();
         if (!cancelled && nextSignature !== signature) {
           signature = nextSignature;

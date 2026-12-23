@@ -25,6 +25,27 @@ function writeHint(on: boolean) {
   }
 }
 
+function clearStoredAuthToken() {
+  try {
+    for (const key of Object.keys(window.localStorage)) {
+      if (/^sb-.*-auth-token/.test(key)) window.localStorage.removeItem(key);
+    }
+  } catch {
+    // Best effort after an explicit Sign out if the local sign-out timed out.
+  }
+}
+
+async function signOutLocally(): Promise<void> {
+  let timer: number | undefined;
+  const timeout = new Promise<'timeout'>((resolve) => {
+    timer = window.setTimeout(() => resolve('timeout'), 2000);
+  });
+  const signedOut = supabase.auth.signOut({ scope: 'local' }).then(() => 'done' as const).catch(() => 'done' as const);
+  const result = await Promise.race([signedOut, timeout]);
+  if (timer != null) window.clearTimeout(timer);
+  if (result === 'timeout') clearStoredAuthToken();
+}
+
 export default function ScannerAuthGate({
   children,
   signedOut,
@@ -139,7 +160,7 @@ export default function ScannerAuthGate({
             type="button"
             onClick={() => {
               writeHint(false);
-              void supabase.auth.signOut().finally(() => {
+              void signOutLocally().finally(() => {
                 setRecovering(false);
                 setSignedIn(false);
                 setReady(true);
