@@ -197,22 +197,26 @@ export default function ScanPreviewApp({
   );
 
   function remember(record: RatingRecord) {
+    setExtra((current) => {
+      const next = new Map(current);
+      next.set(record.id, record);
+      if (record.formulaId && !next.has(record.formulaId)) next.set(record.formulaId, record);
+      return next;
+    });
     void import('@/lib/ratings/useRatingCatalog').then(({ presentRatingRecord }) => {
       const shown = presentRatingRecord(record);
+      if (shown === record) return;
       setExtra((current) => {
+        const existing = current.get(record.id);
+        if (existing && existing !== record && existing.id !== record.id) return current;
         const next = new Map(current);
         next.set(shown.id, shown);
-        if (shown.formulaId && !next.has(shown.formulaId)) next.set(shown.formulaId, shown);
+        if (shown.formulaId && (!next.has(shown.formulaId) || next.get(shown.formulaId) === record)) {
+          next.set(shown.formulaId, shown);
+        }
         return next;
       });
-    }).catch(() => {
-      setExtra((current) => {
-        const next = new Map(current);
-        next.set(record.id, record);
-        if (record.formulaId && !next.has(record.formulaId)) next.set(record.formulaId, record);
-        return next;
-      });
-    });
+    }).catch(() => {});
   }
 
   function findListed(id: string): RatingRecord | undefined {
@@ -293,10 +297,11 @@ export default function ScanPreviewApp({
   }, [tab, searchState, productOpen, selectedId, dealHighlight]);
 
   useEffect(() => {
+    if (catalog.status !== 'ready' || catalog.categories.length === 0) return;
     const category = sanitizeCategory(searchState.selectedCategory, catalog.categories);
     if (category === searchState.selectedCategory) return;
     setSearchState((current) => ({ ...current, selectedCategory: category }));
-  }, [catalog.categories, searchState.selectedCategory]);
+  }, [catalog.status, catalog.categories, searchState.selectedCategory]);
 
   useEffect(() => {
     if (!productOpen || !selectedId) return;

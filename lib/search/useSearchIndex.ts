@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { mergeProvisionalRecords } from '@/lib/scan/liveCatalog';
+import { categoriesFromRecords } from '@/lib/search/categories';
 import { fetchSearchIndex } from '@/lib/search/searchIndex';
 import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
 
@@ -19,7 +20,6 @@ export function useSearchIndex(): {
   const [error, setError] = useState<string | null>(null);
   const [records, setRecords] = useState<RatingRecord[]>([]);
   const [live, setLive] = useState<RatingRecord[]>([]);
-  const [categories, setCategories] = useState<string[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -28,7 +28,7 @@ export function useSearchIndex(): {
         console.error('search cache failed', err instanceof Error ? err.message : 'unknown');
       });
     }
-    fetchSearchIndex().then(async (result) => {
+    fetchSearchIndex().then((result) => {
       if (cancelled) return;
       if (!result.ok) {
         setRecords([]);
@@ -36,14 +36,7 @@ export function useSearchIndex(): {
         setStatus('error');
         return;
       }
-      const [{ presentRatingRecord }, { categoriesFromRecords }] = await Promise.all([
-        import('@/lib/ratings/useRatingCatalog'),
-        import('@/lib/scan-preview/previewClient'),
-      ]);
-      if (cancelled) return;
-      const shown = result.records.map(presentRatingRecord);
-      setRecords(shown);
-      setCategories(categoriesFromRecords(shown));
+      setRecords(result.records);
       setError(null);
       setStatus('ready');
     });
@@ -62,14 +55,21 @@ export function useSearchIndex(): {
       if (background && lastSuccessAt > 0 && Date.now() - lastSuccessAt < 60_000) return;
       inFlight = true;
       fetchLiveProvisional().then(async (rows) => {
-        const { presentRatingRecord } = await import('@/lib/ratings/useRatingCatalog');
-        const next = rows.map(presentRatingRecord);
+        let next = rows;
+        try {
+          const { presentRatingRecord } = await import('@/lib/ratings/useRatingCatalog');
+          next = rows.map(presentRatingRecord);
+        } catch (err) {
+          console.error('provisional display overlay failed', err instanceof Error ? err.message : 'unknown');
+        }
         const nextSignature = JSON.stringify(next);
         lastSuccessAt = Date.now();
         if (!cancelled && nextSignature !== signature) {
           signature = nextSignature;
           setLive(next);
         }
+      }).catch((err) => {
+        console.error('provisional refresh failed', err instanceof Error ? err.message : 'unknown');
       }).finally(() => {
         inFlight = false;
       });
@@ -99,16 +99,7 @@ export function useSearchIndex(): {
     return map;
   }, [merged]);
 
-  useEffect(() => {
-    if (status !== 'ready') return;
-    let cancelled = false;
-    void import('@/lib/scan-preview/previewClient').then(({ categoriesFromRecords }) => {
-      if (!cancelled) setCategories(categoriesFromRecords(merged));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [merged, status]);
+  const categories = useMemo(() => categoriesFromRecords(merged), [merged]);
 
   return { status, error, records: merged, byId, categories };
 }
