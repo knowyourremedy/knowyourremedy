@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import dynamic from 'next/dynamic';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { touchLastActive } from '@/lib/account/lastActive';
 import { normalizeAmazonFnsku } from '@/lib/scan/amazonFnsku';
@@ -9,7 +10,6 @@ import { normalizeBarcode } from '@/lib/scan/outOfScope';
 import { fetchRatingByBarcode, fetchRatingById } from '@/lib/ratings/supabaseRatings';
 import { storedBarcodeMatches } from '@/lib/scan/liveCatalog';
 import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
-import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import { isParkedBrowseRecord } from '@/lib/scan-preview/parkedBrowseIds';
 import {
   getPreviewCabinetServerSnapshot,
@@ -30,7 +30,7 @@ import {
   subscribeStarredScans,
   togglePreviewCabinetId,
   type PreviouslyScannedItem,
-} from '@/lib/scan-preview/previewClient';
+} from '@/lib/scan-preview/previewStorage';
 import { useSearchIndex } from '@/lib/search/useSearchIndex';
 import { useFamilyProfiles, WhoChecking } from '@/components/account/FamilyProfileControls';
 import { nextProfileId, pickerNeeded, sameCabinetScope } from '@/lib/account/familyCabinet';
@@ -39,22 +39,25 @@ import { startAccountSync, swapCabinetScope } from '@/lib/account/syncCabinetHis
 import { readSession } from '@/lib/account/readSession';
 import { isFoundingPlan, showLiveDeals } from '@/lib/deals/dealsGate';
 import { supabase } from '@/lib/supabase';
-import CabinetScreen from './CabinetScreen';
-import HistoryScreen from './HistoryScreen';
-import PostScanProductScreen from './PostScanProductScreen';
-import ScanCamera from './ScanCamera';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import ScannerStage from './ScannerStage';
-import SearchScreen, { type SearchViewState } from './SearchScreen';
+import type { SearchViewState } from './SearchScreen';
 import { parseViewSearch, pushViewUrl, replaceViewUrl, sanitizeCategory, type ViewTab, type ViewUrlState } from '@/lib/scan/viewUrl';
 import { isSearchIndexStub } from '@/lib/search/searchIndex';
 import { AppHeader, AppTabBar } from '@/components/app/AppChrome';
-import DealsBannerScreen from './DealsBannerScreen';
-import DealsLiveScreen from './DealsLiveScreen';
 import { noteTrend } from '@/lib/deals/noteTrend';
-import { ScanMissScreen } from './ScanMissScreen';
-import PhotoSubmitScreen from './PhotoSubmitScreen';
-import InstantGradeFlow from './InstantGradeFlow';
+
+const screenLoading = () => <BrandLoadingScreen fill />;
+const CabinetScreen = dynamic(() => import('./CabinetScreen'), { loading: screenLoading });
+const HistoryScreen = dynamic(() => import('./HistoryScreen'), { loading: screenLoading });
+const PostScanProductScreen = dynamic(() => import('./PostScanProductScreen'), { loading: screenLoading });
+const ScanCamera = dynamic(() => import('./ScanCamera'), { ssr: false, loading: screenLoading });
+const SearchScreen = dynamic(() => import('./SearchScreen'), { loading: screenLoading });
+const DealsBannerScreen = dynamic(() => import('./DealsBannerScreen'), { loading: screenLoading });
+const DealsLiveScreen = dynamic(() => import('./DealsLiveScreen'), { loading: screenLoading });
+const ScanMissScreen = dynamic(() => import('./ScanMissScreen').then((mod) => mod.ScanMissScreen), { loading: screenLoading });
+const PhotoSubmitScreen = dynamic(() => import('./PhotoSubmitScreen'), { loading: screenLoading });
+const InstantGradeFlow = dynamic(() => import('./InstantGradeFlow'), { loading: screenLoading });
 
 const BRAND_GREEN = '#2d4a3e';
 const CANVAS = '#f1ece2';
@@ -194,12 +197,21 @@ export default function ScanPreviewApp({
   );
 
   function remember(record: RatingRecord) {
-    const shown = presentRatingRecord(record);
-    setExtra((current) => {
-      const next = new Map(current);
-      next.set(shown.id, shown);
-      if (shown.formulaId && !next.has(shown.formulaId)) next.set(shown.formulaId, shown);
-      return next;
+    void import('@/lib/ratings/useRatingCatalog').then(({ presentRatingRecord }) => {
+      const shown = presentRatingRecord(record);
+      setExtra((current) => {
+        const next = new Map(current);
+        next.set(shown.id, shown);
+        if (shown.formulaId && !next.has(shown.formulaId)) next.set(shown.formulaId, shown);
+        return next;
+      });
+    }).catch(() => {
+      setExtra((current) => {
+        const next = new Map(current);
+        next.set(record.id, record);
+        if (record.formulaId && !next.has(record.formulaId)) next.set(record.formulaId, record);
+        return next;
+      });
     });
   }
 

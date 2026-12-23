@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import ScanPreviewApp from '@/components/scan/ScanPreviewApp';
+import ScanPreviewAppLoader from '@/components/scan/ScanPreviewAppLoader';
 import ScannerAuthGate from '@/components/scan/ScannerAuthGate';
 import { isMaster } from '@/lib/auth/master';
 import { parseViewSearch } from '@/lib/scan/viewUrl';
@@ -27,7 +27,7 @@ export default async function ScanPreviewPage({
 
   return (
     <ScannerAuthGate>
-      <ScanPreviewApp
+      <ScanPreviewAppLoader
         initialBarcode={initialBarcode}
         initialMaster={isMaster(null)}
         initialView={parseViewSearch(query.toString())}

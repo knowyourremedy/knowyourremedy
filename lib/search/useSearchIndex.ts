@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import { mergeProvisionalRecords } from '@/lib/scan/liveCatalog';
-import { categoriesFromRecords } from '@/lib/scan-preview/previewClient';
-import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
 import { fetchSearchIndex } from '@/lib/search/searchIndex';
 import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
 
@@ -21,6 +19,7 @@ export function useSearchIndex(): {
   const [error, setError] = useState<string | null>(null);
   const [records, setRecords] = useState<RatingRecord[]>([]);
   const [live, setLive] = useState<RatingRecord[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -29,7 +28,7 @@ export function useSearchIndex(): {
         console.error('search cache failed', err instanceof Error ? err.message : 'unknown');
       });
     }
-    fetchSearchIndex().then((result) => {
+    fetchSearchIndex().then(async (result) => {
       if (cancelled) return;
       if (!result.ok) {
         setRecords([]);
@@ -37,7 +36,14 @@ export function useSearchIndex(): {
         setStatus('error');
         return;
       }
-      setRecords(result.records);
+      const [{ presentRatingRecord }, { categoriesFromRecords }] = await Promise.all([
+        import('@/lib/ratings/useRatingCatalog'),
+        import('@/lib/scan-preview/previewClient'),
+      ]);
+      if (cancelled) return;
+      const shown = result.records.map(presentRatingRecord);
+      setRecords(shown);
+      setCategories(categoriesFromRecords(shown));
       setError(null);
       setStatus('ready');
     });
@@ -55,7 +61,8 @@ export function useSearchIndex(): {
       if (inFlight) return;
       if (background && lastSuccessAt > 0 && Date.now() - lastSuccessAt < 60_000) return;
       inFlight = true;
-      fetchLiveProvisional().then((rows) => {
+      fetchLiveProvisional().then(async (rows) => {
+        const { presentRatingRecord } = await import('@/lib/ratings/useRatingCatalog');
         const next = rows.map(presentRatingRecord);
         const nextSignature = JSON.stringify(next);
         lastSuccessAt = Date.now();
@@ -92,7 +99,16 @@ export function useSearchIndex(): {
     return map;
   }, [merged]);
 
-  const categories = useMemo(() => categoriesFromRecords(merged), [merged]);
+  useEffect(() => {
+    if (status !== 'ready') return;
+    let cancelled = false;
+    void import('@/lib/scan-preview/previewClient').then(({ categoriesFromRecords }) => {
+      if (!cancelled) setCategories(categoriesFromRecords(merged));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [merged, status]);
 
   return { status, error, records: merged, byId, categories };
 }
