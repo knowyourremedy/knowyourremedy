@@ -75,6 +75,20 @@ function rankSnapshot(
   };
 }
 
+const usePillStyle: CSSProperties = {
+  display: 'inline-block',
+  marginTop: '6px',
+  padding: '3px 9px',
+  borderRadius: '999px',
+  background: '#f5ede0',
+  border: '1px solid rgba(107, 79, 42, 0.22)',
+  fontSize: '0.75rem',
+  fontWeight: 700,
+  lineHeight: 1.25,
+  color: OAK_INK,
+  letterSpacing: '0.005em',
+};
+
 const offerPillStyle: CSSProperties = {
   display: 'inline-flex',
   alignItems: 'center',
@@ -237,17 +251,27 @@ function DealCard({
           ) : null}
         </div>
         <div style={{ minWidth: 0, flex: 1 }}>
-          <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: MUTED }}>
-            {row.product.brand}
-          </div>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 4 }}>
-          <h3
-            style={{
-              margin: 0,
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+            <div style={{
               flex: 1,
               minWidth: 0,
-              fontSize: '1rem',
-              lineHeight: 1.25,
+              fontSize: '1.12rem',
+              fontWeight: 800,
+              lineHeight: 1.18,
+              letterSpacing: '-0.015em',
+              color: '#111111',
+            }}
+            >
+              {row.product.brand}
+            </div>
+            {onOpen ? <DealChevron /> : null}
+          </div>
+          <h3
+            style={{
+              margin: '3px 0 0',
+              fontSize: '0.92rem',
+              fontWeight: 500,
+              lineHeight: 1.28,
               color: INK,
               userSelect: 'none',
               WebkitUserSelect: 'none',
@@ -269,10 +293,8 @@ function DealCard({
           >
             {row.product.productName}
           </h3>
-          {onOpen ? <DealChevron /> : null}
-          </div>
           {usedFor ? (
-            <div style={{ marginTop: 4, fontSize: '0.78rem', fontWeight: 600, color: '#3f6150' }}>{usedFor}</div>
+            <div style={usePillStyle}>{usedFor}</div>
           ) : null}
           {row.cleanSwap ? (
             <div style={{ marginTop: 6, fontSize: '0.72rem', fontWeight: 700, color: GREEN }}>Clean swap</div>
@@ -478,7 +500,7 @@ function BrandDealRow({
             {onOpen ? <DealChevron /> : null}
           </div>
           {usedFor ? (
-            <div style={{ marginTop: 3, fontSize: '0.78rem', fontWeight: 500, color: MUTED }}>{usedFor}</div>
+            <div style={usePillStyle}>{usedFor}</div>
           ) : null}
           {row.offer.offerType === 'percent' ? (
             <div style={{ marginTop: 6, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
