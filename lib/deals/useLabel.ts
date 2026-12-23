@@ -25,7 +25,10 @@ const ACTIVE_LABELS: readonly [string, string][] = [
   ['coq10', 'Heart health support'],
   ['psyllium', 'Digestive support'],
   ['cranberry', 'Urinary health support'],
-  ['valerian', 'Sleep support'],
+  ['valerian', 'Traditionally used for sleep'],
+  ['witch hazel', 'Traditional use: topical astringent (skin only)'],
+  ['hamamelis', 'Traditional use: topical astringent (skin only)'],
+  ['damiana', 'Traditional herbal use'],
   ['ginkgo', 'Memory support'],
   ['biotin', 'Hair, skin & nails support'],
   ['calcium', 'Bone support'],
@@ -74,13 +77,21 @@ function activeLabel(name: string): string | null {
   return null;
 }
 
+const BLANK_HERBS = ['rue', 'wild geranium'] as const;
+
+function namesBlankHerb(text: string): boolean {
+  const hay = plain(text);
+  return BLANK_HERBS.some((phrase) => phraseHit(hay, phrase));
+}
+
 /** Use label for a Deal$ card. Null means the card shows no line under the name. */
-export function dealUseLabel(category: string, actives: readonly string[]): string | null {
+export function dealUseLabel(category: string, actives: readonly string[], productName = ''): string | null {
   const fromCategory = CATEGORY_LABELS[categoryKey(category)];
   if (fromCategory) return fromCategory;
+  if (namesBlankHerb(productName) || actives.some((active) => namesBlankHerb(active))) return null;
   for (const active of actives) {
     const label = activeLabel(active);
     if (label) return label;
   }
-  return null;
+  return activeLabel(productName);
 }

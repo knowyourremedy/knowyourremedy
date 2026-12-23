@@ -9,7 +9,7 @@ import { loadActiveDeals, loadDealProducts } from '@/lib/deals/loadDeals';
 import { noteTrend } from '@/lib/deals/noteTrend';
 import { offerHelper, offerLabel } from '@/lib/deals/offers';
 import { dealUseLabel } from '@/lib/deals/useLabel';
-import { categoryCounts, keyText, rankCabinetDeals, rankCleanDeals, rankTopDeals, type DealSignals } from '@/lib/deals/rankDeals';
+import { bestEffectivePct, brandStoreLine, brandStores, categoryCounts, keyText, rankCabinetDeals, rankCleanDeals, rankTopDeals, type DealSignals } from '@/lib/deals/rankDeals';
 import type { DealOffer, DealProduct, DealPromo, FeedItem, RankedDeal } from '@/lib/deals/types';
 const GREEN = '#2d4a3e';
 const BLUE = '#1D4ED8';
@@ -177,7 +177,7 @@ function DealCard({
 }) {
   const timer = useRef<number | null>(null);
   const copied = useRef(false);
-  const usedFor = dealUseLabel(row.product.category, row.product.actives);
+  const usedFor = dealUseLabel(row.product.category, row.product.actives, row.product.productName);
   const usable = row.product.verdict === 'caution';
   const checked = updatedAgo(row.offer.lastCheckedAt) ?? updatedAgo(row.offer.createdAt);
   function clearHold() {
@@ -351,7 +351,7 @@ function DealCard({
           WebkitAppearance: 'none',
         }}
       >
-        View deal
+        View deal$
       </a>
     </article>
   );
@@ -364,7 +364,9 @@ function feedProducts(items: FeedItem[]): RankedDeal[] {
 function filterFeed(item: FeedItem, category: string): FeedItem[] {
   if (item.kind === 'product') return item.deal.product.category === category ? [item] : [];
   const products = item.products.filter((row) => row.product.category === category);
-  return products.length > 0 ? [{ ...item, products }] : [];
+  if (products.length === 0) return [];
+  if (products.length === 1) return [{ kind: 'product', deal: products[0] }];
+  return [{ ...item, products }];
 }
 
 function rememberStore(names: Map<string, string>, storeName: string) {
@@ -383,7 +385,7 @@ function checkedStores(hold: Hold): string {
   const names = new Map<string, string>();
   for (const item of hold.top) {
     if (item.kind === 'brand') {
-      rememberStore(names, item.promo.storeName);
+      if (item.promo) rememberStore(names, item.promo.storeName);
       for (const row of item.products) rememberDeal(names, row);
     } else {
       rememberDeal(names, item.deal);
@@ -408,155 +410,259 @@ function DealFootnote({ stores }: { stores: string }) {
       textAlign: 'left',
     }}
     >
-      {`Deals from the stores we check: ${stores}. Prices and stock can change, so confirm at checkout.`}
+      {`Deal$ from the stores we check: ${stores}. Prices and stock can change, so confirm at checkout.`}
     </p>
   );
 }
 
-function BrandPromoCard({
+function gradePill(usable: boolean) {
+  return (
+    <span style={{
+      fontSize: '11.5px',
+      fontWeight: 700,
+      lineHeight: 1.2,
+      borderRadius: 999,
+      padding: '2px 8px',
+      background: usable ? '#f3ead8' : '#eef5ef',
+      border: usable ? '1px solid #e0d0b4' : '1px solid rgba(45, 74, 62, 0.28)',
+      color: usable ? OAK_INK : GREEN,
+    }}
+    >
+      {usable ? 'Usable' : 'Clean'}
+    </span>
+  );
+}
+
+function BrandDealRow({
+  row,
+  onOpen,
+  lit,
+}: {
+  row: RankedDeal;
+  onOpen?: (id: string) => void;
+  lit: boolean;
+}) {
+  const usedFor = dealUseLabel(row.product.category, row.product.actives, row.product.productName);
+  const usable = row.product.verdict === 'caution';
+  const checked = updatedAgo(row.offer.lastCheckedAt) ?? updatedAgo(row.offer.createdAt);
+  return (
+    <article
+      id={`deal-card-${row.product.id}`}
+      data-deal-products={row.product.id}
+      onClick={() => onOpen?.(row.product.id)}
+      style={{
+        background: '#fff',
+        border: '1px solid rgba(45, 74, 62, 0.08)',
+        borderRadius: 16,
+        padding: '0.75rem',
+        boxShadow: lit ? '0 0 0 2px #2d4a3e' : 'none',
+        cursor: onOpen ? 'pointer' : 'default',
+      }}
+    >
+      <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+          <DealProductImage
+            id={row.product.id}
+            brand={row.product.brand}
+            productName={row.product.productName}
+            imageUrl={row.product.imageUrl}
+            size={52}
+          />
+          {gradePill(usable)}
+        </div>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+            <div style={{ flex: 1, minWidth: 0, fontSize: '0.95rem', fontWeight: 750, lineHeight: 1.25, color: '#111111' }}>
+              {row.product.productName}
+            </div>
+            {onOpen ? <DealChevron /> : null}
+          </div>
+          {usedFor ? (
+            <div style={{ marginTop: 3, fontSize: '0.78rem', fontWeight: 500, color: MUTED }}>{usedFor}</div>
+          ) : null}
+          {row.offer.offerType === 'percent' ? (
+            <div style={{ marginTop: 6, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+              {row.offer.salePrice != null ? (
+                <span style={{ fontSize: '1.05rem', fontWeight: 750, color: '#111111' }}>{money(row.offer.salePrice)}</span>
+              ) : null}
+              {row.offer.regularPrice != null && row.offer.salePrice != null && row.offer.regularPrice > row.offer.salePrice ? (
+                <span style={{ fontSize: '0.82rem', color: MUTED, textDecoration: 'line-through' }}>{money(row.offer.regularPrice)}</span>
+              ) : null}
+              {row.offer.pctOff >= 1 ? (
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, color: BLUE }}>{Math.round(row.offer.pctOff)}% off</span>
+              ) : null}
+            </div>
+          ) : (
+            <div style={{ marginTop: 6 }}>
+              {row.offer.regularPrice != null ? (
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '1.05rem', fontWeight: 750, color: '#111111' }}>{money(row.offer.regularPrice)}</span>
+                  <span style={{ fontSize: '0.75rem', color: MUTED }}>Regular price</span>
+                </div>
+              ) : null}
+              <div style={{ marginTop: 4 }}>
+                <span style={offerPillStyle}>{offerLabel(row.offer.offerType, row.offer.offerText)}</span>
+              </div>
+            </div>
+          )}
+          <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 700, color: GREEN }}>{row.offer.storeName}</div>
+              {checked ? <div style={{ fontSize: '0.72rem', color: MUTED }}>{`Updated ${checked}`}</div> : null}
+            </div>
+            <a
+              href={row.offer.productUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(event) => {
+                event.stopPropagation();
+                noteTrend({
+                  kind: 'deal_click',
+                  productId: row.product.id,
+                  brand: row.product.brand,
+                  category: row.product.category,
+                  activeName: row.product.actives[0] ?? '',
+                });
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                minHeight: 34,
+                padding: '0 12px',
+                borderRadius: 10,
+                background: BLUE,
+                color: '#fff',
+                fontWeight: 700,
+                fontSize: '0.78rem',
+                textDecoration: 'none',
+              }}
+            >
+              View deal$
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function BrandDealCard({
   item,
   onOpen,
-  lit = false,
+  highlightId = null,
 }: {
   item: Extract<FeedItem, { kind: 'brand' }>;
   onOpen?: (id: string) => void;
-  lit?: boolean;
+  highlightId?: string | null;
 }) {
-  const [open, setOpen] = useState(false);
-  const [showAll, setShowAll] = useState(false);
   const products = item.products;
   const count = products.length;
+  const targetIndex = highlightId ? products.findIndex((row) => row.product.id === highlightId) : -1;
+  const [open, setOpen] = useState(targetIndex >= 0);
+  const [showAll, setShowAll] = useState(targetIndex >= 4);
   const visible = showAll ? products : products.slice(0, 4);
-  const label = offerLabel(item.promo.offerType, item.promo.offerText);
-  const helper = offerHelper(item.promo.offerType);
-  const checked = updatedAgo(item.promo.lastCheckedAt) ?? updatedAgo(item.promo.createdAt);
-  const single = count === 1 ? products[0] : null;
+  const allClean = products.every((row) => row.product.verdict === 'clean');
+  const stores = brandStoreLine(brandStores(products));
+  const best = Math.round(bestEffectivePct(products));
+  const photo = products[0];
   return (
     <article
       data-deal-products={products.map((row) => row.product.id).join(' ')}
-      onClick={() => {
-        if (single) onOpen?.(single.product.id);
-      }}
       style={{
-      background: '#fff',
-      border: '1px solid rgba(45, 74, 62, 0.08)',
-      borderRadius: 16,
-      padding: '0.85rem',
-      boxShadow: lit ? '0 0 0 2px #2d4a3e' : '0 8px 22px rgba(45, 74, 62, 0.05)',
-      cursor: single && onOpen ? 'pointer' : 'default',
-    }}
+        background: '#fff',
+        border: '1px solid rgba(45, 74, 62, 0.08)',
+        borderRadius: 18,
+        padding: '0.9rem',
+        boxShadow: '0 8px 22px rgba(45, 74, 62, 0.05)',
+      }}
     >
-      <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.06em', color: MUTED }}>BRAND-WIDE PROMO</div>
-      <div style={{ display: 'flex', gap: 12, marginTop: 8, alignItems: 'flex-start' }}>
-        <DealProductImage id={item.promo.id} brand={item.promo.brand} productName={item.promo.brand} imageUrl="" />
-        <div style={{ minWidth: 0, flex: 1 }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-            <h3 style={{ margin: 0, flex: 1, minWidth: 0, fontSize: '1rem', lineHeight: 1.25, color: INK }}>{`${item.promo.brand} · ${label}`}</h3>
-            {single && onOpen ? <DealChevron /> : null}
+      <div style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+          <div style={{ background: '#fff', borderRadius: 14, border: '1px solid rgba(45, 74, 62, 0.08)', padding: 4 }}>
+            <DealProductImage
+              id={photo.product.id}
+              brand={photo.product.brand}
+              productName={photo.product.productName}
+              imageUrl={photo.product.imageUrl}
+              size={56}
+            />
           </div>
-          <div style={{ marginTop: 4, fontSize: '0.78rem', color: MUTED }}>{`at ${item.promo.storeName} · ${count} Clean products`}</div>
-          {helper ? <div style={{ marginTop: 4, fontSize: '0.75rem', color: MUTED }}>{helper}</div> : null}
+          {allClean ? gradePill(false) : null}
         </div>
+        <div style={{ minWidth: 0, flex: 1 }}>
+          <div style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.2, color: '#111111' }}>{item.brand}</div>
+          <div style={{ marginTop: 3, fontSize: '0.95rem', fontWeight: 800, color: BLUE }}>{`Up to ${best}% off`}</div>
+          {stores ? <div style={{ marginTop: 3, fontSize: '0.78rem', color: MUTED }}>{stores}</div> : null}
+        </div>
+        {!open ? (
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6, flexShrink: 0 }}>
+            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#15803D' }}>{`${count} deal$`}</div>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              style={{
+                minHeight: 36,
+                padding: '0 10px',
+                borderRadius: 12,
+                border: '1.5px solid #2d4a3e',
+                background: '#fff',
+                color: GREEN,
+                fontWeight: 700,
+                fontFamily: 'inherit',
+                fontSize: '0.78rem',
+                WebkitAppearance: 'none',
+              }}
+            >
+              See deal$ ▾
+            </button>
+          </div>
+        ) : null}
       </div>
-      <div style={{ marginTop: 12, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
-        <span style={{ fontSize: '15.5px', fontWeight: 700, color: GREEN }}>{item.promo.storeName}</span>
-        {checked ? <span style={{ fontSize: 12, color: MUTED, flexShrink: 0 }}>{`Updated ${checked}`}</span> : null}
-      </div>
-      <button
-        type="button"
-        onClick={(event) => {
-          event.stopPropagation();
-          setOpen((value) => !value);
-        }}
-        style={{
-          marginTop: 6,
-          width: '100%',
-          height: 42,
-          boxSizing: 'border-box',
-          borderRadius: 12,
-          border: '1.5px solid #2d4a3e',
-          background: 'transparent',
-          color: GREEN,
-          fontWeight: 700,
-          fontFamily: 'inherit',
-          WebkitAppearance: 'none',
-        }}
-      >
-        {open ? 'Hide products ▴' : `See ${count} products ▾`}
-      </button>
       {open ? (
-        <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
-          {visible.map((row) => (
-            <div key={row.product.id} style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-              <DealProductImage
-                id={row.product.id}
-                brand={row.product.brand}
-                productName={row.product.productName}
-                imageUrl={row.product.imageUrl}
-                size={44}
-              />
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontSize: '0.86rem', lineHeight: 1.3, color: INK }}>{row.product.productName}</div>
-                <div style={{ marginTop: 4, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: 700, color: INK }}>
-                    {money(row.offer.offerType === 'percent' ? (row.offer.salePrice ?? row.offer.regularPrice ?? 0) : (row.offer.regularPrice ?? 0))}
-                  </span>
-                  <span style={{
-                    fontSize: '11.5px',
-                    fontWeight: 700,
-                    color: GREEN,
-                    background: '#eef5ef',
-                    border: '1px solid rgba(45, 74, 62, 0.28)',
-                    borderRadius: 999,
-                    padding: '1px 6px',
-                  }}
-                  >
-                    Clean
-                  </span>
-                </div>
-                <a
-                  href={row.offer.productUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    noteTrend({
-                      kind: 'deal_click',
-                      productId: row.product.id,
-                      brand: row.product.brand,
-                      category: row.product.category,
-                      activeName: row.product.actives[0] ?? '',
-                    });
-                  }}
-                  style={{
-                    marginTop: 6,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    minHeight: 32,
-                    padding: '0 12px',
-                    borderRadius: 8,
-                    background: BLUE,
-                    color: '#fff',
-                    fontWeight: 700,
-                    fontSize: '0.78rem',
-                    textDecoration: 'none',
-                  }}
+        <>
+          <button
+            type="button"
+            onClick={() => { setOpen(false); setShowAll(false); }}
+            style={{
+              marginTop: 12,
+              width: '100%',
+              height: 42,
+              boxSizing: 'border-box',
+              borderRadius: 12,
+              border: '1.5px solid #2d4a3e',
+              background: '#fff',
+              color: GREEN,
+              fontWeight: 700,
+              fontFamily: 'inherit',
+              WebkitAppearance: 'none',
+            }}
+          >
+            Hide deal$ ▲
+          </button>
+          <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
+            {visible.map((row) => (
+              <BrandDealRow key={row.product.id} row={row} onOpen={onOpen} lit={highlightId === row.product.id} />
+            ))}
+            {count > 4 ? (
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
+                <span style={{ fontSize: '0.75rem', color: MUTED }}>
+                  {showAll
+                    ? `${count} of ${count} ${allClean ? 'Clean ' : ''}deal$`
+                    : `Showing 4 of ${count} ${allClean ? 'Clean ' : ''}deal$`}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowAll((value) => !value)}
+                  style={{ border: 'none', background: 'transparent', color: GREEN, fontWeight: 700, fontFamily: 'inherit', minHeight: 32 }}
                 >
-                  View deal
-                </a>
+                  {showAll ? 'Show fewer' : `Show all ${count}`}
+                </button>
               </div>
-            </div>
-          ))}
-          {count > 4 && !showAll ? (
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
-              <span style={{ fontSize: '0.75rem', color: MUTED }}>{`Showing 4 of ${count} Clean products`}</span>
-              <button type="button" onClick={(event) => { event.stopPropagation(); setShowAll(true); }} style={{ border: 'none', background: 'transparent', color: GREEN, fontWeight: 700, fontFamily: 'inherit', minHeight: 32 }}>
-                Show all
-              </button>
-            </div>
-          ) : null}
-        </div>
+            ) : null}
+          </div>
+        </>
       ) : null}
     </article>
   );
@@ -605,7 +711,8 @@ export default function DealsLiveScreen({
   useEffect(() => {
     if (!visible || !highlightId || !ready || subtab !== 'clean' || chip !== 'top' || category) return undefined;
     const timer = window.setTimeout(() => {
-      const node = document.querySelector(`[data-deal-products~="${CSS.escape(highlightId)}"]`);
+      const node = document.getElementById(`deal-card-${highlightId}`)
+        ?? document.querySelector(`[data-deal-products~="${CSS.escape(highlightId)}"]`);
       if (!node) return;
       node.scrollIntoView({ block: 'center', behavior: 'smooth' });
       setLit(highlightId);
@@ -747,7 +854,7 @@ export default function DealsLiveScreen({
         </div>
 
         {loading && !ready ? (
-          <p style={{ marginTop: 28, color: MUTED, textAlign: 'center' }}>Loading deals…</p>
+          <p style={{ marginTop: 28, color: MUTED, textAlign: 'center' }}>Loading deal$…</p>
         ) : null}
 
         {ready && subtab === 'clean' ? (
@@ -782,7 +889,7 @@ export default function DealsLiveScreen({
                 }}
               >
               {([
-                ['top', 'Top Deals'],
+                ['top', 'Top Deal$'],
                 ['picked', 'Picked for You'],
               ] as const).map(([key, label]) => (
                 <button
@@ -818,13 +925,13 @@ export default function DealsLiveScreen({
               </div>
             </div>
             {(chip === 'picked' ? shownPicked.length : shownTop.length) === 0 ? (
-              <Empty text="No deals yet. Check back soon." />
+              <Empty text="No deal$ yet. Check back soon." />
             ) : (
               <div style={{ display: 'grid', gap: 12, marginTop: 14 }}>
                 {chip === 'picked'
                   ? shownPicked.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} onOpen={onOpenProduct} lit={lit === row.product.id} />)
                   : shownTop.map((item) => item.kind === 'brand'
-                    ? <BrandPromoCard key={item.promo.id} item={item} onOpen={onOpenProduct} lit={item.products.some((row) => row.product.id === lit)} />
+                    ? <BrandDealCard key={item.brand} item={item} onOpen={onOpenProduct} highlightId={lit ?? highlightId} />
                     : <DealCard key={item.deal.product.id} row={item.deal} showGrade onCopied={showCopied} onOpen={onOpenProduct} lit={lit === item.deal.product.id} />)}
               </div>
             )}

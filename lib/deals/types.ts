@@ -54,4 +54,4 @@ export type RankedDeal = {
 
 export type FeedItem =
   | { kind: 'product'; deal: RankedDeal }
-  | { kind: 'brand'; promo: DealPromo; products: RankedDeal[] };
+  | { kind: 'brand'; brand: string; promo: DealPromo | null; products: RankedDeal[] };
