@@ -44,17 +44,42 @@ import ScannerStage from './ScannerStage';
 import type { SearchViewState } from './SearchScreen';
 import { parseViewSearch, pushViewUrl, replaceViewUrl, sanitizeCategory, type ViewTab, type ViewUrlState } from '@/lib/scan/viewUrl';
 import { isSearchIndexStub } from '@/lib/search/searchIndex';
-import { AppHeader, AppTabBar } from '@/components/app/AppChrome';
+import { AppHeader, AppTabBar, type AppTab } from '@/components/app/AppChrome';
 import { noteTrend } from '@/lib/deals/noteTrend';
 
 const screenLoading = () => <BrandLoadingScreen fill />;
-const CabinetScreen = dynamic(() => import('./CabinetScreen'), { loading: screenLoading });
-const HistoryScreen = dynamic(() => import('./HistoryScreen'), { loading: screenLoading });
-const PostScanProductScreen = dynamic(() => import('./PostScanProductScreen'), { loading: screenLoading });
+
+function memoizeScreenLoader<T>(load: () => Promise<T>): () => Promise<T> {
+  let pending: Promise<T> | null = null;
+  return () => {
+    if (!pending) {
+      pending = load().catch((err) => {
+        pending = null;
+        throw err;
+      });
+    }
+    return pending;
+  };
+}
+
+function warmQuietly(load: () => Promise<unknown>) {
+  void load().catch(() => {});
+}
+
+const loadSearchScreen = memoizeScreenLoader(() => import('./SearchScreen'));
+const loadHistoryScreen = memoizeScreenLoader(() => import('./HistoryScreen'));
+const loadCabinetScreen = memoizeScreenLoader(() => import('./CabinetScreen'));
+const loadPostScanProductScreen = memoizeScreenLoader(() => import('./PostScanProductScreen'));
+const loadDealsLiveScreen = memoizeScreenLoader(() => import('./DealsLiveScreen'));
+const loadDealsBannerScreen = memoizeScreenLoader(() => import('./DealsBannerScreen'));
+
+const CabinetScreen = dynamic(loadCabinetScreen, { loading: screenLoading });
+const HistoryScreen = dynamic(loadHistoryScreen, { loading: screenLoading });
+const PostScanProductScreen = dynamic(loadPostScanProductScreen, { loading: screenLoading });
 const ScanCamera = dynamic(() => import('./ScanCamera'), { ssr: false, loading: screenLoading });
-const SearchScreen = dynamic(() => import('./SearchScreen'), { loading: screenLoading });
-const DealsBannerScreen = dynamic(() => import('./DealsBannerScreen'), { loading: screenLoading });
-const DealsLiveScreen = dynamic(() => import('./DealsLiveScreen'), { loading: screenLoading });
+const SearchScreen = dynamic(loadSearchScreen, { loading: screenLoading });
+const DealsBannerScreen = dynamic(loadDealsBannerScreen, { loading: screenLoading });
+const DealsLiveScreen = dynamic(loadDealsLiveScreen, { loading: screenLoading });
 const ScanMissScreen = dynamic(() => import('./ScanMissScreen').then((mod) => mod.ScanMissScreen), { loading: screenLoading });
 const PhotoSubmitScreen = dynamic(() => import('./PhotoSubmitScreen'), { loading: screenLoading });
 const InstantGradeFlow = dynamic(() => import('./InstantGradeFlow'), { loading: screenLoading });
@@ -713,6 +738,58 @@ export default function ScanPreviewApp({
     dealsPreview,
   });
 
+  function warmTab(next: AppTab) {
+    if (next === 'search') warmQuietly(loadSearchScreen);
+    else if (next === 'history') warmQuietly(loadHistoryScreen);
+    else if (next === 'cabinet') warmQuietly(loadCabinetScreen);
+    else if (next === 'deals') {
+      if (!dealsAccessReady) {
+        warmQuietly(loadDealsLiveScreen);
+        warmQuietly(loadDealsBannerScreen);
+        return;
+      }
+      warmQuietly(liveDeals ? loadDealsLiveScreen : loadDealsBannerScreen);
+    }
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    const warmMainTabs = () => {
+      void (async () => {
+        await loadSearchScreen().catch(() => {});
+        if (cancelled) return;
+        await loadHistoryScreen().catch(() => {});
+        if (cancelled) return;
+        await loadCabinetScreen().catch(() => {});
+        if (cancelled) return;
+        await loadPostScanProductScreen().catch(() => {});
+      })();
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(() => {
+        if (!cancelled) warmMainTabs();
+      }, { timeout: 400 });
+    } else {
+      timeoutId = window.setTimeout(() => {
+        if (!cancelled) warmMainTabs();
+      }, 300);
+    }
+    return () => {
+      cancelled = true;
+      if (idleId !== undefined && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!dealsAccessReady) return;
+    warmQuietly(liveDeals ? loadDealsLiveScreen : loadDealsBannerScreen);
+  }, [dealsAccessReady, liveDeals]);
+
   const desktopFrame = useSyncExternalStore(
     (onChange) => {
       const query = window.matchMedia('(min-width: 431px)');
@@ -1052,7 +1129,7 @@ export default function ScanPreviewApp({
           )}
 
           {!cameraOpen && !needsProfilePick ? (
-            <AppTabBar active={tab} onSelect={goTab} />
+            <AppTabBar active={tab} onSelect={goTab} onWarm={warmTab} />
           ) : null}
         </div>
       </div>
