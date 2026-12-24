@@ -225,9 +225,11 @@ function tabStyle(active: boolean): CSSProperties {
 export function AppTabBar({
   active,
   onSelect,
+  onWarm,
 }: {
   active: AppTab | null;
   onSelect?: (tab: ScannerTab) => void;
+  onWarm?: (tab: AppTab) => void;
 }) {
   return (
     <nav aria-label="App" style={{
@@ -249,8 +251,18 @@ export function AppTabBar({
           </span>
         );
         if (onSelect) {
+          const warm = () => onWarm?.(item.key);
           return (
-            <button key={item.key} type="button" onClick={() => onSelect(item.key)} aria-current={selected ? 'page' : undefined} style={tabStyle(selected)}>
+            <button
+              key={item.key}
+              type="button"
+              onClick={() => onSelect(item.key)}
+              onPointerDown={warm}
+              onFocus={warm}
+              onMouseEnter={warm}
+              aria-current={selected ? 'page' : undefined}
+              style={tabStyle(selected)}
+            >
               {icon}
               {label}
             </button>
