@@ -435,6 +435,8 @@ function aliasTokens(cell: string, title: string): string[] {
   const pieces = /copolymer|acrylamide|acrylates/i.test(cell) ? cell.split(',') : cell.split(/[,/]/);
   return pieces.map(cleanToken).filter((name) => {
     if (!keepToken(name)) return false;
+    // "(Sept 28, 2026)" splits on the comma. The year half is not an ingredient.
+    if (/^2026\b/.test(norm(name))) return false;
     if (/^caramel colour$/i.test(name)) return false;
     if (/caramel color,\s*confirmed class/i.test(title) && /^caramel color$/i.test(name)) return false;
     return true;

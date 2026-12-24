@@ -11,6 +11,29 @@ function assertClean(line: string) {
   }
 }
 
+for (const line of [
+  'softgel gelatin',
+  'soft gel gelatin',
+  'softgel (gelatin)',
+  'Softgel (Gelatin)',
+  'Softgel (Gelatin, Glycerin)',
+  'Softgel (Gelatin and Glycerin)',
+  'softgel (gelatin, glycerin, purified water)',
+  'Softgel (Gelatin, Glycerin, Water)',
+  'Veggie Softgel',
+  'Softgel (Caramel color, Gelatin, Glycerine, Water)',
+]) {
+  assertClean(line);
+}
+
+const unknownSoftgel = graded('softgel (gelatin, totally_unknown_xyz)');
+if (unknownSoftgel.graded || unknownSoftgel.unknown.length === 0 || unknownSoftgel.readFailures.length > 0) {
+  throw new Error(`unknown softgel inner did not block ${unknownSoftgel.verdict} unknown=${unknownSoftgel.unknown.join('|')} retake=${unknownSoftgel.readFailures.join('|')}`);
+}
+if (splitLockedCompound('softgel (gelatin, totally_unknown_xyz)') !== null) {
+  throw new Error('unknown softgel inner was split');
+}
+
 assertClean('vegetarian capsule (cellulose, water)');
 assertClean('vegetarian capsules (cellulose, water)');
 assertClean('pullulan capsule (pullulan)');

@@ -575,8 +575,14 @@ function formLockedTier(key: string, form?: string): RiskLevel | undefined {
   return undefined;
 }
 
+/** Softgel gelatin shells use the existing Clean gelatin row. */
+function softgelGelatinKey(key: string): string {
+  if (key === 'softgel gelatin' || key === 'soft gel gelatin') return 'gelatin';
+  return key;
+}
+
 function classify(raw: string, unclear: boolean, form?: string, context?: InstantGradeContext): Classified {
-  const key = normalizeIngredient(raw);
+  const key = softgelGelatinKey(normalizeIngredient(raw));
   if (!key || isFootnote(raw)) return { kind: 'unknown', text: '' };
   const mapped = INSTANT_LOCKS[key];
   // A locked token keeps its lock. Form grades an unsettled oil, and it
@@ -833,10 +839,34 @@ function lockedPieces(baseRaw: string, innerParts: string[]): string[] | null {
  * A line that is itself one lock, such as Beta-Carotene (color), stays whole.
  * An unknown piece stays inside the original line so the grade stays blocked.
  */
+function softgelInnerPieces(inner: string): string[] {
+  return inner
+    .split(/\s*,\s*|\s+\band\b\s+/i)
+    .map((part) => part.replace(/^(?:and|with)\s+/i, '').trim())
+    .filter(Boolean);
+}
+
+/**
+ * A leading softgel shell is not its own ingredient. Drop that shell word and
+ * keep the inner pieces only when every piece is already locked.
+ */
+function splitSoftgelShell(line: string): string[] | null {
+  const grouped = line.match(/^(?:softgel|soft gel)\s*\(([^)]*)\)\s*$/i);
+  if (!grouped) return null;
+  const inner = softgelInnerPieces(grouped[1]);
+  if (inner.length === 0) return null;
+  if (inner.some((piece) => classify(piece, false).kind !== 'locked')) return null;
+  return inner;
+}
+
 export function splitLockedCompound(line: string): string[] | null {
   const trimmed = line.trim();
-  const whole = normalizeIngredient(trimmed);
+  const whole = softgelGelatinKey(normalizeIngredient(trimmed));
   if (whole && INSTANT_LOCKS[whole]) return null;
+
+  const softgel = splitSoftgelShell(trimmed);
+  if (softgel) return softgel;
+  if (/^(?:softgel|soft gel)\s*\(/i.test(trimmed)) return null;
 
   const coated = trimmed.match(/^(.+?)\s*\(\s*(?:with|contains)\s+([^)]+)\)\s*$/i);
   if (coated) {
