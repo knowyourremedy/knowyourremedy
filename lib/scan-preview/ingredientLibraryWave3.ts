@@ -260,10 +260,51 @@ const FAMILIES: Family[] = [
   },
 ];
 
+const SPECIFIC: Array<Wave3Entry & { test: (key: string) => boolean }> = [
+  {
+    id: 'resistant-dextrin',
+    role: 'Soluble dietary fiber',
+    whatItIs: 'Resistant dextrin is a soluble fiber, usually made from corn or wheat starch. Manufacturers use it as a prebiotic fiber or as a carrier.',
+    why: 'The U.S. Food and Drug Administration has reviewed resistant dextrin from corn and from tapioca in GRAS notices, and its dietary fiber questions and answers describe fibers of this kind. A published review and a trial summary discuss resistant dextrin as a fermentable fiber. The Center for Science in the Public Interest lists related maltodextrin as Safe, which is context only and is not this fiber. California does not list resistant dextrin on the Proposition 65 list. A large fiber serving can cause mild gas or bloating in some people. Know Your Remedy grades resistant dextrin Clean.',
+    risks: [],
+    sourceIds: ['fda-gras-1133', 'fda-gras-1045', 'fda-fiber-qa', 'pubmed-nutriose', 'pmc-resistant-dextrin', 'cspi-maltodextrin', 'oehha-prop65'],
+    test: (k) => k === 'resistant dextrin',
+  },
+  {
+    id: 'prebiotic-fiber',
+    role: 'Prebiotic fiber',
+    whatItIs: 'Prebiotic fiber is a soluble plant fiber that feeds beneficial gut bacteria. Manufacturers use it as a prebiotic ingredient or as a carrier. This label says prebiotic fiber and does not name the specific plant source.',
+    why: 'FDA 21 CFR § 101.4 asks for the common or usual name of each ingredient, and this label does not name which prebiotic fiber was used. FDA 21 CFR § 101.9 and the FDA dietary fiber questions and answers describe dietary fiber on the nutrition label. The Center for Science in the Public Interest lists oligofructose, one named prebiotic fiber, as Safe. The National Center for Complementary and Integrative Health reviews fiber and prebiotics. California does not list prebiotic fiber on the Proposition 65 list. Know Your Remedy grades this exact print Clean.',
+    risks: [],
+    sourceIds: ['fda-cfr-101-4', 'fda-cfr-101-9', 'fda-fiber-qa', 'cspi-oligofructose', 'nccih-ibs', 'oehha-prop65'],
+    test: (k) => k === 'prebiotic fiber',
+  },
+  {
+    id: 'mct-from-coconut-oil',
+    role: 'Carrier oil',
+    whatItIs: 'MCT (from coconut oil) is a refined medium-chain triglyceride oil made from coconut oil. In a softgel or capsule it is used as a carrier oil, not as a cooking-oil bottle.',
+    why: 'The European Food Safety Authority reviews fatty acids and related carrier oils used in foods. The U.S. Food and Drug Administration has reviewed medium-chain triglycerides in GRAS notices. Published reviews describe medium-chain triglyceride oil, including stomach upset at much larger oral oil amounts of about 20 to 50 grams or more, while a typical softgel fill is under 1 gram. Refining can leave process impurities such as 3-MCPD and glycidyl esters, which regulators review in refined oils. Memorial Sloan Kettering publishes a patient note on medium-chain triglycerides. California does not list this oil on the Proposition 65 list. Know Your Remedy grades MCT from coconut oil Clean.',
+    risks: [],
+    sourceIds: ['efsa-additives', 'fda-gras-449', 'fda-gras-1049', 'mdpi-mct', 'pubmed-traul-mct', 'pubmed-mct-review', 'pmc-mct-gi', 'msk-mct', 'oehha-prop65'],
+    test: (k) => k === 'mct from coconut oil',
+  },
+];
+
 export function lookupWave3Ingredient(name: string, level: RiskLevel): Wave3Entry | null {
   if (level !== 'cleared') return null;
   const key = keyOf(name);
   if (!key) return null;
+  const specific = SPECIFIC.find((item) => item.test(key));
+  if (specific) {
+    return {
+      id: specific.id,
+      role: specific.role,
+      whatItIs: specific.whatItIs,
+      why: specific.why,
+      risks: specific.risks,
+      sourceIds: specific.sourceIds,
+    };
+  }
   const family = FAMILIES.find((item) => item.test(key));
   if (!family) return null;
   return {

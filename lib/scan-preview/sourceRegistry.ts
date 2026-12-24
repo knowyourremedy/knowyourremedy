@@ -168,6 +168,108 @@ export const SOURCE_REGISTRY: Record<string, SourceRecord> = {
     name: 'California Office of Environmental Health Hazard Assessment',
     href: 'https://oehha.ca.gov/proposition-65/proposition-65-list',
   },
+  'fda-gras-1133': {
+    id: 'fda-gras-1133',
+    chip: 'FDA GRN 1133',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=GRASNotices&id=1133',
+  },
+  'fda-gras-1045': {
+    id: 'fda-gras-1045',
+    chip: 'FDA GRN 1045',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=GRASNotices&id=1045',
+  },
+  'fda-fiber-qa': {
+    id: 'fda-fiber-qa',
+    chip: 'FDA dietary fiber',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/questions-and-answers-dietary-fiber',
+  },
+  'pubmed-nutriose': {
+    id: 'pubmed-nutriose',
+    chip: 'PubMed 42087965',
+    name: 'National Library of Medicine',
+    href: 'https://pubmed.ncbi.nlm.nih.gov/42087965/',
+  },
+  'pmc-resistant-dextrin': {
+    id: 'pmc-resistant-dextrin',
+    chip: 'PMC13072545',
+    name: 'National Library of Medicine',
+    href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13072545/',
+  },
+  'cspi-maltodextrin': {
+    id: 'cspi-maltodextrin',
+    chip: 'CSPI maltodextrin',
+    name: 'Center for Science in the Public Interest',
+    href: 'https://www.cspi.org/chemical-cuisine/maltodextrin',
+  },
+  'fda-cfr-101-4': {
+    id: 'fda-cfr-101-4',
+    chip: 'FDA 21 CFR § 101.4',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.4',
+  },
+  'fda-cfr-101-9': {
+    id: 'fda-cfr-101-9',
+    chip: 'FDA 21 CFR § 101.9',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9',
+  },
+  'cspi-oligofructose': {
+    id: 'cspi-oligofructose',
+    chip: 'CSPI oligofructose',
+    name: 'Center for Science in the Public Interest',
+    href: 'https://www.cspi.org/chemical-cuisine/oligofructose',
+  },
+  'nccih-ibs': {
+    id: 'nccih-ibs',
+    chip: 'NCCIH fiber',
+    name: 'National Center for Complementary and Integrative Health',
+    href: 'https://www.nccih.nih.gov/health/providers/digest/irritable-bowel-syndrome-and-complementary-health-approaches-science',
+  },
+  'fda-gras-449': {
+    id: 'fda-gras-449',
+    chip: 'FDA GRN 449',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=GRASNotices&id=449',
+  },
+  'fda-gras-1049': {
+    id: 'fda-gras-1049',
+    chip: 'FDA GRN 1049',
+    name: 'U.S. Food and Drug Administration',
+    href: 'https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?set=GRASNotices&id=1049',
+  },
+  'mdpi-mct': {
+    id: 'mdpi-mct',
+    chip: 'MDPI MCT review',
+    name: 'Nutrients',
+    href: 'https://www.mdpi.com/2072-6643/18/7/1027',
+  },
+  'pubmed-traul-mct': {
+    id: 'pubmed-traul-mct',
+    chip: 'PubMed 10685018',
+    name: 'National Library of Medicine',
+    href: 'https://pubmed.ncbi.nlm.nih.gov/10685018/',
+  },
+  'pubmed-mct-review': {
+    id: 'pubmed-mct-review',
+    chip: 'PubMed 35181994',
+    name: 'National Library of Medicine',
+    href: 'https://pubmed.ncbi.nlm.nih.gov/35181994/',
+  },
+  'pmc-mct-gi': {
+    id: 'pmc-mct-gi',
+    chip: 'PMC13533690',
+    name: 'National Library of Medicine',
+    href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13533690/',
+  },
+  'msk-mct': {
+    id: 'msk-mct',
+    chip: 'MSK MCT',
+    name: 'Memorial Sloan Kettering Cancer Center',
+    href: 'https://www.mskcc.org/cancer-care/patient-education/medications/adult/medium-chain-triglycerides',
+  },
 };
 
 export function sourceById(id: string): SourceRecord | undefined {

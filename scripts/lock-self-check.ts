@@ -8,7 +8,7 @@ async function main() {
     throw new Error('lock-self-check must run outside production so the assertions execute');
   }
   const started = performance.now();
-  await import('../lib/scan-preview/t412uLocks');
+  await import('../lib/scan-preview/t654uLocks');
   await import('../lib/scan-preview/previewClient');
   await import('../lib/ratings/useRatingCatalog');
   await import('../lib/scan/gradeRules');
