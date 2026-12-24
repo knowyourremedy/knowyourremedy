@@ -110,14 +110,16 @@ export function applyT243uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t243uLock('Sesame Oil', 'liquid')?.grade !== 'high') throw new Error('t243u sesame');
-if (t243uLock('Wheat Germ Oil', 'liquid')?.why.startsWith('Wheat Germ Oil. It is the base of this liquid.') !== true) {
-  throw new Error('t243u wheat why');
-}
-if (t243uLock('Sesame Oil', 'tablet')) throw new Error('t243u sesame tablet');
-if (t243uLock('Coconut and Palm Kernel Oils', 'bead')?.grade !== 'moderate') throw new Error('t243u beads');
-if (t243uLock('Coconut and Palm Kernel Oils', 'bead')?.counts !== false) throw new Error('t243u beads count');
-if (t243uLock('Coconut and Palm Kernel Oils', 'liquid')) throw new Error('t243u beads liquid');
-if (!t243uLock('Coconut and Palm Kernel Oils', 'bead')?.why.startsWith('Coconut and palm kernel oils. They are used as a carrier in the beads. Coconut and Palm Kernel Oils is graded Caution')) {
-  throw new Error('t243u bead why');
+if (process.env.NODE_ENV !== 'production') {
+  if (t243uLock('Sesame Oil', 'liquid')?.grade !== 'high') throw new Error('t243u sesame');
+  if (t243uLock('Wheat Germ Oil', 'liquid')?.why.startsWith('Wheat Germ Oil. It is the base of this liquid.') !== true) {
+    throw new Error('t243u wheat why');
+  }
+  if (t243uLock('Sesame Oil', 'tablet')) throw new Error('t243u sesame tablet');
+  if (t243uLock('Coconut and Palm Kernel Oils', 'bead')?.grade !== 'moderate') throw new Error('t243u beads');
+  if (t243uLock('Coconut and Palm Kernel Oils', 'bead')?.counts !== false) throw new Error('t243u beads count');
+  if (t243uLock('Coconut and Palm Kernel Oils', 'liquid')) throw new Error('t243u beads liquid');
+  if (!t243uLock('Coconut and Palm Kernel Oils', 'bead')?.why.startsWith('Coconut and palm kernel oils. They are used as a carrier in the beads. Coconut and Palm Kernel Oils is graded Caution')) {
+    throw new Error('t243u bead why');
+  }
 }

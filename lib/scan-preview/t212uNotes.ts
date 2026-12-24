@@ -35,5 +35,7 @@ export function applyT212uHonestNotes(record: RatingRecord): RatingRecord {
   return { ...record, honestNote: note, founderHonestNote: note };
 }
 
-if (Object.keys(T212U_NOTES).length !== 15) throw new Error('t212u note count');
-if (new Set(Object.values(T212U_NOTES)).size !== 3) throw new Error('t212u note texts');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(T212U_NOTES).length !== 15) throw new Error('t212u note count');
+  if (new Set(Object.values(T212U_NOTES)).size !== 3) throw new Error('t212u note texts');
+}

@@ -42,23 +42,25 @@ export function t308uLock(name: string): Lock | undefined {
   return BY_KEY.get(t240uNorm(name));
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t308u duplicate');
-for (const [name, why] of LOCKS) {
-  const hit = t308uLock(name);
-  if (hit?.why !== why || hit.grade !== 'cleared' || hit.counts !== false) throw new Error(`t308u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t308u duplicate');
+  for (const [name, why] of LOCKS) {
+    const hit = t308uLock(name);
+    if (hit?.why !== why || hit.grade !== 'cleared' || hit.counts !== false) throw new Error(`t308u ${name}`);
+  }
+  if (t308uLock('hypromellose')) throw new Error('t308u shell');
+  if (t308uLock('Tocotrienols')) throw new Error('t308u tocotrienols');
+  if (t308uLock('MSM')) throw new Error('t308u msm');
+  if (t308uLock('Methylsulfonylmethane')) throw new Error('t308u methyl');
+  if (t308uLock('N-Acetyl-L-Cysteine Vegan')) throw new Error('t308u nac vegan');
+  if (t308uLock('Zinc')) throw new Error('t308u zinc');
+  if (t308uLock('Magnesium')) throw new Error('t308u magnesium');
+  if (t308uLock('Vitamin D3')) throw new Error('t308u d3');
+  if (t308uLock('Vitamin C')) throw new Error('t308u vitamin c');
+  if (t308uLock('Ascorbic Acid')) throw new Error('t308u ascorbic');
+  if (t308uLock('Choline')) throw new Error('t308u choline');
+  if (t308uLock('Olive Leaf Extract')) throw new Error('t308u olive bare');
+  if (t308uLock('Goji Berry Extract')) throw new Error('t308u goji bare');
+  if (t308uLock('Pregnenolone')) throw new Error('t308u pregnenolone');
+  if (t308uLock('Bromelain (2,400 GDU)')) throw new Error('t308u gdu');
 }
-if (t308uLock('hypromellose')) throw new Error('t308u shell');
-if (t308uLock('Tocotrienols')) throw new Error('t308u tocotrienols');
-if (t308uLock('MSM')) throw new Error('t308u msm');
-if (t308uLock('Methylsulfonylmethane')) throw new Error('t308u methyl');
-if (t308uLock('N-Acetyl-L-Cysteine Vegan')) throw new Error('t308u nac vegan');
-if (t308uLock('Zinc')) throw new Error('t308u zinc');
-if (t308uLock('Magnesium')) throw new Error('t308u magnesium');
-if (t308uLock('Vitamin D3')) throw new Error('t308u d3');
-if (t308uLock('Vitamin C')) throw new Error('t308u vitamin c');
-if (t308uLock('Ascorbic Acid')) throw new Error('t308u ascorbic');
-if (t308uLock('Choline')) throw new Error('t308u choline');
-if (t308uLock('Olive Leaf Extract')) throw new Error('t308u olive bare');
-if (t308uLock('Goji Berry Extract')) throw new Error('t308u goji bare');
-if (t308uLock('Pregnenolone')) throw new Error('t308u pregnenolone');
-if (t308uLock('Bromelain (2,400 GDU)')) throw new Error('t308u gdu');

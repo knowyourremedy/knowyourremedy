@@ -130,7 +130,9 @@ export function applyT178uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (Object.keys(WHY).length !== 100) throw new Error('t178u count');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(WHY).length !== 100) throw new Error('t178u count');
+}
 const MUST_HAVE = [
   "modified cellulose gum",
   "mannitol",
@@ -157,15 +159,17 @@ const MUST_MISS = [
   "annatto extract",
   "iron oxide",
 ];
-for (const name of MUST_HAVE) {
-  if (!WHY[name]) throw new Error(`t178u missing ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of MUST_HAVE) {
+    if (!WHY[name]) throw new Error(`t178u missing ${name}`);
+  }
+  for (const name of MUST_MISS) {
+    if (WHY[name]) throw new Error(`t178u over-matched ${name}`);
+  }
+  if (WHY.flavor && WHY.flavors && WHY.flavor === WHY.flavors) throw new Error('t178u flavor alias');
+  if (WHY.alcohol && WHY['alcohol denat.'] && WHY.alcohol === WHY['alcohol denat.']) throw new Error('t178u alcohol alias');
+  if (WHY.stevia && WHY['stevia extract'] && WHY.stevia === WHY['stevia extract']) throw new Error('t178u stevia alias');
+  if (t178uWhyForName('Modified cellulose gum') !== WHY['modified cellulose gum']) throw new Error('t178u case');
+  if (t178uWhyForName('modified cellulose')) throw new Error('t178u modified cellulose');
+  if (t178uWhyForName('benzyl alcohol')) throw new Error('t178u benzyl');
 }
-for (const name of MUST_MISS) {
-  if (WHY[name]) throw new Error(`t178u over-matched ${name}`);
-}
-if (WHY.flavor && WHY.flavors && WHY.flavor === WHY.flavors) throw new Error('t178u flavor alias');
-if (WHY.alcohol && WHY['alcohol denat.'] && WHY.alcohol === WHY['alcohol denat.']) throw new Error('t178u alcohol alias');
-if (WHY.stevia && WHY['stevia extract'] && WHY.stevia === WHY['stevia extract']) throw new Error('t178u stevia alias');
-if (t178uWhyForName('Modified cellulose gum') !== WHY['modified cellulose gum']) throw new Error('t178u case');
-if (t178uWhyForName('modified cellulose')) throw new Error('t178u modified cellulose');
-if (t178uWhyForName('benzyl alcohol')) throw new Error('t178u benzyl');

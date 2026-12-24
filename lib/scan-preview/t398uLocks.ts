@@ -43,15 +43,21 @@ const BY_KEY = new Map<string, Lock>();
 for (const [name, why] of CLEARED) {
   const key = name.toLowerCase();
   if (BY_KEY.has(key)) throw new Error(`t398u duplicate ${name}`);
-  const prior = t392uResolve(name, 'liquid');
-  if (prior) throw new Error(`t398u conflict ${name}`);
+  
+  if (process.env.NODE_ENV !== 'production') {
+    const prior = t392uResolve(name, 'liquid');
+    if (prior) throw new Error(`t398u conflict ${name}`);
+    }
   BY_KEY.set(key, { grade: 'cleared', counts: false, why });
 }
 for (const [name, why] of LIMITED) {
   const key = name.toLowerCase();
   if (BY_KEY.has(key)) throw new Error(`t398u duplicate ${name}`);
-  const prior = t392uResolve(name, 'liquid');
-  if (prior) throw new Error(`t398u conflict ${name}`);
+  
+  if (process.env.NODE_ENV !== 'production') {
+    const prior = t392uResolve(name, 'liquid');
+    if (prior) throw new Error(`t398u conflict ${name}`);
+    }
   BY_KEY.set(key, { grade: 'limited', counts: true, why });
 }
 
@@ -81,46 +87,51 @@ export function t398uResolve(name: string, form?: string): T320uHit | undefined 
   return t392uResolve(name, form);
 }
 
-if (BY_KEY.size !== CLEARED.length + LIMITED.length) throw new Error('t398u size');
-for (const [name, why] of [...CLEARED, ...LIMITED]) {
-  const hit = t398uResolve(name, 'liquid');
-  if (hit?.mark !== 't398u' || hit.lock.why !== why) throw new Error(`t398u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== CLEARED.length + LIMITED.length) throw new Error('t398u size');
+  for (const [name, why] of [...CLEARED, ...LIMITED]) {
+    const hit = t398uResolve(name, 'liquid');
+    if (hit?.mark !== 't398u' || hit.lock.why !== why) throw new Error(`t398u ${name}`);
+  }
+  if (!VANILLA.includes('Vanilla extract (or powder)')) throw new Error('t398u vanilla why');
+  if (NUTRIENT !== '[Named mineral or amino acid form]. It is included as a source of that nutrient.') {
+    throw new Error('t398u nutrient placeholder');
+  }
+  if (MINERAL !== '[Named mineral]. It is included as a source of that mineral.') throw new Error('t398u mineral placeholder');
+  if (t398uResolve('Organic Vanilla Extract', 'liquid')?.lock.why !== VANILLA) throw new Error('t398u organic vanilla');
+  if (t398uResolve('organic Vanilla extract', 'liquid')?.lock.why !== VANILLA) throw new Error('t398u vanilla case');
+  if (t398uResolve('Organic Vanilla Powder', 'liquid')?.lock.why !== VANILLA) throw new Error('t398u organic powder');
+  if (t398uResolve('Organic Cassava Syrup', 'liquid')?.lock.why !== CASSAVA) throw new Error('t398u organic cassava');
+  if (t398uResolve('Organic Tangerine Oil', 'liquid')?.lock.why !== TANGERINE) throw new Error('t398u organic tangerine');
+  if (t398uResolve('organic Coconut Glycerin', 'liquid')?.lock.why !== GLYCERIN) throw new Error('t398u organic glycerin');
+  if (t398uResolve('Organic Coconut Nectar', 'liquid')?.lock.why !== NECTAR) throw new Error('t398u organic nectar');
+  if (t398uResolve('Bamboo leaf extract', 'liquid')?.lock.why !== BAMBOO) throw new Error('t398u bamboo case');
+  if (t398uResolve('Phosphatidylcholine (from Sunflower Lecithin)', 'liquid')?.lock.why !== PC) throw new Error('t398u pc');
+  if (t398uResolve('Phosphatidylcholine (from Non-GMO Sunflower Lecithin)', 'liquid')?.lock.why !== PC) throw new Error('t398u pc nongmo');
 }
-if (!VANILLA.includes('Vanilla extract (or powder)')) throw new Error('t398u vanilla why');
-if (NUTRIENT !== '[Named mineral or amino acid form]. It is included as a source of that nutrient.') {
-  throw new Error('t398u nutrient placeholder');
-}
-if (MINERAL !== '[Named mineral]. It is included as a source of that mineral.') throw new Error('t398u mineral placeholder');
-if (t398uResolve('Organic Vanilla Extract', 'liquid')?.lock.why !== VANILLA) throw new Error('t398u organic vanilla');
-if (t398uResolve('organic Vanilla extract', 'liquid')?.lock.why !== VANILLA) throw new Error('t398u vanilla case');
-if (t398uResolve('Organic Vanilla Powder', 'liquid')?.lock.why !== VANILLA) throw new Error('t398u organic powder');
-if (t398uResolve('Organic Cassava Syrup', 'liquid')?.lock.why !== CASSAVA) throw new Error('t398u organic cassava');
-if (t398uResolve('Organic Tangerine Oil', 'liquid')?.lock.why !== TANGERINE) throw new Error('t398u organic tangerine');
-if (t398uResolve('organic Coconut Glycerin', 'liquid')?.lock.why !== GLYCERIN) throw new Error('t398u organic glycerin');
-if (t398uResolve('Organic Coconut Nectar', 'liquid')?.lock.why !== NECTAR) throw new Error('t398u organic nectar');
-if (t398uResolve('Bamboo leaf extract', 'liquid')?.lock.why !== BAMBOO) throw new Error('t398u bamboo case');
-if (t398uResolve('Phosphatidylcholine (from Sunflower Lecithin)', 'liquid')?.lock.why !== PC) throw new Error('t398u pc');
-if (t398uResolve('Phosphatidylcholine (from Non-GMO Sunflower Lecithin)', 'liquid')?.lock.why !== PC) throw new Error('t398u pc nongmo');
+
+if (process.env.NODE_ENV !== 'production') {
 const powder = t398uResolve('Vanilla Extract Powder', 'powder');
 if (powder?.mark === 't398u' || powder?.lock.why === VANILLA) throw new Error('t398u vanilla powder lock');
 for (const apart of [
-  'Rowanberry Extract',
-  'Organic Evaporated Coconut Nectar',
-  'Phosphatides',
-  'Phosphatides (from Sunflower Lecithin)',
-  'Cacao extract',
-  'organic Cacao extract',
-  'Cassava Starch',
-  'Cassava Root Starch',
-  'organic sprouted Almond Butter',
-  'Vanilla Extract Concentrate',
-  'Vanilla, Powder, Pure',
-  'Potassium Phosphate 3x',
-]) {
-  if (t398uResolve(apart, 'liquid')?.mark === 't398u') throw new Error(`t398u apart ${apart}`);
-}
+    'Rowanberry Extract',
+    'Organic Evaporated Coconut Nectar',
+    'Phosphatides',
+    'Phosphatides (from Sunflower Lecithin)',
+    'Cacao extract',
+    'organic Cacao extract',
+    'Cassava Starch',
+    'Cassava Root Starch',
+    'organic sprouted Almond Butter',
+    'Vanilla Extract Concentrate',
+    'Vanilla, Powder, Pure',
+    'Potassium Phosphate 3x',
+  ]) {
+    if (t398uResolve(apart, 'liquid')?.mark === 't398u') throw new Error(`t398u apart ${apart}`);
+  }
 if (t398uResolve('Almond Butter', 'liquid')?.mark === 't398u') throw new Error('t398u almond overwrite');
 if (t398uResolve('Cocoa Extract', 'liquid')?.mark === 't398u') throw new Error('t398u cocoa overwrite');
 if (t398uResolve('Organic Cocoa Extract', 'liquid')?.mark === 't398u') throw new Error('t398u organic cocoa');
 if (t398uResolve('Rebaudioside M', 'liquid')?.mark === 't398u') throw new Error('t398u reb overwrite');
 if (COCOA_NOT_APPLIED === BY_KEY.get('cocoa extract')?.why) throw new Error('t398u cocoa stored');
+}

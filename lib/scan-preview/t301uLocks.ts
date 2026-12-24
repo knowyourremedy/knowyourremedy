@@ -56,8 +56,10 @@ export function applyT301uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t301uLock('ethyl alcohol USP')?.why !== USP) throw new Error('t301u why');
-if (t301uLock('ethyl alcohol USP')?.grade !== 'cleared' || t301uLock('ethyl alcohol USP')?.counts !== false) {
-  throw new Error('t301u grade');
+if (process.env.NODE_ENV !== 'production') {
+  if (t301uLock('ethyl alcohol USP')?.why !== USP) throw new Error('t301u why');
+  if (t301uLock('ethyl alcohol USP')?.grade !== 'cleared' || t301uLock('ethyl alcohol USP')?.counts !== false) {
+    throw new Error('t301u grade');
+  }
+  if (t301uLock('ethyl alcohol')) throw new Error('t301u bare');
 }
-if (t301uLock('ethyl alcohol')) throw new Error('t301u bare');

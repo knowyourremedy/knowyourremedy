@@ -75,14 +75,16 @@ const nearby = [
 ];
 const banned = /is on the Cleared list|is on the Limited list|has its own line|That is why it is Usable|check digit was used|inferred/i;
 
-for (const name of locked) {
-  const ingredient: IngredientFlag = { name, riskLevel: 'limited' };
-  if (!isT87uClearedName(name) || ingredientCountsTowardLimitedStack(ingredient)) {
-    throw new Error(`t87u lock ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of locked) {
+    const ingredient: IngredientFlag = { name, riskLevel: 'limited' };
+    if (!isT87uClearedName(name) || ingredientCountsTowardLimitedStack(ingredient)) {
+      throw new Error(`t87u lock ${name}`);
+    }
+    const why = plainIngredientWhy({ ...ingredient, riskLevel: 'cleared', stackCountExempt: true });
+    if (!why || banned.test(why) || !/cleared/i.test(why)) throw new Error(`t87u why ${name}: ${why}`);
   }
-  const why = plainIngredientWhy({ ...ingredient, riskLevel: 'cleared', stackCountExempt: true });
-  if (!why || banned.test(why) || !/cleared/i.test(why)) throw new Error(`t87u why ${name}: ${why}`);
-}
-for (const name of nearby) {
-  if (isT87uClearedName(name)) throw new Error(`t87u nearby ${name}`);
+  for (const name of nearby) {
+    if (isT87uClearedName(name)) throw new Error(`t87u nearby ${name}`);
+  }
 }

@@ -26,6 +26,8 @@ export function applyT222uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (!isOrganicCaneAlcohol('Organic Cane Alcohol')) throw new Error('t222u name');
-if (isOrganicCaneAlcohol('certified organic cane alcohol (61-71%)')) throw new Error('t222u strength');
-if (isOrganicCaneAlcohol('Certified Organic cane alcohol')) throw new Error('t222u certified');
+if (process.env.NODE_ENV !== 'production') {
+  if (!isOrganicCaneAlcohol('Organic Cane Alcohol')) throw new Error('t222u name');
+  if (isOrganicCaneAlcohol('certified organic cane alcohol (61-71%)')) throw new Error('t222u strength');
+  if (isOrganicCaneAlcohol('Certified Organic cane alcohol')) throw new Error('t222u certified');
+}

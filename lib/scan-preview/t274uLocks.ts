@@ -76,9 +76,11 @@ export function applyT274uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t274uLock('natural tocopherols')?.why !== TOCOPHEROLS) throw new Error('t274u tocopherols why');
-if (t274uLock('natural tocopherols')?.counts !== false) throw new Error('t274u tocopherols count');
-if (t274uLock('natural tocopherols')?.grade !== 'cleared') throw new Error('t274u tocopherols grade');
-if (t274uLock('Fish oil (from Anchovies, Sardines, Mackerel, Tuna)')?.why !== FISH) throw new Error('t274u fish why');
-if (t274uLock('Fish oil (from Anchovies, Sardines, Mackerel, Tuna)')?.counts !== false) throw new Error('t274u fish count');
-if (t274uLock('Fish oil')) throw new Error('t274u bare fish oil');
+if (process.env.NODE_ENV !== 'production') {
+  if (t274uLock('natural tocopherols')?.why !== TOCOPHEROLS) throw new Error('t274u tocopherols why');
+  if (t274uLock('natural tocopherols')?.counts !== false) throw new Error('t274u tocopherols count');
+  if (t274uLock('natural tocopherols')?.grade !== 'cleared') throw new Error('t274u tocopherols grade');
+  if (t274uLock('Fish oil (from Anchovies, Sardines, Mackerel, Tuna)')?.why !== FISH) throw new Error('t274u fish why');
+  if (t274uLock('Fish oil (from Anchovies, Sardines, Mackerel, Tuna)')?.counts !== false) throw new Error('t274u fish count');
+  if (t274uLock('Fish oil')) throw new Error('t274u bare fish oil');
+}

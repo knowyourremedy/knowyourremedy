@@ -93,44 +93,46 @@ export function t328uResolve(name: string, form?: string): T320uHit | undefined 
 }
 
 const WHY = 'It is included for its plant or nutrient compounds.';
-if (BY_KEY.size !== NAMES.length) throw new Error('t328u duplicate');
-for (const name of NAMES) {
-  const hit = t328uLock(name);
-  if (hit?.why !== named(name) || !hit.why.endsWith(WHY) || hit.grade !== 'cleared' || hit.counts !== false) {
-    throw new Error(`t328u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== NAMES.length) throw new Error('t328u duplicate');
+  for (const name of NAMES) {
+    const hit = t328uLock(name);
+    if (hit?.why !== named(name) || !hit.why.endsWith(WHY) || hit.grade !== 'cleared' || hit.counts !== false) {
+      throw new Error(`t328u ${name}`);
+    }
   }
+  if (t328uResolve('Stinging Nettle (Urtica dioica) extract (15:1)(root)', 'softgel')?.lock.why !== named('Stinging Nettle extract')) throw new Error('t328u nettle ratio');
+  if (t328uResolve('Stinging Nettle powder (leaf)', 'softgel')) throw new Error('t328u nettle powder');
+  if (t328uResolve('Nettle (Urtica dioica) extract (4:1)(root)', 'softgel')) throw new Error('t328u bare nettle');
+  if (t328uResolve('Cinnamon (Cassia) (Cinnamomum aromaticum) extract (4:1)(bark)', 'softgel')?.lock.why !== named('Cinnamon extract')) throw new Error('t328u cassia');
+  if (t328uResolve('Dandelion (Taraxacum mongolicum) extract (4:1)(root)', 'softgel')?.lock.why !== named('Dandelion extract')) throw new Error('t328u dandelion root');
+  if (t328uResolve('Dandelion (Taraxacum officinale) powder (leaf)', 'softgel')) throw new Error('t328u dandelion powder');
+  if (t328uResolve('Echinacea purpurea extract (10:1)(root)', 'softgel')?.lock.why !== named('Echinacea extract')) throw new Error('t328u echinacea');
+  if (t328uResolve('Gotu Kola (Centella asiatica) extract (4:1)(herb)', 'softgel')?.lock.why !== named('Gotu Kola extract')) throw new Error('t328u gotu');
+  if (t328uResolve('Amla powder (fruit)', 'softgel')?.lock.why !== named('Amla powder')) throw new Error('t328u amla powder');
+  if (t328uResolve('Amla extract (5:1)(fruit)', 'softgel')?.mark === 't328u') throw new Error('t328u amla extract stays');
+  if (t328uResolve('Ginkgo powder (leaf)', 'softgel')?.lock.why !== named('Ginkgo powder')) throw new Error('t328u ginkgo powder');
+  if (t328uResolve('Ginkgo extract (4:1)(leaf)', 'softgel')?.mark === 't328u') throw new Error('t328u ginkgo extract stays');
+  if (t328uResolve('Milk Thistle powder (seed)', 'softgel')?.lock.why !== named('Milk Thistle powder')) throw new Error('t328u milk thistle powder');
+  if (t328uResolve('Milk Thistle extract (10:1)', 'softgel')?.mark === 't328u') throw new Error('t328u milk thistle extract stays');
+  if (t328uResolve('Damiana (Turnera diffusa) powder (leaf)', 'softgel')?.lock.why !== named('Damiana powder')) throw new Error('t328u damiana powder');
+  if (t328uResolve('Damiana extract (4:1)(leaf)', 'softgel')?.mark === 't328u') throw new Error('t328u damiana extract stays');
+  if (t328uResolve('Sabeet® Beet extract (2% nitrates, 3 mg)(root)', 'softgel')?.lock.why !== named('Beet extract')) throw new Error('t328u sabeet');
+  if (t328uResolve('Beet powder (root)', 'softgel')?.mark === 't328u') throw new Error('t328u beet powder stays');
+  if (t328uResolve('Beet (root)', 'softgel')) throw new Error('t328u bare beet');
+  if (t328uResolve('Cayenne (Capsicum annuum) extract (5% capsaicin, 1.5 mg)(fruit)', 'softgel')?.lock.why !== named('Cayenne extract')) throw new Error('t328u cayenne extract');
+  if (t328uResolve('Cayenne powder (fruit)', 'softgel')?.mark === 't328u') throw new Error('t328u cayenne powder stays');
+  if (t328uResolve('Horny Goat Weed (Epimedium sagittatum) extract (4:1)(aerial)', 'softgel')?.lock.why !== named('Horny Goat Weed')) throw new Error('t328u horny goat');
+  if (t328uResolve('Chebulic Myrobalan (Terminalia chebula) powder (fruit)', 'softgel')?.lock.why !== named('Chebulic Myrobalan')) throw new Error('t328u chebulic powder');
+  if (t328uResolve('Chebulic Myrobalan extract (5:1)(fruit)', 'softgel')?.lock.why !== named('Chebulic Myrobalan')) throw new Error('t328u chebulic extract');
+  if (t328uResolve('Guaraná (Paullinia cupana)(seed)', 'softgel')?.lock.why !== named('Guarana')) throw new Error('t328u guarana seed');
+  if (t328uResolve('Guarana powder (seed)', 'softgel')?.lock.why !== named('Guarana')) throw new Error('t328u guarana powder');
+  if (t328uResolve('Guaraná (Paullinia cupana) extract (12% caffeine, 18 mg)(seed)', 'softgel')?.lock.why !== named('Guarana')) throw new Error('t328u guarana extract');
+  if (t328uResolve('Chromium (as Chromium Polynicotinate)', 'softgel')?.lock.why !== named('Chromium Polynicotinate')) throw new Error('t328u polynicotinate');
+  if (t328uResolve('Chromium (as Chromium Picolinate)', 'softgel')?.mark === 't328u') throw new Error('t328u picolinate stays');
+  if (t328uResolve('Selenium (as Selenium Aspartate)', 'softgel')?.lock.why !== named('Selenium Aspartate')) throw new Error('t328u aspartate');
+  if (t328uResolve('Selenium (as L-Selenomethionine)', 'softgel')?.mark === 't328u') throw new Error('t328u selenomethionine stays');
+  if (t328uResolve('InnovaTea® Natural Tea extract (98% caffeine, 23.52 mg)(leaf)', 'softgel')?.lock.why !== named('InnovaTea Natural Tea extract')) throw new Error('t328u tea');
+  if (t328uResolve('InnovaTea® Caffeine 98%', 'softgel')?.mark === 't328u') throw new Error('t328u caffeine 98 stays');
+  if (t328uResolve('Broad-Spectrum Hemp extract blend (aerial)', 'liquid')) throw new Error('t328u blend');
 }
-if (t328uResolve('Stinging Nettle (Urtica dioica) extract (15:1)(root)', 'softgel')?.lock.why !== named('Stinging Nettle extract')) throw new Error('t328u nettle ratio');
-if (t328uResolve('Stinging Nettle powder (leaf)', 'softgel')) throw new Error('t328u nettle powder');
-if (t328uResolve('Nettle (Urtica dioica) extract (4:1)(root)', 'softgel')) throw new Error('t328u bare nettle');
-if (t328uResolve('Cinnamon (Cassia) (Cinnamomum aromaticum) extract (4:1)(bark)', 'softgel')?.lock.why !== named('Cinnamon extract')) throw new Error('t328u cassia');
-if (t328uResolve('Dandelion (Taraxacum mongolicum) extract (4:1)(root)', 'softgel')?.lock.why !== named('Dandelion extract')) throw new Error('t328u dandelion root');
-if (t328uResolve('Dandelion (Taraxacum officinale) powder (leaf)', 'softgel')) throw new Error('t328u dandelion powder');
-if (t328uResolve('Echinacea purpurea extract (10:1)(root)', 'softgel')?.lock.why !== named('Echinacea extract')) throw new Error('t328u echinacea');
-if (t328uResolve('Gotu Kola (Centella asiatica) extract (4:1)(herb)', 'softgel')?.lock.why !== named('Gotu Kola extract')) throw new Error('t328u gotu');
-if (t328uResolve('Amla powder (fruit)', 'softgel')?.lock.why !== named('Amla powder')) throw new Error('t328u amla powder');
-if (t328uResolve('Amla extract (5:1)(fruit)', 'softgel')?.mark === 't328u') throw new Error('t328u amla extract stays');
-if (t328uResolve('Ginkgo powder (leaf)', 'softgel')?.lock.why !== named('Ginkgo powder')) throw new Error('t328u ginkgo powder');
-if (t328uResolve('Ginkgo extract (4:1)(leaf)', 'softgel')?.mark === 't328u') throw new Error('t328u ginkgo extract stays');
-if (t328uResolve('Milk Thistle powder (seed)', 'softgel')?.lock.why !== named('Milk Thistle powder')) throw new Error('t328u milk thistle powder');
-if (t328uResolve('Milk Thistle extract (10:1)', 'softgel')?.mark === 't328u') throw new Error('t328u milk thistle extract stays');
-if (t328uResolve('Damiana (Turnera diffusa) powder (leaf)', 'softgel')?.lock.why !== named('Damiana powder')) throw new Error('t328u damiana powder');
-if (t328uResolve('Damiana extract (4:1)(leaf)', 'softgel')?.mark === 't328u') throw new Error('t328u damiana extract stays');
-if (t328uResolve('Sabeet® Beet extract (2% nitrates, 3 mg)(root)', 'softgel')?.lock.why !== named('Beet extract')) throw new Error('t328u sabeet');
-if (t328uResolve('Beet powder (root)', 'softgel')?.mark === 't328u') throw new Error('t328u beet powder stays');
-if (t328uResolve('Beet (root)', 'softgel')) throw new Error('t328u bare beet');
-if (t328uResolve('Cayenne (Capsicum annuum) extract (5% capsaicin, 1.5 mg)(fruit)', 'softgel')?.lock.why !== named('Cayenne extract')) throw new Error('t328u cayenne extract');
-if (t328uResolve('Cayenne powder (fruit)', 'softgel')?.mark === 't328u') throw new Error('t328u cayenne powder stays');
-if (t328uResolve('Horny Goat Weed (Epimedium sagittatum) extract (4:1)(aerial)', 'softgel')?.lock.why !== named('Horny Goat Weed')) throw new Error('t328u horny goat');
-if (t328uResolve('Chebulic Myrobalan (Terminalia chebula) powder (fruit)', 'softgel')?.lock.why !== named('Chebulic Myrobalan')) throw new Error('t328u chebulic powder');
-if (t328uResolve('Chebulic Myrobalan extract (5:1)(fruit)', 'softgel')?.lock.why !== named('Chebulic Myrobalan')) throw new Error('t328u chebulic extract');
-if (t328uResolve('Guaraná (Paullinia cupana)(seed)', 'softgel')?.lock.why !== named('Guarana')) throw new Error('t328u guarana seed');
-if (t328uResolve('Guarana powder (seed)', 'softgel')?.lock.why !== named('Guarana')) throw new Error('t328u guarana powder');
-if (t328uResolve('Guaraná (Paullinia cupana) extract (12% caffeine, 18 mg)(seed)', 'softgel')?.lock.why !== named('Guarana')) throw new Error('t328u guarana extract');
-if (t328uResolve('Chromium (as Chromium Polynicotinate)', 'softgel')?.lock.why !== named('Chromium Polynicotinate')) throw new Error('t328u polynicotinate');
-if (t328uResolve('Chromium (as Chromium Picolinate)', 'softgel')?.mark === 't328u') throw new Error('t328u picolinate stays');
-if (t328uResolve('Selenium (as Selenium Aspartate)', 'softgel')?.lock.why !== named('Selenium Aspartate')) throw new Error('t328u aspartate');
-if (t328uResolve('Selenium (as L-Selenomethionine)', 'softgel')?.mark === 't328u') throw new Error('t328u selenomethionine stays');
-if (t328uResolve('InnovaTea® Natural Tea extract (98% caffeine, 23.52 mg)(leaf)', 'softgel')?.lock.why !== named('InnovaTea Natural Tea extract')) throw new Error('t328u tea');
-if (t328uResolve('InnovaTea® Caffeine 98%', 'softgel')?.mark === 't328u') throw new Error('t328u caffeine 98 stays');
-if (t328uResolve('Broad-Spectrum Hemp extract blend (aerial)', 'liquid')) throw new Error('t328u blend');

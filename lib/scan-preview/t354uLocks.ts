@@ -46,28 +46,35 @@ export function t354uResolve(name: string, form?: string): T320uHit | undefined 
   return t352uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t354uResolve(name, 'gummy');
-  if (hit?.mark !== 't354u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
-    throw new Error(`t354u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t354uResolve(name, 'gummy');
+    if (hit?.mark !== 't354u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
+      throw new Error(`t354u ${name}`);
+    }
   }
 }
+if (process.env.NODE_ENV !== 'production') {
 const carnitineAs = t354uResolve('L-Carnitine (as L-Carnitine Tartrate)', 'gummy');
 if (carnitineAs?.mark !== 't354u' || carnitineAs.lock.why !== CARNITINE || carnitineAs.lock.counts) {
-  throw new Error('t354u carnitine as tartrate');
-}
+    throw new Error('t354u carnitine as tartrate');
+  }
 if (t354uResolve('L-Carnitine (as L-Carnitine L-Tartrate)', 'gummy')?.mark === 't354u') {
-  throw new Error('t354u l-tartrate');
-}
+    throw new Error('t354u l-tartrate');
+  }
 if (t354uResolve('L-Carnitine', 'gummy')?.mark === 't354u') throw new Error('t354u bare carnitine');
 if (t354uResolve('Rice, Powder', 'tablet')?.mark === 't354u') throw new Error('t354u rice');
 if (t354uResolve('Rice Powder', 'tablet')?.mark === 't354u') throw new Error('t354u rice powder');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const chlorophyllin = t354uResolve('Sodium Copper Chlorophyllin', 'gummy');
 if (chlorophyllin?.mark === 't354u' || chlorophyllin?.lock.why === CHLOROPHYLLIN) throw new Error('t354u chlorophyllin');
 if (t354uResolve('Chlorophyll (as Sodium Copper Chlorophyllin)', 'liquid')?.mark === 't354u') {
-  throw new Error('t354u chlorophyll as');
-}
+    throw new Error('t354u chlorophyll as');
+  }
 if (t354uResolve('Ashwagandha powder', 'capsule')?.mark === 't354u') throw new Error('t354u ashwagandha powder');
 if (t354uResolve('Ashwagandha extract', 'capsule')?.mark === 't354u') throw new Error('t354u ashwagandha extract');
 if (t354uResolve('Aloe vera gel', 'softgel')?.mark === 't354u') throw new Error('t354u aloe gel');
 if (t354uResolve('Palm Leaf Glaze', 'gummy')?.mark === 't354u') throw new Error('t354u bare palm');
+}

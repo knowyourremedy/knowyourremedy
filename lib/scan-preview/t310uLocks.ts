@@ -50,18 +50,20 @@ export function t310uPeel(name: string): string {
   return current;
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t310u duplicate');
-for (const [name, why] of LOCKS) {
-  const hit = t310uLock(name);
-  if (hit?.why !== why || hit.grade !== 'cleared' || hit.counts !== false) throw new Error(`t310u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t310u duplicate');
+  for (const [name, why] of LOCKS) {
+    const hit = t310uLock(name);
+    if (hit?.why !== why || hit.grade !== 'cleared' || hit.counts !== false) throw new Error(`t310u ${name}`);
+  }
+  if (t310uLock('Zinc oxide')) throw new Error('t310u zinc oxide');
+  if (t310uLock('Magnesium Oxide')) throw new Error('t310u mag oxide');
+  if (t310uPeel('Organic Maca Root Powder (Lepidium meyenii)') !== 'Organic Maca Root Powder') throw new Error('t310u maca');
+  if (t310uPeel('Goji Berry Extract (fruit) (40% Polysaccharides) (Lycium barbarum)') !== 'Goji Berry Extract (fruit)') throw new Error('t310u goji');
+  if (t310uPeel('Resveratrol (Polygonum Cuspidatum - 50%)') !== 'Resveratrol') throw new Error('t310u resveratrol');
+  if (t310uPeel('Choline (as Choline L+Bitartrate) (VitaCholine®)') !== 'Choline (as Choline L+Bitartrate)') throw new Error('t310u choline');
+  if (t310uPeel("Vitamin D3 (from 2,500 IU's)") !== "Vitamin D3 (from 2,500 IU's)") throw new Error('t310u dose');
+  if (t310uPeel('Bitter Melon Fruit Extract (4:1) (Powder) (Momordica Charantia)') !== 'Bitter Melon Fruit Extract (4:1) (Powder)') throw new Error('t310u bitter');
+  if (t310uPeel('Albion® Magnesium Bisglycinate Chelate Buffered') !== 'Albion® Magnesium Bisglycinate Chelate Buffered') throw new Error('t310u buffered');
+  if (t310uPeel('Liposomal NMN™ (nicotinamide mononucleotide)') !== 'Liposomal NMN™ (nicotinamide mononucleotide)') throw new Error('t310u nmn expansion');
 }
-if (t310uLock('Zinc oxide')) throw new Error('t310u zinc oxide');
-if (t310uLock('Magnesium Oxide')) throw new Error('t310u mag oxide');
-if (t310uPeel('Organic Maca Root Powder (Lepidium meyenii)') !== 'Organic Maca Root Powder') throw new Error('t310u maca');
-if (t310uPeel('Goji Berry Extract (fruit) (40% Polysaccharides) (Lycium barbarum)') !== 'Goji Berry Extract (fruit)') throw new Error('t310u goji');
-if (t310uPeel('Resveratrol (Polygonum Cuspidatum - 50%)') !== 'Resveratrol') throw new Error('t310u resveratrol');
-if (t310uPeel('Choline (as Choline L+Bitartrate) (VitaCholine®)') !== 'Choline (as Choline L+Bitartrate)') throw new Error('t310u choline');
-if (t310uPeel("Vitamin D3 (from 2,500 IU's)") !== "Vitamin D3 (from 2,500 IU's)") throw new Error('t310u dose');
-if (t310uPeel('Bitter Melon Fruit Extract (4:1) (Powder) (Momordica Charantia)') !== 'Bitter Melon Fruit Extract (4:1) (Powder)') throw new Error('t310u bitter');
-if (t310uPeel('Albion® Magnesium Bisglycinate Chelate Buffered') !== 'Albion® Magnesium Bisglycinate Chelate Buffered') throw new Error('t310u buffered');
-if (t310uPeel('Liposomal NMN™ (nicotinamide mononucleotide)') !== 'Liposomal NMN™ (nicotinamide mononucleotide)') throw new Error('t310u nmn expansion');

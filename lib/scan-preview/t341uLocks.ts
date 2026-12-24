@@ -66,15 +66,17 @@ export function t341uResolve(name: string, form?: string): T320uHit | undefined 
   return t340uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t341uResolve(name, 'tablet');
-  if (hit?.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.mark !== 't341u') throw new Error(`t341u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t341uResolve(name, 'tablet');
+    if (hit?.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.mark !== 't341u') throw new Error(`t341u ${name}`);
+  }
+  if (t341uResolve('Fish Body Oil', 'softgel')?.lock.why !== FISH) throw new Error('t341u fish fill');
+  if (t341uResolve('Fish Body Oil', 'liquid')) throw new Error('t341u fish base');
+  if (t341uResolve('Fish Oil', 'softgel')?.mark === 't341u') throw new Error('t341u fish oil');
+  if (t341uResolve('Polysorbate 80', 'tablet')?.mark === 't341u') throw new Error('t341u p80');
+  if (t341uResolve('Crospovidone', 'tablet')?.mark === 't341u') throw new Error('t341u crospovidone');
+  if (t341uResolve('Polyethylene Glycol', 'tablet')?.mark === 't341u') throw new Error('t341u peg full');
+  if (t341uResolve('Vitamin A (as Beta-Carotene)', 'tablet')?.mark === 't341u') throw new Error('t341u vitamin a');
+  if (t341uResolve('Licorice extract', 'tablet')?.mark === 't341u') throw new Error('t341u licorice extract');
 }
-if (t341uResolve('Fish Body Oil', 'softgel')?.lock.why !== FISH) throw new Error('t341u fish fill');
-if (t341uResolve('Fish Body Oil', 'liquid')) throw new Error('t341u fish base');
-if (t341uResolve('Fish Oil', 'softgel')?.mark === 't341u') throw new Error('t341u fish oil');
-if (t341uResolve('Polysorbate 80', 'tablet')?.mark === 't341u') throw new Error('t341u p80');
-if (t341uResolve('Crospovidone', 'tablet')?.mark === 't341u') throw new Error('t341u crospovidone');
-if (t341uResolve('Polyethylene Glycol', 'tablet')?.mark === 't341u') throw new Error('t341u peg full');
-if (t341uResolve('Vitamin A (as Beta-Carotene)', 'tablet')?.mark === 't341u') throw new Error('t341u vitamin a');
-if (t341uResolve('Licorice extract', 'tablet')?.mark === 't341u') throw new Error('t341u licorice extract');

@@ -48,7 +48,9 @@ const MUST: Array<[string, string | undefined, RiskLevel | undefined, string | u
   ['Organic coconut oil', 'gummy', 'cleared', undefined],
 ];
 
-for (const [name, form, risk, why] of MUST) {
-  const found = t149uWhyForName(name, form, risk);
-  if (found !== why) throw new Error(`t149u ${name} @ ${form ?? '-'} ${risk ?? '-'} -> ${found ?? 'none'}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, form, risk, why] of MUST) {
+    const found = t149uWhyForName(name, form, risk);
+    if (found !== why) throw new Error(`t149u ${name} @ ${form ?? '-'} ${risk ?? '-'} -> ${found ?? 'none'}`);
+  }
 }

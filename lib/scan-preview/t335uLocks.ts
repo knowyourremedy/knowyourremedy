@@ -51,11 +51,13 @@ export function t335uResolve(name: string, form?: string): T320uHit | undefined 
   return t334uResolve(name, form);
 }
 
-if (t335uResolve('Ancient Peat', 'softgel')?.lock.why !== PEAT.why) throw new Error('t335u peat');
-if (t335uResolve('Apple extract', 'softgel')?.lock.why !== APPLE.why) throw new Error('t335u apple');
-if (t335uResolve('ancient peat', 'softgel')?.mark !== 't335u') throw new Error('t335u peat case');
-if (t335uResolve('Apple extract (fruit)', 'softgel')?.lock.why !== APPLE.why) throw new Error('t335u apple fruit');
-if (t335uResolve('elevATP® Ancient Peat', 'softgel')?.lock.why !== PEAT.why) throw new Error('t335u peat brand');
-if (t335uResolve('elevATP® Ancient Peat and Apple extract', 'softgel')) throw new Error('t335u blend');
-if (t335uResolve('Apple Cider Vinegar', 'softgel')?.mark === 't335u') throw new Error('t335u cider');
-if (t335uLock('Ancient Peat')?.counts !== false || t335uLock('Apple extract')?.grade !== 'cleared') throw new Error('t335u grade');
+if (process.env.NODE_ENV !== 'production') {
+  if (t335uResolve('Ancient Peat', 'softgel')?.lock.why !== PEAT.why) throw new Error('t335u peat');
+  if (t335uResolve('Apple extract', 'softgel')?.lock.why !== APPLE.why) throw new Error('t335u apple');
+  if (t335uResolve('ancient peat', 'softgel')?.mark !== 't335u') throw new Error('t335u peat case');
+  if (t335uResolve('Apple extract (fruit)', 'softgel')?.lock.why !== APPLE.why) throw new Error('t335u apple fruit');
+  if (t335uResolve('elevATP® Ancient Peat', 'softgel')?.lock.why !== PEAT.why) throw new Error('t335u peat brand');
+  if (t335uResolve('elevATP® Ancient Peat and Apple extract', 'softgel')) throw new Error('t335u blend');
+  if (t335uResolve('Apple Cider Vinegar', 'softgel')?.mark === 't335u') throw new Error('t335u cider');
+  if (t335uLock('Ancient Peat')?.counts !== false || t335uLock('Apple extract')?.grade !== 'cleared') throw new Error('t335u grade');
+}

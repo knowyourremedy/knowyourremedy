@@ -52,5 +52,7 @@ export function applyT250uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t250uLock('Xylitol')) throw new Error('t250u xylitol override');
-if (t250uLock('Sorbitol')) throw new Error('t250u sorbitol');
+if (process.env.NODE_ENV !== 'production') {
+  if (t250uLock('Xylitol')) throw new Error('t250u xylitol override');
+  if (t250uLock('Sorbitol')) throw new Error('t250u sorbitol');
+}

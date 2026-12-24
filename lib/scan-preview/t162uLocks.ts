@@ -181,28 +181,29 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['fragrance', 'moderate', false],
 ];
 
-for (const [name, grade, counts] of STACK_CHECK) {
-  if (t162uGrade(name) !== grade) throw new Error(`t162u grade ${name}`);
-  const ingredient: IngredientFlag = {
-    name,
-    riskLevel: grade,
-    stackCountExempt: grade !== 'limited',
-    source: SOURCE[grade],
-  };
-  if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t162u stack ${name}`);
-}
-
-if (
-  t162uGrade('corn starch')
-  || t162uGrade('tapioca starch')
-  || t162uGrade('high fructose corn syrup')
-  || t162uGrade('dextrose monohydrate')
-  || t162uGrade('tapioca dextrin')
-  || t162uGrade('maltodextrin')
-  || t162uGrade('crystalline fructose')
-  || t162uGrade('menthyl lactate')
-  || t162uGrade('alcohol')
-  || t162uGrade('natural flavor')
-) {
-  throw new Error('t162u over-matched');
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, grade, counts] of STACK_CHECK) {
+    if (t162uGrade(name) !== grade) throw new Error(`t162u grade ${name}`);
+    const ingredient: IngredientFlag = {
+      name,
+      riskLevel: grade,
+      stackCountExempt: grade !== 'limited',
+      source: SOURCE[grade],
+    };
+    if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t162u stack ${name}`);
+  }
+  if (
+    t162uGrade('corn starch')
+    || t162uGrade('tapioca starch')
+    || t162uGrade('high fructose corn syrup')
+    || t162uGrade('dextrose monohydrate')
+    || t162uGrade('tapioca dextrin')
+    || t162uGrade('maltodextrin')
+    || t162uGrade('crystalline fructose')
+    || t162uGrade('menthyl lactate')
+    || t162uGrade('alcohol')
+    || t162uGrade('natural flavor')
+  ) {
+    throw new Error('t162u over-matched');
+  }
 }

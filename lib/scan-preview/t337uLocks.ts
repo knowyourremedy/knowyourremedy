@@ -58,17 +58,19 @@ export function t337uResolve(name: string, form?: string): T320uHit | undefined 
   return t335uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t337uResolve(name, 'tablet');
-  if (hit?.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts || hit.mark !== 't337u') {
-    throw new Error(`t337u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t337uResolve(name, 'tablet');
+    if (hit?.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts || hit.mark !== 't337u') {
+      throw new Error(`t337u ${name}`);
+    }
   }
+  if (t337uResolve('magnesium stearate', 'tablet')?.mark === 't337u') throw new Error('t337u mag stearate');
+  if (t337uResolve('stearic acid', 'tablet')?.mark === 't337u') throw new Error('t337u stearic');
+  if (t337uResolve('beeswax', 'softgel')?.mark === 't337u') throw new Error('t337u beeswax');
+  if (t337uResolve('Maca 4:1 extract', 'capsule')?.mark === 't337u') throw new Error('t337u maca extract');
+  if (t337uLock('Magnesium Silicate')) throw new Error('t337u silicate');
+  if (t337uLock('BHT')) throw new Error('t337u bht');
+  if (t337uLock('Talc')) throw new Error('t337u talc');
+  if (t337uLock('Phosphorus (as Dicalcium Phosphate)')) throw new Error('t337u phosphorus');
 }
-if (t337uResolve('magnesium stearate', 'tablet')?.mark === 't337u') throw new Error('t337u mag stearate');
-if (t337uResolve('stearic acid', 'tablet')?.mark === 't337u') throw new Error('t337u stearic');
-if (t337uResolve('beeswax', 'softgel')?.mark === 't337u') throw new Error('t337u beeswax');
-if (t337uResolve('Maca 4:1 extract', 'capsule')?.mark === 't337u') throw new Error('t337u maca extract');
-if (t337uLock('Magnesium Silicate')) throw new Error('t337u silicate');
-if (t337uLock('BHT')) throw new Error('t337u bht');
-if (t337uLock('Talc')) throw new Error('t337u talc');
-if (t337uLock('Phosphorus (as Dicalcium Phosphate)')) throw new Error('t337u phosphorus');

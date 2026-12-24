@@ -129,7 +129,9 @@ export function applyT185uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (Object.keys(WHY).length !== 100) throw new Error('t185u count');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(WHY).length !== 100) throw new Error('t185u count');
+}
 const MUST_HAVE = [
   "peg",
   "peg-120 methyl glucose dioleate",
@@ -222,24 +224,26 @@ const MUST_MISS = [
   "silica",
   "sugar",
 ];
-for (const name of MUST_HAVE) {
-  if (!WHY[name]) throw new Error(`t185u missing ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of MUST_HAVE) {
+    if (!WHY[name]) throw new Error(`t185u missing ${name}`);
+  }
+  for (const name of MUST_MISS) {
+    if (WHY[name]) throw new Error(`t185u over-matched ${name}`);
+  }
+  if (t185uWhyForName('PEG') !== WHY.peg) throw new Error('t185u peg');
+  if (t185uWhyForName('peg-400')) throw new Error('t185u peg-400');
+  if (t185uWhyForName('peg 400')) throw new Error('t185u peg 400');
+  if (t185uWhyForName('cajeput') !== WHY.cajeput) throw new Error('t185u cajeput');
+  if (t185uWhyForName('cajeput oil') !== WHY['cajeput oil']) throw new Error('t185u cajeput oil');
+  if (t185uWhyForName('oat')) throw new Error('t185u oat');
+  if (t185uWhyForName('oats') !== WHY.oats) throw new Error('t185u oats');
+  if (t185uWhyForName('nutmeg') !== WHY.nutmeg) throw new Error('t185u nutmeg');
+  if (t185uWhyForName('nutmeg powder')) throw new Error('t185u nutmeg powder');
+  if (t185uWhyForName('cinnamon') !== WHY.cinnamon) throw new Error('t185u cinnamon');
+  if (t185uWhyForName('cinnamon powder')) throw new Error('t185u cinnamon powder');
+  if (t185uWhyForName('carrot') !== WHY.carrot) throw new Error('t185u carrot');
+  if (t185uWhyForName('black/purple carrot juice concentrate (color)') !== WHY['black/purple carrot juice concentrate (color)']) throw new Error('t185u carrot juice');
+  if (t185uWhyForName('organic cane alcohol') !== WHY['organic cane alcohol']) throw new Error('t185u cane alcohol');
+  if (t185uWhyForName('organic cane alcohol (45-55% by volume)') !== WHY['organic cane alcohol (45-55% by volume)']) throw new Error('t185u cane alcohol volume');
 }
-for (const name of MUST_MISS) {
-  if (WHY[name]) throw new Error(`t185u over-matched ${name}`);
-}
-if (t185uWhyForName('PEG') !== WHY.peg) throw new Error('t185u peg');
-if (t185uWhyForName('peg-400')) throw new Error('t185u peg-400');
-if (t185uWhyForName('peg 400')) throw new Error('t185u peg 400');
-if (t185uWhyForName('cajeput') !== WHY.cajeput) throw new Error('t185u cajeput');
-if (t185uWhyForName('cajeput oil') !== WHY['cajeput oil']) throw new Error('t185u cajeput oil');
-if (t185uWhyForName('oat')) throw new Error('t185u oat');
-if (t185uWhyForName('oats') !== WHY.oats) throw new Error('t185u oats');
-if (t185uWhyForName('nutmeg') !== WHY.nutmeg) throw new Error('t185u nutmeg');
-if (t185uWhyForName('nutmeg powder')) throw new Error('t185u nutmeg powder');
-if (t185uWhyForName('cinnamon') !== WHY.cinnamon) throw new Error('t185u cinnamon');
-if (t185uWhyForName('cinnamon powder')) throw new Error('t185u cinnamon powder');
-if (t185uWhyForName('carrot') !== WHY.carrot) throw new Error('t185u carrot');
-if (t185uWhyForName('black/purple carrot juice concentrate (color)') !== WHY['black/purple carrot juice concentrate (color)']) throw new Error('t185u carrot juice');
-if (t185uWhyForName('organic cane alcohol') !== WHY['organic cane alcohol']) throw new Error('t185u cane alcohol');
-if (t185uWhyForName('organic cane alcohol (45-55% by volume)') !== WHY['organic cane alcohol (45-55% by volume)']) throw new Error('t185u cane alcohol volume');

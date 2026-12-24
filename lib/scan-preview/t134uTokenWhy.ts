@@ -356,40 +356,41 @@ const MUST: Array<[string, T134uGroup]> = [
   ['Mineral oil*', 'mineral oil'],
 ];
 
-for (const [name, group] of MUST) {
-  if (t134uGroup(name) !== group || t134uWhyForName(name) !== WHY[group]) {
-    throw new Error(`t134u missed ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, group] of MUST) {
+    if (t134uGroup(name) !== group || t134uWhyForName(name) !== WHY[group]) {
+      throw new Error(`t134u missed ${name}`);
+    }
   }
-}
-
-for (const name of [
-  'Vegetable Capsule',
-  'Vegetarian Capsule',
-  'Vegan Capsule',
-  'Veggie Softgel',
-  'modified cellulose gum',
-  'colloidal silicon dioxide',
-  'Modified vegetable cellulose',
-  'organic glycerin',
-  'distilled water',
-  'sucrose stearate',
-  'sugar spheres',
-  'Croscarmellose',
-  'pregelatinized starch',
-  'calcium silicate',
-  'silica gel',
-  'fish gelatin',
-  'copovidone',
-  'Yellow Beeswax',
-  'Light mineral oil',
-  'Organic sunflower oil',
-  'Olive oil',
-  'Monk Fruit',
-  'Chlorophyllin',
-  'Polydextrose',
-  'Lactose anhydrous',
-  'HPMC (vegetable capsule)',
-  'Vegan Capsule (hydroxypropyl methylcellulose, water)',
-]) {
-  if (t134uWhyForName(name)) throw new Error(`t134u over-matched ${name}`);
+  for (const name of [
+    'Vegetable Capsule',
+    'Vegetarian Capsule',
+    'Vegan Capsule',
+    'Veggie Softgel',
+    'modified cellulose gum',
+    'colloidal silicon dioxide',
+    'Modified vegetable cellulose',
+    'organic glycerin',
+    'distilled water',
+    'sucrose stearate',
+    'sugar spheres',
+    'Croscarmellose',
+    'pregelatinized starch',
+    'calcium silicate',
+    'silica gel',
+    'fish gelatin',
+    'copovidone',
+    'Yellow Beeswax',
+    'Light mineral oil',
+    'Organic sunflower oil',
+    'Olive oil',
+    'Monk Fruit',
+    'Chlorophyllin',
+    'Polydextrose',
+    'Lactose anhydrous',
+    'HPMC (vegetable capsule)',
+    'Vegan Capsule (hydroxypropyl methylcellulose, water)',
+  ]) {
+    if (t134uWhyForName(name)) throw new Error(`t134u over-matched ${name}`);
+  }
 }

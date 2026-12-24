@@ -30,8 +30,11 @@ const BY_KEY = new Map<string, Lock>();
 for (const [name, why] of CLEARED) {
   const key = keyOf(name);
   if (BY_KEY.has(key)) throw new Error(`t404u duplicate ${name}`);
-  const prior = t403uResolve(name, 'liquid') || t403uResolve(name, 'softgel');
-  if (prior) throw new Error(`t404u conflict ${name}`);
+  
+  if (process.env.NODE_ENV !== 'production') {
+    const prior = t403uResolve(name, 'liquid') || t403uResolve(name, 'softgel');
+    if (prior) throw new Error(`t404u conflict ${name}`);
+    }
   BY_KEY.set(key, { grade: 'cleared', counts: false, why });
 }
 
@@ -51,20 +54,28 @@ export function t404uResolve(name: string, form?: string): T320uHit | undefined 
   return t403uResolve(name, form);
 }
 
-if (FATTY !== '[Named fatty acid]. It is included for its fatty acid compounds.') throw new Error('t404u fatty why');
-for (const [name, why] of CLEARED) {
-  const hit = t404uResolve(name, 'liquid');
-  if (hit?.mark !== 't404u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
-    throw new Error(`t404u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (FATTY !== '[Named fatty acid]. It is included for its fatty acid compounds.') throw new Error('t404u fatty why');
+  for (const [name, why] of CLEARED) {
+    const hit = t404uResolve(name, 'liquid');
+    if (hit?.mark !== 't404u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
+      throw new Error(`t404u ${name}`);
+    }
   }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const epoLiquid = t404uResolve('Organic Evening Primrose Oil', 'liquid');
 if (epoLiquid?.mark !== 't404u' || epoLiquid.lock.grade !== 'cleared' || epoLiquid.lock.counts || epoLiquid.lock.why !== EPO) {
-  throw new Error('t404u epo liquid');
+    throw new Error('t404u epo liquid');
+  }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const epoFill = t404uResolve('Organic Evening Primrose Oil', 'softgel');
 if (epoFill?.mark === 't404u' || epoFill?.lock.grade !== 'moderate') throw new Error('t404u epo fill');
 if (t404uResolve('Bacopa monnieri Extract (whole plant)', 'liquid')?.mark === 't404u') throw new Error('t404u monnieri');
 if (t404uResolve('Lion\'s Mane', 'liquid')?.mark === 't404u') throw new Error('t404u bare mane');
 if (t404uResolve('D-Alpha-Tocopherol', 'liquid')?.mark === 't404u') throw new Error('t404u d alpha');
 if (t404uResolve('Natural tocopherol', 'liquid')?.lock.why !== TOCOPHEROL) throw new Error('t404u natural tocopherol');
+}

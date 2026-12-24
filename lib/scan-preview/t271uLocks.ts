@@ -96,21 +96,23 @@ export function applyT271uRow(record: RatingRecord): RatingRecord {
   return cleared;
 }
 
-if (t240uNorm('Rice Syrup, Solids') !== t240uNorm('Rice Syrup Solids')) throw new Error('t271u rice syrup variant');
-if (t271uLock('Rice Syrup, Solids')?.why !== RICE_SYRUP) throw new Error('t271u rice syrup comma');
-if (t271uLock('Rice Syrup Solids')?.counts !== true) throw new Error('t271u rice syrup count');
-if (t271uLock('Steviol Glycosides')?.why !== STEVIOL) throw new Error('t271u steviol');
-if (t271uLock('Steviol Glycosides')?.counts !== true) throw new Error('t271u steviol count');
-if (t271uLock('Brown Rice Protein')?.why !== BROWN_RICE) throw new Error('t271u rice protein');
-if (t271uLock('Cane Sugar')?.why !== CANE) throw new Error('t271u cane');
-if (t271uLock('Cane Sugar')?.grade !== 'cleared') throw new Error('t271u cane grade');
-if (t271uLock('Cane Sugar')?.counts !== false) throw new Error('t271u cane count');
-if (t271uLock('hydrolyzed Collagen Peptides')?.why !== COLLAGEN) throw new Error('t271u collagen');
-if (t271uLock('hydrolyzed Collagen Peptides')?.counts !== false) throw new Error('t271u collagen count');
-if (t271uLock('Cocoa')?.why !== COCOA) throw new Error('t271u cocoa');
-if (t271uLock('LactoSpore')?.why !== LACTOSPORE) throw new Error('t271u lactospore');
-if (t271uLock('Spinach')?.why !== 'Spinach. It is added for its plant compounds or mineral content.') throw new Error('t271u spinach');
-if (t271uLock('Broccoli')?.why !== 'Broccoli. It is added for its plant compounds or mineral content.') throw new Error('t271u broccoli');
-if (t271uLock('Alfalfa extract')?.why !== 'Alfalfa extract. It is added for its plant compounds or mineral content.') throw new Error('t271u alfalfa');
-if (t271uLock('Sea Salt')?.why !== 'Sea Salt. It is added for its plant compounds or mineral content.') throw new Error('t271u salt');
-if (t271uLock('Sea Salt')?.counts !== false) throw new Error('t271u salt count');
+if (process.env.NODE_ENV !== 'production') {
+  if (t240uNorm('Rice Syrup, Solids') !== t240uNorm('Rice Syrup Solids')) throw new Error('t271u rice syrup variant');
+  if (t271uLock('Rice Syrup, Solids')?.why !== RICE_SYRUP) throw new Error('t271u rice syrup comma');
+  if (t271uLock('Rice Syrup Solids')?.counts !== true) throw new Error('t271u rice syrup count');
+  if (t271uLock('Steviol Glycosides')?.why !== STEVIOL) throw new Error('t271u steviol');
+  if (t271uLock('Steviol Glycosides')?.counts !== true) throw new Error('t271u steviol count');
+  if (t271uLock('Brown Rice Protein')?.why !== BROWN_RICE) throw new Error('t271u rice protein');
+  if (t271uLock('Cane Sugar')?.why !== CANE) throw new Error('t271u cane');
+  if (t271uLock('Cane Sugar')?.grade !== 'cleared') throw new Error('t271u cane grade');
+  if (t271uLock('Cane Sugar')?.counts !== false) throw new Error('t271u cane count');
+  if (t271uLock('hydrolyzed Collagen Peptides')?.why !== COLLAGEN) throw new Error('t271u collagen');
+  if (t271uLock('hydrolyzed Collagen Peptides')?.counts !== false) throw new Error('t271u collagen count');
+  if (t271uLock('Cocoa')?.why !== COCOA) throw new Error('t271u cocoa');
+  if (t271uLock('LactoSpore')?.why !== LACTOSPORE) throw new Error('t271u lactospore');
+  if (t271uLock('Spinach')?.why !== 'Spinach. It is added for its plant compounds or mineral content.') throw new Error('t271u spinach');
+  if (t271uLock('Broccoli')?.why !== 'Broccoli. It is added for its plant compounds or mineral content.') throw new Error('t271u broccoli');
+  if (t271uLock('Alfalfa extract')?.why !== 'Alfalfa extract. It is added for its plant compounds or mineral content.') throw new Error('t271u alfalfa');
+  if (t271uLock('Sea Salt')?.why !== 'Sea Salt. It is added for its plant compounds or mineral content.') throw new Error('t271u salt');
+  if (t271uLock('Sea Salt')?.counts !== false) throw new Error('t271u salt count');
+}

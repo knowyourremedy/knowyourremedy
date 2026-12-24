@@ -18,17 +18,22 @@ export function t356uResolve(name: string, form?: string): T320uHit | undefined 
   return t355uResolve(name, form);
 }
 
+if (process.env.NODE_ENV !== 'production') {
 const tribulus = t356uResolve('Tribulus terrestris Fruit Extract (as Saponins)', 'capsule');
 if (tribulus?.mark !== 't356u' || tribulus.lock.grade !== 'cleared' || tribulus.lock.counts || tribulus.lock.why !== TRIBULUS) {
-  throw new Error('t356u tribulus');
-}
+    throw new Error('t356u tribulus');
+  }
 if (t356uResolve('Tribulus terrestris Fruit Extract', 'capsule')?.mark === 't356u') throw new Error('t356u bare tribulus');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const base = t356uResolve('Norwegian Cod Liver Oil', 'softgel base');
 if (base?.mark !== 't356u' || base.lock.grade !== 'moderate' || base.lock.counts || base.lock.why !== COD_BASE) {
-  throw new Error('t356u cod base');
-}
+    throw new Error('t356u cod base');
+  }
 const fill = t356uResolve('Norwegian Cod Liver Oil', 'softgel');
 if (fill?.mark !== 't355u' || fill.lock.grade !== 'cleared' || fill.lock.counts) throw new Error('t356u cod fill');
 if (t356uResolve('Norwegian Cod Liver Oil', 'capsule')?.mark === 't356u') throw new Error('t356u cod capsule');
 if (t356uResolve('Norwegian Cod Liver Oil', 'liquid')?.mark === 't356u') throw new Error('t356u cod liquid');
 if (t356uResolve('Cod Liver Oil', 'softgel base')?.mark === 't356u') throw new Error('t356u cod liver oil');
+}

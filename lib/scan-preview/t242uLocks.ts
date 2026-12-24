@@ -119,13 +119,15 @@ export function applyT242uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t242uLock('organic Palm Oil', 'tablet')?.grade !== 'moderate') throw new Error('t242u palm tablet');
-if (t242uLock('organic Palm Oil', 'tablet')?.counts !== false) throw new Error('t242u palm counts');
-if (t242uLock('Fish Liver Oil', 'softgel')?.why.startsWith('Fish Liver Oil.') !== true) throw new Error('t242u fish why');
-if (t242uLock('Sesame Oil', 'liquid')) throw new Error('t242u sesame liquid');
-if (t242uLock('Wheat Germ Oil', 'liquid')) throw new Error('t242u wheat liquid');
-if (t242uLock('Coconut and Palm Kernel Oils', 'bead')) throw new Error('t242u beads');
-if (t242uLock('organic Palm Oil', 'gummy')) throw new Error('t242u palm gummy');
-if (!t242uLock('organic Safflower Oil', 'Tablet or Pill')?.why.includes('Organic Safflower Oil is graded Caution as a fill')) {
-  throw new Error('t242u safflower why');
+if (process.env.NODE_ENV !== 'production') {
+  if (t242uLock('organic Palm Oil', 'tablet')?.grade !== 'moderate') throw new Error('t242u palm tablet');
+  if (t242uLock('organic Palm Oil', 'tablet')?.counts !== false) throw new Error('t242u palm counts');
+  if (t242uLock('Fish Liver Oil', 'softgel')?.why.startsWith('Fish Liver Oil.') !== true) throw new Error('t242u fish why');
+  if (t242uLock('Sesame Oil', 'liquid')) throw new Error('t242u sesame liquid');
+  if (t242uLock('Wheat Germ Oil', 'liquid')) throw new Error('t242u wheat liquid');
+  if (t242uLock('Coconut and Palm Kernel Oils', 'bead')) throw new Error('t242u beads');
+  if (t242uLock('organic Palm Oil', 'gummy')) throw new Error('t242u palm gummy');
+  if (!t242uLock('organic Safflower Oil', 'Tablet or Pill')?.why.includes('Organic Safflower Oil is graded Caution as a fill')) {
+    throw new Error('t242u safflower why');
+  }
 }

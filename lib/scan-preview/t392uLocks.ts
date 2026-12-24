@@ -15,10 +15,13 @@ const BY_KEY = new Map<string, Lock>();
 for (const [name, why] of LOCKS) {
   const key = name.toLowerCase();
   if (BY_KEY.has(key)) throw new Error(`t392u duplicate ${name}`);
-  const prior = t383uResolve(name, 'powder');
-  if (prior && (prior.lock.grade !== 'cleared' || prior.lock.counts || prior.lock.why !== why)) {
-    throw new Error(`t392u conflict ${name}`);
-  }
+  
+  if (process.env.NODE_ENV !== 'production') {
+    const prior = t383uResolve(name, 'powder');
+    if (prior && (prior.lock.grade !== 'cleared' || prior.lock.counts || prior.lock.why !== why)) {
+            throw new Error(`t392u conflict ${name}`);
+          }
+    }
   BY_KEY.set(key, { grade: 'cleared', counts: false, why });
 }
 
@@ -45,27 +48,31 @@ export function t392uResolve(name: string, form?: string): T320uHit | undefined 
   return t383uResolve(name, form);
 }
 
-for (const [name, why] of LOCKS) {
-  const hit = t392uResolve(name, 'powder');
-  if (hit?.mark !== 't392u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
-    throw new Error(`t392u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, why] of LOCKS) {
+    const hit = t392uResolve(name, 'powder');
+    if (hit?.mark !== 't392u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
+      throw new Error(`t392u ${name}`);
+    }
   }
 }
+if (process.env.NODE_ENV !== 'production') {
 const lactase = t383uResolve('Lactase', 'powder');
 const lactaseUnits = t392uResolve('Lactase 100,000 ALU/g', 'powder');
 if (!lactase || lactase.lock.grade !== 'cleared' || lactase.lock.counts) throw new Error('t392u lactase base');
 if (!lactaseUnits || lactaseUnits.mark !== lactase.mark || lactaseUnits.lock.why !== lactase.lock.why || lactaseUnits.lock.grade !== 'cleared' || lactaseUnits.lock.counts) {
-  throw new Error('t392u lactase units');
-}
+    throw new Error('t392u lactase units');
+  }
 const protease = t383uResolve('Protease', 'powder');
 const proteaseUnits = t392uResolve('Protease 5,000 HUT/g', 'powder');
 if (!proteaseUnits || proteaseUnits.lock.why !== protease?.lock.why || proteaseUnits.mark !== protease?.mark) {
-  throw new Error('t392u protease units');
-}
+    throw new Error('t392u protease units');
+  }
 const lipase = t383uResolve('Lipase', 'powder');
 const lipaseUnits = t392uResolve('Lipase 100,000 FIP/g', 'powder');
 if (!lipaseUnits || lipaseUnits.lock.why !== lipase?.lock.why || lipaseUnits.mark !== lipase?.mark) {
-  throw new Error('t392u lipase units');
-}
+    throw new Error('t392u lipase units');
+  }
 if (t392uResolve('Lactase', 'powder')?.mark === 't392u') throw new Error('t392u bare lactase');
 if (t392uResolve('Pacran Cranberry concentrate powder', 'gummy')?.mark !== 't383u') throw new Error('t392u pacran');
+}

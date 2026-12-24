@@ -129,11 +129,13 @@ export function applyT254uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t254uLock('Borage seed Oil', 'liquid')?.grade !== 'limited') throw new Error('t254u borage liquid');
-if (t254uLock('Borage seed Oil', 'liquid')?.counts !== true) throw new Error('t254u borage count');
-if (t254uLock('Borage seed Oil', 'softgel')) throw new Error('t254u borage softgel');
-if (t254uLock('herbicide and pesticide-free Borage seed oil', 'liquid')?.why !== BORAGE) throw new Error('t254u herbicide');
-if (t254uLock('Omega-7 Oil Blend (Fish Oil, Sunflower Oil)')?.counts !== true) throw new Error('t254u omega7');
-if (t254uLock('natural Citrus flavors')?.why !== CITRUS) throw new Error('t254u citrus');
-if (t254uLock('natural Citrus flavor')) throw new Error('t254u citrus singular');
-if (t254uLock('Coconut Oil', 'gummy')) throw new Error('t254u coconut stays t252');
+if (process.env.NODE_ENV !== 'production') {
+  if (t254uLock('Borage seed Oil', 'liquid')?.grade !== 'limited') throw new Error('t254u borage liquid');
+  if (t254uLock('Borage seed Oil', 'liquid')?.counts !== true) throw new Error('t254u borage count');
+  if (t254uLock('Borage seed Oil', 'softgel')) throw new Error('t254u borage softgel');
+  if (t254uLock('herbicide and pesticide-free Borage seed oil', 'liquid')?.why !== BORAGE) throw new Error('t254u herbicide');
+  if (t254uLock('Omega-7 Oil Blend (Fish Oil, Sunflower Oil)')?.counts !== true) throw new Error('t254u omega7');
+  if (t254uLock('natural Citrus flavors')?.why !== CITRUS) throw new Error('t254u citrus');
+  if (t254uLock('natural Citrus flavor')) throw new Error('t254u citrus singular');
+  if (t254uLock('Coconut Oil', 'gummy')) throw new Error('t254u coconut stays t252');
+}

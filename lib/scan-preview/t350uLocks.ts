@@ -58,18 +58,24 @@ export function t350uResolve(name: string, form?: string): T320uHit | undefined 
   return t347uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t350uResolve(name, 'tablet');
-  if (hit?.mark !== 't350u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
-    throw new Error(`t350u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t350uResolve(name, 'tablet');
+    if (hit?.mark !== 't350u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
+      throw new Error(`t350u ${name}`);
+    }
   }
 }
+if (process.env.NODE_ENV !== 'production') {
 const tartaric = t350uResolve('Tartaric Acid', 'tablet');
 if (tartaric?.mark === 't350u' || tartaric?.lock.grade !== 'cleared') throw new Error('t350u tartaric');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const meth = t350uResolve('Methacrylic Acid Copolymer', 'tablet');
 if (meth?.mark === 't350u' || meth?.lock.grade !== 'limited' || !meth?.lock.counts || !meth.lock.why.startsWith('Methacrylic acid copolymer is a synthetic polymer used as an enteric coating.')) {
-  throw new Error('t350u methacrylic');
-}
+    throw new Error('t350u methacrylic');
+  }
 if (t350uResolve('cellulose gel', 'tablet')?.lock.why !== CELLULOSE_GEL) throw new Error('t350u cellulose gel');
 if (t350uResolve('Artificial Colors', 'tablet')?.mark === 't350u') throw new Error('t350u artificial colors');
 if (t350uResolve('Lecithin', 'tablet')?.mark === 't350u') throw new Error('t350u lecithin');
@@ -80,3 +86,4 @@ if (t350uResolve('Hydroxypropyl Methylcellulose', 'tablet')?.mark === 't350u') t
 if (t350uResolve('Vitamin A (as Beta-Carotene)', 'tablet')?.mark === 't350u') throw new Error('t350u beta carotene');
 if (t350uResolve('Beta Carotene (for color)', 'tablet')?.mark === 't350u') throw new Error('t350u color carotene');
 if (t350uResolve('Ashwagandha', 'tablet')?.mark === 't350u') throw new Error('t350u ashwagandha');
+}

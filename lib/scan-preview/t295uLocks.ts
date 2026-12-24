@@ -166,21 +166,23 @@ export function applyT295uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t295uLock('Cranberry powder')?.why !== plantWhy('Cranberry powder')) throw new Error('t295u cranberry');
-if (t295uLock('gellan gum')?.why !== GELLAN) throw new Error('t295u gellan');
-if (t295uLock('skim milk')?.why !== mediaWhy('skim milk')) throw new Error('t295u milk');
-if (t295uLock('sucrose')?.grade !== 'cleared') throw new Error('t295u sucrose');
-if (t295uLock('sucrose')?.counts !== false) throw new Error('t295u sucrose count');
-if (t295uLock('Medium-chain triglycerides')?.why !== MCT_WHY) throw new Error('t295u mct');
-if (t295uLock('modified corn starch')?.why !== modifiedWhy('corn')) throw new Error('t295u corn');
-if (t295uLock('modified food starch')?.why !== modifiedWhy('food')) throw new Error('t295u food');
-if (t295uLock('Certified organic flax seed oil', 'liquid')?.why !== FLAX_BASE) throw new Error('t295u flax base');
-if (t295uLock('Certified organic flax seed oil', 'liquid')?.grade !== 'moderate') throw new Error('t295u flax base grade');
-if (t295uLock('Certified organic flax seed oil', 'liquid')?.counts !== false) throw new Error('t295u flax base count');
-if (t295uLock('Certified organic flax seed oil', 'softgel')?.grade !== 'moderate') throw new Error('t295u flax fill');
-if (t295uLock('sesame seed oil', 'liquid')?.why !== seedBase('sesame seed oil')) throw new Error('t295u sesame base');
-if (t295uLock('oat bran oil', 'capsule')?.why !== seedFill('oat bran oil')) throw new Error('t295u oat fill');
-if (t295uLock('sesame seed oil', 'tablet')) throw new Error('t295u sesame tablet');
-if (t295uLock('organic stevia leaf')?.why !== flavorWhy('organic stevia leaf')) throw new Error('t295u stevia');
-if (t295uLock('blackstrap molasses')?.why !== molassesWhy('blackstrap molasses')) throw new Error('t295u molasses');
-if (t295uLock('liquid sorbitol simethicone')?.why !== SORBITOL) throw new Error('t295u sorbitol');
+if (process.env.NODE_ENV !== 'production') {
+  if (t295uLock('Cranberry powder')?.why !== plantWhy('Cranberry powder')) throw new Error('t295u cranberry');
+  if (t295uLock('gellan gum')?.why !== GELLAN) throw new Error('t295u gellan');
+  if (t295uLock('skim milk')?.why !== mediaWhy('skim milk')) throw new Error('t295u milk');
+  if (t295uLock('sucrose')?.grade !== 'cleared') throw new Error('t295u sucrose');
+  if (t295uLock('sucrose')?.counts !== false) throw new Error('t295u sucrose count');
+  if (t295uLock('Medium-chain triglycerides')?.why !== MCT_WHY) throw new Error('t295u mct');
+  if (t295uLock('modified corn starch')?.why !== modifiedWhy('corn')) throw new Error('t295u corn');
+  if (t295uLock('modified food starch')?.why !== modifiedWhy('food')) throw new Error('t295u food');
+  if (t295uLock('Certified organic flax seed oil', 'liquid')?.why !== FLAX_BASE) throw new Error('t295u flax base');
+  if (t295uLock('Certified organic flax seed oil', 'liquid')?.grade !== 'moderate') throw new Error('t295u flax base grade');
+  if (t295uLock('Certified organic flax seed oil', 'liquid')?.counts !== false) throw new Error('t295u flax base count');
+  if (t295uLock('Certified organic flax seed oil', 'softgel')?.grade !== 'moderate') throw new Error('t295u flax fill');
+  if (t295uLock('sesame seed oil', 'liquid')?.why !== seedBase('sesame seed oil')) throw new Error('t295u sesame base');
+  if (t295uLock('oat bran oil', 'capsule')?.why !== seedFill('oat bran oil')) throw new Error('t295u oat fill');
+  if (t295uLock('sesame seed oil', 'tablet')) throw new Error('t295u sesame tablet');
+  if (t295uLock('organic stevia leaf')?.why !== flavorWhy('organic stevia leaf')) throw new Error('t295u stevia');
+  if (t295uLock('blackstrap molasses')?.why !== molassesWhy('blackstrap molasses')) throw new Error('t295u molasses');
+  if (t295uLock('liquid sorbitol simethicone')?.why !== SORBITOL) throw new Error('t295u sorbitol');
+}

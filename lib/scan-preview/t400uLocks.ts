@@ -23,8 +23,11 @@ const BY_KEY = new Map<string, Lock>();
 for (const [name, why] of LOCKS) {
   const key = name.toLowerCase();
   if (BY_KEY.has(key)) throw new Error(`t400u duplicate ${name}`);
-  const prior = t399uResolve(name, 'liquid') || t399uResolve(name, 'powder');
-  if (prior) throw new Error(`t400u conflict ${name}`);
+  
+  if (process.env.NODE_ENV !== 'production') {
+    const prior = t399uResolve(name, 'liquid') || t399uResolve(name, 'powder');
+    if (prior) throw new Error(`t400u conflict ${name}`);
+    }
   BY_KEY.set(key, { grade: 'cleared', counts: false, why });
 }
 
@@ -79,20 +82,25 @@ export function t400uResolve(name: string, form?: string): T320uHit | undefined 
   return t399uResolve(name, form);
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t400u size');
-for (const [name, why] of LOCKS) {
-  const hit = t400uResolve(name, 'liquid');
-  if (hit?.mark !== 't400u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
-    throw new Error(`t400u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t400u size');
+  for (const [name, why] of LOCKS) {
+    const hit = t400uResolve(name, 'liquid');
+    if (hit?.mark !== 't400u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
+      throw new Error(`t400u ${name}`);
+    }
   }
+  if (FLAVOR !== '[Named flavor]. It adds [named] taste to the product.') throw new Error('t400u flavor placeholder');
 }
-if (FLAVOR !== '[Named flavor]. It adds [named] taste to the product.') throw new Error('t400u flavor placeholder');
+
+if (process.env.NODE_ENV !== 'production') {
 const elder = t400uResolve('Organic Elderberry Extract 16:1 (Sambucus nigra (Fruit))', 'liquid');
 if (elder?.lock.why !== ELDER || elder.mark !== 't400u') throw new Error('t400u elder paren');
 if (t400uResolve('European Elderberry Extract (10:1)', 'liquid')?.mark === 't400u') throw new Error('t400u european');
 if (t400uResolve('Organic Cacao Powder', 'liquid')?.lock.why !== 'Cacao powder is dried cacao. It is included for its plant compounds.') {
-  throw new Error('t400u cacao powder');
-}
+    throw new Error('t400u cacao powder');
+  }
 if (t400uResolve('organic Cacao extract', 'liquid')?.mark === 't400u') throw new Error('t400u cacao extract');
 if (t400uResolve('Organic Blueberry Juice Concentrate', 'liquid')?.mark !== 't259u') throw new Error('t400u blueberry');
 if (t400uResolve('Organic Citrus Extract', 'liquid')?.mark !== 't330u') throw new Error('t400u citrus');
+}

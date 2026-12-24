@@ -1650,15 +1650,20 @@ export function applyT190uHonestNote(record: RatingRecord): RatingRecord {
 
 const roleCounts = { stacking: 0, contradiction: 0, both: 0 };
 for (const role of Object.values(ROLE)) roleCounts[role] += 1;
-if (Object.keys(ROLE).length !== 1510) throw new Error('t190u count');
-if (roleCounts.stacking !== 1004 || roleCounts.contradiction !== 455 || roleCounts.both !== 51) {
-  throw new Error('t190u role counts');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(ROLE).length !== 1510) throw new Error('t190u count');
+  if (roleCounts.stacking !== 1004 || roleCounts.contradiction !== 455 || roleCounts.both !== 51) {
+    throw new Error('t190u role counts');
+  }
+  if (t190uFormWord('soft chew') !== 'chew') throw new Error('t190u soft chew');
+  if (t190uFormWord('chewable') !== null) throw new Error('t190u chewable');
+  if (t190uFormWord('capsule') !== null) throw new Error('t190u capsule');
 }
-if (t190uFormWord('soft chew') !== 'chew') throw new Error('t190u soft chew');
-if (t190uFormWord('chewable') !== null) throw new Error('t190u chewable');
-if (t190uFormWord('capsule') !== null) throw new Error('t190u capsule');
+
 const sample = stackingHonestNote(['a', 'b', 'c']);
-if (!sample.startsWith('Although this product does not contain any Avoid ingredients, it has 3 Limited ingredients: a, b, c. ')) {
-  throw new Error('t190u stacking text');
+if (process.env.NODE_ENV !== 'production') {
+  if (!sample.startsWith('Although this product does not contain any Avoid ingredients, it has 3 Limited ingredients: a, b, c. ')) {
+    throw new Error('t190u stacking text');
+  }
+  if (sample.includes(' and ')) throw new Error('t190u and');
 }
-if (sample.includes(' and ')) throw new Error('t190u and');

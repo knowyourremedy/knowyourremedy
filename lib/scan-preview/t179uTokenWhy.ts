@@ -130,7 +130,9 @@ export function applyT179uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (Object.keys(WHY).length !== 100) throw new Error('t179u count');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(WHY).length !== 100) throw new Error('t179u count');
+}
 const MUST_HAVE = [
   "0.02% w/w benzalkonium chloride",
   "aminomethylpropanol",
@@ -157,18 +159,20 @@ const MUST_MISS = [
   "ferric oxide yellow",
   "benzyl alcohol",
 ];
-for (const name of MUST_HAVE) {
-  if (!WHY[name]) throw new Error(`t179u missing ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of MUST_HAVE) {
+    if (!WHY[name]) throw new Error(`t179u missing ${name}`);
+  }
+  for (const name of MUST_MISS) {
+    if (WHY[name]) throw new Error(`t179u over-matched ${name}`);
+  }
+  if (t179uWhyForName('0.02% w/w benzalkonium chloride') !== WHY['0.02% w/w benzalkonium chloride']) throw new Error('t179u bkc');
+  if (t179uWhyForName('benzalkonium chloride')) throw new Error('t179u bare bkc');
+  if (t179uWhyForName('aminomethylpropanol') !== WHY.aminomethylpropanol) throw new Error('t179u aminomethylpropanol');
+  if (t179uWhyForName('aminomethyl propanol') !== WHY['aminomethyl propanol']) throw new Error('t179u aminomethyl propanol');
+  if (t179uWhyForName('spirulina extract') !== WHY['spirulina extract']) throw new Error('t179u spirulina');
+  if (t179uWhyForName('spirulina extract (color)') !== WHY['spirulina extract (color)']) throw new Error('t179u spirulina color');
+  if (t179uWhyForName('iron oxide') !== WHY['iron oxide']) throw new Error('t179u iron oxide');
+  if (t179uWhyForName('iron oxide red')) throw new Error('t179u iron oxide red');
+  if (t179uWhyForName('Flavor') !== WHY.flavor) throw new Error('t179u case');
 }
-for (const name of MUST_MISS) {
-  if (WHY[name]) throw new Error(`t179u over-matched ${name}`);
-}
-if (t179uWhyForName('0.02% w/w benzalkonium chloride') !== WHY['0.02% w/w benzalkonium chloride']) throw new Error('t179u bkc');
-if (t179uWhyForName('benzalkonium chloride')) throw new Error('t179u bare bkc');
-if (t179uWhyForName('aminomethylpropanol') !== WHY.aminomethylpropanol) throw new Error('t179u aminomethylpropanol');
-if (t179uWhyForName('aminomethyl propanol') !== WHY['aminomethyl propanol']) throw new Error('t179u aminomethyl propanol');
-if (t179uWhyForName('spirulina extract') !== WHY['spirulina extract']) throw new Error('t179u spirulina');
-if (t179uWhyForName('spirulina extract (color)') !== WHY['spirulina extract (color)']) throw new Error('t179u spirulina color');
-if (t179uWhyForName('iron oxide') !== WHY['iron oxide']) throw new Error('t179u iron oxide');
-if (t179uWhyForName('iron oxide red')) throw new Error('t179u iron oxide red');
-if (t179uWhyForName('Flavor') !== WHY.flavor) throw new Error('t179u case');

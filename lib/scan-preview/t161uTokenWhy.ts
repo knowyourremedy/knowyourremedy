@@ -42,7 +42,9 @@ const MUST: Array<[string, string | undefined, string | undefined]> = [
   ['rice powder', 'cleared', undefined],
 ];
 
-for (const [name, risk, why] of MUST) {
-  const found = t161uWhyForName(name, risk);
-  if (found !== why) throw new Error(`t161u ${name} ${risk ?? '-'} -> ${found ?? 'none'}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, risk, why] of MUST) {
+    const found = t161uWhyForName(name, risk);
+    if (found !== why) throw new Error(`t161u ${name} ${risk ?? '-'} -> ${found ?? 'none'}`);
+  }
 }

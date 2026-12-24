@@ -83,13 +83,15 @@ export function applyT267uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t267uLock('Acacia')?.why !== ACACIA) throw new Error('t267u acacia');
-if (t267uLock('Acacia')?.counts !== false) throw new Error('t267u acacia count');
-if (t267uLock('Polyvinylpyrrolidone')?.counts !== true) throw new Error('t267u pvp');
-if (t267uLock('Polyvinylpyrrolidone')?.why !== PVP) throw new Error('t267u pvp why');
-if (t267uLock('Pharmaceutical Glaze')?.why !== GLAZE) throw new Error('t267u glaze');
-if (t267uLock('Maltodextrin')) throw new Error('t267u maltodextrin stays t259');
-if (t267uMaltodextrin('Maltodextrin')?.counts !== true) throw new Error('t267u maltodextrin count');
-if (t267uMaltodextrin('Maltodextrin')?.why !== 'Maltodextrin. It is used as a filler. Maltodextrin is graded Limited because it is a highly processed starch (EFSA 2018).') {
-  throw new Error('t267u maltodextrin why');
+if (process.env.NODE_ENV !== 'production') {
+  if (t267uLock('Acacia')?.why !== ACACIA) throw new Error('t267u acacia');
+  if (t267uLock('Acacia')?.counts !== false) throw new Error('t267u acacia count');
+  if (t267uLock('Polyvinylpyrrolidone')?.counts !== true) throw new Error('t267u pvp');
+  if (t267uLock('Polyvinylpyrrolidone')?.why !== PVP) throw new Error('t267u pvp why');
+  if (t267uLock('Pharmaceutical Glaze')?.why !== GLAZE) throw new Error('t267u glaze');
+  if (t267uLock('Maltodextrin')) throw new Error('t267u maltodextrin stays t259');
+  if (t267uMaltodextrin('Maltodextrin')?.counts !== true) throw new Error('t267u maltodextrin count');
+  if (t267uMaltodextrin('Maltodextrin')?.why !== 'Maltodextrin. It is used as a filler. Maltodextrin is graded Limited because it is a highly processed starch (EFSA 2018).') {
+    throw new Error('t267u maltodextrin why');
+  }
 }

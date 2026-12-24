@@ -21,6 +21,8 @@ export function t340uResolve(name: string, form?: string): T320uHit | undefined 
   return undefined;
 }
 
-if (t340uResolve('Polyethylene Glycol', 'tablet')?.mark !== 't280u') throw new Error('t340u peg');
-if (t340uResolve('FD&C Red #40', 'tablet')?.lock.grade !== 'high') throw new Error('t340u red');
-if (t340uResolve('Polysorbate', 'tablet')) throw new Error('t340u bare polysorbate');
+if (process.env.NODE_ENV !== 'production') {
+  if (t340uResolve('Polyethylene Glycol', 'tablet')?.mark !== 't280u') throw new Error('t340u peg');
+  if (t340uResolve('FD&C Red #40', 'tablet')?.lock.grade !== 'high') throw new Error('t340u red');
+  if (t340uResolve('Polysorbate', 'tablet')) throw new Error('t340u bare polysorbate');
+}

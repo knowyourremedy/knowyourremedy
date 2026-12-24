@@ -68,9 +68,11 @@ export function applyT125uBareShellRow(record: RatingRecord): RatingRecord {
   };
 }
 
-for (const name of ['Vegetable Capsule', 'vegetarian capsule.', 'VEGAN CAPSULE', 'Veggie Softgel']) {
-  if (!isT125uBareShellName(name)) throw new Error(`t125u missed ${name}`);
-}
-for (const name of ['Vegetable capsule (hypromellose)', 'Vegetarian Capsule (Pullulan)', 'vegetable cellulose capsule', 'veggie capsule']) {
-  if (isT125uBareShellName(name)) throw new Error(`t125u over-matched ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of ['Vegetable Capsule', 'vegetarian capsule.', 'VEGAN CAPSULE', 'Veggie Softgel']) {
+    if (!isT125uBareShellName(name)) throw new Error(`t125u missed ${name}`);
+  }
+  for (const name of ['Vegetable capsule (hypromellose)', 'Vegetarian Capsule (Pullulan)', 'vegetable cellulose capsule', 'veggie capsule']) {
+    if (isT125uBareShellName(name)) throw new Error(`t125u over-matched ${name}`);
+  }
 }

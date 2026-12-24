@@ -140,36 +140,37 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['lanolin alcohol', 'moderate', false],
 ];
 
-for (const [name, grade, counts] of STACK_CHECK) {
-  if (t169uGrade(name) !== grade) throw new Error(`t169u grade ${name}`);
-  const ingredient: IngredientFlag = {
-    name,
-    riskLevel: grade,
-    stackCountExempt: grade !== 'limited',
-    source: SOURCE[grade],
-  };
-  if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t169u stack ${name}`);
-}
-
-if (
-  t169uGrade('aloe vera gel')
-  || t169uGrade('aloe barbadensis leaf juice')
-  || t169uGrade('aloe barbadensis leaf extract')
-  || t169uGrade('natural cherry flavor')
-  || t169uGrade('beta-carotene (for color)')
-  || t169uGrade('beta carotene (for color)')
-  || t169uGrade('annatto extract')
-  || t169uGrade('annatto extract (color)')
-  || t169uGrade('organic annatto extract (color)')
-  || t169uGrade('annatto seed extract (color)')
-  || t169uGrade('lanolin alcohols')
-  || t169uGrade('lanolin')
-  || t169uGrade('iron oxide')
-  || t169uGrade('iron oxide red')
-  || t169uGrade('modified cellulose gum')
-  || t169uGrade('grain alcohol (20-30% by volume)')
-  || t169uGrade('tocopheryl acetate')
-  || t169uGrade('organic natural vanilla flavor')
-) {
-  throw new Error('t169u over-matched');
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, grade, counts] of STACK_CHECK) {
+    if (t169uGrade(name) !== grade) throw new Error(`t169u grade ${name}`);
+    const ingredient: IngredientFlag = {
+      name,
+      riskLevel: grade,
+      stackCountExempt: grade !== 'limited',
+      source: SOURCE[grade],
+    };
+    if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t169u stack ${name}`);
+  }
+  if (
+    t169uGrade('aloe vera gel')
+    || t169uGrade('aloe barbadensis leaf juice')
+    || t169uGrade('aloe barbadensis leaf extract')
+    || t169uGrade('natural cherry flavor')
+    || t169uGrade('beta-carotene (for color)')
+    || t169uGrade('beta carotene (for color)')
+    || t169uGrade('annatto extract')
+    || t169uGrade('annatto extract (color)')
+    || t169uGrade('organic annatto extract (color)')
+    || t169uGrade('annatto seed extract (color)')
+    || t169uGrade('lanolin alcohols')
+    || t169uGrade('lanolin')
+    || t169uGrade('iron oxide')
+    || t169uGrade('iron oxide red')
+    || t169uGrade('modified cellulose gum')
+    || t169uGrade('grain alcohol (20-30% by volume)')
+    || t169uGrade('tocopheryl acetate')
+    || t169uGrade('organic natural vanilla flavor')
+  ) {
+    throw new Error('t169u over-matched');
+  }
 }

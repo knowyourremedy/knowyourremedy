@@ -405,37 +405,37 @@ const MUST: Array<[string, string | undefined, T135uGroup | undefined]> = [
   ['BHT', undefined, 'bht'],
 ];
 
-for (const [name, form, group] of MUST) {
-  const found = t135uGroup(name, form);
-  if (found !== group) throw new Error(`t135u ${name} @ ${form ?? '-'} -> ${found ?? 'none'}`);
-  if (group && t135uWhyForName(name, form) !== WHY[group]) throw new Error(`t135u why ${name}`);
-}
-
-for (const name of [
-  'Natural flavor',
-  'Natural flavors',
-  'orange flavor',
-  'organic alcohol',
-  'cetyl alcohol',
-  'stearyl alcohol',
-  'sugar alcohol',
-  'Rebaudioside A',
-  'Stevia Extract (Rebaudioside A)',
-  'hydroxypropyl methylcellulose',
-  'FD&C Blue No. 2',
-  'FD&C Red No. 3',
-  'Polysorbate 20',
-  'Polyethylene glycol 3350',
-  'Butylated hydroxyanisole',
-  'calcium silicate gel',
-  'Xylitol / erythritol',
-  'Vegetable Oil (Palm) (Contains Carnauba Wax)',
-  'Organic sunflower oil (for coating)',
-  'FD&C dyes (Red 40 / Blue 1 / Yellow 6 on dyed flavors)',
-]) {
-  if (t135uWhyForName(name, 'gummy')) throw new Error(`t135u over-matched ${name}`);
-}
-
-if (!TALC.includes('\u2019') || !ASPARTAME.includes('\u2019')) {
-  throw new Error('t135u curly apostrophe missing');
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, form, group] of MUST) {
+    const found = t135uGroup(name, form);
+    if (found !== group) throw new Error(`t135u ${name} @ ${form ?? '-'} -> ${found ?? 'none'}`);
+    if (group && t135uWhyForName(name, form) !== WHY[group]) throw new Error(`t135u why ${name}`);
+  }
+  for (const name of [
+    'Natural flavor',
+    'Natural flavors',
+    'orange flavor',
+    'organic alcohol',
+    'cetyl alcohol',
+    'stearyl alcohol',
+    'sugar alcohol',
+    'Rebaudioside A',
+    'Stevia Extract (Rebaudioside A)',
+    'hydroxypropyl methylcellulose',
+    'FD&C Blue No. 2',
+    'FD&C Red No. 3',
+    'Polysorbate 20',
+    'Polyethylene glycol 3350',
+    'Butylated hydroxyanisole',
+    'calcium silicate gel',
+    'Xylitol / erythritol',
+    'Vegetable Oil (Palm) (Contains Carnauba Wax)',
+    'Organic sunflower oil (for coating)',
+    'FD&C dyes (Red 40 / Blue 1 / Yellow 6 on dyed flavors)',
+  ]) {
+    if (t135uWhyForName(name, 'gummy')) throw new Error(`t135u over-matched ${name}`);
+  }
+  if (!TALC.includes('\u2019') || !ASPARTAME.includes('\u2019')) {
+    throw new Error('t135u curly apostrophe missing');
+  }
 }

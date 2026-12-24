@@ -109,34 +109,43 @@ export function t355uResolve(name: string, form?: string): T320uHit | undefined 
   return t354uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t355uResolve(name, 'softgel');
-  if (hit?.mark !== 't355u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
-    throw new Error(`t355u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t355uResolve(name, 'softgel');
+    if (hit?.mark !== 't355u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
+      throw new Error(`t355u ${name}`);
+    }
   }
 }
+if (process.env.NODE_ENV !== 'production') {
 const rice = t355uResolve('Rice, Powder', 'capsule');
 if (rice?.mark !== 't157u' || rice.lock.grade !== 'cleared' || rice.lock.counts || rice.lock.why !== RICE) {
-  throw new Error('t355u rice');
-}
+    throw new Error('t355u rice');
+  }
 const renew = t299uLock('Rice Powder');
 if (renew?.grade !== 'limited' || !renew.counts || !renew.why.startsWith('Rice powder. It is used as a filler.')) {
-  throw new Error('t355u renew life rice');
-}
+    throw new Error('t355u renew life rice');
+  }
 if (t355uResolve('Lemon Balm (as Melissa officinalis)', 'gummy')?.lock.why !== plant('Lemon Balm')) {
-  throw new Error('t355u lemon balm');
-}
+    throw new Error('t355u lemon balm');
+  }
 if (t355uResolve('Citrus Bioflavonoid Complex (as Citrus spp.)', 'tablet')?.lock.why !== plant('Citrus Bioflavonoid Complex')) {
-  throw new Error('t355u citrus');
-}
+    throw new Error('t355u citrus');
+  }
 if (t355uResolve('Saw Palmetto Whole Berry Extract (as Serenoa repens Whole Berry Extract)', 'capsule')?.lock.why !== plant('Saw Palmetto Whole Berry Extract')) {
-  throw new Error('t355u saw palmetto extract');
-}
+    throw new Error('t355u saw palmetto extract');
+  }
 if (t355uResolve('Tribulus terrestris Fruit Extract (as Saponins)', 'capsule')?.mark === 't355u') {
-  throw new Error('t355u tribulus saponins');
+    throw new Error('t355u tribulus saponins');
+  }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const rose = t355uResolve('Rose Hip (as Rosa canina)', 'tablet');
 if (rose?.mark === 't355u' || !rose?.lock.why) throw new Error('t355u rose hip');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const saw = t355uResolve('Saw Palmetto (as Serenoa repens)', 'capsule');
 if (saw?.mark === 't355u' || !saw?.lock.why) throw new Error('t355u saw palmetto latin');
 if (t355uResolve('Citrus Bioflavonoids Complex', 'tablet')?.mark === 't355u') throw new Error('t355u citrus plural');
@@ -147,13 +156,20 @@ if (t355uResolve('Yellow Beeswax', 'softgel')?.mark === 't355u') throw new Error
 if (t355uResolve('Stevia', 'gummy')?.mark === 't355u') throw new Error('t355u stevia');
 if (t355uResolve('L-Carnitine Tartrate', 'capsule')?.mark === 't355u') throw new Error('t355u carnitine tartrate');
 if (t355uResolve('Sodium Copper Chlorophyllin', 'gummy')?.mark === 't355u') throw new Error('t355u chlorophyllin');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const filled = t355uResolve('Chlorophyll (as Sodium Copper Chlorophyllin)', 'liquid');
 if (filled?.mark !== 't355u' || filled.lock.grade !== 'cleared' || filled.lock.counts || filled.lock.why !== CHLOR) {
-  throw new Error('t355u chlorophyll');
-}
+    throw new Error('t355u chlorophyll');
+  }
 if (t355uResolve('Norwegian Cod Liver Oil', 'softgel base')) throw new Error('t355u cod base');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const codFill = t355uResolve('Norwegian Cod Liver Oil', 'softgel');
 if (codFill?.mark !== 't355u' || codFill.lock.grade !== 'cleared' || codFill.lock.counts || codFill.lock.why !== COD) {
-  throw new Error('t355u cod fill');
-}
+    throw new Error('t355u cod fill');
+  }
 if (t355uResolve('Norwegian Cod Liver Oil', 'capsule')) throw new Error('t355u cod capsule');
+}

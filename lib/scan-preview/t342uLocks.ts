@@ -94,14 +94,17 @@ export function t342uResolve(name: string, form?: string): T320uHit | undefined 
   return t341uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t342uResolve(name, 'tablet');
-  if (hit?.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.mark !== 't342u') throw new Error(`t342u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t342uResolve(name, 'tablet');
+    if (hit?.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.mark !== 't342u') throw new Error(`t342u ${name}`);
+  }
 }
+if (process.env.NODE_ENV !== 'production') {
 const vitamin = t342uResolve('Vitamin A (as Beta-Carotene)', 'tablet');
 if (vitamin?.mark !== 't342u' || vitamin.lock.grade !== 'cleared' || vitamin.lock.counts || vitamin.lock.why !== VITAMIN_A) {
-  throw new Error('t342u vitamin a');
-}
+    throw new Error('t342u vitamin a');
+  }
 if (t342uResolve('Vitamin A (as Beta Carotene)', 'tablet')?.lock.why !== VITAMIN_A) throw new Error('t342u vitamin a space');
 if (t342uResolve('Beta-Carotene', 'tablet')?.mark === 't342u') throw new Error('t342u bare carotene');
 if (t342uResolve('Beta Carotene (for color)', 'tablet')?.mark === 't342u') throw new Error('t342u color carotene');
@@ -117,5 +120,6 @@ if (t342uResolve('Palm Oil', 'tablet')?.mark === 't342u') throw new Error('t342u
 if (t342uResolve('FD&C Yellow #5', 'tablet')?.mark !== 't140u') throw new Error('t342u yellow');
 if (t342uResolve('FD&C Yellow No. 5', 'tablet')?.mark === 't342u') throw new Error('t342u yellow no');
 for (const held of ['Linoleic Acid', 'Oleic Acid', 'Para-Aminobenzoic Acid', 'Glucosamine Hydrochloride', 'Monoglycerides', 'Diglycerides', 'Vitamin A (as Vitamin A Palmitate)', 'Spirulina Extract', 'Kelp', 'Mono- and Diglycerides']) {
-  if (t342uResolve(held, 'tablet')?.mark === 't342u') throw new Error(`t342u stretched ${held}`);
+    if (t342uResolve(held, 'tablet')?.mark === 't342u') throw new Error(`t342u stretched ${held}`);
+  }
 }

@@ -121,28 +121,30 @@ export function applyT220uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients, verdict: rollup.verdict };
 }
 
-if (t220uLock('L-Leucine Complex')?.why !== t220uLock('L- Leucine Complex')?.why) throw new Error('t220u leucine');
-if (t220uLock('Stevia Leaf Extract')?.grade !== 'limited' || t220uLock('Stevia Leaf Extract')?.counts !== true) {
-  throw new Error('t220u stevia');
-}
-if (t220uLock('Steviol Glycosides (Rebaudioside M)')?.why !== STEVIOL) throw new Error('t220u steviol');
-for (const spelling of [
-  'Beta Carotene (For Color)',
-  'beta carotene (for color)',
-  'beta-carotene (for color)',
-  'Beta-Carotene (color)',
-  'beta carotene (color)',
-  'beta carotene color',
-  'beta-carotene color',
-  'Beta Carotene (coloring)',
-  'beta carotene coloring',
-  'beta carotene as a color additive',
-  'Beta-carotene (colour)',
-]) {
-  const lock = t220uLock(spelling);
-  if (lock?.grade !== 'cleared' || lock.counts !== false || lock.why !== COLOR_WHY) {
-    throw new Error(`t220u carotene ${spelling}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (t220uLock('L-Leucine Complex')?.why !== t220uLock('L- Leucine Complex')?.why) throw new Error('t220u leucine');
+  if (t220uLock('Stevia Leaf Extract')?.grade !== 'limited' || t220uLock('Stevia Leaf Extract')?.counts !== true) {
+    throw new Error('t220u stevia');
   }
+  if (t220uLock('Steviol Glycosides (Rebaudioside M)')?.why !== STEVIOL) throw new Error('t220u steviol');
+  for (const spelling of [
+    'Beta Carotene (For Color)',
+    'beta carotene (for color)',
+    'beta-carotene (for color)',
+    'Beta-Carotene (color)',
+    'beta carotene (color)',
+    'beta carotene color',
+    'beta-carotene color',
+    'Beta Carotene (coloring)',
+    'beta carotene coloring',
+    'beta carotene as a color additive',
+    'Beta-carotene (colour)',
+  ]) {
+    const lock = t220uLock(spelling);
+    if (lock?.grade !== 'cleared' || lock.counts !== false || lock.why !== COLOR_WHY) {
+      throw new Error(`t220u carotene ${spelling}`);
+    }
+  }
+  if (t220uLock('rebaudioside m')) throw new Error('t220u bare reb');
+  if (t220uLock('beta carotene')) throw new Error('t220u bare carotene');
 }
-if (t220uLock('rebaudioside m')) throw new Error('t220u bare reb');
-if (t220uLock('beta carotene')) throw new Error('t220u bare carotene');

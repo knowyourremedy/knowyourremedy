@@ -37,11 +37,15 @@ const BY_KEY = new Map<string, Lock>();
 for (const [name, why] of CLEARED) {
   const key = keyOf(name);
   if (BY_KEY.has(key)) throw new Error(`t407u duplicate ${name}`);
-  if (t406uResolve(name, 'liquid') || t406uResolve(name, 'softgel')) throw new Error(`t407u conflict ${name}`);
+  if (process.env.NODE_ENV !== 'production') {
+    if (t406uResolve(name, 'liquid') || t406uResolve(name, 'softgel')) throw new Error(`t407u conflict ${name}`);
+    }
   BY_KEY.set(key, { grade: 'cleared', counts: false, why });
 }
-if (t406uResolve('Silver Nanoparticles', 'liquid') || t406uResolve('Silver Nanoparticles', 'softgel')) {
-  throw new Error('t407u conflict Silver Nanoparticles');
+if (process.env.NODE_ENV !== 'production') {
+  if (t406uResolve('Silver Nanoparticles', 'liquid') || t406uResolve('Silver Nanoparticles', 'softgel')) {
+    throw new Error('t407u conflict Silver Nanoparticles');
+  }
 }
 
 function isBareAvocadoOil(name: string): boolean {
@@ -66,29 +70,45 @@ export function t407uResolve(name: string, form?: string): T320uHit | undefined 
   return t406uResolve(name, form);
 }
 
-for (const why of [CITRUS, POLY, SILVER]) {
-  if (!/\bare\b/.test(why) || !why.includes('It is')) throw new Error('t407u plural grammar');
-}
-for (const [name, why] of CLEARED) {
-  const hit = t407uResolve(name, 'liquid');
-  if (hit?.mark !== 't407u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
-    throw new Error(`t407u cleared ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const why of [CITRUS, POLY, SILVER]) {
+    if (!/\bare\b/.test(why) || !why.includes('It is')) throw new Error('t407u plural grammar');
+  }
+  for (const [name, why] of CLEARED) {
+    const hit = t407uResolve(name, 'liquid');
+    if (hit?.mark !== 't407u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
+      throw new Error(`t407u cleared ${name}`);
+    }
   }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const silver = t407uResolve('Silver Nanoparticles', 'liquid');
 if (silver?.mark !== 't407u' || silver.lock.grade !== 'limited' || !silver.lock.counts || silver.lock.why !== SILVER) {
-  throw new Error('t407u silver');
+    throw new Error('t407u silver');
+  }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const avocadoLiquid = t407uResolve('Avocado Oil', 'liquid');
 if (avocadoLiquid?.mark !== 't407u' || avocadoLiquid.lock.grade !== 'moderate' || avocadoLiquid.lock.counts || avocadoLiquid.lock.why !== AVOCADO_LIQUID) {
-  throw new Error('t407u avocado liquid');
+    throw new Error('t407u avocado liquid');
+  }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const avocadoFill = t407uResolve('Avocado Oil', 'softgel');
 if (avocadoFill?.mark === 't407u' || avocadoFill?.lock.grade !== 'moderate' || avocadoFill?.lock.why === AVOCADO_LIQUID) {
-  throw new Error('t407u avocado fill');
+    throw new Error('t407u avocado fill');
+  }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const avocadoFruit = t407uResolve('Avocado Oil (fruit)', 'softgel');
 if (avocadoFruit?.mark === 't407u' || avocadoFruit?.lock.grade !== 'moderate') throw new Error('t407u avocado fruit');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const avocadoBase = t407uResolve('Avocado Oil', 'base');
 if (avocadoBase?.mark !== 't406u' || avocadoBase.lock.grade !== 'cleared') throw new Error('t407u avocado base');
 if (t407uResolve('Citrus Bioflavonoids', 'liquid')?.mark === 't407u') throw new Error('t407u bioflavonoids');
@@ -98,3 +118,4 @@ if (t407uResolve('Malic Acid', 'liquid')?.mark === 't407u') throw new Error('t40
 if (t407uResolve('Vanilla Extract', 'liquid')?.mark === 't407u') throw new Error('t407u vanilla extract');
 if (t407uResolve('Vanilla Powder', 'liquid')?.mark === 't407u') throw new Error('t407u vanilla powder');
 if (t407uResolve('Magnesium', 'liquid')?.mark === 't407u') throw new Error('t407u magnesium');
+}

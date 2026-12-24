@@ -162,43 +162,43 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['diazolidinyl urea', 'moderate', false],
 ];
 
-for (const [name, grade, counts] of STACK_CHECK) {
-  if (t167uGrade(name) !== grade) throw new Error(`t167u grade ${name}`);
-  const ingredient: IngredientFlag = {
-    name,
-    riskLevel: grade,
-    stackCountExempt: grade !== 'limited',
-    source: SOURCE[grade],
-  };
-  if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t167u stack ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, grade, counts] of STACK_CHECK) {
+    if (t167uGrade(name) !== grade) throw new Error(`t167u grade ${name}`);
+    const ingredient: IngredientFlag = {
+      name,
+      riskLevel: grade,
+      stackCountExempt: grade !== 'limited',
+      source: SOURCE[grade],
+    };
+    if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t167u stack ${name}`);
+  }
+  if (
+    t167uGrade('turmeric root extract')
+    || t167uGrade('organic turmeric')
+    || t167uGrade('lanolin alcohols')
+    || t167uGrade('black iron oxide')
+    || t167uGrade('red iron oxide')
+    || t167uGrade('yellow iron oxide')
+    || t167uGrade('iron oxide red')
+    || t167uGrade('spirulina extract (color)')
+    || t167uGrade('organic annatto extract (color)')
+    || t167uGrade('annatto seed extract (color)')
+    || t167uGrade('quik-sorb® (ginger rhizome, amla fruit, capsicum fruit)')
+    || t167uGrade('aminomethyl propanol')
+    || t167uGrade('dextrose')
+    || t167uGrade('tapioca starch')
+    || t167uGrade('rosemary extract')
+    || t167uGrade('natural and artificial flavors')
+    || t167uGrade('polyvinyl acetate phthalates')
+    || t167uGrade('polyvinyl acetate pthalate')
+  ) {
+    throw new Error('t167u over-matched');
+  }
+  if (t167uStep1Why('sunflower seed oil') !== SUNFLOWER) throw new Error('t167u sunflower');
+  if (t167uStep1Why('organic sunflower seed oil') !== undefined) throw new Error('t167u sunflower boundary');
+  if (t167uStep1Why('high oleic sunflower oil') !== undefined) throw new Error('t167u sunflower high oleic');
+  if (t167uStep1Why('steviol glycoside') !== STEVIOL) throw new Error('t167u steviol');
+  if (t167uStep1Why('steviol glycosides') !== undefined) throw new Error('t167u steviol boundary');
+  if (t167uGrade('sunflower seed oil') || t167uGrade('steviol glycoside')) throw new Error('t167u step1 grade');
 }
-
-if (
-  t167uGrade('turmeric root extract')
-  || t167uGrade('organic turmeric')
-  || t167uGrade('lanolin alcohols')
-  || t167uGrade('black iron oxide')
-  || t167uGrade('red iron oxide')
-  || t167uGrade('yellow iron oxide')
-  || t167uGrade('iron oxide red')
-  || t167uGrade('spirulina extract (color)')
-  || t167uGrade('organic annatto extract (color)')
-  || t167uGrade('annatto seed extract (color)')
-  || t167uGrade('quik-sorb® (ginger rhizome, amla fruit, capsicum fruit)')
-  || t167uGrade('aminomethyl propanol')
-  || t167uGrade('dextrose')
-  || t167uGrade('tapioca starch')
-  || t167uGrade('rosemary extract')
-  || t167uGrade('natural and artificial flavors')
-  || t167uGrade('polyvinyl acetate phthalates')
-  || t167uGrade('polyvinyl acetate pthalate')
-) {
-  throw new Error('t167u over-matched');
-}
-
-if (t167uStep1Why('sunflower seed oil') !== SUNFLOWER) throw new Error('t167u sunflower');
-if (t167uStep1Why('organic sunflower seed oil') !== undefined) throw new Error('t167u sunflower boundary');
-if (t167uStep1Why('high oleic sunflower oil') !== undefined) throw new Error('t167u sunflower high oleic');
-if (t167uStep1Why('steviol glycoside') !== STEVIOL) throw new Error('t167u steviol');
-if (t167uStep1Why('steviol glycosides') !== undefined) throw new Error('t167u steviol boundary');
-if (t167uGrade('sunflower seed oil') || t167uGrade('steviol glycoside')) throw new Error('t167u step1 grade');

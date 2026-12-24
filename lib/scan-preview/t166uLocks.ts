@@ -167,34 +167,35 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['steareth-2', 'moderate', false],
 ];
 
-for (const [name, grade, counts] of STACK_CHECK) {
-  if (t166uGrade(name) !== grade) throw new Error(`t166u grade ${name}`);
-  const ingredient: IngredientFlag = {
-    name,
-    riskLevel: grade,
-    stackCountExempt: grade !== 'limited',
-    source: SOURCE[grade],
-  };
-  if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t166u stack ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, grade, counts] of STACK_CHECK) {
+    if (t166uGrade(name) !== grade) throw new Error(`t166u grade ${name}`);
+    const ingredient: IngredientFlag = {
+      name,
+      riskLevel: grade,
+      stackCountExempt: grade !== 'limited',
+      source: SOURCE[grade],
+    };
+    if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t166u stack ${name}`);
+  }
+  if (
+    t166uGrade('paraffin wax')
+    || t166uGrade('artificial mixed berry flavor')
+    || t166uGrade('natural and artificial flavors')
+    || t166uGrade('sorbitol sorbitan solution')
+    || t166uGrade('high oleic sunflower oil')
+    || t166uGrade('organic sunflower seed oil')
+    || t166uGrade('iron oxide black')
+    || t166uGrade('ferric oxide yellow')
+    || t166uGrade('steareth-21')
+    || t166uGrade('ceteth-20')
+    || t166uGrade('sd alcohol 40')
+    || t166uGrade('annatto extract (color)')
+  ) {
+    throw new Error('t166u over-matched');
+  }
+  if (t166uGrade('beta carotene (for color)') !== 'cleared' || t166uGrade('Beta Carotene (coloring)') !== 'cleared') {
+    throw new Error('t166u color carotene');
+  }
+  if (t166uGrade('beta carotene') || t166uGrade('beta-carotene')) throw new Error('t166u bare carotene');
 }
-
-if (
-  t166uGrade('paraffin wax')
-  || t166uGrade('artificial mixed berry flavor')
-  || t166uGrade('natural and artificial flavors')
-  || t166uGrade('sorbitol sorbitan solution')
-  || t166uGrade('high oleic sunflower oil')
-  || t166uGrade('organic sunflower seed oil')
-  || t166uGrade('iron oxide black')
-  || t166uGrade('ferric oxide yellow')
-  || t166uGrade('steareth-21')
-  || t166uGrade('ceteth-20')
-  || t166uGrade('sd alcohol 40')
-  || t166uGrade('annatto extract (color)')
-) {
-  throw new Error('t166u over-matched');
-}
-if (t166uGrade('beta carotene (for color)') !== 'cleared' || t166uGrade('Beta Carotene (coloring)') !== 'cleared') {
-  throw new Error('t166u color carotene');
-}
-if (t166uGrade('beta carotene') || t166uGrade('beta-carotene')) throw new Error('t166u bare carotene');

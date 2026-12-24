@@ -141,40 +141,44 @@ export function t327uResolve(name: string, form?: string): T320uHit | undefined 
   return lock ? { lock, mark: 't326u' } : undefined;
 }
 
-if (t327uResolve('Lemon Balm extract (4:1)(leaf)', 'softgel')?.lock.why !== 'Lemon Balm extract (10:1). It is included for its plant compounds.') {
-  throw new Error('t327u lemon 4');
+if (process.env.NODE_ENV !== 'production') {
+  if (t327uResolve('Lemon Balm extract (4:1)(leaf)', 'softgel')?.lock.why !== 'Lemon Balm extract (10:1). It is included for its plant compounds.') {
+    throw new Error('t327u lemon 4');
+  }
+  if (t327uResolve('Lemon Balm extract', 'softgel')?.lock.why !== 'Lemon Balm extract (10:1). It is included for its plant compounds.') {
+    throw new Error('t327u lemon bare');
+  }
+  if (t327uResolve('Lemon Balm (Melissa officinalis) extract (aerial)', 'softgel')?.mark !== 't326u') throw new Error('t327u lemon latin');
+  if (!t327uResolve('Epimedium (Horny Goat Weed)(Epimedium sagittatum) extract (15:1)(aerial)', 'softgel')?.lock.why.includes('Epimedium extract')) {
+    throw new Error('t327u epimedium 15');
+  }
+  if (t327uResolve('Horny Goat Weed (Epimedium sagittatum) extract (4:1)(aerial)', 'softgel')) throw new Error('t327u horny goat');
+  if (t327uResolve('Testosurge® Fenugreek extract (seed)', 'softgel')?.lock.why !== 'Fenugreek extract is an extract of fenugreek. It is included for its plant compounds.') {
+    throw new Error('t327u testosurge');
+  }
+  if (t327uResolve('Holixer™ Holy Basil (Tulsi) (Ocimum tenuiflorum) extract (herb)', 'softgel')?.lock.why !== 'Holy Basil extract. It is included for its plant compounds.') {
+    throw new Error('t327u holixer');
+  }
+  if (t327uResolve('Damiana (Turnera diffusa) powder (leaf)', 'softgel')) throw new Error('t327u damiana powder');
+  if (t327uResolve('Chebulic Myrobalan powder (fruit)', 'softgel')) throw new Error('t327u chebulic');
+  if (!t327uResolve('Maca extract (4:1)(root)', 'softgel')?.lock.why.startsWith('Maca extract')) throw new Error('t327u maca extract');
+  if (t327uResolve('Maca extract', 'softgel')?.lock.why.includes('Maca powder')) throw new Error('t327u maca bare powder');
+  if (t327uResolve('Beet extract', 'softgel')) throw new Error('t327u beet extract');
+  if (t327uResolve('Ginkgo powder (leaf)', 'softgel')) throw new Error('t327u ginkgo powder');
+  if (t327uResolve('Pumpkin extract (25% fatty acids, 6 mg)(seed)', 'softgel')?.lock.grade === 'moderate') throw new Error('t327u pumpkin extract');
+  if (t327uResolve('Pumpkin Oil (seed)', 'liquid')) throw new Error('t327u pumpkin base');
+  if (t327uResolve('Pumpkin Oil (seed)', 'softgel')?.lock.grade !== 'moderate') throw new Error('t327u pumpkin fill');
+  if (t327uResolve('Organic Chlorella Powder', 'softgel')?.mark === 't325u') throw new Error('t327u organic chlorella');
+  if (t327uResolve('InnovaTea® Natural Tea extract (98% caffeine, 23.52 mg)(leaf)', 'softgel')) throw new Error('t327u tea extract');
+  if (t327uResolve('Chromium (as Chromium Polynicotinate)', 'softgel')) throw new Error('t327u polynicotinate');
+  if (t327uResolve('Broad-Spectrum Hemp extract blend (aerial)', 'liquid')) throw new Error('t327u blend');
+  if (t327uResolve('Ginkgo extract (4:1)(leaf)', 'softgel')?.mark !== 't322u') throw new Error('t327u ginkgo ratio');
+  if (t327uResolve('AstraGin® Asian Ginseng (Panax notoginseng) extract (50:1)(root)', 'softgel')?.lock.why.includes('Asian ginseng extract') !== true) {
+    throw new Error('t327u astragin');
+  }
 }
-if (t327uResolve('Lemon Balm extract', 'softgel')?.lock.why !== 'Lemon Balm extract (10:1). It is included for its plant compounds.') {
-  throw new Error('t327u lemon bare');
-}
-if (t327uResolve('Lemon Balm (Melissa officinalis) extract (aerial)', 'softgel')?.mark !== 't326u') throw new Error('t327u lemon latin');
-if (!t327uResolve('Epimedium (Horny Goat Weed)(Epimedium sagittatum) extract (15:1)(aerial)', 'softgel')?.lock.why.includes('Epimedium extract')) {
-  throw new Error('t327u epimedium 15');
-}
-if (t327uResolve('Horny Goat Weed (Epimedium sagittatum) extract (4:1)(aerial)', 'softgel')) throw new Error('t327u horny goat');
-if (t327uResolve('Testosurge® Fenugreek extract (seed)', 'softgel')?.lock.why !== 'Fenugreek extract is an extract of fenugreek. It is included for its plant compounds.') {
-  throw new Error('t327u testosurge');
-}
-if (t327uResolve('Holixer™ Holy Basil (Tulsi) (Ocimum tenuiflorum) extract (herb)', 'softgel')?.lock.why !== 'Holy Basil extract. It is included for its plant compounds.') {
-  throw new Error('t327u holixer');
-}
-if (t327uResolve('Damiana (Turnera diffusa) powder (leaf)', 'softgel')) throw new Error('t327u damiana powder');
-if (t327uResolve('Chebulic Myrobalan powder (fruit)', 'softgel')) throw new Error('t327u chebulic');
-if (!t327uResolve('Maca extract (4:1)(root)', 'softgel')?.lock.why.startsWith('Maca extract')) throw new Error('t327u maca extract');
-if (t327uResolve('Maca extract', 'softgel')?.lock.why.includes('Maca powder')) throw new Error('t327u maca bare powder');
-if (t327uResolve('Beet extract', 'softgel')) throw new Error('t327u beet extract');
-if (t327uResolve('Ginkgo powder (leaf)', 'softgel')) throw new Error('t327u ginkgo powder');
-if (t327uResolve('Pumpkin extract (25% fatty acids, 6 mg)(seed)', 'softgel')?.lock.grade === 'moderate') throw new Error('t327u pumpkin extract');
-if (t327uResolve('Pumpkin Oil (seed)', 'liquid')) throw new Error('t327u pumpkin base');
-if (t327uResolve('Pumpkin Oil (seed)', 'softgel')?.lock.grade !== 'moderate') throw new Error('t327u pumpkin fill');
-if (t327uResolve('Organic Chlorella Powder', 'softgel')?.mark === 't325u') throw new Error('t327u organic chlorella');
-if (t327uResolve('InnovaTea® Natural Tea extract (98% caffeine, 23.52 mg)(leaf)', 'softgel')) throw new Error('t327u tea extract');
-if (t327uResolve('Chromium (as Chromium Polynicotinate)', 'softgel')) throw new Error('t327u polynicotinate');
-if (t327uResolve('Broad-Spectrum Hemp extract blend (aerial)', 'liquid')) throw new Error('t327u blend');
-if (t327uResolve('Ginkgo extract (4:1)(leaf)', 'softgel')?.mark !== 't322u') throw new Error('t327u ginkgo ratio');
-if (t327uResolve('AstraGin® Asian Ginseng (Panax notoginseng) extract (50:1)(root)', 'softgel')?.lock.why.includes('Asian ginseng extract') !== true) {
-  throw new Error('t327u astragin');
-}
+
+if (process.env.NODE_ENV !== 'production') {
 const passion = t327uResolve('Passionflower (Passiflora incarnata) extract (aerial)', 'softgel');
 if (passion?.lock.grade !== 'cleared' || !/passionflower/i.test(passion.lock.why)) throw new Error('t327u passion bare');
 if (t327uResolve('Flax Seed Oil (50% ALA)', 'softgel')?.lock.grade !== 'moderate') throw new Error('t327u flax seed');
@@ -183,3 +187,4 @@ if (t327uResolve("St. John's Bread (color)", 'softgel')?.lock.grade !== 'cleared
 if (t327uResolve('di-calcium phosphate', 'softgel')?.lock.grade !== 'cleared') throw new Error('t327u dicalcium');
 if (t327uResolve('sunflower oil', 'softgel')?.lock.grade !== 'moderate') throw new Error('t327u sunflower fill');
 if (t327uResolve('Vitamin C (as Ascorbic Acid)', 'softgel')?.lock.why.startsWith('Ascorbic Acid') !== true) throw new Error('t327u ascorbic');
+}

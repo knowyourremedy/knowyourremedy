@@ -444,38 +444,39 @@ const MUST: Array<[string, T138uGroup]> = [
   ['Hydrogenated Soybean Oil', 'hydrogenated'],
 ];
 
-for (const [name, group] of MUST) {
-  if (t138uGroup(name) !== group || t138uWhyForName(name) !== WHY[group]) {
-    throw new Error(`t138u missed ${name} -> ${t138uGroup(name) ?? 'none'}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, group] of MUST) {
+    if (t138uGroup(name) !== group || t138uWhyForName(name) !== WHY[group]) {
+      throw new Error(`t138u missed ${name} -> ${t138uGroup(name) ?? 'none'}`);
+    }
   }
-}
-
-for (const name of [
-  'Cetyl alcohol',
-  'Polyvinyl alcohol',
-  'maltodextrin',
-  'Tapioca Dextrin',
-  'Corn starch',
-  'Potato starch',
-  'partially hydrogenated soybean oil',
-  'fully hydrogenated palm oil',
-  'Hydrogenated castor oil',
-  'Hydrogenated Palm Oil',
-  'Hydrogenated lecithin',
-  'isomaltooligosaccharides',
-  'Fructose',
-  'Monk Fruit',
-  'Chlorophyllin',
-  'FD&C Red No. 40',
-  'FD&C Blue No. 1',
-  'FD&C Yellow No. 5',
-  'BHT',
-  'natural flavors (menthol, vanilla)',
-  'Dementholised mint oil',
-  'Calcium carbonate (OI filler)',
-  'Hydrochloric acid and/or sodium hydroxide',
-  'Modified starch is not this',
-]) {
-  if (name === 'Cetyl alcohol' || name === 'Polyvinyl alcohol') continue;
-  if (t138uWhyForName(name)) throw new Error(`t138u over-matched ${name}`);
+  for (const name of [
+    'Cetyl alcohol',
+    'Polyvinyl alcohol',
+    'maltodextrin',
+    'Tapioca Dextrin',
+    'Corn starch',
+    'Potato starch',
+    'partially hydrogenated soybean oil',
+    'fully hydrogenated palm oil',
+    'Hydrogenated castor oil',
+    'Hydrogenated Palm Oil',
+    'Hydrogenated lecithin',
+    'isomaltooligosaccharides',
+    'Fructose',
+    'Monk Fruit',
+    'Chlorophyllin',
+    'FD&C Red No. 40',
+    'FD&C Blue No. 1',
+    'FD&C Yellow No. 5',
+    'BHT',
+    'natural flavors (menthol, vanilla)',
+    'Dementholised mint oil',
+    'Calcium carbonate (OI filler)',
+    'Hydrochloric acid and/or sodium hydroxide',
+    'Modified starch is not this',
+  ]) {
+    if (name === 'Cetyl alcohol' || name === 'Polyvinyl alcohol') continue;
+    if (t138uWhyForName(name)) throw new Error(`t138u over-matched ${name}`);
+  }
 }

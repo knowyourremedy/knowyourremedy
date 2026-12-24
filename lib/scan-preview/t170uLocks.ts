@@ -134,31 +134,32 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['dimethyl isosorbide', 'moderate', false],
 ];
 
-for (const [name, grade, counts] of STACK_CHECK) {
-  if (t170uGrade(name) !== grade) throw new Error(`t170u grade ${name}`);
-  const ingredient: IngredientFlag = {
-    name,
-    riskLevel: grade,
-    stackCountExempt: grade !== 'limited',
-    source: SOURCE[grade],
-  };
-  if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t170u stack ${name}`);
-}
-
-if (
-  t170uGrade('silica')
-  || t170uGrade('silicon dioxide')
-  || t170uGrade('colloidal silicon dioxide')
-  || t170uGrade('silicon dioxide (silica)')
-  || t170uGrade('natural colors')
-  || t170uGrade('polyvinyl acetate phthalate')
-  || t170uGrade('natural lemon flavor')
-  || t170uGrade('disodium edta')
-  || t170uGrade('sorbitan')
-  || t170uGrade('simethicone')
-  || t170uGrade('sodium lauryl sulfate')
-  || t170uGrade('lemon oil')
-  || t170uGrade('sd alcohol 40-b')
-) {
-  throw new Error('t170u over-matched');
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, grade, counts] of STACK_CHECK) {
+    if (t170uGrade(name) !== grade) throw new Error(`t170u grade ${name}`);
+    const ingredient: IngredientFlag = {
+      name,
+      riskLevel: grade,
+      stackCountExempt: grade !== 'limited',
+      source: SOURCE[grade],
+    };
+    if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t170u stack ${name}`);
+  }
+  if (
+    t170uGrade('silica')
+    || t170uGrade('silicon dioxide')
+    || t170uGrade('colloidal silicon dioxide')
+    || t170uGrade('silicon dioxide (silica)')
+    || t170uGrade('natural colors')
+    || t170uGrade('polyvinyl acetate phthalate')
+    || t170uGrade('natural lemon flavor')
+    || t170uGrade('disodium edta')
+    || t170uGrade('sorbitan')
+    || t170uGrade('simethicone')
+    || t170uGrade('sodium lauryl sulfate')
+    || t170uGrade('lemon oil')
+    || t170uGrade('sd alcohol 40-b')
+  ) {
+    throw new Error('t170u over-matched');
+  }
 }

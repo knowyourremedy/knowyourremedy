@@ -89,12 +89,14 @@ export function applyT253uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t253uLock('Borage seed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t253u borage');
-if (t253uLock('Borage seed Oil', 'softgel')?.counts !== false) throw new Error('t253u borage count');
-if (t253uLock('Borage seed Oil', 'liquid')) throw new Error('t253u borage liquid');
-if (t253uLock('organic Evening Primrose Oil', 'softgel')?.why.startsWith('organic Evening Primrose Oil. It is used as a fill in the softgel.') !== true) {
-  throw new Error('t253u epo why');
+if (process.env.NODE_ENV !== 'production') {
+  if (t253uLock('Borage seed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t253u borage');
+  if (t253uLock('Borage seed Oil', 'softgel')?.counts !== false) throw new Error('t253u borage count');
+  if (t253uLock('Borage seed Oil', 'liquid')) throw new Error('t253u borage liquid');
+  if (t253uLock('organic Evening Primrose Oil', 'softgel')?.why.startsWith('organic Evening Primrose Oil. It is used as a fill in the softgel.') !== true) {
+    throw new Error('t253u epo why');
+  }
+  if (t253uLock('organic Evening Primrose Oil', 'liquid')) throw new Error('t253u epo liquid');
+  if (t253uLock('Evening Primrose Oil', 'softgel')) throw new Error('t253u bare epo');
+  if (t253uLock('herbicide and pesticide-free Borage seed oil', 'softgel')) throw new Error('t253u extra words');
 }
-if (t253uLock('organic Evening Primrose Oil', 'liquid')) throw new Error('t253u epo liquid');
-if (t253uLock('Evening Primrose Oil', 'softgel')) throw new Error('t253u bare epo');
-if (t253uLock('herbicide and pesticide-free Borage seed oil', 'softgel')) throw new Error('t253u extra words');

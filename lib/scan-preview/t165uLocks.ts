@@ -179,42 +179,42 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['camphor', 'moderate', false],
 ];
 
-for (const [name, grade, counts] of STACK_CHECK) {
-  if (t165uGrade(name) !== grade) throw new Error(`t165u grade ${name}`);
-  const ingredient: IngredientFlag = {
-    name,
-    riskLevel: grade,
-    stackCountExempt: grade !== 'limited',
-    source: SOURCE[grade],
-  };
-  if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t165u stack ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, grade, counts] of STACK_CHECK) {
+    if (t165uGrade(name) !== grade) throw new Error(`t165u grade ${name}`);
+    const ingredient: IngredientFlag = {
+      name,
+      riskLevel: grade,
+      stackCountExempt: grade !== 'limited',
+      source: SOURCE[grade],
+    };
+    if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t165u stack ${name}`);
+  }
+  if (
+    t165uGrade('glucose syrup')
+    || t165uGrade('dextrose')
+    || t165uGrade('rosemary oil')
+    || t165uGrade('carmine (color)')
+    || t165uGrade('polysorbate 80')
+    || t165uGrade('sorbitol')
+    || t165uGrade('medium chain triglycerides')
+    || t165uGrade('iron oxide red')
+    || t165uGrade('iron oxide yellow')
+    || t165uGrade('modified corn starch')
+    || t165uGrade('modified starch')
+    || t165uGrade('annatto')
+    || t165uGrade('corn syrup')
+    || t165uGrade('sorbitan')
+    || t165uGrade('natural lemon oil')
+    || t165uGrade('carbomer')
+    || t165uGrade('carbomer homopolymer type b')
+    || t165uGrade('edetate disodium')
+    || t165uGrade('aloe barbadensis leaf juice')
+    || t165uGrade('pea starch')
+  ) {
+    throw new Error('t165u over-matched');
+  }
+  if (t165uPartAWhy('tapioca dextrin', 'cleared') !== TAPIOCA) throw new Error('t165u tapioca');
+  if (t165uPartAWhy('tapioca dextrin', 'limited') !== undefined) throw new Error('t165u tapioca grade');
+  if (t165uPartAWhy('tapioca starch', 'cleared') !== undefined) throw new Error('t165u tapioca boundary');
 }
-
-if (
-  t165uGrade('glucose syrup')
-  || t165uGrade('dextrose')
-  || t165uGrade('rosemary oil')
-  || t165uGrade('carmine (color)')
-  || t165uGrade('polysorbate 80')
-  || t165uGrade('sorbitol')
-  || t165uGrade('medium chain triglycerides')
-  || t165uGrade('iron oxide red')
-  || t165uGrade('iron oxide yellow')
-  || t165uGrade('modified corn starch')
-  || t165uGrade('modified starch')
-  || t165uGrade('annatto')
-  || t165uGrade('corn syrup')
-  || t165uGrade('sorbitan')
-  || t165uGrade('natural lemon oil')
-  || t165uGrade('carbomer')
-  || t165uGrade('carbomer homopolymer type b')
-  || t165uGrade('edetate disodium')
-  || t165uGrade('aloe barbadensis leaf juice')
-  || t165uGrade('pea starch')
-) {
-  throw new Error('t165u over-matched');
-}
-
-if (t165uPartAWhy('tapioca dextrin', 'cleared') !== TAPIOCA) throw new Error('t165u tapioca');
-if (t165uPartAWhy('tapioca dextrin', 'limited') !== undefined) throw new Error('t165u tapioca grade');
-if (t165uPartAWhy('tapioca starch', 'cleared') !== undefined) throw new Error('t165u tapioca boundary');

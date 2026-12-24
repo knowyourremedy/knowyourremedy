@@ -129,7 +129,9 @@ export function applyT182uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (Object.keys(WHY).length !== 100) throw new Error('t182u count');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(WHY).length !== 100) throw new Error('t182u count');
+}
 const MUST_HAVE = [
   "medium chain triglycerides",
   "medium-chain triglycerides",
@@ -218,24 +220,26 @@ const MUST_MISS = [
   "beeswax",
   "mica",
 ];
-for (const name of MUST_HAVE) {
-  if (!WHY[name]) throw new Error(`t182u missing ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of MUST_HAVE) {
+    if (!WHY[name]) throw new Error(`t182u missing ${name}`);
+  }
+  for (const name of MUST_MISS) {
+    if (WHY[name]) throw new Error(`t182u over-matched ${name}`);
+  }
+  if (t182uWhyForName('medium chain triglycerides') !== WHY['medium chain triglycerides']) throw new Error('t182u mct');
+  if (t182uWhyForName('medium-chain triglycerides') !== WHY['medium-chain triglycerides']) throw new Error('t182u mct hyphen');
+  if (t182uWhyForName('medium chain triglyceride oil') !== WHY['medium chain triglyceride oil']) throw new Error('t182u mct oil');
+  if (t182uWhyForName('aloe')) throw new Error('t182u aloe');
+  if (t182uWhyForName('aloe vera gel') !== WHY['aloe vera gel']) throw new Error('t182u aloe vera gel');
+  if (t182uWhyForName('spirulina extract') !== WHY['spirulina extract']) throw new Error('t182u spirulina');
+  if (t182uWhyForName('spirulina extract (color)') !== WHY['spirulina extract (color)']) throw new Error('t182u spirulina color');
+  if (t182uWhyForName('aminomethyl propanol') !== WHY['aminomethyl propanol']) throw new Error('t182u aminomethyl propanol');
+  if (t182uWhyForName('aminomethylpropanol') !== WHY.aminomethylpropanol) throw new Error('t182u aminomethylpropanol');
+  if (t182uWhyForName('maltodextrin') !== WHY.maltodextrin) throw new Error('t182u maltodextrin');
+  if (t182uWhyForName('organic maltodextrin') !== WHY['organic maltodextrin']) throw new Error('t182u organic maltodextrin');
+  if (t182uWhyForName('natural flavors')) throw new Error('t182u natural flavors');
+  if (t182uWhyForName('modified cellulose gum')) throw new Error('t182u modified cellulose gum');
+  if (t182uWhyForName('phenylethyl alcohol')) throw new Error('t182u phenylethyl alcohol');
+  if (t182uWhyForName('0.25% w/w phenylethyl alcohol') !== WHY['0.25% w/w phenylethyl alcohol']) throw new Error('t182u phenylethyl pct');
 }
-for (const name of MUST_MISS) {
-  if (WHY[name]) throw new Error(`t182u over-matched ${name}`);
-}
-if (t182uWhyForName('medium chain triglycerides') !== WHY['medium chain triglycerides']) throw new Error('t182u mct');
-if (t182uWhyForName('medium-chain triglycerides') !== WHY['medium-chain triglycerides']) throw new Error('t182u mct hyphen');
-if (t182uWhyForName('medium chain triglyceride oil') !== WHY['medium chain triglyceride oil']) throw new Error('t182u mct oil');
-if (t182uWhyForName('aloe')) throw new Error('t182u aloe');
-if (t182uWhyForName('aloe vera gel') !== WHY['aloe vera gel']) throw new Error('t182u aloe vera gel');
-if (t182uWhyForName('spirulina extract') !== WHY['spirulina extract']) throw new Error('t182u spirulina');
-if (t182uWhyForName('spirulina extract (color)') !== WHY['spirulina extract (color)']) throw new Error('t182u spirulina color');
-if (t182uWhyForName('aminomethyl propanol') !== WHY['aminomethyl propanol']) throw new Error('t182u aminomethyl propanol');
-if (t182uWhyForName('aminomethylpropanol') !== WHY.aminomethylpropanol) throw new Error('t182u aminomethylpropanol');
-if (t182uWhyForName('maltodextrin') !== WHY.maltodextrin) throw new Error('t182u maltodextrin');
-if (t182uWhyForName('organic maltodextrin') !== WHY['organic maltodextrin']) throw new Error('t182u organic maltodextrin');
-if (t182uWhyForName('natural flavors')) throw new Error('t182u natural flavors');
-if (t182uWhyForName('modified cellulose gum')) throw new Error('t182u modified cellulose gum');
-if (t182uWhyForName('phenylethyl alcohol')) throw new Error('t182u phenylethyl alcohol');
-if (t182uWhyForName('0.25% w/w phenylethyl alcohol') !== WHY['0.25% w/w phenylethyl alcohol']) throw new Error('t182u phenylethyl pct');

@@ -67,19 +67,21 @@ export function t314uAlias(name: string): string | undefined {
   return ALIAS_KEY.get(t240uNorm(name));
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t314u duplicate');
-if (ALIAS_KEY.size !== ALIAS.length) throw new Error('t314u alias duplicate');
-for (const [name, lock] of LOCKS) {
-  const hit = t314uLock(name);
-  if (!hit || hit.why !== lock.why || hit.grade !== lock.grade || hit.counts !== lock.counts) throw new Error(`t314u ${name}`);
-  if (lock.grade === 'limited' && lock.counts !== true) throw new Error(`t314u count ${name}`);
-  if (lock.grade === 'cleared' && lock.counts !== false) throw new Error(`t314u clear ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t314u duplicate');
+  if (ALIAS_KEY.size !== ALIAS.length) throw new Error('t314u alias duplicate');
+  for (const [name, lock] of LOCKS) {
+    const hit = t314uLock(name);
+    if (!hit || hit.why !== lock.why || hit.grade !== lock.grade || hit.counts !== lock.counts) throw new Error(`t314u ${name}`);
+    if (lock.grade === 'limited' && lock.counts !== true) throw new Error(`t314u count ${name}`);
+    if (lock.grade === 'cleared' && lock.counts !== false) throw new Error(`t314u clear ${name}`);
+  }
+  for (const [printed, base] of ALIAS) {
+    if (t314uAlias(printed) !== base) throw new Error(`t314u alias ${printed}`);
+    if (t314uLock(printed)) throw new Error(`t314u alias locked ${printed}`);
+  }
+  if (t314uLock("Vitamin D3 (from 2,500 IU's)")) throw new Error('t314u d3');
+  if (t314uAlias('Meriva® Phytosome Turmeric Root Extract')) throw new Error('t314u phytosome');
+  if (t314uAlias('Iodine (Potassium Iodide)')) throw new Error('t314u iodine');
+  if (t314uAlias('Selenium (SelenoExcell®)')) throw new Error('t314u selenium');
 }
-for (const [printed, base] of ALIAS) {
-  if (t314uAlias(printed) !== base) throw new Error(`t314u alias ${printed}`);
-  if (t314uLock(printed)) throw new Error(`t314u alias locked ${printed}`);
-}
-if (t314uLock("Vitamin D3 (from 2,500 IU's)")) throw new Error('t314u d3');
-if (t314uAlias('Meriva® Phytosome Turmeric Root Extract')) throw new Error('t314u phytosome');
-if (t314uAlias('Iodine (Potassium Iodide)')) throw new Error('t314u iodine');
-if (t314uAlias('Selenium (SelenoExcell®)')) throw new Error('t314u selenium');

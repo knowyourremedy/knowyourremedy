@@ -55,13 +55,17 @@ const BY_KEY = new Map<string, Lock>();
 for (const [name, why] of CLEARED) {
   const key = keyOf(name);
   if (BY_KEY.has(key)) throw new Error(`t406u duplicate ${name}`);
-  if (t404uResolve(name, 'liquid') || t404uResolve(name, 'softgel')) throw new Error(`t406u conflict ${name}`);
+  if (process.env.NODE_ENV !== 'production') {
+    if (t404uResolve(name, 'liquid') || t404uResolve(name, 'softgel')) throw new Error(`t406u conflict ${name}`);
+    }
   BY_KEY.set(key, { grade: 'cleared', counts: false, why });
 }
 for (const [name, why] of LIMITED) {
   const key = keyOf(name);
   if (BY_KEY.has(key)) throw new Error(`t406u duplicate ${name}`);
-  if (t404uResolve(name, 'liquid') || t404uResolve(name, 'softgel')) throw new Error(`t406u conflict ${name}`);
+  if (process.env.NODE_ENV !== 'production') {
+    if (t404uResolve(name, 'liquid') || t404uResolve(name, 'softgel')) throw new Error(`t406u conflict ${name}`);
+    }
   BY_KEY.set(key, { grade: 'limited', counts: true, why });
 }
 
@@ -92,31 +96,44 @@ export function t406uResolve(name: string, form?: string): T320uHit | undefined 
   return t404uResolve(name, form);
 }
 
-if (!THISTLE.includes('are extracts') || !THISTLE.includes('It is included')) throw new Error('t406u thistle grammar');
-for (const [name, why] of CLEARED) {
-  const hit = t406uResolve(name, 'liquid');
-  if (hit?.mark !== 't406u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
-    throw new Error(`t406u cleared ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (!THISTLE.includes('are extracts') || !THISTLE.includes('It is included')) throw new Error('t406u thistle grammar');
+  for (const [name, why] of CLEARED) {
+    const hit = t406uResolve(name, 'liquid');
+    if (hit?.mark !== 't406u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
+      throw new Error(`t406u cleared ${name}`);
+    }
+  }
+  for (const [name, why] of LIMITED) {
+    const hit = t406uResolve(name, 'liquid');
+    if (hit?.mark !== 't406u' || hit.lock.grade !== 'limited' || !hit.lock.counts || hit.lock.why !== why) {
+      throw new Error(`t406u limited ${name}`);
+    }
   }
 }
-for (const [name, why] of LIMITED) {
-  const hit = t406uResolve(name, 'liquid');
-  if (hit?.mark !== 't406u' || hit.lock.grade !== 'limited' || !hit.lock.counts || hit.lock.why !== why) {
-    throw new Error(`t406u limited ${name}`);
-  }
-}
+
+if (process.env.NODE_ENV !== 'production') {
 const avocadoLiquid = t406uResolve('Avocado Oil', 'liquid');
 if (avocadoLiquid?.mark !== 't406u' || avocadoLiquid.lock.grade !== 'cleared' || avocadoLiquid.lock.counts || avocadoLiquid.lock.why !== AVOCADO) {
-  throw new Error('t406u avocado liquid');
+    throw new Error('t406u avocado liquid');
+  }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const avocadoFill = t406uResolve('Avocado Oil', 'softgel');
 if (avocadoFill?.mark === 't406u' || avocadoFill?.lock.grade !== 'moderate') throw new Error('t406u avocado fill');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const avocadoFruit = t406uResolve('Avocado Oil (fruit)', 'softgel');
 if (avocadoFruit?.mark === 't406u' || avocadoFruit?.lock.grade !== 'moderate') throw new Error('t406u avocado fruit');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const blackSeed = t406uResolve('Black Seed Oil', 'liquid');
 if (blackSeed?.mark !== 't406u' || blackSeed.lock.grade !== 'cleared' || blackSeed.lock.why !== BLACK_SEED) {
-  throw new Error('t406u black seed');
-}
+    throw new Error('t406u black seed');
+  }
 if (t406uResolve('organic cold pressed Black Seed Oil', 'liquid')?.mark === 't406u') throw new Error('t406u cold pressed');
 if (t406uResolve('Cold-pressed black seed oil', 'softgel')?.mark === 't406u') throw new Error('t406u cold pressed softgel');
 if (t406uResolve('Bacopa monniera extract', 'liquid')?.mark === 't406u') throw new Error('t406u monniera');
@@ -127,3 +144,4 @@ if (t406uResolve('Pectin', 'liquid')?.mark === 't406u') throw new Error('t406u p
 if (t406uResolve('Cinnamon Oil', 'liquid')?.mark === 't406u') throw new Error('t406u cinnamon oil');
 if (t406uResolve('Cinnamon Powder', 'liquid')?.mark === 't406u') throw new Error('t406u cinnamon powder');
 if (t406uResolve('Ethanol', 'liquid')?.mark === 't406u') throw new Error('t406u bare ethanol');
+}

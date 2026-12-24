@@ -77,22 +77,29 @@ export function t360uResolve(name: string, form?: string): T320uHit | undefined 
   return t359uResolve(name, form);
 }
 
-for (const name of CAROTENOIDS) {
-  const hit = t360uResolve(name, 'capsule');
-  if (hit?.mark !== 't360u' || hit.lock.why !== carotenoid(name) || hit.lock.grade !== 'cleared' || hit.lock.counts) {
-    throw new Error(`t360u carotenoid ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of CAROTENOIDS) {
+    const hit = t360uResolve(name, 'capsule');
+    if (hit?.mark !== 't360u' || hit.lock.why !== carotenoid(name) || hit.lock.grade !== 'cleared' || hit.lock.counts) {
+      throw new Error(`t360u carotenoid ${name}`);
+    }
+  }
+  for (const name of BLANKET) {
+    const hit = t360uResolve(name, 'capsule');
+    if (hit?.mark !== 't360u' || hit.lock.why !== plant(name) || hit.lock.grade !== 'cleared' || hit.lock.counts) {
+      throw new Error(`t360u blanket ${name}`);
+    }
   }
 }
-for (const name of BLANKET) {
-  const hit = t360uResolve(name, 'capsule');
-  if (hit?.mark !== 't360u' || hit.lock.why !== plant(name) || hit.lock.grade !== 'cleared' || hit.lock.counts) {
-    throw new Error(`t360u blanket ${name}`);
-  }
-}
+
+if (process.env.NODE_ENV !== 'production') {
 const beta = t360uResolve('Beta-Carotene', 'capsule');
 if (beta?.mark === 't360u' || beta?.lock.grade !== 'limited' || !beta?.lock.counts) throw new Error('t360u beta carotene');
 const vitaminA = t360uResolve('Vitamin A (as Beta-Carotene)', 'capsule');
 if (vitaminA?.mark === 't360u' || vitaminA?.lock.grade !== 'cleared') throw new Error('t360u vitamin a beta');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const ginkgo = t360uResolve('Ginkgo biloba extract (as Ginkgoflavoglycosides)', 'capsule');
 if (!ginkgo?.lock.why || ginkgo.lock.grade !== 'cleared' || t240uNorm('Ginkgo extract') === '' ) throw new Error('t360u ginkgo');
 if (t360uResolve('Ginkgo extract', 'capsule')?.mark === 't360u') throw new Error('t360u ginkgo extract overwritten');
@@ -104,6 +111,9 @@ if (t360uResolve('Royal Jelly concentrate', 'softgel')?.lock.grade !== 'limited'
 if (t360uResolve('Soy Protein isolate', 'tablet')?.lock.why !== t358uResolve('Soy Protein')?.lock.why) throw new Error('t360u soy');
 if (t360uResolve('Niacin (as Nicotinic Acid)', 'capsule')?.lock.why !== t358uResolve('Niacin')?.lock.why) throw new Error('t360u niacin');
 if (t360uResolve('Carnitine', 'tablet')) throw new Error('t360u carnitine exists');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const flax = t360uResolve('cold pressed organic Flaxseed Oil', 'liquid base');
 if (flax?.mark !== 't360u' || flax.lock.grade !== 'limited' || !flax.lock.counts || flax.lock.why !== FLAX_BASE) throw new Error('t360u flax base');
 const flaxFill = t360uResolve('cold pressed organic Flaxseed Oil', 'softgel');
@@ -113,3 +123,4 @@ if (t360uResolve('Ammonium Hydroxide', 'tablet')?.mark === 't360u') throw new Er
 if (t360uResolve('Lactobacillus plantarum', 'capsule')?.mark === 't360u') throw new Error('t360u probiotic');
 if (t360uResolve('natural Black Cherry flavor', 'liquid')?.mark === 't360u') throw new Error('t360u flavor');
 if (t360uResolve('Omega 3-6-9 Formulation', 'softgel')?.mark === 't360u') throw new Error('t360u omega');
+}

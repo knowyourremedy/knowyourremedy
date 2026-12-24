@@ -130,7 +130,9 @@ export function applyT174uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (Object.keys(WHY).length !== 100) throw new Error('t174u count');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(WHY).length !== 100) throw new Error('t174u count');
+}
 const MUST_HAVE = [
   'silica',
   'hydrated silica',
@@ -154,19 +156,21 @@ const MUST_MISS = [
   'natural lemon flavor',
   'organic annatto',
 ];
-for (const name of MUST_HAVE) {
-  if (!WHY[name]) throw new Error(`t174u missing ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of MUST_HAVE) {
+    if (!WHY[name]) throw new Error(`t174u missing ${name}`);
+  }
+  for (const name of MUST_MISS) {
+    if (WHY[name]) throw new Error(`t174u over-matched ${name}`);
+  }
+  if (WHY.silica === WHY['hydrated silica'] || WHY.silica === WHY['colloidal silicon dioxide']) throw new Error('t174u silica alias');
+  if (WHY.alcohol === WHY['benzyl alcohol'] || WHY.alcohol === WHY['alcohol denat.']) throw new Error('t174u alcohol alias');
+  if (WHY.flavor === WHY.flavors || WHY.flavor === WHY['natural flavors']) throw new Error('t174u flavor alias');
+  if (WHY.stevia === WHY['stevia extract'] || WHY.stevia === WHY['stevia leaf extract']) throw new Error('t174u stevia alias');
+  if (WHY.annatto === WHY['annatto extract (color)']) throw new Error('t174u annatto alias');
+  if (t174uWhyForName('Silica') !== WHY.silica) throw new Error('t174u case');
+  if (t174uWhyForName('hydrated silica') !== WHY['hydrated silica']) throw new Error('t174u hydrated silica');
+  if (t174uWhyForName('benzyl alcohol') !== WHY['benzyl alcohol']) throw new Error('t174u benzyl');
+  if (t174uWhyForName('natural flavors') !== WHY['natural flavors']) throw new Error('t174u natural flavors');
+  if (t174uWhyForName('colloidal silica')) throw new Error('t174u colloidal silica');
 }
-for (const name of MUST_MISS) {
-  if (WHY[name]) throw new Error(`t174u over-matched ${name}`);
-}
-if (WHY.silica === WHY['hydrated silica'] || WHY.silica === WHY['colloidal silicon dioxide']) throw new Error('t174u silica alias');
-if (WHY.alcohol === WHY['benzyl alcohol'] || WHY.alcohol === WHY['alcohol denat.']) throw new Error('t174u alcohol alias');
-if (WHY.flavor === WHY.flavors || WHY.flavor === WHY['natural flavors']) throw new Error('t174u flavor alias');
-if (WHY.stevia === WHY['stevia extract'] || WHY.stevia === WHY['stevia leaf extract']) throw new Error('t174u stevia alias');
-if (WHY.annatto === WHY['annatto extract (color)']) throw new Error('t174u annatto alias');
-if (t174uWhyForName('Silica') !== WHY.silica) throw new Error('t174u case');
-if (t174uWhyForName('hydrated silica') !== WHY['hydrated silica']) throw new Error('t174u hydrated silica');
-if (t174uWhyForName('benzyl alcohol') !== WHY['benzyl alcohol']) throw new Error('t174u benzyl');
-if (t174uWhyForName('natural flavors') !== WHY['natural flavors']) throw new Error('t174u natural flavors');
-if (t174uWhyForName('colloidal silica')) throw new Error('t174u colloidal silica');

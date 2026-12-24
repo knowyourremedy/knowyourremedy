@@ -182,27 +182,28 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['sugar', 'cleared', false],
 ];
 
-for (const [name, grade, counts] of STACK_CHECK) {
-  if (t160uGrade(name) !== grade) throw new Error(`t160u grade ${name}`);
-  const ingredient: IngredientFlag = {
-    name,
-    riskLevel: grade,
-    stackCountExempt: grade !== 'limited',
-    source: SOURCE[grade],
-  };
-  if (ingredientCountsTowardLimitedStack(ingredient) !== counts) {
-    throw new Error(`t160u stack ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, grade, counts] of STACK_CHECK) {
+    if (t160uGrade(name) !== grade) throw new Error(`t160u grade ${name}`);
+    const ingredient: IngredientFlag = {
+      name,
+      riskLevel: grade,
+      stackCountExempt: grade !== 'limited',
+      source: SOURCE[grade],
+    };
+    if (ingredientCountsTowardLimitedStack(ingredient) !== counts) {
+      throw new Error(`t160u stack ${name}`);
+    }
   }
-}
-
-if (
-  t160uGrade('natural flavor')
-  || t160uGrade('mint flavor')
-  || t160uGrade('benzyl alcohol')
-  || t160uGrade('cane sugar')
-  || t160uGrade('colloidal silicon dioxide') === 'cleared'
-  || t160uGrade('hypromellose (cellulose) capsule') !== 'cleared'
-  || t160uGrade('hypromellose') !== 'cleared'
-) {
-  throw new Error('t160u token boundary');
+  if (
+    t160uGrade('natural flavor')
+    || t160uGrade('mint flavor')
+    || t160uGrade('benzyl alcohol')
+    || t160uGrade('cane sugar')
+    || t160uGrade('colloidal silicon dioxide') === 'cleared'
+    || t160uGrade('hypromellose (cellulose) capsule') !== 'cleared'
+    || t160uGrade('hypromellose') !== 'cleared'
+  ) {
+    throw new Error('t160u token boundary');
+  }
 }

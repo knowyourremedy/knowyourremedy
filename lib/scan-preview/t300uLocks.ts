@@ -52,13 +52,15 @@ export function applyT300uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t300uLock('ethyl alcohol')?.why !== ETHYL) throw new Error('t300u why');
-if (t300uLock('ethyl alcohol')?.grade !== 'limited' || t300uLock('ethyl alcohol')?.counts !== true) {
-  throw new Error('t300u grade');
+if (process.env.NODE_ENV !== 'production') {
+  if (t300uLock('ethyl alcohol')?.why !== ETHYL) throw new Error('t300u why');
+  if (t300uLock('ethyl alcohol')?.grade !== 'limited' || t300uLock('ethyl alcohol')?.counts !== true) {
+    throw new Error('t300u grade');
+  }
+  if (t300uLock('ethyl alcohol USP')) throw new Error('t300u usp');
+  if (t300uSunflowerFormSplit('sunflower seed oil', 'gummy')?.grade !== 'high') throw new Error('t300u gummy');
+  if (t300uSunflowerFormSplit('sunflower seed oil', 'chewable')?.grade !== 'high') throw new Error('t300u chew');
+  if (t300uSunflowerFormSplit('sunflower seed oil', 'softgel')?.grade !== 'moderate') throw new Error('t300u fill');
+  if (t300uSunflowerFormSplit('sunflower seed oil', 'softgel')?.counts !== false) throw new Error('t300u fill count');
+  if (t300uSunflowerFormSplit('sunflower seed oil')) throw new Error('t300u no form');
 }
-if (t300uLock('ethyl alcohol USP')) throw new Error('t300u usp');
-if (t300uSunflowerFormSplit('sunflower seed oil', 'gummy')?.grade !== 'high') throw new Error('t300u gummy');
-if (t300uSunflowerFormSplit('sunflower seed oil', 'chewable')?.grade !== 'high') throw new Error('t300u chew');
-if (t300uSunflowerFormSplit('sunflower seed oil', 'softgel')?.grade !== 'moderate') throw new Error('t300u fill');
-if (t300uSunflowerFormSplit('sunflower seed oil', 'softgel')?.counts !== false) throw new Error('t300u fill count');
-if (t300uSunflowerFormSplit('sunflower seed oil')) throw new Error('t300u no form');

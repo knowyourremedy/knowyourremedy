@@ -74,15 +74,17 @@ function lockRecord(name: string): RatingRecord {
   };
 }
 
-for (const name of locked) {
-  if (!isT108uClearedName(name)) throw new Error(`t108u cleared ${name}`);
-  const applied = applyT108uRow(lockRecord(name));
-  const next = applied.inactiveIngredients[0];
-  if (next?.riskLevel !== 'cleared' || !next.stackCountExempt || ingredientCountsTowardLimitedStack(next)) {
-    throw new Error(`t108u apply ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of locked) {
+    if (!isT108uClearedName(name)) throw new Error(`t108u cleared ${name}`);
+    const applied = applyT108uRow(lockRecord(name));
+    const next = applied.inactiveIngredients[0];
+    if (next?.riskLevel !== 'cleared' || !next.stackCountExempt || ingredientCountsTowardLimitedStack(next)) {
+      throw new Error(`t108u apply ${name}`);
+    }
+    if (applied.verdict !== 'clean') throw new Error(`t108u verdict ${name} ${applied.verdict}`);
   }
-  if (applied.verdict !== 'clean') throw new Error(`t108u verdict ${name} ${applied.verdict}`);
-}
-for (const name of nearby) {
-  if (isT108uClearedName(name)) throw new Error(`t108u nearby ${name}`);
+  for (const name of nearby) {
+    if (isT108uClearedName(name)) throw new Error(`t108u nearby ${name}`);
+  }
 }

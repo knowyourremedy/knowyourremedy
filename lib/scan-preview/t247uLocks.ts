@@ -82,18 +82,20 @@ export function applyT247uRow(record: RatingRecord): RatingRecord {
   };
 }
 
-if (t247uLock('Sugar (Beet)')?.why !== SUGAR_BEET) throw new Error('t247u sugar beet');
-if (t247uLock('Sugar (Beets)')?.grade !== 'cleared') throw new Error('t247u sugar beets');
-if (t247uLock('Pectin (Apple, Citrus)')?.counts !== false) throw new Error('t247u pectin');
-if (t247uLock('Carrot')?.why !== CARROT) throw new Error('t247u carrot');
-if (t247uLock('Blueberry')?.why !== BLUEBERRY) throw new Error('t247u blueberry');
-if (t247uLock('Black Currant')?.why !== BLACK_CURRANT) throw new Error('t247u currant');
-if (t247uLock('Himalayan Pink Sea Salt')?.grade !== 'cleared') throw new Error('t247u salt');
-if (t247uLock('Vegetable Oil (Canola Oil, Coconut Oil)')?.grade !== 'limited') throw new Error('t247u oil full');
-if (t247uLock('Vegetable Oil (Canola Oil, Coconut Oil)')?.counts !== true) throw new Error('t247u oil full count');
-if (t247uLock('Vegetable Oil (Canola, Coconut)')?.why !== OIL_SHORT) throw new Error('t247u oil short');
-if (t247uLock('Vegetable Oil')) throw new Error('t247u bare vegetable oil');
-if (t247uLock('Canola Oil')) throw new Error('t247u bare canola');
+if (process.env.NODE_ENV !== 'production') {
+  if (t247uLock('Sugar (Beet)')?.why !== SUGAR_BEET) throw new Error('t247u sugar beet');
+  if (t247uLock('Sugar (Beets)')?.grade !== 'cleared') throw new Error('t247u sugar beets');
+  if (t247uLock('Pectin (Apple, Citrus)')?.counts !== false) throw new Error('t247u pectin');
+  if (t247uLock('Carrot')?.why !== CARROT) throw new Error('t247u carrot');
+  if (t247uLock('Blueberry')?.why !== BLUEBERRY) throw new Error('t247u blueberry');
+  if (t247uLock('Black Currant')?.why !== BLACK_CURRANT) throw new Error('t247u currant');
+  if (t247uLock('Himalayan Pink Sea Salt')?.grade !== 'cleared') throw new Error('t247u salt');
+  if (t247uLock('Vegetable Oil (Canola Oil, Coconut Oil)')?.grade !== 'limited') throw new Error('t247u oil full');
+  if (t247uLock('Vegetable Oil (Canola Oil, Coconut Oil)')?.counts !== true) throw new Error('t247u oil full count');
+  if (t247uLock('Vegetable Oil (Canola, Coconut)')?.why !== OIL_SHORT) throw new Error('t247u oil short');
+  if (t247uLock('Vegetable Oil')) throw new Error('t247u bare vegetable oil');
+  if (t247uLock('Canola Oil')) throw new Error('t247u bare canola');
+}
 
 export const T248U_STACK_NOTE =
   'This product is Avoid because it contains three or more ingredients that are each graded Limited. When three or more Limited ingredients appear together, the product is graded Avoid.';

@@ -130,7 +130,9 @@ export function applyT177uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (Object.keys(WHY).length !== 100) throw new Error('t177u count');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(WHY).length !== 100) throw new Error('t177u count');
+}
 const MUST_HAVE = [
   'silica',
   'silicon dioxide',
@@ -154,18 +156,20 @@ const MUST_MISS = [
   'natural lemon flavor with other natural flavors',
   'quik-sorb\u00ae (ginger rhizome, alma fruit, capsicum fruit)',
 ];
-for (const name of MUST_HAVE) {
-  if (!WHY[name]) throw new Error(`t177u missing ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of MUST_HAVE) {
+    if (!WHY[name]) throw new Error(`t177u missing ${name}`);
+  }
+  for (const name of MUST_MISS) {
+    if (WHY[name]) throw new Error(`t177u over-matched ${name}`);
+  }
+  if (WHY.silica === WHY['silicon dioxide']) throw new Error('t177u silica alias');
+  if (WHY.alcohol === WHY['alcohol denat.']) throw new Error('t177u alcohol alias');
+  if (WHY.flavor === WHY.flavors || WHY.flavor === WHY['natural flavors']) throw new Error('t177u flavor alias');
+  if (WHY.stevia === WHY['stevia extract'] || WHY.stevia === WHY['stevia leaf extract']) throw new Error('t177u stevia alias');
+  if (!WHY['sd alcohol 40-b'].includes('SD alcohol 40-B')) throw new Error('t177u sd alcohol case');
+  if (!t177uWhyForName('Silica')) throw new Error('t177u case');
+  if (t177uWhyForName('hydrated silica')) throw new Error('t177u hydrated silica');
+  if (t177uWhyForName('benzyl alcohol')) throw new Error('t177u benzyl');
+  if (t177uWhyForName('quik-sorb\u00ae (ginger rhizome, alma fruit, capsicum fruit)')) throw new Error('t177u alma');
 }
-for (const name of MUST_MISS) {
-  if (WHY[name]) throw new Error(`t177u over-matched ${name}`);
-}
-if (WHY.silica === WHY['silicon dioxide']) throw new Error('t177u silica alias');
-if (WHY.alcohol === WHY['alcohol denat.']) throw new Error('t177u alcohol alias');
-if (WHY.flavor === WHY.flavors || WHY.flavor === WHY['natural flavors']) throw new Error('t177u flavor alias');
-if (WHY.stevia === WHY['stevia extract'] || WHY.stevia === WHY['stevia leaf extract']) throw new Error('t177u stevia alias');
-if (!WHY['sd alcohol 40-b'].includes('SD alcohol 40-B')) throw new Error('t177u sd alcohol case');
-if (!t177uWhyForName('Silica')) throw new Error('t177u case');
-if (t177uWhyForName('hydrated silica')) throw new Error('t177u hydrated silica');
-if (t177uWhyForName('benzyl alcohol')) throw new Error('t177u benzyl');
-if (t177uWhyForName('quik-sorb\u00ae (ginger rhizome, alma fruit, capsicum fruit)')) throw new Error('t177u alma');

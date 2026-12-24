@@ -91,13 +91,15 @@ export function applyT207uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients, verdict: rollup.verdict };
 }
 
-if (t207uWhyForName('Pure water') !== t207uWhyForName('Pure Water')) {
-  throw new Error('t207u water whys must match');
-}
-if (t207uWhyForName('pure water') !== undefined) throw new Error('t207u collapsed the water casings');
-if (!t207uWhyForName('Plantcaps™ (pullulan) Capsules')?.startsWith('Capsule shell made from pullulan.')) {
-  throw new Error('t207u missed Plantcaps');
-}
-for (const why of Object.values(T207U_WHY)) {
-  if (/cleared|limited|caution|avoid|stack/i.test(why)) throw new Error('t207u why mentions a grade');
+if (process.env.NODE_ENV !== 'production') {
+  if (t207uWhyForName('Pure water') !== t207uWhyForName('Pure Water')) {
+    throw new Error('t207u water whys must match');
+  }
+  if (t207uWhyForName('pure water') !== undefined) throw new Error('t207u collapsed the water casings');
+  if (!t207uWhyForName('Plantcaps™ (pullulan) Capsules')?.startsWith('Capsule shell made from pullulan.')) {
+    throw new Error('t207u missed Plantcaps');
+  }
+  for (const why of Object.values(T207U_WHY)) {
+    if (/cleared|limited|caution|avoid|stack/i.test(why)) throw new Error('t207u why mentions a grade');
+  }
 }

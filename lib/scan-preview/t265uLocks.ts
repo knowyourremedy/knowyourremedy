@@ -53,8 +53,10 @@ export function applyT265uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t265uLock('ethyl vanillin')?.why !== VANILLIN) throw new Error('t265u vanillin');
-if (t265uLock('ethyl vanillin')?.counts !== true) throw new Error('t265u vanillin count');
-if (t265uLock('free fatty acids')?.why !== FATTY) throw new Error('t265u fatty');
-if (t265uLock('free fatty acids')?.counts !== true) throw new Error('t265u fatty count');
-if (t265uLock('vanillin')) throw new Error('t265u bare vanillin');
+if (process.env.NODE_ENV !== 'production') {
+  if (t265uLock('ethyl vanillin')?.why !== VANILLIN) throw new Error('t265u vanillin');
+  if (t265uLock('ethyl vanillin')?.counts !== true) throw new Error('t265u vanillin count');
+  if (t265uLock('free fatty acids')?.why !== FATTY) throw new Error('t265u fatty');
+  if (t265uLock('free fatty acids')?.counts !== true) throw new Error('t265u fatty count');
+  if (t265uLock('vanillin')) throw new Error('t265u bare vanillin');
+}

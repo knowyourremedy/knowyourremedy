@@ -48,10 +48,12 @@ export function applyT275uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t275uLock('Soybean oil', 'softgel')?.why !== SOY) throw new Error('t275u soy why');
-if (t275uLock('sunflower oil', 'softgel')?.why !== SUN) throw new Error('t275u sun why');
-if (t275uLock('Soybean oil', 'softgel')?.grade !== 'moderate') throw new Error('t275u soy grade');
-if (t275uLock('sunflower oil', 'softgel')?.counts !== false) throw new Error('t275u sun count');
-if (t275uLock('Soybean oil', 'gummy')) throw new Error('t275u gummy soy');
-if (t275uLock('sunflower oil', 'gummy')) throw new Error('t275u gummy sun');
-if (t275uLock('sunflower seed oil', 'softgel')) throw new Error('t275u seed oil');
+if (process.env.NODE_ENV !== 'production') {
+  if (t275uLock('Soybean oil', 'softgel')?.why !== SOY) throw new Error('t275u soy why');
+  if (t275uLock('sunflower oil', 'softgel')?.why !== SUN) throw new Error('t275u sun why');
+  if (t275uLock('Soybean oil', 'softgel')?.grade !== 'moderate') throw new Error('t275u soy grade');
+  if (t275uLock('sunflower oil', 'softgel')?.counts !== false) throw new Error('t275u sun count');
+  if (t275uLock('Soybean oil', 'gummy')) throw new Error('t275u gummy soy');
+  if (t275uLock('sunflower oil', 'gummy')) throw new Error('t275u gummy sun');
+  if (t275uLock('sunflower seed oil', 'softgel')) throw new Error('t275u seed oil');
+}

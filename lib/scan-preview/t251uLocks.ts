@@ -171,25 +171,27 @@ export function applyT251uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t251uLock('Guar Gum')?.why !== GUAR) throw new Error('t251u guar');
-if (t251uLock('Flaxseed Oil', 'liquid')?.grade !== 'moderate') throw new Error('t251u flax liquid');
-if (t251uLock('Flaxseed Oil', 'liquid')?.counts !== false) throw new Error('t251u flax liquid count');
-if (t251uLock('Flaxseed Oil', 'liquid')?.why !== FLAX_FILL) throw new Error('t251u flax liquid why');
-if (t251uLock('caramel color')?.grade !== 'high') throw new Error('t251u caramel');
-if (t251uLock('caramel color')?.counts !== false) throw new Error('t251u caramel count');
-if (t251uLock('organic Flaxseed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t251u flax softgel');
-if (t251uLock('organic Flaxseed Oil', 'softgel')?.counts !== false) throw new Error('t251u flax softgel count');
-if (t251uLock('Flaxseed Oil', 'softgel')?.why !== FLAX_FILL) throw new Error('t251u flax fill why');
-if (t251uLock('Flaxseed Oil', 'gummy')) throw new Error('t251u flax gummy');
-if (t251uLock('virgin Coconut Oil', 'liquid')?.counts !== true) throw new Error('t251u coconut');
-if (t251uLock('virgin Coconut Oil', 'softgel')) throw new Error('t251u coconut softgel');
-if (t251uLock('Green Tea extract')?.grade !== 'cleared') throw new Error('t251u green tea case');
-if (t251uLock('Sunflower Oil, High Oleic')?.grade !== 'cleared') throw new Error('t251u sunflower');
-if (t251uLock('high Oleic Sunflower Oil')?.why !== t251uLock('Sunflower Oil, High Oleic')?.why) {
-  throw new Error('t251u sunflower order');
+if (process.env.NODE_ENV !== 'production') {
+  if (t251uLock('Guar Gum')?.why !== GUAR) throw new Error('t251u guar');
+  if (t251uLock('Flaxseed Oil', 'liquid')?.grade !== 'moderate') throw new Error('t251u flax liquid');
+  if (t251uLock('Flaxseed Oil', 'liquid')?.counts !== false) throw new Error('t251u flax liquid count');
+  if (t251uLock('Flaxseed Oil', 'liquid')?.why !== FLAX_FILL) throw new Error('t251u flax liquid why');
+  if (t251uLock('caramel color')?.grade !== 'high') throw new Error('t251u caramel');
+  if (t251uLock('caramel color')?.counts !== false) throw new Error('t251u caramel count');
+  if (t251uLock('organic Flaxseed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t251u flax softgel');
+  if (t251uLock('organic Flaxseed Oil', 'softgel')?.counts !== false) throw new Error('t251u flax softgel count');
+  if (t251uLock('Flaxseed Oil', 'softgel')?.why !== FLAX_FILL) throw new Error('t251u flax fill why');
+  if (t251uLock('Flaxseed Oil', 'gummy')) throw new Error('t251u flax gummy');
+  if (t251uLock('virgin Coconut Oil', 'liquid')?.counts !== true) throw new Error('t251u coconut');
+  if (t251uLock('virgin Coconut Oil', 'softgel')) throw new Error('t251u coconut softgel');
+  if (t251uLock('Green Tea extract')?.grade !== 'cleared') throw new Error('t251u green tea case');
+  if (t251uLock('Sunflower Oil, High Oleic')?.grade !== 'cleared') throw new Error('t251u sunflower');
+  if (t251uLock('high Oleic Sunflower Oil')?.why !== t251uLock('Sunflower Oil, High Oleic')?.why) {
+    throw new Error('t251u sunflower order');
+  }
+  if (!t251uLock('Fish Oil (Anchovy, Mackerel, Sardine)')?.why.includes('Fish Oil (Anchovy, Mackerel, Sardine) is graded Cleared')) {
+    throw new Error('t251u fish why');
+  }
+  if (t251uLock('Mixed Tocopherols, Natural')) throw new Error('t251u mixed natural');
+  if (t251uLock('Fish Oil (Anchovy, Mackerel, Sardine, Tuna)')) throw new Error('t251u fish tuna');
 }
-if (!t251uLock('Fish Oil (Anchovy, Mackerel, Sardine)')?.why.includes('Fish Oil (Anchovy, Mackerel, Sardine) is graded Cleared')) {
-  throw new Error('t251u fish why');
-}
-if (t251uLock('Mixed Tocopherols, Natural')) throw new Error('t251u mixed natural');
-if (t251uLock('Fish Oil (Anchovy, Mackerel, Sardine, Tuna)')) throw new Error('t251u fish tuna');

@@ -259,28 +259,30 @@ export function applyT256uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t256uLock('organic Hempseed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t256u hemp');
-if (t256uLock('organic Hempseed Oil', 'softgel')?.counts !== false) throw new Error('t256u hemp count');
-if (!t256uLock('organic Hempseed Oil', 'softgel')?.why.startsWith('organic Hempseed Oil. It is used as a fill in the softgel.')) {
-  throw new Error('t256u hemp why');
-}
-if (t256uLock('organic Hempseed Oil', 'liquid')) throw new Error('t256u hemp liquid');
-if (t256uLock('organic Styrian Pumpkin seed oil', 'softgel')?.why !== PUMPKIN) throw new Error('t256u pumpkin');
-if (t256uLock('organic Styrian Pumpkin seed oil', 'liquid')) throw new Error('t256u pumpkin liquid');
-if (t256uLock('organic Styrian Pumpkin seed oil', 'capsule')) throw new Error('t256u pumpkin capsule');
-if (t256uLock('Styrian Pumpkin seed oil', 'softgel')) throw new Error('t256u bare pumpkin');
-if (t256uResolve('Softgel (Gelatin, Glycerine, Water)', 'softgel')?.lock.why !== t251uLock('Softgel (Gelatin, Glycerine, Water)', 'softgel')?.why) {
-  throw new Error('t256u glycerine softgel');
-}
-if (t256uResolve('Softgel (Gelatin, Glycerin, Water)', 'softgel')?.via !== 'exact') throw new Error('t256u glycerin already locked');
-if (t256uResolve('flaxseed particulates', 'softgel')?.lock.why !== t251uLock('flaxseed particulate', 'softgel')?.why) {
-  throw new Error('t256u particulates');
-}
-if (t256uResolve('Isoflavones', 'softgel', ['Isoflavones']) ) throw new Error('t256u isoflavones alone');
-if (t256uResolve('Isoflavones', 'softgel', ['Isoflavones', 'Saponins (Soy)'])?.lock.why !== t254uLock('isoflavones and saponins (Soy)')?.why) {
-  throw new Error('t256u isoflavone split');
-}
-if (t256uResolve('organic Flax', 'powder')) throw new Error('t256u organic flax');
-if (t256uResolve('Softgel (Caramel color, Gelatin, Glycerine, Sorbitol Sorbitan solution, Water)', 'softgel')?.via === 'variant') {
-  throw new Error('t256u caramel softgel is already an exact lock');
+if (process.env.NODE_ENV !== 'production') {
+  if (t256uLock('organic Hempseed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t256u hemp');
+  if (t256uLock('organic Hempseed Oil', 'softgel')?.counts !== false) throw new Error('t256u hemp count');
+  if (!t256uLock('organic Hempseed Oil', 'softgel')?.why.startsWith('organic Hempseed Oil. It is used as a fill in the softgel.')) {
+    throw new Error('t256u hemp why');
+  }
+  if (t256uLock('organic Hempseed Oil', 'liquid')) throw new Error('t256u hemp liquid');
+  if (t256uLock('organic Styrian Pumpkin seed oil', 'softgel')?.why !== PUMPKIN) throw new Error('t256u pumpkin');
+  if (t256uLock('organic Styrian Pumpkin seed oil', 'liquid')) throw new Error('t256u pumpkin liquid');
+  if (t256uLock('organic Styrian Pumpkin seed oil', 'capsule')) throw new Error('t256u pumpkin capsule');
+  if (t256uLock('Styrian Pumpkin seed oil', 'softgel')) throw new Error('t256u bare pumpkin');
+  if (t256uResolve('Softgel (Gelatin, Glycerine, Water)', 'softgel')?.lock.why !== t251uLock('Softgel (Gelatin, Glycerine, Water)', 'softgel')?.why) {
+    throw new Error('t256u glycerine softgel');
+  }
+  if (t256uResolve('Softgel (Gelatin, Glycerin, Water)', 'softgel')?.via !== 'exact') throw new Error('t256u glycerin already locked');
+  if (t256uResolve('flaxseed particulates', 'softgel')?.lock.why !== t251uLock('flaxseed particulate', 'softgel')?.why) {
+    throw new Error('t256u particulates');
+  }
+  if (t256uResolve('Isoflavones', 'softgel', ['Isoflavones']) ) throw new Error('t256u isoflavones alone');
+  if (t256uResolve('Isoflavones', 'softgel', ['Isoflavones', 'Saponins (Soy)'])?.lock.why !== t254uLock('isoflavones and saponins (Soy)')?.why) {
+    throw new Error('t256u isoflavone split');
+  }
+  if (t256uResolve('organic Flax', 'powder')) throw new Error('t256u organic flax');
+  if (t256uResolve('Softgel (Caramel color, Gelatin, Glycerine, Sorbitol Sorbitan solution, Water)', 'softgel')?.via === 'variant') {
+    throw new Error('t256u caramel softgel is already an exact lock');
+  }
 }

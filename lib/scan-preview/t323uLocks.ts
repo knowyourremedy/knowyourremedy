@@ -107,26 +107,28 @@ export function t323uResolve(name: string, form?: string): T320uHit | undefined 
   return undefined;
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t323u duplicate');
-for (const [name, lock] of LOCKS) {
-  const hit = t323uLock(name);
-  if (hit?.why !== lock.why || hit.grade !== 'cleared' || hit.counts !== false) throw new Error(`t323u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t323u duplicate');
+  for (const [name, lock] of LOCKS) {
+    const hit = t323uLock(name);
+    if (hit?.why !== lock.why || hit.grade !== 'cleared' || hit.counts !== false) throw new Error(`t323u ${name}`);
+  }
+  if (t323uLock('Boron (as Boron Citrate)')?.why !== BORON) throw new Error('t323u boron citrate');
+  if (t323uLock('Boron (as Boron Chelate)')?.why !== BORON) throw new Error('t323u boron chelate');
+  if (t323uLock('Boron Citrate')) throw new Error('t323u boron citrate words');
+  if (t323uLock('Calcium (as Calcium Carbonate and Calcium Citrate)')?.why !== CALCIUM) throw new Error('t323u calcium forms');
+  if (t323uLock('calcium ascorbate')) throw new Error('t323u calcium ascorbate');
+  if (t323uLock('L-Arginine')?.why !== ARGININE) throw new Error('t323u bare arginine');
+  if (t323uResolve('Thiamin (as Thiamine Hydrochloride) (B1)')?.lock.why !== THIAMIN) throw new Error('t323u thiamin b1');
+  if (t323uResolve('Niacin (as Niacinamide) (B3)')?.lock.why !== 'Niacinamide is a form of vitamin B3. It is included as a source of niacin.') throw new Error('t323u niacin b3');
+  if (t323uResolve('Pantothenic Acid (as D-Calcium Pantothenate) (B5)')?.lock.why !== 'D-calcium pantothenate is a form of pantothenic acid. It is included as a source of vitamin B5.') throw new Error('t323u panto b5');
+  if (t323uResolve('MCT (Medium Chain Triglyceride) Oil', 'softgel')?.lock.grade !== 'limited') throw new Error('t323u mct');
+  if (t323uResolve('caramel')?.lock.grade !== 'limited' || t323uResolve('caramel')?.from !== 'caramel (color)') throw new Error('t323u caramel');
+  if (t323uResolve('Pumpkin Oil (seed)', 'softgel')) throw new Error('t323u pumpkin');
+  if (t323uResolve('Pumpkin Oil (Cucurbita pepo L.) (seed)', 'softgel')) throw new Error('t323u pumpkin latin');
+  if (t323uResolve('Full-Spectrum Hemp extract blend (aerial)')) throw new Error('t323u full spectrum');
+  if (t323uResolve('Chlorella powder')) throw new Error('t323u chlorella');
+  if (t323uResolve('Hydrolyzed Collagen (Type I & III)')) throw new Error('t323u collagen');
+  if (t323uLock('Ashwagandha extract (root)')) throw new Error('t323u extract is not powder');
+  if (t323uResolve('Ashwagandha extract (root)')?.mark !== 't322u') throw new Error('t323u extract stays t322');
 }
-if (t323uLock('Boron (as Boron Citrate)')?.why !== BORON) throw new Error('t323u boron citrate');
-if (t323uLock('Boron (as Boron Chelate)')?.why !== BORON) throw new Error('t323u boron chelate');
-if (t323uLock('Boron Citrate')) throw new Error('t323u boron citrate words');
-if (t323uLock('Calcium (as Calcium Carbonate and Calcium Citrate)')?.why !== CALCIUM) throw new Error('t323u calcium forms');
-if (t323uLock('calcium ascorbate')) throw new Error('t323u calcium ascorbate');
-if (t323uLock('L-Arginine')?.why !== ARGININE) throw new Error('t323u bare arginine');
-if (t323uResolve('Thiamin (as Thiamine Hydrochloride) (B1)')?.lock.why !== THIAMIN) throw new Error('t323u thiamin b1');
-if (t323uResolve('Niacin (as Niacinamide) (B3)')?.lock.why !== 'Niacinamide is a form of vitamin B3. It is included as a source of niacin.') throw new Error('t323u niacin b3');
-if (t323uResolve('Pantothenic Acid (as D-Calcium Pantothenate) (B5)')?.lock.why !== 'D-calcium pantothenate is a form of pantothenic acid. It is included as a source of vitamin B5.') throw new Error('t323u panto b5');
-if (t323uResolve('MCT (Medium Chain Triglyceride) Oil', 'softgel')?.lock.grade !== 'limited') throw new Error('t323u mct');
-if (t323uResolve('caramel')?.lock.grade !== 'limited' || t323uResolve('caramel')?.from !== 'caramel (color)') throw new Error('t323u caramel');
-if (t323uResolve('Pumpkin Oil (seed)', 'softgel')) throw new Error('t323u pumpkin');
-if (t323uResolve('Pumpkin Oil (Cucurbita pepo L.) (seed)', 'softgel')) throw new Error('t323u pumpkin latin');
-if (t323uResolve('Full-Spectrum Hemp extract blend (aerial)')) throw new Error('t323u full spectrum');
-if (t323uResolve('Chlorella powder')) throw new Error('t323u chlorella');
-if (t323uResolve('Hydrolyzed Collagen (Type I & III)')) throw new Error('t323u collagen');
-if (t323uLock('Ashwagandha extract (root)')) throw new Error('t323u extract is not powder');
-if (t323uResolve('Ashwagandha extract (root)')?.mark !== 't322u') throw new Error('t323u extract stays t322');

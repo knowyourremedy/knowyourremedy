@@ -114,14 +114,16 @@ export function applyT283uRow(record: RatingRecord): RatingRecord {
   return cleared;
 }
 
-if (t283uLock('thyme extract')?.why !== THYME) throw new Error('t283u thyme');
-if (t283uLock('sodium copper chlorophyllin')?.why !== CHLOROPHYLLIN) throw new Error('t283u chlorophyllin');
-if (t283uLock('thyme extract')?.counts !== false) throw new Error('t283u thyme count');
-if (t283uLock('linseed oil', 'softgel')?.why !== LINSEED_FILL) throw new Error('t283u linseed fill');
-if (t283uLock('linseed oil', 'softgel')?.counts !== false) throw new Error('t283u linseed fill count');
-if (t283uLock('linseed oil', 'softgel')?.grade !== 'moderate') throw new Error('t283u linseed fill grade');
-if (t283uLock('linseed oil', 'capsule')?.why !== LINSEED_BASE) throw new Error('t283u linseed base');
-if (t283uLock('linseed oil', 'capsule')?.counts !== true) throw new Error('t283u linseed base count');
-if (t283uLock('silicone dioxide')) throw new Error('t283u no silicone entry');
-if (t283uSiliconDioxideVariant('silicone dioxide')?.grade !== 'moderate') throw new Error('t283u silica variant');
-if (t283uSiliconDioxideVariant('silicone dioxide')?.counts !== false) throw new Error('t283u silica count');
+if (process.env.NODE_ENV !== 'production') {
+  if (t283uLock('thyme extract')?.why !== THYME) throw new Error('t283u thyme');
+  if (t283uLock('sodium copper chlorophyllin')?.why !== CHLOROPHYLLIN) throw new Error('t283u chlorophyllin');
+  if (t283uLock('thyme extract')?.counts !== false) throw new Error('t283u thyme count');
+  if (t283uLock('linseed oil', 'softgel')?.why !== LINSEED_FILL) throw new Error('t283u linseed fill');
+  if (t283uLock('linseed oil', 'softgel')?.counts !== false) throw new Error('t283u linseed fill count');
+  if (t283uLock('linseed oil', 'softgel')?.grade !== 'moderate') throw new Error('t283u linseed fill grade');
+  if (t283uLock('linseed oil', 'capsule')?.why !== LINSEED_BASE) throw new Error('t283u linseed base');
+  if (t283uLock('linseed oil', 'capsule')?.counts !== true) throw new Error('t283u linseed base count');
+  if (t283uLock('silicone dioxide')) throw new Error('t283u no silicone entry');
+  if (t283uSiliconDioxideVariant('silicone dioxide')?.grade !== 'moderate') throw new Error('t283u silica variant');
+  if (t283uSiliconDioxideVariant('silicone dioxide')?.counts !== false) throw new Error('t283u silica count');
+}

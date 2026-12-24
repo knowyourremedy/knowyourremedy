@@ -68,13 +68,15 @@ export function t316uLock(name: string): Lock | undefined {
   return BY_KEY.get(t240uNorm(name));
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t316u duplicate');
-for (const [name, lock] of LOCKS) {
-  const hit = t316uLock(name);
-  if (!hit || hit.why !== lock.why || hit.grade !== lock.grade || hit.counts !== lock.counts) throw new Error(`t316u ${name}`);
-  if (lock.grade === 'limited' && lock.counts !== true) throw new Error(`t316u count ${name}`);
-  if (lock.grade === 'moderate' && lock.counts !== false) throw new Error(`t316u caution ${name}`);
-  if (t315uLock(name)) throw new Error(`t315u still locks ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t316u duplicate');
+  for (const [name, lock] of LOCKS) {
+    const hit = t316uLock(name);
+    if (!hit || hit.why !== lock.why || hit.grade !== lock.grade || hit.counts !== lock.counts) throw new Error(`t316u ${name}`);
+    if (lock.grade === 'limited' && lock.counts !== true) throw new Error(`t316u count ${name}`);
+    if (lock.grade === 'moderate' && lock.counts !== false) throw new Error(`t316u caution ${name}`);
+    if (t315uLock(name)) throw new Error(`t315u still locks ${name}`);
+  }
+  if (t315uLock('Delta, Gamma Tocotrienols')) throw new Error('t315u tocotrienol');
+  if (t316uLock('Delta, Gamma Tocotrienols')) throw new Error('t316u tocotrienol');
 }
-if (t315uLock('Delta, Gamma Tocotrienols')) throw new Error('t315u tocotrienol');
-if (t316uLock('Delta, Gamma Tocotrienols')) throw new Error('t316u tocotrienol');

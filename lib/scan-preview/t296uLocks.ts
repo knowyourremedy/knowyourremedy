@@ -86,12 +86,14 @@ export function applyT296uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t296uLock('natural raspberry flavor')?.why !== RASPBERRY) throw new Error('t296u raspberry');
-if (t296uLock('German chamomile flower')?.why !== CHAMOMILE) throw new Error('t296u chamomile');
-if (t296uLock('dog rose fruit (hip)')?.why !== ROSE) throw new Error('t296u rose');
-if (t296uLock('anise seed')?.why !== ANISE_SEED) throw new Error('t296u anise seed');
-if (t296uLock('astaxanthin complex (from Haematococcus pluvialis whole algae extract)')?.why !== ASTAXANTHIN) throw new Error('t296u astaxanthin');
-if (t296uLock('spinach')?.why !== SPINACH) throw new Error('t296u spinach');
-if (t296uLock('anise')?.why !== ANISE) throw new Error('t296u anise');
-if (t296uLock('aqueous extract of spinach and anise')) throw new Error('t296u wrapper');
-if (t296uLock('anise')?.counts !== false) throw new Error('t296u anise count');
+if (process.env.NODE_ENV !== 'production') {
+  if (t296uLock('natural raspberry flavor')?.why !== RASPBERRY) throw new Error('t296u raspberry');
+  if (t296uLock('German chamomile flower')?.why !== CHAMOMILE) throw new Error('t296u chamomile');
+  if (t296uLock('dog rose fruit (hip)')?.why !== ROSE) throw new Error('t296u rose');
+  if (t296uLock('anise seed')?.why !== ANISE_SEED) throw new Error('t296u anise seed');
+  if (t296uLock('astaxanthin complex (from Haematococcus pluvialis whole algae extract)')?.why !== ASTAXANTHIN) throw new Error('t296u astaxanthin');
+  if (t296uLock('spinach')?.why !== SPINACH) throw new Error('t296u spinach');
+  if (t296uLock('anise')?.why !== ANISE) throw new Error('t296u anise');
+  if (t296uLock('aqueous extract of spinach and anise')) throw new Error('t296u wrapper');
+  if (t296uLock('anise')?.counts !== false) throw new Error('t296u anise count');
+}

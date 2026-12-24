@@ -99,17 +99,19 @@ export function applyT292uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t292uLock('starch (potato and corn)')?.why !== STARCH) throw new Error('t292u starch');
-if (t292uLock('alginic acid (seaweed)')?.why !== ALGINIC) throw new Error('t292u alginic');
-if (t292uLock('alginic acid')) throw new Error('t292u bare alginic');
-if (t292uLock('starch')) throw new Error('t292u bare starch');
-if (t292uLock('residual alcohol from extraction')?.why !== ALCOHOL) throw new Error('t292u alcohol');
-if (t292uLock('residual alcohol from extraction')?.counts !== true) throw new Error('t292u alcohol count');
-if (t292uLock('palm oil', 'capsule')?.why !== PALM_FILL) throw new Error('t292u palm fill');
-if (t292uLock('palm oil', 'softgel')?.grade !== 'moderate') throw new Error('t292u palm softgel');
-if (t292uLock('palm oil', 'capsule')?.counts !== false) throw new Error('t292u palm fill count');
-if (t292uLock('palm oil', 'gummy')?.why !== PALM_BASE) throw new Error('t292u palm base');
-if (t292uLock('palm oil', 'gummy')?.grade !== 'high') throw new Error('t292u palm base grade');
-if (t292uLock('palm oil', 'gummy')?.counts !== false) throw new Error('t292u palm base count');
-if (t292uLock('palm oil', 'tablet')) throw new Error('t292u palm tablet');
-if (t292uLock('palm oil')) throw new Error('t292u palm bare');
+if (process.env.NODE_ENV !== 'production') {
+  if (t292uLock('starch (potato and corn)')?.why !== STARCH) throw new Error('t292u starch');
+  if (t292uLock('alginic acid (seaweed)')?.why !== ALGINIC) throw new Error('t292u alginic');
+  if (t292uLock('alginic acid')) throw new Error('t292u bare alginic');
+  if (t292uLock('starch')) throw new Error('t292u bare starch');
+  if (t292uLock('residual alcohol from extraction')?.why !== ALCOHOL) throw new Error('t292u alcohol');
+  if (t292uLock('residual alcohol from extraction')?.counts !== true) throw new Error('t292u alcohol count');
+  if (t292uLock('palm oil', 'capsule')?.why !== PALM_FILL) throw new Error('t292u palm fill');
+  if (t292uLock('palm oil', 'softgel')?.grade !== 'moderate') throw new Error('t292u palm softgel');
+  if (t292uLock('palm oil', 'capsule')?.counts !== false) throw new Error('t292u palm fill count');
+  if (t292uLock('palm oil', 'gummy')?.why !== PALM_BASE) throw new Error('t292u palm base');
+  if (t292uLock('palm oil', 'gummy')?.grade !== 'high') throw new Error('t292u palm base grade');
+  if (t292uLock('palm oil', 'gummy')?.counts !== false) throw new Error('t292u palm base count');
+  if (t292uLock('palm oil', 'tablet')) throw new Error('t292u palm tablet');
+  if (t292uLock('palm oil')) throw new Error('t292u palm bare');
+}
