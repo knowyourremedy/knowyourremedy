@@ -17,7 +17,7 @@
 import type { IngredientFlag, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import { countingLimitedLockMark } from '@/lib/scan-preview/limitedStackEligibility';
-import { t412uResolve } from '@/lib/scan-preview/t412uLocks';
+import { t654uResolve } from '@/lib/scan-preview/t654uLocks';
 import { CARAMEL_LIQUID_WHY } from '@/lib/scan-preview/consumerWhy';
 import { computeVerdictFromInactiveIngredients } from '@/lib/scan-preview/verdictFromFlags';
 import { INSTANT_LOCKS, INSTANT_PAGE_NONCOUNTING, INSTANT_UNMATCHED } from '@/lib/scan/instantLockMap';
@@ -39,7 +39,7 @@ function lockFileDate(mark: string): number {
  * that resolver is the older list, not a newer lock.
  */
 function newerLockDropsCount(name: string, mark: string): boolean {
-  const resolved = t412uResolve(name, 'tablet');
+  const resolved = t654uResolve(name, 'tablet');
   if (!resolved || resolved.mark === 'stored') return false;
   const nonCounting = resolved.lock.grade === 'cleared'
     || resolved.lock.grade === 'moderate'
