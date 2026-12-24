@@ -38,9 +38,11 @@ const BY_KEY = new Map<string, Lock>();
 for (const [name, why] of CLEARED) {
   const key = keyOf(name);
   if (BY_KEY.has(key)) throw new Error(`t410u duplicate ${name}`);
-  if (t409uResolve(name, 'liquid') || t409uResolve(name, 'softgel') || t409uResolve(name, 'capsule')) {
-    throw new Error(`t410u conflict ${name}`);
-  }
+  if (process.env.NODE_ENV !== 'production') {
+    if (t409uResolve(name, 'liquid') || t409uResolve(name, 'softgel') || t409uResolve(name, 'capsule')) {
+        throw new Error(`t410u conflict ${name}`);
+      }
+    }
   BY_KEY.set(key, { grade: 'cleared', counts: false, why });
 }
 
@@ -51,23 +53,25 @@ export function t410uResolve(name: string, form?: string): T320uHit | undefined 
   return t409uResolve(name, form);
 }
 
-if (PLANT_COMPOUND !== '[Named compound]. It is included for its plant compounds.') throw new Error('t410u plant placeholder');
-if (LIPID_COMPOUND !== '[Named compound]. It is included for its lipid compounds.') throw new Error('t410u lipid placeholder');
-if (PLANT !== '[Named plant]. It is included for its plant compounds.') throw new Error('t410u named plant placeholder');
-if (!PHOSPHATIDES.includes('are phospholipids') || !PHOSPHATIDES.includes('They are used')) throw new Error('t410u phosphatides grammar');
-for (const [name, why] of CLEARED) {
-  const hit = t410uResolve(name, 'liquid');
-  if (hit?.mark !== 't410u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
-    throw new Error(`t410u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (PLANT_COMPOUND !== '[Named compound]. It is included for its plant compounds.') throw new Error('t410u plant placeholder');
+  if (LIPID_COMPOUND !== '[Named compound]. It is included for its lipid compounds.') throw new Error('t410u lipid placeholder');
+  if (PLANT !== '[Named plant]. It is included for its plant compounds.') throw new Error('t410u named plant placeholder');
+  if (!PHOSPHATIDES.includes('are phospholipids') || !PHOSPHATIDES.includes('They are used')) throw new Error('t410u phosphatides grammar');
+  for (const [name, why] of CLEARED) {
+    const hit = t410uResolve(name, 'liquid');
+    if (hit?.mark !== 't410u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
+      throw new Error(`t410u ${name}`);
+    }
   }
+  if (t410uResolve('Baicalin', 'liquid')?.mark === 't410u') throw new Error('t410u baicalin');
+  if (t410uResolve('Phosphatidylcholine', 'liquid')?.mark === 't410u') throw new Error('t410u pc');
+  if (t410uResolve('Phosphatidylcholine (from Sunflower Lecithin)', 'liquid')?.mark === 't410u') throw new Error('t410u pc sunflower');
+  if (t410uResolve('Vanilla Extract', 'liquid')?.mark === 't410u') throw new Error('t410u vanilla extract');
+  if (t410uResolve('Vanilla Powder', 'liquid')?.mark === 't410u') throw new Error('t410u vanilla powder');
+  if (t410uResolve('organic Lavender oil', 'liquid')?.mark === 't410u') throw new Error('t410u lavender oil');
+  if (t410uResolve('Green Tea extract', 'liquid')?.mark === 't410u') throw new Error('t410u green tea');
+  if (t410uResolve('Piperine', 'liquid')?.lock.why !== PLANT_COMPOUND) throw new Error('t410u piperine why');
+  if (t410uResolve('Oleoylethanolamide (OEA)', 'liquid')?.lock.why !== LIPID_COMPOUND) throw new Error('t410u oea why');
+  if (t410uResolve('Lavender', 'liquid')?.lock.why !== PLANT) throw new Error('t410u lavender why');
 }
-if (t410uResolve('Baicalin', 'liquid')?.mark === 't410u') throw new Error('t410u baicalin');
-if (t410uResolve('Phosphatidylcholine', 'liquid')?.mark === 't410u') throw new Error('t410u pc');
-if (t410uResolve('Phosphatidylcholine (from Sunflower Lecithin)', 'liquid')?.mark === 't410u') throw new Error('t410u pc sunflower');
-if (t410uResolve('Vanilla Extract', 'liquid')?.mark === 't410u') throw new Error('t410u vanilla extract');
-if (t410uResolve('Vanilla Powder', 'liquid')?.mark === 't410u') throw new Error('t410u vanilla powder');
-if (t410uResolve('organic Lavender oil', 'liquid')?.mark === 't410u') throw new Error('t410u lavender oil');
-if (t410uResolve('Green Tea extract', 'liquid')?.mark === 't410u') throw new Error('t410u green tea');
-if (t410uResolve('Piperine', 'liquid')?.lock.why !== PLANT_COMPOUND) throw new Error('t410u piperine why');
-if (t410uResolve('Oleoylethanolamide (OEA)', 'liquid')?.lock.why !== LIPID_COMPOUND) throw new Error('t410u oea why');
-if (t410uResolve('Lavender', 'liquid')?.lock.why !== PLANT) throw new Error('t410u lavender why');

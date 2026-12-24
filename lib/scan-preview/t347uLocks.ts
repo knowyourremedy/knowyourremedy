@@ -25,20 +25,28 @@ export function t347uResolve(name: string, form?: string): T320uHit | undefined 
   return t346uResolve(name, form);
 }
 
+if (process.env.NODE_ENV !== 'production') {
 const singular = t347uResolve('Medium Chain Triglyceride', 'tablet');
 if (singular?.mark !== 't347u' || singular.lock.why !== MCT.why || singular.lock.grade !== 'limited' || !singular.lock.counts) {
-  throw new Error('t347u mct');
+    throw new Error('t347u mct');
+  }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const plural = t347uResolve('Medium Chain Triglycerides', 'tablet');
 if (plural?.mark === 't347u' || plural?.lock.grade !== 'limited' || !plural?.lock.counts || plural.lock.why === MCT.why) {
-  throw new Error('t347u mct plural');
+    throw new Error('t347u mct plural');
+  }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const phospholipids = t347uResolve('Phospholipids', 'softgel');
 if (phospholipids?.mark !== 't347u' || phospholipids.lock.why !== PHOSPHOLIPIDS.why || !phospholipids.lock.counts) {
-  throw new Error('t347u phospholipids');
-}
+    throw new Error('t347u phospholipids');
+  }
 if (t347uResolve('Lecithin', 'softgel')?.mark === 't347u') throw new Error('t347u lecithin');
 if (t347uResolve('Phospholipid complex from Pea, Sunflower, Grape Seed', 'capsule')?.mark === 't347u') {
-  throw new Error('t347u phospholipid blend');
-}
+    throw new Error('t347u phospholipid blend');
+  }
 if (t347uResolve('Krill Oil', 'softgel')?.mark === 't347u') throw new Error('t347u krill');
+}

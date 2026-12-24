@@ -143,38 +143,38 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['ceteareth-20', 'moderate', false],
 ];
 
-for (const [name, grade, counts] of STACK_CHECK) {
-  if (t171uGrade(name) !== grade) throw new Error(`t171u grade ${name}`);
-  const ingredient: IngredientFlag = {
-    name,
-    riskLevel: grade,
-    stackCountExempt: grade !== 'limited',
-    source: SOURCE[grade],
-  };
-  if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t171u stack ${name}`);
-}
-
-if (
-  t171uGrade('silicon dioxide')
-  || t171uGrade('silica')
-  || t171uGrade('isobutane')
-  || t171uGrade('propanediol')
-  || t171uGrade('natural vanilla flavor')
-  || t171uGrade('organic vanilla flavor')
-  || t171uGrade('3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)')
-  || t171uGrade('rice flour')
-  || t171uGrade('organic natural vanilla flavor')
-) {
-  throw new Error('t171u over-matched');
-}
-
-if (t171uGrade('thyme oil') !== 'moderate' || t171uGrade('thymus mastichina flowering-top oil') !== 'cleared') {
-  throw new Error('t171u thyme boundary');
-}
-if (t171uStep1Why('natural lemon flavor with other natural flavors') !== LEMON) throw new Error('t171u lemon');
-if (t171uStep1Why('natural orange flavor with other natural flavors') !== ORANGE) throw new Error('t171u orange');
-if (t171uStep1Why('natural lemon flavor') !== undefined) throw new Error('t171u lemon boundary');
-if (t171uStep1Why('organic lemon flavor') !== undefined) throw new Error('t171u lemon organic');
-if (t171uGrade('natural lemon flavor with other natural flavors') || t171uGrade('natural orange flavor with other natural flavors')) {
-  throw new Error('t171u step1 grade');
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, grade, counts] of STACK_CHECK) {
+    if (t171uGrade(name) !== grade) throw new Error(`t171u grade ${name}`);
+    const ingredient: IngredientFlag = {
+      name,
+      riskLevel: grade,
+      stackCountExempt: grade !== 'limited',
+      source: SOURCE[grade],
+    };
+    if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t171u stack ${name}`);
+  }
+  if (
+    t171uGrade('silicon dioxide')
+    || t171uGrade('silica')
+    || t171uGrade('isobutane')
+    || t171uGrade('propanediol')
+    || t171uGrade('natural vanilla flavor')
+    || t171uGrade('organic vanilla flavor')
+    || t171uGrade('3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)')
+    || t171uGrade('rice flour')
+    || t171uGrade('organic natural vanilla flavor')
+  ) {
+    throw new Error('t171u over-matched');
+  }
+  if (t171uGrade('thyme oil') !== 'moderate' || t171uGrade('thymus mastichina flowering-top oil') !== 'cleared') {
+    throw new Error('t171u thyme boundary');
+  }
+  if (t171uStep1Why('natural lemon flavor with other natural flavors') !== LEMON) throw new Error('t171u lemon');
+  if (t171uStep1Why('natural orange flavor with other natural flavors') !== ORANGE) throw new Error('t171u orange');
+  if (t171uStep1Why('natural lemon flavor') !== undefined) throw new Error('t171u lemon boundary');
+  if (t171uStep1Why('organic lemon flavor') !== undefined) throw new Error('t171u lemon organic');
+  if (t171uGrade('natural lemon flavor with other natural flavors') || t171uGrade('natural orange flavor with other natural flavors')) {
+    throw new Error('t171u step1 grade');
+  }
 }

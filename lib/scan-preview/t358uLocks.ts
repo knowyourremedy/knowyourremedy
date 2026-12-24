@@ -44,16 +44,25 @@ export function t358uResolve(name: string, form?: string): T320uHit | undefined 
   return t356uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t358uResolve(name, 'tablet');
-  if (hit?.mark !== 't358u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
-    throw new Error(`t358u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t358uResolve(name, 'tablet');
+    if (hit?.mark !== 't358u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
+      throw new Error(`t358u ${name}`);
+    }
   }
 }
+if (process.env.NODE_ENV !== 'production') {
 const b1 = t358uResolve('Vitamin B1 (as Thiamine Hydrochloride)', 'tablet');
 if (b1?.mark === 't358u' || !b1?.lock.why || b1.lock.grade !== 'cleared') throw new Error('t358u b1');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const proline = t358uResolve('L-Proline', 'capsule');
 if (proline?.mark === 't358u' || !proline?.lock.why || proline.lock.grade !== 'cleared') throw new Error('t358u proline');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const yeast = t358uResolve('organic Red Yeast Rice powder', 'capsule');
 if (yeast?.mark === 't358u' || yeast?.lock.grade !== 'limited' || !yeast?.lock.counts || !yeast.lock.why) throw new Error('t358u red yeast');
 const cinnamon = t358uResolve('Cinnamon powder', 'tablet');
@@ -66,3 +75,4 @@ if (t358uResolve('MSM', 'tablet')?.mark === 't358u') throw new Error('t358u bare
 if (t358uResolve('Vitamin C (as Ascorbic Acid)', 'tablet')?.mark === 't358u') throw new Error('t358u ascorbic');
 if (t358uResolve('Red Yeast Rice (Powder)', 'capsule')?.mark === 't358u') throw new Error('t358u red yeast powder');
 if (t358uResolve('Cinnamon', 'tablet')?.mark === 't358u') throw new Error('t358u bare cinnamon');
+}

@@ -135,16 +135,18 @@ export function applyT252uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t252uLock('natural Mint flavor')?.why !== MINT) throw new Error('t252u mint');
-if (t252uLock('Citrus Flavor, Natural')?.why !== CITRUS) throw new Error('t252u citrus order');
-if (t252uLock('Mint Flavor, Natural')?.why !== MINT) throw new Error('t252u mint order');
-if (t252uLock('natural Citrus flavors')) throw new Error('t252u citrus plural');
-if (t252uLock('Fish Oil (Hake, Pollock)')?.why !== fish('Hake, Pollock')) throw new Error('t252u hake');
-if (t252uLock('100% unrefined, unfiltered organic Flaxseed Oil', 'liquid')?.counts !== true) throw new Error('t252u flax');
-if (t252uLock('100% unrefined, unfiltered organic Flaxseed Oil', 'softgel')) throw new Error('t252u flax softgel');
-if (t252uLock('Coconut Oil', 'gummy')) throw new Error('t252u coconut gummy must fall through to Clean');
-if (t252uLock('Coconut Oil', 'softgel')) throw new Error('t252u coconut softgel');
-if (t252uLock('Borage seed Oil')) throw new Error('t252u borage mismatch');
-if (t252uLock('organic Evening Primrose Oil', 'softgel')) throw new Error('t252u epo mismatch');
-if (t252uLock(VEGAN_BLEND)?.grade !== 'cleared') throw new Error('t252u vegan blend');
-if (t252uLock(GREEN_BLEND)?.why !== blend(GREEN_BLEND)) throw new Error('t252u green blend');
+if (process.env.NODE_ENV !== 'production') {
+  if (t252uLock('natural Mint flavor')?.why !== MINT) throw new Error('t252u mint');
+  if (t252uLock('Citrus Flavor, Natural')?.why !== CITRUS) throw new Error('t252u citrus order');
+  if (t252uLock('Mint Flavor, Natural')?.why !== MINT) throw new Error('t252u mint order');
+  if (t252uLock('natural Citrus flavors')) throw new Error('t252u citrus plural');
+  if (t252uLock('Fish Oil (Hake, Pollock)')?.why !== fish('Hake, Pollock')) throw new Error('t252u hake');
+  if (t252uLock('100% unrefined, unfiltered organic Flaxseed Oil', 'liquid')?.counts !== true) throw new Error('t252u flax');
+  if (t252uLock('100% unrefined, unfiltered organic Flaxseed Oil', 'softgel')) throw new Error('t252u flax softgel');
+  if (t252uLock('Coconut Oil', 'gummy')) throw new Error('t252u coconut gummy must fall through to Clean');
+  if (t252uLock('Coconut Oil', 'softgel')) throw new Error('t252u coconut softgel');
+  if (t252uLock('Borage seed Oil')) throw new Error('t252u borage mismatch');
+  if (t252uLock('organic Evening Primrose Oil', 'softgel')) throw new Error('t252u epo mismatch');
+  if (t252uLock(VEGAN_BLEND)?.grade !== 'cleared') throw new Error('t252u vegan blend');
+  if (t252uLock(GREEN_BLEND)?.why !== blend(GREEN_BLEND)) throw new Error('t252u green blend');
+}

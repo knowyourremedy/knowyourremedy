@@ -65,14 +65,16 @@ export function applyT280uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t280uLock('Black Carrot Extract')?.why !== CARROT) throw new Error('t280u carrot');
-if (t280uLock('natural vanilla powder')?.why !== VANILLA) throw new Error('t280u vanilla');
-if (t280uLock('hydroxypropyl cellulose')?.why !== HPC) throw new Error('t280u hpc');
-if (t280uLock('medium chain triglycerides (safflower oil)')?.why !== MCT) throw new Error('t280u mct');
-if (t280uLock('polyethylene glycol')?.why !== PEG) throw new Error('t280u peg');
-if (t280uLock('Black Carrot Extract')?.counts !== false) throw new Error('t280u carrot count');
-if (t280uLock('hydroxypropyl cellulose')?.grade !== 'cleared') throw new Error('t280u hpc grade');
-if (t280uLock('hydroxypropyl cellulose')?.counts !== false) throw new Error('t280u hpc count');
-if (t280uLock('medium chain triglycerides (safflower oil)')?.grade !== 'limited') throw new Error('t280u mct grade');
-if (t280uLock('polyethylene glycol')?.counts !== true) throw new Error('t280u peg count');
-if (t280uLock('medium chain triglycerides')) throw new Error('t280u bare mct');
+if (process.env.NODE_ENV !== 'production') {
+  if (t280uLock('Black Carrot Extract')?.why !== CARROT) throw new Error('t280u carrot');
+  if (t280uLock('natural vanilla powder')?.why !== VANILLA) throw new Error('t280u vanilla');
+  if (t280uLock('hydroxypropyl cellulose')?.why !== HPC) throw new Error('t280u hpc');
+  if (t280uLock('medium chain triglycerides (safflower oil)')?.why !== MCT) throw new Error('t280u mct');
+  if (t280uLock('polyethylene glycol')?.why !== PEG) throw new Error('t280u peg');
+  if (t280uLock('Black Carrot Extract')?.counts !== false) throw new Error('t280u carrot count');
+  if (t280uLock('hydroxypropyl cellulose')?.grade !== 'cleared') throw new Error('t280u hpc grade');
+  if (t280uLock('hydroxypropyl cellulose')?.counts !== false) throw new Error('t280u hpc count');
+  if (t280uLock('medium chain triglycerides (safflower oil)')?.grade !== 'limited') throw new Error('t280u mct grade');
+  if (t280uLock('polyethylene glycol')?.counts !== true) throw new Error('t280u peg count');
+  if (t280uLock('medium chain triglycerides')) throw new Error('t280u bare mct');
+}

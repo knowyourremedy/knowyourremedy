@@ -129,7 +129,9 @@ export function applyT183uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (Object.keys(WHY).length !== 100) throw new Error('t183u count');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(WHY).length !== 100) throw new Error('t183u count');
+}
 const MUST_HAVE = [
   "menthoxypropanediol",
   "3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)",
@@ -211,27 +213,29 @@ const MUST_MISS = [
   "citric acid",
   "propylene glycol",
 ];
-for (const name of MUST_HAVE) {
-  if (!WHY[name]) throw new Error(`t183u missing ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of MUST_HAVE) {
+    if (!WHY[name]) throw new Error(`t183u missing ${name}`);
+  }
+  for (const name of MUST_MISS) {
+    if (WHY[name]) throw new Error(`t183u over-matched ${name}`);
+  }
+  if (t183uWhyForName('menthoxypropanediol') !== WHY.menthoxypropanediol) throw new Error('t183u menthoxypropanediol');
+  if (t183uWhyForName('3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)') !== WHY['3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)']) throw new Error('t183u l-menthyl');
+  if (WHY.menthoxypropanediol === WHY['3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)']) throw new Error('t183u menthoxy alias');
+  if (t183uWhyForName('paprika (color)') !== WHY['paprika (color)']) throw new Error('t183u paprika color');
+  if (t183uWhyForName('paprika extract (color)') !== WHY['paprika extract (color)']) throw new Error('t183u paprika extract');
+  if (t183uWhyForName('paprika')) throw new Error('t183u paprika');
+  if (t183uWhyForName('oat') !== WHY.oat) throw new Error('t183u oat');
+  if (t183uWhyForName('oat hull fiber') !== WHY['oat hull fiber']) throw new Error('t183u oat hull');
+  if (t183uWhyForName('oat fiber')) throw new Error('t183u oat fiber');
+  if (t183uWhyForName('peg-400') !== WHY['peg-400']) throw new Error('t183u peg-400');
+  if (t183uWhyForName('peg 400')) throw new Error('t183u peg 400');
+  if (t183uWhyForName('hydroxyproyl cellulose') !== WHY['hydroxyproyl cellulose']) throw new Error('t183u hydroxyproyl');
+  if (t183uWhyForName('hydroxypropyl cellulose')) throw new Error('t183u hydroxypropyl');
+  if (!WHY['hydroxyproyl cellulose'].includes('Hydroxypropyl')) throw new Error('t183u hydroxypropyl text');
+  if (!WHY['3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)'].includes('L-menthyl')) throw new Error('t183u L-menthyl case');
+  if (!WHY['polyethylene glycol-400 usp'].includes('USP')) throw new Error('t183u usp');
+  if (!WHY['reb m (from stevia extract)'].includes('Reb M')) throw new Error('t183u reb m');
+  if (!WHY['sd alcohol 38-b'].includes('SD alcohol 38-B')) throw new Error('t183u sd alcohol');
 }
-for (const name of MUST_MISS) {
-  if (WHY[name]) throw new Error(`t183u over-matched ${name}`);
-}
-if (t183uWhyForName('menthoxypropanediol') !== WHY.menthoxypropanediol) throw new Error('t183u menthoxypropanediol');
-if (t183uWhyForName('3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)') !== WHY['3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)']) throw new Error('t183u l-menthyl');
-if (WHY.menthoxypropanediol === WHY['3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)']) throw new Error('t183u menthoxy alias');
-if (t183uWhyForName('paprika (color)') !== WHY['paprika (color)']) throw new Error('t183u paprika color');
-if (t183uWhyForName('paprika extract (color)') !== WHY['paprika extract (color)']) throw new Error('t183u paprika extract');
-if (t183uWhyForName('paprika')) throw new Error('t183u paprika');
-if (t183uWhyForName('oat') !== WHY.oat) throw new Error('t183u oat');
-if (t183uWhyForName('oat hull fiber') !== WHY['oat hull fiber']) throw new Error('t183u oat hull');
-if (t183uWhyForName('oat fiber')) throw new Error('t183u oat fiber');
-if (t183uWhyForName('peg-400') !== WHY['peg-400']) throw new Error('t183u peg-400');
-if (t183uWhyForName('peg 400')) throw new Error('t183u peg 400');
-if (t183uWhyForName('hydroxyproyl cellulose') !== WHY['hydroxyproyl cellulose']) throw new Error('t183u hydroxyproyl');
-if (t183uWhyForName('hydroxypropyl cellulose')) throw new Error('t183u hydroxypropyl');
-if (!WHY['hydroxyproyl cellulose'].includes('Hydroxypropyl')) throw new Error('t183u hydroxypropyl text');
-if (!WHY['3-((l-menthyl)oxy)propane-1,2-diol (menthoxypropanediol)'].includes('L-menthyl')) throw new Error('t183u L-menthyl case');
-if (!WHY['polyethylene glycol-400 usp'].includes('USP')) throw new Error('t183u usp');
-if (!WHY['reb m (from stevia extract)'].includes('Reb M')) throw new Error('t183u reb m');
-if (!WHY['sd alcohol 38-b'].includes('SD alcohol 38-B')) throw new Error('t183u sd alcohol');

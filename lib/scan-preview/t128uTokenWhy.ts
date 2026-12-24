@@ -99,35 +99,37 @@ export function applyT128uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients: ingredients, honestNote, founderHonestNote };
 }
 
-for (const name of [
-  'Silica',
-  'silicon dioxide',
-  'SiO2',
-  'MCT',
-  'organic maltodextrin',
-  'Natural flavors',
-  'natural flavor',
-  'modified cellulose gum',
-  'Modified cellulose',
-  'Sorbitol',
-  'Potassium benzoate',
-  'middle chain triglycerides',
-  'Medium Chain Triglycerides',
-]) {
-  if (!t128uWhyForName(name)) throw new Error(`t128u missed ${name}`);
-}
-for (const name of [
-  'Silica (anti-caking)',
-  'MCT oil',
-  'Natural flavor (lemon)',
-  'Colloidal silicon dioxide',
-  'Calcium Silicate',
-  'Vegetable Capsule',
-  'Vegetarian Capsule',
-  'Vegan Capsule',
-  'Veggie Softgel',
-  'Medium-chain triglycerides',
-  'Maltodextrin (from Non-GMO Corn)',
-]) {
-  if (t128uWhyForName(name)) throw new Error(`t128u over-matched ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of [
+    'Silica',
+    'silicon dioxide',
+    'SiO2',
+    'MCT',
+    'organic maltodextrin',
+    'Natural flavors',
+    'natural flavor',
+    'modified cellulose gum',
+    'Modified cellulose',
+    'Sorbitol',
+    'Potassium benzoate',
+    'middle chain triglycerides',
+    'Medium Chain Triglycerides',
+  ]) {
+    if (!t128uWhyForName(name)) throw new Error(`t128u missed ${name}`);
+  }
+  for (const name of [
+    'Silica (anti-caking)',
+    'MCT oil',
+    'Natural flavor (lemon)',
+    'Colloidal silicon dioxide',
+    'Calcium Silicate',
+    'Vegetable Capsule',
+    'Vegetarian Capsule',
+    'Vegan Capsule',
+    'Veggie Softgel',
+    'Medium-chain triglycerides',
+    'Maltodextrin (from Non-GMO Corn)',
+  ]) {
+    if (t128uWhyForName(name)) throw new Error(`t128u over-matched ${name}`);
+  }
 }

@@ -62,23 +62,30 @@ export function t344uResolve(name: string, form?: string): T320uHit | undefined 
   return t343uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t344uResolve(name, 'tablet');
-  if (hit?.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.mark !== 't344u') throw new Error(`t344u ${name}`);
-}
-for (const name of ['Acai', 'Apple', 'Banana', 'Cherry', 'Cranberry']) {
-  const hit = t344uResolve(name, 'tablet');
-  if (hit?.mark !== 't343u' || hit.lock.grade !== 'cleared' || hit.lock.why !== t343uResolve(`${name} powder`)?.lock.why) {
-    throw new Error(`t344u powder ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t344uResolve(name, 'tablet');
+    if (hit?.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.mark !== 't344u') throw new Error(`t344u ${name}`);
+  }
+  for (const name of ['Acai', 'Apple', 'Banana', 'Cherry', 'Cranberry']) {
+    const hit = t344uResolve(name, 'tablet');
+    if (hit?.mark !== 't343u' || hit.lock.grade !== 'cleared' || hit.lock.why !== t343uResolve(`${name} powder`)?.lock.why) {
+      throw new Error(`t344u powder ${name}`);
+    }
   }
 }
+
+if (process.env.NODE_ENV !== 'production') {
 const pomegranate = t344uResolve('Pomegranate', 'tablet');
 if (pomegranate?.mark !== 't333u' || pomegranate.lock.grade !== 'cleared') throw new Error('t344u pomegranate');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const raspberry = t344uResolve('Raspberry', 'tablet');
 if (raspberry?.mark !== 't259u' || raspberry.lock.grade !== 'cleared') throw new Error('t344u raspberry');
 for (const bare of ['Cauliflower', 'Cucumber', 'Orange', 'Pea', 'Pear', 'Plum', 'Strawberry']) {
-  if (t344uResolve(bare, 'tablet')) throw new Error(`t344u invented ${bare}`);
-}
+    if (t344uResolve(bare, 'tablet')) throw new Error(`t344u invented ${bare}`);
+  }
 if (t344uResolve('Triple Omega Complex 3-6-9')) throw new Error('t344u blend');
 if (t344uResolve('Brussels Sprouts', 'tablet')?.mark === 't344u') throw new Error('t344u brussels plural');
 if (t344uResolve('Natural flavors', 'tablet')?.mark === 't344u') throw new Error('t344u flavors');
@@ -88,3 +95,4 @@ if (t344uResolve('Selenium (as L-Selenomethionine)', 'tablet')?.mark === 't344u'
 if (t344uResolve('PEG', 'tablet')?.mark === 't344u') throw new Error('t344u peg');
 if (t344uResolve('L-Methionine', 'tablet')?.mark === 't344u') throw new Error('t344u l methionine');
 if (t344uResolve('Citrus Bioflavonoids', 'tablet')?.mark === 't344u') throw new Error('t344u bioflavonoids');
+}

@@ -104,13 +104,18 @@ export function applyT211uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients, verdict: rollup.verdict };
 }
 
-if (t211uLock('Cane Alcohol')?.grade !== 'limited' || t211uLock('Cane Alcohol')?.counts !== true) throw new Error('t211u cane');
-if (t211uLock('Cane Alcohol')?.why !== 'Cane alcohol. It is the liquid that extracts and carries the plant ingredients. The panel does not print the strength, so the exact concentration is not shown. Alcohol used as a vehicle is graded Limited when the strength is not printed.') throw new Error('t212u cane why');
-if (t211uLock('Ethanol 3%')?.grade !== 'limited' || t211uLock('Ethanol 3%')?.counts !== true) throw new Error('t211u ethanol');
-if (t211uLock('Ethanol 3%')?.why !== 'Ethanol at 3%. It is the liquid that extracts and carries the plant ingredients. Alcohol used as a vehicle is graded Limited when the strength is low or the source is not fully named on the panel.') throw new Error('t212u ethanol why');
-if (t211uLock('Cane Alcohol 22-28%')?.grade !== 'cleared') throw new Error('t211u cane strength');
+if (process.env.NODE_ENV !== 'production') {
+  if (t211uLock('Cane Alcohol')?.grade !== 'limited' || t211uLock('Cane Alcohol')?.counts !== true) throw new Error('t211u cane');
+  if (t211uLock('Cane Alcohol')?.why !== 'Cane alcohol. It is the liquid that extracts and carries the plant ingredients. The panel does not print the strength, so the exact concentration is not shown. Alcohol used as a vehicle is graded Limited when the strength is not printed.') throw new Error('t212u cane why');
+  if (t211uLock('Ethanol 3%')?.grade !== 'limited' || t211uLock('Ethanol 3%')?.counts !== true) throw new Error('t211u ethanol');
+  if (t211uLock('Ethanol 3%')?.why !== 'Ethanol at 3%. It is the liquid that extracts and carries the plant ingredients. Alcohol used as a vehicle is graded Limited when the strength is low or the source is not fully named on the panel.') throw new Error('t212u ethanol why');
+  if (t211uLock('Cane Alcohol 22-28%')?.grade !== 'cleared') throw new Error('t211u cane strength');
+}
+
 if (t211uLock('Capsule (Hydroxypropyl Methylcellulose, Purified water)')?.why === t211uLock('Capsule (Hydroxypropyl methylcellulose, Purified water)')?.why) {
   // same why text is intended
 }
-if (!t211uLock('Lemon (Citrus × limon) Powder')) throw new Error('t211u lemon');
-if (t211uLock('Spilanthes')?.why.includes("plant's") && !t211uLock('Spilanthes')?.why.includes('’')) throw new Error('apostrophe');
+if (process.env.NODE_ENV !== 'production') {
+  if (!t211uLock('Lemon (Citrus × limon) Powder')) throw new Error('t211u lemon');
+  if (t211uLock('Spilanthes')?.why.includes("plant's") && !t211uLock('Spilanthes')?.why.includes('’')) throw new Error('apostrophe');
+}

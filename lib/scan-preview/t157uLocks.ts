@@ -134,19 +134,20 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['Rice Powder', 'cleared', false],
 ];
 
-for (const [name, grade, counts] of STACK_CHECK) {
-  if (t157uGrade(name) !== grade) throw new Error(`t157u grade ${name}`);
-  const ingredient: IngredientFlag = {
-    name,
-    riskLevel: grade,
-    stackCountExempt: grade !== 'limited',
-    source: SOURCE[grade],
-  };
-  if (ingredientCountsTowardLimitedStack(ingredient) !== counts) {
-    throw new Error(`t157u stack ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, grade, counts] of STACK_CHECK) {
+    if (t157uGrade(name) !== grade) throw new Error(`t157u grade ${name}`);
+    const ingredient: IngredientFlag = {
+      name,
+      riskLevel: grade,
+      stackCountExempt: grade !== 'limited',
+      source: SOURCE[grade],
+    };
+    if (ingredientCountsTowardLimitedStack(ingredient) !== counts) {
+      throw new Error(`t157u stack ${name}`);
+    }
   }
-}
-
-if (t157uGrade('Acacia gum') || t157uGrade('Oat fiber') || t157uGrade('Natural peppermint flavor')) {
-  throw new Error('t157u over-matched a different token');
+  if (t157uGrade('Acacia gum') || t157uGrade('Oat fiber') || t157uGrade('Natural peppermint flavor')) {
+    throw new Error('t157u over-matched a different token');
+  }
 }

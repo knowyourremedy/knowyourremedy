@@ -93,22 +93,39 @@ export function t320uResolve(name: string, form?: string): T320uHit | undefined 
   return { lock: hit.lock, mark: hit.mark, from: hit.from };
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t320u duplicate');
-for (const [name, lock] of LOCKS) {
-  const form = lock.grade === 'moderate' ? 'softgel' : undefined;
-  const hit = t320uLock(name, form);
-  if (hit?.why !== lock.why || hit.grade !== lock.grade || hit.counts !== lock.counts) throw new Error(`t320u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t320u duplicate');
+  for (const [name, lock] of LOCKS) {
+    const form = lock.grade === 'moderate' ? 'softgel' : undefined;
+    const hit = t320uLock(name, form);
+    if (hit?.why !== lock.why || hit.grade !== lock.grade || hit.counts !== lock.counts) throw new Error(`t320u ${name}`);
+  }
+  if (t320uLock('Cold-pressed hemp seed oil', 'liquid')) throw new Error('t320u hemp base');
+  if (t320uLock('Avocado Oil (fruit)', 'softgel')?.grade !== 'moderate') throw new Error('t320u avocado');
 }
-if (t320uLock('Cold-pressed hemp seed oil', 'liquid')) throw new Error('t320u hemp base');
-if (t320uLock('Avocado Oil (fruit)', 'softgel')?.grade !== 'moderate') throw new Error('t320u avocado');
+
+if (process.env.NODE_ENV !== 'production') {
 const malto = t320uExisting('maltodextrin', 'softgel');
 if (malto?.lock.grade !== 'limited' || malto.lock.counts !== true) throw new Error('t320u maltodextrin');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const mct = t320uExisting('Medium Chain Triglyceride (MCT) Oil', 'softgel');
 if (mct?.lock.grade !== 'limited' || mct.lock.counts !== true) throw new Error('t320u mct');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const flax = t320uExisting('Flaxseed Oil (seed)', 'softgel');
 if (flax?.lock.grade !== 'moderate' || flax.lock.counts !== false) throw new Error('t320u flax');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const coconut = t320uExisting('Coconut Oil (copra)', 'softgel');
 if (coconut?.lock.grade !== 'cleared') throw new Error('t320u coconut');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const hemp = t320uExisting('Hemp Oil (seed)', 'softgel');
 if (hemp?.lock.grade !== 'moderate' || hemp.lock.counts !== false) throw new Error('t320u hemp');
 if (t320uExisting('Hemp Oil (seed)', 'liquid')) throw new Error('t320u hemp liquid');
+}

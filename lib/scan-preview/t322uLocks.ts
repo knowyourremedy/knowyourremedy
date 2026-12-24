@@ -108,32 +108,34 @@ export function t322uResolve(name: string, form?: string): T320uHit | undefined 
   return t320uResolve(name, form);
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t322u duplicate key');
-for (const [name, lock] of LOCKS) {
-  const hit = t322uLock(name, 'softgel');
-  if (hit?.why !== lock.why || hit.grade !== lock.grade || hit.counts !== lock.counts) throw new Error(`t322u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t322u duplicate key');
+  for (const [name, lock] of LOCKS) {
+    const hit = t322uLock(name, 'softgel');
+    if (hit?.why !== lock.why || hit.grade !== lock.grade || hit.counts !== lock.counts) throw new Error(`t322u ${name}`);
+  }
+  if (t322uLock('AlphaWave® L-Theanine')?.why !== THEANINE) throw new Error('t322u alphawave');
+  if (t322uLock('Ashwagandha extract (root)')?.why !== ASHWA) throw new Error('t322u ashwagandha');
+  if (t322uLock('KSM-66® Ashwagandha extract (5% withanolides, 15 mg)(root)')?.why !== ASHWA) throw new Error('t322u ashwagandha percent');
+  if (t322uLock('KSM-66® Ashwagandha extract (root)(Organic)')) throw new Error('t322u organic ashwagandha');
+  if (t322uLock('Shoden® Ashwagandha extract (root, leaf)')) throw new Error('t322u shoden');
+  if (t322uLock('Green Tea extract (98% polyphenols, 264.6 mg, 50% EGCG, 135 mg)(leaf)')?.why !== GREEN) throw new Error('t322u green');
+  if (t322uLock('Ginkgo (Ginkgo biloba) extract (leaf)')?.why !== GINKGO) throw new Error('t322u ginkgo latin');
+  if (t322uLock('Ginkgo powder (leaf)')) throw new Error('t322u ginkgo powder');
+  if (t322uLock('Cayenne powder (fruit)')?.why !== CAYENNE) throw new Error('t322u cayenne fruit');
+  if (t322uLock('Cayenne (Capsicum annuum) extract (5% capsaicin, 1.5 mg)(fruit)')) throw new Error('t322u cayenne extract');
+  if (t322uLock('Asian Ginseng (Panax ginseng) extract (root)')?.why !== GINSENG) throw new Error('t322u ginseng latin');
+  if (t322uLock('Asian Ginseng extract (4% ginsenosides, 1.2 mg)(root)')?.why !== GINSENG) throw new Error('t322u ginseng percent');
+  if (t322uLock('Asian Ginseng (Panax notoginseng) extract (50:1)(root)')) throw new Error('t322u notoginseng');
+  if (t322uLock('Pantothenic Acid (as d-Calcium Pantothenate)')?.why !== PANTO) throw new Error('t322u panto case');
+  if (t322uLock('Pantothenic Acid (as D-Calcium Pantothenate) (B5)')) throw new Error('t322u panto b5');
+  if (t322uLock('caramel (color)')?.grade !== 'limited' || t322uLock('caramel (color)')?.counts !== true) throw new Error('t322u caramel');
+  if (t322uLock('caramel color')) throw new Error('t322u caramel color words');
+  if (t322uLock('caramel')) throw new Error('t322u bare caramel');
+  if (t322uLock('Cold-pressed hemp seed oil', 'liquid')?.grade !== 'limited') throw new Error('t322u hemp base');
+  if (t322uLock('Cold-pressed hemp seed oil', 'softgel')) throw new Error('t322u hemp fill stays t320');
+  if (t322uResolve('Cold-pressed hemp seed oil', 'softgel')?.lock.grade !== 'moderate') throw new Error('t322u hemp fill');
+  if (t322uLock('Vitamin B12 (as Methylcobalamin)')?.why !== b12('Methylcobalamin')) throw new Error('t322u methyl');
+  if (t322uLock('Vitamin B12 (as Cyanocobalamin)')?.why !== b12('Cyanocobalamin')) throw new Error('t322u cyano');
+  if (CARAMEL_KEY !== 'caramel') throw new Error('t322u caramel key');
 }
-if (t322uLock('AlphaWave® L-Theanine')?.why !== THEANINE) throw new Error('t322u alphawave');
-if (t322uLock('Ashwagandha extract (root)')?.why !== ASHWA) throw new Error('t322u ashwagandha');
-if (t322uLock('KSM-66® Ashwagandha extract (5% withanolides, 15 mg)(root)')?.why !== ASHWA) throw new Error('t322u ashwagandha percent');
-if (t322uLock('KSM-66® Ashwagandha extract (root)(Organic)')) throw new Error('t322u organic ashwagandha');
-if (t322uLock('Shoden® Ashwagandha extract (root, leaf)')) throw new Error('t322u shoden');
-if (t322uLock('Green Tea extract (98% polyphenols, 264.6 mg, 50% EGCG, 135 mg)(leaf)')?.why !== GREEN) throw new Error('t322u green');
-if (t322uLock('Ginkgo (Ginkgo biloba) extract (leaf)')?.why !== GINKGO) throw new Error('t322u ginkgo latin');
-if (t322uLock('Ginkgo powder (leaf)')) throw new Error('t322u ginkgo powder');
-if (t322uLock('Cayenne powder (fruit)')?.why !== CAYENNE) throw new Error('t322u cayenne fruit');
-if (t322uLock('Cayenne (Capsicum annuum) extract (5% capsaicin, 1.5 mg)(fruit)')) throw new Error('t322u cayenne extract');
-if (t322uLock('Asian Ginseng (Panax ginseng) extract (root)')?.why !== GINSENG) throw new Error('t322u ginseng latin');
-if (t322uLock('Asian Ginseng extract (4% ginsenosides, 1.2 mg)(root)')?.why !== GINSENG) throw new Error('t322u ginseng percent');
-if (t322uLock('Asian Ginseng (Panax notoginseng) extract (50:1)(root)')) throw new Error('t322u notoginseng');
-if (t322uLock('Pantothenic Acid (as d-Calcium Pantothenate)')?.why !== PANTO) throw new Error('t322u panto case');
-if (t322uLock('Pantothenic Acid (as D-Calcium Pantothenate) (B5)')) throw new Error('t322u panto b5');
-if (t322uLock('caramel (color)')?.grade !== 'limited' || t322uLock('caramel (color)')?.counts !== true) throw new Error('t322u caramel');
-if (t322uLock('caramel color')) throw new Error('t322u caramel color words');
-if (t322uLock('caramel')) throw new Error('t322u bare caramel');
-if (t322uLock('Cold-pressed hemp seed oil', 'liquid')?.grade !== 'limited') throw new Error('t322u hemp base');
-if (t322uLock('Cold-pressed hemp seed oil', 'softgel')) throw new Error('t322u hemp fill stays t320');
-if (t322uResolve('Cold-pressed hemp seed oil', 'softgel')?.lock.grade !== 'moderate') throw new Error('t322u hemp fill');
-if (t322uLock('Vitamin B12 (as Methylcobalamin)')?.why !== b12('Methylcobalamin')) throw new Error('t322u methyl');
-if (t322uLock('Vitamin B12 (as Cyanocobalamin)')?.why !== b12('Cyanocobalamin')) throw new Error('t322u cyano');
-if (CARAMEL_KEY !== 'caramel') throw new Error('t322u caramel key');

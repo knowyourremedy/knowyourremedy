@@ -227,8 +227,10 @@ const MUST: Array<[string, string | undefined, RiskLevel | undefined, T151uGroup
   ['Sustainable Palm Oil', 'capsule', 'cleared', undefined],
 ];
 
-for (const [name, form, risk, group] of MUST) {
-  const found = t151uGroup(name, form, risk);
-  if (found !== group) throw new Error(`t151u ${name} @ ${form ?? '-'} ${risk ?? '-'} -> ${found ?? 'none'}`);
-  if (group && t151uWhyForName(name, form, risk) !== WHY[group]) throw new Error(`t151u why ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, form, risk, group] of MUST) {
+    const found = t151uGroup(name, form, risk);
+    if (found !== group) throw new Error(`t151u ${name} @ ${form ?? '-'} ${risk ?? '-'} -> ${found ?? 'none'}`);
+    if (group && t151uWhyForName(name, form, risk) !== WHY[group]) throw new Error(`t151u why ${name}`);
+  }
 }

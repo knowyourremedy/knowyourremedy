@@ -167,13 +167,15 @@ export function t315uAlias(name: string): string | undefined {
   return ALIAS_KEY.get(t240uNorm(name));
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t315u duplicate');
-if (ALIAS_KEY.size !== ALIAS.length) throw new Error('t315u alias duplicate');
-for (const [name, why] of LOCKS) {
-  const hit = t315uLock(name);
-  if (hit?.why !== why || hit.grade !== 'cleared' || hit.counts !== false) throw new Error(`t315u ${name}`);
-}
-for (const [printed, base] of ALIAS) {
-  if (t315uAlias(printed) !== base) throw new Error(`t315u alias ${printed}`);
-  if (t315uLock(printed)) throw new Error(`t315u alias locked ${printed}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t315u duplicate');
+  if (ALIAS_KEY.size !== ALIAS.length) throw new Error('t315u alias duplicate');
+  for (const [name, why] of LOCKS) {
+    const hit = t315uLock(name);
+    if (hit?.why !== why || hit.grade !== 'cleared' || hit.counts !== false) throw new Error(`t315u ${name}`);
+  }
+  for (const [printed, base] of ALIAS) {
+    if (t315uAlias(printed) !== base) throw new Error(`t315u alias ${printed}`);
+    if (t315uLock(printed)) throw new Error(`t315u alias locked ${printed}`);
+  }
 }

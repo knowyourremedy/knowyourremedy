@@ -105,20 +105,35 @@ export function t346uResolve(name: string, form?: string): T320uHit | undefined 
   return t345uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t346uResolve(name, 'tablet');
-  if (hit?.mark !== 't346u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
-    throw new Error(`t346u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t346uResolve(name, 'tablet');
+    if (hit?.mark !== 't346u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
+      throw new Error(`t346u ${name}`);
+    }
   }
 }
+if (process.env.NODE_ENV !== 'production') {
 const dha = t346uResolve('Docosahexaenoic Acid (as Omega-3 Fatty Acids)', 'softgel');
 if (dha?.mark !== 't341u' || dha.lock.grade !== 'cleared' || dha.lock.why !== t345uResolve('Docosahexaenoic Acid')?.lock.why) throw new Error('t346u dha');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const epa = t346uResolve('Eicosapentaenoic Acid (as Omega-3 Fatty Acids)', 'softgel');
 if (epa?.mark !== 't341u' || epa.lock.grade !== 'cleared') throw new Error('t346u epa');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const mono = t346uResolve('Mono/Diglycerides', 'tablet');
 if (!mono || mono.mark === 't346u' || mono.lock.grade !== 'limited' || !mono.lock.counts || mono.lock.why !== t181uWhyForName('Mono- and Diglycerides')) throw new Error('t346u mono');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const malt = t346uResolve('Maltodextrain', 'tablet');
 if (!malt || malt.mark === 't346u' || malt.lock.grade !== 'limited' || !malt.lock.counts || malt.lock.why !== t345uResolve('Maltodextrin')?.lock.why) throw new Error('t346u malt');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const mct = t346uResolve('Medium Chain Triglyceride', 'softgel');
 if (!mct || mct.mark === 't346u' || mct.lock.grade !== 'limited' || !mct.lock.counts) throw new Error('t346u mct');
 if (t346uResolve('Phospholipids')) throw new Error('t346u phospholipids');
@@ -130,3 +145,4 @@ if (t346uResolve('Polyethylene Glycol', 'tablet')?.mark === 't346u') throw new E
 if (t346uResolve('Maltodextrin', 'tablet')?.mark === 't346u') throw new Error('t346u maltodextrin');
 if (t346uResolve('Dehydroepiandrosterone, Pure')?.lock.why !== t346uResolve('Dehydroepiandrosterone (Pure)')?.lock.why) throw new Error('t346u dhea print');
 if (t346uResolve('Red Yeast Rice, Powder')?.lock.why !== t346uResolve('Red Yeast Rice (Powder)')?.lock.why) throw new Error('t346u ryr print');
+}

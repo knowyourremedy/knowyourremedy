@@ -375,8 +375,10 @@ const MUST: Array<[string, string | undefined, RiskLevel | undefined, T143uGroup
   ['Blue spirulina (for color)', undefined, 'cleared', 'blue spirulina'],
 ];
 
-for (const [name, form, risk, group] of MUST) {
-  const found = t143uGroup(name, form, risk);
-  if (found !== group) throw new Error(`t143u ${name} @ ${form ?? '-'} ${risk ?? '-'} -> ${found ?? 'none'}`);
-  if (group && t143uWhyForName(name, form, risk) !== WHY[group]) throw new Error(`t143u why ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, form, risk, group] of MUST) {
+    const found = t143uGroup(name, form, risk);
+    if (found !== group) throw new Error(`t143u ${name} @ ${form ?? '-'} ${risk ?? '-'} -> ${found ?? 'none'}`);
+    if (group && t143uWhyForName(name, form, risk) !== WHY[group]) throw new Error(`t143u why ${name}`);
+  }
 }

@@ -93,14 +93,18 @@ for (const name of BLANKET_NAMES) {
   if (BY_KEY.has(key)) throw new Error(`t409u duplicate ${name}`);
   const forms = name === 'Oregano (Leaf) Essence Oil' ? ['liquid', 'capsule'] : ['liquid', 'softgel', 'capsule'];
   for (const form of forms) {
-    if (t407uResolve(name, form)) throw new Error(`t409u conflict ${name} ${form}`);
+    if (process.env.NODE_ENV !== 'production') {
+      if (t407uResolve(name, form)) throw new Error(`t409u conflict ${name} ${form}`);
+      }
   }
   BY_KEY.set(key, { grade: 'cleared', counts: false, why: BLANKET });
 }
 for (const [name, why] of LIMITED) {
   const key = keyOf(name);
   if (BY_KEY.has(key)) throw new Error(`t409u duplicate ${name}`);
-  if (t407uResolve(name, 'liquid') || t407uResolve(name, 'softgel')) throw new Error(`t409u conflict ${name}`);
+  if (process.env.NODE_ENV !== 'production') {
+    if (t407uResolve(name, 'liquid') || t407uResolve(name, 'softgel')) throw new Error(`t409u conflict ${name}`);
+    }
   BY_KEY.set(key, { grade: 'limited', counts: true, why });
 }
 
@@ -119,27 +123,31 @@ export function t409uResolve(name: string, form?: string): T320uHit | undefined 
   return t407uResolve(name, form);
 }
 
-if (BLANKET !== '[Named plant extract, powder, oil, mineral, or nutrient]. It is included for its plant or nutrient compounds.') {
-  throw new Error('t409u placeholder');
-}
-if (BLANKET_NAMES.length !== 46) throw new Error('t409u blanket count');
-if (T409U_HOLDS.length !== 15) throw new Error('t409u hold count');
-for (const name of BLANKET_NAMES) {
-  const form = name === 'Oregano (Leaf) Essence Oil' ? 'capsule' : 'liquid';
-  const hit = t409uResolve(name, form);
-  if (hit?.mark !== 't409u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== BLANKET) {
-    throw new Error(`t409u blanket ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BLANKET !== '[Named plant extract, powder, oil, mineral, or nutrient]. It is included for its plant or nutrient compounds.') {
+    throw new Error('t409u placeholder');
+  }
+  if (BLANKET_NAMES.length !== 46) throw new Error('t409u blanket count');
+  if (T409U_HOLDS.length !== 15) throw new Error('t409u hold count');
+  for (const name of BLANKET_NAMES) {
+    const form = name === 'Oregano (Leaf) Essence Oil' ? 'capsule' : 'liquid';
+    const hit = t409uResolve(name, form);
+    if (hit?.mark !== 't409u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== BLANKET) {
+      throw new Error(`t409u blanket ${name}`);
+    }
+  }
+  for (const [name, why] of LIMITED) {
+    const hit = t409uResolve(name, 'liquid');
+    if (hit?.mark !== 't409u' || hit.lock.grade !== 'limited' || !hit.lock.counts || hit.lock.why !== why) {
+      throw new Error(`t409u limited ${name}`);
+    }
+  }
+  for (const name of T409U_HOLDS) {
+    if (t409uResolve(name, 'liquid')?.mark === 't409u') throw new Error(`t409u held ${name}`);
   }
 }
-for (const [name, why] of LIMITED) {
-  const hit = t409uResolve(name, 'liquid');
-  if (hit?.mark !== 't409u' || hit.lock.grade !== 'limited' || !hit.lock.counts || hit.lock.why !== why) {
-    throw new Error(`t409u limited ${name}`);
-  }
-}
-for (const name of T409U_HOLDS) {
-  if (t409uResolve(name, 'liquid')?.mark === 't409u') throw new Error(`t409u held ${name}`);
-}
+
+if (process.env.NODE_ENV !== 'production') {
 const oreganoFill = t409uResolve('Oregano (Leaf) Essence Oil', 'softgel');
 if (oreganoFill?.mark === 't409u' || oreganoFill?.lock.grade !== 'moderate') throw new Error('t409u oregano fill');
 if (t409uResolve('Coconut Nectar', 'liquid')?.mark === 't409u') throw new Error('t409u coconut nectar');
@@ -152,3 +160,4 @@ if (t409uResolve('Vanilla Extract', 'liquid')?.mark === 't409u') throw new Error
 if (t409uResolve('Ginger Root Extract', 'liquid')?.mark === 't409u') throw new Error('t409u ginger root');
 if (t409uResolve('Red Yeast Rice', 'liquid')?.mark === 't409u') throw new Error('t409u red yeast');
 if (t409uResolve('Glycerin', 'liquid')?.mark === 't409u') throw new Error('t409u glycerin');
+}

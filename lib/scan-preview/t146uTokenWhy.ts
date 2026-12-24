@@ -333,8 +333,10 @@ const MUST: Array<[string, RiskLevel | undefined, T146uGroup | undefined]> = [
   ['Watercress', 'cleared', undefined],
 ];
 
-for (const [name, risk, group] of MUST) {
-  const found = t146uGroup(name, risk);
-  if (found !== group) throw new Error(`t146u ${name} ${risk ?? '-'} -> ${found ?? 'none'}`);
-  if (group && t146uWhyForName(name, risk) !== WHY[group]) throw new Error(`t146u why ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, risk, group] of MUST) {
+    const found = t146uGroup(name, risk);
+    if (found !== group) throw new Error(`t146u ${name} ${risk ?? '-'} -> ${found ?? 'none'}`);
+    if (group && t146uWhyForName(name, risk) !== WHY[group]) throw new Error(`t146u why ${name}`);
+  }
 }

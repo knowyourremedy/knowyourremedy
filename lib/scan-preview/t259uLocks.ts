@@ -328,48 +328,50 @@ export function applyT259uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t259uLock('Vitamin E')?.why !== nutrient('Vitamin E')) throw new Error('t259u vitamin e');
-if (t259uLock('Vitamin E')?.counts !== false) throw new Error('t259u vitamin count');
-if (t259uLock('organic Acai powder')) throw new Error('t259u acai powder mismatch');
-if (t259uLock('organic Acerola powder')) throw new Error('t259u acerola mismatch');
-if (t259uLock('organic Camu Camu powder')) throw new Error('t259u camu mismatch');
-if (t259uLock('organic Blueberry powder')) throw new Error('t259u blueberry mismatch');
-if (t259uLock('organic Raspberry powder')) throw new Error('t259u raspberry mismatch');
-if (t259uLock('organic Acai')?.why !== fiber('organic Acai')) throw new Error('t259u acai');
-if (t259uLock('organic Strawberry')?.grade !== 'cleared') throw new Error('t259u strawberry');
-if (t259uLock('Flaxseed Oil', 'liquid')?.grade !== 'moderate') throw new Error('t259u flax liquid');
-if (t259uLock('Flaxseed Oil', 'liquid')?.counts !== false) throw new Error('t259u flax liquid count');
-if (t259uLock('Flaxseed Oil', 'liquid')?.why !== fillWhy('Flaxseed Oil')) throw new Error('t259u flax liquid why');
-if (t259uLock('Flaxseed Oil', 'gummy')?.grade !== 'high') throw new Error('t259u flax gummy');
-if (t259uLock('Flaxseed Oil', 'gummy')?.counts !== false) throw new Error('t259u flax gummy count');
-if (t259uLock('Flaxseed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t259u flax softgel');
-if (t259uLock('Flaxseed Oil', 'softgel')?.counts !== false) throw new Error('t259u flax softgel count');
-if (t259uLock('Flaxseed Oil', 'powder')) throw new Error('t259u flax powder');
-if (t259uLock('organic Hempseed Oil', 'liquid')?.counts !== true) throw new Error('t259u hemp liquid');
-if (t259uLock('organic Hempseed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t259u hemp softgel');
-if (t259uLock('organic Hempseed Oil', 'capsule')) throw new Error('t259u hemp capsule');
-if (t259uLock('Styrian Pumpkin seed oil', 'liquid')?.counts !== true) throw new Error('t259u styrian liquid');
-if (t259uLock('Styrian Pumpkin seed oil', 'softgel')?.grade !== 'moderate') throw new Error('t259u styrian softgel');
-if (t259uLock('Styrian Pumpkin seed oil', 'gummy')) throw new Error('t259u styrian gummy');
-if (t259uLock('Canola Oil', 'softgel')?.grade !== 'moderate') throw new Error('t259u canola softgel');
-if (t259uLock('Canola Oil', 'liquid')?.counts !== true) throw new Error('t259u canola liquid');
-if (t259uLock('Palm Oil', 'gummy')?.grade !== 'high') throw new Error('t259u palm gummy');
-if (t259uLock('Palm Oil', 'gummy')?.counts !== false) throw new Error('t259u palm gummy count');
-if (t259uLock('Palm Kernel', 'liquid')?.counts !== true) throw new Error('t259u palm kernel');
-if (t259uLock('Medium Chain Triglycerides (MCT) Oil', 'softgel')?.counts !== true) throw new Error('t259u mct');
-if (t259uLock('Sorbitol Sorbitan solution')?.why !== SORBITOL) throw new Error('t259u sorbitol');
-if (t259uLock('Sorbitol Sorbitan solution')?.counts !== true) throw new Error('t259u sorbitol count');
-if (!t259uLock('molecularly distilled Fish Oil Concentrate (Anchovy, Mackerel, Sardine)')?.why.includes('anchovy, mackerel, and sardine')) {
-  throw new Error('t259u fish anchovy');
-}
-if (!t259uLock('Pure & pristine, molecularly distilled, pharmaceutical grade Cod Liver Oil (deep-sea, cold water Icelandic cod)')?.why.includes('from cod.')) {
-  throw new Error('t259u fish cod');
-}
-if (t259uLock('Pumpkin')?.why !== PUMPKIN_POWDER) throw new Error('t259u pumpkin');
-if (t259uLock('Total Omega Oil Blend (Borage Oil, Fish Oil, Flaxseed Oil)')) throw new Error('t259u blend');
-if (t259uPieces('Total Omega Oil Blend (Borage Oil, Fish Oil, Flaxseed Oil)').join('|') !== 'Borage Oil|Fish Oil|Flaxseed Oil') {
-  throw new Error('t259u split blend');
-}
-if (t259uPieces('molecularly distilled Fish Oil Concentrate (Anchovy, Mackerel, Sardine)').length !== 1) {
-  throw new Error('t259u keep fish string');
+if (process.env.NODE_ENV !== 'production') {
+  if (t259uLock('Vitamin E')?.why !== nutrient('Vitamin E')) throw new Error('t259u vitamin e');
+  if (t259uLock('Vitamin E')?.counts !== false) throw new Error('t259u vitamin count');
+  if (t259uLock('organic Acai powder')) throw new Error('t259u acai powder mismatch');
+  if (t259uLock('organic Acerola powder')) throw new Error('t259u acerola mismatch');
+  if (t259uLock('organic Camu Camu powder')) throw new Error('t259u camu mismatch');
+  if (t259uLock('organic Blueberry powder')) throw new Error('t259u blueberry mismatch');
+  if (t259uLock('organic Raspberry powder')) throw new Error('t259u raspberry mismatch');
+  if (t259uLock('organic Acai')?.why !== fiber('organic Acai')) throw new Error('t259u acai');
+  if (t259uLock('organic Strawberry')?.grade !== 'cleared') throw new Error('t259u strawberry');
+  if (t259uLock('Flaxseed Oil', 'liquid')?.grade !== 'moderate') throw new Error('t259u flax liquid');
+  if (t259uLock('Flaxseed Oil', 'liquid')?.counts !== false) throw new Error('t259u flax liquid count');
+  if (t259uLock('Flaxseed Oil', 'liquid')?.why !== fillWhy('Flaxseed Oil')) throw new Error('t259u flax liquid why');
+  if (t259uLock('Flaxseed Oil', 'gummy')?.grade !== 'high') throw new Error('t259u flax gummy');
+  if (t259uLock('Flaxseed Oil', 'gummy')?.counts !== false) throw new Error('t259u flax gummy count');
+  if (t259uLock('Flaxseed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t259u flax softgel');
+  if (t259uLock('Flaxseed Oil', 'softgel')?.counts !== false) throw new Error('t259u flax softgel count');
+  if (t259uLock('Flaxseed Oil', 'powder')) throw new Error('t259u flax powder');
+  if (t259uLock('organic Hempseed Oil', 'liquid')?.counts !== true) throw new Error('t259u hemp liquid');
+  if (t259uLock('organic Hempseed Oil', 'softgel')?.grade !== 'moderate') throw new Error('t259u hemp softgel');
+  if (t259uLock('organic Hempseed Oil', 'capsule')) throw new Error('t259u hemp capsule');
+  if (t259uLock('Styrian Pumpkin seed oil', 'liquid')?.counts !== true) throw new Error('t259u styrian liquid');
+  if (t259uLock('Styrian Pumpkin seed oil', 'softgel')?.grade !== 'moderate') throw new Error('t259u styrian softgel');
+  if (t259uLock('Styrian Pumpkin seed oil', 'gummy')) throw new Error('t259u styrian gummy');
+  if (t259uLock('Canola Oil', 'softgel')?.grade !== 'moderate') throw new Error('t259u canola softgel');
+  if (t259uLock('Canola Oil', 'liquid')?.counts !== true) throw new Error('t259u canola liquid');
+  if (t259uLock('Palm Oil', 'gummy')?.grade !== 'high') throw new Error('t259u palm gummy');
+  if (t259uLock('Palm Oil', 'gummy')?.counts !== false) throw new Error('t259u palm gummy count');
+  if (t259uLock('Palm Kernel', 'liquid')?.counts !== true) throw new Error('t259u palm kernel');
+  if (t259uLock('Medium Chain Triglycerides (MCT) Oil', 'softgel')?.counts !== true) throw new Error('t259u mct');
+  if (t259uLock('Sorbitol Sorbitan solution')?.why !== SORBITOL) throw new Error('t259u sorbitol');
+  if (t259uLock('Sorbitol Sorbitan solution')?.counts !== true) throw new Error('t259u sorbitol count');
+  if (!t259uLock('molecularly distilled Fish Oil Concentrate (Anchovy, Mackerel, Sardine)')?.why.includes('anchovy, mackerel, and sardine')) {
+    throw new Error('t259u fish anchovy');
+  }
+  if (!t259uLock('Pure & pristine, molecularly distilled, pharmaceutical grade Cod Liver Oil (deep-sea, cold water Icelandic cod)')?.why.includes('from cod.')) {
+    throw new Error('t259u fish cod');
+  }
+  if (t259uLock('Pumpkin')?.why !== PUMPKIN_POWDER) throw new Error('t259u pumpkin');
+  if (t259uLock('Total Omega Oil Blend (Borage Oil, Fish Oil, Flaxseed Oil)')) throw new Error('t259u blend');
+  if (t259uPieces('Total Omega Oil Blend (Borage Oil, Fish Oil, Flaxseed Oil)').join('|') !== 'Borage Oil|Fish Oil|Flaxseed Oil') {
+    throw new Error('t259u split blend');
+  }
+  if (t259uPieces('molecularly distilled Fish Oil Concentrate (Anchovy, Mackerel, Sardine)').length !== 1) {
+    throw new Error('t259u keep fish string');
+  }
 }

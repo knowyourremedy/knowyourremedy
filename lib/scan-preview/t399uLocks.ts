@@ -24,19 +24,24 @@ export function t399uResolve(name: string, form?: string): T320uHit | undefined 
   return t398uResolve(name, form);
 }
 
-if (t399uResolve('Almond Butter', 'liquid')?.lock.why !== ALMOND) throw new Error('t399u almond');
-if (t399uResolve('Organic Almond Butter', 'liquid')?.lock.why !== ALMOND) throw new Error('t399u organic almond');
-if (t399uResolve('Organic Almond Butter', 'liquid')?.lock.grade !== 'cleared') throw new Error('t399u almond grade');
-if (t399uResolve('Organic Almond Butter', 'liquid')?.lock.counts) throw new Error('t399u almond stack');
-if (t399uResolve('organic sprouted Almond Butter', 'liquid')?.mark === 't51u') throw new Error('t399u sprouted');
+if (process.env.NODE_ENV !== 'production') {
+  if (t399uResolve('Almond Butter', 'liquid')?.lock.why !== ALMOND) throw new Error('t399u almond');
+  if (t399uResolve('Organic Almond Butter', 'liquid')?.lock.why !== ALMOND) throw new Error('t399u organic almond');
+  if (t399uResolve('Organic Almond Butter', 'liquid')?.lock.grade !== 'cleared') throw new Error('t399u almond grade');
+  if (t399uResolve('Organic Almond Butter', 'liquid')?.lock.counts) throw new Error('t399u almond stack');
+  if (t399uResolve('organic sprouted Almond Butter', 'liquid')?.mark === 't51u') throw new Error('t399u sprouted');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const cocoa = t399uResolve('Cocoa Extract', 'liquid');
 const organicCocoa = t399uResolve('Organic Cocoa Extract', 'liquid');
 if (cocoa?.lock.why !== COCOA || cocoa.lock.grade !== 'moderate' || cocoa.lock.counts) throw new Error('t399u cocoa');
 if (organicCocoa?.lock.why !== cocoa?.lock.why || organicCocoa?.lock.grade !== 'moderate' || organicCocoa?.lock.counts) {
-  throw new Error('t399u organic cocoa');
-}
+    throw new Error('t399u organic cocoa');
+  }
 if (t399uResolve('organic Cacao extract', 'liquid')?.mark === 't399u') throw new Error('t399u cacao');
 if (t399uResolve('Rebaudioside M', 'liquid')?.mark === 't399u' || t399uResolve('Rebaudioside M', 'liquid')?.mark === 't51u') {
-  throw new Error('t399u reb');
-}
+    throw new Error('t399u reb');
+  }
 if (t399uResolve('Vanilla Extract', 'liquid')?.mark !== 't398u') throw new Error('t399u vanilla');
+}

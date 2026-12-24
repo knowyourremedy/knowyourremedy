@@ -11,9 +11,11 @@ export function t352uResolve(name: string, form?: string): T320uHit | undefined 
   return t350uResolve(name, form);
 }
 
+if (process.env.NODE_ENV !== 'production') {
 const hit = t352uResolve('Tartaric Acid', 'gummy');
 if (hit?.mark !== 't352u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== WHY) {
-  throw new Error('t352u tartaric');
-}
+    throw new Error('t352u tartaric');
+  }
 if (t352uResolve('DL-tartaric acid', 'gummy')?.mark === 't352u') throw new Error('t352u dl tartaric');
 if (t352uResolve('Citric Acid', 'gummy')?.mark === 't352u') throw new Error('t352u citric');
+}

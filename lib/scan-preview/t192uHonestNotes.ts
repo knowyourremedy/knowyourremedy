@@ -48,13 +48,18 @@ export function t192uDecision(record: RatingRecord, prior: T190uDecision = t190u
   };
 }
 
-if (t192uFormWord('tablet') !== 'tablet') throw new Error('t192u tablet');
-if (t192uFormWord('softgel') !== 'softgel') throw new Error('t192u softgel');
-if (t192uFormWord('capsule') !== 'capsule') throw new Error('t192u capsule');
-if (t192uFormWord('pearl') !== null) throw new Error('t192u pearl');
-if (t192uFormWord('film-coated tablet') !== null) throw new Error('t192u film-coated');
-if (t192uFormWord('powder') !== null) throw new Error('t192u powder');
+if (process.env.NODE_ENV !== 'production') {
+  if (t192uFormWord('tablet') !== 'tablet') throw new Error('t192u tablet');
+  if (t192uFormWord('softgel') !== 'softgel') throw new Error('t192u softgel');
+  if (t192uFormWord('capsule') !== 'capsule') throw new Error('t192u capsule');
+  if (t192uFormWord('pearl') !== null) throw new Error('t192u pearl');
+  if (t192uFormWord('film-coated tablet') !== null) throw new Error('t192u film-coated');
+  if (t192uFormWord('powder') !== null) throw new Error('t192u powder');
+}
+
 const sample = fillHonestNote('soybean oil', 'softgel');
-if (!sample.startsWith('Soybean oil is graded Cleared here because it is only the fill of this softgel. ')) {
-  throw new Error('t192u fill text');
+if (process.env.NODE_ENV !== 'production') {
+  if (!sample.startsWith('Soybean oil is graded Cleared here because it is only the fill of this softgel. ')) {
+    throw new Error('t192u fill text');
+  }
 }

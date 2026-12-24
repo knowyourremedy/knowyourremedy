@@ -109,10 +109,12 @@ export function t345uResolve(name: string, form?: string): T320uHit | undefined 
   return t344uResolve(name, form);
 }
 
-for (const [name, lock] of [...VEGETABLES, ...BLANKET]) {
-  const hit = t345uResolve(name, 'tablet');
-  if (hit?.mark !== 't345u' || hit.lock.why !== lock.why || hit.lock.grade !== 'cleared' || hit.lock.counts) {
-    throw new Error(`t345u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of [...VEGETABLES, ...BLANKET]) {
+    const hit = t345uResolve(name, 'tablet');
+    if (hit?.mark !== 't345u' || hit.lock.why !== lock.why || hit.lock.grade !== 'cleared' || hit.lock.counts) {
+      throw new Error(`t345u ${name}`);
+    }
   }
 }
 const kept = [
@@ -159,10 +161,12 @@ const kept = [
   'Vegetable and Fruit Juice',
   'Watercress',
 ];
-for (const name of kept) {
-  if (t345uResolve(name, 'tablet')?.mark === 't345u') throw new Error(`t345u stretched ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of kept) {
+    if (t345uResolve(name, 'tablet')?.mark === 't345u') throw new Error(`t345u stretched ${name}`);
+  }
+  if (t345uResolve('Saw Palmetto', 'tablet')?.mark === 't345u') throw new Error('t345u saw');
+  if (t345uResolve('Medium Chain Triglyceride', 'tablet')?.mark === 't345u') throw new Error('t345u mct');
+  if (t345uResolve('Triple Omega Complex 3-6-9')) throw new Error('t345u blend');
+  if (t345uResolve('Cauliflower', 'tablet')?.lock.why !== plant('Cauliflower').why) throw new Error('t345u cauliflower why');
 }
-if (t345uResolve('Saw Palmetto', 'tablet')?.mark === 't345u') throw new Error('t345u saw');
-if (t345uResolve('Medium Chain Triglyceride', 'tablet')?.mark === 't345u') throw new Error('t345u mct');
-if (t345uResolve('Triple Omega Complex 3-6-9')) throw new Error('t345u blend');
-if (t345uResolve('Cauliflower', 'tablet')?.lock.why !== plant('Cauliflower').why) throw new Error('t345u cauliflower why');

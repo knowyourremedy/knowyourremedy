@@ -44,11 +44,13 @@ export function t338uResolve(name: string, form?: string): T320uHit | undefined 
   return undefined;
 }
 
-if (t338uResolve('Nickel (as Nickelous Sulfate)', 'tablet')?.lock.why !== NICKEL.why) throw new Error('t338u nickel');
-if (t338uResolve('Tin (as Stannous Chloride)', 'tablet')?.lock.why !== TIN.why) throw new Error('t338u tin');
-if (t338uResolve('Hydroxypropyl Cellulose', 'tablet')?.mark !== 't280u') throw new Error('t338u hpc stays');
-if (t338uResolve('Magnesium Silicate', 'tablet')?.lock.grade !== 'high') throw new Error('t338u silicate');
-if (t338uResolve('Talc', 'tablet')?.lock.grade !== 'high') throw new Error('t338u talc');
-if (t338uResolve('BHT', 'tablet')?.lock.grade !== 'high') throw new Error('t338u bht');
-if (t338uResolve('Phosphorus (as Dicalcium Phosphate)', 'tablet')?.lock.grade !== 'cleared') throw new Error('t338u phosphorus');
-if (t338uLock('Hydroxypropyl Cellulose')) throw new Error('t338u hpc overwrite');
+if (process.env.NODE_ENV !== 'production') {
+  if (t338uResolve('Nickel (as Nickelous Sulfate)', 'tablet')?.lock.why !== NICKEL.why) throw new Error('t338u nickel');
+  if (t338uResolve('Tin (as Stannous Chloride)', 'tablet')?.lock.why !== TIN.why) throw new Error('t338u tin');
+  if (t338uResolve('Hydroxypropyl Cellulose', 'tablet')?.mark !== 't280u') throw new Error('t338u hpc stays');
+  if (t338uResolve('Magnesium Silicate', 'tablet')?.lock.grade !== 'high') throw new Error('t338u silicate');
+  if (t338uResolve('Talc', 'tablet')?.lock.grade !== 'high') throw new Error('t338u talc');
+  if (t338uResolve('BHT', 'tablet')?.lock.grade !== 'high') throw new Error('t338u bht');
+  if (t338uResolve('Phosphorus (as Dicalcium Phosphate)', 'tablet')?.lock.grade !== 'cleared') throw new Error('t338u phosphorus');
+  if (t338uLock('Hydroxypropyl Cellulose')) throw new Error('t338u hpc overwrite');
+}

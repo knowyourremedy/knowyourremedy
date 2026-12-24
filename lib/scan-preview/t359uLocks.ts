@@ -34,16 +34,19 @@ export function t359uResolve(name: string, form?: string): T320uHit | undefined 
   return t358uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t359uResolve(name, 'capsule');
-  if (hit?.mark !== 't359u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
-    throw new Error(`t359u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t359uResolve(name, 'capsule');
+    if (hit?.mark !== 't359u' || hit.lock.why !== lock.why || hit.lock.grade !== lock.grade || hit.lock.counts !== lock.counts) {
+      throw new Error(`t359u ${name}`);
+    }
   }
 }
+if (process.env.NODE_ENV !== 'production') {
 const fill = t359uResolve('cold pressed organic Flaxseed Oil', 'softgel');
 if (fill?.mark !== 't359u' || fill.lock.grade !== 'cleared' || fill.lock.counts || fill.lock.why !== FLAX) {
-  throw new Error('t359u flax fill');
-}
+    throw new Error('t359u flax fill');
+  }
 if (t359uResolve('cold pressed organic Flaxseed Oil', 'softgel base')) throw new Error('t359u flax base');
 if (t359uResolve('cold pressed organic Flaxseed Oil', 'liquid')) throw new Error('t359u flax liquid');
 if (t359uResolve('organic Flaxseed Oil', 'softgel')?.mark === 't359u') throw new Error('t359u organic flax');
@@ -51,3 +54,4 @@ if (t359uResolve('Flaxseed Oil', 'softgel')?.mark === 't359u') throw new Error('
 if (t359uResolve('Acerola extract complex', 'tablet')?.mark === 't359u') throw new Error('t359u acerola extract');
 if (t359uResolve('Chamomile extract', 'capsule')?.mark === 't359u') throw new Error('t359u chamomile extract');
 if (t359uResolve('Ginkgo biloba extract', 'capsule')?.mark === 't359u') throw new Error('t359u ginkgo');
+}

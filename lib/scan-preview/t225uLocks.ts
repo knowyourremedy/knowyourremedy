@@ -247,24 +247,26 @@ export function applyT225uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients, verdict };
 }
 
-if (t225uLock('20% ethanol')?.why !== STRENGTH_WHY('Ethanol')) throw new Error('t225u ethanol why');
-if (t225uLock('Grain alcohol (40-45%)')?.why !== STRENGTH_WHY('Grain alcohol')) throw new Error('t225u grain why');
-if (t225uLock('8% vegetable glycerin (from soy)')?.why !== STRENGTH_WHY('Vegetable glycerin')) throw new Error('t225u glycerin why');
-if (t225uLock('Cane alcohol (45%)')?.grade !== 'cleared' || t225uLock('Cane alcohol (45%)')?.counts !== false) throw new Error('t225u cane');
-if (t225uLock('Cane Alcohol 22-28%')) throw new Error('t225u energetix');
-if (t225uLock('Organic Cane Alcohol (45-55% by volume)')) throw new Error('t225u volume');
-if (t225uLock('organic brown rice')?.why !== t225uLock('Organic brown rice')?.why) throw new Error('t225u rice case');
-if (t225uLock('natural lime flavor')?.why !== 'Natural lime flavoring made from lime. It adds lime taste to the product.') throw new Error('t225u lime');
-if (t225uLock('natural orange flavoring')?.why !== 'Natural orange flavoring made from orange. It adds orange taste to the product.') throw new Error('t225u orange flavor');
-if (t225uLock('polygala tenuifolia root extract (1:1)')?.why !== 'Polygala tenuifolia root extract (1:1). It is added for its plant compounds.') throw new Error('t225u herb');
-if (t225uLock('anise seed extract')?.why !== 'Anise seed extract. It adds flavor and plant compounds to the product.') throw new Error('t225u anise');
-if (t225uLock('anise seed extract (1%)')?.why !== t225uLock('anise seed extract')?.why) throw new Error('t225u anise paren');
-if (t225uLock('anise seed extract (1%)')?.grade !== 'cleared' || t225uLock('anise seed extract (1%)')?.counts !== false) throw new Error('t225u anise paren grade');
-if (t225uLock('anise (2%)')?.why !== t225uLock('anise')?.why) throw new Error('t225u anise 2');
-if (t225uLock('herbal flavoring mixture containing extracts of licorice and anise (2%)')) throw new Error('t225u herbal anise');
-if (t225uLock('herbal flavoring mixture containing extracts of licorice')) throw new Error('t225u herbal long');
-if (t225uLock('herbal flavoring mixture')?.grade !== 'moderate') throw new Error('t225u herbal');
-if (t225uLock('potassium sorbate')?.grade !== 'moderate' || t225uLock('potassium sorbate')?.counts !== false) throw new Error('t225u sorbate');
-if (t225uLock('potassium sorbate (0.1%)')?.why !== SORBATE) throw new Error('t225u sorbate pct');
-if (t225uLock('vegetable medium chain triglycerides')?.counts !== true) throw new Error('t225u mct');
-if (STRENGTH.size !== 58) throw new Error(`t225u strength ${STRENGTH.size}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (t225uLock('20% ethanol')?.why !== STRENGTH_WHY('Ethanol')) throw new Error('t225u ethanol why');
+  if (t225uLock('Grain alcohol (40-45%)')?.why !== STRENGTH_WHY('Grain alcohol')) throw new Error('t225u grain why');
+  if (t225uLock('8% vegetable glycerin (from soy)')?.why !== STRENGTH_WHY('Vegetable glycerin')) throw new Error('t225u glycerin why');
+  if (t225uLock('Cane alcohol (45%)')?.grade !== 'cleared' || t225uLock('Cane alcohol (45%)')?.counts !== false) throw new Error('t225u cane');
+  if (t225uLock('Cane Alcohol 22-28%')) throw new Error('t225u energetix');
+  if (t225uLock('Organic Cane Alcohol (45-55% by volume)')) throw new Error('t225u volume');
+  if (t225uLock('organic brown rice')?.why !== t225uLock('Organic brown rice')?.why) throw new Error('t225u rice case');
+  if (t225uLock('natural lime flavor')?.why !== 'Natural lime flavoring made from lime. It adds lime taste to the product.') throw new Error('t225u lime');
+  if (t225uLock('natural orange flavoring')?.why !== 'Natural orange flavoring made from orange. It adds orange taste to the product.') throw new Error('t225u orange flavor');
+  if (t225uLock('polygala tenuifolia root extract (1:1)')?.why !== 'Polygala tenuifolia root extract (1:1). It is added for its plant compounds.') throw new Error('t225u herb');
+  if (t225uLock('anise seed extract')?.why !== 'Anise seed extract. It adds flavor and plant compounds to the product.') throw new Error('t225u anise');
+  if (t225uLock('anise seed extract (1%)')?.why !== t225uLock('anise seed extract')?.why) throw new Error('t225u anise paren');
+  if (t225uLock('anise seed extract (1%)')?.grade !== 'cleared' || t225uLock('anise seed extract (1%)')?.counts !== false) throw new Error('t225u anise paren grade');
+  if (t225uLock('anise (2%)')?.why !== t225uLock('anise')?.why) throw new Error('t225u anise 2');
+  if (t225uLock('herbal flavoring mixture containing extracts of licorice and anise (2%)')) throw new Error('t225u herbal anise');
+  if (t225uLock('herbal flavoring mixture containing extracts of licorice')) throw new Error('t225u herbal long');
+  if (t225uLock('herbal flavoring mixture')?.grade !== 'moderate') throw new Error('t225u herbal');
+  if (t225uLock('potassium sorbate')?.grade !== 'moderate' || t225uLock('potassium sorbate')?.counts !== false) throw new Error('t225u sorbate');
+  if (t225uLock('potassium sorbate (0.1%)')?.why !== SORBATE) throw new Error('t225u sorbate pct');
+  if (t225uLock('vegetable medium chain triglycerides')?.counts !== true) throw new Error('t225u mct');
+  if (STRENGTH.size !== 58) throw new Error(`t225u strength ${STRENGTH.size}`);
+}

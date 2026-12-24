@@ -272,23 +272,25 @@ export function applyT240uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t240uLock('Natural Flavors')?.grade !== 'limited' || t240uLock('Natural flavor')?.counts !== true) {
-  throw new Error('t240u natural flavors');
+if (process.env.NODE_ENV !== 'production') {
+  if (t240uLock('Natural Flavors')?.grade !== 'limited' || t240uLock('Natural flavor')?.counts !== true) {
+    throw new Error('t240u natural flavors');
+  }
+  if (t240uLock('natural Orange flavors')?.grade !== 'cleared') throw new Error('t240u orange flavors');
+  if (t240uLock('natural Orange flavor')) throw new Error('t240u orange flavor singular');
+  if (t240uLock('Titanium Dioxide color')?.grade !== 'high') throw new Error('t240u titanium');
+  if (t240uLock('Pectin')?.counts !== false) throw new Error('t240u pectin');
+  if (t240uLock('Soybean Oil', 'softgel')?.grade !== 'moderate') throw new Error('t240u soy fill');
+  if (t240uLock('Soybean Oil', 'gummy')?.grade !== 'high') throw new Error('t240u soy chew');
+  if (t240uLock('Soybean Oil', 'powder')) throw new Error('t240u soy powder');
+  if (t240uLock('organic Palm Oil', 'softgel')) throw new Error('t240u organic palm graded');
+  if (!t240uAmbiguousOil('organic Palm Oil')) throw new Error('t240u organic palm why');
+  if (t240uLock('Croscarmellose') || t240uLock('Crospovidone') || t240uLock('Cellulose Coating') || t240uLock('Lactic Acid') || t240uLock('Tapioca Syrup')) {
+    throw new Error('t240u stale sugar-family override');
+  }
+  if (t240uLock('Coating')?.why !== COATING) throw new Error('t240u coating why');
+  if (t240uLock('B. bifidum')?.why !== 'B. bifidum. It is added for its live bacteria.') throw new Error('t240u bifidum');
+  if (t240uLock("Brewer's Yeast")?.grade !== 'cleared') throw new Error('t240u brewers');
+  if (t240uLock('Vegetable Mangesium Stearate')?.counts !== true) throw new Error('t240u stearate');
+  if (t240uLock('highly refined soybean oil')) throw new Error('t240u refined soy');
 }
-if (t240uLock('natural Orange flavors')?.grade !== 'cleared') throw new Error('t240u orange flavors');
-if (t240uLock('natural Orange flavor')) throw new Error('t240u orange flavor singular');
-if (t240uLock('Titanium Dioxide color')?.grade !== 'high') throw new Error('t240u titanium');
-if (t240uLock('Pectin')?.counts !== false) throw new Error('t240u pectin');
-if (t240uLock('Soybean Oil', 'softgel')?.grade !== 'moderate') throw new Error('t240u soy fill');
-if (t240uLock('Soybean Oil', 'gummy')?.grade !== 'high') throw new Error('t240u soy chew');
-if (t240uLock('Soybean Oil', 'powder')) throw new Error('t240u soy powder');
-if (t240uLock('organic Palm Oil', 'softgel')) throw new Error('t240u organic palm graded');
-if (!t240uAmbiguousOil('organic Palm Oil')) throw new Error('t240u organic palm why');
-if (t240uLock('Croscarmellose') || t240uLock('Crospovidone') || t240uLock('Cellulose Coating') || t240uLock('Lactic Acid') || t240uLock('Tapioca Syrup')) {
-  throw new Error('t240u stale sugar-family override');
-}
-if (t240uLock('Coating')?.why !== COATING) throw new Error('t240u coating why');
-if (t240uLock('B. bifidum')?.why !== 'B. bifidum. It is added for its live bacteria.') throw new Error('t240u bifidum');
-if (t240uLock("Brewer's Yeast")?.grade !== 'cleared') throw new Error('t240u brewers');
-if (t240uLock('Vegetable Mangesium Stearate')?.counts !== true) throw new Error('t240u stearate');
-if (t240uLock('highly refined soybean oil')) throw new Error('t240u refined soy');

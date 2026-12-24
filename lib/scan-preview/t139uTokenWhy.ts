@@ -515,8 +515,10 @@ const MUST: Array<[string, string | undefined, T139uGroup | undefined]> = [
   ['Hydrogenated lecithin', undefined, undefined],
 ];
 
-for (const [name, form, group] of MUST) {
-  const found = t139uGroup(name, form);
-  if (found !== group) throw new Error(`t139u ${name} @ ${form ?? '-'} -> ${found ?? 'none'}`);
-  if (group && t139uWhyForName(name, form) !== WHY[group]) throw new Error(`t139u why ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, form, group] of MUST) {
+    const found = t139uGroup(name, form);
+    if (found !== group) throw new Error(`t139u ${name} @ ${form ?? '-'} -> ${found ?? 'none'}`);
+    if (group && t139uWhyForName(name, form) !== WHY[group]) throw new Error(`t139u why ${name}`);
+  }
 }

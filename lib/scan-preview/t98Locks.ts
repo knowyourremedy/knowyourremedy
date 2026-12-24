@@ -124,38 +124,37 @@ const nearby = [
   'enteric coating',
 ];
 
-for (const name of cleared) {
-  if (!isT98ClearedName(name) || isT98CautionName(name)) throw new Error(`t98 cleared ${name}`);
-  const stored: IngredientFlag = {
-    name,
-    riskLevel: 'limited',
-    source: 'Methodology §5 Limited (prior lock).',
-  };
-  if (name === 'fructose' && !ingredientCountsTowardLimitedStack(stored)) {
-    throw new Error('t98 must not change stored fructose counting');
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of cleared) {
+    if (!isT98ClearedName(name) || isT98CautionName(name)) throw new Error(`t98 cleared ${name}`);
+    const stored: IngredientFlag = {
+      name,
+      riskLevel: 'limited',
+      source: 'Methodology §5 Limited (prior lock).',
+    };
+    if (name === 'fructose' && !ingredientCountsTowardLimitedStack(stored)) {
+      throw new Error('t98 must not change stored fructose counting');
+    }
+    if (name === 'peppermint oil' && !ingredientCountsTowardLimitedStack(stored)) {
+      throw new Error('t98 must not change stored peppermint oil counting');
+    }
+    const applied = applyT98Row(lockRecord(name, stored, 'avoid'));
+    const next = applied.inactiveIngredients[0];
+    if (next.riskLevel !== 'cleared' || !next.stackCountExempt) throw new Error(`t98 apply cleared ${name}`);
+    if (ingredientCountsTowardLimitedStack(next)) throw new Error(`t98 apply still stacks ${name}`);
+    if (applied.verdict !== 'clean') throw new Error(`t98 apply verdict ${name} ${applied.verdict}`);
   }
-  if (name === 'peppermint oil' && !ingredientCountsTowardLimitedStack(stored)) {
-    throw new Error('t98 must not change stored peppermint oil counting');
+  for (const name of caution) {
+    if (!isT98CautionName(name) || isT98ClearedName(name)) throw new Error(`t98 caution ${name}`);
+    const applied = applyT98Row(lockRecord(name, { name, riskLevel: 'limited' }, 'clean'));
+    const next = applied.inactiveIngredients[0];
+    if (next.riskLevel !== 'moderate' || !next.stackCountExempt) throw new Error(`t98 apply caution ${name}`);
+    if (ingredientCountsTowardLimitedStack(next)) throw new Error(`t98 caution stacks ${name}`);
   }
-  const applied = applyT98Row(lockRecord(name, stored, 'avoid'));
-  const next = applied.inactiveIngredients[0];
-  if (next.riskLevel !== 'cleared' || !next.stackCountExempt) throw new Error(`t98 apply cleared ${name}`);
-  if (ingredientCountsTowardLimitedStack(next)) throw new Error(`t98 apply still stacks ${name}`);
-  if (applied.verdict !== 'clean') throw new Error(`t98 apply verdict ${name} ${applied.verdict}`);
-}
-
-for (const name of caution) {
-  if (!isT98CautionName(name) || isT98ClearedName(name)) throw new Error(`t98 caution ${name}`);
-  const applied = applyT98Row(lockRecord(name, { name, riskLevel: 'limited' }, 'clean'));
-  const next = applied.inactiveIngredients[0];
-  if (next.riskLevel !== 'moderate' || !next.stackCountExempt) throw new Error(`t98 apply caution ${name}`);
-  if (ingredientCountsTowardLimitedStack(next)) throw new Error(`t98 caution stacks ${name}`);
-}
-
-for (const name of nearby) {
-  if (isT98ClearedName(name) || isT98CautionName(name)) throw new Error(`t98 nearby ${name}`);
-}
-
-if (!isT98ClearedName('Fructose') || !isT98ClearedName('PEPPERMINT OIL') || !isT98CautionName('Potassium Benzoate')) {
-  throw new Error('t98 case');
+  for (const name of nearby) {
+    if (isT98ClearedName(name) || isT98CautionName(name)) throw new Error(`t98 nearby ${name}`);
+  }
+  if (!isT98ClearedName('Fructose') || !isT98ClearedName('PEPPERMINT OIL') || !isT98CautionName('Potassium Benzoate')) {
+    throw new Error('t98 case');
+  }
 }

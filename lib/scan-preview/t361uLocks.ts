@@ -33,24 +33,28 @@ export function t361uResolve(name: string, form?: string): T320uHit | undefined 
   return t360uResolve(name, form);
 }
 
-for (const [name, lock] of LOCKS) {
-  const hit = t361uResolve(name, 'tablet');
-  if (hit?.mark !== 't361u' || hit.lock.why !== lock.why || hit.lock.grade !== 'cleared' || hit.lock.counts) {
-    throw new Error(`t361u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, lock] of LOCKS) {
+    const hit = t361uResolve(name, 'tablet');
+    if (hit?.mark !== 't361u' || hit.lock.why !== lock.why || hit.lock.grade !== 'cleared' || hit.lock.counts) {
+      throw new Error(`t361u ${name}`);
+    }
   }
 }
+if (process.env.NODE_ENV !== 'production') {
 const beta = t361uResolve('Beta-Carotene', 'capsule');
 if (beta?.mark === 't361u' || beta?.lock.grade !== 'limited' || !beta?.lock.counts || beta.lock.why) {
-  throw new Error('t361u beta carotene');
-}
+    throw new Error('t361u beta carotene');
+  }
 const source = t361uResolve('Vitamin A (as Beta-Carotene)', 'capsule');
 if (source?.mark === 't361u' || source?.lock.grade !== 'cleared' || !source?.lock.why) throw new Error('t361u vitamin a beta');
 if (t361uResolve('Kelp', 'tablet')?.mark === 't361u' || t361uResolve('Kelp', 'tablet')?.lock.grade !== 'limited') {
-  throw new Error('t361u kelp');
-}
+    throw new Error('t361u kelp');
+  }
 if (t361uResolve('Black Carrot Juice Concentrate', 'gummy')?.mark === 't361u') throw new Error('t361u black carrot juice');
 if (t361uResolve('Natural flavors', 'liquid')?.mark === 't361u') throw new Error('t361u natural flavors');
 if (t361uResolve('Mixed Carotenoids (as Alpha-Carotene, Beta-Carotene, Cryptoxanthin, Lutein, Zeaxanthin)', 'capsule')?.mark === 't361u') {
-  throw new Error('t361u mixed carotenoids');
-}
+    throw new Error('t361u mixed carotenoids');
+  }
 if (t361uResolve('Omega 3-6-9 Formulation', 'softgel')?.mark === 't361u') throw new Error('t361u omega formulation');
+}

@@ -59,12 +59,17 @@ export function t193uDecision(record: RatingRecord): T193uDecision {
   return { kind: 'write', note: chewableHonestNote(avoid.name), oil: avoid.name.trim() };
 }
 
-if (CLEAR.size !== 21) throw new Error('t193u clear count');
-if (CHEW.size !== 4) throw new Error('t193u chew count');
-for (const id of CLEAR) {
-  if (CHEW.has(id)) throw new Error(`t193u overlap ${id}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (CLEAR.size !== 21) throw new Error('t193u clear count');
+  if (CHEW.size !== 4) throw new Error('t193u chew count');
+  for (const id of CLEAR) {
+    if (CHEW.has(id)) throw new Error(`t193u overlap ${id}`);
+  }
 }
+
 const sample = chewableHonestNote('palm oil');
-if (sample !== 'Palm oil is graded Avoid here because it is the base of this chewable. In that form you chew the oil. The same oil is graded Cleared when it is only the fill of a capsule, softgel, or tablet.') {
-  throw new Error('t193u chew text');
+if (process.env.NODE_ENV !== 'production') {
+  if (sample !== 'Palm oil is graded Avoid here because it is the base of this chewable. In that form you chew the oil. The same oil is graded Cleared when it is only the fill of a capsule, softgel, or tablet.') {
+    throw new Error('t193u chew text');
+  }
 }

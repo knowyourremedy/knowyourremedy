@@ -61,11 +61,13 @@ export function applyT205uTokenWhy(record: RatingRecord): RatingRecord {
   };
 }
 
-if (!isT205uClearedName(T205U_TOKEN)) throw new Error('t205u missed the lock');
-if (isT205uClearedName('Vegan Capsule (hydroxypropyl methylcellulose, water)')) {
-  throw new Error('t205u over-matched the spaced print');
-}
-if (isT205uClearedName('Vegan Capsule')) throw new Error('t205u over-matched the bare shell');
-if (T205U_WHY.includes('Cleared') || T205U_WHY.includes('stack')) {
-  throw new Error('t205u why must not mention the grade or the stack');
+if (process.env.NODE_ENV !== 'production') {
+  if (!isT205uClearedName(T205U_TOKEN)) throw new Error('t205u missed the lock');
+  if (isT205uClearedName('Vegan Capsule (hydroxypropyl methylcellulose, water)')) {
+    throw new Error('t205u over-matched the spaced print');
+  }
+  if (isT205uClearedName('Vegan Capsule')) throw new Error('t205u over-matched the bare shell');
+  if (T205U_WHY.includes('Cleared') || T205U_WHY.includes('stack')) {
+    throw new Error('t205u why must not mention the grade or the stack');
+  }
 }

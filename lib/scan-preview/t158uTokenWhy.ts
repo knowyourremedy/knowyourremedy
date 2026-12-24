@@ -49,7 +49,9 @@ const MUST: Array<[string, string | undefined, string | undefined]> = [
   ['peppermint flavor', 'limited', undefined],
 ];
 
-for (const [name, risk, why] of MUST) {
-  const found = t158uWhyForName(name, risk);
-  if (found !== why) throw new Error(`t158u ${name} ${risk ?? '-'} -> ${found ?? 'none'}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, risk, why] of MUST) {
+    const found = t158uWhyForName(name, risk);
+    if (found !== why) throw new Error(`t158u ${name} ${risk ?? '-'} -> ${found ?? 'none'}`);
+  }
 }

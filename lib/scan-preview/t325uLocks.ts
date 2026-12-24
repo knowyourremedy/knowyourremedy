@@ -152,44 +152,46 @@ export function t325uResolve(name: string, form?: string): T320uHit | undefined 
   return own ? { lock: own, mark: 't325u' } : undefined;
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t325u duplicate');
-for (const [name, lock] of LOCKS) {
-  const hit = t325uLock(name, 'softgel');
-  if (hit?.why !== lock.why || hit.grade !== lock.grade || hit.counts !== lock.counts) throw new Error(`t325u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t325u duplicate');
+  for (const [name, lock] of LOCKS) {
+    const hit = t325uLock(name, 'softgel');
+    if (hit?.why !== lock.why || hit.grade !== lock.grade || hit.counts !== lock.counts) throw new Error(`t325u ${name}`);
+  }
+  if (t325uResolve('Pumpkin Seed Oil', 'softgel')?.from !== 'Pumpkin Oil (seed)') throw new Error('t325u pumpkin seed');
+  if (t325uResolve('Pumpkin Seed Oil (seed)', 'softgel')?.lock.grade !== 'moderate') throw new Error('t325u pumpkin seed paren');
+  if (t325uResolve('Pumpkin Seed Oil', 'liquid')) throw new Error('t325u pumpkin seed base');
+  if (t325uResolve('Pumpkin extract', 'softgel')) throw new Error('t325u pumpkin extract');
+  if (t325uResolve('Ashwagandha extract (4:1)(root)')?.from !== 'Ashwagandha extract') throw new Error('t325u ashwagandha 4');
+  if (t325uResolve('Ashwagandha extract (5:1)(root)')?.from !== 'Ashwagandha extract') throw new Error('t325u ashwagandha 5');
+  if (t325uResolve('Milk Thistle extract (25:1)(seed)')?.from !== 'Milk Thistle extract') throw new Error('t325u milk thistle 25');
+  if (t325uResolve('Organic Beet powder')?.from !== 'Beet powder') throw new Error('t325u organic beet');
+  if (t325uResolve('AQTIV™ Organic Beet powder (root)')?.from !== 'Beet powder') throw new Error('t325u aqtiv organic beet');
+  if (t325uResolve('Black Maca powder (Lepidium meyenii)(root)')?.from !== 'Maca powder') throw new Error('t325u black maca');
+  if (t325uResolve('Fenugreek extract (8:1)(seed)', 'softgel')) throw new Error('t325u fenugreek 8');
+  if (t325uLock('Fenugreek extract (4:1)(seed)')?.why !== named('Fenugreek extract (4:1)')) throw new Error('t325u fenugreek 4');
+  if (t325uLock('Grapefruit (Citrus paradisi)(fruit)')?.why !== named('Grapefruit')) throw new Error('t325u grapefruit');
+  if (t325uLock('Citrus grandis (fruit)')) throw new Error('t325u citrus grandis');
+  if (t325uLock('Red Ginseng (Panax ginseng) extract (root)')?.why !== named('Red Ginseng extract')) throw new Error('t325u red ginseng');
+  if (t325uLock('Turmeric powder (root)')?.why !== named('Turmeric powder')) throw new Error('t325u turmeric powder');
+  if (t325uLock('Chlorella (Chlorella pyrenoidosa) powder (whole plant)')?.why !== named('Chlorella powder')) throw new Error('t325u chlorella');
+  if (t325uResolve('Organic Chlorella Powder', 'softgel')?.mark === 't325u') throw new Error('t325u organic chlorella');
+  if (t325uLock('Vitamin K2 (as Menaquinone-7, MK-7)')?.why !== K2) throw new Error('t325u k2');
+  if (t325uLock('Vitamin K2 (as Menaquinone-7 MK-7)')?.why !== K2) throw new Error('t325u k2 space');
+  if (t325uResolve('CoQ10', 'softgel')) throw new Error('t325u coq10');
+  if (t325uLock('Coenzyme Q10')?.why !== COQ) throw new Error('t325u coenzyme');
+  if (t325uLock('Saw Palmetto extract (85% fatty acids, 272 mg)(fruit)')?.why !== named('Saw Palmetto extract')) throw new Error('t325u saw');
+  if (t325uLock('Saw Palmetto Oil (fruit)')) throw new Error('t325u saw oil');
+  if (t325uLock('Yohimbe extract (2% total alkaloids, 1.4 mg)(bark)')?.why !== named('Yohimbe extract')) throw new Error('t325u yohimbe');
+  if (t325uLock('Evening Primrose Oil (seed)', 'softgel')?.grade !== 'moderate') throw new Error('t325u epo fill');
+  if (t325uLock('Evening Primrose (Oenothera biennis) Oil (seed)', 'softgel')?.why !== EVENING) throw new Error('t325u epo latin');
+  if (t325uLock('Evening Primrose Oil (seed)', 'liquid')) throw new Error('t325u epo base');
+  if (t325uResolve('Vitamin D3 (as Cholecalciferol)', 'softgel')?.lock.why !== 'Vitamin D3. It is added for its nutrient compounds.') {
+    throw new Error('t325u vitamin d3');
+  }
+  if (t325uResolve('Flaxseed Oil (50% Alpha Linolenic Acid (ALA), 475 mg)(seed)', 'softgel')?.lock.grade !== 'moderate') {
+    throw new Error('t325u flax percent');
+  }
+  if (t325uLock('Potassium (as Potassium Citrate)')?.why !== POTASSIUM) throw new Error('t325u potassium');
+  if (t325uLock('Beta Sitosterol')?.why !== BETA) throw new Error('t325u beta');
 }
-if (t325uResolve('Pumpkin Seed Oil', 'softgel')?.from !== 'Pumpkin Oil (seed)') throw new Error('t325u pumpkin seed');
-if (t325uResolve('Pumpkin Seed Oil (seed)', 'softgel')?.lock.grade !== 'moderate') throw new Error('t325u pumpkin seed paren');
-if (t325uResolve('Pumpkin Seed Oil', 'liquid')) throw new Error('t325u pumpkin seed base');
-if (t325uResolve('Pumpkin extract', 'softgel')) throw new Error('t325u pumpkin extract');
-if (t325uResolve('Ashwagandha extract (4:1)(root)')?.from !== 'Ashwagandha extract') throw new Error('t325u ashwagandha 4');
-if (t325uResolve('Ashwagandha extract (5:1)(root)')?.from !== 'Ashwagandha extract') throw new Error('t325u ashwagandha 5');
-if (t325uResolve('Milk Thistle extract (25:1)(seed)')?.from !== 'Milk Thistle extract') throw new Error('t325u milk thistle 25');
-if (t325uResolve('Organic Beet powder')?.from !== 'Beet powder') throw new Error('t325u organic beet');
-if (t325uResolve('AQTIV™ Organic Beet powder (root)')?.from !== 'Beet powder') throw new Error('t325u aqtiv organic beet');
-if (t325uResolve('Black Maca powder (Lepidium meyenii)(root)')?.from !== 'Maca powder') throw new Error('t325u black maca');
-if (t325uResolve('Fenugreek extract (8:1)(seed)', 'softgel')) throw new Error('t325u fenugreek 8');
-if (t325uLock('Fenugreek extract (4:1)(seed)')?.why !== named('Fenugreek extract (4:1)')) throw new Error('t325u fenugreek 4');
-if (t325uLock('Grapefruit (Citrus paradisi)(fruit)')?.why !== named('Grapefruit')) throw new Error('t325u grapefruit');
-if (t325uLock('Citrus grandis (fruit)')) throw new Error('t325u citrus grandis');
-if (t325uLock('Red Ginseng (Panax ginseng) extract (root)')?.why !== named('Red Ginseng extract')) throw new Error('t325u red ginseng');
-if (t325uLock('Turmeric powder (root)')?.why !== named('Turmeric powder')) throw new Error('t325u turmeric powder');
-if (t325uLock('Chlorella (Chlorella pyrenoidosa) powder (whole plant)')?.why !== named('Chlorella powder')) throw new Error('t325u chlorella');
-if (t325uResolve('Organic Chlorella Powder', 'softgel')?.mark === 't325u') throw new Error('t325u organic chlorella');
-if (t325uLock('Vitamin K2 (as Menaquinone-7, MK-7)')?.why !== K2) throw new Error('t325u k2');
-if (t325uLock('Vitamin K2 (as Menaquinone-7 MK-7)')?.why !== K2) throw new Error('t325u k2 space');
-if (t325uResolve('CoQ10', 'softgel')) throw new Error('t325u coq10');
-if (t325uLock('Coenzyme Q10')?.why !== COQ) throw new Error('t325u coenzyme');
-if (t325uLock('Saw Palmetto extract (85% fatty acids, 272 mg)(fruit)')?.why !== named('Saw Palmetto extract')) throw new Error('t325u saw');
-if (t325uLock('Saw Palmetto Oil (fruit)')) throw new Error('t325u saw oil');
-if (t325uLock('Yohimbe extract (2% total alkaloids, 1.4 mg)(bark)')?.why !== named('Yohimbe extract')) throw new Error('t325u yohimbe');
-if (t325uLock('Evening Primrose Oil (seed)', 'softgel')?.grade !== 'moderate') throw new Error('t325u epo fill');
-if (t325uLock('Evening Primrose (Oenothera biennis) Oil (seed)', 'softgel')?.why !== EVENING) throw new Error('t325u epo latin');
-if (t325uLock('Evening Primrose Oil (seed)', 'liquid')) throw new Error('t325u epo base');
-if (t325uResolve('Vitamin D3 (as Cholecalciferol)', 'softgel')?.lock.why !== 'Vitamin D3. It is added for its nutrient compounds.') {
-  throw new Error('t325u vitamin d3');
-}
-if (t325uResolve('Flaxseed Oil (50% Alpha Linolenic Acid (ALA), 475 mg)(seed)', 'softgel')?.lock.grade !== 'moderate') {
-  throw new Error('t325u flax percent');
-}
-if (t325uLock('Potassium (as Potassium Citrate)')?.why !== POTASSIUM) throw new Error('t325u potassium');
-if (t325uLock('Beta Sitosterol')?.why !== BETA) throw new Error('t325u beta');

@@ -128,12 +128,14 @@ export function applyT255uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t255uLock('organic Panax ginseng root extract powder')?.why !== GINSENG) throw new Error('t255u ginseng');
-if (t255uLock('Cocoa powder')?.why !== COCOA) throw new Error('t255u cocoa');
-if (t255uLock('Alkalized Cocoa powder')?.why !== COCOA) throw new Error('t255u alkalized');
-if (t255uLock('100% refined, unfiltered organic Flaxseed Oil', 'liquid')?.counts !== true) throw new Error('t255u flax');
-if (t255uLock('100% refined, unfiltered organic Flaxseed Oil', 'softgel')) throw new Error('t255u flax softgel');
-if (t255uLock('Total Omega Oil Blend (Borage Oil, Fish Oil, Flaxseed Oil)')?.counts !== true) throw new Error('t255u blend');
-if (t255uLock('organic Hempseed Oil')) throw new Error('t255u hemp mismatch');
-if (t255uLock('organic Styrian Pumpkin seed oil', 'softgel')) throw new Error('t255u pumpkin mismatch');
-if (t255uLock('Softgel (Gelatin, Glycerine, Sorbitol Sorbitan solution, Water)')) throw new Error('t255u glycerine spelling');
+if (process.env.NODE_ENV !== 'production') {
+  if (t255uLock('organic Panax ginseng root extract powder')?.why !== GINSENG) throw new Error('t255u ginseng');
+  if (t255uLock('Cocoa powder')?.why !== COCOA) throw new Error('t255u cocoa');
+  if (t255uLock('Alkalized Cocoa powder')?.why !== COCOA) throw new Error('t255u alkalized');
+  if (t255uLock('100% refined, unfiltered organic Flaxseed Oil', 'liquid')?.counts !== true) throw new Error('t255u flax');
+  if (t255uLock('100% refined, unfiltered organic Flaxseed Oil', 'softgel')) throw new Error('t255u flax softgel');
+  if (t255uLock('Total Omega Oil Blend (Borage Oil, Fish Oil, Flaxseed Oil)')?.counts !== true) throw new Error('t255u blend');
+  if (t255uLock('organic Hempseed Oil')) throw new Error('t255u hemp mismatch');
+  if (t255uLock('organic Styrian Pumpkin seed oil', 'softgel')) throw new Error('t255u pumpkin mismatch');
+  if (t255uLock('Softgel (Gelatin, Glycerine, Sorbitol Sorbitan solution, Water)')) throw new Error('t255u glycerine spelling');
+}

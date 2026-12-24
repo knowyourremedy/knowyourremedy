@@ -43,36 +43,41 @@ export function t383uResolve(name: string, form?: string): T320uHit | undefined 
   return t362uResolve(name, form);
 }
 
+if (process.env.NODE_ENV !== 'production') {
 const exact = t383uResolve('Pacran Cranberry concentrate powder', 'gummy');
 if (exact?.mark !== 't383u' || exact.lock.grade !== 'cleared' || exact.lock.counts || exact.lock.why !== WHY) {
-  throw new Error('t383u pacran');
-}
+    throw new Error('t383u pacran');
+  }
 for (const variant of [
-  'pacran cranberry concentrate powder',
-  'Pacran® Cranberry concentrate powder',
-  'Pacran Cranberry concentrate powder (fruit)',
-  'Pacran Cranberry concentrate powder (50:1)',
-  'Cranberry Pacran concentrate powder',
-]) {
-  const hit = t383uResolve(variant, 'gummy');
-  if (hit?.mark !== 't383u' || hit.lock.why !== WHY) throw new Error(`t383u variant ${variant}`);
-}
+    'pacran cranberry concentrate powder',
+    'Pacran® Cranberry concentrate powder',
+    'Pacran Cranberry concentrate powder (fruit)',
+    'Pacran Cranberry concentrate powder (50:1)',
+    'Cranberry Pacran concentrate powder',
+  ]) {
+    const hit = t383uResolve(variant, 'gummy');
+    if (hit?.mark !== 't383u' || hit.lock.why !== WHY) throw new Error(`t383u variant ${variant}`);
+  }
 for (const other of [
-  'Pacran',
-  'Pacran whole fruit cranberry',
-  'Pacran Cranberry powder',
-  'Pacran® SP Cranberry (Vaccinium macrocarpon) powder (50:1)(1.5% proanthocyanidins, 3.75 mg)(fruit)',
-  'Cranberry concentrate powder',
-]) {
-  if (t383uResolve(other, 'gummy')?.mark === 't383u') throw new Error(`t383u over-matched ${other}`);
-}
+    'Pacran',
+    'Pacran whole fruit cranberry',
+    'Pacran Cranberry powder',
+    'Pacran® SP Cranberry (Vaccinium macrocarpon) powder (50:1)(1.5% proanthocyanidins, 3.75 mg)(fruit)',
+    'Cranberry concentrate powder',
+  ]) {
+    if (t383uResolve(other, 'gummy')?.mark === 't383u') throw new Error(`t383u over-matched ${other}`);
+  }
 if (t362uResolve('Pacran Cranberry concentrate powder', 'gummy')) throw new Error('t383u already locked');
+}
+
+if (process.env.NODE_ENV !== 'production') {
 const yellow5 = t383uResolve('FD&C Yellow #5', 'tablet');
 const yellow5Lake = t383uResolve('FD&C Yellow No. 5 Lake', 'tablet');
 if (!yellow5 || yellow5.mark !== 't140u' || yellow5.lock.grade !== 'high' || yellow5.lock.counts) {
-  throw new Error('t383u yellow 5 base');
-}
+    throw new Error('t383u yellow 5 base');
+  }
 if (!yellow5Lake || yellow5Lake.mark !== 't140u' || yellow5Lake.lock.grade !== 'high' || yellow5Lake.lock.counts || yellow5Lake.lock.why !== yellow5.lock.why) {
-  throw new Error('t383u yellow 5 lake');
-}
+    throw new Error('t383u yellow 5 lake');
+  }
 if (t383uResolve('FD&C Yellow #5 Lake', 'tablet')?.lock.why !== yellow5.lock.why) throw new Error('t383u yellow hash lake');
+}

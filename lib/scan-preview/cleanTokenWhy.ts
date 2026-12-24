@@ -463,9 +463,11 @@ const matched: Array<[string, CleanAliasGroup]> = [
   ['<10% organic alcohol', 'organic alcohol'],
   ['certified organic alcohol', 'organic alcohol'],
 ];
-for (const [name, group] of matched) {
-  const got = cleanAliasGroup(name);
-  if (got !== group) throw new Error(`clean alias missed ${JSON.stringify(name)} -> ${got} text=${JSON.stringify(cleanAliasText(name))}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, group] of matched) {
+    const got = cleanAliasGroup(name);
+    if (got !== group) throw new Error(`clean alias missed ${JSON.stringify(name)} -> ${got} text=${JSON.stringify(cleanAliasText(name))}`);
+  }
 }
 const skipped = [
   'vegetable capsule', 'veggie capsule', 'methylcellulose',
@@ -476,6 +478,8 @@ const skipped = [
   'Coconut (MCT) oil', 'Organic Cane Alcohol',
   'Wildflower honey', 'Acacia',
 ];
-for (const name of skipped) {
-  if (cleanAliasGroup(name)) throw new Error(`clean alias over-matched ${name} -> ${cleanAliasGroup(name)}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of skipped) {
+    if (cleanAliasGroup(name)) throw new Error(`clean alias over-matched ${name} -> ${cleanAliasGroup(name)}`);
+  }
 }

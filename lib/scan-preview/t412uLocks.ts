@@ -33,7 +33,9 @@ const BY_KEY = new Map<string, Lock>();
 for (const [name, why] of CLEARED) {
   const key = keyOf(name);
   if (BY_KEY.has(key)) throw new Error(`t412u duplicate ${name}`);
-  if (t410uResolve(name, 'gummy') || t410uResolve(name, 'liquid')) throw new Error(`t412u conflict ${name}`);
+  if (process.env.NODE_ENV !== 'production') {
+    if (t410uResolve(name, 'gummy') || t410uResolve(name, 'liquid')) throw new Error(`t412u conflict ${name}`);
+    }
   BY_KEY.set(key, { grade: 'cleared', counts: false, why });
 }
 
@@ -44,12 +46,14 @@ export function t412uResolve(name: string, form?: string): T320uHit | undefined 
   return t410uResolve(name, form);
 }
 
-for (const [name, why] of CLEARED) {
-  const hit = t412uResolve(name, 'gummy');
-  if (hit?.mark !== 't412u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
-    throw new Error(`t412u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, why] of CLEARED) {
+    const hit = t412uResolve(name, 'gummy');
+    if (hit?.mark !== 't412u' || hit.lock.grade !== 'cleared' || hit.lock.counts || hit.lock.why !== why) {
+      throw new Error(`t412u ${name}`);
+    }
   }
+  if (t412uResolve('Bilberry Extract', 'gummy')?.mark === 't412u') throw new Error('t412u bilberry');
+  if (t412uResolve('Red Radish', 'gummy')?.mark === 't412u') throw new Error('t412u bare radish');
+  if (t412uResolve('Natural Flavors', 'gummy')?.mark === 't412u') throw new Error('t412u natural flavors');
 }
-if (t412uResolve('Bilberry Extract', 'gummy')?.mark === 't412u') throw new Error('t412u bilberry');
-if (t412uResolve('Red Radish', 'gummy')?.mark === 't412u') throw new Error('t412u bare radish');
-if (t412uResolve('Natural Flavors', 'gummy')?.mark === 't412u') throw new Error('t412u natural flavors');

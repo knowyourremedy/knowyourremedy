@@ -190,41 +190,41 @@ const STACK_CHECK: Array<[string, RiskLevel, boolean]> = [
   ['eucalyptus oil', 'moderate', false],
 ];
 
-for (const [name, grade, counts] of STACK_CHECK) {
-  if (t164uGrade(name) !== grade) throw new Error(`t164u grade ${name}`);
-  const ingredient: IngredientFlag = {
-    name,
-    riskLevel: grade,
-    stackCountExempt: grade !== 'limited',
-    source: SOURCE[grade],
-  };
-  if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t164u stack ${name}`);
-}
-
-if (
-  t164uGrade('sorbitan monostearate')
-  || t164uGrade('sorbitol sorbitan')
-  || t164uGrade('stevia leaf extract')
-  || t164uGrade('stevia extract')
-  || t164uGrade('annatto extract')
-  || t164uGrade('alcohol')
-  || t164uGrade('iron oxide')
-  || t164uGrade('red iron oxide')
-  || t164uGrade('beta carotene')
-  || t164uGrade('blue spirulina')
-  || t164uGrade('corn starch')
-  || t164uGrade('maltodextrin')
-  || t164uGrade('modified starch')
-  || t164uGrade('aloe vera gel (powder)')
-) {
-  throw new Error('t164u over-matched');
-}
-
-if (t164uPartAWhy('sodium alginate', 'cleared') !== ALGINATE) throw new Error('t164u alginate');
-if (t164uPartAWhy('sodium alginate', 'limited') !== undefined) throw new Error('t164u alginate grade');
-if (t164uPartAWhy('benzalkonium chloride', 'limited') !== BKC) throw new Error('t164u bkc');
-if (t164uPartAWhy('benzalkonium chloride', 'moderate') !== undefined) throw new Error('t164u bkc grade');
-if (t164uPartAWhy('sodium alginate solution', 'cleared') !== undefined) throw new Error('t164u alginate boundary');
-if (t164uGrade('beta carotene (for color)') !== 'cleared' || t164uGrade('Beta-Carotene (color)') !== 'cleared') {
-  throw new Error('t164u color carotene');
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, grade, counts] of STACK_CHECK) {
+    if (t164uGrade(name) !== grade) throw new Error(`t164u grade ${name}`);
+    const ingredient: IngredientFlag = {
+      name,
+      riskLevel: grade,
+      stackCountExempt: grade !== 'limited',
+      source: SOURCE[grade],
+    };
+    if (ingredientCountsTowardLimitedStack(ingredient) !== counts) throw new Error(`t164u stack ${name}`);
+  }
+  if (
+    t164uGrade('sorbitan monostearate')
+    || t164uGrade('sorbitol sorbitan')
+    || t164uGrade('stevia leaf extract')
+    || t164uGrade('stevia extract')
+    || t164uGrade('annatto extract')
+    || t164uGrade('alcohol')
+    || t164uGrade('iron oxide')
+    || t164uGrade('red iron oxide')
+    || t164uGrade('beta carotene')
+    || t164uGrade('blue spirulina')
+    || t164uGrade('corn starch')
+    || t164uGrade('maltodextrin')
+    || t164uGrade('modified starch')
+    || t164uGrade('aloe vera gel (powder)')
+  ) {
+    throw new Error('t164u over-matched');
+  }
+  if (t164uPartAWhy('sodium alginate', 'cleared') !== ALGINATE) throw new Error('t164u alginate');
+  if (t164uPartAWhy('sodium alginate', 'limited') !== undefined) throw new Error('t164u alginate grade');
+  if (t164uPartAWhy('benzalkonium chloride', 'limited') !== BKC) throw new Error('t164u bkc');
+  if (t164uPartAWhy('benzalkonium chloride', 'moderate') !== undefined) throw new Error('t164u bkc grade');
+  if (t164uPartAWhy('sodium alginate solution', 'cleared') !== undefined) throw new Error('t164u alginate boundary');
+  if (t164uGrade('beta carotene (for color)') !== 'cleared' || t164uGrade('Beta-Carotene (color)') !== 'cleared') {
+    throw new Error('t164u color carotene');
+  }
 }

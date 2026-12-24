@@ -115,19 +115,21 @@ export function applyT303uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t303uLock('fruit and vegetable juice (color)')?.why !== added('fruit and vegetable juice (color)')) throw new Error('t303u juice and');
-if (t303uLock('fruit & vegetable juice (color)')?.why !== added('fruit & vegetable juice (color)')) throw new Error('t303u juice amp');
-if (t303uLock('Demineralized water')?.grade !== 'cleared') throw new Error('t303u water');
-for (const oil of ['organic argan oil', 'wheat germ oil', 'grapeseed oil', 'organic sesame seed oil']) {
-  if (t303uLock(oil, 'softgel') || t303uLock(oil, 'liquid') || t303uLock(oil, 'gummy') || t303uLock(oil)) {
-    throw new Error(`t303u unlocked ${oil}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (t303uLock('fruit and vegetable juice (color)')?.why !== added('fruit and vegetable juice (color)')) throw new Error('t303u juice and');
+  if (t303uLock('fruit & vegetable juice (color)')?.why !== added('fruit & vegetable juice (color)')) throw new Error('t303u juice amp');
+  if (t303uLock('Demineralized water')?.grade !== 'cleared') throw new Error('t303u water');
+  for (const oil of ['organic argan oil', 'wheat germ oil', 'grapeseed oil', 'organic sesame seed oil']) {
+    if (t303uLock(oil, 'softgel') || t303uLock(oil, 'liquid') || t303uLock(oil, 'gummy') || t303uLock(oil)) {
+      throw new Error(`t303u unlocked ${oil}`);
+    }
   }
+  if (t303uLock('Organic tapioca syrup') || t303uLock('cane sugar')) throw new Error('t303u sugar');
+  if (t303uLock('rebaudioside A (from stevia leaf extract)')?.why !== sweet('rebaudioside A (from stevia leaf extract)')) throw new Error('t303u reb');
+  if (t303uLock('sustainable palm oil', 'gummy')?.why !== PALM) throw new Error('t303u palm');
+  if (t303uLock('sustainable palm oil', 'capsule')) throw new Error('t303u palm capsule');
+  if (t303uLock('organic rice extract blend')?.why !== RICE) throw new Error('t303u rice');
+  if (t303uLock('sucralose')?.why !== SUCRALOSE) throw new Error('t303u sucralose');
+  if (t303uLock('Rice bran oil and/or sunflower oil and/or safflower oil', 'softgel')?.why !== MIX) throw new Error('t303u mix');
+  if (t303uLock('Rice bran oil and/or sunflower oil and/or safflower oil', 'gummy')) throw new Error('t303u mix gummy');
 }
-if (t303uLock('Organic tapioca syrup') || t303uLock('cane sugar')) throw new Error('t303u sugar');
-if (t303uLock('rebaudioside A (from stevia leaf extract)')?.why !== sweet('rebaudioside A (from stevia leaf extract)')) throw new Error('t303u reb');
-if (t303uLock('sustainable palm oil', 'gummy')?.why !== PALM) throw new Error('t303u palm');
-if (t303uLock('sustainable palm oil', 'capsule')) throw new Error('t303u palm capsule');
-if (t303uLock('organic rice extract blend')?.why !== RICE) throw new Error('t303u rice');
-if (t303uLock('sucralose')?.why !== SUCRALOSE) throw new Error('t303u sucralose');
-if (t303uLock('Rice bran oil and/or sunflower oil and/or safflower oil', 'softgel')?.why !== MIX) throw new Error('t303u mix');
-if (t303uLock('Rice bran oil and/or sunflower oil and/or safflower oil', 'gummy')) throw new Error('t303u mix gummy');

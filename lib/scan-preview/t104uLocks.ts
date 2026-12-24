@@ -147,32 +147,37 @@ function lockRecord(name: string, ingredient: IngredientFlag, verdict: RatingRec
   };
 }
 
-for (const name of cleared) {
-  if (!isT104uClearedName(name) || isT104uCautionName(name) || isT104uLimitedName(name)) {
-    throw new Error(`t104u cleared ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of cleared) {
+    if (!isT104uClearedName(name) || isT104uCautionName(name) || isT104uLimitedName(name)) {
+      throw new Error(`t104u cleared ${name}`);
+    }
+    const applied = applyT104uRow(lockRecord(name, { name, riskLevel: 'limited' }, 'avoid'));
+    const next = applied.inactiveIngredients[0];
+    if (next.riskLevel !== 'cleared' || !next.stackCountExempt || ingredientCountsTowardLimitedStack(next)) {
+      throw new Error(`t104u apply cleared ${name}`);
+    }
   }
-  const applied = applyT104uRow(lockRecord(name, { name, riskLevel: 'limited' }, 'avoid'));
-  const next = applied.inactiveIngredients[0];
-  if (next.riskLevel !== 'cleared' || !next.stackCountExempt || ingredientCountsTowardLimitedStack(next)) {
-    throw new Error(`t104u apply cleared ${name}`);
+  for (const name of caution) {
+    if (!isT104uCautionName(name) || isT104uClearedName(name)) throw new Error(`t104u caution ${name}`);
+    const applied = applyT104uRow(lockRecord(name, { name, riskLevel: 'cleared' }, 'clean'));
+    const next = applied.inactiveIngredients[0];
+    if (next.riskLevel !== 'moderate' || !next.stackCountExempt || ingredientCountsTowardLimitedStack(next)) {
+      throw new Error(`t104u apply caution ${name}`);
+    }
+    if (applied.verdict !== 'caution') throw new Error(`t104u caution verdict ${name} ${applied.verdict}`);
   }
 }
-for (const name of caution) {
-  if (!isT104uCautionName(name) || isT104uClearedName(name)) throw new Error(`t104u caution ${name}`);
-  const applied = applyT104uRow(lockRecord(name, { name, riskLevel: 'cleared' }, 'clean'));
-  const next = applied.inactiveIngredients[0];
-  if (next.riskLevel !== 'moderate' || !next.stackCountExempt || ingredientCountsTowardLimitedStack(next)) {
-    throw new Error(`t104u apply caution ${name}`);
-  }
-  if (applied.verdict !== 'caution') throw new Error(`t104u caution verdict ${name} ${applied.verdict}`);
-}
+
 const middle = applyT104uRow(lockRecord('middle chain triglycerides', { name: 'middle chain triglycerides', riskLevel: 'cleared' }, 'clean'));
-if (middle.inactiveIngredients[0]?.riskLevel !== 'limited' || !ingredientCountsTowardLimitedStack(middle.inactiveIngredients[0])) {
-  throw new Error('t104u middle chain');
-}
-if (isT104uLimitedName('medium chain triglycerides')) throw new Error('t104u medium alias');
-for (const name of nearby) {
-  if (isT104uClearedName(name) || isT104uCautionName(name) || isT104uLimitedName(name)) {
-    throw new Error(`t104u nearby ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (middle.inactiveIngredients[0]?.riskLevel !== 'limited' || !ingredientCountsTowardLimitedStack(middle.inactiveIngredients[0])) {
+    throw new Error('t104u middle chain');
+  }
+  if (isT104uLimitedName('medium chain triglycerides')) throw new Error('t104u medium alias');
+  for (const name of nearby) {
+    if (isT104uClearedName(name) || isT104uCautionName(name) || isT104uLimitedName(name)) {
+      throw new Error(`t104u nearby ${name}`);
+    }
   }
 }

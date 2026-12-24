@@ -81,9 +81,11 @@ export function applyT277uRow(record: RatingRecord): RatingRecord {
   return cleared;
 }
 
-if (t277uLock('calcium gluconate')?.why !== CALCIUM) throw new Error('t277u calcium');
-if (t277uLock('ground limestone')?.why !== LIMESTONE) throw new Error('t277u limestone');
-if (t277uLock('sodium chloride')?.why !== SALT) throw new Error('t277u salt');
-if (t277uLock('calcium gluconate')?.counts !== false) throw new Error('t277u calcium count');
-if (t277uLock('ground limestone')?.grade !== 'cleared') throw new Error('t277u limestone grade');
-if (t277uLock('sodium chloride')?.counts !== false) throw new Error('t277u salt count');
+if (process.env.NODE_ENV !== 'production') {
+  if (t277uLock('calcium gluconate')?.why !== CALCIUM) throw new Error('t277u calcium');
+  if (t277uLock('ground limestone')?.why !== LIMESTONE) throw new Error('t277u limestone');
+  if (t277uLock('sodium chloride')?.why !== SALT) throw new Error('t277u salt');
+  if (t277uLock('calcium gluconate')?.counts !== false) throw new Error('t277u calcium count');
+  if (t277uLock('ground limestone')?.grade !== 'cleared') throw new Error('t277u limestone grade');
+  if (t277uLock('sodium chloride')?.counts !== false) throw new Error('t277u salt count');
+}

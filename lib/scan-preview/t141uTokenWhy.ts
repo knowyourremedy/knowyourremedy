@@ -298,8 +298,10 @@ const MUST: Array<[string, string | undefined, T141uGroup | undefined]> = [
   ['Methylparaben', undefined, undefined],
 ];
 
-for (const [name, form, group] of MUST) {
-  const found = t141uGroup(name, form);
-  if (found !== group) throw new Error(`t141u ${name} @ ${form ?? '-'} -> ${found ?? 'none'}`);
-  if (group && t141uWhyForName(name, form) !== WHY[group]) throw new Error(`t141u why ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, form, group] of MUST) {
+    const found = t141uGroup(name, form);
+    if (found !== group) throw new Error(`t141u ${name} @ ${form ?? '-'} -> ${found ?? 'none'}`);
+    if (group && t141uWhyForName(name, form) !== WHY[group]) throw new Error(`t141u why ${name}`);
+  }
 }

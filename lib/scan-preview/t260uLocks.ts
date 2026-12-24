@@ -121,14 +121,16 @@ export function applyT260uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t260uLock('organic Acai powder')?.why !== 'Organic acai powder. It is added for its plant compounds.') {
-  throw new Error('t260u acai why');
+if (process.env.NODE_ENV !== 'production') {
+  if (t260uLock('organic Acai powder')?.why !== 'Organic acai powder. It is added for its plant compounds.') {
+    throw new Error('t260u acai why');
+  }
+  if (t260uLock('organic Raspberry powder')?.counts !== false) throw new Error('t260u raspberry count');
+  if (t260uLock('organic Acai')) throw new Error('t260u bare acai stays t259');
+  if (t260uLock('Flaxseed Oil', 'powder')?.grade !== 'moderate') throw new Error('t260u flax powder');
+  if (t260uLock('Flaxseed Oil', 'powder')?.counts !== false) throw new Error('t260u flax count');
+  if (t260uLock('Flaxseed Oil', 'powder')?.why !== FLAX_POWDER) throw new Error('t260u flax why');
+  if (t260uLock('Flaxseed Oil', 'liquid')) throw new Error('t260u flax liquid stays t259');
+  if (t260uLock('Flaxseed Oil', 'gummy')) throw new Error('t260u flax gummy stays t259');
+  if (t260uLock('Flaxseed Oil', 'softgel')) throw new Error('t260u flax softgel stays t259');
 }
-if (t260uLock('organic Raspberry powder')?.counts !== false) throw new Error('t260u raspberry count');
-if (t260uLock('organic Acai')) throw new Error('t260u bare acai stays t259');
-if (t260uLock('Flaxseed Oil', 'powder')?.grade !== 'moderate') throw new Error('t260u flax powder');
-if (t260uLock('Flaxseed Oil', 'powder')?.counts !== false) throw new Error('t260u flax count');
-if (t260uLock('Flaxseed Oil', 'powder')?.why !== FLAX_POWDER) throw new Error('t260u flax why');
-if (t260uLock('Flaxseed Oil', 'liquid')) throw new Error('t260u flax liquid stays t259');
-if (t260uLock('Flaxseed Oil', 'gummy')) throw new Error('t260u flax gummy stays t259');
-if (t260uLock('Flaxseed Oil', 'softgel')) throw new Error('t260u flax softgel stays t259');

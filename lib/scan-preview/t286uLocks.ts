@@ -34,17 +34,19 @@ export function t286uLock(name: string): Lock | undefined {
   return LOCKS.get(t240uNorm(name));
 }
 
-if (t286uLock('Carbonated Water')?.why !== CARBONATED) throw new Error('t286u water');
-if (t286uLock('Taurine')?.why !== TAURINE) throw new Error('t286u taurine');
-if (t286uLock('Caffeine Anhydrous')?.why !== CAFFEINE) throw new Error('t286u caffeine');
-if (t286uLock('D-Glucuronolactone')?.why !== GLUCURONOLACTONE) throw new Error('t286u glucuronolactone');
-if (t286uLock('Ginseng Root Extract')?.why !== GINSENG) throw new Error('t286u ginseng');
-if (t286uLock('Guarana Seed Extract')?.why !== GUARANA) throw new Error('t286u guarana');
-if (t286uLock('Inositol')?.why !== INOSITOL) throw new Error('t286u inositol');
-if (t286uLock('L-Carnitine L-Tartrate')?.why !== CARNITINE) throw new Error('t286u carnitine');
-if (t286uLock('Compressible Sugar')?.why !== COMPRESSIBLE) throw new Error('t286u compressible');
-if (t286uLock('Pure Cane Sugar')?.why !== PURE_CANE) throw new Error('t286u pure cane');
-if (t286uLock('Carbonated Water')?.counts !== false) throw new Error('t286u water count');
-if (t286uLock('Compressible Sugar')?.counts !== true) throw new Error('t286u compressible count');
-if (t286uLock('Pure Cane Sugar')?.grade !== 'limited') throw new Error('t286u pure cane grade');
-if (t286uLock('Taurine')?.grade !== 'cleared') throw new Error('t286u taurine grade');
+if (process.env.NODE_ENV !== 'production') {
+  if (t286uLock('Carbonated Water')?.why !== CARBONATED) throw new Error('t286u water');
+  if (t286uLock('Taurine')?.why !== TAURINE) throw new Error('t286u taurine');
+  if (t286uLock('Caffeine Anhydrous')?.why !== CAFFEINE) throw new Error('t286u caffeine');
+  if (t286uLock('D-Glucuronolactone')?.why !== GLUCURONOLACTONE) throw new Error('t286u glucuronolactone');
+  if (t286uLock('Ginseng Root Extract')?.why !== GINSENG) throw new Error('t286u ginseng');
+  if (t286uLock('Guarana Seed Extract')?.why !== GUARANA) throw new Error('t286u guarana');
+  if (t286uLock('Inositol')?.why !== INOSITOL) throw new Error('t286u inositol');
+  if (t286uLock('L-Carnitine L-Tartrate')?.why !== CARNITINE) throw new Error('t286u carnitine');
+  if (t286uLock('Compressible Sugar')?.why !== COMPRESSIBLE) throw new Error('t286u compressible');
+  if (t286uLock('Pure Cane Sugar')?.why !== PURE_CANE) throw new Error('t286u pure cane');
+  if (t286uLock('Carbonated Water')?.counts !== false) throw new Error('t286u water count');
+  if (t286uLock('Compressible Sugar')?.counts !== true) throw new Error('t286u compressible count');
+  if (t286uLock('Pure Cane Sugar')?.grade !== 'limited') throw new Error('t286u pure cane grade');
+  if (t286uLock('Taurine')?.grade !== 'cleared') throw new Error('t286u taurine grade');
+}

@@ -39,6 +39,8 @@ const MUST: Array<[string, string | undefined]> = [
   ['rice meal', undefined],
 ];
 
-for (const [name, why] of MUST) {
-  if (t172uWhyForName(name) !== why) throw new Error(`t172u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, why] of MUST) {
+    if (t172uWhyForName(name) !== why) throw new Error(`t172u ${name}`);
+  }
 }

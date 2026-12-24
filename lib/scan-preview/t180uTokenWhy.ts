@@ -129,7 +129,9 @@ export function applyT180uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (Object.keys(WHY).length !== 100) throw new Error('t180u count');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(WHY).length !== 100) throw new Error('t180u count');
+}
 const MUST_HAVE = [
   "aloe",
   "aloe vera gel",
@@ -151,21 +153,23 @@ const MUST_MISS = [
   "alcohol",
   "benzyl alcohol",
 ];
-for (const name of MUST_HAVE) {
-  if (!WHY[name]) throw new Error(`t180u missing ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of MUST_HAVE) {
+    if (!WHY[name]) throw new Error(`t180u missing ${name}`);
+  }
+  for (const name of MUST_MISS) {
+    if (WHY[name]) throw new Error(`t180u over-matched ${name}`);
+  }
+  if (t180uWhyForName('Aloe') !== WHY.aloe) throw new Error('t180u aloe');
+  if (t180uWhyForName('aloe vera gel') !== WHY['aloe vera gel']) throw new Error('t180u aloe vera gel');
+  if (t180uWhyForName('natural flavor') !== WHY['natural flavor']) throw new Error('t180u natural flavor');
+  if (t180uWhyForName('natural flavors')) throw new Error('t180u natural flavors');
+  if (t180uWhyForName('modified cellulose') !== WHY['modified cellulose']) throw new Error('t180u modified cellulose');
+  if (t180uWhyForName('modified cellulose gum')) throw new Error('t180u modified cellulose gum');
+  if (t180uWhyForName('medium chain triglyceride oil') !== WHY['medium chain triglyceride oil']) throw new Error('t180u mct oil');
+  if (t180uWhyForName('medium chain triglycerides') !== WHY['medium chain triglycerides']) throw new Error('t180u mct');
+  if (t180uWhyForName('medium-chain triglycerides') !== WHY['medium-chain triglycerides']) throw new Error('t180u mct hyphen');
+  if (!WHY['sd alcohol 40-b'].includes('SD alcohol 40-B')) throw new Error('t180u sd alcohol case');
+  if (!WHY['non-gmo citric acid'].includes('Non-GMO')) throw new Error('t180u non-gmo case');
+  if (!WHY['organic rice fiber (nu-flow®)'].includes('Nu-FLOW®')) throw new Error('t180u nu-flow');
 }
-for (const name of MUST_MISS) {
-  if (WHY[name]) throw new Error(`t180u over-matched ${name}`);
-}
-if (t180uWhyForName('Aloe') !== WHY.aloe) throw new Error('t180u aloe');
-if (t180uWhyForName('aloe vera gel') !== WHY['aloe vera gel']) throw new Error('t180u aloe vera gel');
-if (t180uWhyForName('natural flavor') !== WHY['natural flavor']) throw new Error('t180u natural flavor');
-if (t180uWhyForName('natural flavors')) throw new Error('t180u natural flavors');
-if (t180uWhyForName('modified cellulose') !== WHY['modified cellulose']) throw new Error('t180u modified cellulose');
-if (t180uWhyForName('modified cellulose gum')) throw new Error('t180u modified cellulose gum');
-if (t180uWhyForName('medium chain triglyceride oil') !== WHY['medium chain triglyceride oil']) throw new Error('t180u mct oil');
-if (t180uWhyForName('medium chain triglycerides') !== WHY['medium chain triglycerides']) throw new Error('t180u mct');
-if (t180uWhyForName('medium-chain triglycerides') !== WHY['medium-chain triglycerides']) throw new Error('t180u mct hyphen');
-if (!WHY['sd alcohol 40-b'].includes('SD alcohol 40-B')) throw new Error('t180u sd alcohol case');
-if (!WHY['non-gmo citric acid'].includes('Non-GMO')) throw new Error('t180u non-gmo case');
-if (!WHY['organic rice fiber (nu-flow®)'].includes('Nu-FLOW®')) throw new Error('t180u nu-flow');

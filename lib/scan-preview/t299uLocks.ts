@@ -84,18 +84,20 @@ export function applyT299uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t299uLock('Non-GMO Vegan Capsule')?.why !== SHELL) throw new Error('t299u shell');
-if (t299uLock('Organic Rice Fiber')?.why !== fiberWhy('Organic Rice Fiber')) throw new Error('t299u rice fiber');
-if (t299uLock('Organic Oat Hull Fiber')?.why !== fiberWhy('Organic Oat Hull Fiber')) throw new Error('t299u oat');
-if (t299uLock('MCT')?.why !== MCT || t299uLock('MCT')?.counts !== true) throw new Error('t299u mct');
-if (t299uLock('Organic Sugar')) throw new Error('t299u sugar');
-if (t299uLock('Organic Monk Fruit Extract')?.why !== MONK) throw new Error('t299u monk');
-if (t299uLock('Organic Monk Fruit Extract')?.grade !== 'cleared' || t299uLock('Organic Monk Fruit Extract')?.counts !== false) {
-  throw new Error('t299u monk grade');
+if (process.env.NODE_ENV !== 'production') {
+  if (t299uLock('Non-GMO Vegan Capsule')?.why !== SHELL) throw new Error('t299u shell');
+  if (t299uLock('Organic Rice Fiber')?.why !== fiberWhy('Organic Rice Fiber')) throw new Error('t299u rice fiber');
+  if (t299uLock('Organic Oat Hull Fiber')?.why !== fiberWhy('Organic Oat Hull Fiber')) throw new Error('t299u oat');
+  if (t299uLock('MCT')?.why !== MCT || t299uLock('MCT')?.counts !== true) throw new Error('t299u mct');
+  if (t299uLock('Organic Sugar')) throw new Error('t299u sugar');
+  if (t299uLock('Organic Monk Fruit Extract')?.why !== MONK) throw new Error('t299u monk');
+  if (t299uLock('Organic Monk Fruit Extract')?.grade !== 'cleared' || t299uLock('Organic Monk Fruit Extract')?.counts !== false) {
+    throw new Error('t299u monk grade');
+  }
+  if (t299uLock('enteric coating')?.grade !== 'moderate' || t299uLock('enteric coating')?.counts !== false) {
+    throw new Error('t299u enteric');
+  }
+  if (t299uLock('Organic Stevia Extract (Rebaudioside A)')?.why !== sweetWhy('Organic Stevia Extract (Rebaudioside A)')) throw new Error('t299u stevia');
+  if (t299uLock('sunflower seed oil', 'gummy') || t299uLock('sunflower seed oil', 'softgel')) throw new Error('t299u sunflower');
+  if (t299uLock('Organic Rice Extract Blend')) throw new Error('t299u blend');
 }
-if (t299uLock('enteric coating')?.grade !== 'moderate' || t299uLock('enteric coating')?.counts !== false) {
-  throw new Error('t299u enteric');
-}
-if (t299uLock('Organic Stevia Extract (Rebaudioside A)')?.why !== sweetWhy('Organic Stevia Extract (Rebaudioside A)')) throw new Error('t299u stevia');
-if (t299uLock('sunflower seed oil', 'gummy') || t299uLock('sunflower seed oil', 'softgel')) throw new Error('t299u sunflower');
-if (t299uLock('Organic Rice Extract Blend')) throw new Error('t299u blend');

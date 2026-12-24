@@ -64,14 +64,16 @@ export function t312uAlias(name: string): string | undefined {
   return ALIAS_KEY.get(t240uNorm(name));
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t312u duplicate');
-if (ALIAS_KEY.size !== ALIAS.length) throw new Error('t312u alias duplicate');
-for (const [name, why] of LOCKS) {
-  const hit = t312uLock(name);
-  if (hit?.why !== why || hit.grade !== 'cleared' || hit.counts !== false) throw new Error(`t312u ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t312u duplicate');
+  if (ALIAS_KEY.size !== ALIAS.length) throw new Error('t312u alias duplicate');
+  for (const [name, why] of LOCKS) {
+    const hit = t312uLock(name);
+    if (hit?.why !== why || hit.grade !== 'cleared' || hit.counts !== false) throw new Error(`t312u ${name}`);
+  }
+  if (t312uLock("Vitamin D3 (from 2,500 IU's)")) throw new Error('t312u d3 lock');
+  if (t312uAlias('Bitter Melon Fruit Extract (4:1) (Powder)') !== 'Bitter Melon Fruit Extract') throw new Error('t312u bitter');
+  if (t312uAlias('Bromelain (2,400 GDU)') !== 'Bromelain') throw new Error('t312u gdu');
+  if (t312uAlias('OptiMSM® (MSM) Methylsulfonylmethane') !== 'MSM (Methylsulfonylmethane)') throw new Error('t312u msm');
+  if (t312uAlias("Vitamin D3 (from 2,500 IU's)") !== 'Vitamin D3') throw new Error('t312u d3 alias');
 }
-if (t312uLock("Vitamin D3 (from 2,500 IU's)")) throw new Error('t312u d3 lock');
-if (t312uAlias('Bitter Melon Fruit Extract (4:1) (Powder)') !== 'Bitter Melon Fruit Extract') throw new Error('t312u bitter');
-if (t312uAlias('Bromelain (2,400 GDU)') !== 'Bromelain') throw new Error('t312u gdu');
-if (t312uAlias('OptiMSM® (MSM) Methylsulfonylmethane') !== 'MSM (Methylsulfonylmethane)') throw new Error('t312u msm');
-if (t312uAlias("Vitamin D3 (from 2,500 IU's)") !== 'Vitamin D3') throw new Error('t312u d3 alias');

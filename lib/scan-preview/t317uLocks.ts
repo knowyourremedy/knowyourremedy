@@ -15,6 +15,10 @@ export function t317uLock(name: string): Lock | undefined {
   return BY_KEY.get(t240uNorm(name));
 }
 
-if (BY_KEY.size !== LOCKS.length) throw new Error('t317u duplicate');
+if (process.env.NODE_ENV !== 'production') {
+  if (BY_KEY.size !== LOCKS.length) throw new Error('t317u duplicate');
+}
+if (process.env.NODE_ENV !== 'production') {
 const hit = t317uLock('Delta, Gamma Tocotrienols');
 if (hit?.why !== WHY || hit.grade !== 'moderate' || hit.counts !== false) throw new Error('t317u tocotrienol');
+}

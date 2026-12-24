@@ -97,10 +97,12 @@ export function applyT289uRow(record: RatingRecord): RatingRecord {
   return caution;
 }
 
-if (t289uLock('carmine color')?.why !== CARMINE) throw new Error('t289u carmine');
-if (t289uLock('carmine color')?.counts !== true) throw new Error('t289u carmine count');
-if (t289uLock('carmine color')?.grade !== 'limited') throw new Error('t289u carmine grade');
-if (t289uLock('carmine')) throw new Error('t289u bare carmine');
-if (t265uLock('ethyl vanillin')?.grade !== 'limited' || t265uLock('ethyl vanillin')?.counts !== true) {
-  throw new Error('t289u ethyl vanillin lock');
+if (process.env.NODE_ENV !== 'production') {
+  if (t289uLock('carmine color')?.why !== CARMINE) throw new Error('t289u carmine');
+  if (t289uLock('carmine color')?.counts !== true) throw new Error('t289u carmine count');
+  if (t289uLock('carmine color')?.grade !== 'limited') throw new Error('t289u carmine grade');
+  if (t289uLock('carmine')) throw new Error('t289u bare carmine');
+  if (t265uLock('ethyl vanillin')?.grade !== 'limited' || t265uLock('ethyl vanillin')?.counts !== true) {
+    throw new Error('t289u ethyl vanillin lock');
+  }
 }

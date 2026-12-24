@@ -84,7 +84,9 @@ const ROWS = new Set([
   'ph-b390-wasabi-detox-tablet-60',
 ]);
 
-if (ROWS.size !== 78) throw new Error(`t130u row count ${ROWS.size}`);
+if (process.env.NODE_ENV !== 'production') {
+  if (ROWS.size !== 78) throw new Error(`t130u row count ${ROWS.size}`);
+}
 
 /** Stored honest note for the t129 silica-variant Caution rows. Other rows stay as they are. */
 export function applyT130uHonestNotes(record: RatingRecord): RatingRecord {

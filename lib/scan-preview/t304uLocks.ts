@@ -80,13 +80,15 @@ export function applyT304uRow(record: RatingRecord): RatingRecord {
   return next;
 }
 
-if (t304uLock('organic argan oil', 'liquid')?.grade !== 'high') throw new Error('t304u argan');
-if (t304uLock('organic argan oil', 'liquid')?.why !== baseWhy('organic argan oil')) throw new Error('t304u argan why');
-if (t304uLock('wheat germ oil', 'oil')?.why !== baseWhy('wheat germ oil')) throw new Error('t304u wheat');
-if (t304uLock('grapeseed oil', 'liquid')?.why !== baseWhy('grapeseed oil')) throw new Error('t304u grape');
-if (t304uLock('organic sesame seed oil', 'liquid')?.why !== baseWhy('organic sesame seed oil')) throw new Error('t304u sesame');
-if (t304uLock('organic argan oil', 'softgel')) throw new Error('t304u argan fill');
-if (t304uLock('grapeseed oil', 'softgel')) throw new Error('t304u grape fill');
-if (t304uLock('sustainable palm oil', 'chewable') || t304uLock('sustainable palm oil', 'gummy')) throw new Error('t304u palm');
-if (t304uLock('soy lecithin and/or sunflower lecithin')?.why !== LECITHIN) throw new Error('t304u lecithin');
-if (t304uLock('soy lecithin and/or sunflower lecithin')?.counts !== false) throw new Error('t304u lecithin count');
+if (process.env.NODE_ENV !== 'production') {
+  if (t304uLock('organic argan oil', 'liquid')?.grade !== 'high') throw new Error('t304u argan');
+  if (t304uLock('organic argan oil', 'liquid')?.why !== baseWhy('organic argan oil')) throw new Error('t304u argan why');
+  if (t304uLock('wheat germ oil', 'oil')?.why !== baseWhy('wheat germ oil')) throw new Error('t304u wheat');
+  if (t304uLock('grapeseed oil', 'liquid')?.why !== baseWhy('grapeseed oil')) throw new Error('t304u grape');
+  if (t304uLock('organic sesame seed oil', 'liquid')?.why !== baseWhy('organic sesame seed oil')) throw new Error('t304u sesame');
+  if (t304uLock('organic argan oil', 'softgel')) throw new Error('t304u argan fill');
+  if (t304uLock('grapeseed oil', 'softgel')) throw new Error('t304u grape fill');
+  if (t304uLock('sustainable palm oil', 'chewable') || t304uLock('sustainable palm oil', 'gummy')) throw new Error('t304u palm');
+  if (t304uLock('soy lecithin and/or sunflower lecithin')?.why !== LECITHIN) throw new Error('t304u lecithin');
+  if (t304uLock('soy lecithin and/or sunflower lecithin')?.counts !== false) throw new Error('t304u lecithin count');
+}

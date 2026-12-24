@@ -79,7 +79,9 @@ export function applyT186uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (Object.keys(WHY).length !== 50) throw new Error('t186u count');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(WHY).length !== 50) throw new Error('t186u count');
+}
 const MUST_HAVE = [
   "vanilla",
   "organic vanilla extract",
@@ -146,25 +148,27 @@ const MUST_MISS = [
   "peg",
   "peg-400",
 ];
-for (const name of MUST_HAVE) {
-  if (!WHY[name]) throw new Error(`t186u missing ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of MUST_HAVE) {
+    if (!WHY[name]) throw new Error(`t186u missing ${name}`);
+  }
+  for (const name of MUST_MISS) {
+    if (WHY[name]) throw new Error(`t186u over-matched ${name}`);
+  }
+  if (t186uWhyForName('vanilla') !== WHY.vanilla) throw new Error('t186u vanilla');
+  if (t186uWhyForName('vanilla flavor')) throw new Error('t186u vanilla flavor');
+  if (t186uWhyForName('organic vanilla extract') !== WHY['organic vanilla extract']) throw new Error('t186u organic vanilla extract');
+  if (t186uWhyForName('pine oil') !== WHY['pine oil']) throw new Error('t186u pine oil');
+  if (t186uWhyForName('pine needle oil (pinus sylvestris)') !== WHY['pine needle oil (pinus sylvestris)']) throw new Error('t186u pine needle');
+  if (t186uWhyForName('triglycerides') !== WHY.triglycerides) throw new Error('t186u triglycerides');
+  if (t186uWhyForName('medium chain triglycerides')) throw new Error('t186u mct');
+  if (t186uWhyForName('medium-chain triglycerides')) throw new Error('t186u mct hyphen');
+  if (t186uWhyForName('organic stevia extract') !== WHY['organic stevia extract']) throw new Error('t186u stevia extract');
+  if (t186uWhyForName('organic stevia extract (reb a)') !== WHY['organic stevia extract (reb a)']) throw new Error('t186u stevia reb a');
+  if (t186uWhyForName('polyethylene glycol 8000') !== WHY['polyethylene glycol 8000']) throw new Error('t186u peg 8000');
+  if (t186uWhyForName('polyethylene glycol (peg) 8000') !== WHY['polyethylene glycol (peg) 8000']) throw new Error('t186u peg paren 8000');
+  if (t186uWhyForName('sodium copper chlorophyllin (color)') !== WHY['sodium copper chlorophyllin (color)']) throw new Error('t186u chlorophyllin color');
+  if (t186uWhyForName('sodium copper chlorophyllin')) throw new Error('t186u chlorophyllin');
+  if (t186uWhyForName('palm kernel oil') !== WHY['palm kernel oil']) throw new Error('t186u palm kernel');
+  if (t186uWhyForName('fractionated coconut and palm kernel oil')) throw new Error('t186u combined palm kernel');
 }
-for (const name of MUST_MISS) {
-  if (WHY[name]) throw new Error(`t186u over-matched ${name}`);
-}
-if (t186uWhyForName('vanilla') !== WHY.vanilla) throw new Error('t186u vanilla');
-if (t186uWhyForName('vanilla flavor')) throw new Error('t186u vanilla flavor');
-if (t186uWhyForName('organic vanilla extract') !== WHY['organic vanilla extract']) throw new Error('t186u organic vanilla extract');
-if (t186uWhyForName('pine oil') !== WHY['pine oil']) throw new Error('t186u pine oil');
-if (t186uWhyForName('pine needle oil (pinus sylvestris)') !== WHY['pine needle oil (pinus sylvestris)']) throw new Error('t186u pine needle');
-if (t186uWhyForName('triglycerides') !== WHY.triglycerides) throw new Error('t186u triglycerides');
-if (t186uWhyForName('medium chain triglycerides')) throw new Error('t186u mct');
-if (t186uWhyForName('medium-chain triglycerides')) throw new Error('t186u mct hyphen');
-if (t186uWhyForName('organic stevia extract') !== WHY['organic stevia extract']) throw new Error('t186u stevia extract');
-if (t186uWhyForName('organic stevia extract (reb a)') !== WHY['organic stevia extract (reb a)']) throw new Error('t186u stevia reb a');
-if (t186uWhyForName('polyethylene glycol 8000') !== WHY['polyethylene glycol 8000']) throw new Error('t186u peg 8000');
-if (t186uWhyForName('polyethylene glycol (peg) 8000') !== WHY['polyethylene glycol (peg) 8000']) throw new Error('t186u peg paren 8000');
-if (t186uWhyForName('sodium copper chlorophyllin (color)') !== WHY['sodium copper chlorophyllin (color)']) throw new Error('t186u chlorophyllin color');
-if (t186uWhyForName('sodium copper chlorophyllin')) throw new Error('t186u chlorophyllin');
-if (t186uWhyForName('palm kernel oil') !== WHY['palm kernel oil']) throw new Error('t186u palm kernel');
-if (t186uWhyForName('fractionated coconut and palm kernel oil')) throw new Error('t186u combined palm kernel');

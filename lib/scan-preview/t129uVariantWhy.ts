@@ -196,44 +196,45 @@ const MUST_MATCH: Array<[string, T129uFamily]> = [
   ['Potato Maltodextrin', 'maltodextrin'],
 ];
 
-for (const [name, family] of MUST_MATCH) {
-  if (t129uFamily(name) !== family || t129uWhyForName(name) !== FAMILY_WHY[family]) {
-    throw new Error(`t129u missed ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, family] of MUST_MATCH) {
+    if (t129uFamily(name) !== family || t129uWhyForName(name) !== FAMILY_WHY[family]) {
+      throw new Error(`t129u missed ${name}`);
+    }
   }
-}
-
-for (const name of [
-  'Sorbitol sorbitan solution',
-  'sorbitol special',
-  'Sorbitol or mannitol',
-  'Digestion-resistant maltodextrin',
-  'Silica 6x',
-  'Silica dimethyl silylate',
-  'silica gel',
-  'silica mineral',
-  'Silica (from Bamboo Shoot Extract)',
-  'Bamboo Leaf Extract (Silica)',
-  'Caprylic/capric triglyceride (unlabeled MCT)',
-  'MCT Oil (Medium Chain Triglyceride, Acacia Gum)',
-  'Medium Chain Triglycerides Powder (MCT Oil, Gum Acacia)',
-  'Medium chain triglycerides (modified coconut oil)',
-  'Medium chain triglyceride (MCT) (coating)',
-  'Artificial and natural flavors',
-  'natural flavors (menthol, vanilla, peppermint, and spearmint essential oils, and citral)',
-  'Natural flavors (lemon oil, ginger extract)',
-  'Natural flavor (organic orange oil)',
-  'Organic Cashew Milk Powder (Organic Cashew Kernel, Organic Tapioca Maltodextrin)',
-  'Clean tablet technology blend (organic dextrose, organic tapioca maltodextrin, organic sunflower lecithin, organic palm oil, organic guar gum)',
-  'Organic coating (organic tapioca maltodextrin, organic sunflower lecithin, organic palm oil, organic guar gum)',
-  'Organic Natural Flavor (Organic Dextrose and Natural Flavors)',
-  'Vegetable capsule (modified cellulose, water)',
-  'Vegetable Capsule',
-  'Calcium Silicate',
-  'goMCT®',
-  'Natural Lemon Flavor',
-  'Silica',
-  'Maltodextrin',
-  'Sorbitol',
-]) {
-  if (t129uWhyForName(name)) throw new Error(`t129u over-matched ${name}`);
+  for (const name of [
+    'Sorbitol sorbitan solution',
+    'sorbitol special',
+    'Sorbitol or mannitol',
+    'Digestion-resistant maltodextrin',
+    'Silica 6x',
+    'Silica dimethyl silylate',
+    'silica gel',
+    'silica mineral',
+    'Silica (from Bamboo Shoot Extract)',
+    'Bamboo Leaf Extract (Silica)',
+    'Caprylic/capric triglyceride (unlabeled MCT)',
+    'MCT Oil (Medium Chain Triglyceride, Acacia Gum)',
+    'Medium Chain Triglycerides Powder (MCT Oil, Gum Acacia)',
+    'Medium chain triglycerides (modified coconut oil)',
+    'Medium chain triglyceride (MCT) (coating)',
+    'Artificial and natural flavors',
+    'natural flavors (menthol, vanilla, peppermint, and spearmint essential oils, and citral)',
+    'Natural flavors (lemon oil, ginger extract)',
+    'Natural flavor (organic orange oil)',
+    'Organic Cashew Milk Powder (Organic Cashew Kernel, Organic Tapioca Maltodextrin)',
+    'Clean tablet technology blend (organic dextrose, organic tapioca maltodextrin, organic sunflower lecithin, organic palm oil, organic guar gum)',
+    'Organic coating (organic tapioca maltodextrin, organic sunflower lecithin, organic palm oil, organic guar gum)',
+    'Organic Natural Flavor (Organic Dextrose and Natural Flavors)',
+    'Vegetable capsule (modified cellulose, water)',
+    'Vegetable Capsule',
+    'Calcium Silicate',
+    'goMCT®',
+    'Natural Lemon Flavor',
+    'Silica',
+    'Maltodextrin',
+    'Sorbitol',
+  ]) {
+    if (t129uWhyForName(name)) throw new Error(`t129u over-matched ${name}`);
+  }
 }

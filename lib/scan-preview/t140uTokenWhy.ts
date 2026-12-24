@@ -387,8 +387,10 @@ const MUST: Array<[string, T140uGroup | undefined]> = [
   ['Methylisothiazolinone', 'methylisothiazolinone'],
 ];
 
-for (const [name, group] of MUST) {
-  const found = t140uGroup(name);
-  if (found !== group) throw new Error(`t140u ${name} -> ${found ?? 'none'}`);
-  if (group && t140uWhyForName(name) !== WHY[group]) throw new Error(`t140u why ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const [name, group] of MUST) {
+    const found = t140uGroup(name);
+    if (found !== group) throw new Error(`t140u ${name} -> ${found ?? 'none'}`);
+    if (group && t140uWhyForName(name) !== WHY[group]) throw new Error(`t140u why ${name}`);
+  }
 }

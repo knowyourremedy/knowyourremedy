@@ -130,18 +130,20 @@ export function applyT215uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients, verdict: rollup.verdict };
 }
 
-if (t215uLock('certified organic cane alcohol (61-71%)')?.grade !== 'cleared') throw new Error('t215u alcohol');
-if (t215uLock('Certified Organic cane alcohol (45-55%)')?.why !== ALCOHOL_STRENGTH) throw new Error('t215u alcohol case');
-if (t215uLock('certified organic alcohol (49-59%)')?.counts !== false) throw new Error('t215u alcohol no cane');
-if (t215uLock('Certified Organic cane alcohol')?.grade !== 'limited' || t215uLock('Certified Organic cane alcohol')?.counts !== true) {
-  throw new Error('t215u bare alcohol');
+if (process.env.NODE_ENV !== 'production') {
+  if (t215uLock('certified organic cane alcohol (61-71%)')?.grade !== 'cleared') throw new Error('t215u alcohol');
+  if (t215uLock('Certified Organic cane alcohol (45-55%)')?.why !== ALCOHOL_STRENGTH) throw new Error('t215u alcohol case');
+  if (t215uLock('certified organic alcohol (49-59%)')?.counts !== false) throw new Error('t215u alcohol no cane');
+  if (t215uLock('Certified Organic cane alcohol')?.grade !== 'limited' || t215uLock('Certified Organic cane alcohol')?.counts !== true) {
+    throw new Error('t215u bare alcohol');
+  }
+  if (t215uLock('Certified Organic cane alcohol')?.why !== BARE_ALCOHOL) throw new Error('t215u bare why');
+  if (t215uLock('Maltodextrin (from non-GMO corn)')?.why !== MALTODEXTRIN) throw new Error('t215u maltodextrin');
+  if (t215uLock('Organic vegetarian pullulan capsules')?.why !== t215uLock('organic vegetarian pullulan capsules')?.why) {
+    throw new Error('t215u pullulan');
+  }
+  if (t215uLock('(≤2 mg) certified organic sweet orange essential oil')?.why !== SWEET_ORANGE) throw new Error('t215u orange le');
+  if (t215uLock('certified organic sweet orange essential oil (1.5-6 mg)')?.grade !== 'cleared') throw new Error('t215u orange range');
+  if (t215uLock('Regenerative Organic Certified®')) throw new Error('t215u roc');
+  if (t215uLock('certified organic vegetable glycerin')?.why !== GLYCERIN) throw new Error('t215u glycerin');
 }
-if (t215uLock('Certified Organic cane alcohol')?.why !== BARE_ALCOHOL) throw new Error('t215u bare why');
-if (t215uLock('Maltodextrin (from non-GMO corn)')?.why !== MALTODEXTRIN) throw new Error('t215u maltodextrin');
-if (t215uLock('Organic vegetarian pullulan capsules')?.why !== t215uLock('organic vegetarian pullulan capsules')?.why) {
-  throw new Error('t215u pullulan');
-}
-if (t215uLock('(≤2 mg) certified organic sweet orange essential oil')?.why !== SWEET_ORANGE) throw new Error('t215u orange le');
-if (t215uLock('certified organic sweet orange essential oil (1.5-6 mg)')?.grade !== 'cleared') throw new Error('t215u orange range');
-if (t215uLock('Regenerative Organic Certified®')) throw new Error('t215u roc');
-if (t215uLock('certified organic vegetable glycerin')?.why !== GLYCERIN) throw new Error('t215u glycerin');

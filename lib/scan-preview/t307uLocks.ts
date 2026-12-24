@@ -13,9 +13,11 @@ export function t307uLock(name: string): Lock | undefined {
   return { grade: 'cleared', counts: false, why: PINE };
 }
 
-if (t307uLock('hypromellose (from non-GMO pine bark)')?.why !== PINE) throw new Error('t307u why');
-if (t307uLock('hypromellose (from non-GMO pine bark)')?.grade !== 'cleared') throw new Error('t307u grade');
-if (t307uLock('hypromellose (from non-GMO pine bark)')?.counts !== false) throw new Error('t307u count');
-if (t307uLock('Hypromellose (from non-GMO pine bark)')?.why !== PINE) throw new Error('t307u case');
-if (t307uLock('hypromellose')) throw new Error('t307u bare');
-if (t307uLock('hypromellose (from pine bark)')) throw new Error('t307u short');
+if (process.env.NODE_ENV !== 'production') {
+  if (t307uLock('hypromellose (from non-GMO pine bark)')?.why !== PINE) throw new Error('t307u why');
+  if (t307uLock('hypromellose (from non-GMO pine bark)')?.grade !== 'cleared') throw new Error('t307u grade');
+  if (t307uLock('hypromellose (from non-GMO pine bark)')?.counts !== false) throw new Error('t307u count');
+  if (t307uLock('Hypromellose (from non-GMO pine bark)')?.why !== PINE) throw new Error('t307u case');
+  if (t307uLock('hypromellose')) throw new Error('t307u bare');
+  if (t307uLock('hypromellose (from pine bark)')) throw new Error('t307u short');
+}

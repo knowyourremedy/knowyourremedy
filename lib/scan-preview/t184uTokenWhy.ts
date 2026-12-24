@@ -32,7 +32,9 @@ export function applyT184uTokenWhy(record: RatingRecord): RatingRecord {
   return { ...record, inactiveIngredients };
 }
 
-if (Object.keys(WHY).length !== 3) throw new Error('t184u count');
+if (process.env.NODE_ENV !== 'production') {
+  if (Object.keys(WHY).length !== 3) throw new Error('t184u count');
+}
 const MUST_MISS = [
   "beeswax",
   "yellow beeswax",
@@ -42,16 +44,18 @@ const MUST_MISS = [
   "hydroxypropyl cellulose",
   "organic beeswax",
 ];
-for (const name of ["organic yellow beeswax", "palm oil", "hydroxyproyl cellulose"]) {
-  if (!WHY[name]) throw new Error(`t184u missing ${name}`);
+if (process.env.NODE_ENV !== 'production') {
+  for (const name of ["organic yellow beeswax", "palm oil", "hydroxyproyl cellulose"]) {
+    if (!WHY[name]) throw new Error(`t184u missing ${name}`);
+  }
+  for (const name of MUST_MISS) {
+    if (WHY[name]) throw new Error(`t184u over-matched ${name}`);
+  }
+  if (t184uWhyForName('Palm Oil') !== WHY['palm oil']) throw new Error('t184u palm oil');
+  if (t184uWhyForName('palm')) throw new Error('t184u palm');
+  if (t184uWhyForName('palm kernel oil')) throw new Error('t184u palm kernel');
+  if (t184uWhyForName('hydroxypropyl cellulose')) throw new Error('t184u hydroxypropyl');
+  if (t184uWhyForName('hydroxyproyl cellulose') !== WHY['hydroxyproyl cellulose']) throw new Error('t184u hydroxyproyl');
+  if (!WHY['hydroxyproyl cellulose'].startsWith('Hydroxyproyl cellulose')) throw new Error('t184u hydroxyproyl text');
+  if (!WHY['palm oil'].includes('FDA')) throw new Error('t184u palm fda');
 }
-for (const name of MUST_MISS) {
-  if (WHY[name]) throw new Error(`t184u over-matched ${name}`);
-}
-if (t184uWhyForName('Palm Oil') !== WHY['palm oil']) throw new Error('t184u palm oil');
-if (t184uWhyForName('palm')) throw new Error('t184u palm');
-if (t184uWhyForName('palm kernel oil')) throw new Error('t184u palm kernel');
-if (t184uWhyForName('hydroxypropyl cellulose')) throw new Error('t184u hydroxypropyl');
-if (t184uWhyForName('hydroxyproyl cellulose') !== WHY['hydroxyproyl cellulose']) throw new Error('t184u hydroxyproyl');
-if (!WHY['hydroxyproyl cellulose'].startsWith('Hydroxyproyl cellulose')) throw new Error('t184u hydroxyproyl text');
-if (!WHY['palm oil'].includes('FDA')) throw new Error('t184u palm fda');
