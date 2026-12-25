@@ -977,10 +977,16 @@ function AlternativesBlock({
   );
 }
 
-function GoldStar() {
+function GoldStar({ filled }: { filled: boolean }) {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z" fill="#F5B301" />
+      <path
+        d="M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L12 15.58 7.3 18.05l.9-5.23-3.8-3.7 5.25-.76L12 3.6z"
+        fill={filled ? '#F5B301' : 'none'}
+        stroke={filled ? undefined : '#F5B301'}
+        strokeWidth={filled ? undefined : 1.9}
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -1172,8 +1178,8 @@ export default function PostScanProductScreen({
           transition: 'transform 0.18s ease',
         }}
       >
-        <GoldStar />
-        {saved ? 'Saved' : 'Save to Cabinet'}
+        <GoldStar filled={saved} />
+        {saved ? 'In Cabinet' : 'Save to Cabinet'}
       </button>
       <button
         type="button"
