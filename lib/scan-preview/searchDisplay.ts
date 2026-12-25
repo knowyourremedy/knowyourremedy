@@ -105,13 +105,38 @@ function isTitleFragment(title: string): boolean {
   return /^\(?\d+(?:\.\d+)?\s*(?:fl\.?\s*)?(?:oz|ml|mg|mcg|g|ct)\)?$/i.test(title.trim());
 }
 
-export function searchCardTitle(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>): string {
+const SEARCH_COLLATOR = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
+
+/** Titles keyed by product name, brand, and form. A tile id is not part of the key. */
+const SEARCH_TITLE_CACHE = new Map<string, Map<string, Map<string, string>>>();
+
+function cachedSearchTitle(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>): string | undefined {
+  return SEARCH_TITLE_CACHE.get(record.productName)?.get(record.brand)?.get(record.form ?? '');
+}
+
+function storeSearchTitle(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>, title: string): void {
+  const byBrand = SEARCH_TITLE_CACHE.get(record.productName) ?? new Map<string, Map<string, string>>();
+  const byForm = byBrand.get(record.brand) ?? new Map<string, string>();
+  byForm.set(record.form ?? '', title);
+  byBrand.set(record.brand, byForm);
+  SEARCH_TITLE_CACHE.set(record.productName, byBrand);
+}
+
+function computeSearchCardTitle(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>): string {
   const original = record.productName.replace(/\s+/g, ' ').trim();
   const stripped = stripLeadingBrand(original, record.brand);
   const tamed = tameHeadline(stripped || original);
   const withoutForm = stripTrailingForm(tamed || original, formMetaLabel(record.form));
   if (!withoutForm || isTitleFragment(withoutForm)) return stripped && !isTitleFragment(stripped) ? stripped : original;
   return withoutForm;
+}
+
+export function searchCardTitle(record: Pick<RatingRecord, 'productName' | 'brand' | 'form'>): string {
+  const cached = cachedSearchTitle(record);
+  if (cached !== undefined) return cached;
+  const title = computeSearchCardTitle(record);
+  storeSearchTitle(record, title);
+  return title;
 }
 
 const SOLID_FORM = /\b(?:tablets?|caplets?|capsules?|softgels?|gelcaps?|gummies|gummy|chewables?|chews?|lozenges?|pastilles?)\b/i;
@@ -157,19 +182,19 @@ export function groupSearchByBrand<T extends Pick<RatingRecord, 'brand' | 'produ
     .map((bucket) => ({
       brand: bucket.brand,
       items: [...bucket.items].sort((a, b) =>
-        searchCardTitle(a).localeCompare(searchCardTitle(b), undefined, { sensitivity: 'base', numeric: true }),
+        SEARCH_COLLATOR.compare(searchCardTitle(a), searchCardTitle(b)),
       ),
     }))
-    .sort((a, b) => a.brand.localeCompare(b.brand, undefined, { sensitivity: 'base', numeric: true }));
+    .sort((a, b) => SEARCH_COLLATOR.compare(a.brand, b.brand));
 }
 
 export function compareSearchCards(
   a: Pick<RatingRecord, 'productName' | 'brand' | 'form'>,
   b: Pick<RatingRecord, 'productName' | 'brand' | 'form'>,
 ): number {
-  const brand = (a.brand || '').localeCompare(b.brand || '', undefined, { sensitivity: 'base', numeric: true });
+  const brand = SEARCH_COLLATOR.compare(a.brand || '', b.brand || '');
   if (brand !== 0) return brand;
-  return searchCardTitle(a).localeCompare(searchCardTitle(b), undefined, { sensitivity: 'base', numeric: true });
+  return SEARCH_COLLATOR.compare(searchCardTitle(a), searchCardTitle(b));
 }
 
 function searchWords(value: string): string[] {
@@ -302,14 +327,24 @@ export function partitionSearchByBrandMatch<T extends Pick<RatingRecord, 'id' | 
   }
   const brandGroups = [...groups.values()].sort((a, b) => {
     if (a.tier !== b.tier) return a.tier - b.tier;
-    return a.brand.localeCompare(b.brand, undefined, { sensitivity: 'base', numeric: true });
+    return SEARCH_COLLATOR.compare(a.brand, b.brand);
   });
   for (const group of brandGroups) {
-    group.items.sort((a, b) =>
-      searchCardTitle(a).localeCompare(searchCardTitle(b), undefined, { sensitivity: 'base', numeric: true }),
-    );
+    group.items.sort((a, b) => SEARCH_COLLATOR.compare(searchCardTitle(a), searchCardTitle(b)));
   }
-  products.sort((a, b) => compareSearchResults(a, b, query));
+  const keyed = products.map((item) => ({
+    item,
+    title: searchCardTitle(item),
+    tier: searchRelevanceTier(item, query),
+    brand: item.brand || '',
+  }));
+  keyed.sort((a, b) => {
+    if (query.trim() && a.tier !== b.tier) return a.tier - b.tier;
+    const brand = SEARCH_COLLATOR.compare(a.brand, b.brand);
+    if (brand !== 0) return brand;
+    return SEARCH_COLLATOR.compare(a.title, b.title);
+  });
+  products.splice(0, products.length, ...keyed.map((entry) => entry.item));
   return { brandGroups, products };
 }
 
