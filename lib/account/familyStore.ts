@@ -140,14 +140,26 @@ export async function refreshFamily(userId: string | null): Promise<void> {
     const { data, error } = await withTimeout(
       supabase
         .from('family_profiles')
-        .select('id, name, created_at, date_of_birth, relationship, is_pregnant')
+        .select('id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at')
         .eq('user_id', userId)
         .order('created_at', { ascending: true }),
       8000,
     );
     if (error) {
-      snapshot = { ready: true, userId, profiles: [], activeId: null };
-      emit();
+      const fallback = await withTimeout(
+        supabase
+          .from('family_profiles')
+          .select('id, name, created_at, date_of_birth, relationship, is_pregnant')
+          .eq('user_id', userId)
+          .order('created_at', { ascending: true }),
+        8000,
+      );
+      if (fallback.error) {
+        snapshot = { ready: true, userId, profiles: [], activeId: null };
+        emit();
+        return;
+      }
+      applyProfiles(userId, (fallback.data ?? []) as FamilyProfile[]);
       return;
     }
     applyProfiles(userId, (data ?? []) as FamilyProfile[]);

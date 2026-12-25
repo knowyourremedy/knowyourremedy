@@ -17,6 +17,8 @@ export async function POST(request: Request) {
     admin.from('invite_links').update({ used_by: null }).eq('used_by', user.id),
     admin.from('user_feedback').update({ user_id: null }).eq('user_id', user.id),
     admin.from('user_cabinet_items').delete().eq('user_id', user.id),
+    admin.from('user_cabinet_profile_links').delete().eq('user_id', user.id),
+    admin.from('active_devices').delete().eq('user_id', user.id),
     admin.from('user_scan_history').delete().eq('user_id', user.id),
     admin.from('family_profiles').delete().eq('user_id', user.id),
     admin.from('profiles').delete().eq('id', user.id),

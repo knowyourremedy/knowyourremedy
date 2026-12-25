@@ -1,0 +1,58 @@
+'use client';
+
+import { useState } from 'react';
+
+const GREEN = '#2d4a3e';
+const GOLD = '#F5B301';
+
+export type SaveCabinetChoice = {
+  id: string;
+  name: string;
+};
+
+export default function SaveCabinetSheet({
+  cabinets,
+  onSave,
+  onAddMember,
+  onCancel,
+}: {
+  cabinets: SaveCabinetChoice[];
+  onSave: (ids: string[]) => void;
+  onAddMember: () => void;
+  onCancel: () => void;
+}) {
+  const [picked, setPicked] = useState<string[]>(cabinets[0] ? [cabinets[0].id] : []);
+  const count = picked.length;
+  const label = count === 1 ? 'Save to 1 Cabinet' : `Save to ${count} Cabinets`;
+
+  function toggle(id: string) {
+    setPicked((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  }
+
+  return (
+    <div style={{ position: 'fixed', inset: 0, background: 'rgba(26,46,39,0.35)', zIndex: 70, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+      <div style={{ width: '100%', maxWidth: 440, background: '#fff', borderRadius: '18px 18px 0 0', padding: '1.1rem 1rem 1.25rem' }}>
+        <h2 style={{ margin: 0, fontSize: '1.2rem', color: '#1a2e27' }}>Save to which Cabinet?</h2>
+        <p style={{ margin: '6px 0 12px', color: '#5c675f', fontSize: '0.88rem' }}>Pick one or more — save in a tap.</p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {cabinets.map((cabinet) => {
+            const on = picked.includes(cabinet.id);
+            return (
+              <button key={cabinet.id} type="button" onClick={() => toggle(cabinet.id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: `1.5px solid ${on ? GREEN : '#e4ddd2'}`, background: on ? '#f4f7f2' : '#fff', borderRadius: 12, padding: '0.75rem 0.8rem', color: '#1a2e27', fontWeight: 650 }}>
+                <span>{cabinet.name}&apos;s Cabinet</span>
+                <span aria-hidden="true">{on ? '✓' : ''}</span>
+              </button>
+            );
+          })}
+        </div>
+        <button type="button" onClick={onAddMember} style={{ marginTop: 10, background: 'transparent', border: 0, color: GREEN, fontWeight: 700 }}>+ Add family member</button>
+        <button type="button" disabled={count === 0} onClick={() => onSave(picked)} style={{ width: '100%', marginTop: 12, background: count ? GREEN : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+          <span aria-hidden="true" style={{ color: GOLD }}>★</span>
+          {label}
+        </button>
+        <button type="button" onClick={onCancel} style={{ width: '100%', marginTop: 8, background: 'transparent', border: 0, color: GREEN, fontWeight: 650 }}>Cancel</button>
+        <p style={{ margin: '8px 0 0', textAlign: 'center', fontSize: '0.72rem', color: '#6b756f' }}>Saves straight to your Cabinet when you only have 1.</p>
+      </div>
+    </div>
+  );
+}

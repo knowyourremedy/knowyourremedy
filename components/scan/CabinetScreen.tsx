@@ -21,6 +21,28 @@ import { instantGradePhotoNote, instantGradeRecord } from '@/lib/scan/instantGra
 import { InstantGradeResult } from './InstantGradeFlow';
 import PostScanProductScreen from './PostScanProductScreen';
 import CabinetContainer from './CabinetContainer';
+import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
+import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
+import { chooseFamilyProfile } from '@/lib/account/familyStore';
+
+function PersonPlusIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="9" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M3.8 18.2c.6-2.8 2.6-4.3 5.2-4.3s4.6 1.5 5.2 4.3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M17 8v6M14 11h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function roleLabel(relationship: string | null | undefined): string {
+  if (relationship === 'self') return 'Self';
+  if (relationship === 'spouse') return 'Spouse';
+  if (relationship === 'parent') return 'Parent';
+  if (relationship === 'sibling') return 'Sibling';
+  if (relationship === 'other') return 'Other';
+  return 'Self';
+}
 
 const BRAND_GREEN = '#2d4a3e';
 const CANVAS = '#faf7f2';
@@ -504,6 +526,7 @@ export default function CabinetScreen({
   profileIds = [],
   activeProfileId,
   onSwitchProfile,
+  savedCounts,
 }: {
   saved: RatingRecord[];
   savedScans: PreviouslyScannedItem[];
@@ -517,10 +540,16 @@ export default function CabinetScreen({
   profileIds?: string[];
   activeProfileId?: string | null;
   onSwitchProfile?: (direction: 1 | -1) => void;
+  savedCounts?: Record<string, number>;
 }) {
   const reduced = useReducedMotion();
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const canSwipe = profileIds.length >= 2 && Boolean(onSwitchProfile);
+  const family = useFamilyProfiles();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
+  const cabinets = family.profiles;
+  const multi = cabinets.length >= 2;
   const title = profileName?.trim() ? `${profileName.trim()}'s Cabinet` : 'My Cabinet';
   const [doors, setDoors] = useState(true);
   const [activeShelf, setActiveShelf] = useState<string | null>(null);
@@ -638,27 +667,83 @@ export default function CabinetScreen({
         .kyr-cabinet-jump::-webkit-scrollbar { display: none; }
       `}</style>
       {doors ? <CabinetDoors /> : null}
-      <h1 style={{
-        margin: 0,
-        color: '#1a2e27',
-        fontSize: '1.45rem',
-        fontWeight: 750,
-        letterSpacing: '-0.03em',
-        lineHeight: 1.1,
-      }}>
-        {title}
-      </h1>
-      {profileIds.length >= 2 ? (
-        <div aria-hidden="true" style={{ display: 'flex', gap: 6, marginTop: 8 }}>
-          {profileIds.map((id) => (
-            <span key={id} style={{
-              width: 6,
-              height: 6,
-              borderRadius: '50%',
-              background: id === activeProfileId ? BRAND_GREEN : '#d5ccb9',
-            }} />
-          ))}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        {multi ? (
+          <button type="button" onClick={() => setMenuOpen((open) => !open)} style={{ background: 'transparent', border: 0, padding: 0, color: '#1a2e27', fontSize: '1.45rem', fontWeight: 750, letterSpacing: '-0.03em', lineHeight: 1.1, textAlign: 'left' }}>
+            {title} ▾
+          </button>
+        ) : (
+          <h1 style={{ margin: 0, color: '#1a2e27', fontSize: '1.45rem', fontWeight: 750, letterSpacing: '-0.03em', lineHeight: 1.1 }}>
+            {title}
+          </h1>
+        )}
+        {family.userId ? (
+          <button type="button" onClick={() => setAddOpen(true)} style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 6,
+            borderRadius: 999,
+            border: multi ? '1.5px solid #d5ccb9' : '1.5px solid #c5d7c8',
+            background: multi ? '#fff' : '#e7efe9',
+            color: BRAND_GREEN,
+            padding: '0.4rem 0.7rem',
+            fontWeight: 700,
+            fontSize: '0.82rem',
+          }}>
+            <PersonPlusIcon />
+            {multi ? 'Add' : 'Add member'}
+          </button>
+        ) : null}
+      </div>
+      {multi ? (
+        <>
+          <div aria-hidden="true" style={{ display: 'flex', gap: 6, marginTop: 8 }}>
+            {profileIds.map((id) => (
+              <span key={id} style={{
+                width: 6,
+                height: 6,
+                borderRadius: '50%',
+                background: id === activeProfileId ? BRAND_GREEN : '#d5ccb9',
+              }} />
+            ))}
+          </div>
+          <p style={{ margin: '6px 0 0', color: '#6b756f', fontSize: '0.78rem' }}>{cabinets.length} Cabinets · swipe to switch</p>
+        </>
+      ) : (
+        <p style={{ margin: '6px 0 0', color: '#6b756f', fontSize: '0.78rem' }}>Separate Cabinets for spouse & kids under 18</p>
+      )}
+      {menuOpen && multi ? (
+        <div style={{ marginTop: 8, background: '#fff', border: '1px solid #e4ddd2', borderRadius: 14, padding: '0.7rem' }}>
+          <p style={{ margin: '0 0 8px', fontSize: '0.68rem', letterSpacing: '0.08em', fontWeight: 750, color: '#6b756f' }}>YOUR HOUSEHOLD CABINETS</p>
+          {cabinets.map((cabinet) => {
+            const child = cabinet.relationship === 'child';
+            const role = child ? 'Child · Under 18' : `Adult · ${roleLabel(cabinet.relationship)}`;
+            const count = savedCounts?.[cabinet.id] ?? 0;
+            return (
+              <button key={cabinet.id} type="button" onClick={() => { chooseFamilyProfile(cabinet.id); setMenuOpen(false); }} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, background: 'transparent', border: 0, padding: '0.45rem 0', textAlign: 'left' }}>
+                <span style={{ width: 32, height: 32, borderRadius: '50%', background: '#e7efe9', color: BRAND_GREEN, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>{cabinet.name.trim().charAt(0).toUpperCase() || '?'}</span>
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ display: 'block', fontWeight: 700, color: '#1a2e27' }}>{cabinet.name}&apos;s Cabinet</span>
+                  <span style={{ display: 'block', fontSize: '0.72rem', color: '#6b756f' }}>{role} · {count} saved</span>
+                </span>
+                {cabinet.id === activeProfileId ? <span aria-hidden="true" style={{ color: BRAND_GREEN, fontWeight: 800 }}>✓</span> : null}
+              </button>
+            );
+          })}
+          <div style={{ height: 1, background: '#e4ddd2', margin: '6px 0' }} />
+          <button type="button" onClick={() => { setMenuOpen(false); setAddOpen(true); }} style={{ width: '100%', background: 'transparent', border: 0, textAlign: 'left', padding: '0.35rem 0' }}>
+            <span style={{ display: 'block', fontWeight: 700, color: BRAND_GREEN }}>Add family member</span>
+            <span style={{ display: 'block', fontSize: '0.72rem', color: '#6b756f' }}>2 adults max · unlimited kids under 18</span>
+          </button>
         </div>
+      ) : null}
+      {addOpen && family.userId ? (
+        <AddFamilyMemberModal
+          userId={family.userId}
+          profiles={cabinets}
+          onClose={() => setAddOpen(false)}
+          onSaved={() => setAddOpen(false)}
+        />
       ) : null}
       <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />
       {showJump ? (

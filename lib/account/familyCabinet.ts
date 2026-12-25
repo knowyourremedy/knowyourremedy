@@ -5,6 +5,8 @@ export type FamilyProfileRow = {
   date_of_birth?: string | null;
   relationship?: string | null;
   is_pregnant?: boolean | null;
+  birth_year?: number | null;
+  parent_consent_at?: string | null;
 };
 
 export type CabinetScope = {
@@ -74,9 +76,8 @@ export function resolveActiveProfileId(
   storedId: string | null,
 ): string | null {
   if (profiles.length === 0) return null;
-  if (profiles.length === 1) return profiles[0].id;
   if (storedId && profiles.some((profile) => profile.id === storedId)) return storedId;
-  return null;
+  return profiles[0].id;
 }
 
 export function nextProfileId(ids: readonly string[], activeId: string, direction: 1 | -1): string {

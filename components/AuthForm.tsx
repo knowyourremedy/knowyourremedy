@@ -6,21 +6,25 @@ import { resolveAuthMode, type AuthMode } from '@/lib/account/authMode'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
 import { queueGuide } from '@/lib/account/guideStore'
 import { supabase } from '@/lib/supabase'
+import { DISPOSABLE_EMAIL_MESSAGE, isDisposableEmail } from '@/lib/account/disposableEmail'
+import { registerThisDevice } from '@/lib/account/registerDevice'
+import DeviceLimitModal from '@/components/account/DeviceLimitModal'
 
 type Mode = AuthMode
 
 export default function AuthForm({ showBackLink = true, initialMode }: { showBackLink?: boolean; initialMode?: Mode } = {}) {
   const [mode, setMode] = useState<Mode>(initialMode ?? 'login')
   const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
   const [dateOfBirth, setDateOfBirth] = useState('')
-  const [isGuardian, setIsGuardian] = useState(false)
+  const [otpSent, setOtpSent] = useState(false)
+  const [otp, setOtp] = useState('')
+  const [deviceBlock, setDeviceBlock] = useState<string | null>(null)
+  const [pendingToken, setPendingToken] = useState('')
   const [agreedToTerms, setAgreedToTerms] = useState(false)
   const [inviteToken, setInviteToken] = useState('')
   const [checkedInvite, setCheckedInvite] = useState('')
   const [inviteResult, setInviteResult] = useState<'valid' | 'used' | 'revoked' | 'missing'>('missing')
   const [loading, setLoading] = useState(false)
-  const [resetSending, setResetSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
 
@@ -39,20 +43,19 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
   const age = calculateAge(dateOfBirth)
   const isMinor = dateOfBirth !== '' && age < 18
   const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-  const isValidPassword = password.length >= 8
 
-  const canSubmitLogin = isValidEmail && password.length > 0 && !loading
+  const canSubmitLogin = isValidEmail && !loading && (!otpSent || otp.trim().length === 6)
   const inviteTokenTrimmed = inviteToken.trim()
   const inviteState: 'idle' | 'valid' | 'used' | 'revoked' | 'missing' | 'checking' =
     !inviteTokenTrimmed ? 'idle' : checkedInvite === inviteTokenTrimmed ? inviteResult : 'checking'
   const canSubmitSignup =
     isValidEmail &&
-    isValidPassword &&
     dateOfBirth !== '' &&
-    (isMinor ? isGuardian : true) &&
+    !isMinor &&
     agreedToTerms &&
     inviteState === 'valid' &&
-    !loading
+    !loading &&
+    (!otpSent || otp.trim().length === 6)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -112,11 +115,42 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
             : 'That invite was not found.')
         return
       }
+      if (isMinor) {
+        setError('You must be 18 or older to create an account. Parents can add a child\'s Cabinet inside their own account.')
+        return
+      }
+      if (isDisposableEmail(email)) {
+        setError(DISPOSABLE_EMAIL_MESSAGE)
+        return
+      }
+      const emailCheck = await fetch('/api/account/email-check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      if (!emailCheck.ok) {
+        const emailBody = await emailCheck.json().catch(() => ({})) as { error?: string }
+        setError(emailBody.error || DISPOSABLE_EMAIL_MESSAGE)
+        return
+      }
       const termsAcceptedAt = new Date().toISOString()
-      const { data, error: signUpError } = await supabase.auth.signUp({
+      if (!otpSent) {
+        const { error: otpError } = await supabase.auth.signInWithOtp({
+          email,
+          options: {
+            shouldCreateUser: true,
+            data: { terms_accepted_at: termsAcceptedAt, invite_token: inviteToken.trim() || null },
+          },
+        })
+        if (otpError) throw otpError
+        setOtpSent(true)
+        setSuccessMessage('Enter the 6-digit code from your email.')
+        return
+      }
+      const { data, error: signUpError } = await supabase.auth.verifyOtp({
         email,
-        password,
-        options: { data: { terms_accepted_at: termsAcceptedAt, invite_token: inviteToken.trim() || null } },
+        token: otp.trim(),
+        type: 'email',
       })
 
       if (signUpError) throw signUpError
@@ -126,7 +160,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
         const now = new Date().toISOString()
         const profileFields = {
           date_of_birth: dateOfBirth,
-          is_guardian: isMinor ? false : isGuardian,
+          is_guardian: false,
           terms_agreed_at: now,
           terms_version: 1,
           privacy_agreed_at: now,
@@ -149,7 +183,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
             body: JSON.stringify({
               termsAcceptedAt,
               dateOfBirth,
-              isGuardian: isMinor ? false : isGuardian,
+              isGuardian: false,
               termsAgreedAt: now,
               termsVersion: 1,
               privacyAgreedAt: now,
@@ -168,37 +202,27 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
         }
       }
 
-      setSuccessMessage('Account created. Check your email for a confirmation link to finish signing in.')
+      const access = data.session?.access_token
+      if (access) {
+        const devices = await registerThisDevice(access)
+        if (devices.blocked) {
+          setPendingToken(access)
+          setDeviceBlock(devices.oldestLabel)
+          return
+        }
+      }
+      setSuccessMessage('Account created.')
       setEmail('')
-      setPassword('')
       setDateOfBirth('')
-      setIsGuardian(false)
+      setOtp('')
+      setOtpSent(false)
       setAgreedToTerms(false)
+      if (window.location.pathname === '/signup') window.location.assign('/')
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.'
       setError(message)
     } finally {
       setLoading(false)
-    }
-  }
-
-  const handleForgotPassword = async () => {
-    setError(null)
-    setSuccessMessage(null)
-    const trimmed = email.trim()
-    if (!trimmed) {
-      setError('Enter your email above first, then click Forgot password.')
-      return
-    }
-    setResetSending(true)
-    try {
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(trimmed, {
-        redirectTo: `${window.location.origin}/account?reset=1`,
-      })
-      if (resetError) setError(resetError.message)
-      else setSuccessMessage('Password reset email sent. Check your inbox.')
-    } finally {
-      setResetSending(false)
     }
   }
 
@@ -208,9 +232,20 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
     setLoading(true)
 
     try {
-      const { data, error: signInError } = await supabase.auth.signInWithPassword({
+      if (!otpSent) {
+        const { error: otpError } = await supabase.auth.signInWithOtp({
+          email,
+          options: { shouldCreateUser: false },
+        })
+        if (otpError) throw otpError
+        setOtpSent(true)
+        setSuccessMessage('Enter the 6-digit code from your email.')
+        return
+      }
+      const { data, error: signInError } = await supabase.auth.verifyOtp({
         email,
-        password,
+        token: otp.trim(),
+        type: 'email',
       })
 
       if (signInError) throw signInError
@@ -218,9 +253,15 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
         setError('Sign-in did not start a session. Try again.')
         return
       }
+      const devices = await registerThisDevice(data.session.access_token)
+      if (devices.blocked) {
+        setPendingToken(data.session.access_token)
+        setDeviceBlock(devices.oldestLabel)
+        return
+      }
       if (window.location.pathname === '/signup') window.location.assign('/')
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Invalid email or password.'
+      const message = err instanceof Error ? err.message : 'That code did not work. Try again.'
       setError(message)
     } finally {
       setLoading(false)
@@ -321,25 +362,23 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
                 />
               </div>
 
-              {/* Password */}
-              <div>
-                <label htmlFor="password" className="block text-xs font-semibold text-[#3a3a3a] mb-1.5 uppercase tracking-wide">
-                  Password
-                </label>
-                <input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
-                  placeholder={mode === 'signup' ? 'At least 8 characters' : 'Your password'}
-                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  required
-                />
-                {mode === 'signup' && password.length > 0 && password.length < 8 && (
-                  <p className="text-xs text-[#a04545] mt-1">Password must be at least 8 characters.</p>
-                )}
-              </div>
+              {otpSent ? (
+                <div>
+                  <label htmlFor="otp" className="block text-xs font-semibold text-[#3a3a3a] mb-1.5 uppercase tracking-wide">
+                    6-digit email code
+                  </label>
+                  <input
+                    id="otp"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e] focus:ring-1 focus:ring-[#2d4a3e] transition-colors"
+                    placeholder="123456"
+                    required
+                  />
+                </div>
+              ) : null}
 
               {/* Signup-only fields */}
               {mode === 'signup' && (
@@ -360,22 +399,9 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
                     />
                   </div>
 
-                  {/* Guardian checkbox — only appears if user is under 18 */}
-                  {isMinor && (
-                    <div className="p-3 bg-[#fef7e6] border border-[#f0d99a] rounded-md">
-                      <label className="flex items-start gap-2 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={isGuardian}
-                          onChange={(e) => setIsGuardian(e.target.checked)}
-                          className="mt-0.5 w-4 h-4 accent-[#2d4a3e]"
-                        />
-                        <span className="text-xs text-[#5c4a1f] leading-relaxed">
-                          I confirm that my parent or legal guardian is present and has agreed to these Terms on my behalf.
-                        </span>
-                      </label>
-                    </div>
-                  )}
+                  {isMinor ? (
+                    <p className="text-xs text-[#a04545]">You must be 18 or older to create an account. Parents can add a child&apos;s Cabinet inside their own account.</p>
+                  ) : null}
 
                   <div>
                     <label htmlFor="invite" className="block text-xs font-semibold text-[#3a3a3a] mb-1.5 uppercase tracking-wide">
@@ -434,24 +460,28 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
                 className="w-full py-3 bg-[#2d4a3e] text-white text-sm font-semibold rounded-md hover:bg-[#1f3329] disabled:bg-[#c0bdb1] disabled:cursor-not-allowed transition-colors"
               >
                 {loading
-                  ? (mode === 'signup' ? 'Creating account...' : 'Logging in...')
-                  : (mode === 'signup' ? 'Create Account' : 'Log In')}
+                  ? (otpSent ? 'Checking code...' : 'Sending code...')
+                  : (otpSent ? 'Verify code' : (mode === 'signup' ? 'Email me a code' : 'Email me a code'))}
               </button>
-
-              {/* Forgot password — only on login */}
-              {mode === 'login' && (
-                <div className="text-center pt-2">
-                  <button
-                    type="button"
-                    onClick={() => { void handleForgotPassword() }}
-                    disabled={resetSending}
-                    className="text-xs text-[#2d4a3e] underline hover:text-[#1f3329] disabled:text-[#9a9a9a] disabled:no-underline disabled:cursor-not-allowed"
-                  >
-                    {resetSending ? 'Sending reset email...' : 'Forgot your password?'}
-                  </button>
-                </div>
-              )}
             </form>
+            {deviceBlock ? (
+              <DeviceLimitModal
+                oldestLabel={deviceBlock}
+                onCancel={() => {
+                  setDeviceBlock(null)
+                  void supabase.auth.signOut()
+                }}
+                onContinue={() => {
+                  if (!pendingToken) return
+                  void registerThisDevice(pendingToken, true).then((result) => {
+                    if (!result.blocked) {
+                      setDeviceBlock(null)
+                      if (window.location.pathname === '/signup') window.location.assign('/')
+                    }
+                  })
+                }}
+              />
+            ) : null}
           </div>
         </div>
 
