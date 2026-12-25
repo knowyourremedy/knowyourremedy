@@ -12,6 +12,8 @@ import { normalizeProfileName } from '@/lib/account/profileName'
 import { deleteProfileCabinet } from '@/lib/account/syncCabinetHistory'
 import { clearLocalAccountData } from '@/lib/scan-preview/previewClient'
 import { supabase } from '@/lib/supabase'
+import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal'
+import { deviceId } from '@/lib/account/devices'
 
 type Profile = {
   id: string
@@ -65,6 +67,8 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
   const [deleteText, setDeleteText] = useState('')
   const [deleteError, setDeleteError] = useState('')
   const [deleting, setDeleting] = useState(false)
+  const [devices, setDevices] = useState<{ id: string; label: string; device_id: string }[]>([])
+  const [devicesReady, setDevicesReady] = useState(false)
 
   useEffect(() => {
     const loadData = async () => {
@@ -85,6 +89,12 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
         const gate = await fetch('/api/master', { headers: { Authorization: `Bearer ${access}` } })
         const body = await gate.json() as { master?: boolean }
         setIsAdmin(Boolean(body.master))
+        const deviceRes = await fetch('/api/account/devices', { headers: { Authorization: `Bearer ${access}` } })
+        const deviceBody = await deviceRes.json().catch(() => ({})) as { ready?: boolean; devices?: { id: string; label: string; device_id: string }[] }
+        if (deviceBody.ready) {
+          setDevicesReady(true)
+          setDevices(deviceBody.devices ?? [])
+        }
         const { data: userRes } = await supabase.auth.getUser()
         const accepted = userRes.user?.user_metadata?.terms_accepted_at
         if (typeof accepted === 'string') {
@@ -349,6 +359,44 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
 
         </section>
 
+        <section className="mb-10">
+          <h2 className="text-xl font-serif text-[#1a1a1a] mb-2">
+            Signed-in devices ({devicesReady ? `${devices.length} of 3` : '—'})
+          </h2>
+          {!devicesReady ? (
+            <p className="text-sm text-[#6b6b6b]">Device limits apply after the account update is in place.</p>
+          ) : devices.length === 0 ? (
+            <p className="text-sm text-[#6b6b6b]">No other signed-in devices are listed yet.</p>
+          ) : (
+            <div className="bg-white border border-[#e5e3dc] rounded-lg divide-y divide-[#e5e3dc]">
+              {devices.map((device) => (
+                <div key={device.id} className="px-4 py-3 flex items-center justify-between gap-3">
+                  <p className="text-sm text-[#1a1a1a]">{device.label}{device.device_id === deviceId() ? ' · this device' : ''}</p>
+                  <button
+                    type="button"
+                    className="text-xs px-3 py-1.5 bg-white border border-[#d4d1c5] rounded-md"
+                    onClick={() => {
+                      void supabase.auth.getSession().then(async ({ data }) => {
+                        const token = data.session?.access_token
+                        if (!token) return
+                        await fetch('/api/account/devices', {
+                          method: 'DELETE',
+                          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ signOutId: device.id }),
+                        })
+                        setDevices((current) => current.filter((row) => row.id !== device.id))
+                        if (device.device_id === deviceId()) await supabase.auth.signOut()
+                      })
+                    }}
+                  >
+                    Sign out
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
         {/* Account settings */}
         <section className="mb-10 pt-8 border-t border-[#e5e3dc]">
           <h2 className="text-xl font-serif text-[#1a1a1a] mb-4">
@@ -528,8 +576,10 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
 
         {/* Add Profile Modal */}
         {showAddProfile && (
-          <AddProfileModal
+          <AddFamilyMemberModal
             userId={userId}
+            profiles={familyProfiles}
+            masterExempt={isAdmin}
             onClose={() => setShowAddProfile(false)}
             onSaved={(profileId) => {
               if (profileId) queueGuide(`profile:${profileId}`)
@@ -718,169 +768,6 @@ function FamilyProfileCard({ userId, profile, onUpdate }: { userId: string; prof
           </button>
         </div>
       )}
-    </div>
-  )
-}
-
-// ===========================================================================
-// AddProfileModal — popup form for adding a new family member
-// ===========================================================================
-
-function AddProfileModal({
-  userId,
-  onClose,
-  onSaved,
-}: {
-  userId: string
-  onClose: () => void
-  onSaved: (profileId: string | null) => void
-}) {
-  const [name, setName] = useState('')
-  const [dob, setDob] = useState('')
-  const [weight, setWeight] = useState('')
-  const [relationship, setRelationship] = useState('')
-  const [isPregnant, setIsPregnant] = useState(false)
-  const [saving, setSaving] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError(null)
-    setSaving(true)
-
-    const { data: inserted, error: insertError } = await supabase
-      .from('family_profiles')
-      .insert({
-        user_id: userId,
-        name: name.trim(),
-        date_of_birth: dob || null,
-        weight_lbs: weight ? parseFloat(weight) : null,
-        relationship: relationship || null,
-        is_pregnant: isPregnant,
-      })
-      .select('id')
-      .single()
-
-    setSaving(false)
-
-    if (insertError) {
-      setError(insertError.message)
-    } else {
-      onSaved(typeof inserted?.id === 'string' ? inserted.id : null)
-    }
-  }
-
-  return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
-        <div className="p-6 border-b border-[#e5e3dc]">
-          <h3 className="text-lg font-serif text-[#1a1a1a]">Add a profile</h3>
-          <p className="text-xs text-[#6b6b6b] mt-1">For yourself or a family member.</p>
-        </div>
-
-        <form onSubmit={handleSave} className="p-6 space-y-4">
-
-          {error && (
-            <div className="p-3 bg-[#fdecea] border border-[#f5c6c1] rounded-md">
-              <p className="text-xs text-[#8a2a1f]">{error}</p>
-            </div>
-          )}
-
-          <div>
-            <label className="block text-xs font-semibold text-[#3a3a3a] mb-1.5 uppercase tracking-wide">
-              Name <span className="text-[#c0392b]">*</span>
-            </label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e]"
-              placeholder="e.g. Sarah, Dad, Emma"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-[#3a3a3a] mb-1.5 uppercase tracking-wide">
-              Relationship
-            </label>
-            <select
-              value={relationship}
-              onChange={(e) => setRelationship(e.target.value)}
-              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e] bg-white"
-            >
-              <option value="">Select...</option>
-              <option value="self">Self</option>
-              <option value="spouse">Spouse / partner</option>
-              <option value="child">Child</option>
-              <option value="parent">Parent</option>
-              <option value="sibling">Sibling</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-[#3a3a3a] mb-1.5 uppercase tracking-wide">
-              Date of birth
-            </label>
-            <input
-              type="date"
-              value={dob}
-              onChange={(e) => setDob(e.target.value)}
-              max={new Date().toISOString().split('T')[0]}
-              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e]"
-            />
-            <p className="text-xs text-[#8b8b8b] mt-1">Helps tailor age-appropriate picks.</p>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-[#3a3a3a] mb-1.5 uppercase tracking-wide">
-              Weight (lbs)
-            </label>
-            <input
-              type="number"
-              step="0.1"
-              value={weight}
-              onChange={(e) => setWeight(e.target.value)}
-              className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base focus:outline-none focus:border-[#2d4a3e]"
-              placeholder="e.g. 35"
-            />
-            <p className="text-xs text-[#8b8b8b] mt-1">Optional.</p>
-          </div>
-
-          <div className="p-3 bg-[#fafaf7] border border-[#e5e3dc] rounded-md">
-            <label className="flex items-start gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={isPregnant}
-                onChange={(e) => setIsPregnant(e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-[#2d4a3e]"
-              />
-              <span className="text-xs text-[#3a3a3a] leading-relaxed">
-                Currently pregnant — flag pregnancy-unsafe products for this profile.
-              </span>
-            </label>
-          </div>
-
-          <div className="flex gap-2 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              className="flex-1 py-2.5 border border-[#d4d1c5] text-[#3a3a3a] text-sm font-medium rounded-md hover:bg-[#fafaf7] transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={!name.trim() || saving}
-              className="flex-1 py-2.5 bg-[#2d4a3e] text-white text-sm font-semibold rounded-md hover:bg-[#1f3329] disabled:bg-[#c0bdb1] disabled:cursor-not-allowed transition-colors"
-            >
-              {saving ? 'Saving...' : 'Save Profile'}
-            </button>
-          </div>
-
-        </form>
-      </div>
     </div>
   )
 }

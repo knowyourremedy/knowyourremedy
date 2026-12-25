@@ -7,6 +7,7 @@ import {
   type CabinetScope,
 } from '@/lib/account/familyCabinet';
 import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
+import { noteNamespacedSave } from '@/lib/account/cabinetLinks';
 import {
   loadPreviewCabinetIds,
   loadPreviewViewed,
@@ -157,14 +158,18 @@ export function startAccountSync(
 
     const remoteCabinet = (cabinetRes.data ?? []) as CabinetRow[];
     const remoteHistory = (historyRes.data ?? []) as HistoryRow[];
-    const scopedKeys = rawKeysInScope(remoteCabinet.map((row) => row.item_key), scope);
+    const scopedKeys = scope.profileId
+      ? rawKeysInScope(remoteCabinet.map((row) => row.item_key), scope)
+      : remoteCabinet.map((row) => parseCabinetKey(row.item_key).rawKey);
     const productIds = new Set(mergeLocal ? loadPreviewCabinetIds() : []);
     const savedIds = new Set(mergeLocal ? loadSavedScanIds() : []);
     const starred = new Map((mergeLocal ? loadStarredScans() : []).map((item) => [item.id, item]));
     const allowed = new Set(scopedKeys);
     for (const row of remoteCabinet) {
-      const rawKey = rawKeysInScope([row.item_key], scope)[0];
+      const parsed = parseCabinetKey(row.item_key);
+      const rawKey = scope.profileId ? rawKeysInScope([row.item_key], scope)[0] : parsed.rawKey;
       if (!rawKey || !allowed.has(rawKey)) continue;
+      if (parsed.profileId) noteNamespacedSave(userId, parsed.rawKey, parsed.profileId);
       if (row.kind === 'product') productIds.add(rawKey);
       if (row.kind === 'scan') {
         savedIds.add(rawKey);
@@ -233,7 +238,7 @@ function cabinetFromRows(rows: CabinetRow[], scope: CabinetScope) {
   const savedIds = new Set<string>();
   const starred = new Map<string, PreviouslyScannedItem>();
   for (const row of rows) {
-    const rawKey = rawKeysInScope([row.item_key], scope)[0];
+    const rawKey = scope.profileId ? rawKeysInScope([row.item_key], scope)[0] : parseCabinetKey(row.item_key).rawKey;
     if (!rawKey) continue;
     if (row.kind === 'product') productIds.add(rawKey);
     if (row.kind === 'scan') {

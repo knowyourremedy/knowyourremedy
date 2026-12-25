@@ -9,7 +9,7 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <AppShell>
-    <LegalPageLayout title="Terms of Service" lastUpdated="December 17, 2026">
+    <LegalPageLayout title="Terms of Service" lastUpdated="December 25, 2026">
 
       <p>
         These Terms of Service (&ldquo;Terms&rdquo;) are a contract between you and Know Your Remedy (&ldquo;Know Your Remedy,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) for the website at KnowYourRemedy.com, including the barcode scanner, search, Medicine Cabinet, Scan History, Instant Grade, and account features (the &ldquo;Services&rdquo;). By using the Services, or by creating an account, you agree to these Terms and to our Privacy Policy. If you do not agree, do not use the Services.
@@ -118,6 +118,9 @@ export default function TermsPage() {
       <p>
         A paid subscription renews each year at the locked early-member rate until you cancel. Cancel before the renewal date if you do not want the next year charged. Cancellation stops future charges. Access continues through the end of the period you already paid for. We do not refund a partial year unless the law or the app store requires it. If you cancel and subscribe again later, the price then in effect applies, not the earlier locked rate. While the service is in soft launch, we do not charge a card on this website. When native apps launch, subscriptions are billed and managed by the Apple App Store or Google Play under that store&rsquo;s payment, renewal, cancellation, and refund rules. Those store terms control the charge.
       </p>
+      <p>
+        <strong>Household Cabinets and devices.</strong> Paid subscriptions and founding accounts may keep up to 2 adult Cabinets (18 and older, including the account holder) and unlimited child Cabinets for kids under 18. A child Cabinet is a parent- or guardian-managed household note on the adult account. It is not a separate login. An account may stay signed in on up to 3 devices at the same time. A fourth sign-in may ask you to sign out an earlier device. Sign-in uses a 6-digit code sent to the account email. Do not share the login outside your household.
+      </p>
 
       <h2>10. Acceptable use</h2>
       <p>
@@ -128,6 +131,7 @@ export default function TermsPage() {
         <li>Send automated or high-volume Instant Grade or account requests, or try to bypass a limit</li>
         <li>Interfere with the Services, probe them without permission, or upload malware</li>
         <li>Use the Services to harm someone, to impersonate a brand, or to submit a photo you do not have rights to</li>
+        <li>Share your account login outside your household or bypass Cabinet or device limits.</li>
       </ul>
       <p>
         We may suspend or close an account that breaks these rules, including a founding account.

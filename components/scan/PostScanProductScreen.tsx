@@ -53,7 +53,7 @@ type Props = {
   onRemember?: (record: RatingRecord) => void;
   onBack?: () => void;
   saved?: boolean;
-  onToggleSaved?: (id: string) => boolean;
+  onToggleSaved?: (id: string) => boolean | 'picker';
   onToast?: (message: string) => void;
   onScanAnother?: () => void;
   photoNote?: string;
@@ -1146,6 +1146,7 @@ export default function PostScanProductScreen({
     const next = onToggleSaved
       ? onToggleSaved(record.id)
       : togglePreviewCabinetId(record.id).saved;
+    if (next === 'picker') return;
     setSavedLocal(next);
     setStarBounce(true);
     window.setTimeout(() => setStarBounce(false), 280);

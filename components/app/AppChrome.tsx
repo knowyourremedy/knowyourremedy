@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
-import { FamilyProfileMenu } from '@/components/account/FamilyProfileControls';
 import { openQuickGuide } from '@/components/app/QuickGuide';
 import { HEADER_CONTENT_ROW_PX } from '@/lib/account/profileName';
 import { readSession } from '@/lib/account/readSession';
@@ -100,7 +99,6 @@ export function AppHeader({
           <KnowYourRemedyWordmark size="clamp(0.84rem, 4.15vw, 1.18rem)" />
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4, minWidth: 0, overflow: 'hidden' }}>
-          <FamilyProfileMenu />
           <button
             type="button"
             aria-label="Help"
