@@ -3,7 +3,8 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { gtinCheckDigitOk, labelFromStoredRead, planBarcodeLink, type BarcodeLinkRow } from '../lib/scan/barcodeLink';
+import { gtinCheckDigitOk, labelFromStoredRead, planBarcodeLink, titleCountBlocks, type BarcodeLinkRow } from '../lib/scan/barcodeLink';
+import { titlePackCount } from '../lib/scan/catalogMatch';
 import { postBarcodeLink } from '../app/api/barcode-link/route';
 
 function withPrefix(brand: string, rows: BarcodeLinkRow[]): BarcodeLinkRow[] {
@@ -53,7 +54,7 @@ const countMismatch = planBarcodeLink(code, { ...label, productName: 'Colace Reg
 ]);
 assert.equal(countMismatch.action, 'propose');
 if (countMismatch.action === 'propose') {
-  assert.match(countMismatch.reason, /Count differs: label 60, row 120/);
+  assert.match(countMismatch.reason, /Count differs: label 60, title says 120/);
   assert.equal(countMismatch.candidates[0].fields.sizeCount, false);
   assert.equal(countMismatch.candidates[0].fields.actives, true);
 }
@@ -67,7 +68,20 @@ assert.equal(duplicate.action, 'skip');
 const filled = planBarcodeLink(code, { ...label, productName: 'Colace Regular Strength Stool Softener 60 capsules' }, [
   row({ id: 'colace-60', productName: 'Colace Regular Strength Stool Softener 60 capsules', barcode: '012345678905' }),
 ]);
-assert.equal(filled.action, 'skip');
+assert.equal(filled.action, 'propose');
+const masterFilled = planBarcodeLink(code, { ...label, count: '60', productName: 'Colace Regular Strength Stool Softener' }, withPrefix('Colace', [
+  row({ id: 'colace-60', productName: 'Colace Regular Strength Stool Softener 60 capsules', barcode: '012345678905' }),
+]), { masterAuto: true });
+assert.equal(masterFilled.action, 'auto');
+const masterOff = planBarcodeLink(code, { ...label, count: '60', productName: 'Colace Regular Strength Stool Softener' }, withPrefix('Colace', [
+  row({ id: 'colace-60', productName: 'Colace Regular Strength Stool Softener 60 capsules' }),
+]));
+assert.equal(masterOff.action, 'auto');
+const titleMismatch = planBarcodeLink(code, { ...label, count: '120', productName: 'Colace Regular Strength Stool Softener' }, [
+  row({ id: 'colace-60ct', productName: 'Colace Regular Strength Stool Softener 60ct', barcode: '012345678905' }),
+]);
+assert.equal(titleMismatch.action, 'propose');
+if (titleMismatch.action === 'propose') assert.match(titleMismatch.reason, /title says 60/);
 
 const asin = planBarcodeLink('X001234567', label, [
   row({ id: 'colace-60', productName: 'Colace Regular Strength Stool Softener 60 capsules' }),
@@ -182,7 +196,10 @@ assert.doesNotMatch(master, /allowed\.length === 1/);
 assert.match(master, /requireMaster\(request\)/);
 assert.match(photos, /requireMaster\(request\)/);
 assert.match(photos, /createSignedUrl/);
-assert.match(master, /link_source: 'master_approved'/);
+assert.match(master, /source: 'master_approved'/);
+assert.match(master, /appendBarcodeWithCount/);
+assert.match(readFileSync('app/api/master/barcode-add/route.ts', 'utf8'), /requireMaster\(request\)/);
+assert.match(readFileSync('app/api/master/barcode-catalog/route.ts', 'utf8'), /requireMaster\(request\)/);
 
 const storedRead = {
   id: 'read-1',
@@ -262,6 +279,13 @@ const replay = await postBarcodeLink(new Request('https://knowyourremedy.test/ap
 assert.equal((await replay.json() as { action?: string }).action, 'skip');
 assert.equal(rpc.length, 0);
 }
+
+assert.equal(titlePackCount('Solaray CranActin Cranberry Extract 400mg (60ct)'), 60);
+assert.equal(titlePackCount('Cranberry Fruit'), null);
+assert.equal(titleCountBlocks('Solaray CranActin Cranberry Extract 400mg (60ct)', '120 capsules'), true);
+assert.equal(titleCountBlocks('Cranberry Fruit', '90 capsules'), false);
+assert.equal(titleCountBlocks('Colace 60 capsules', '60'), false);
+assert.equal(gtinCheckDigitOk('036000291452'), true);
 
 craftedRequest().then(() => {
   console.log('barcode link check ok');

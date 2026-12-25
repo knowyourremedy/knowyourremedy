@@ -150,13 +150,21 @@ async function readLabel(photos: Photos, headers: HeadersInit, upc: string): Pro
   return { status: 'ok', read: parsed, linkRef: typeof payload.linkRef === 'string' ? payload.linkRef : '' };
 }
 
-async function considerBarcodeLink(headers: HeadersInit, linkRef: string) {
+async function considerBarcodeLink(headers: HeadersInit, linkRef: string, masterScan = false) {
   if (!linkRef) return;
+  let autoAdd = true;
+  if (masterScan) {
+    try {
+      autoAdd = window.localStorage.getItem('kyr_master_auto_add_barcode') !== '0';
+    } catch {
+      autoAdd = true;
+    }
+  }
   try {
     await fetch('/api/barcode-link', {
       method: 'POST',
       headers: { ...headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ref: linkRef }),
+      body: JSON.stringify(masterScan ? { ref: linkRef, autoAdd } : { ref: linkRef }),
     });
   } catch {
     // The shopper still lands on the product page or the instant grade.
@@ -357,7 +365,7 @@ export default function InstantGradeFlow({
           });
           if (match) {
             title = instantGradeTitle(read);
-            await considerBarcodeLink(headers, outcome.linkRef);
+            await considerBarcodeLink(headers, outcome.linkRef, isMaster);
             rememberPreviouslyScanned({
               id: `${upc}-${Date.now()}`,
               upc,
@@ -443,7 +451,7 @@ export default function InstantGradeFlow({
       ...(gradeNoteText ? { honestNote: gradeNoteText } : {}),
       ...(graded ? {} : { blocked: blockedLines }),
     });
-    if (headers && linkRef) await considerBarcodeLink(headers, linkRef);
+    if (headers && linkRef) await considerBarcodeLink(headers, linkRef, isMaster);
     if (headers) {
       try {
         await savePrivateInbox(photosForRead, upc, graded, lines, headers, {

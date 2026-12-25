@@ -76,6 +76,15 @@ function strengthNumbers(text: string): number[] {
   return found;
 }
 
+/** Pack count written in a title, such as 60ct, 120 capsules, or (60ct). A strength like 400mg is not a count. */
+export function titlePackCount(title: string): number | null {
+  const match = title.match(/\b(\d{1,4})\s*(?:ct|counts?|capsules?|tablets?|softgels?|gummies|gummy|caplets?|veg\s*caps?|vcaps?|pieces?)\b/i)
+    ?? title.match(/\((\d{1,4})\s*ct\)/i);
+  if (!match) return null;
+  const value = Number(match[1]);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
 /** Base dose form. Quick-dissolve and coated still count as tablet. */
 export function baseForm(form: string): string {
   const n = singularForm(form);

@@ -66,7 +66,7 @@ function PhotoPair({ beforeUrl, afterUrl }: { beforeUrl: string; afterUrl: strin
   );
 }
 
-export default function AutoLinkedBarcodes({ onBack }: { onBack: () => void }) {
+export default function AutoLinkedBarcodes({ onBack, embedded = false }: { onBack: () => void; embedded?: boolean }) {
   const [range, setRange] = useState<Range>('week');
   const [rows, setRows] = useState<LinkedRow[]>([]);
   const [total, setTotal] = useState(0);
@@ -128,7 +128,7 @@ export default function AutoLinkedBarcodes({ onBack }: { onBack: () => void }) {
 
   return (
     <section>
-      <button type="button" onClick={onBack} className="text-sm font-semibold text-[#2d4a3e] mb-2">‹ Master</button>
+      {embedded ? null : <button type="button" onClick={onBack} className="text-sm font-semibold text-[#2d4a3e] mb-2">‹ Master</button>}
       <div className="flex items-center gap-2 mb-1">
         <h2 className="font-serif text-[1.7rem] leading-tight">Auto-linked barcodes</h2>
         <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-[#2d4a3e] px-2 text-sm font-bold text-white">{total}</span>

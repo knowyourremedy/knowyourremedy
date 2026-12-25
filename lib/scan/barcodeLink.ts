@@ -1,5 +1,5 @@
 import { isAmazonFnsku } from '@/lib/scan/amazonFnsku';
-import { baseForm } from '@/lib/scan/catalogMatch';
+import { baseForm, titlePackCount } from '@/lib/scan/catalogMatch';
 import { storedBarcodeMatches } from '@/lib/scan/liveCatalog';
 
 export type BarcodeLinkLabel = {
@@ -184,6 +184,10 @@ function sizeCompare(label: BarcodeLinkLabel, row: BarcodeLinkRow): { match: boo
   const rowWeight = weightOunces(row.form ?? '', row.productName);
   const labelMeasures = [...readMeasures(label.count, labelWeight), ...readMeasures(label.productName, labelWeight)];
   const rowMeasures = readMeasures(row.productName, rowWeight);
+  const titleCount = titlePackCount(row.productName);
+  if (titleCount != null && !rowMeasures.some((item) => item.kind === 'count' && item.value === titleCount)) {
+    rowMeasures.push({ kind: 'count', value: titleCount });
+  }
   const phrases = {
     label: shortSize(label.count) || shortSize(label.productName),
     row: shortSize(row.productName),
@@ -322,7 +326,7 @@ function reasonFor(candidates: ScoredCandidate[]): string {
   if (fields.sizeCount === false && fields.labelCount && fields.rowCount) {
     const labelNumber = fields.labelCount.match(/\d+/)?.[0] ?? fields.labelCount;
     const rowNumber = fields.rowCount.match(/\d+/)?.[0] ?? fields.rowCount;
-    return `Count differs: label ${labelNumber}, row ${rowNumber}`;
+    return `Count differs: label ${labelNumber}, title says ${rowNumber}`;
   }
   if (fields.sizeCount == null) return 'Count not read from the label.';
   if (!fields.name) return 'The product name has an extra or missing word.';
@@ -331,33 +335,54 @@ function reasonFor(candidates: ScoredCandidate[]): string {
   return 'A field on the label does not match the row.';
 }
 
+export function titleCountBlocks(title: string, countText: string): boolean {
+  const titleCount = titlePackCount(title);
+  if (titleCount == null) return false;
+  const labelCount = readMeasures(countText).find((item) => item.kind === 'count')?.value
+    ?? titlePackCount(countText);
+  if (labelCount == null) return false;
+  return labelCount !== titleCount;
+}
+
 /**
- * Exact empty-barcode rows can be linked. A close row becomes a proposal.
- * A code already stored on any row, or a row that already has a barcode, is left alone.
+ * Exact empty-barcode rows can be linked. A close row, or a same-brand row that
+ * already has a different barcode, becomes a proposal.
+ * Master auto-add may also append onto one exact already-barcoded row.
+ * A code already stored on any row is left alone.
  */
 export function planBarcodeLink(
   rawCode: string,
   label: BarcodeLinkLabel,
   rows: readonly BarcodeLinkRow[],
+  options?: { masterAuto?: boolean },
 ): BarcodeLinkPlan {
   const code = retailBarcode(rawCode);
   if (!code) return { action: 'skip' };
   if (rows.some((row) => storedBarcodeMatches(row.barcode, code))) return { action: 'skip' };
   const candidates = rows
-    .filter((row) => emptyBarcode(row.barcode))
     .map((row) => ({ row, fields: score(label, row), fit: nameFit(label.productName, row.productName, label.brand) }))
     .filter((item) => item.fields.brand && item.fit !== 'different');
   if (candidates.length === 0 || candidates.length > 2) return { action: 'skip' };
-  if (candidates.length === 1 && allMatch(candidates[0].fields)) {
+  if (candidates.length === 1 && allMatch(candidates[0].fields) && !titleCountBlocks(candidates[0].row.productName, label.count || label.productName)) {
+    const row = candidates[0].row;
+    const canAuto = emptyBarcode(row.barcode) || options?.masterAuto === true;
+    if (!canAuto) {
+      return {
+        action: 'propose',
+        code,
+        candidates: [{ row, fields: candidates[0].fields }],
+        reason: 'This product already has a barcode.',
+      };
+    }
     if (!prefixSeen(code, label.brand, rows)) {
       return {
         action: 'propose',
         code,
-        candidates: [{ row: candidates[0].row, fields: candidates[0].fields }],
+        candidates: [{ row, fields: candidates[0].fields }],
         reason: 'Barcode prefix not seen for this brand',
       };
     }
-    return { action: 'auto', row: candidates[0].row, code };
+    return { action: 'auto', row, code };
   }
   return { action: 'propose', code, candidates, reason: reasonFor(candidates) };
 }

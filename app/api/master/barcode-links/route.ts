@@ -1,7 +1,9 @@
 import { adminClient, requireMaster } from '@/lib/supabase/serverAuth';
+import { appendBarcodeWithCount, countLabelForAppend } from '@/lib/scan/appendBarcode';
+import { titleCountBlocks } from '@/lib/scan/barcodeLink';
 import { recordLogoFrontOffer } from '@/lib/scan/barcodePhotoOffer';
 
-const ROW_COLUMNS = 'id, "productName", brand, barcode, verdict';
+const ROW_COLUMNS = 'id, "productName", brand, barcode, form, verdict';
 
 type MatchResult = {
   rowId?: string;
@@ -69,8 +71,15 @@ export async function GET(request: Request) {
             id,
             productName: typeof record?.productName === 'string' ? record.productName : id,
             brand: typeof record?.brand === 'string' ? record.brand : '',
+            form: typeof record?.form === 'string' ? record.form : '',
+            barcode: typeof record?.barcode === 'string' ? record.barcode : '',
             verdict: typeof record?.verdict === 'string' ? record.verdict : '',
             rowCount: match?.rowCount ?? '',
+            labelCount: match?.labelCount ?? '',
+            titleCountBlocked: titleCountBlocks(
+              typeof record?.productName === 'string' ? record.productName : '',
+              match?.labelCount ?? '',
+            ),
             fields: {
               brand: match?.brand === true,
               name: match?.name === true,
@@ -96,7 +105,7 @@ export async function POST(request: Request) {
   }
   const proposal = await admin
     .from('barcode_link_proposals')
-    .select('id, scanned_code, candidate_row_ids, front_photo_path, status')
+    .select('id, scanned_code, candidate_row_ids, match_results, front_photo_path, status')
     .eq('id', body.id)
     .maybeSingle();
   if (proposal.error || !proposal.data) return Response.json({ error: 'That proposal was not found.' }, { status: 404 });
@@ -118,26 +127,25 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Pick the catalog row first.' }, { status: 400 });
   }
   const rowId = body.rowId;
-  const linked = await admin.rpc('link_empty_barcode', {
-    row_id: rowId,
+  const record = await admin.from('rating_records').select('id, "productName"').eq('id', rowId).maybeSingle();
+  if (record.error || !record.data) return Response.json({ error: 'That product was not found.' }, { status: 404 });
+  const matches = Array.isArray(proposal.data.match_results) ? proposal.data.match_results as MatchResult[] : [];
+  const match = matches.find((item) => item.rowId === rowId) ?? matches[0];
+  const labelCount = match?.labelCount ?? '';
+  const productName = typeof record.data.productName === 'string' ? record.data.productName : '';
+  if (titleCountBlocks(productName, labelCount)) {
+    return Response.json({ error: 'The title count differs from the label. Skip this link.' }, { status: 409 });
+  }
+  const linked = await appendBarcodeWithCount(admin, {
+    rowId,
     code: proposal.data.scanned_code,
-    link_source: 'master_approved',
-    proposal: proposal.data.id,
+    countLabel: countLabelForAppend(labelCount, productName),
+    source: 'master_approved',
+    proposalId: proposal.data.id,
     actor: master.id,
   });
-  if (linked.error) {
-    if (missingTable(linked.error)) return Response.json({ error: 'Barcode links are not ready yet.' }, { status: 503 });
-    return Response.json({ error: 'Could not add that barcode.' }, { status: 503 });
-  }
-  if (linked.data !== true) {
-    const reason = 'This barcode is already on a row, or that product already has a barcode.';
-    await admin.from('barcode_link_proposals').update({
-      status: 'rejected',
-      decided_by: master.id,
-      decided_at: now,
-      reject_reason: reason,
-    }).eq('id', body.id).eq('status', 'pending');
-    return Response.json({ ok: false, status: 'rejected', error: reason });
+  if (!linked.ok) {
+    return Response.json({ ok: false, error: linked.error }, { status: 409 });
   }
   await admin.from('barcode_link_proposals').update({
     status: 'approved',

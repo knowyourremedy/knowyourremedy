@@ -324,7 +324,7 @@ export default function MasterInvitesPage() {
           onClick={() => { setTab('links'); setError(''); }}
           className="w-full mb-2 px-3 py-2.5 rounded-xl text-sm font-semibold bg-white border border-[#dad2c3] text-[#3a3a3a] inline-flex items-center justify-center gap-2"
         >
-          Proposed barcode links
+          Barcode links
           {counts.links > 0 ? <span className="min-w-5 px-1.5 rounded-full bg-[#2d4a3e] text-white text-[11px] leading-5 font-bold">{counts.links}</span> : null}
         </button>
         <button
