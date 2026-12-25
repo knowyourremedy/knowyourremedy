@@ -1,6 +1,8 @@
 import { AUTO_LINK_DAILY_LIMIT, labelFromStoredRead, planBarcodeLink, type BarcodeLinkPlan, type BarcodeLinkRow, type ScoredCandidate } from '@/lib/scan/barcodeLink';
 import { recordLogoFrontOffer } from '@/lib/scan/barcodePhotoOffer';
 import { barcodeLookupKeys } from '@/lib/scan/liveCatalog';
+import { isMaster } from '@/lib/auth/master';
+import { appendBarcodeWithCount, countLabelForAppend } from '@/lib/scan/appendBarcode';
 import { adminClient, bearerUser } from '@/lib/supabase/serverAuth';
 
 const COLUMNS = 'id, "productName", brand, barcode, form, "activeIngredients", "inactiveIngredients"';
@@ -88,8 +90,10 @@ export async function postBarcodeLink(request: Request, injected?: {
   if (!user) return Response.json({ error: 'Sign in first.' }, { status: 401 });
   const admin = injected?.admin ?? adminClient();
   if (!admin) return Response.json({ action: 'skip' });
-  const body = await request.json().catch(() => ({})) as { ref?: string };
+  const body = await request.json().catch(() => ({})) as { ref?: string; autoAdd?: boolean };
   const ref = typeof body.ref === 'string' ? body.ref : '';
+  const master = isMaster(user.email);
+  const masterAuto = master && body.autoAdd !== false;
   if (!ref) return Response.json({ action: 'skip' });
   const stored = await admin
     .from('barcode_link_reads')
@@ -116,7 +120,15 @@ export async function postBarcodeLink(request: Request, injected?: {
   if (brandRows.error || takenRows.error) return Response.json({ action: 'skip' });
   const byId = new Map<string, BarcodeLinkRow>();
   for (const row of [...brandRows.rows, ...takenRows.rows]) byId.set(row.id, row);
-  let plan: BarcodeLinkPlan = planBarcodeLink(facts.code, facts.label, [...byId.values()]);
+  let plan: BarcodeLinkPlan = planBarcodeLink(facts.code, facts.label, [...byId.values()], { masterAuto });
+  if (plan.action === 'auto' && master && body.autoAdd === false) {
+    plan = {
+      action: 'propose',
+      code: plan.code,
+      candidates: [{ row: plan.row, fields: { brand: true, name: true, sizeCount: true, actives: true, inactives: true, labelCount: '', rowCount: '' } }],
+      reason: 'Auto-add is off for this Master scan.',
+    };
+  }
   if (plan.action === 'auto') {
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
     const recent = await admin
@@ -136,14 +148,26 @@ export async function postBarcodeLink(request: Request, injected?: {
   }
   if (plan.action === 'skip') return Response.json({ action: 'skip' });
   if (plan.action === 'auto') {
-    const linked = await admin.rpc('link_empty_barcode', {
-      row_id: plan.row.id,
-      code: plan.code,
-      link_source: 'auto',
-      proposal: null,
-      actor: user.id,
-    });
-    if (linked.error || linked.data !== true) return Response.json({ action: 'skip' });
+    if (masterAuto) {
+      const linked = await appendBarcodeWithCount(admin, {
+        rowId: plan.row.id,
+        code: plan.code,
+        countLabel: countLabelForAppend(facts.label.count, plan.row.productName),
+        source: 'auto',
+        proposalId: null,
+        actor: user.id,
+      });
+      if (!linked.ok) return Response.json({ action: 'skip' });
+    } else {
+      const linked = await admin.rpc('link_empty_barcode', {
+        row_id: plan.row.id,
+        code: plan.code,
+        link_source: 'auto',
+        proposal: null,
+        actor: user.id,
+      });
+      if (linked.error || linked.data !== true) return Response.json({ action: 'skip' });
+    }
     await recordLogoFrontOffer(admin, {
       rowId: plan.row.id,
       barcode: plan.code,
