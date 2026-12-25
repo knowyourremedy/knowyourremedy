@@ -256,7 +256,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
         {!isAdmin && profile?.plan_status !== 'founding_free' ? (
         <div className="mb-8 p-5 bg-[#f4f1ea] border border-[#d9d4c5] rounded-xl">
           <p className="text-sm text-[#1a1a1a] leading-relaxed">
-            Early member rate: $10/year — locked in as long as you stay subscribed.
+            Early member rate: $10 a YEAR — locked in as long as you stay subscribed.
           </p>
           <p className="text-sm text-[#3a3a3a] leading-relaxed mt-2">
             7-day free trial. Cancel anytime. Billing will use the Apple App Store and Google Play when the native apps launch.

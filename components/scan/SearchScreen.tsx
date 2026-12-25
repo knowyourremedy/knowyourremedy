@@ -881,6 +881,8 @@ export default function SearchScreen({
                       cursor: 'pointer',
                       fontFamily: 'inherit',
                       letterSpacing: '0.01em',
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0,
                     }}
                   >
                     {VERDICT_LABELS[verdict]}
