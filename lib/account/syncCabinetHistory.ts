@@ -7,7 +7,7 @@ import {
   type CabinetScope,
 } from '@/lib/account/familyCabinet';
 import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
-import { noteNamespacedSave } from '@/lib/account/cabinetLinks';
+import { carryOverNamespacedCabinets, type CabinetLinkMap } from '@/lib/account/cabinetLinks';
 import {
   loadPreviewCabinetIds,
   loadPreviewViewed,
@@ -180,11 +180,16 @@ export function startAccountSync(
     const savedIds = new Set(mergeLocal ? loadSavedScanIds() : []);
     const starred = new Map((mergeLocal ? loadStarredScans() : []).map((item) => [item.id, item]));
     const allowed = new Set(scopedKeys);
+    const namespaced: CabinetLinkMap = {};
     for (const row of remoteCabinet) {
       const parsed = parseCabinetKey(row.item_key);
       const rawKey = scope.profileId ? rawKeysInScope([row.item_key], scope)[0] : parsed.rawKey;
       if (!rawKey || !allowed.has(rawKey)) continue;
-      if (parsed.profileId) noteNamespacedSave(userId, parsed.rawKey, parsed.profileId);
+      if (parsed.profileId) {
+        const current = new Set(namespaced[rawKey] ?? []);
+        current.add(parsed.profileId);
+        namespaced[rawKey] = [...current];
+      }
       if (row.kind === 'product') productIds.add(rawKey);
       if (row.kind === 'scan') {
         savedIds.add(rawKey);
@@ -227,6 +232,7 @@ export function startAccountSync(
     });
     applying = false;
     remoteReady = true;
+    await carryOverNamespacedCabinets(userId, namespaced);
     await push(userId);
     if (stopped) return;
     const listen = () => schedule(userId);

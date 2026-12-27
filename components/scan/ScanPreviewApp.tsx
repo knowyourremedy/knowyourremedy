@@ -764,9 +764,14 @@ export default function ScanPreviewApp({
     void refreshCabinetLinks(family.userId).then(() => {
       if (!cancelled) stop = startAccountSync(accessToken);
     });
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void refreshCabinetLinks(family.userId);
+    };
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       cancelled = true;
       stop();
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [accessToken, family.ready, family.userId, profileKey]);
 

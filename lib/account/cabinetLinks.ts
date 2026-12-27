@@ -6,6 +6,7 @@ export type CabinetLinkMap = Record<string, string[]>;
 const listeners = new Set<() => void>();
 let memory: CabinetLinkMap = {};
 let memoryUser: string | null = null;
+const pendingWrites = new Map<string, CabinetLinkMap>();
 
 function storageKey(userId: string): string {
   return `kyr_cabinet_links:${userId}`;
@@ -97,16 +98,41 @@ export async function refreshCabinetLinks(userId: string | null): Promise<void> 
     if (!missingRelation(error)) return;
     return;
   }
-  const next: CabinetLinkMap = { ...local };
+  const remote: CabinetLinkMap = {};
   for (const row of data ?? []) {
     const key = typeof row.item_key === 'string' ? row.item_key : '';
     const profileId = typeof row.family_profile_id === 'string' ? row.family_profile_id : '';
     if (!key || !profileId) continue;
-    const current = new Set(next[key] ?? []);
+    const current = new Set(remote[key] ?? []);
     current.add(profileId);
-    next[key] = [...current];
+    remote[key] = [...current];
   }
-  writeLocal(userId, next);
+  writeLocal(userId, mergeRemoteCabinetLinks(remote, pendingWrites.get(userId) ?? {}));
+}
+
+/** After a successful database load, remote links win except for writes this device has not finished. */
+export function mergeRemoteCabinetLinks(remote: CabinetLinkMap, pending: CabinetLinkMap): CabinetLinkMap {
+  const next: CabinetLinkMap = {};
+  for (const [key, ids] of Object.entries(remote)) {
+    if (ids.length > 0) next[key] = [...ids];
+  }
+  for (const [key, ids] of Object.entries(pending)) {
+    if (ids.length === 0) delete next[key];
+    else next[key] = [...ids];
+  }
+  return next;
+}
+
+function markPending(userId: string, itemKey: string, profileIds: string[]) {
+  const current = { ...(pendingWrites.get(userId) ?? {}) };
+  current[itemKey] = [...profileIds];
+  pendingWrites.set(userId, current);
+}
+
+function clearPending(userId: string, itemKey: string) {
+  const current = { ...(pendingWrites.get(userId) ?? {}) };
+  delete current[itemKey];
+  pendingWrites.set(userId, current);
 }
 
 export async function assignCabinetLinks(userId: string, itemKey: string, profileIds: string[]): Promise<void> {
@@ -115,6 +141,7 @@ export async function assignCabinetLinks(userId: string, itemKey: string, profil
   if (unique.length === 0) delete links[itemKey];
   else links[itemKey] = unique;
   writeLocal(userId, links);
+  markPending(userId, itemKey, unique);
   const existing = await supabase
     .from('user_cabinet_profile_links')
     .select('family_profile_id')
@@ -135,12 +162,33 @@ export async function assignCabinetLinks(userId: string, itemKey: string, profil
       for (const profileId of drop) await dropNamespacedCabinetCopy(userId, itemKey, profileId);
     }
   }
-  if (unique.length === 0) return;
+  if (unique.length === 0) {
+    if (!existing.error || missingRelation(existing.error)) clearPending(userId, itemKey);
+    return;
+  }
   const rows = unique.map((family_profile_id) => ({ user_id: userId, item_key: itemKey, family_profile_id }));
   const { error } = await supabase.from('user_cabinet_profile_links').upsert(rows, { onConflict: 'user_id,item_key,family_profile_id' });
+  if (!error || missingRelation(error)) clearPending(userId, itemKey);
   if (error && !missingRelation(error)) {
     // Local assignment still stands until the table is available.
   }
+}
+
+export async function carryOverNamespacedCabinets(userId: string, namespaced: CabinetLinkMap): Promise<void> {
+  const links = cabinetLinksSnapshot(userId);
+  for (const [itemKey, profileIds] of Object.entries(namespaced)) {
+    const carried = legacyCarryOver(links, itemKey, profileIds);
+    if (!carried) continue;
+    await assignCabinetLinks(userId, itemKey, carried);
+    for (const profileId of carried) await dropNamespacedCabinetCopy(userId, itemKey, profileId);
+  }
+}
+
+/** Carry every legacy namespaced Cabinet once. Existing links mean carryover already happened. */
+export function legacyCarryOver(links: CabinetLinkMap, itemKey: string, profileIds: readonly string[]): string[] | null {
+  if ((links[itemKey] ?? []).length > 0) return null;
+  const unique = [...new Set(profileIds.filter(Boolean))];
+  return unique.length > 0 ? unique : null;
 }
 
 export function cabinetsForSavedItem(itemKey: string, defaultId: string | null, links: CabinetLinkMap): string[] {
@@ -156,6 +204,7 @@ export async function removeCabinetLink(userId: string, itemKey: string, profile
   if (nextIds.length === 0) delete links[itemKey];
   else links[itemKey] = nextIds;
   writeLocal(userId, links);
+  markPending(userId, itemKey, nextIds);
   const { error } = await supabase
     .from('user_cabinet_profile_links')
     .delete()
@@ -166,20 +215,22 @@ export async function removeCabinetLink(userId: string, itemKey: string, profile
     // Keep the local removal.
   }
   await dropNamespacedCabinetCopy(userId, itemKey, profileId);
+  if (!error || missingRelation(error)) clearPending(userId, itemKey);
   return nextIds;
 }
 
 /** A legacy namespaced row can seed a Cabinet only when the bottle has no explicit links yet. */
 export function shouldSeedNamespacedCabinet(links: CabinetLinkMap, itemKey: string, profileId: string): boolean {
-  const assigned = links[itemKey];
-  if (assigned && assigned.length > 0) return false;
-  return Boolean(profileId);
+  return legacyCarryOver(links, itemKey, [profileId]) !== null;
 }
 
 export function noteNamespacedSave(userId: string, itemKey: string, profileId: string) {
   const links = cabinetLinksSnapshot(userId);
-  if (!shouldSeedNamespacedCabinet(links, itemKey, profileId)) return;
-  writeLocal(userId, { ...links, [itemKey]: [profileId] });
+  if ((links[itemKey] ?? []).includes(profileId)) return;
+  if ((links[itemKey] ?? []).length > 0) return;
+  const current = new Set(links[itemKey] ?? []);
+  current.add(profileId);
+  writeLocal(userId, { ...links, [itemKey]: [...current] });
 }
 
 export async function dropNamespacedCabinetCopy(userId: string, itemKey: string, profileId: string): Promise<void> {

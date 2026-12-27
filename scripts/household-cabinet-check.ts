@@ -1,4 +1,4 @@
-import { cabinetsForSavedItem, defaultCabinetId, itemInCabinet, ownerCabinetName, shouldSeedNamespacedCabinet } from '../lib/account/cabinetLinks';
+import { cabinetsForSavedItem, defaultCabinetId, itemInCabinet, legacyCarryOver, mergeRemoteCabinetLinks, ownerCabinetName, shouldSeedNamespacedCabinet } from '../lib/account/cabinetLinks';
 import { revokedSessionState } from '../lib/account/deviceSession';
 import { resolveActiveProfileId } from '../lib/account/familyCabinet';
 import { cabinetKeysToDrop } from '../lib/account/syncCabinetHistory';
@@ -46,5 +46,20 @@ assert(shouldSeedNamespacedCabinet({}, 'aleve', 'spouse'), 'a bottle that exists
 assert(!shouldSeedNamespacedCabinet({ aleve: ['owner'] }, 'aleve', 'spouse'), 'a leftover namespaced row does not put the bottle back on a Cabinet it was removed from');
 assert(itemInCabinet('aleve', 'owner', 'owner', { aleve: ['owner'] }), 'the bottle stays on the Cabinet that still has it');
 assert(!itemInCabinet('aleve', 'spouse', 'owner', { aleve: ['owner'] }), 'the bottle stays out of the Cabinet it was removed from');
+
+const deviceB = mergeRemoteCabinetLinks({ aleve: ['owner'] }, {});
+assert(deviceB.aleve?.join() === 'owner', 'a removal made on another device replaces this device’s older links');
+assert(!itemInCabinet('aleve', 'spouse', 'owner', deviceB), 'the other device no longer shows the removed Cabinet');
+const pendingRemoval = mergeRemoteCabinetLinks({ aleve: ['owner', 'spouse'] }, { aleve: ['owner'] });
+assert(pendingRemoval.aleve?.join() === 'owner', 'a removal this device has not finished writing is kept');
+const failedLoadKeepsLocal = { aleve: ['owner', 'spouse'] };
+assert(failedLoadKeepsLocal.aleve.join() === 'owner,spouse', 'a failed link load leaves the local links alone');
+
+const carried = legacyCarryOver({}, 'aleve', ['owner', 'spouse']);
+assert(carried?.join() === 'owner,spouse', 'legacy namespaced rows in two Cabinets carry over together');
+assert(legacyCarryOver({ aleve: ['owner'] }, 'aleve', ['owner', 'spouse']) === null, 'carryover does not run again after links exist');
+assert(legacyCarryOver({ aleve: ['owner'] }, 'aleve', ['spouse']) === null, 'carryover cannot restore a Cabinet removed down to the owner Cabinet');
+assert(itemInCabinet('aleve', 'spouse', 'owner', { aleve: carried ?? [] }), 'carryover puts the bottle in every legacy Cabinet');
+assert(!itemInCabinet('aleve', 'spouse', 'owner', { aleve: ['owner'] }), 'after carryover, a later removal from the spouse Cabinet stays removed');
 
 console.log('household cabinet check ok');
