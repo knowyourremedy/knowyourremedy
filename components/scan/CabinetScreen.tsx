@@ -425,7 +425,6 @@ function ShelfBay({
                       event.preventDefault();
                       event.stopPropagation();
                       const id = item.kind === 'product' ? item.record.id : item.scan.id;
-                      if (item.kind === 'scan') toggleSavedScanId(id);
                       onUnsave(id);
                     }}
                     style={{
@@ -527,6 +526,8 @@ export default function CabinetScreen({
   activeProfileId,
   onSwitchProfile,
   savedCounts,
+  masterExempt = false,
+  onToggleSaved,
 }: {
   saved: RatingRecord[];
   savedScans: PreviouslyScannedItem[];
@@ -541,6 +542,8 @@ export default function CabinetScreen({
   activeProfileId?: string | null;
   onSwitchProfile?: (direction: 1 | -1) => void;
   savedCounts?: Record<string, number>;
+  masterExempt?: boolean;
+  onToggleSaved?: (id: string) => boolean | 'picker';
 }) {
   const reduced = useReducedMotion();
   const swipe = useRef<{ x: number; y: number } | null>(null);
@@ -589,6 +592,7 @@ export default function CabinetScreen({
         onBack={() => setOpenScan(null)}
         saved
         onToggleSaved={() => {
+          if (onToggleSaved) return onToggleSaved(openScan.id);
           const next = toggleSavedScanId(openScan.id);
           if (!next.saved) onUnsave(openScan.id);
           return next.saved;
@@ -619,8 +623,11 @@ export default function CabinetScreen({
           saved
           showPhotos
           onToggleSaved={() => {
-            toggleSavedScanId(openScan.id);
-            onUnsave(openScan.id);
+            if (onToggleSaved) onToggleSaved(openScan.id);
+            else {
+              toggleSavedScanId(openScan.id);
+              onUnsave(openScan.id);
+            }
             setOpenScan(null);
           }}
           onBack={() => setOpenScan(null)}
@@ -741,6 +748,7 @@ export default function CabinetScreen({
         <AddFamilyMemberModal
           userId={family.userId}
           profiles={cabinets}
+          masterExempt={masterExempt}
           onClose={() => setAddOpen(false)}
           onSaved={() => setAddOpen(false)}
         />

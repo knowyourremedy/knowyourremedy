@@ -51,11 +51,17 @@ export function cabinetLinksSnapshot(userId: string | null): CabinetLinkMap {
   return readLocal(userId);
 }
 
+export const OWNER_PLACEHOLDER_NAME = 'You';
+
 export function defaultCabinetId(profiles: readonly { id: string; relationship?: string | null; created_at: string }[]): string | null {
-  if (profiles.length === 0) return null;
   const self = profiles.find((profile) => profile.relationship === 'self');
-  if (self) return self.id;
-  return [...profiles].sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id))[0]?.id ?? null;
+  return self?.id ?? null;
+}
+
+export function ownerCabinetName(name: string | null | undefined): string | null {
+  const trimmed = name?.trim() ?? '';
+  if (!trimmed || trimmed === OWNER_PLACEHOLDER_NAME) return null;
+  return trimmed;
 }
 
 /** Unlinked saved bottles stay on the account holder's default Cabinet. */
@@ -67,8 +73,8 @@ export function itemInCabinet(
 ): boolean {
   const assigned = links[itemKey];
   if (!assigned || assigned.length === 0) {
-    if (!cabinetId || !defaultId) return true;
-    return cabinetId === defaultId;
+    if (!cabinetId) return true;
+    return Boolean(defaultId) && cabinetId === defaultId;
   }
   if (!cabinetId) return assigned.includes(defaultId ?? '');
   return assigned.includes(cabinetId);
@@ -105,14 +111,41 @@ export async function refreshCabinetLinks(userId: string | null): Promise<void> 
 
 export async function assignCabinetLinks(userId: string, itemKey: string, profileIds: string[]): Promise<void> {
   const unique = [...new Set(profileIds.filter(Boolean))];
-  const links = { ...cabinetLinksSnapshot(userId), [itemKey]: unique };
+  const links = { ...cabinetLinksSnapshot(userId) };
+  if (unique.length === 0) delete links[itemKey];
+  else links[itemKey] = unique;
   writeLocal(userId, links);
+  const existing = await supabase
+    .from('user_cabinet_profile_links')
+    .select('family_profile_id')
+    .eq('user_id', userId)
+    .eq('item_key', itemKey);
+  if (!existing.error) {
+    const keep = new Set(unique);
+    const drop = (existing.data ?? [])
+      .map((row) => row.family_profile_id)
+      .filter((id): id is string => typeof id === 'string' && !keep.has(id));
+    if (drop.length > 0) {
+      await supabase
+        .from('user_cabinet_profile_links')
+        .delete()
+        .eq('user_id', userId)
+        .eq('item_key', itemKey)
+        .in('family_profile_id', drop);
+    }
+  }
   if (unique.length === 0) return;
   const rows = unique.map((family_profile_id) => ({ user_id: userId, item_key: itemKey, family_profile_id }));
   const { error } = await supabase.from('user_cabinet_profile_links').upsert(rows, { onConflict: 'user_id,item_key,family_profile_id' });
   if (error && !missingRelation(error)) {
     // Local assignment still stands until the table is available.
   }
+}
+
+export function cabinetsForSavedItem(itemKey: string, defaultId: string | null, links: CabinetLinkMap): string[] {
+  const assigned = links[itemKey];
+  if (assigned && assigned.length > 0) return assigned;
+  return defaultId ? [defaultId] : [];
 }
 
 export async function removeCabinetLink(userId: string, itemKey: string, profileId: string): Promise<string[]> {

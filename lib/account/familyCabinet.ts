@@ -72,12 +72,13 @@ export function pickerNeeded(profileCount: number, activeId: string | null): boo
 }
 
 export function resolveActiveProfileId(
-  profiles: readonly { id: string }[],
+  profiles: readonly { id: string; relationship?: string | null }[],
   storedId: string | null,
 ): string | null {
   if (profiles.length === 0) return null;
   if (storedId && profiles.some((profile) => profile.id === storedId)) return storedId;
-  return profiles[0].id;
+  const self = profiles.find((profile) => profile.relationship === 'self');
+  return self?.id ?? profiles[0].id;
 }
 
 export function nextProfileId(ids: readonly string[], activeId: string, direction: 1 | -1): string {

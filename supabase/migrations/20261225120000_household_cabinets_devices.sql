@@ -68,8 +68,33 @@ create policy "Active devices are private"
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
+alter table public.active_devices add column if not exists session_id text;
+alter table public.active_devices add column if not exists revoked_at timestamptz;
+
 revoke all on public.active_devices from public, anon;
-grant select, insert, update, delete on public.active_devices to authenticated;
+revoke insert, update, delete on public.active_devices from authenticated;
+grant select on public.active_devices to authenticated;
+
+-- One session can be revoked without signing out the account's other devices.
+-- service_role only. If auth.sessions is unavailable, the function returns false
+-- and the app still marks the device revoked so that browser signs itself out.
+create or replace function public.revoke_auth_session(target_session uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  delete from auth.refresh_tokens where session_id::text = target_session::text;
+  delete from auth.sessions where id = target_session;
+  return true;
+exception when others then
+  return false;
+end;
+$$;
+
+revoke all on function public.revoke_auth_session(uuid) from public, anon, authenticated;
+grant execute on function public.revoke_auth_session(uuid) to service_role;
 
 -- Adult cap: the account holder is adult #1, so at most one extra adult row.
 -- relationship 'self' is the account holder's own cabinet and does not count as the extra adult.
@@ -87,6 +112,30 @@ declare
 begin
   if auth.role() = 'service_role' then
     return new;
+  end if;
+
+  if new.relationship = 'child' and new.birth_year is not null then
+    if new.birth_year < (extract(year from now())::int - 17) or new.birth_year > extract(year from now())::int then
+      if tg_op = 'INSERT' then
+        raise exception 'A child Cabinet needs a birth year that is under 18.';
+      elsif old.birth_year is distinct from new.birth_year or old.relationship is distinct from new.relationship then
+        raise exception 'A child Cabinet needs a birth year that is under 18.';
+      end if;
+    end if;
+  end if;
+
+  if new.relationship = 'self' then
+    select count(*) into adult_count
+    from public.family_profiles
+    where user_id = new.user_id
+      and relationship = 'self'
+      and (tg_op = 'INSERT' or id is distinct from new.id);
+    -- Grandfather accounts that already have more than one self row.
+    if adult_count >= 1 and tg_op = 'INSERT' then
+      raise exception 'This account already has its own Cabinet.';
+    elsif adult_count >= 1 and tg_op = 'UPDATE' and old.relationship is distinct from 'self' then
+      raise exception 'This account already has its own Cabinet.';
+    end if;
   end if;
 
   is_adult := new.relationship is distinct from 'child' and new.relationship is distinct from 'self';
@@ -138,7 +187,7 @@ begin
   if to_regclass('public.family_profiles') is not null then
     drop trigger if exists family_profiles_adult_cap on public.family_profiles;
     create trigger family_profiles_adult_cap
-      before insert or update of relationship on public.family_profiles
+      before insert or update of relationship, birth_year on public.family_profiles
       for each row
       execute function public.enforce_family_adult_cap();
   end if;

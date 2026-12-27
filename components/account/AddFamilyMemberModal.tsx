@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { refreshFamily } from '@/lib/account/familyStore';
+import { ensureOwnerCabinet, refreshFamily } from '@/lib/account/familyStore';
 import { supabase } from '@/lib/supabase';
 import { missingRelation } from '@/lib/account/devices';
 
@@ -46,7 +46,14 @@ export default function AddFamilyMemberModal({
   const [error, setError] = useState<string | null>(null);
 
   const year = birthYear.trim();
-  const yearOk = year === '' || (/^\d{4}$/.test(year) && Number(year) >= 1900 && Number(year) <= new Date().getFullYear());
+  const yearNumber = Number(year);
+  const thisYear = new Date().getFullYear();
+  const yearOk = year === '' || (
+    /^\d{4}$/.test(year)
+    && (kind === 'child'
+      ? yearNumber >= thisYear - 17 && yearNumber <= thisYear
+      : yearNumber >= 1900 && yearNumber <= thisYear)
+  );
   const canSave = name.trim().length > 0 && yearOk && (kind === 'adult' ? !adultFull : consent) && !saving;
   const cta = name.trim() ? `Create ${name.trim()}'s Cabinet` : "Create this Cabinet";
 
@@ -69,6 +76,7 @@ export default function AddFamilyMemberModal({
       parent_consent_at: kind === 'child' ? new Date().toISOString() : null,
     };
     try {
+      await ensureOwnerCabinet(userId);
       if (masterExempt) {
         const session = await supabase.auth.getSession();
         const token = session.data.session?.access_token;

@@ -12,18 +12,20 @@ export type SaveCabinetChoice = {
 
 export default function SaveCabinetSheet({
   cabinets,
+  initialIds,
   onSave,
   onAddMember,
   onCancel,
 }: {
   cabinets: SaveCabinetChoice[];
+  initialIds?: string[];
   onSave: (ids: string[]) => void;
   onAddMember: () => void;
   onCancel: () => void;
 }) {
-  const [picked, setPicked] = useState<string[]>(cabinets[0] ? [cabinets[0].id] : []);
+  const [picked, setPicked] = useState<string[]>(initialIds && initialIds.length > 0 ? initialIds : (cabinets[0] ? [cabinets[0].id] : []));
   const count = picked.length;
-  const label = count === 1 ? 'Save to 1 Cabinet' : `Save to ${count} Cabinets`;
+  const label = count === 0 ? 'Remove from Cabinets' : count === 1 ? 'Save to 1 Cabinet' : `Save to ${count} Cabinets`;
 
   function toggle(id: string) {
     setPicked((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
@@ -39,14 +41,14 @@ export default function SaveCabinetSheet({
             const on = picked.includes(cabinet.id);
             return (
               <button key={cabinet.id} type="button" onClick={() => toggle(cabinet.id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: `1.5px solid ${on ? GREEN : '#e4ddd2'}`, background: on ? '#f4f7f2' : '#fff', borderRadius: 12, padding: '0.75rem 0.8rem', color: '#1a2e27', fontWeight: 650 }}>
-                <span>{cabinet.name}&apos;s Cabinet</span>
+                <span>{cabinet.name === 'My' ? 'My Cabinet' : `${cabinet.name}'s Cabinet`}</span>
                 <span aria-hidden="true">{on ? '✓' : ''}</span>
               </button>
             );
           })}
         </div>
         <button type="button" onClick={onAddMember} style={{ marginTop: 10, background: 'transparent', border: 0, color: GREEN, fontWeight: 700 }}>+ Add family member</button>
-        <button type="button" disabled={count === 0} onClick={() => onSave(picked)} style={{ width: '100%', marginTop: 12, background: count ? GREEN : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+        <button type="button" onClick={() => onSave(picked)} style={{ width: '100%', marginTop: 12, background: GREEN, color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
           <span aria-hidden="true" style={{ color: GOLD }}>★</span>
           {label}
         </button>

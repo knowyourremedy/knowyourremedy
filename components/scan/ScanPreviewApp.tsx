@@ -36,7 +36,8 @@ import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
 import { nextProfileId } from '@/lib/account/familyCabinet';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
 import { startAccountSync } from '@/lib/account/syncCabinetHistory';
-import { assignCabinetLinks, cabinetLinksSnapshot, defaultCabinetId, itemInCabinet, refreshCabinetLinks, removeCabinetLink, subscribeCabinetLinks } from '@/lib/account/cabinetLinks';
+import { assignCabinetLinks, cabinetLinksSnapshot, cabinetsForSavedItem, defaultCabinetId, itemInCabinet, ownerCabinetName, refreshCabinetLinks, removeCabinetLink, subscribeCabinetLinks } from '@/lib/account/cabinetLinks';
+import { signOutThisDevice } from '@/lib/account/registerDevice';
 import SaveCabinetSheet from '@/components/account/SaveCabinetSheet';
 import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
 import DeviceLimitModal from '@/components/account/DeviceLimitModal';
@@ -622,31 +623,33 @@ export default function ScanPreviewApp({
     goTab('deals');
   }
 
+  function scanSave(id: string): boolean {
+    return savedScanIds.includes(id) || scanned.some((item) => item.id === id);
+  }
+
+  function setBottleSaved(id: string, saved: boolean) {
+    if (scanSave(id)) {
+      if (savedScanIds.includes(id) !== saved) toggleSavedScanId(id);
+      return;
+    }
+    if (cabinetIds.includes(id) !== saved) togglePreviewCabinetId(id);
+  }
+
   function handleToggleSaved(id: string): boolean | 'picker' {
     const already = cabinetIds.includes(id) || savedScanIds.includes(id);
-    if (already) {
-      if (family.profiles.length >= 2 && family.userId && activeCabinetId) {
-        void removeCabinetLink(family.userId, id, activeCabinetId).then((left) => {
-          if (left.length === 0) {
-            if (cabinetIds.includes(id)) togglePreviewCabinetId(id);
-            if (savedScanIds.includes(id)) toggleSavedScanId(id);
-          }
-        });
-        const assigned = cabinetLinks[id];
-        const remaining = assigned && assigned.length > 0 ? assigned.filter((profileId) => profileId !== activeCabinetId) : [];
-        return remaining.length > 0;
-      }
-      if (cabinetIds.includes(id)) togglePreviewCabinetId(id);
-      if (savedScanIds.includes(id)) toggleSavedScanId(id);
-      return false;
-    }
     if (family.profiles.length >= 2) {
+      setSavePickInitial(already ? cabinetsForSavedItem(id, defaultId, cabinetLinks) : (defaultId ? [defaultId] : family.profiles[0] ? [family.profiles[0].id] : []));
       setSavePickId(id);
       return 'picker';
     }
-    const saved = togglePreviewCabinetId(id).saved;
-    if (saved && family.userId && defaultId) void assignCabinetLinks(family.userId, id, [defaultId]);
-    return saved;
+    if (already) {
+      setBottleSaved(id, false);
+      if (family.userId) void assignCabinetLinks(family.userId, id, []);
+      return false;
+    }
+    setBottleSaved(id, true);
+    if (family.userId && defaultId) void assignCabinetLinks(family.userId, id, [defaultId]);
+    return true;
   }
 
   useEffect(() => {
@@ -749,6 +752,7 @@ export default function ScanPreviewApp({
     return counts;
   }, [family.profiles, cabinetIds, savedScanIds, defaultId, cabinetLinks]);
   const [savePickId, setSavePickId] = useState<string | null>(null);
+  const [savePickInitial, setSavePickInitial] = useState<string[]>([]);
   const [addFromSave, setAddFromSave] = useState(false);
   const [deviceBlock, setDeviceBlock] = useState<string | null>(null);
   const dealsAccessReady = dealsPreview || (sessionReady && (!accessToken || (masterCheckedToken === accessToken && planCheckedToken === accessToken)));
@@ -762,11 +766,24 @@ export default function ScanPreviewApp({
   useEffect(() => {
     if (!accessToken) return;
     let cancelled = false;
-    void registerThisDevice(accessToken).then((result) => {
-      if (!cancelled && result.blocked) setDeviceBlock(result.oldestLabel);
-    });
+    const check = () => {
+      void registerThisDevice(accessToken).then((result) => {
+        if (cancelled) return;
+        if (result.signedOut) {
+          void supabase.auth.signOut({ scope: 'local' });
+          return;
+        }
+        if (result.blocked) setDeviceBlock(result.oldestLabel);
+      });
+    };
+    check();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') check();
+    };
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       cancelled = true;
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [accessToken]);
 
@@ -984,6 +1001,7 @@ export default function ScanPreviewApp({
                   selectProduct(id);
                 }}
                 onCatalogMatch={openCatalogMatch}
+                onToggleSaved={handleToggleSaved}
               />
             ) : tab === 'home' ? (
               photoOpen && (storeBarcode || missCode) ? (
@@ -1013,6 +1031,7 @@ export default function ScanPreviewApp({
                     selectProduct(id);
                   }}
                   onCatalogMatch={openCatalogMatch}
+                  onToggleSaved={handleToggleSaved}
                 />
               ) : (storeBarcode || missCode) ? (
                 <ScanMissScreen
@@ -1066,6 +1085,7 @@ export default function ScanPreviewApp({
                 savedScanIds={savedScanIds}
                 cabinetIds={cabinetIds}
                 onToggleCabinet={handleToggleSaved}
+                onToggleScan={handleToggleSaved}
                 onOpenProduct={selectProduct}
                 onSearchCatalog={() => setTab('search')}
                 showDeals={liveDeals}
@@ -1096,7 +1116,9 @@ export default function ScanPreviewApp({
                 savedScans={visibleSavedScans}
                 savedCounts={cabinetSavedCounts}
                 catalog={catalog.records}
-                profileName={family.profiles.find((profile) => profile.id === family.activeId)?.name ?? null}
+                profileName={ownerCabinetName(family.profiles.find((profile) => profile.id === family.activeId)?.name) ?? (family.profiles.find((profile) => profile.id === family.activeId)?.relationship === 'self' ? null : family.profiles.find((profile) => profile.id === family.activeId)?.name ?? null)}
+                masterExempt={isMasterUser}
+                onToggleSaved={handleToggleSaved}
                 profileIds={family.profiles.map((profile) => profile.id)}
                 activeProfileId={family.activeId}
                 onSwitchProfile={(direction) => {
@@ -1108,7 +1130,15 @@ export default function ScanPreviewApp({
                 showDeals={liveDeals}
                 onSeeDeal={seeOnDeal}
                 onUnsave={(id) => {
-                  if (cabinetIds.includes(id)) handleToggleSaved(id);
+                  if (family.profiles.length >= 2 && family.userId && activeCabinetId) {
+                    void removeCabinetLink(family.userId, id, activeCabinetId).then((left) => {
+                      const stillLinked = left.length > 0;
+                      if (!stillLinked) setBottleSaved(id, false);
+                    });
+                    setToast('Removed.');
+                    return;
+                  }
+                  if (cabinetIds.includes(id) || savedScanIds.includes(id)) handleToggleSaved(id);
                   setToast('Removed.');
                 }}
               />
@@ -1177,15 +1207,17 @@ export default function ScanPreviewApp({
           ) : null}
           {savePickId ? (
             <SaveCabinetSheet
-              cabinets={family.profiles.map((profile) => ({ id: profile.id, name: profile.name }))}
+              cabinets={family.profiles.map((profile) => ({ id: profile.id, name: profile.relationship === 'self' ? (ownerCabinetName(profile.name) ?? 'My') : profile.name }))}
+              initialIds={savePickInitial}
               onCancel={() => setSavePickId(null)}
               onAddMember={() => setAddFromSave(true)}
               onSave={(ids) => {
                 const id = savePickId;
-                if (!cabinetIds.includes(id) && !savedScanIds.includes(id)) togglePreviewCabinetId(id);
+                if (ids.length === 0) setBottleSaved(id, false);
+                else setBottleSaved(id, true);
                 if (family.userId) void assignCabinetLinks(family.userId, id, ids);
                 setSavePickId(null);
-                setToast(ids.length === 1 ? 'Saved to your cabinet.' : `Saved to ${ids.length} Cabinets.`);
+                setToast(ids.length === 0 ? 'Removed.' : ids.length === 1 ? 'Saved to your cabinet.' : `Saved to ${ids.length} Cabinets.`);
               }}
             />
           ) : null}
@@ -1203,7 +1235,7 @@ export default function ScanPreviewApp({
               oldestLabel={deviceBlock}
               onCancel={() => {
                 setDeviceBlock(null);
-                void supabase.auth.signOut();
+                void signOutThisDevice();
               }}
               onContinue={() => {
                 if (!accessToken) return;

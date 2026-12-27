@@ -469,7 +469,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
                 oldestLabel={deviceBlock}
                 onCancel={() => {
                   setDeviceBlock(null)
-                  void supabase.auth.signOut()
+                  void import('@/lib/account/registerDevice').then(({ signOutThisDevice }) => signOutThisDevice())
                 }}
                 onContinue={() => {
                   if (!pendingToken) return

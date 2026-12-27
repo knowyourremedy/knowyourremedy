@@ -24,11 +24,11 @@ assert(pickerNeeded(0, null) === false, 'zero profiles does not show the picker'
 assert(resolveActiveProfileId([ray], null) === 'ray', 'one profile is selected automatically');
 assert(pickerNeeded(1, 'ray') === false, 'one profile does not show the picker');
 
-assert(resolveActiveProfileId(profiles, null) === null, 'two profiles wait for a choice');
+assert(resolveActiveProfileId(profiles, null) === 'sam', 'two profiles open on the first Cabinet');
 assert(pickerNeeded(2, null) === true, 'two profiles show the picker');
 assert(resolveActiveProfileId(profiles, 'sam') === 'sam', 'a stored choice stays active');
 assert(pickerNeeded(2, 'sam') === false, 'a stored choice hides the picker');
-assert(resolveActiveProfileId(profiles, 'missing') === null, 'a missing stored id asks again');
+assert(resolveActiveProfileId(profiles, 'missing') === 'sam', 'a missing stored id opens the first Cabinet');
 
 assert(legacyOwnerId(profiles) === 'ray', 'the oldest profile owns unprefixed saves');
 const rayScope = cabinetScopeFor(profiles, 'ray');

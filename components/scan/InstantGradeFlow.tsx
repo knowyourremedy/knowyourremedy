@@ -238,6 +238,7 @@ export default function InstantGradeFlow({
   showDeals = false,
   onSeeDeal,
   entry = 'camera',
+  onToggleSaved,
 }: {
   upc: string;
   catalog: RatingRecord[];
@@ -251,6 +252,7 @@ export default function InstantGradeFlow({
   showDeals?: boolean;
   onSeeDeal?: (productId: string) => void;
   entry?: 'camera' | 'screenshots';
+  onToggleSaved?: (id: string) => boolean | 'picker';
 }) {
   const [step, setStep] = useState<Step>(entry === 'screenshots' ? 'upload' : 'front');
   const [photos, setPhotos] = useState<Photos | null>(null);
@@ -699,7 +701,7 @@ export default function InstantGradeFlow({
           onOpenProduct={onOpenProduct}
           onBack={onClose}
           saved={saved}
-          onToggleSaved={savedId ? () => toggleSavedScanId(savedId).saved : undefined}
+          onToggleSaved={savedId ? () => (onToggleSaved ? onToggleSaved(savedId) : toggleSavedScanId(savedId).saved) : undefined}
           photoNote={instantGradePhotoNote(gradedScan)}
           onSearchCatalog={onSearchCatalog}
           onScanAnother={onClose}
@@ -725,7 +727,7 @@ export default function InstantGradeFlow({
           photos={photos}
           catalog={catalog}
           saved={saved}
-          onToggleSaved={savedId ? () => toggleSavedScanId(savedId) : undefined}
+          onToggleSaved={savedId ? () => { if (onToggleSaved) onToggleSaved(savedId); else toggleSavedScanId(savedId); } : undefined}
           onBack={onClose}
           onRetake={() => setStep(entry === 'screenshots' ? 'upload' : 'ingredients')}
           onOpenProduct={onOpenProduct}

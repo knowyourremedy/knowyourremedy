@@ -19,6 +19,16 @@ export async function POST(request: Request) {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const relationship = typeof body.relationship === 'string' ? body.relationship : '';
   if (!name || !relationship) return Response.json({ error: 'Name and relationship are required.' }, { status: 400 });
+  if (relationship === 'child' && typeof body.birthYear === 'number') {
+    const year = new Date().getFullYear();
+    if (body.birthYear < year - 17 || body.birthYear > year) {
+      return Response.json({ error: 'A child Cabinet needs a birth year that is under 18.' }, { status: 400 });
+    }
+  }
+  const existing = await admin.from('family_profiles').select('id, relationship').eq('user_id', user.id);
+  if (!existing.error && !(existing.data ?? []).some((row) => row.relationship === 'self')) {
+    await admin.from('family_profiles').insert({ user_id: user.id, name: 'You', relationship: 'self' });
+  }
   const row: Record<string, string | number | null> = {
     user_id: user.id,
     name,

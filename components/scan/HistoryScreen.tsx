@@ -53,6 +53,7 @@ export default function HistoryScreen({
   savedScanIds,
   cabinetIds,
   onToggleCabinet,
+  onToggleScan,
   onOpenProduct,
   onSearchCatalog,
   showDeals = false,
@@ -65,6 +66,7 @@ export default function HistoryScreen({
   savedScanIds: string[];
   cabinetIds: string[];
   onToggleCabinet: (id: string) => void;
+  onToggleScan?: (id: string) => boolean | 'picker' | void;
   onOpenProduct: (id: string) => void;
   onSearchCatalog?: () => void;
   showDeals?: boolean;
@@ -221,7 +223,10 @@ export default function HistoryScreen({
         onOpenProduct={onOpenProduct}
         onBack={() => setOpenScan(null)}
         saved={savedScanIds.includes(openScan.id)}
-        onToggleSaved={() => toggleSavedScanId(openScan.id).saved}
+        onToggleSaved={() => {
+          if (onToggleScan) return onToggleScan(openScan.id) ?? false;
+          return toggleSavedScanId(openScan.id).saved;
+        }}
         photoNote={instantGradePhotoNote(openScan)}
         onSearchCatalog={onSearchCatalog}
         showDeals={showDeals}
@@ -247,7 +252,10 @@ export default function HistoryScreen({
           catalog={catalog}
           saved={savedScanIds.includes(openScan.id)}
           showPhotos
-          onToggleSaved={() => toggleSavedScanId(openScan.id)}
+          onToggleSaved={() => {
+            if (onToggleScan) onToggleScan(openScan.id);
+            else toggleSavedScanId(openScan.id);
+          }}
           onBack={() => setOpenScan(null)}
           onOpenProduct={onOpenProduct}
         />
@@ -437,7 +445,10 @@ export default function HistoryScreen({
             saved={savedScanIds.includes(row.item.id)}
             shortCantGrade
             onOpen={() => setOpenScan(row.item)}
-            onToggle={() => toggleSavedScanId(row.item.id)}
+            onToggle={() => {
+              if (onToggleScan) onToggleScan(row.item.id);
+              else toggleSavedScanId(row.item.id);
+            }}
             selecting={selecting}
             selected={selectedIds.has(historyRowKey(row))}
             onSelect={selecting ? () => toggleSelected(row) : undefined}

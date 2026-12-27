@@ -1,4 +1,5 @@
 import { normalizeProfileName } from '@/lib/account/profileName';
+import { OWNER_PLACEHOLDER_NAME } from '@/lib/account/cabinetLinks';
 import { supabase } from '@/lib/supabase';
 import {
   activeProfileStorageKey,
@@ -159,19 +160,62 @@ export async function refreshFamily(userId: string | null): Promise<void> {
         emit();
         return;
       }
-      applyProfiles(userId, (fallback.data ?? []) as FamilyProfile[]);
+      const fallbackProfiles = (fallback.data ?? []) as FamilyProfile[];
+      if (fallbackProfiles.length > 0 && !fallbackProfiles.some((profile) => profile.relationship === 'self')) {
+        const created = await ensureOwnerCabinet(userId);
+        if (created) {
+          await refreshFamily(userId);
+          return;
+        }
+      }
+      applyProfiles(userId, fallbackProfiles);
       return;
     }
-    applyProfiles(userId, (data ?? []) as FamilyProfile[]);
+    const profiles = (data ?? []) as FamilyProfile[];
+    if (profiles.length > 0 && !profiles.some((profile) => profile.relationship === 'self')) {
+      const created = await ensureOwnerCabinet(userId);
+      if (created) {
+        await refreshFamily(userId);
+        return;
+      }
+    }
+    applyProfiles(userId, profiles);
   } catch {
     snapshot = { ready: true, userId, profiles: [], activeId: null };
     emit();
   }
 }
 
+export async function ensureOwnerCabinet(userId: string): Promise<string | null> {
+  const existing = await supabase
+    .from('family_profiles')
+    .select('id, relationship')
+    .eq('user_id', userId);
+  if (existing.error) return null;
+  const self = (existing.data ?? []).find((row) => row.relationship === 'self');
+  if (self?.id) return self.id;
+  const inserted = await supabase
+    .from('family_profiles')
+    .insert({ user_id: userId, name: OWNER_PLACEHOLDER_NAME, relationship: 'self' })
+    .select('id')
+    .single();
+  if (inserted.error || !inserted.data?.id) return null;
+  return inserted.data.id;
+}
+
 export async function saveSelfProfileName(userId: string, rawName: string): Promise<string | null> {
   const name = normalizeProfileName(rawName);
   if (!name) return null;
+  const existing = await supabase
+    .from('family_profiles')
+    .select('id')
+    .eq('user_id', userId)
+    .eq('relationship', 'self')
+    .maybeSingle();
+  if (existing.data?.id) {
+    const renamed = await renameFamilyProfile(userId, existing.data.id, name);
+    return renamed ? existing.data.id : null;
+  }
   const { data, error } = await supabase
     .from('family_profiles')
     .insert({ user_id: userId, name, relationship: 'self' })

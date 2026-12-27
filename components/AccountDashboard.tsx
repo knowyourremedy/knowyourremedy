@@ -145,7 +145,8 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
 
   const handleLogOut = async () => {
     clearFamilySession(userId)
-    await supabase.auth.signOut()
+    const { signOutThisDevice } = await import('@/lib/account/registerDevice')
+    await signOutThisDevice()
     window.location.href = '/'
   }
 
@@ -385,7 +386,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
                           body: JSON.stringify({ signOutId: device.id }),
                         })
                         setDevices((current) => current.filter((row) => row.id !== device.id))
-                        if (device.device_id === deviceId()) await supabase.auth.signOut()
+                        if (device.device_id === deviceId()) await supabase.auth.signOut({ scope: 'local' })
                       })
                     }}
                   >
