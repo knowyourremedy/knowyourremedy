@@ -125,6 +125,7 @@ begin
   end if;
 
   if new.relationship = 'self' then
+    perform pg_advisory_xact_lock(hashtext(new.user_id::text));
     select count(*) into adult_count
     from public.family_profiles
     where user_id = new.user_id

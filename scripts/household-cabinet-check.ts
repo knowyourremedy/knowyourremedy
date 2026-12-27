@@ -1,4 +1,5 @@
-import { cabinetsForSavedItem, defaultCabinetId, itemInCabinet, ownerCabinetName } from '../lib/account/cabinetLinks';
+import { cabinetsForSavedItem, defaultCabinetId, itemInCabinet, ownerCabinetName, shouldSeedNamespacedCabinet } from '../lib/account/cabinetLinks';
+import { revokedSessionState } from '../lib/account/deviceSession';
 import { resolveActiveProfileId } from '../lib/account/familyCabinet';
 import { cabinetKeysToDrop } from '../lib/account/syncCabinetHistory';
 
@@ -34,5 +35,16 @@ function childYearOk(year: number, nowYear: number) {
 assert(childYearOk(2010, 2026), 'a child birth year under 18 is accepted');
 assert(!childYearOk(2008, 2026), 'a birth year that can already be 18 is rejected');
 assert(!childYearOk(1900, 2026), 'an adult birth year is rejected for a child Cabinet');
+
+assert(revokedSessionState({ revoked_at: '2026-12-27T10:00:00Z', session_id: 'old' }, 'old', Date.parse('2026-12-27T09:00:00Z')) === 'stale', 'the revoked session cannot register itself again');
+assert(revokedSessionState({ revoked_at: '2026-12-27T10:00:00Z', session_id: 'old' }, 'new', Date.parse('2026-12-27T11:00:00Z')) === 'fresh', 'a new login on the same browser can register again');
+assert(revokedSessionState({ revoked_at: '2026-12-27T10:00:00Z', session_id: null }, null, Date.parse('2026-12-27T09:00:00Z')) === 'stale', 'a revoked row with no session id still blocks the older session');
+assert(revokedSessionState({ revoked_at: '2026-12-27T10:00:00Z', session_id: null }, 'new', Date.parse('2026-12-27T11:00:00Z')) === 'fresh', 'a later login can return after a sign-out that stored no session id');
+assert(revokedSessionState({ revoked_at: null, session_id: 'live' }, 'live', Date.now()) === 'active', 'an active device stays active');
+
+assert(shouldSeedNamespacedCabinet({}, 'aleve', 'spouse'), 'a bottle that exists only as a namespaced row still seeds that Cabinet');
+assert(!shouldSeedNamespacedCabinet({ aleve: ['owner'] }, 'aleve', 'spouse'), 'a leftover namespaced row does not put the bottle back on a Cabinet it was removed from');
+assert(itemInCabinet('aleve', 'owner', 'owner', { aleve: ['owner'] }), 'the bottle stays on the Cabinet that still has it');
+assert(!itemInCabinet('aleve', 'spouse', 'owner', { aleve: ['owner'] }), 'the bottle stays out of the Cabinet it was removed from');
 
 console.log('household cabinet check ok');

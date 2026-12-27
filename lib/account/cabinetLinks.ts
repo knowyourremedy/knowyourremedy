@@ -132,6 +132,7 @@ export async function assignCabinetLinks(userId: string, itemKey: string, profil
         .eq('user_id', userId)
         .eq('item_key', itemKey)
         .in('family_profile_id', drop);
+      for (const profileId of drop) await dropNamespacedCabinetCopy(userId, itemKey, profileId);
     }
   }
   if (unique.length === 0) return;
@@ -164,13 +165,31 @@ export async function removeCabinetLink(userId: string, itemKey: string, profile
   if (error && !missingRelation(error)) {
     // Keep the local removal.
   }
+  await dropNamespacedCabinetCopy(userId, itemKey, profileId);
   return nextIds;
+}
+
+/** A legacy namespaced row can seed a Cabinet only when the bottle has no explicit links yet. */
+export function shouldSeedNamespacedCabinet(links: CabinetLinkMap, itemKey: string, profileId: string): boolean {
+  const assigned = links[itemKey];
+  if (assigned && assigned.length > 0) return false;
+  return Boolean(profileId);
 }
 
 export function noteNamespacedSave(userId: string, itemKey: string, profileId: string) {
   const links = cabinetLinksSnapshot(userId);
-  const current = new Set(links[itemKey] ?? []);
-  if (current.has(profileId)) return;
-  current.add(profileId);
-  writeLocal(userId, { ...links, [itemKey]: [...current] });
+  if (!shouldSeedNamespacedCabinet(links, itemKey, profileId)) return;
+  writeLocal(userId, { ...links, [itemKey]: [profileId] });
+}
+
+export async function dropNamespacedCabinetCopy(userId: string, itemKey: string, profileId: string): Promise<void> {
+  const namespaced = `${profileId}::${itemKey}`;
+  const { error } = await supabase
+    .from('user_cabinet_items')
+    .delete()
+    .eq('user_id', userId)
+    .eq('item_key', namespaced);
+  if (error && !missingRelation(error)) {
+    // The link removal still stands if the legacy row cannot be deleted yet.
+  }
 }

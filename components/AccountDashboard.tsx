@@ -383,7 +383,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
                         await fetch('/api/account/devices', {
                           method: 'DELETE',
                           headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-                          body: JSON.stringify({ signOutId: device.id }),
+                          body: JSON.stringify({ signOutId: device.id, callerDeviceId: deviceId() }),
                         })
                         setDevices((current) => current.filter((row) => row.id !== device.id))
                         if (device.device_id === deviceId()) await supabase.auth.signOut({ scope: 'local' })

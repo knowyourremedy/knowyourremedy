@@ -1,6 +1,7 @@
 import { adminClient, bearerUser } from '@/lib/supabase/serverAuth';
 import { isMaster } from '@/lib/auth/master';
 import { DEVICE_CAP, missingRelation } from '@/lib/account/devices';
+import { jwtTimes, revokedSessionState } from '@/lib/account/deviceSession';
 
 type DeviceBody = {
   deviceId?: string;
@@ -29,14 +30,7 @@ function bearerToken(request: Request): string {
 }
 
 function sessionIdFromJwt(token: string): string | null {
-  const payload = token.split('.')[1];
-  if (!payload) return null;
-  try {
-    const json = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as { session_id?: string };
-    return typeof json.session_id === 'string' && json.session_id ? json.session_id : null;
-  } catch {
-    return null;
-  }
+  return jwtTimes(token).sessionId;
 }
 
 function activeRows(rows: DeviceRow[]): DeviceRow[] {
@@ -119,16 +113,18 @@ export async function POST(request: Request) {
   }
 
   const existing = listed.rows.find((row) => row.device_id === deviceId);
-  if (existing?.revoked_at) {
+  const tokenTimes = jwtTimes(bearerToken(request));
+  if (revokedSessionState(existing, tokenTimes.sessionId, tokenTimes.issuedAtMs) === 'stale') {
     return Response.json({ ready: true, exempt: false, blocked: false, signedOut: true, devices: activeRows(listed.rows) });
   }
 
-  const devices = activeRows(listed.rows);
+  const devices = activeRows(listed.rows).filter((row) => row.device_id !== deviceId);
   const exempt = isMaster(user.email);
   const now = new Date().toISOString();
-  const sessionId = sessionIdFromJwt(bearerToken(request));
+  const sessionId = tokenTimes.sessionId;
+  const freshAfterRevoke = Boolean(existing?.revoked_at);
 
-  if (!existing && !exempt && devices.length >= DEVICE_CAP) {
+  if ((!existing || freshAfterRevoke) && !exempt && devices.length >= DEVICE_CAP) {
     if (!body.replaceOldest) {
       const oldest = devices[0];
       return Response.json({
@@ -184,6 +180,9 @@ export async function DELETE(request: Request) {
   const body = await request.json().catch(() => ({})) as DeviceBody;
   const signOutId = typeof body.signOutId === 'string' ? body.signOutId : '';
   const deviceId = typeof body.deviceId === 'string' ? body.deviceId : '';
+  const callerDeviceId = typeof (body as { callerDeviceId?: string }).callerDeviceId === 'string'
+    ? (body as { callerDeviceId?: string }).callerDeviceId!.trim()
+    : '';
   if (!signOutId && !deviceId) return Response.json({ error: 'Missing device.' }, { status: 400 });
 
   const listed = await listDevices(admin, user.id);
@@ -195,7 +194,9 @@ export async function DELETE(request: Request) {
   if (!row) return Response.json({ ok: true, ready: true });
 
   const currentSession = sessionIdFromJwt(bearerToken(request));
-  const signingOutSelf = Boolean(deviceId && row.device_id === deviceId) || Boolean(currentSession && row.session_id === currentSession);
+  const signingOutSelf = Boolean(deviceId && row.device_id === deviceId)
+    || Boolean(callerDeviceId && row.device_id === callerDeviceId)
+    || Boolean(currentSession && row.session_id && row.session_id === currentSession);
   if (signingOutSelf) {
     await admin.from('active_devices').delete().eq('id', row.id).eq('user_id', user.id);
     return Response.json({ ok: true, ready: true, signedOut: true });

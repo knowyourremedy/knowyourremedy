@@ -208,13 +208,14 @@ export async function saveSelfProfileName(userId: string, rawName: string): Prom
   if (!name) return null;
   const existing = await supabase
     .from('family_profiles')
-    .select('id')
+    .select('id, created_at')
     .eq('user_id', userId)
     .eq('relationship', 'self')
-    .maybeSingle();
-  if (existing.data?.id) {
-    const renamed = await renameFamilyProfile(userId, existing.data.id, name);
-    return renamed ? existing.data.id : null;
+    .order('created_at', { ascending: true });
+  const selfId = existing.data?.[0]?.id;
+  if (selfId) {
+    const renamed = await renameFamilyProfile(userId, selfId, name);
+    return renamed ? selfId : null;
   }
   const { data, error } = await supabase
     .from('family_profiles')

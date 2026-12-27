@@ -759,8 +759,15 @@ export default function ScanPreviewApp({
 
   useEffect(() => {
     if (!accessToken || !family.ready) return;
-    void refreshCabinetLinks(family.userId);
-    return startAccountSync(accessToken);
+    let stop = () => {};
+    let cancelled = false;
+    void refreshCabinetLinks(family.userId).then(() => {
+      if (!cancelled) stop = startAccountSync(accessToken);
+    });
+    return () => {
+      cancelled = true;
+      stop();
+    };
   }, [accessToken, family.ready, family.userId, profileKey]);
 
   useEffect(() => {

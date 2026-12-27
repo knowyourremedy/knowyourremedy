@@ -205,6 +205,11 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
       const access = data.session?.access_token
       if (access) {
         const devices = await registerThisDevice(access)
+        if (devices.signedOut) {
+          await supabase.auth.signOut({ scope: 'local' })
+          setError('That sign-in was already signed out. Request a new code.')
+          return
+        }
         if (devices.blocked) {
           setPendingToken(access)
           setDeviceBlock(devices.oldestLabel)
@@ -254,6 +259,11 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
         return
       }
       const devices = await registerThisDevice(data.session.access_token)
+      if (devices.signedOut) {
+        await supabase.auth.signOut({ scope: 'local' })
+        setError('That sign-in was already signed out. Request a new code.')
+        return
+      }
       if (devices.blocked) {
         setPendingToken(data.session.access_token)
         setDeviceBlock(devices.oldestLabel)

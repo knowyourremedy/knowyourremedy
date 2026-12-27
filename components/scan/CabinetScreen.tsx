@@ -24,6 +24,7 @@ import CabinetContainer from './CabinetContainer';
 import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
+import { ownerCabinetName } from '@/lib/account/cabinetLinks';
 
 function PersonPlusIcon() {
   return (
@@ -623,12 +624,12 @@ export default function CabinetScreen({
           saved
           showPhotos
           onToggleSaved={() => {
-            if (onToggleSaved) onToggleSaved(openScan.id);
-            else {
-              toggleSavedScanId(openScan.id);
-              onUnsave(openScan.id);
-            }
-            setOpenScan(null);
+            const next = onToggleSaved
+              ? onToggleSaved(openScan.id)
+              : toggleSavedScanId(openScan.id).saved;
+            if (next === 'picker') return;
+            if (!onToggleSaved) onUnsave(openScan.id);
+            if (!next) setOpenScan(null);
           }}
           onBack={() => setOpenScan(null)}
           onOpenProduct={onOpenProduct}
@@ -730,7 +731,7 @@ export default function CabinetScreen({
               <button key={cabinet.id} type="button" onClick={() => { chooseFamilyProfile(cabinet.id); setMenuOpen(false); }} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, background: 'transparent', border: 0, padding: '0.45rem 0', textAlign: 'left' }}>
                 <span style={{ width: 32, height: 32, borderRadius: '50%', background: '#e7efe9', color: BRAND_GREEN, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>{cabinet.name.trim().charAt(0).toUpperCase() || '?'}</span>
                 <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ display: 'block', fontWeight: 700, color: '#1a2e27' }}>{cabinet.name}&apos;s Cabinet</span>
+                  <span style={{ display: 'block', fontWeight: 700, color: '#1a2e27' }}>{cabinet.relationship === 'self' && !ownerCabinetName(cabinet.name) ? 'My Cabinet' : `${cabinet.name}'s Cabinet`}</span>
                   <span style={{ display: 'block', fontSize: '0.72rem', color: '#6b756f' }}>{role} · {count} saved</span>
                 </span>
                 {cabinet.id === activeProfileId ? <span aria-hidden="true" style={{ color: BRAND_GREEN, fontWeight: 800 }}>✓</span> : null}
