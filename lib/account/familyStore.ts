@@ -40,13 +40,36 @@ function readStored(userId: string): string | null {
   }
 }
 
-function writeStored(userId: string, profileId: string | null) {
+function dogFlagStorageKey(userId: string): string {
+  return `kyr_active_family_is_dog:${userId}`;
+}
+
+function writeStored(userId: string, profileId: string | null, relationship?: string | null) {
   try {
     const key = activeProfileStorageKey(userId);
     if (profileId) window.sessionStorage.setItem(key, profileId);
     else window.sessionStorage.removeItem(key);
+    if (profileId && relationship === 'dog') {
+      window.sessionStorage.setItem(dogFlagStorageKey(userId), '1');
+      window.sessionStorage.setItem('kyr_dog_profile_id', profileId);
+    } else {
+      window.sessionStorage.removeItem(dogFlagStorageKey(userId));
+      if (!profileId || relationship !== 'dog') window.sessionStorage.removeItem('kyr_dog_profile_id');
+    }
   } catch {
     // Private mode can block session storage. The picker can ask again.
+  }
+}
+
+export function storedActiveProfileIsDog(userId: string | null): boolean {
+  if (!userId) return false;
+  try {
+    if (window.sessionStorage.getItem(dogFlagStorageKey(userId)) === '1') return true;
+    const storedDog = window.sessionStorage.getItem('kyr_dog_profile_id');
+    const stored = readStored(userId);
+    return Boolean(storedDog && stored && storedDog === stored);
+  } catch {
+    return false;
   }
 }
 
@@ -82,11 +105,13 @@ export function clearFamilySession(userId?: string | null) {
     if (userId) {
       dropKey(activeProfileStorageKey(userId));
       dropKey(cabinetScopeStorageKey(userId));
+      dropKey(dogFlagStorageKey(userId));
+      dropKey('kyr_dog_profile_id');
     } else {
       const drop: string[] = [];
       for (let index = 0; index < window.sessionStorage.length; index += 1) {
         const key = window.sessionStorage.key(index);
-        if (key?.startsWith('kyr_active_family_profile:') || key?.startsWith('kyr_cabinet_scope:')) drop.push(key);
+        if (key?.startsWith('kyr_active_family_profile:') || key?.startsWith('kyr_cabinet_scope:') || key?.startsWith('kyr_active_family_is_dog:') || key === 'kyr_dog_profile_id') drop.push(key);
       }
       drop.forEach(dropKey);
     }
@@ -95,13 +120,16 @@ export function clearFamilySession(userId?: string | null) {
   }
   snapshot = { ...EMPTY, ready: true };
   loadGeneration += 1;
+  refreshInflight = null;
+  refreshUser = null;
   emit();
 }
 
 function applyProfiles(userId: string, profiles: FamilyProfile[]) {
   const stored = readStored(userId);
   const activeId = resolveActiveProfileId(profiles, stored);
-  writeStored(userId, activeId);
+  const active = profiles.find((profile) => profile.id === activeId);
+  writeStored(userId, activeId, active?.relationship);
   snapshot = { ready: true, userId, profiles, activeId, loadFailed: false, retriesExhausted: false };
   emit();
 }
@@ -118,7 +146,7 @@ export function storedActiveProfileId(userId: string | null): string | null {
 export function familyScanBlocked(state: Snapshot = snapshot): boolean {
   if (!state.userId) return false;
   if (state.profiles.length > 0 && state.ready && !state.loadFailed) return false;
-  if (!storedActiveProfileId(state.userId)) return false;
+  if (!storedActiveProfileIsDog(state.userId)) return false;
   return !state.ready || state.loadFailed;
 }
 
@@ -163,9 +191,8 @@ function keepLastGoodFamily(userId: string, generation: number, exhausted: boole
     emit();
     return;
   }
-  const stored = storedActiveProfileId(userId);
   snapshot = {
-    ready: !stored,
+    ready: !storedActiveProfileIsDog(userId),
     userId,
     profiles: [],
     activeId: null,
@@ -193,7 +220,7 @@ export async function refreshFamily(userId: string | null): Promise<void> {
   const generation = ++loadGeneration;
   refreshUser = userId;
   refreshInflight = refreshFamilyNow(userId, generation).finally(() => {
-    if (refreshUser === userId && generation === loadGeneration) {
+    if (refreshUser === userId) {
       refreshInflight = null;
       refreshUser = null;
     }
@@ -313,7 +340,8 @@ export async function renameFamilyProfile(userId: string, profileId: string, raw
 export function chooseFamilyProfile(profileId: string) {
   if (!snapshot.userId) return;
   if (!snapshot.profiles.some((profile) => profile.id === profileId)) return;
-  writeStored(snapshot.userId, profileId);
+  const chosen = snapshot.profiles.find((profile) => profile.id === profileId);
+  writeStored(snapshot.userId, profileId, chosen?.relationship);
   snapshot = { ...snapshot, activeId: profileId };
   emit();
 }
@@ -348,7 +376,10 @@ export function noteFamilyProfileDeleted(profileId: string) {
   const activeId = snapshot.activeId === profileId
     ? resolveActiveProfileId(profiles, null)
     : snapshot.activeId;
-  if (snapshot.userId) writeStored(snapshot.userId, activeId);
+  if (snapshot.userId) {
+    const active = profiles.find((profile) => profile.id === activeId);
+    writeStored(snapshot.userId, activeId, active?.relationship);
+  }
   snapshot = { ...snapshot, profiles, activeId };
   emit();
 }

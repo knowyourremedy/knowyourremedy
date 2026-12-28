@@ -7,6 +7,7 @@ import { cabinetVerdictStyle } from '../lib/scan/cabinetShelves';
 import { presentRatingRecord } from '../lib/ratings/useRatingCatalog';
 import { unratedDogIngredientDetail } from '../lib/scan-preview/ingredientDetail';
 import { cabinetFromRows, scannedItemFromRemotePayload } from '../lib/account/syncCabinetHistory';
+import { withoutSameScan } from '../lib/scan/historyDedupe';
 import { parseCabinetKey } from '../lib/account/familyCabinet';
 import { itemInCabinet } from '../lib/account/cabinetLinks';
 import { sniffImageType } from '../lib/scan/imageBytes';
@@ -128,27 +129,46 @@ console.log(`verbatim parse reproduced ${reproduced}/${compared} stored grades`)
 console.log(`named-label parse reproduced ${namedReproduced}/${namedCompared} stored grades`);
 if (misses.length) console.log(misses.join('\n'));
 assert(namedCompared === 0 || namedReproduced / namedCompared >= 0.7, `named-label parse reproduced only ${namedReproduced}/${namedCompared}`);
-assert(reproduced >= 279, `verbatim parse reproduced only ${reproduced}/${compared}`);
+assert(reproduced >= 310, `verbatim parse reproduced only ${reproduced}/${compared}`);
 assert(lookupDogIngredient('Omega-6s')?.id === 'omega-6-omega-9-fatty-acids', 'Omega-6s should map to the omega-6 row');
 assert(lookupDogIngredient('Omega-3s')?.id === 'omega-3-fatty-acids-epa-dha', 'Omega-3s should map to the omega-3 row');
 assert(lookupDogIngredient('Total Omega-3s')?.id === 'omega-3-fatty-acids-epa-dha', 'Total Omega-3s should map to the omega-3 row');
 assert(lookupDogIngredient('EPA')?.id === 'omega-3-fatty-acids-epa-dha', 'EPA should map to the omega-3 row');
 assert(lookupDogIngredient('DHA')?.id === 'omega-3-fatty-acids-epa-dha', 'DHA should map to the omega-3 row');
 const toothArmor = parseDogLabelLines('Proprietary ToothArmor Blend, [Brown Kelp, Parsley]');
-assert(toothArmor.some((line) => /tootharmor blend/i.test(line)), `separate blend token should stay blocked: ${toothArmor.join(' | ')}`);
+assert(!toothArmor.some((line) => /tootharmor blend/i.test(line)), `named blend stayed blocked: ${toothArmor.join(' | ')}`);
 const calmingAnd = gradeDogLabelLines(['Calming Blend (Chamomile & Xylitol)']);
 assert(calmingAnd.grade === 'Not clean', `Chamomile & Xylitol graded ${calmingAnd.grade}`);
 const calmingWord = gradeDogLabelLines(['Calming Blend (Chamomile and Xylitol)']);
 assert(calmingWord.grade === 'Not clean', `Chamomile and Xylitol graded ${calmingWord.grade}`);
 const mushroomOnion = gradeDogLabelLines(['Mushroom Blend (Turkey Tail and Onion)']);
 assert(mushroomOnion.blocked && mushroomOnion.grade === 'Not rated yet', `unknown onion was dropped: ${mushroomOnion.grade}`);
-const separateBlend = parseDogLabelLines(['Proprietary Mystery Blend', '(Chicken, Glycerin)']);
-assert(separateBlend.some((line) => /mystery blend/i.test(line)), `following paren token was attached: ${separateBlend.join(' | ')}`);
-assert(gradeDogLabelLines(['Proprietary Mystery Blend', '(Chicken, Glycerin)']).blocked, 'separate blend token should still block');
+const chickenXylitol = gradeDogLabelLines(['Chicken & Xylitol']);
+assert(chickenXylitol.grade === 'Not clean', `Chicken & Xylitol graded ${chickenXylitol.grade}`);
+const attachedBlend = parseDogLabelLines(['Proprietary Mystery Blend', '(Chicken, Glycerin)']);
+assert(attachedBlend.some((line) => /chicken/i.test(line)) && attachedBlend.some((line) => /glycerin/i.test(line)), `following paren group was not attached: ${attachedBlend.join(' | ')}`);
+assert(!gradeDogLabelLines(['Proprietary Mystery Blend', '(Chicken, Glycerin)']).blocked, 'attached blend components should grade');
 assert(lookupDogIngredient('natural and artificial flavor')?.canonicalName === 'natural and artificial flavors', 'natural and artificial flavor should stay one lock');
+assert(lookupDogIngredient('natural & artificial flavor')?.id === 'natural-and-artificial-flavors', 'natural & artificial flavor should resolve');
+assert(lookupDogIngredient('avocado/soybean unsaponifiables')?.canonicalName?.includes('avocado/soybean'), 'avocado/soybean unsaponifiables should resolve');
+assert(lookupDogIngredient('Avocado/Soybean Unsaponifiables ▲ (ASU) Powder') != null, 'ASU powder should resolve');
+assert(lookupDogIngredient('NMX1000 Avocado/Soybean Unsaponifiables') != null, 'NMX1000 ASU should resolve');
+assert(lookupDogIngredient('Decaffeinated Green Tea')?.id === 'decaffeinated-green-tea-extract', 'Decaffeinated Green Tea should map to the extract row');
+assert(lookupDogIngredient('Pediococcus pentosaceus and Bacillus subtilis')?.id === 'pediococcus-pentosaceus-and-bacillus-subtils', 'probiotic pair should map to the stored row');
 assert(lookupDogIngredient('Chamomile & Xylitol') == null, 'joined chamomile and xylitol must not fuzzy-match one side');
 assert(lookupDogIngredient('Chicken / Glycerin') == null, 'slash join must not fuzzy-match one side');
 assert(lookupDogIngredient('Chicken with Glycerin') == null, 'with join must not fuzzy-match one side');
+const postbiotic = parseDogLabelLines('Canine Oral Health Postbiotic (Pediococcus pentosaceus and Bacillus subtilis)');
+assert(!postbiotic.some((line) => /pediococcus pentosaceus$/i.test(line) || /^bacillus subtilis\)?$/i.test(line)), `postbiotic split inside parentheses: ${postbiotic.join(' | ')}`);
+const oligonol = parseDogLabelLines('Oligonol (low-molecular weight Lychee (fruit) and Green tea (leaf) extract)');
+assert(!oligonol.some((line) => /lychee \(fruit$/i.test(line) || /^green tea/i.test(line)), `Oligonol split inside parentheses: ${oligonol.join(' | ')}`);
+const glucan = parseDogLabelLines('Yeast Extract (A source of beta (1,3)/(1,6) glucan)');
+assert(glucan.some((line) => /yeast extract \/ beta-glucan/i.test(line)), `chemical slash broke yeast extract: ${glucan.join(' | ')}`);
+assert(parseDogLabelLines('Hip & Joint Health Bacon').length === 0, 'Hip & Joint Health Bacon should stay ignored');
+assert(parseDogLabelLines('Wild Alaskan Omega-3 & Salmon Oil:').length === 0, 'Wild Alaskan Omega-3 & Salmon Oil: should stay ignored');
+assert(parseDogLabelLines('Denamarin Coated Tablets for Cats and Small Dogs (up to 12 lbs):').length === 0, 'Denamarin cat header should stay ignored');
+assert(parseDogLabelLines('Denamarin Coated Tablets for Large Dogs (35 lbs and over):').length === 0, 'Denamarin large-dog header should stay ignored');
+assert(parseDogLabelLines('Hip & Joint Health Bacon with Xylitol').some((line) => /xylitol/i.test(line)), 'a title fragment with xylitol must not be ignored');
 const deduped = dogScanLines({ identity: { actives: ['Glucosamine HCl'] }, blocked: ['Glucosamine HCl', 'Proprietary Mystery Blend'] });
 assert(deduped.filter((line) => /glucosamine hcl/i.test(line)).length === 1, `glucosamine listed twice: ${deduped.join(' | ')}`);
 assert(dogScanPhotoNote({ blocked: ['Proprietary Mystery Blend'] }).includes('Graded from your label photo'), 'blocked dog scan used the legacy photo note');
@@ -342,5 +362,13 @@ assert(restoredBlockedCabinet.starred[0]?.honestNote === 'Not rated yet', 'block
 assert(itemInCabinet(blockedA, 'dog-profile', 'owner', { [blockedA]: ['dog-profile'] }), 'blocked dog scan lost its dog profile link');
 const gradedScan = { ...dogScan, id: 'dog:-1798444526644', verdict: 'clean' as const, honestNote: undefined };
 assert(scannedItemFromRemotePayload(gradedScan)?.verdict === 'clean', 'graded dog scan lost its grade on sync');
+
+const dogHumanMix = withoutSameScan(
+  [{ id: 'human-scan', upc: '12345678', title: 'Same Bottle' }],
+  { id: 'dog:-1', upc: '12345678', title: 'Same Bottle' },
+);
+assert(dogHumanMix.replacedIds.length === 0 && dogHumanMix.kept[0]?.id === 'human-scan', 'a dog scan replaced a human scan');
+assert(itemInCabinet('dog:-9', 'dog-profile', 'owner', {}, ['dog-profile']), 'unlinked dog scan missed the only dog Cabinet');
+assert(!itemInCabinet('dog:-9', 'owner', 'owner', {}, ['dog-profile']), 'unlinked dog scan counted on the owner Cabinet');
 
 console.log('dog grade check ok');

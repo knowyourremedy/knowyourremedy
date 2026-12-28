@@ -65,17 +65,28 @@ export function ownerCabinetName(name: string | null | undefined): string | null
   return trimmed;
 }
 
-/** Unlinked saved bottles stay on the account holder's default Cabinet. */
+function dogItemKey(itemKey: string): boolean {
+  return itemKey.startsWith('dog:');
+}
+
+function unlinkedCabinetId(itemKey: string, defaultId: string | null, dogCabinetIds: readonly string[]): string | null {
+  if (!dogItemKey(itemKey)) return defaultId;
+  return dogCabinetIds.length === 1 ? dogCabinetIds[0] : null;
+}
+
+/** Unlinked saved bottles stay on the account holder's default Cabinet. Unlinked dog scans stay off human Cabinets. */
 export function itemInCabinet(
   itemKey: string,
   cabinetId: string | null,
   defaultId: string | null,
   links: CabinetLinkMap,
+  dogCabinetIds: readonly string[] = [],
 ): boolean {
   const assigned = links[itemKey];
   if (!assigned || assigned.length === 0) {
-    if (!cabinetId) return true;
-    return Boolean(defaultId) && cabinetId === defaultId;
+    const home = unlinkedCabinetId(itemKey, defaultId, dogCabinetIds);
+    if (!cabinetId) return home == null || home === defaultId;
+    return Boolean(home) && cabinetId === home;
   }
   if (!cabinetId) return assigned.includes(defaultId ?? '');
   return assigned.includes(cabinetId);
@@ -191,10 +202,27 @@ export function legacyCarryOver(links: CabinetLinkMap, itemKey: string, profileI
   return unique.length > 0 ? unique : null;
 }
 
-export function cabinetsForSavedItem(itemKey: string, defaultId: string | null, links: CabinetLinkMap): string[] {
+export function cabinetsForSavedItem(
+  itemKey: string,
+  defaultId: string | null,
+  links: CabinetLinkMap,
+  dogCabinetIds: readonly string[] = [],
+): string[] {
   const assigned = links[itemKey];
   if (assigned && assigned.length > 0) return assigned;
-  return defaultId ? [defaultId] : [];
+  const home = unlinkedCabinetId(itemKey, defaultId, dogCabinetIds);
+  return home ? [home] : [];
+}
+
+export async function retargetCabinetItemKey(fromId: string, toId: string): Promise<void> {
+  const userId = memoryUser;
+  if (!userId || !fromId || !toId || fromId === toId) return;
+  const links = cabinetLinksSnapshot(userId);
+  const assigned = links[fromId] ?? [];
+  if (assigned.length === 0) return;
+  const merged = [...new Set([...(links[toId] ?? []), ...assigned])];
+  await assignCabinetLinks(userId, toId, merged);
+  await assignCabinetLinks(userId, fromId, []);
 }
 
 export async function removeCabinetLink(userId: string, itemKey: string, profileId: string): Promise<string[]> {

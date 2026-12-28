@@ -1,4 +1,5 @@
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import { retargetCabinetItemKey } from '@/lib/account/cabinetLinks';
 import { retargetStarredScanIds, withoutSameScan } from '@/lib/scan/historyDedupe';
 import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
 import { readInstantGradePanel, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
@@ -346,7 +347,10 @@ export function rememberPreviouslyScanned(item: PreviouslyScannedItem): Previous
   if (typeof window !== 'undefined') {
     if (replacedIds.length > 0) {
       let ids = loadSavedScanIds();
-      for (const oldId of replacedIds) ids = retargetStarredScanIds(ids, oldId, item.id);
+      for (const oldId of replacedIds) {
+        ids = retargetStarredScanIds(ids, oldId, item.id);
+        void retargetCabinetItemKey(oldId, item.id);
+      }
       writeSavedScanIds(ids);
     }
     replaceStarredScan(replacedIds, item);

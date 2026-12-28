@@ -42,10 +42,17 @@ export function useFamilyProfiles() {
     const boot = (userId: string | null) => {
       if (!cancelled) void refreshFamily(userId);
     };
-    void readSession().then((result) => {
-      if (cancelled || result.timedOut || result.error) return;
-      boot(result.data.session?.user.id ?? null);
-    });
+    const bootSession = (attempt: number) => {
+      void readSession().then((result) => {
+        if (cancelled) return;
+        if (result.timedOut || result.error) {
+          if (attempt < 6) window.setTimeout(() => bootSession(attempt + 1), 400 * 2 ** attempt);
+          return;
+        }
+        boot(result.data.session?.user.id ?? null);
+      });
+    };
+    bootSession(0);
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       boot(session?.user.id ?? null);
     });

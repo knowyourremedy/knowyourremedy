@@ -17,13 +17,18 @@ export function scanStorageKey(item: { upc?: string; title?: string }): string |
   return title ? `title:${title}` : null;
 }
 
+function dogScanId(id: string): boolean {
+  return id.startsWith('dog:');
+}
+
 export function withoutSameScan<T extends { id: string; upc?: string; title?: string }>(
   existing: T[],
   incoming: T,
 ): { kept: T[]; replacedIds: string[] } {
   const key = scanStorageKey(incoming);
+  const incomingDog = dogScanId(incoming.id);
   const replacedIds = existing
-    .filter((item) => item.id !== incoming.id && key != null && scanStorageKey(item) === key)
+    .filter((item) => item.id !== incoming.id && dogScanId(item.id) === incomingDog && key != null && scanStorageKey(item) === key)
     .map((item) => item.id);
   const kept = existing.filter((item) => item.id !== incoming.id && !replacedIds.includes(item.id));
   return { kept, replacedIds };

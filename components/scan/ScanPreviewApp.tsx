@@ -652,9 +652,9 @@ export default function ScanPreviewApp({
 
   function blockScanUntilFamilyLoads(): boolean {
     if (!dogProfileStillLoading()) return false;
-    if (family.retriesExhausted && family.userId) {
+    if (family.loadFailed && family.userId) {
       setToast('Could not load profiles. Try again.');
-      void refreshFamily(family.userId);
+      if (family.retriesExhausted) void refreshFamily(family.userId);
     }
     return true;
   }
@@ -779,7 +779,7 @@ export default function ScanPreviewApp({
     const dogCabinets = family.profiles.filter((profile) => profile.relationship === 'dog');
     if (dogItem) {
       if (dogCabinets.length >= 2) {
-        setSavePickInitial(already ? cabinetsForSavedItem(id, defaultId, cabinetLinks).filter((cabinetId) => dogCabinets.some((dog) => dog.id === cabinetId)) : (activeDog ? [activeDog.id] : []));
+        setSavePickInitial(already ? cabinetsForSavedItem(id, defaultId, cabinetLinks, dogCabinetIds).filter((cabinetId) => dogCabinets.some((dog) => dog.id === cabinetId)) : (activeDog ? [activeDog.id] : []));
         setSavePickId(id);
         return 'picker';
       }
@@ -798,7 +798,7 @@ export default function ScanPreviewApp({
       return true;
     }
     if (humanCabinets.length >= 2) {
-      setSavePickInitial(already ? cabinetsForSavedItem(id, defaultId, cabinetLinks) : (defaultId ? [defaultId] : humanCabinets[0] ? [humanCabinets[0].id] : []));
+      setSavePickInitial(already ? cabinetsForSavedItem(id, defaultId, cabinetLinks, dogCabinetIds) : (defaultId ? [defaultId] : humanCabinets[0] ? [humanCabinets[0].id] : []));
       setSavePickId(id);
       return 'picker';
     }
@@ -895,23 +895,24 @@ export default function ScanPreviewApp({
   const linkJson = useSyncExternalStore(subscribeCabinetLinks, () => JSON.stringify(cabinetLinksSnapshot(family.userId)), () => '{}');
   const cabinetLinks = useMemo(() => JSON.parse(linkJson) as Record<string, string[]>, [linkJson]);
   const defaultId = defaultCabinetId(family.profiles);
+  const dogCabinetIds = family.profiles.filter((profile) => profile.relationship === 'dog').map((profile) => profile.id);
   const activeCabinetId = family.activeId ?? defaultId;
   const visibleCabinetIds = useMemo(
-    () => cabinetIds.filter((id) => itemInCabinet(id, activeCabinetId, defaultId, cabinetLinks)),
-    [cabinetIds, activeCabinetId, defaultId, cabinetLinks],
+    () => cabinetIds.filter((id) => itemInCabinet(id, activeCabinetId, defaultId, cabinetLinks, dogCabinetIds)),
+    [cabinetIds, activeCabinetId, defaultId, cabinetLinks, dogCabinetIds],
   );
   const visibleSavedScans = useMemo(
-    () => savedScans.filter((scan) => itemInCabinet(scan.id, activeCabinetId, defaultId, cabinetLinks) && (activeDog ? isDogRecordId(scan.id) : !isDogRecordId(scan.id))),
-    [savedScans, activeCabinetId, defaultId, cabinetLinks, activeDog],
+    () => savedScans.filter((scan) => itemInCabinet(scan.id, activeCabinetId, defaultId, cabinetLinks, dogCabinetIds) && (activeDog ? isDogRecordId(scan.id) : !isDogRecordId(scan.id))),
+    [savedScans, activeCabinetId, defaultId, cabinetLinks, activeDog, dogCabinetIds],
   );
   const cabinetSavedCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     for (const profile of family.profiles) {
-      counts[profile.id] = cabinetIds.filter((id) => itemInCabinet(id, profile.id, defaultId, cabinetLinks)).length
-        + savedScanIds.filter((id) => itemInCabinet(id, profile.id, defaultId, cabinetLinks)).length;
+      counts[profile.id] = cabinetIds.filter((id) => itemInCabinet(id, profile.id, defaultId, cabinetLinks, dogCabinetIds)).length
+        + savedScanIds.filter((id) => itemInCabinet(id, profile.id, defaultId, cabinetLinks, dogCabinetIds)).length;
     }
     return counts;
-  }, [family.profiles, cabinetIds, savedScanIds, defaultId, cabinetLinks]);
+  }, [family.profiles, cabinetIds, savedScanIds, defaultId, cabinetLinks, dogCabinetIds]);
   const [savePickId, setSavePickId] = useState<string | null>(null);
   const [savePickInitial, setSavePickInitial] = useState<string[]>([]);
   const [addFromSave, setAddFromSave] = useState(false);
