@@ -122,7 +122,14 @@ export function doseCheckForGroup(product: DogProduct, groupId: string): { grade
   };
 }
 
+export function dogProductStaysUnrated(product: Pick<DogProduct, 'ingredientListStatus' | 'grade' | 'gradeBeforeDoseCheck'>): boolean {
+  return product.ingredientListStatus === 'PARTIAL'
+    || product.grade === 'Not rated yet'
+    || product.gradeBeforeDoseCheck === 'Not rated yet';
+}
+
 export function gradeDogProduct(product: DogProduct, weightLbs: number | null): DogGrade {
+  if (dogProductStaysUnrated(product)) return 'Not rated yet';
   const base = gradeDogIngredientIds(product.ingredients.map((row) => row.id), { catalog: true });
   if (base.blocked) return 'Not rated yet';
   if (weightLbs == null || !product.doseCheck) return base.grade;

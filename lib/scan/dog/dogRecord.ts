@@ -1,13 +1,28 @@
 import type { IngredientFlag, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import {
   dogIngredientById,
+  dogProductByBarcode,
   lookupDogIngredient,
   type DogGrade,
   type DogIngredient,
   type DogProduct,
 } from '@/lib/scan/dog/dogCatalog';
 import { gradeDogProduct } from '@/lib/scan/dog/dogGrade';
+
+export type DogDetailCard = {
+  name: string;
+  role: string;
+  grade: DogGrade;
+  whatItIs: string;
+  why: string;
+  risks: string[];
+  doseNote: string | null;
+  opacityNote: string | null;
+  flagNote: string | null;
+  sources: { label: string; url: string }[];
+};
 
 export const DOG_RECORD_PREFIX = 'dog:';
 
@@ -53,6 +68,52 @@ export function dogIngredientFlag(ingredient: DogIngredient, printedName?: strin
 
 export function dogUnratedFlag(name: string): IngredientFlag {
   return { name, riskLevel: 'cleared', source: 'Not rated yet' };
+}
+
+export function dogUnratedCard(name: string): DogDetailCard {
+  return {
+    name,
+    role: 'Not rated yet',
+    grade: 'Not rated yet',
+    whatItIs: `${name} has not been rated for dogs yet.`,
+    why: `${name} is not rated yet for dogs.`,
+    risks: [],
+    doseNote: null,
+    opacityNote: null,
+    flagNote: null,
+    sources: [],
+  };
+}
+
+export function dogCardForFlag(flag: { name: string; source?: string }): DogDetailCard {
+  if (flag.source === 'Not rated yet') return dogUnratedCard(flag.name);
+  const row = lookupDogIngredient(flag.name);
+  if (!row || row.grade === 'Not rated yet' || row.blocksGrading) return dogUnratedCard(flag.name);
+  return {
+    name: row.displayName,
+    role: row.card.role,
+    grade: row.grade,
+    whatItIs: row.card.whatItIs,
+    why: row.card.why,
+    risks: row.card.risks,
+    doseNote: row.card.doseNote,
+    opacityNote: row.card.opacityNote,
+    flagNote: row.card.flagNote,
+    sources: row.card.sources.map((source) => ({ label: source.label, url: source.url })),
+  };
+}
+
+export function dogCardsForFlags(flags: Array<{ name: string; source?: string }>): Record<string, DogDetailCard> {
+  return Object.fromEntries(flags.map((flag) => [flag.name, dogCardForFlag(flag)]));
+}
+
+export function dogRecordForBarcode(barcode: string, weightLbs: number | null): RatingRecord | null {
+  const candidates = barcodeCandidates(barcode);
+  for (const candidate of candidates.length > 0 ? candidates : [barcode]) {
+    const hit = dogProductByBarcode(candidate);
+    if (hit) return dogProductRecord(hit, weightLbs);
+  }
+  return null;
 }
 
 export function dogFlagsFromLabelLines(lines: string[]): IngredientFlag[] {

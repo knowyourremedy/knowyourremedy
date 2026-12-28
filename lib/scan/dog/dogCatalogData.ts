@@ -42,6 +42,7 @@ function stripProduct(row: ProductFile['products'][number]): DogProduct {
     category: row.category ?? null,
     barcode: row.barcode ?? null,
     barcodeCounts: row.barcodeCounts ?? null,
+    ingredientListStatus: row.ingredientListStatus ?? null,
     imageUrl: row.imageUrl ?? null,
     ingredientsVerbatim: row.ingredientsVerbatim ?? '',
     ingredients: row.ingredients ?? [],

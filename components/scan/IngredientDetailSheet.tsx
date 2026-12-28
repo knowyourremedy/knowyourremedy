@@ -6,6 +6,7 @@ import { ingredientWhy } from '@/lib/scan-preview/previewClient';
 import {
   ingredientDetail,
   linkedWhyParts,
+  unratedDogIngredientDetail,
   type ShopperGrade,
 } from '@/lib/scan-preview/ingredientDetail';
 
@@ -94,10 +95,12 @@ export default function IngredientDetailSheet({
   form,
   onClose,
   dogCard,
+  dogMode = false,
 }: {
   ingredient: IngredientFlag;
   form?: string;
   onClose: () => void;
+  dogMode?: boolean;
   dogCard?: {
     name: string;
     role: string;
@@ -116,21 +119,32 @@ export default function IngredientDetailSheet({
   const panelRef = useRef<HTMLDivElement>(null);
   const why = ingredientWhy(ingredient);
   const humanDetail = ingredientDetail(ingredient, form, why.body);
-  const detail = dogCard ? {
-    ...humanDetail,
-    name: dogCard.name,
-    role: dogCard.role,
-    grade: dogCard.grade,
-    whatItIs: dogCard.whatItIs,
-    whyHeading: dogCard.grade === 'Not clean' ? 'WHY IT\'S NOT CLEAN' : dogCard.grade === 'Usable' ? 'WHY IT\'S USABLE' : 'WHY IT\'S CLEAN',
-    whyBody: dogCard.why,
-    risks: dogCard.risks,
-    opacity: Boolean(dogCard.opacityNote),
-    countsTowardStack: false,
-    comparison: null,
-    sources: dogCard.sources.map((source) => ({ chip: source.label, name: source.label, href: source.url })),
-    labelDatabaseNote: null,
-  } : humanDetail;
+  const unratedDog = dogMode && (
+    ingredient.source === 'Not rated yet'
+    || !dogCard
+    || dogCard.grade === 'Not rated yet'
+  );
+  const detail = unratedDog
+    ? {
+      ...unratedDogIngredientDetail(dogCard?.name || ingredient.name),
+      whatItIs: dogCard?.whatItIs || unratedDogIngredientDetail(ingredient.name).whatItIs,
+      whyBody: dogCard?.why || unratedDogIngredientDetail(ingredient.name).whyBody,
+    }
+    : dogCard ? {
+      ...humanDetail,
+      name: dogCard.name,
+      role: dogCard.role,
+      grade: dogCard.grade,
+      whatItIs: dogCard.whatItIs,
+      whyHeading: dogCard.grade === 'Not clean' ? 'WHY IT\'S NOT CLEAN' : dogCard.grade === 'Usable' ? 'WHY IT\'S USABLE' : 'WHY IT\'S CLEAN',
+      whyBody: dogCard.why,
+      risks: dogCard.risks,
+      opacity: Boolean(dogCard.opacityNote),
+      countsTowardStack: false,
+      comparison: null,
+      sources: dogCard.sources.map((source) => ({ chip: source.label, name: source.label, href: source.url })),
+      labelDatabaseNote: null,
+    } : humanDetail;
   const theme = sheetTheme(detail.grade);
 
   useEffect(() => {

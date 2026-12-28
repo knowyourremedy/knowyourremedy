@@ -206,6 +206,23 @@ export function displayRole(name: string, level: RiskLevel): string {
   return lookupLibraryEntry(name, level)?.role ?? ingredientRole(name);
 }
 
+export function unratedDogIngredientDetail(name: string): IngredientDetail {
+  return {
+    name,
+    role: 'Not rated yet',
+    grade: 'Not rated yet',
+    whatItIs: `${name} has not been rated for dogs yet.`,
+    whyHeading: 'NOT RATED YET',
+    whyBody: `${name} is not rated yet for dogs.`,
+    risks: [],
+    opacity: false,
+    countsTowardStack: false,
+    comparison: null,
+    sources: [],
+    labelDatabaseNote: null,
+  };
+}
+
 export function ingredientDetail(ingredient: IngredientFlag, form?: string, whyBody?: string): IngredientDetail {
   const library = lookupLibraryEntry(ingredient.name, ingredient.riskLevel);
   const role = library?.role ?? ingredientRole(ingredient.name);

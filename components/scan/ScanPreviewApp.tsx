@@ -54,9 +54,9 @@ import { isSearchIndexStub } from '@/lib/search/searchIndex';
 import { AppHeader, AppTabBar, type AppTab } from '@/components/app/AppChrome';
 import DogStrip from '@/components/dog/DogStrip';
 import DogInvite from '@/components/dog/DogInvite';
-import { dogCatalogMatch, dogCatalogReady, dogProductByBarcode, dogProductById, dogProducts, loadDogCatalog, lookupDogIngredient } from '@/lib/scan/dog/dogCatalog';
+import { dogCatalogMatch, dogCatalogReady, dogProductByBarcode, dogProductById, dogProducts, loadDogCatalog } from '@/lib/scan/dog/dogCatalog';
 import { doseNoteForProduct } from '@/lib/scan/dog/dogGrade';
-import { dogProductRecord, isDogRecordId, dogProductIdFromRecord } from '@/lib/scan/dog/dogRecord';
+import { dogCardsForFlags, dogProductRecord, dogRecordForBarcode, isDogRecordId, dogProductIdFromRecord } from '@/lib/scan/dog/dogRecord';
 import AddDogModal from '@/components/dog/AddDogModal';
 import DogBeforeYouStart from '@/components/dog/DogBeforeYouStart';
 import { acknowledgeDogNotice } from '@/lib/account/familyStore';
@@ -407,31 +407,63 @@ export default function ScanPreviewApp({
       setTab('home');
       return;
     }
+    if (!family.ready) return;
     let cancelled = false;
-    fetchRatingByBarcode(code).then((result) => {
-      if (cancelled) return;
-      if (result.ok && result.record) {
-        remember(result.record);
-        setSelectedId(result.record.id);
-        setProductOpen(true);
-        return;
-      }
-      fetchLiveProvisional({ barcode: code }).then((rows) => {
+    const openHumanBarcode = () => {
+      fetchRatingByBarcode(code).then((result) => {
         if (cancelled) return;
-        const hit = rows.find((row) => storedBarcodeMatches(row.barcode, code));
-        if (!hit) {
-          if (result.ok) noteMiss(code);
+        if (result.ok && result.record) {
+          if (activeDog) {
+            setProductOpen(false);
+            setToast('This is a human product. Dog profiles grade dog medicines and supplements.');
+            return;
+          }
+          remember(result.record);
+          setSelectedId(result.record.id);
+          setProductOpen(true);
           return;
         }
-        remember(hit);
-        setSelectedId(hit.id);
-        setProductOpen(true);
+        fetchLiveProvisional({ barcode: code }).then((rows) => {
+          if (cancelled) return;
+          const hit = rows.find((row) => storedBarcodeMatches(row.barcode, code));
+          if (!hit) {
+            if (result.ok) noteMiss(code);
+            return;
+          }
+          if (activeDog) {
+            setProductOpen(false);
+            setToast('This is a human product. Dog profiles grade dog medicines and supplements.');
+            return;
+          }
+          remember(hit);
+          setSelectedId(hit.id);
+          setProductOpen(true);
+        });
       });
-    });
+    };
+    if (activeDog) {
+      void loadDogCatalog().then(() => {
+        if (cancelled) return;
+        const record = dogRecordForBarcode(code, dogWeight);
+        if (!record) {
+          openHumanBarcode();
+          return;
+        }
+        remember(record);
+        setSelectedId(record.id);
+        setProductOpen(true);
+      }).catch(() => {
+        if (!cancelled) openHumanBarcode();
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
+    openHumanBarcode();
     return () => {
       cancelled = true;
     };
-  }, [initialBarcode]);
+  }, [initialBarcode, family.ready, activeDog, dogWeight]);
 
   useEffect(() => {
     let cancelled = false;
@@ -1093,22 +1125,9 @@ export default function ScanPreviewApp({
                   ? "Grades depend on weight. If you have more than one dog, pick the one you're giving it to."
                   : null}
                 omitAlternatives={isDogRecordId(fullRecord.id)}
-                dogCards={isDogRecordId(fullRecord.id) && dogCatalogReady() ? Object.fromEntries(fullRecord.inactiveIngredients.flatMap((flag) => {
-                  const row = lookupDogIngredient(flag.name);
-                  if (!row || row.grade === 'Not rated yet') return [];
-                  return [[flag.name, {
-                    name: row.displayName,
-                    role: row.card.role,
-                    grade: row.grade,
-                    whatItIs: row.card.whatItIs,
-                    why: row.card.why,
-                    risks: row.card.risks,
-                    doseNote: row.card.doseNote,
-                    opacityNote: row.card.opacityNote,
-                    flagNote: row.card.flagNote,
-                    sources: row.card.sources.map((source) => ({ label: source.label, url: source.url })),
-                  }]];
-                })) : undefined}
+                dogCards={isDogRecordId(fullRecord.id) && dogCatalogReady()
+                  ? dogCardsForFlags(fullRecord.inactiveIngredients)
+                  : undefined}
               />
             )}
             {lookupBusy && !cameraOpen && !productOpen && !needsProfilePick && (

@@ -69,7 +69,7 @@ type Props = {
   dogCards?: Record<string, {
     name: string;
     role: string;
-    grade: 'Clean' | 'Usable' | 'Not clean';
+    grade: 'Clean' | 'Usable' | 'Not clean' | 'Not rated yet';
     whatItIs: string;
     why: string;
     risks: string[];
@@ -1457,6 +1457,7 @@ export default function PostScanProductScreen({
           ingredient={detailIngredient}
           form={record.form}
           dogCard={dogCards?.[detailIngredient.name] ?? null}
+          dogMode={dogMode}
           onClose={() => setDetailIngredient(null)}
         />
       ) : null}

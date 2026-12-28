@@ -1,9 +1,13 @@
 import { bindDogCatalogFromFiles, dogCatalogPayload } from '../lib/scan/dog/dogCatalogData';
 import { bindDogCatalog, dogIngredientById, dogIngredients, dogProductBarcodeCount, dogProductByBarcode, dogProductById, dogProducts, lookupDogIngredient, normalizeDogName } from '../lib/scan/dog/dogCatalog';
-import { applyInstantDoseCheck, doseCheckForGroup, gradeDogLabelLines, gradeDogProduct, parseDogDoseFromLabel } from '../lib/scan/dog/dogGrade';
+import { applyInstantDoseCheck, doseCheckForGroup, dogProductStaysUnrated, gradeDogLabelLines, gradeDogProduct, parseDogDoseFromLabel } from '../lib/scan/dog/dogGrade';
 import { parseDogLabelLines } from '../lib/scan/dog/dogParse';
-import { dogFlagsFromLabelLines, dogProductRecord } from '../lib/scan/dog/dogRecord';
+import { dogCardsForFlags, dogFlagsFromLabelLines, dogProductRecord, dogRecordForBarcode } from '../lib/scan/dog/dogRecord';
 import { presentRatingRecord } from '../lib/ratings/useRatingCatalog';
+import { unratedDogIngredientDetail } from '../lib/scan-preview/ingredientDetail';
+import { cabinetFromRows, scannedItemFromRemotePayload } from '../lib/account/syncCabinetHistory';
+import { parseCabinetKey } from '../lib/account/familyCabinet';
+import { itemInCabinet } from '../lib/account/cabinetLinks';
 import { sniffImageType } from '../lib/scan/imageBytes';
 import { INSTANT_LOCKS } from '../lib/scan/instantLockMap';
 import { instantGradeFromLines } from '../lib/scan/gradeRules';
@@ -58,8 +62,12 @@ assert(humanGarlic.graded && humanGarlic.verdict === 'clean', `human garlic powd
 let catalogNotRatedInUi = 0;
 for (const product of products) {
   const uiGrade = gradeDogProduct(product, null);
-  if (product.grade !== 'Not rated yet' && uiGrade === 'Not rated yet') catalogNotRatedInUi += 1;
-  if (product.grade === 'Not rated yet') {
+  const staysUnrated = dogProductStaysUnrated(product);
+  if (!staysUnrated && product.grade !== 'Not rated yet' && uiGrade === 'Not rated yet') catalogNotRatedInUi += 1;
+  if (staysUnrated) {
+    assert(uiGrade === 'Not rated yet', `${product.id} UI should stay Not rated yet`);
+    assert(dogProductRecord(product, 40).honestNote === 'Not rated yet', `${product.id} record should stay Not rated yet`);
+  } else if (product.grade === 'Not rated yet') {
     assert(product.gradeBeforeDoseCheck === 'Not rated yet', `${product.id} stored Not rated yet`);
     assert(uiGrade === 'Not rated yet', `${product.id} UI should stay Not rated yet`);
   } else {
@@ -163,5 +171,74 @@ for (const product of products) {
 console.log(`catalog labels with a parsed daily serving: ${servingsFound}/${products.filter((product) => product.doseCheck).length}`);
 console.log(`catalog label dose checks matched stored grades: ${doseMatched}/${doseCompared}`);
 console.log(`verbatim parse reproduced ${reproduced}/${compared} stored grades`);
+
+const barcodePayload = dogCatalogPayload();
+const barcodeProduct = dogProductById('vetriscience-healthy-spine-and-disc-for-dogs-184');
+assert(barcodeProduct, 'Healthy Spine product missing for barcode link');
+bindDogCatalog({
+  ...barcodePayload,
+  products: barcodePayload.products.map((product) => (
+    product.id === barcodeProduct!.id ? { ...product, barcode: '012345678905' } : product
+  )),
+});
+const linkedDog = dogRecordForBarcode('012345678905', 25);
+assert(linkedDog?.id === `dog:${barcodeProduct!.id}`, `?barcode= dog lookup missed ${linkedDog?.id}`);
+assert(gradeDogProduct(dogProductById(barcodeProduct!.id)!, 25) === 'Not clean', 'barcode fixture should keep the dose-checked grade');
+assert(linkedDog?.verdict === 'avoid', `?barcode= dog grade ${linkedDog?.verdict}`);
+assert(presentRatingRecord(linkedDog!).verdict === 'avoid', 'page overlay dropped the dose-checked barcode grade');
+assert(dogRecordForBarcode('012345678905', null)?.verdict === 'clean', 'barcode lookup without weight should stay on the pre-dose grade');
+bindDogCatalogFromFiles();
+
+const unknownCards = dogCardsForFlags(dogFlagsFromLabelLines(['Chicken', 'Proprietary Mystery Blend']));
+assert(unknownCards.Chicken?.grade === 'Clean', `known Chicken card graded ${unknownCards.Chicken?.grade}`);
+assert(unknownCards['Proprietary Mystery Blend']?.grade === 'Not rated yet', 'unknown dog ingredient card should be Not rated yet');
+assert(unknownCards['Proprietary Mystery Blend']?.sources.length === 0, 'unknown dog ingredient card should have no sources');
+const unknownCopy = `${unknownCards['Proprietary Mystery Blend']?.role} ${unknownCards['Proprietary Mystery Blend']?.whatItIs} ${unknownCards['Proprietary Mystery Blend']?.why}`;
+assert(!/\bClean\b/.test(unknownCopy), `unknown dog card used Clean wording: ${unknownCopy}`);
+assert(!/\bFDA\b|\bEFSA\b/.test(unknownCopy), `unknown dog card used unrelated sources: ${unknownCopy}`);
+const unratedSheet = unratedDogIngredientDetail('Proprietary Mystery Blend');
+assert(unratedSheet.grade === 'Not rated yet', `unrated sheet graded ${unratedSheet.grade}`);
+assert(unratedSheet.sources.length === 0, 'unrated sheet should have no sources');
+assert(!/\bClean\b|\bFDA\b|\bEFSA\b/.test(`${unratedSheet.role} ${unratedSheet.whatItIs} ${unratedSheet.whyHeading} ${unratedSheet.whyBody}`), 'unrated sheet used Clean wording or unrelated sources');
+
+const dogScan = {
+  id: 'dog:-1798444526643',
+  upc: '',
+  at: '2026-12-28T08:00:00.000Z',
+  verdict: 'caution' as const,
+  front: 'front',
+  ingredients: 'ingredients',
+  facts: null,
+  title: 'Dog Instant Grade',
+  honestNote: 'Not rated yet',
+};
+const restoredScan = scannedItemFromRemotePayload(dogScan);
+assert(restoredScan?.id === dogScan.id, 'empty-upc dog scan id was dropped');
+assert(restoredScan?.upc === '', 'empty-upc dog scan upc was dropped');
+assert(restoredScan?.verdict === 'caution', `restored dog scan grade ${restoredScan?.verdict}`);
+assert(restoredScan?.honestNote === 'Not rated yet', 'restored dog scan lost Not rated yet');
+const restoredCabinet = cabinetFromRows(
+  [{ item_key: 'dog-profile::dog:-1798444526643', kind: 'scan', payload: dogScan }],
+  { profileId: 'dog-profile', legacyOwner: false },
+);
+assert(restoredCabinet.savedScanIds.includes(dogScan.id), 'dog scan id missing after cabinet restore');
+assert(restoredCabinet.starred[0]?.id === dogScan.id, 'dog scan payload missing after cabinet restore');
+assert(restoredCabinet.starred[0]?.honestNote === 'Not rated yet', 'restored cabinet scan lost its grade note');
+assert(parseCabinetKey('dog-profile::dog:-1798444526643').rawKey === dogScan.id, 'namespaced dog scan key lost the dog id');
+assert(itemInCabinet(dogScan.id, 'dog-profile', 'owner', { [dogScan.id]: ['dog-profile'] }), 'restored dog scan lost its dog profile link');
+assert(scannedItemFromRemotePayload({ ...dogScan, upc: '012345678905' })?.upc === '012345678905', 'human-style upc restore changed');
+
+const partial = dogProductById('native-pet-senior-daily-30-scoops-60-scoops-120-scoops-121');
+assert(partial?.ingredientListStatus === 'PARTIAL', 'Native Pet Senior Daily should stay marked PARTIAL');
+assert(partial?.grade === 'Clean', 'fixture still stores the old partial Clean grade');
+assert(gradeDogProduct(partial!, 40) === 'Not rated yet', `PARTIAL product graded ${gradeDogProduct(partial!, 40)}`);
+assert(dogProductRecord(partial!, 40).honestNote === 'Not rated yet', 'PARTIAL product record recomputed a grade');
+assert(presentRatingRecord(dogProductRecord(partial!, 40)).honestNote === 'Not rated yet', 'PARTIAL product page left Not rated yet');
+const nordicPartial = dogProductById('nordic-naturals-pet-omega-3-pet-soft-gels-90-soft-gels-355');
+assert(nordicPartial?.ingredientListStatus === 'PARTIAL', 'Nordic Naturals Pet Omega-3 should stay marked PARTIAL');
+assert(gradeDogProduct(nordicPartial!, null) === 'Not rated yet', 'second PARTIAL product was recomputed');
+const storedUnrated = products.find((product) => product.grade === 'Not rated yet');
+assert(storedUnrated, 'catalog should still have a stored Not rated yet product');
+assert(gradeDogProduct(storedUnrated!, 25) === 'Not rated yet', `${storedUnrated!.id} stored Not rated yet was recomputed`);
 
 console.log('dog grade check ok');

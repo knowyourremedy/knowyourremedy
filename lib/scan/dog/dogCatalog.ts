@@ -40,6 +40,7 @@ export type DogProduct = {
   category: string | null;
   barcode: string | null;
   barcodeCounts?: Record<string, number> | null;
+  ingredientListStatus?: string | null;
   imageUrl: string | null;
   ingredientsVerbatim: string;
   ingredients: { canonicalName: string; id: string }[];

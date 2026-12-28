@@ -30,8 +30,7 @@ import { touchLastActive } from '@/lib/account/lastActive';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, type ConfirmCandidate } from '@/lib/scan/gradeRules';
 import { applyInstantDoseCheck, gradeDogLabelLines, parseDogDoseFromLabel } from '@/lib/scan/dog/dogGrade';
 import { loadDogCatalog, dogCatalogMatch } from '@/lib/scan/dog/dogCatalog';
-import { lookupDogIngredient } from '@/lib/scan/dog/dogCatalog';
-import { dogFlagsFromLabelLines } from '@/lib/scan/dog/dogRecord';
+import { dogCardsForFlags, dogFlagsFromLabelLines } from '@/lib/scan/dog/dogRecord';
 import { readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence } from '@/lib/scan/instantGrade';
 import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 import { instantGradePanel, instantGradePhotoNote, instantGradeRecord, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
@@ -773,22 +772,7 @@ export default function InstantGradeFlow({
           masterCapture={dogMode ? undefined : masterCapture}
           dogMode={dogMode}
           omitAlternatives={dogMode}
-          dogCards={dogMode ? Object.fromEntries((gradedRecord.inactiveIngredients ?? []).flatMap((flag) => {
-            const row = lookupDogIngredient(flag.name);
-            if (!row || row.grade === 'Not rated yet') return [];
-            return [[flag.name, {
-              name: row.displayName,
-              role: row.card.role,
-              grade: row.grade,
-              whatItIs: row.card.whatItIs,
-              why: row.card.why,
-              risks: row.card.risks,
-              doseNote: row.card.doseNote,
-              opacityNote: row.card.opacityNote,
-              flagNote: row.card.flagNote,
-              sources: row.card.sources.map((source) => ({ label: source.label, url: source.url })),
-            }]];
-          })) : undefined}
+          dogCards={dogMode ? dogCardsForFlags(gradedRecord.inactiveIngredients ?? []) : undefined}
           showDeals={showDeals}
           onSeeDeal={onSeeDeal}
         />
@@ -815,22 +799,7 @@ export default function InstantGradeFlow({
           dogMode
           dogNotRated
           omitAlternatives
-          dogCards={Object.fromEntries(dogFlagsFromLabelLines(labelFields?.inactiveLines ?? blocked).flatMap((flag) => {
-            const row = lookupDogIngredient(flag.name);
-            if (!row || row.grade === 'Not rated yet') return [];
-            return [[flag.name, {
-              name: row.displayName,
-              role: row.card.role,
-              grade: row.grade,
-              whatItIs: row.card.whatItIs,
-              why: row.card.why,
-              risks: row.card.risks,
-              doseNote: row.card.doseNote,
-              opacityNote: row.card.opacityNote,
-              flagNote: row.card.flagNote,
-              sources: row.card.sources.map((source) => ({ label: source.label, url: source.url })),
-            }]];
-          }))}
+          dogCards={dogCardsForFlags(dogFlagsFromLabelLines(labelFields?.inactiveLines ?? blocked))}
         />
       ) : null}
       {!busy && step === 'result' && !readMiss && !gradedRecord && !dogMode ? (
