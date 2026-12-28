@@ -49,6 +49,18 @@ import {
 } from '@/lib/scan-preview/previewClient';
 import { supabase } from '@/lib/supabase';
 import PostScanProductScreen from './PostScanProductScreen';
+import {
+  DOG_HUMAN_PRODUCT_BODY,
+  DOG_HUMAN_PRODUCT_TITLE,
+  DOG_SCREENSHOT_FACTS_HINT,
+  DOG_SCREENSHOT_FACTS_LABEL,
+  DOG_SCREENSHOT_SUBTITLE,
+  HUMAN_SCREENSHOT_SUBTITLE,
+  factsCaptureHeading,
+  factsPanelLabel,
+  screenshotFactsPhoto,
+  screenshotUploadReady,
+} from '@/lib/scan/instantGradePhotoCopy';
 
 const GREEN = '#2d4a3e';
 const CANVAS = '#f1ece2';
@@ -303,6 +315,7 @@ export default function InstantGradeFlow({
   const [busy, setBusy] = useState(false);
   const [outOfScopeCard, setOutOfScopeCard] = useState<{ category: string; productName: string } | null>(null);
   const [readMiss, setReadMiss] = useState<null | 'upload' | 'network' | 'empty'>(null);
+  const [humanProduct, setHumanProduct] = useState(false);
   const [retake, setRetake] = useState<null | 'front' | 'ingredients' | 'facts'>(null);
   const [torchOn, setTorchOn] = useState(false);
   const savedJson = useSyncExternalStore(subscribeSavedScans, getSavedScansSnapshot, getSavedScansServerSnapshot);
@@ -311,6 +324,7 @@ export default function InstantGradeFlow({
   async function submit(next: Photos) {
     setBusy(true);
     setReadMiss(null);
+    setHumanProduct(false);
     const photosForRead = await preparedPhotos(next).catch(() => next);
     let graded: Verdict | null = null;
     let nextPanel: InstantGradeLine[] = [];
@@ -398,8 +412,10 @@ export default function InstantGradeFlow({
             setReadMiss(null);
             setBusy(false);
             setStep('result');
-            setUnknown(['This is a human product. Dog profiles grade dog medicines and supplements.']);
-            setLabelTitle('This is a human product');
+            setPhotos(photosForRead);
+            setHumanProduct(true);
+            setUnknown([DOG_HUMAN_PRODUCT_BODY]);
+            setLabelTitle(DOG_HUMAN_PRODUCT_TITLE);
             return;
           }
           const dogHit = dogMode ? dogCatalogMatch(read.productName ?? '') : null;
@@ -724,7 +740,7 @@ export default function InstantGradeFlow({
           {photos.facts ? (
             <ReviewPhoto
               src={photos.facts}
-              label="Supplement or Drug Facts panel"
+              label={factsPanelLabel(dogMode)}
               onRetake={() => setRetake('facts')}
             />
           ) : null}
@@ -797,7 +813,24 @@ export default function InstantGradeFlow({
         />
         </div>
       ) : null}
-      {!busy && step === 'result' && !readMiss && !gradedRecord && dogMode ? (
+      {!busy && step === 'result' && !readMiss && !gradedRecord && dogMode && humanProduct ? (
+        <InstantGradeResult
+          upc={upc}
+          verdict={null}
+          blocked={[]}
+          unknown={unknown}
+          title={labelTitle || DOG_HUMAN_PRODUCT_TITLE}
+          identity={null}
+          photos={photos}
+          catalog={[]}
+          saved={false}
+          onBack={onClose}
+          onOpenProduct={onOpenProduct}
+          dogMode
+          humanProduct
+        />
+      ) : null}
+      {!busy && step === 'result' && !readMiss && !gradedRecord && dogMode && !humanProduct ? (
         <PostScanProductScreen
           record={{
             id: savedId ?? `dog:${upc || 'scan'}-${scannedAt || 'pending'}`,
@@ -943,6 +976,7 @@ export function InstantGradeResult({
   onOpenProduct,
   showPhotos = false,
   dogMode = false,
+  humanProduct = false,
 }: {
   upc: string;
   verdict: Verdict | null;
@@ -964,6 +998,7 @@ export function InstantGradeResult({
   onOpenProduct: (id: string) => void;
   showPhotos?: boolean;
   dogMode?: boolean;
+  humanProduct?: boolean;
 }) {
   const similar = !verdict && !confirmCandidate && identity ? similarCleanOrUsable(catalog, identity) : [];
   return (
@@ -974,7 +1009,9 @@ export function InstantGradeResult({
         {userFrontSrc(photos?.front) ? <img src={userFrontSrc(photos?.front)} alt="" style={frontPhoto} /> : null}
         {title ? <h2 style={productTitle}>{canonicalGradeTitle(title)}</h2> : null}
         <p style={upcLine}>{upc}</p>
-        {confirmCandidate ? (
+        {humanProduct ? (
+          <p style={cant}>{unknown?.[0] || DOG_HUMAN_PRODUCT_BODY}</p>
+        ) : confirmCandidate ? (
           <div style={confirmBlock}>
             <p style={confirmQuestion}>It looked a little blurry — is {confirmCandidate.candidate} on the label?</p>
             <div style={confirmRow}>
@@ -991,7 +1028,7 @@ export function InstantGradeResult({
             onRetake={onRetake}
           />
         )}
-        {confirmCandidate ? null : <p style={reviewLine}>{FOUND_LINE}</p>}
+        {confirmCandidate || humanProduct ? null : <p style={reviewLine}>{FOUND_LINE}</p>}
         {!confirmCandidate && onToggleSaved ? (
           <button
             type="button"
@@ -1003,8 +1040,8 @@ export function InstantGradeResult({
           </button>
         ) : null}
         {!confirmCandidate && showPhotos && photos?.ingredients ? <PhotoFrame src={photos.ingredients} label={dogMode ? 'Ingredients' : 'Other ingredients'} /> : null}
-        {!confirmCandidate && showPhotos && photos?.facts ? <PhotoFrame src={photos.facts} label="Supplement or Drug Facts panel" /> : null}
-        {!confirmCandidate && similar.length > 0 ? (
+        {!confirmCandidate && showPhotos && photos?.facts ? <PhotoFrame src={photos.facts} label={factsPanelLabel(dogMode)} /> : null}
+        {!confirmCandidate && !humanProduct && similar.length > 0 ? (
           <div>
             <p style={comparableHeader}>Here are some comparable options in our database.</p>
             {similar.map((record) => (
@@ -1058,7 +1095,7 @@ function ScreenshotUpload({
   const [facts, setFacts] = useState('');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
-  const ready = Boolean(front && ingredients && facts);
+  const ready = screenshotUploadReady(dogMode, front, ingredients, facts);
 
   async function pick(file: File | undefined, set: (value: string) => void) {
     if (!file) return;
@@ -1095,7 +1132,7 @@ function ScreenshotUpload({
         Grade from screenshots
       </h1>
       <p style={{ margin: '4px 0 0', color: '#5c665f', fontSize: '0.88rem', fontWeight: 500, lineHeight: 1.35 }}>
-        Add all 3 screenshots.
+        {dogMode ? DOG_SCREENSHOT_SUBTITLE : HUMAN_SCREENSHOT_SUBTITLE}
       </p>
       <div style={zoomTip}>
         <span style={zoomMark} aria-hidden="true"><ScreenshotMagnifier /></span>
@@ -1105,8 +1142,10 @@ function ScreenshotUpload({
         {SCREENSHOT_SLOTS.map((slot) => (
           <ScreenshotSlot
             key={slot.key}
-            label={dogMode && slot.key === 'ingredients' ? 'Ingredients' : slot.label}
-            hint={slot.hint}
+            label={dogMode && slot.key === 'ingredients' ? 'Ingredients' : dogMode && slot.key === 'facts' ? DOG_SCREENSHOT_FACTS_LABEL : slot.label}
+            hint={dogMode && slot.key === 'facts' ? DOG_SCREENSHOT_FACTS_HINT : slot.hint}
+            required={!(dogMode && slot.key === 'facts')}
+            wrap={dogMode && slot.key === 'facts'}
             value={values[slot.key]}
             busy={busy}
             onFile={(file) => { void pick(file, setters[slot.key]); }}
@@ -1119,8 +1158,8 @@ function ScreenshotUpload({
         type="button"
         disabled={busy || !ready}
         onClick={() => {
-          if (!front || !ingredients || !facts) return;
-          onReady({ front, ingredients, facts });
+          if (!screenshotUploadReady(dogMode, front, ingredients, facts)) return;
+          onReady({ front, ingredients, facts: screenshotFactsPhoto(dogMode, facts) });
         }}
         style={{
           width: '100%',
@@ -1147,6 +1186,8 @@ function ScreenshotSlot({
   hint,
   value,
   busy,
+  required = true,
+  wrap = false,
   onFile,
   onClear,
 }: {
@@ -1154,6 +1195,8 @@ function ScreenshotSlot({
   hint: string;
   value: string;
   busy: boolean;
+  required?: boolean;
+  wrap?: boolean;
   onFile: (file: File | undefined) => void;
   onClear: () => void;
 }) {
@@ -1187,8 +1230,8 @@ function ScreenshotSlot({
     <div>
       <div style={{ margin: '0 0 6px 2px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 18 }}>
-          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: GREEN, whiteSpace: 'nowrap' }}>{label}</span>
-          <span style={requiredChip}>Required</span>
+          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: GREEN, whiteSpace: wrap ? 'normal' : 'nowrap' }}>{label}</span>
+          {required ? <span style={requiredChip}>Required</span> : null}
         </div>
         <div style={{ marginTop: 3, fontSize: '0.78rem', fontWeight: 500, color: '#5c665f', lineHeight: 1.25, whiteSpace: 'nowrap' }}>{hint}</div>
       </div>
@@ -1614,12 +1657,12 @@ function CaptureStep({
   }
 
   const heading = retake
-    ? (photoStep === 'front' ? 'Front of package' : photoStep === 'ingredients' ? (dogMode ? 'Ingredients' : 'Other / Inactive ingredients') : 'Supplement or Drug Facts panel')
+    ? (photoStep === 'front' ? 'Front of package' : photoStep === 'ingredients' ? (dogMode ? 'Ingredients' : 'Other / Inactive ingredients') : factsCaptureHeading(dogMode, true))
     : photoStep === 'front'
       ? '1. Front of package'
       : photoStep === 'ingredients'
         ? (dogMode ? '2. Ingredients' : '2. Other / Inactive ingredients')
-        : '3. Supplement or Drug Facts panel';
+        : factsCaptureHeading(dogMode, false);
   const indicator = retake
     ? 'Retake'
     : photoStep === 'front' ? 'Step 1 of 3' : photoStep === 'ingredients' ? 'Step 2 of 3' : 'Step 3 of 3';

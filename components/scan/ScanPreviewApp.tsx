@@ -417,7 +417,7 @@ export default function ScanPreviewApp({
         if (result.ok && result.record) {
           if (activeDog) {
             setProductOpen(false);
-            setToast('This is a human product. Dog profiles grade dog medicines and supplements.');
+            setToast('This is a human product. Dog profiles grade dog treats, medicines and supplements.');
             return;
           }
           remember(result.record);
@@ -434,7 +434,7 @@ export default function ScanPreviewApp({
           }
           if (activeDog) {
             setProductOpen(false);
-            setToast('This is a human product. Dog profiles grade dog medicines and supplements.');
+            setToast('This is a human product. Dog profiles grade dog treats, medicines and supplements.');
             return;
           }
           remember(hit);
@@ -607,7 +607,7 @@ export default function ScanPreviewApp({
         setCameraError(null);
         if (activeDog) {
           setCameraOpen(false);
-          setToast('This is a human product. Dog profiles grade dog medicines and supplements.');
+          setToast('This is a human product. Dog profiles grade dog treats, medicines and supplements.');
           return;
         }
         remember(result.record);
