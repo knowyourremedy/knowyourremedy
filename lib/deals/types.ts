@@ -41,6 +41,7 @@ export type DealProduct = {
   form: string;
   audience: 'adult' | 'kids' | '';
   imageUrl: string;
+  imageIsBrandMark?: boolean;
   actives: string[];
 };
 

@@ -11,12 +11,14 @@ export default function DealProductImage({
   productName,
   imageUrl,
   size = 72,
+  brandMark = false,
 }: {
   id: string;
   brand: string;
   productName: string;
   imageUrl: string;
   size?: number;
+  brandMark?: boolean;
 }) {
   const image = previewOverlayImage({
     id,
@@ -33,7 +35,7 @@ export default function DealProductImage({
         width: size,
         height: size,
         boxSizing: 'border-box',
-        padding: 4,
+        padding: brandMark ? 10 : 4,
         borderRadius: 14,
         background: '#fff',
         border: '1px solid rgba(45, 74, 62, 0.12)',

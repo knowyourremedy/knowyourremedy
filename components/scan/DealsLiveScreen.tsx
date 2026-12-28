@@ -6,6 +6,7 @@ import { parseCabinetKey } from '@/lib/account/familyCabinet';
 import DealProductImage from '@/components/scan/DealProductImage';
 import FilterLabel from '@/components/scan/FilterLabel';
 import { loadActiveDeals, loadDealProducts } from '@/lib/deals/loadDeals';
+import { loadActiveDogDeals, loadDogDealCatalog } from '@/lib/deals/loadDogDeals';
 import { noteTrend } from '@/lib/deals/noteTrend';
 import { offerHelper, offerLabel } from '@/lib/deals/offers';
 import { dealUseLabel } from '@/lib/deals/useLabel';
@@ -230,6 +231,7 @@ function DealCard({
             brand={row.product.brand}
             productName={row.product.productName}
             imageUrl={row.product.imageUrl}
+            brandMark={row.product.imageIsBrandMark === true}
           />
           {showGrade ? (
             <span style={{
@@ -488,6 +490,7 @@ function BrandDealRow({
             brand={row.product.brand}
             productName={row.product.productName}
             imageUrl={row.product.imageUrl}
+            brandMark={row.product.imageIsBrandMark === true}
             size={52}
           />
           {gradePill(usable)}
@@ -626,6 +629,7 @@ function BrandDealCard({
               brand={photo.product.brand}
               productName={photo.product.productName}
               imageUrl={photo.product.imageUrl}
+              brandMark={photo.product.imageIsBrandMark === true}
               size={56}
             />
           </div>
@@ -722,6 +726,8 @@ export default function DealsLiveScreen({
   seed,
   highlightId = null,
   onOpenProduct,
+  dog = false,
+  dogWeight = null,
 }: {
   visible: boolean;
   cabinetIds: string[];
@@ -730,7 +736,10 @@ export default function DealsLiveScreen({
   seed?: Hold;
   highlightId?: string | null;
   onOpenProduct?: (id: string) => void;
+  dog?: boolean;
+  dogWeight?: number | null;
 }) {
+  const accent = dog ? '#46627a' : GREEN;
   const [subtab, setSubtab] = useState<Subtab>('clean');
   const [chip, setChip] = useState<Chip>('top');
   const [category, setCategory] = useState<string | null>(null);
@@ -808,13 +817,14 @@ export default function DealsLiveScreen({
   useEffect(() => {
     if (!visible || seed) return undefined;
     let cancel = false;
-    void loadActiveDeals().then(async (loaded) => {
+    const load = dog ? loadActiveDogDeals() : loadActiveDeals();
+    void load.then(async (loaded) => {
       const ids = new Set(loaded.offers.map((offer) => offer.productId));
       for (const id of cabinetIds) ids.add(parseCabinetKey(id).rawKey);
       for (const item of scanned) ids.add(item.id);
       const [rows, popular] = await Promise.all([
-        loadDealProducts([...ids]),
-        fetch('/api/trends').then((response) => response.json()).catch(() => ({ counts: {} })),
+        dog ? loadDogDealCatalog(dogWeight, [...ids]) : loadDealProducts([...ids]),
+        dog ? Promise.resolve({ counts: {} }) : fetch('/api/trends').then((response) => response.json()).catch(() => ({ counts: {} })),
       ]);
       if (cancel) return;
       const counts = popular && typeof popular === 'object' && popular.counts && typeof popular.counts === 'object'
@@ -834,7 +844,7 @@ export default function DealsLiveScreen({
     };
     // Rank once when Deal$ opens. Leaving the tab unmounts this page, so the next open ranks again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible]);
+  }, [visible, dog, dogWeight]);
 
   const snapshot = hold;
   const pickedRows = snapshot?.picked ?? [];
@@ -856,6 +866,9 @@ export default function DealsLiveScreen({
   return (
     <div style={{ height: '100%', overflow: 'auto', background: CANVAS, WebkitOverflowScrolling: 'touch' }}>
       <div style={{ padding: '16px 16px 28px', maxWidth: 560, margin: '0 auto' }}>
+        {dog ? (
+          <h1 style={{ margin: '0 0 12px', fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: '1.7rem', color: accent }}>Dog Deal$</h1>
+        ) : null}
         <div style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
@@ -884,8 +897,8 @@ export default function DealsLiveScreen({
                 style={{
                   height: '100%',
                   border: 'none',
-                  background: selected ? GREEN : 'transparent',
-                  color: selected ? '#fff' : GREEN,
+                  background: selected ? accent : 'transparent',
+                  color: selected ? '#fff' : accent,
                   fontWeight: selected ? 700 : 600,
                   fontSize: '0.92rem',
                   fontFamily: 'inherit',

@@ -11,6 +11,7 @@ import { withoutSameScan } from '../lib/scan/historyDedupe';
 import { parseCabinetKey } from '../lib/account/familyCabinet';
 import { itemInCabinet } from '../lib/account/cabinetLinks';
 import { sniffImageType } from '../lib/scan/imageBytes';
+import { dogDealProduct, dogDealProducts } from '../lib/deals/loadDogDeals';
 import { INSTANT_LOCKS } from '../lib/scan/instantLockMap';
 import { instantGradeFromLines } from '../lib/scan/gradeRules';
 
@@ -504,5 +505,21 @@ assert(parseMs < 3000, `386-label parse took ${parseMs} ms`);
 const bladder = dogProductById('vetriscience-bladder-health-for-dogs-185');
 assert(bladder && gradeDogLabelLines([bladder.ingredientsVerbatim]).grade === 'Not clean', 'product 185 should grade Not clean');
 assert(gradeDogLabelLines(['aloe barbadensis leaf juice Aloe vera']).grade === 'Not clean', 'separate Aloe vera should grade Not clean');
+
+const dealRows = dogDealProducts(25);
+assert(dealRows.length > 0, 'dog deal products should load');
+assert(dealRows.every((row) => row.id.startsWith('dog:')), 'dog deal products should use dog record ids');
+assert(dealRows.filter((row) => row.verdict === 'clean').every((row) => {
+  const product = dogProductById(row.id.slice(4));
+  return product != null && gradeDogProduct(product, 25) === 'Clean';
+}), 'Clean dog deal$ rows must stay Clean at the active dog weight');
+assert(dealRows.every((row) => row.verdict === 'clean' || row.verdict === 'caution' || row.verdict === 'avoid'), 'dog deal products should not include Not rated yet');
+const brandDeal = dealRows.find((row) => row.imageIsBrandMark);
+assert(brandDeal?.imageUrl, 'brand-mark dog deal products should keep their image');
+const dropped = dogProducts().find((product) => gradeDogProduct(product, 25) !== 'Clean' && product.grade === 'Clean');
+if (dropped) {
+  const mapped = dogDealProduct(dropped, 25);
+  assert(mapped?.verdict !== 'clean', 'a dog product that drops below Clean at this weight should not be a Clean deal$');
+}
 
 console.log('dog grade check ok');
