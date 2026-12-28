@@ -166,7 +166,8 @@ export default function SearchScreen({
   cabinetIds = [],
   onToggleCabinet,
   dogMode = false,
-}: Props & { dogMode?: boolean }) {
+  dogWeightLbs = null,
+}: Props & { dogMode?: boolean; dogWeightLbs?: number | null }) {
   const { query, selectedCategory, selectedVerdicts, listScrollTop } = state;
   const selectedForms = state.selectedForms ?? [];
   const kidsOnly = state.kidsOnly === true;
@@ -201,7 +202,7 @@ export default function SearchScreen({
           return;
         }
         const { dogProductRecord } = await import('@/lib/scan/dog/dogRecord');
-        setBarcodeHit(dogProductRecord(hit, null));
+        setBarcodeHit(dogProductRecord(hit, dogWeightLbs));
       }).catch(() => {
         if (!cancelled) setBarcodeHit(null);
       });
@@ -224,7 +225,7 @@ export default function SearchScreen({
     return () => {
       cancelled = true;
     };
-  }, [barcodeQuery, dogMode]);
+  }, [barcodeQuery, dogMode, dogWeightLbs]);
 
   useEffect(() => {
     const measure = () => {

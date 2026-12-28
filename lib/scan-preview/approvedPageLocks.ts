@@ -64,6 +64,7 @@ function withGrade(ingredient: IngredientFlag, grade: RiskLevel, why: string, co
 
 /** Page grades that must match the approved scan locks. Does not write a catalog row. */
 export function applyApprovedPageLocks(record: RatingRecord): RatingRecord {
+  if (record.id.startsWith('dog:')) return record;
   let changed = false;
   const inactiveIngredients = record.inactiveIngredients.map((ingredient) => {
     const key = norm(ingredient.name);

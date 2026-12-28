@@ -2,6 +2,7 @@ import type { IngredientFlag, RatingRecord, RiskLevel } from '@/lib/ratingRecord
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 import {
   dogIngredientById,
+  lookupDogIngredient,
   type DogGrade,
   type DogIngredient,
   type DogProduct,
@@ -35,6 +36,13 @@ export function dogGradeToRisk(grade: DogGrade): RiskLevel {
 }
 
 export function dogIngredientFlag(ingredient: DogIngredient, printedName?: string): IngredientFlag {
+  if (ingredient.grade === 'Not rated yet' || ingredient.blocksGrading) {
+    return {
+      name: printedName || ingredient.displayName,
+      riskLevel: 'cleared',
+      source: 'Not rated yet',
+    };
+  }
   return {
     name: printedName || ingredient.displayName,
     riskLevel: dogGradeToRisk(ingredient.grade),
@@ -43,13 +51,25 @@ export function dogIngredientFlag(ingredient: DogIngredient, printedName?: strin
   };
 }
 
+export function dogUnratedFlag(name: string): IngredientFlag {
+  return { name, riskLevel: 'cleared', source: 'Not rated yet' };
+}
+
+export function dogFlagsFromLabelLines(lines: string[]): IngredientFlag[] {
+  return lines.map((name) => {
+    const hit = lookupDogIngredient(name);
+    if (!hit || hit.grade === 'Not rated yet' || hit.blocksGrading) return dogUnratedFlag(name);
+    return dogIngredientFlag(hit, name);
+  });
+}
+
 export function dogProductRecord(product: DogProduct, weightLbs: number | null): RatingRecord {
   const grade = gradeDogProduct(product, weightLbs);
   const flags: IngredientFlag[] = [];
   for (const row of product.ingredients) {
     const ingredient = dogIngredientById(row.id);
     if (!ingredient) {
-      flags.push({ name: row.canonicalName, riskLevel: 'cleared', source: 'Not rated yet' });
+      flags.push(dogUnratedFlag(row.canonicalName));
       continue;
     }
     flags.push(dogIngredientFlag(ingredient, ingredient.displayName));

@@ -39,6 +39,7 @@ function withCanonicalBrand(record: RatingRecord): RatingRecord {
 
 export function presentRatingRecord(record: RatingRecord): RatingRecord {
   try {
+    if (record.id.startsWith('dog:')) return withCanonicalBrand(record);
     const shown = withCanonicalBrand(applyApprovedPageLocks(withPreviewHonestNote(record)));
     if (!isSearchIndexStub(record) && record.inactiveIngredients.length > 0) return shown;
     const verdict = record.verdict;

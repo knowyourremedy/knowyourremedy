@@ -748,7 +748,7 @@ export default function CabinetScreen({
           <span style={{ color: '#46627a', fontSize: 18 }}>›</span>
         </button>
       ) : null}
-      {family.profiles.filter((profile) => profile.relationship === 'dog').length > 1 ? (
+      {activeDog && family.profiles.filter((profile) => profile.relationship === 'dog').length > 1 ? (
         <p style={{ margin: '6px 0 0', color: '#5b6f7e', fontSize: '0.75rem' }}>Grades depend on weight. If you have more than one dog, pick the one you&apos;re giving it to.</p>
       ) : null}
       {menuOpen && multi ? (

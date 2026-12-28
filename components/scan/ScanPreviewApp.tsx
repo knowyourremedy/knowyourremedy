@@ -286,11 +286,13 @@ export default function ScanPreviewApp({
   }
 
   function findListed(id: string): RatingRecord | undefined {
+    if (isDogRecordId(id) && dogCatalogReady()) {
+      const product = dogProductById(dogProductIdFromRecord(id));
+      if (product) return dogProductRecord(product, dogWeight);
+    }
     const listed = extra.get(id) ?? catalog.byId.get(id);
     if (listed) return listed;
-    if (!isDogRecordId(id) || !dogCatalogReady()) return undefined;
-    const product = dogProductById(dogProductIdFromRecord(id));
-    return product ? dogProductRecord(product, dogWeight) : undefined;
+    return undefined;
   }
 
   function findRecord(id: string): RatingRecord | undefined {
@@ -1055,9 +1057,9 @@ export default function ScanPreviewApp({
                 brandName={dogInvite.brand}
                 imageUrl={dogInvite.imageUrl}
                 hasDog={hasDogProfile}
-                onAddDog={() => { setDogInvite(null); setInviteAddDog(true); goTab('cabinet'); }}
-                onSwitchCabinet={() => { setDogInvite(null); goTab('cabinet'); }}
-                onScanAnother={() => { setDogInvite(null); openCamera(); }}
+                onAddDog={() => { setDogInvite(null); setScreenshotOpen(false); setInviteAddDog(true); goTab('cabinet'); }}
+                onSwitchCabinet={() => { setDogInvite(null); setScreenshotOpen(false); goTab('cabinet'); }}
+                onScanAnother={() => { setDogInvite(null); setScreenshotOpen(false); openCamera(); }}
               />
             ) : productOpen && fullRecord && !cameraOpen && !needsProfilePick && (
               <PostScanProductScreen
@@ -1087,6 +1089,9 @@ export default function ScanPreviewApp({
                   const product = dogProductById(dogProductIdFromRecord(fullRecord.id));
                   return product ? doseNoteForProduct(product, dogWeight) : null;
                 })()}
+                dogMultiNote={isDogRecordId(fullRecord.id) && family.profiles.filter((profile) => profile.relationship === 'dog').length > 1
+                  ? "Grades depend on weight. If you have more than one dog, pick the one you're giving it to."
+                  : null}
                 omitAlternatives={isDogRecordId(fullRecord.id)}
                 dogCards={isDogRecordId(fullRecord.id) && dogCatalogReady() ? Object.fromEntries(fullRecord.inactiveIngredients.flatMap((flag) => {
                   const row = lookupDogIngredient(flag.name);
@@ -1124,7 +1129,7 @@ export default function ScanPreviewApp({
             )}
             <div
               style={{
-                display: productOpen || cameraOpen || lookupBusy || needsProfilePick ? 'none' : 'flex',
+                display: productOpen || cameraOpen || lookupBusy || needsProfilePick || Boolean(dogInvite) ? 'none' : 'flex',
                 flex: 1,
                 minHeight: 0,
                 height: '100%',
@@ -1269,6 +1274,7 @@ export default function ScanPreviewApp({
                   cabinetIds={cabinetIds}
                   onToggleCabinet={handleToggleSaved}
                   dogMode
+                  dogWeightLbs={dogWeight}
                 /> : <SearchScreen
                   records={catalog.records}
                   categories={catalog.categories}

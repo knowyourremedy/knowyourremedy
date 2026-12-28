@@ -65,6 +65,7 @@ type Props = {
   dogMode?: boolean;
   dogNotRated?: boolean;
   dogDoseNote?: string | null;
+  dogMultiNote?: string | null;
   dogCards?: Record<string, {
     name: string;
     role: string;
@@ -344,10 +345,12 @@ function WhyPanel({ why }: { why: IngredientWhy }) {
 function IngredientRow({
   name,
   riskLevel,
+  unrated = false,
   onOpen,
 }: {
   name: string;
   riskLevel: RiskLevel;
+  unrated?: boolean;
   onOpen: () => void;
 }) {
   return (
@@ -375,7 +378,7 @@ function IngredientRow({
             width: 8,
             height: 8,
             borderRadius: '50%',
-            background: inactiveDotColor(riskLevel),
+            background: unrated ? '#6b756f' : inactiveDotColor(riskLevel),
             flexShrink: 0,
           }} />
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -393,10 +396,10 @@ function IngredientRow({
               marginTop: 3,
               lineHeight: 1.3,
             }}>
-              {displayRole(name, riskLevel)}
+              {unrated ? 'Not rated yet' : displayRole(name, riskLevel)}
             </div>
           </div>
-          <GradePill grade={shopperGrade(riskLevel)} />
+          <GradePill grade={unrated ? 'Not rated yet' : shopperGrade(riskLevel)} />
           <span aria-hidden="true" style={{ color: '#8a938e', fontSize: '1.05rem', lineHeight: 1 }}>›</span>
         </div>
       </button>
@@ -1099,6 +1102,7 @@ export default function PostScanProductScreen({
   dogMode = false,
   dogNotRated = false,
   dogDoseNote = null,
+  dogMultiNote = null,
   dogCards,
 }: Props) {
   const [savedLocal, setSavedLocal] = useState(false);
@@ -1382,6 +1386,9 @@ export default function PostScanProductScreen({
         {dogDoseNote ? (
           <p style={{ margin: 0, fontSize: '0.82rem', lineHeight: 1.45, color: '#1a2e27' }}>{dogDoseNote}</p>
         ) : null}
+        {dogMultiNote ? (
+          <p style={{ margin: 0, fontSize: '0.78rem', lineHeight: 1.45, color: '#5b6f7e' }}>{dogMultiNote}</p>
+        ) : null}
         {record.honestNote && (
           <HonestNote key={record.id} note={record.honestNote} />
         )}
@@ -1402,6 +1409,7 @@ export default function PostScanProductScreen({
               key={`${ingredient.name}-${index}`}
               name={ingredient.name}
               riskLevel={ingredient.riskLevel}
+              unrated={dogMode && ingredient.source === 'Not rated yet'}
               onOpen={() => setDetailIngredient(ingredient)}
             />
           ))}

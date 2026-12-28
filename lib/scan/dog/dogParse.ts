@@ -62,7 +62,8 @@ function candidatesFor(raw: string): string[] {
   if (!cleaned) return [];
   const withoutParens = cleaned.replace(/[\(\[][^\)\]]*[\)\]]/g, ' ').replace(/\s+/g, ' ').trim();
   const noOrganic = withoutParens.replace(/^(certified\s+)?organic\s+/i, '').trim();
-  const names = [cleaned, withoutParens, noOrganic];
+  const asParens = cleaned.replace(/\[/g, '(').replace(/\]/g, ')');
+  const names = [cleaned, asParens, withoutParens, noOrganic];
   for (const group of nestedGroups(cleaned)) {
     if (!group.includes(',')) names.push(group.trim());
   }
@@ -110,7 +111,11 @@ function junk(value: string): boolean {
     || key.startsWith('per tablet')
     || key.startsWith('per capsule')
     || key.includes('each chew contains')
-    || key.includes('feeding direction');
+    || key.includes('feeding direction')
+    || key.includes('calculated')
+    || key === 'a preservative'
+    || (/^\(\s*vitamin c\s*\)$/i.test(value.trim()))
+    || key === 'i nactive ingredients';
 }
 
 export function parseDogLabelLines(input: string | string[], depth = 0): string[] {
@@ -122,7 +127,7 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
     .replace(/\bflea\s*&\s*tick\b/ig, '')
     .replace(/\b(actives|inactives)\s*:/ig, ',')
     .trim();
-  const tokens = splitTopLevel(stripped);
+  const tokens = rejoinBrokenTokens(splitTopLevel(stripped));
   const lines: string[] = [];
   for (const token of tokens) {
     const cleaned = stripMarks(stripAmount(token.replace(HEADER, ''))).replace(/^and\s+/i, '').trim();
@@ -145,8 +150,7 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
         continue;
       }
     }
-    const bare = cleaned.replace(/^[(\[]+/, '').replace(/[)\]]+$/, '').trim();
-    const resolved = resolveName(bare);
+    const resolved = resolveName(cleaned);
     if (resolved) {
       lines.push(resolved);
       continue;
@@ -156,16 +160,39 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
       lines.push(...nested);
       continue;
     }
-    if (!junk(bare)) lines.push(bare.replace(/[)\].,:]+$/g, '').trim());
+    if (!junk(cleaned)) lines.push(cleaned.replace(/[.,:;]+$/g, '').trim());
   }
   const seen = new Set<string>();
   const out: string[] = [];
   for (const line of lines) {
-    const cleaned = line.replace(/[)\].,:]+$/g, '').trim();
+    const cleaned = line.replace(/[.,:;]+$/g, '').trim();
     const key = normalizeDogName(cleaned);
     if (!key || seen.has(key) || junk(cleaned)) continue;
     seen.add(key);
-    out.push(lookupDogIngredient(cleaned)?.canonicalName ?? cleaned);
+    out.push(lookupDogIngredient(cleaned)?.canonicalName ?? resolveName(cleaned) ?? cleaned);
+  }
+  return out;
+}
+
+const LINE_BREAK_TAIL = /^(sulfates?|sulphates?|acids?|oxides?|chlorides?|citrates?|carbonates?|hydrochlorides?|mononitrates?|phosphates?|gluconates?|ascorbates?|stearates?|acetates?|hydroxides?)\b/i;
+
+function rejoinBrokenTokens(tokens: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < tokens.length; i += 1) {
+    let current = tokens[i];
+    while (i + 1 < tokens.length) {
+      const next = tokens[i + 1];
+      const joined = `${current} ${next}`.replace(/\s+/g, ' ').trim();
+      const joinedHit = lookupDogIngredient(joined) ?? (resolveName(joined) ? lookupDogIngredient(resolveName(joined)!) : null);
+      const currentHit = lookupDogIngredient(current) ?? (resolveName(current) ? lookupDogIngredient(resolveName(current)!) : null);
+      const nextHit = lookupDogIngredient(next);
+      const nextIsTail = LINE_BREAK_TAIL.test(next.trim());
+      if (!joinedHit) break;
+      if (!nextIsTail && (currentHit || nextHit)) break;
+      current = joined;
+      i += 1;
+    }
+    out.push(current);
   }
   return out;
 }

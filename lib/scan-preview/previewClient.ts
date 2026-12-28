@@ -29177,6 +29177,7 @@ export function applyOverlayIngredientLocks(
 }
 
 export function withPreviewHonestNote(record: RatingRecord): RatingRecord {
+  if (record.id.startsWith('dog:')) return record;
   if (record.id.startsWith('emerald-labs-b455-')) {
     return applyT315uRow(record);
   }

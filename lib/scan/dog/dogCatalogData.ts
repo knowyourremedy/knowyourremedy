@@ -13,7 +13,7 @@ type IngredientFile = {
 };
 
 type ProductFile = {
-  products: Array<DogProduct & { species?: string; productUrl?: string; ingredientListStatus?: string; realReasonUsableSubstances?: unknown; stack3Applied?: unknown }>;
+  products: Array<DogProduct & { species?: string; productUrl?: string; ingredientListStatus?: string; realReasonUsableSubstances?: unknown; stack3Applied?: unknown; barcodeCounts?: Record<string, number> | null }>;
   doseCheck: { limitsPer1000kcalME: Record<string, number>; organicSeleniumLimitMg: number };
 };
 
@@ -41,6 +41,7 @@ function stripProduct(row: ProductFile['products'][number]): DogProduct {
     sizeOrCount: row.sizeOrCount ?? null,
     category: row.category ?? null,
     barcode: row.barcode ?? null,
+    barcodeCounts: row.barcodeCounts ?? null,
     imageUrl: row.imageUrl ?? null,
     ingredientsVerbatim: row.ingredientsVerbatim ?? '',
     ingredients: row.ingredients ?? [],

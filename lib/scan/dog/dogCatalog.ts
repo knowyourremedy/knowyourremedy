@@ -39,6 +39,7 @@ export type DogProduct = {
   sizeOrCount: string | null;
   category: string | null;
   barcode: string | null;
+  barcodeCounts?: Record<string, number> | null;
   imageUrl: string | null;
   ingredientsVerbatim: string;
   ingredients: { canonicalName: string; id: string }[];
@@ -122,8 +123,13 @@ export function bindDogCatalog(payload: DogCatalogPayload): void {
   const productsById = new Map(products.map((product) => [product.id, product]));
   const productsByBarcode = new Map<string, DogProduct>();
   for (const product of products) {
-    const digits = (product.barcode ?? '').replace(/\D/g, '');
-    if (digits.length >= 8) productsByBarcode.set(digits, product);
+    for (const token of (product.barcode ?? '').split(/\s+/)) {
+      const digits = token.replace(/\D/g, '');
+      if (digits.length < 8) continue;
+      productsByBarcode.set(digits, product);
+      if (digits.length === 13 && digits.startsWith('0')) productsByBarcode.set(digits.slice(1), product);
+      if (digits.length === 12) productsByBarcode.set(`0${digits}`, product);
+    }
   }
   bound = {
     ingredients,
@@ -178,6 +184,14 @@ export function dogProductById(id: string): DogProduct | undefined {
 const SALT = /\b(citrate|gluconate|oxide|sulfate|sulphate|picolinate|ascorbate|carbonate|chloride|lactate|fumarate|glycinate|bisglycinate|proteinate|chelate|mononitrate|hydrochloride|hcl)\b/g;
 
 const SYNONYMS: Array<[RegExp, string]> = [
+  [/\bnicotinic acid\b/i, 'niacin'],
+  [/\bpyrodoxine\b/i, 'pyridoxine'],
+  [/\bvitamin\s*b-?3\b/i, 'niacin'],
+  [/\bvitamin\s*b-?6\b/i, 'pyridoxine'],
+  [/\bsodium selenite\b/i, 'selenium'],
+  [/\bboswella\b/i, 'boswellia'],
+  [/\bs-?adenosylmethionine\b/i, 'SAMe (S-adenosylmethionine)'],
+  [/\bcollage\b/i, 'collagen'],
   [/\bdried\s+(.+?)\s+fermentation product\b/i, '$1'],
   [/\bnatural\s+(.+?)\s+type flavoring\b/i, 'natural $1 flavor'],
   [/\bnatural\s+(.+?)\s+flavoring\b/i, 'natural $1 flavor'],
@@ -254,7 +268,24 @@ export function dogCatalogMatch(productName: string): DogProduct | null {
 export function dogProductByBarcode(barcode: string): DogProduct | null {
   const digits = barcode.replace(/\D/g, '');
   if (digits.length < 8) return null;
-  return catalog().productsByBarcode.get(digits) ?? null;
+  const direct = catalog().productsByBarcode.get(digits);
+  if (direct) return direct;
+  if (digits.length === 13 && digits.startsWith('0')) return catalog().productsByBarcode.get(digits.slice(1)) ?? null;
+  if (digits.length === 12) return catalog().productsByBarcode.get(`0${digits}`) ?? null;
+  return null;
+}
+
+export function dogProductBarcodeCount(product: DogProduct, barcode: string): number | null {
+  const counts = product.barcodeCounts;
+  if (!counts) return null;
+  const digits = barcode.replace(/\D/g, '');
+  if (counts[digits] != null) return counts[digits];
+  if (digits.length === 13 && digits.startsWith('0') && counts[digits.slice(1)] != null) return counts[digits.slice(1)];
+  if (digits.length === 12 && counts[`0${digits}`] != null) return counts[`0${digits}`];
+  for (const [key, value] of Object.entries(counts)) {
+    if (key.replace(/\D/g, '') === digits) return value;
+  }
+  return null;
 }
 
 export async function loadDogCatalog(): Promise<void> {

@@ -29,6 +29,9 @@ function sheetTheme(grade: ShopperGrade): {
   if (grade === 'Usable') {
     return { background: '#FCF6DA', chipBackground: '#FFFDF5', chipBorder: '#E6D7A0', closeBorder: '#E6D7A0' };
   }
+  if (grade === 'Not rated yet') {
+    return { background: '#EEF1F0', chipBackground: '#FFFFFF', chipBorder: '#D5DCDA', closeBorder: '#D5DCDA' };
+  }
   return { background: '#EDF7F1', chipBackground: '#FFFFFF', chipBorder: '#C6E2D1', closeBorder: '#C6E2D1' };
 }
 
@@ -40,6 +43,7 @@ export function gradePillStyle(grade: ShopperGrade): {
   if (grade === 'Not clean') return { background: '#c0392b', color: '#ffffff', border: '1px solid #c0392b' };
   if (grade === 'Usable') return { background: GOLD, color: '#1a2e27', border: `1px solid ${GOLD}` };
   if (grade === 'Limited') return { background: '#ffffff', color: GOLD_TEXT, border: `1px solid ${GOLD}` };
+  if (grade === 'Not rated yet') return { background: '#6b756f', color: '#ffffff', border: '1px solid #6b756f' };
   return { background: '#27ae60', color: '#ffffff', border: '1px solid #27ae60' };
 }
 

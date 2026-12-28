@@ -1,6 +1,10 @@
-import { bindDogCatalogFromFiles } from '../lib/scan/dog/dogCatalogData';
-import { dogIngredientById, dogIngredients, dogProducts, lookupDogIngredient, normalizeDogName } from '../lib/scan/dog/dogCatalog';
+import { bindDogCatalogFromFiles, dogCatalogPayload } from '../lib/scan/dog/dogCatalogData';
+import { bindDogCatalog, dogIngredientById, dogIngredients, dogProductBarcodeCount, dogProductByBarcode, dogProductById, dogProducts, lookupDogIngredient, normalizeDogName } from '../lib/scan/dog/dogCatalog';
 import { applyInstantDoseCheck, doseCheckForGroup, gradeDogLabelLines, gradeDogProduct, parseDogDoseFromLabel } from '../lib/scan/dog/dogGrade';
+import { parseDogLabelLines } from '../lib/scan/dog/dogParse';
+import { dogFlagsFromLabelLines, dogProductRecord } from '../lib/scan/dog/dogRecord';
+import { presentRatingRecord } from '../lib/ratings/useRatingCatalog';
+import { sniffImageType } from '../lib/scan/imageBytes';
 import { INSTANT_LOCKS } from '../lib/scan/instantLockMap';
 import { instantGradeFromLines } from '../lib/scan/gradeRules';
 
@@ -96,7 +100,49 @@ console.log(`verbatim parse reproduced ${reproduced}/${compared} stored grades`)
 console.log(`named-label parse reproduced ${namedReproduced}/${namedCompared} stored grades`);
 if (misses.length) console.log(misses.join('\n'));
 assert(namedReproduced / namedCompared >= 0.7, `named-label parse reproduced only ${namedReproduced}/${namedCompared}`);
+assert(reproduced >= 235, `verbatim parse reproduced only ${reproduced}/${compared}`);
 assert(reproduced / compared >= 0.6, `verbatim parse reproduced only ${reproduced}/${compared}`);
+
+const rejoined = parseDogLabelLines('zinc | sulfate, citric | acid, glycerin');
+assert(rejoined.includes('zinc'), `zinc | sulfate did not rejoin: ${rejoined.join(' | ')}`);
+assert(rejoined.includes('citric acid'), `citric | acid did not rejoin: ${rejoined.join(' | ')}`);
+assert(lookupDogIngredient('Vitamin B3 [Nicotinic Acid]')?.canonicalName === 'niacin / niacinamide (vitamin B3)', 'Vitamin B3 [Nicotinic Acid] should resolve');
+assert(parseDogLabelLines('Vitamin B3 [Nicotinic Acid]').includes('niacin / niacinamide (vitamin B3)'), 'bracketed Vitamin B3 should stay intact until lookup');
+
+assert(parseDogDoseFromLabel(['Manganese 2 mg. Give 3 chews for dogs over 80 lbs.'], 90)?.servingsPerDay === 3, 'over 80 lbs band missed');
+assert(parseDogDoseFromLabel(['Manganese 2 mg. 80+ lbs: 3 chews'], 90)?.servingsPerDay === 3, '80+ lbs band missed');
+assert(parseDogDoseFromLabel(['Manganese 2 mg. under 10 lbs give 2 chews'], 8)?.servingsPerDay === 2, 'under 10 lbs band missed');
+assert(parseDogDoseFromLabel(['Manganese 2 mg. under 10 lbs give 2 chews'], 25)?.servingsPerDay !== 2, 'under 10 lbs should not apply at 25 lb');
+
+const spine = dogProductById('vetriscience-healthy-spine-and-disc-for-dogs-184');
+assert(spine, 'VetriScience Healthy Spine product missing');
+assert(gradeDogProduct(spine!, 25) === 'Not clean', `Healthy Spine at 25 lb graded ${gradeDogProduct(spine!, 25)}`);
+const spineRecord = dogProductRecord(spine!, 25);
+assert(spineRecord.verdict === 'avoid', `Healthy Spine record verdict ${spineRecord.verdict}`);
+assert(presentRatingRecord(spineRecord).verdict === 'avoid', `page overlay dropped Healthy Spine dose grade to ${presentRatingRecord(spineRecord).verdict}`);
+assert(dogProductRecord(spine!, null).verdict === 'clean', 'Healthy Spine without weight should stay Clean');
+
+const blockedFlags = dogFlagsFromLabelLines(['Chicken', 'Glycerin', 'Proprietary Mystery Blend']);
+assert(blockedFlags[0]?.riskLevel === 'cleared' && blockedFlags[0]?.source !== 'Not rated yet', 'known Chicken should keep its real grade');
+assert(blockedFlags[1]?.riskLevel === 'cleared' && blockedFlags[1]?.source !== 'Not rated yet', 'known Glycerin should keep its real grade');
+assert(blockedFlags[2]?.source === 'Not rated yet', 'unknown blend should be Not rated yet');
+
+assert(sniffImageType(Uint8Array.from([0xff, 0xd8, 0xff, 0xe0])) === 'image/jpeg', 'jpeg magic missed');
+assert(sniffImageType(Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) === 'image/png', 'png magic missed');
+assert(sniffImageType(Uint8Array.from([0x00, 0x01, 0x02, 0x03])) == null, 'non-image bytes should fail');
+
+const payload = dogCatalogPayload();
+const fixtureProduct = {
+  ...payload.products[0],
+  id: 'fixture-multi-barcode',
+  barcode: '012345678905 012345678912',
+  barcodeCounts: { '012345678905': 30, '012345678912': 60 },
+};
+bindDogCatalog({ ...payload, products: [...payload.products, fixtureProduct] });
+assert(dogProductByBarcode('012345678905')?.id === 'fixture-multi-barcode', 'first space-separated barcode missed');
+assert(dogProductByBarcode('012345678912')?.id === 'fixture-multi-barcode', 'second space-separated barcode missed');
+assert(dogProductBarcodeCount(dogProductByBarcode('012345678912')!, '012345678912') === 60, 'barcodeCounts map missed');
+bindDogCatalogFromFiles();
 
 let doseCompared = 0;
 let doseMatched = 0;
@@ -116,5 +162,6 @@ for (const product of products) {
 }
 console.log(`catalog labels with a parsed daily serving: ${servingsFound}/${products.filter((product) => product.doseCheck).length}`);
 console.log(`catalog label dose checks matched stored grades: ${doseMatched}/${doseCompared}`);
+console.log(`verbatim parse reproduced ${reproduced}/${compared} stored grades`);
 
 console.log('dog grade check ok');

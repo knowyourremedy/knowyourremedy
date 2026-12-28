@@ -1,5 +1,6 @@
 import { adminClient, bearerUser } from '@/lib/supabase/serverAuth';
 import { missingRelation } from '@/lib/account/devices';
+import { sniffImageType } from '@/lib/scan/imageBytes';
 
 const VERDICTS = new Set(['clean', 'caution', 'avoid']);
 const MAX_TEXT = 180;
@@ -73,8 +74,18 @@ export async function POST(request: Request) {
   if (photos.some((file) => file && file.size > MAX_PHOTO_BYTES)) {
     return Response.json({ error: 'upload' }, { status: 413 });
   }
-  if (photos.some((file) => file && file.type && !PHOTO_TYPES.has(file.type))) {
-    return Response.json({ error: 'Use a photo file.' }, { status: 400 });
+  const photoBytes: Array<Buffer | null> = [];
+  for (const file of photos) {
+    if (!file) {
+      photoBytes.push(null);
+      continue;
+    }
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const sniffed = sniffImageType(bytes);
+    if (!sniffed || (file.type && !PHOTO_TYPES.has(file.type) && !PHOTO_TYPES.has(sniffed))) {
+      return Response.json({ error: 'Use a photo file.' }, { status: 400 });
+    }
+    photoBytes.push(bytes);
   }
 
   const dedupe = `${squash(brand)}|${squash(productName)}`;
@@ -115,12 +126,14 @@ export async function POST(request: Request) {
   const id = crypto.randomUUID();
   const folder = `dog/${user.id}/${id}`;
   const paths: Record<string, string | null> = { front: null, ingredients: null, facts: null };
-  for (const [name, file] of [['front', frontFile], ['ingredients', ingredientsFile], ['facts', factsFile]] as const) {
-    if (!file) continue;
+  for (const [index, name] of [[0, 'front'], [1, 'ingredients'], [2, 'facts']] as const) {
+    const file = photos[index];
+    const bytes = photoBytes[index];
+    if (!file || !bytes) continue;
     if (file.size > MAX_PHOTO_BYTES) return Response.json({ error: 'upload' }, { status: 413 });
     const path = `${folder}/${name}`;
-    const saved = await admin.storage.from('review-inbox').upload(path, Buffer.from(await file.arrayBuffer()), {
-      contentType: file.type || 'image/jpeg',
+    const saved = await admin.storage.from('review-inbox').upload(path, bytes, {
+      contentType: sniffImageType(bytes) || file.type || 'image/jpeg',
       upsert: false,
     });
     if (!saved.error) paths[name] = path;

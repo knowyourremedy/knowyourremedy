@@ -3,7 +3,7 @@ import { ingredientCountsTowardLimitedStack } from '@/lib/scan-preview/limitedSt
 import { publishedCitation, scrubConsumerWhy, type PublishedCitation } from '@/lib/scan-preview/consumerWhy';
 import { librarySources, lookupLibraryEntry } from '@/lib/scan-preview/ingredientLibrary';
 
-export type ShopperGrade = 'Not clean' | 'Usable' | 'Limited' | 'Clean';
+export type ShopperGrade = 'Not clean' | 'Usable' | 'Limited' | 'Clean' | 'Not rated yet';
 
 export type DetailLink = {
   label: string;

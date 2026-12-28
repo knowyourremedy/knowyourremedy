@@ -153,23 +153,83 @@ function toCanonicalAmount(key: string, value: number, unit: string): number {
   return value;
 }
 
+function servingAmount(raw: string | undefined): number | null {
+  if (!raw) return null;
+  if (raw === '1/2' || raw === '½') return 0.5;
+  const value = Number(String(raw).replace(',', '.'));
+  return Number.isFinite(value) ? value : null;
+}
+
 function servingsFromDirections(text: string, weightLbs: number | null): number {
-  const bands = [...text.matchAll(/(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)[^.\n]{0,40}?(\d+(?:\.\d+)?|1\/2|½)\s*(?:chew|tablet|soft chew|scoop|packet|capsule|ml)?/gi)];
-  if (weightLbs != null && bands.length > 0) {
+  const amount = String.raw`(\d+(?:\.\d+)?|1\/2|½)`;
+  const unit = String.raw`(?:chew|tablet|soft chew|scoop|packet|capsule|ml)?`;
+  const bands = [...text.matchAll(new RegExp(String.raw`(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)[^.\n]{0,40}?${amount}\s*${unit}`, 'gi'))];
+  const openBandPresent = /\b(?:\d+(?:\.\d+)?\s*(?:\+|plus)\s*(?:lb|lbs|pounds?)|(?:over|above|more than|under|below|less than)\s+\d+(?:\.\d+)?\s*(?:lb|lbs|pounds?)|\d+(?:\.\d+)?\s*(?:lb|lbs|pounds?)\s+and\s+(?:over|above|up))\b/i.test(text);
+  if (weightLbs != null) {
     for (const band of bands) {
       const low = Number(band[1]);
       const high = Number(band[2]);
       if (weightLbs >= low && weightLbs <= high) {
-        const raw = band[3];
-        return raw === '1/2' || raw === '½' ? 0.5 : Number(raw);
+        const parsed = servingAmount(band[3]);
+        if (parsed != null) return parsed;
       }
+    }
+    for (const band of text.matchAll(new RegExp(String.raw`(?:^|[^\d])(\d+(?:\.\d+)?)\s*(?:\+|plus)\s*(?:lb|lbs|pounds?)\b[^.\n]{0,40}?${amount}\s*${unit}`, 'gi'))) {
+      if (weightLbs >= Number(band[1])) {
+        const parsed = servingAmount(band[2]);
+        if (parsed != null) return parsed;
+      }
+    }
+    for (const band of text.matchAll(new RegExp(String.raw`\b(?:over|above|more than)\s+(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)\b[^.\n]{0,40}?${amount}\s*${unit}`, 'gi'))) {
+      if (weightLbs > Number(band[1])) {
+        const parsed = servingAmount(band[2]);
+        if (parsed != null) return parsed;
+      }
+    }
+    for (const band of text.matchAll(new RegExp(String.raw`\b(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)\s+and\s+(?:over|above|up)\b[^.\n]{0,40}?${amount}\s*${unit}`, 'gi'))) {
+      if (weightLbs >= Number(band[1])) {
+        const parsed = servingAmount(band[2]);
+        if (parsed != null) return parsed;
+      }
+    }
+    for (const band of text.matchAll(new RegExp(String.raw`\b(?:under|below|less than)\s+(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)\b[^.\n]{0,40}?${amount}\s*${unit}`, 'gi'))) {
+      if (weightLbs < Number(band[1])) {
+        const parsed = servingAmount(band[2]);
+        if (parsed != null) return parsed;
+      }
+    }
+    for (const band of text.matchAll(new RegExp(String.raw`${amount}\s*(?:chew|tablet|soft chew|scoop|packet|capsule|ml)s?\b[^.\n]{0,40}?(?:for dogs\s+)?(?:over|above|more than)\s+(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)`, 'gi'))) {
+      if (weightLbs > Number(band[2])) {
+        const parsed = servingAmount(band[1]);
+        if (parsed != null) return parsed;
+      }
+    }
+    for (const band of text.matchAll(new RegExp(String.raw`${amount}\s*(?:chew|tablet|soft chew|scoop|packet|capsule|ml)s?\b[^.\n]{0,40}?(?:for dogs\s+)?(\d+(?:\.\d+)?)\s*(?:\+|plus)\s*(?:lb|lbs|pounds?)`, 'gi'))) {
+      if (weightLbs >= Number(band[2])) {
+        const parsed = servingAmount(band[1]);
+        if (parsed != null) return parsed;
+      }
+    }
+    for (const band of text.matchAll(new RegExp(String.raw`${amount}\s*(?:chew|tablet|soft chew|scoop|packet|capsule|ml)s?\b[^.\n]{0,40}?(?:for dogs\s+)?(?:under|below|less than)\s+(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)`, 'gi'))) {
+      if (weightLbs < Number(band[2])) {
+        const parsed = servingAmount(band[1]);
+        if (parsed != null) return parsed;
+      }
+    }
+    if (bands.length > 0 || openBandPresent) {
+      const dailyOnly = text.match(/(\d+(?:[.,]\d+)?|1\/2|½)\s*(?:chew|tablet|soft chew|scoop|packet|capsule|ml|teaspoon)s?\s*(?:per day|daily|a day|each day)/i);
+      if (dailyOnly) {
+        const parsed = servingAmount(dailyOnly[1]);
+        if (parsed != null) return parsed;
+      }
+      return 1;
     }
   }
   const daily = text.match(/(\d+(?:[.,]\d+)?|1\/2|½)\s*(?:chew|tablet|soft chew|scoop|packet|capsule|ml|teaspoon)s?\s*(?:per day|daily|a day|each day)/i)
     ?? text.match(/(?:give|feed)\s+(\d+(?:[.,]\d+)?|1\/2|½)\s*(?:chew|tablet|scoop|packet|capsule)/i);
   if (daily) {
-    const raw = daily[1];
-    return raw === '1/2' || raw === '½' ? 0.5 : Number(String(raw).replace(',', '.'));
+    const parsed = servingAmount(daily[1]);
+    if (parsed != null) return parsed;
   }
   if (/twice daily|two times (?:a|per) day/i.test(text)) return 2;
   return 1;
