@@ -1,13 +1,14 @@
-import { lookupDogIngredient, lookupDogIngredientWhole, normalizeDogName, preprocessDogName } from '@/lib/scan/dog/dogCatalog';
+import { dogIngredients, dogStandingCards, lookupDogIngredient, lookupDogIngredientWhole, normalizeDogName, preprocessDogName } from '@/lib/scan/dog/dogCatalog';
 
 const HEADER = /^(ingredients?|inactive ingredients?|other ingredients?|active ingredients?|actives|inactives|product facts|guaranteed analysis|calorie content|each (soft )?chew contains|each chewable tablet contains|each capsule contains|facts panel text|per (tablet|chew|capsule|scoop|serving))\b[:\s|]*/i;
 const SKIP = /^(crude (protein|fat|fiber)|moisture|ash|calorie content|kcal|guaranteed analysis|product facts|small to medium dogs|large dogs|contains \d+% moisture|per (tablet|chew|capsule|scoop|serving|\d)|each (chew|tablet|capsule)|calculated|above ingredients|powered by|yielding|brush buddies|directions|feeding directions)\b/i;
 const AMOUNT_ONLY = /^\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|ppm|kcal)?(?:\s*[▲▼†‡*])?$/i;
 const HTMLISH = /svg|aria-|x-show|@click|isExpanded|class=/i;
-const AMOUNT = /(?:\s*[-–—:]\s*|\s+)\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|million cfu|billion cfu|ppm)\b.*$/i;
-const TRAILING_AMOUNT = /\s+\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|iu|%|ppm)\b.*$/i;
+const AMOUNT = /(?:\s*[-–—:]\s*|\s+)\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|million cfu|billion cfu|ppm)\b/i;
+const TRAILING_AMOUNT = /\s+\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|iu|%|ppm)\b/i;
+const LEADING_AMOUNT = /^(?:[-–—*•]\s*)?\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu)\b\s*/i;
 const HEADER_BEFORE_COLON = /(?:denamarin|denosyl).*(?:tablets|chewable)|tablets for |one \d+(?:\.\d+)?\s*ml scoop contains|scoop contains|ingredients|contains|product facts|guaranteed analysis|per (?:scoop|chew|tablet|capsule)/i;
-const TITLE = /^(?:hip and joint\b.*|skin and coat oil|wild alaskan omega-?3 and salmon oil|multivitamin\b.*|dental fresh sticks|allergy support\b.*|allergy skin health|super pooper\b.*|scoot stopper|grass green\b.*|skin health omega)$/i;
+const TITLE = /^(?:hip and joint health bacon|hip and joint turmeric|hip and joint oil|hip and joint health turmeric|hip and joint health chicken|hip and joint max strength|hip and joint health turmeric pumpkin coconut flavor|hip and joint health chicken flavor|hip and joint health max strength bacon flavor|skin and coat oil|wild alaskan omega-3 and salmon oil|multivitamin oil|multivitamin senior|multivitamin puppy|multivitamin max strength|dental fresh sticks|allergy support sticks|allergy support fresh sticks|allergy support max strength|allergy skin health|super pooper max strength|scoot stopper|grass green max strength|skin health omega|healthy teeth)$/i;
 
 function splitTopLevel(text: string): string[] {
   const parts: string[] = [];
@@ -18,7 +19,7 @@ function splitTopLevel(text: string): string[] {
     if (char === '(' || char === '[' || char === '{') depth += 1;
     if ((char === ')' || char === ']' || char === '}') && depth > 0) depth -= 1;
     const thousands = char === ',' && /\d/.test(text[i - 1] ?? '') && /\d/.test(text[i + 1] ?? '');
-    if ((char === ',' || char === '|' || char === ';') && depth === 0 && !thousands) {
+    if ((char === ',' || char === '|' || char === ';' || char === '\n') && depth === 0 && !thousands) {
       if (current.trim()) parts.push(current.trim());
       current = '';
       continue;
@@ -76,7 +77,7 @@ function junk(value: string): boolean {
     || key === 'dried'
     || key === 'per'
     || /^(lu|cmcu|pu)$/.test(key)
-    || /^\d/.test(key)
+    || (/^\d/.test(key) && !lookupDogIngredientWhole(value) && !/^\d+-?mthf\b/i.test(value.trim()))
     || key.startsWith('reported on')
     || key.includes('specification')
     || key.includes('farms')
@@ -119,8 +120,10 @@ function isHeaderOrTitle(value: string): boolean {
   return HEADER.test(cleaned) || TITLE.test(preprocessDogName(cleaned)) || HEADER_BEFORE_COLON.test(cleaned) || junk(cleaned);
 }
 
-function chemicalSlash(value: string): boolean {
-  return /\(\s*\d+\s*,\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*,\s*\d+\s*\)/.test(value);
+function protectedSlashAt(value: string, index: number): boolean {
+  const slice = value.slice(Math.max(0, index - 24), index + 24);
+  if (/\(\s*\d+\s*,\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*,\s*\d+\s*\)/.test(slice) && value[index] === '/') return true;
+  return /avocado\/soybean/i.test(value.slice(Math.max(0, index - 8), index + 9));
 }
 
 function splitTopLevelJoiners(value: string, pattern: RegExp): string[] {
@@ -147,20 +150,40 @@ function splitTopLevelJoiners(value: string, pattern: RegExp): string[] {
   return parts;
 }
 
-function splitJoined(value: string): string[] {
-  if (chemicalSlash(value)) return [value];
-  const bare = value.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
-  if (lookupDogIngredientWhole(value) || lookupDogIngredientWhole(bare) || lookupDogIngredientWhole(bare.replace(/&/g, ' '))) return [value];
-  const andParts = splitTopLevelJoiners(value, /\s+(?:and|&)\s+/iy);
-  if (andParts.length > 1) return andParts;
-  const plusParts = splitTopLevelJoiners(value, /\s*\+\s*/iy);
-  if (plusParts.length > 1) return plusParts;
-  if (!/avocado\/soybean/i.test(value)) {
-    const slashParts = splitTopLevelJoiners(value, /\s*\/\s*/iy);
-    if (slashParts.length > 1) return slashParts;
+function splitSlash(value: string): string[] {
+  const parts: string[] = [];
+  let current = '';
+  let depth = 0;
+  for (let i = 0; i < value.length; i += 1) {
+    const char = value[i];
+    if (char === '(' || char === '[' || char === '{') depth += 1;
+    if ((char === ')' || char === ']' || char === '}') && depth > 0) depth -= 1;
+    if (char === '/' && depth === 0 && !protectedSlashAt(value, i)) {
+      if (current.trim()) parts.push(current.trim());
+      current = '';
+      continue;
+    }
+    current += char;
   }
-  const withParts = splitTopLevelJoiners(value, /\s+with\s+/iy);
-  if (withParts.length > 1) return withParts;
+  if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+function splitJoined(value: string): string[] {
+  const patterns = [
+    /\s*\band\/or\b\s*/iy,
+    /\s*(?:&|\+|\b(?:and|or|plus)\b)\s*/iy,
+    /\s+with\s+/iy,
+    /\s+[-–—]\s+/iy,
+    /\s*[•]\s*/iy,
+    /\.\s+(?=[A-Z])/y,
+  ];
+  for (const pattern of patterns) {
+    const parts = splitTopLevelJoiners(value, pattern);
+    if (parts.length > 1) return parts;
+  }
+  const slashParts = splitSlash(value);
+  if (slashParts.length > 1) return slashParts;
   return [value];
 }
 
@@ -174,13 +197,13 @@ function isBlendOrTotal(value: string): boolean {
 
 function isWholeParenGroup(value: string): boolean {
   const trimmed = value.trim();
-  if (!/^[\(\[]/.test(trimmed)) return false;
+  if (!/^[\(\[\{]/.test(trimmed)) return false;
   let depth = 0;
   let closedAt = -1;
   for (let i = 0; i < trimmed.length; i += 1) {
     const char = trimmed[i];
-    if (char === '(' || char === '[') depth += 1;
-    if (char === ')' || char === ']') {
+    if (char === '(' || char === '[' || char === '{') depth += 1;
+    if (char === ')' || char === ']' || char === '}') {
       depth -= 1;
       if (depth === 0) {
         closedAt = i;
@@ -194,7 +217,7 @@ function isWholeParenGroup(value: string): boolean {
 }
 
 function outerName(value: string): string {
-  return value.replace(/[\(\[][\s\S]*$/, '').replace(/[:\s]+$/g, '').trim();
+  return value.replace(/[\(\[\{][\s\S]*$/, '').replace(/[:\s]+$/g, '').trim();
 }
 
 function sourceList(group: string): boolean {
@@ -206,9 +229,9 @@ function parseToken(token: string, next: string | undefined, depth: number): { l
   if (other > 0) {
     return { lines: [...parseDogLabelLines(token.slice(0, other), depth + 1), ...parseDogLabelLines(token.slice(other), depth + 1)], consumeNext: false };
   }
-  const rawToken = preprocessDogName(stripMarks(token.replace(HEADER, '')).replace(/^and\s+/i, '').replace(/\.\s*contains\b.*$/i, '').trim());
+  const rawToken = preprocessDogName(stripMarks(token.replace(HEADER, '')).replace(/^[-*•]+\s*/, '').replace(LEADING_AMOUNT, '').replace(/^and\s+/i, '').trim());
   const colon = topLevelColon(rawToken);
-  let cleaned = stripAmount(rawToken);
+  let cleaned = stripAmount(rawToken).replace(LEADING_AMOUNT, '').trim();
   if (colon < 0 && (!cleaned || HEADER.test(cleaned) || junk(cleaned))) return { lines: [], consumeNext: false };
 
   if (colon >= 0) {
@@ -216,10 +239,12 @@ function parseToken(token: string, next: string | undefined, depth: number): { l
     const after = rawToken.slice(colon + 1).trim();
     if (!after) {
       if (isHeaderOrTitle(before)) return { lines: [], consumeNext: false };
-      cleaned = before;
+      cleaned = stripAmount(before);
+    } else if (/\b(blend|proprietary)\b/i.test(before) || /\bcontains\b/i.test(before) || isHeaderOrTitle(before)) {
+      return { lines: parseDogLabelLines(after, depth + 1), consumeNext: false };
     } else {
       const lines = [
-        ...(isHeaderOrTitle(before) ? [] : parseDogLabelLines(before, depth + 1)),
+        ...parseDogLabelLines(before, depth + 1),
         ...parseDogLabelLines(after, depth + 1),
       ];
       return { lines, consumeNext: false };
@@ -228,12 +253,32 @@ function parseToken(token: string, next: string | undefined, depth: number): { l
 
   if (!cleaned || junk(cleaned)) return { lines: [], consumeNext: false };
 
+  if (TITLE.test(preprocessDogName(cleaned)) && nestedGroups(cleaned).length === 0 && topLevelColon(cleaned) < 0) {
+    return { lines: [], consumeNext: false };
+  }
+
   const whole = lookupDogIngredientWhole(cleaned);
-  if (whole) return { lines: [whole.canonicalName], consumeNext: false };
+  const nestedEarly = nestedGroups(cleaned);
+  if (whole && !nestedEarly.some((group) => groupIsList(group) || sourceList(group))) {
+    return { lines: [whole.canonicalName], consumeNext: false };
+  }
+
+  const joined = splitJoined(cleaned);
+  if (joined.length > 1 && !lookupDogIngredientWhole(cleaned)) {
+    const useful = joined.some((part) => lookupDogIngredientWhole(part) || lookupDogIngredient(part) || /\b(xylitol|garlic|onion|birch sugar)\b/i.test(part));
+    const brokenBlend = joined.some((part) => /\bblend\b/i.test(part) && !lookupDogIngredientWhole(part));
+    if (useful && !brokenBlend) return { lines: joined.flatMap((part) => parseDogLabelLines(part, depth + 1)), consumeNext: false };
+  }
 
   const outerEarly = outerName(cleaned);
   const outerEarlyHit = outerEarly && outerEarly !== cleaned ? lookupDogIngredientWhole(outerEarly) ?? lookupDogIngredient(outerEarly) : null;
   const nested = nestedGroups(cleaned);
+  const trailing = cleaned.replace(/^[\s\S]*[\)\]\}]/, '').trim();
+  if (/^[\(\[\{]/.test(cleaned) && nested.length > 0) {
+    const lines = nested.flatMap((group) => parseDogLabelLines(group, depth + 1));
+    if (trailing && !/^[\d.,]+\s*(?:mg|mcg|g|kg|iu|%|cfu)?$/i.test(trailing)) lines.push(...parseDogLabelLines(trailing, depth + 1));
+    if (lines.length > 0) return { lines, consumeNext: false };
+  }
   const groups = nested.filter((group) => groupIsList(group) || sourceList(group));
   if (groups.length > 0 && !lookupDogIngredientWhole(cleaned)) {
     const lines: string[] = [];
@@ -278,22 +323,32 @@ function parseToken(token: string, next: string | undefined, depth: number): { l
     if (/\bproprietary\b/i.test(cleaned) || /\bblend\b/i.test(cleaned)) return { lines: [cleaned], consumeNext: false };
   }
 
-  if (/^[\(\[]/.test(cleaned) && /[\)\]]$/.test(cleaned.trim())) {
-    const inner = cleaned.replace(/^[\[(]+/, '').replace(/[\])]+$/, '');
+  if (isWholeParenGroup(cleaned)) {
+    const inner = cleaned.replace(/^[\[\(\{]+/, '').replace(/[\]\)\}]+(?:\s*[\d.,]+\s*(?:mg|mcg|g|kg|iu|%|cfu)?)?$/i, '');
     if (inner && inner !== cleaned) return { lines: parseDogLabelLines(inner, depth + 1), consumeNext: false };
   }
+  const unclosed = cleaned.match(/[\(\[\{]([^\)\]\}]*)$/);
+  if (unclosed?.[1]) {
+    const before = cleaned.slice(0, unclosed.index).trim();
+    return { lines: [...(before ? parseDogLabelLines(before, depth + 1) : []), ...parseDogLabelLines(unclosed[1], depth + 1)], consumeNext: false };
+  }
 
-  if (TITLE.test(cleaned) && nestedGroups(cleaned).length === 0 && topLevelColon(cleaned) < 0 && !/\b(xylitol|garlic|onion)\b/i.test(cleaned)) {
+  if (TITLE.test(preprocessDogName(cleaned)) && nestedGroups(cleaned).length === 0 && topLevelColon(cleaned) < 0) {
     return { lines: [], consumeNext: false };
   }
 
-  const joined = splitJoined(cleaned);
-  if (joined.length > 1) {
-    return { lines: joined.flatMap((part) => parseDogLabelLines(part, depth + 1)), consumeNext: false };
-  }
-
   const partial = lookupDogIngredient(cleaned);
-  if (partial) return { lines: [partial.canonicalName], consumeNext: false };
+  if (partial) {
+    const lines = [partial.canonicalName];
+    const key = normalizeDogName(cleaned);
+    const hitKey = normalizeDogName(partial.canonicalName);
+    const leftover = key.startsWith(`${hitKey} `) ? key.slice(hitKey.length).trim() : key.endsWith(` ${hitKey}`) ? key.slice(0, key.length - hitKey.length).trim() : '';
+    if (leftover) {
+      const other = lookupDogIngredientWhole(leftover) ?? lookupDogIngredient(leftover);
+      if (other && other.id !== partial.id) lines.push(other.canonicalName);
+    }
+    return { lines, consumeNext: false };
+  }
 
   const inner = nestedGroups(cleaned);
   if (inner.length === 1 && !groupIsList(inner[0])) {
@@ -374,5 +429,51 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
     seen.add(key);
     out.push(lookupDogIngredientWhole(cleaned)?.canonicalName ?? lookupDogIngredient(cleaned)?.canonicalName ?? cleaned);
   }
+  if (depth === 0) addMissingNotClean(text, out);
   return out;
+}
+
+function notCleanNames(): string[] {
+  const names: string[] = [];
+  for (const row of [...dogIngredients(), ...dogStandingCards()]) {
+    if (row.grade !== 'Not clean') continue;
+    names.push(row.canonicalName, ...row.aliases);
+  }
+  return [...new Set(names.map((name) => name.trim()).filter((name) => name.length >= 4))].sort((a, b) => b.length - a.length);
+}
+
+function safeCoverNames(): string[] {
+  const names: string[] = [];
+  for (const row of [...dogIngredients(), ...dogStandingCards()]) {
+    if (row.grade === 'Not clean') continue;
+    names.push(row.canonicalName, ...row.aliases);
+  }
+  return names.filter((name) => name.length >= 8);
+}
+
+function addMissingNotClean(input: string, out: string[]) {
+  const hay = ` ${input.toLowerCase()} `;
+  const present = out.map((line) => line.toLowerCase());
+  for (const name of notCleanNames()) {
+    const needle = name.toLowerCase();
+    let from = 0;
+    let found = false;
+    while (from < hay.length) {
+      const at = hay.indexOf(needle, from);
+      if (at < 0) break;
+      const covered = safeCoverNames().some((safe) => {
+        const safeNeedle = safe.toLowerCase();
+        if (!safeNeedle.includes(needle) || safeNeedle === needle) return false;
+        const safeAt = hay.lastIndexOf(safeNeedle, at);
+        return safeAt >= 0 && at >= safeAt && at + needle.length <= safeAt + safeNeedle.length;
+      });
+      if (!covered) found = true;
+      from = at + needle.length;
+    }
+    if (!found) continue;
+    if (present.some((line) => line.includes(needle) || needle.includes(line))) continue;
+    const hit = lookupDogIngredientWhole(name) ?? lookupDogIngredient(name);
+    out.push(hit?.canonicalName ?? name);
+    present.push((hit?.canonicalName ?? name).toLowerCase());
+  }
 }

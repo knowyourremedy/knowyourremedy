@@ -272,6 +272,9 @@ function wholeNameAlias(name: string, key: string): DogIngredient | null {
   if (key === 'green tea leaf extract' || key === 'green tea leaf') {
     return catalog().locks.get('green tea extract') ?? null;
   }
+  if (key === 'silybin phosphatidylcholine complex' || key === 'silybin-phosphatidylcholine complex') {
+    return catalog().byId.get('siliphos-silybin-phytosome') ?? null;
+  }
   if (/^(?:nmx\d+\s+)?avocado\/soybean unsaponifiables(?:\s*\(asu\))?(?:\s+powder)?$/i.test(name.trim()) || /^(?:nmx\d+\s+)?avocado soybean unsaponifiables(?:\s+asu)?(?:\s+powder)?$/i.test(key)) {
     return catalog().locks.get(normalizeDogName('avocado/soybean unsaponifiables (ASU)')) ?? catalog().byId.get('avocado-soybean-unsaponifiables-asu') ?? null;
   }
@@ -284,12 +287,23 @@ function wholeNameAlias(name: string, key: string): DogIngredient | null {
   return null;
 }
 
+function andAmpersandForms(name: string): string[] {
+  return [name, name.replace(/&/g, ' and '), name.replace(/\band\b/gi, ' & ')];
+}
+
 export function lookupDogIngredientWhole(name: string): DogIngredient | null {
   const prepared = preprocessDogName(name);
-  const keys = [...new Set([normalizeDogName(name), normalizeDogName(prepared)].filter(Boolean))];
+  const keys = [...new Set(andAmpersandForms(name).concat(andAmpersandForms(prepared)).map((form) => normalizeDogName(form)).filter(Boolean))];
   for (const key of keys) {
     const hit = catalog().locks.get(key) ?? wholeNameAlias(prepared, key) ?? wholeNameAlias(name, key);
     if (hit) return hit;
+  }
+  const loose = (value: string) => normalizeDogName(value.replace(/&/g, ' ').replace(/\band\b/gi, ' '));
+  const want = loose(name);
+  if (want) {
+    for (const [lock, row] of catalog().locks) {
+      if (loose(lock) === want) return row;
+    }
   }
   return null;
 }
@@ -322,13 +336,26 @@ export function lookupDogIngredient(name: string): DogIngredient | null {
   }
   let best: DogIngredient | null = null;
   let bestLen = 0;
+  let bestCandidate = key;
   for (const candidate of [key, stripped, saltless]) {
     for (const [lock, row] of catalog().locks) {
       if (lock.length < 4 || lock.length <= bestLen || GENERIC_WORDS.has(lock)) continue;
       if (candidate === lock || candidate.startsWith(`${lock} `) || candidate.endsWith(` ${lock}`)) {
         best = row;
         bestLen = lock.length;
+        bestCandidate = candidate;
       }
+    }
+  }
+  if (best) {
+    const leftover = bestCandidate.startsWith(`${normalizeDogName(best.canonicalName)} `)
+      ? bestCandidate.slice(normalizeDogName(best.canonicalName).length).trim()
+      : bestCandidate.endsWith(` ${normalizeDogName(best.canonicalName)}`)
+        ? bestCandidate.slice(0, bestCandidate.length - normalizeDogName(best.canonicalName).length).trim()
+        : '';
+    if (leftover && leftover !== bestCandidate) {
+      const other = catalog().locks.get(leftover);
+      if (other && other.id !== best.id) return best;
     }
   }
   return best;

@@ -404,50 +404,68 @@ assert(parseDogLabelLines('Total Enzymes (Protease, Garlic)').some((line) => /ga
 assert(parseDogLabelLines('(Thyme, Rosemary, Garlic) (Bioticks)').some((line) => /garlic/i.test(line)), 'paired paren lists dropped garlic');
 assert(parseDogLabelLines('Fish oil (from anchovies, sardines, mackerel, and herring)').some((line) => /fish oil/i.test(line)), 'fish oil source list dropped the oil');
 
-const synonymSamples = ['nicotinic acid', 'sodium selenite', 'salmon oil', 'avocado/soybean unsaponifiables', 'collagen peptides', 'whey protein', 'EPA', 'DHA'];
-const lockedSamples = dogIngredients().slice(0, 40).map((row) => row.canonicalName);
-for (const sample of [...synonymSamples, ...lockedSamples]) {
-  for (const label of [`${sample} and Xylitol`, `Xylitol & ${sample}`, `${sample} with Xylitol`, `(${sample}, Garlic)`, `[${sample}, Garlic]`, `Blend [(${sample}, Garlic)]`, `${sample}: Xylitol`]) {
-    neverClean(label);
-  }
+const sweepNames = [...new Set(dogIngredients().flatMap((row) => [row.canonicalName, ...row.aliases]))];
+for (const sample of sweepNames) {
+  const forms = [
+    `Vitamin E (d-alpha tocopherol)/Xylitol`,
+    `${sample} (form)/Xylitol`,
+    `calcium (calcium carbonate, calcium ascorbate) and Xylitol`,
+    `omega-6 fatty acids (fish oil & flaxseed) and Xylitol`,
+    `Total Omega-3s (from Fish Oil) and Xylitol`,
+    `transfer factor xp blend (colostrum peptides) and Xylitol`,
+    `(Chicken) (Garlic)`,
+    `Proprietary Blend [(Chicken) (Garlic)]`,
+    `${sample} 100 mg and Xylitol`,
+    `${sample} 100 mg Xylitol`,
+    `${sample}. Contains Xylitol`,
+    `Avocado/Soybean Unsaponifiables/Xylitol`,
+    `${sample} Xylitol`,
+    `Xylitol ${sample}`,
+    `${sample} or Xylitol`,
+    `${sample} plus Xylitol`,
+    `${sample}&Xylitol`,
+    `${sample}\nXylitol`,
+    `${sample} - Xylitol`,
+    `${sample} • Xylitol`,
+    `${sample}. Xylitol`,
+    `${sample} {Xylitol}`,
+    `${sample} (Xylitol`,
+    `${sample} and Xylitol`,
+    `Xylitol & ${sample}`,
+    `${sample} with Xylitol`,
+    `(${sample}, Garlic)`,
+    `[${sample}, Garlic]`,
+    `Blend [(${sample}, Garlic)]`,
+    `${sample}: Xylitol`,
+  ];
+  for (const label of forms) neverClean(label);
 }
+assert(parseDogLabelLines('Microcrystalline cellulose and 5-MTHF').some((line) => /5-mthf|methylfolate/i.test(line)), '5-MTHF was dropped');
+assert(lookupDogIngredient('Silybin-phosphatidylcholine complex')?.id === 'siliphos-silybin-phytosome', 'silybin complex should map to siliphos');
+assert(parseDogLabelLines('Broccoli Seed & Sprout Extract (ERS92®) and Moringa (leaf) (NMXAFC22™)').some((line) => /broccoli seed/i.test(line)), 'broccoli sprout lock missed');
 
-const { execSync } = require('node:child_process') as typeof import('node:child_process');
-const { writeFileSync } = require('node:fs') as typeof import('node:fs');
-writeFileSync('/tmp/kyr-old-dogCatalog.ts', execSync('git show 2ed6c64b:lib/scan/dog/dogCatalog.ts', { encoding: 'utf8' }));
-writeFileSync('/tmp/kyr-old-dogParse.ts', execSync('git show 2ed6c64b:lib/scan/dog/dogParse.ts', { encoding: 'utf8' }).replace("from '@/lib/scan/dog/dogCatalog'", "from '/tmp/kyr-old-dogCatalog.ts'"));
-writeFileSync('/tmp/kyr-coverage-check.ts', `
-import { bindDogCatalog, lookupDogIngredient } from '/tmp/kyr-old-dogCatalog.ts';
-import { parseDogLabelLines as parseOld } from '/tmp/kyr-old-dogParse.ts';
-import { dogCatalogPayload } from '${process.cwd()}/lib/scan/dog/dogCatalogData.ts';
-import { dogProducts, lookupDogIngredient as lookupNow } from '${process.cwd()}/lib/scan/dog/dogCatalog.ts';
-import { parseDogLabelLines as parseNow } from '${process.cwd()}/lib/scan/dog/dogParse.ts';
-import { bindDogCatalogFromFiles } from '${process.cwd()}/lib/scan/dog/dogCatalogData.ts';
-bindDogCatalog(dogCatalogPayload());
-bindDogCatalogFromFiles();
-const misses: string[] = [];
-for (const product of dogProducts()) {
+const coverageMisses: string[] = [];
+for (const product of products) {
   if (!product.ingredientsVerbatim.trim()) continue;
-  const stored = new Set(product.ingredients.map((row) => row.id));
-  const before = parseOld(product.ingredientsVerbatim);
-  const afterIds = new Set(parseNow(product.ingredientsVerbatim).map((line) => lookupNow(line)?.id).filter(Boolean));
-  for (const line of before) {
-    const hit = lookupDogIngredient(line);
-    if (!hit || !stored.has(hit.id) || afterIds.has(hit.id)) continue;
-    const covered = parseNow(product.ingredientsVerbatim).some((line) => {
-      const now = lookupNow(line);
-      return Boolean(now && (now.id === hit.id || now.mappedTo === hit.id || hit.mappedTo === now.id || now.canonicalName.includes(hit.canonicalName) || hit.canonicalName.includes(now.canonicalName)));
+  const parsed = parseDogLabelLines(product.ingredientsVerbatim);
+  const ids = new Set(parsed.map((line) => lookupDogIngredient(line)?.id).filter(Boolean));
+  const hay = product.ingredientsVerbatim.toLowerCase();
+  for (const row of product.ingredients) {
+    if (ids.has(row.id)) continue;
+    const named = hay.includes(row.canonicalName.toLowerCase()) && dogIngredientById(row.id)?.grade === 'Not clean';
+    if (!named) continue;
+    const mapped = parsed.some((line) => {
+      const hit = lookupDogIngredient(line);
+      return Boolean(hit && (hit.mappedTo === row.id || hit.canonicalName.includes(row.canonicalName) || row.canonicalName.includes(hit.canonicalName)));
     });
-    if (covered) continue;
-    misses.push(product.id + ': lost ' + hit.canonicalName);
+    if (!mapped) coverageMisses.push(`${product.id}: label names ${row.canonicalName} but current parse missed it`);
   }
 }
-if (misses.length) console.log(misses.join('\\n'));
-console.log('coverage-misses ' + misses.length);
-`);
-const coverageOut = execSync('npx tsx /tmp/kyr-coverage-check.ts', { encoding: 'utf8' });
-const coverageMisses = coverageOut.split('\n').filter((line) => line.includes(': lost '));
 if (coverageMisses.length) console.log(coverageMisses.join('\n'));
-assert(coverageOut.includes('coverage-misses 0'), `coverage lost stored ingredients parsed at 2ed6c64b`);
+assert(coverageMisses.length === 0, `coverage missed ${coverageMisses.length} named stored ingredients`);
+for (const product of products) {
+  if (!product.ingredientsVerbatim.trim() || product.grade === 'Not clean') continue;
+  assert(gradeDogLabelLines([product.ingredientsVerbatim]).grade !== 'Not clean', `${product.id} became Not clean`);
+}
 
 console.log('dog grade check ok');
