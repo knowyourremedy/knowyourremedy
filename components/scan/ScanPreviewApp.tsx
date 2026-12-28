@@ -1274,10 +1274,12 @@ export default function ScanPreviewApp({
               ) : liveDeals ? (
                 <DealsLiveScreen
                   visible
-                  cabinetIds={cabinetIds}
-                  scanned={scanned.map((item) => ({ id: item.id, verdict: item.verdict }))}
+                  cabinetIds={activeDog ? visibleCabinetIds.filter((id) => isDogRecordId(id)) : cabinetIds}
+                  scanned={(activeDog ? scanned.filter((item) => isDogRecordId(item.id)) : scanned).map((item) => ({ id: item.id, verdict: item.verdict }))}
                   searchQuery={searchState.query}
                   highlightId={dealHighlight}
+                  dog={Boolean(activeDog)}
+                  dogWeight={dogWeight}
                   onOpenProduct={(id) => {
                     setDealHighlight(null);
                     selectProduct(id);
