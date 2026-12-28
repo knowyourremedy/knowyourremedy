@@ -76,6 +76,8 @@ function junk(value: string): boolean {
     || key.startsWith('per chew')
     || key.startsWith('only in')
     || key === 'dried'
+    || key === 'preserved'
+    || key === 'vitamins'
     || key === 'per'
     || /^(lu|cmcu|pu)$/.test(key)
     || (/^\d/.test(key) && !lookupDogIngredientWhole(value) && !/^\d+-?mthf\b/i.test(value.trim()))
@@ -254,6 +256,9 @@ function parseToken(token: string, next: string | undefined, depth: number): { l
 
   if (!cleaned || junk(cleaned)) return { lines: [], consumeNext: false };
 
+  const preservedWith = cleaned.match(/^(?:preserved|preserv(?:ed)?)\s+with\s+(.+)$/i);
+  if (preservedWith?.[1]) return { lines: parseDogLabelLines(preservedWith[1], depth + 1), consumeNext: false };
+
   if (TITLE.test(preprocessDogName(cleaned)) && nestedGroups(cleaned).length === 0 && topLevelColon(cleaned) < 0) {
     return { lines: [], consumeNext: false };
   }
@@ -264,7 +269,9 @@ function parseToken(token: string, next: string | undefined, depth: number): { l
     return { lines: [whole.canonicalName], consumeNext: false };
   }
 
-  const joined = splitJoined(cleaned);
+  const outerForJoin = outerName(cleaned);
+  const outerKnown = Boolean(outerForJoin && outerForJoin !== cleaned && /\band\b/i.test(outerForJoin) && (lookupDogIngredientWhole(outerForJoin) || lookupDogIngredient(outerForJoin)));
+  const joined = outerKnown ? [cleaned] : splitJoined(cleaned);
   if (joined.length > 1 && !lookupDogIngredientWhole(cleaned)) {
     const useful = joined.some((part) => lookupDogIngredientWhole(part) || lookupDogIngredient(part) || /\b(xylitol|garlic|onion|birch sugar)\b/i.test(part));
     const brokenBlend = joined.some((part) => /\bblend\b/i.test(part) && !lookupDogIngredientWhole(part));
@@ -294,7 +301,11 @@ function parseToken(token: string, next: string | undefined, depth: number): { l
         }
         continue;
       }
-      if (groupIsList(group) || !outerHit) lines.push(...parseDogLabelLines(group, depth + 1));
+      if (groupIsList(group) || !outerHit) {
+        const species = /^(turkey|chicken) giblets$/i.test(outer) ? outer.split(/\s+/)[0] : '';
+        const nestedLines = parseDogLabelLines(group, depth + 1);
+        lines.push(...nestedLines.map((part) => species && /^(liver|heart|gizzard)s?$/i.test(part) ? `${species} ${part}` : part));
+      }
       else {
         for (const part of parseDogLabelLines(group, depth + 1)) {
           if (lookupDogIngredientWhole(part) || lookupDogIngredient(part)) lines.push(part);

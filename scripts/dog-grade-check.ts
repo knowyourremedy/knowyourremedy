@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { bindDogCatalogFromFiles, dogCatalogPayload } from '../lib/scan/dog/dogCatalogData';
 import { bindDogCatalog, dogIngredientById, dogIngredients, dogProductBarcodeCount, dogProductByBarcode, dogProductById, dogProducts, lookupDogIngredient, normalizeDogName } from '../lib/scan/dog/dogCatalog';
 import { applyInstantDoseCheck, doseCheckForGroup, doseNoteForProduct, dogProductStaysUnrated, formatDogDoseNote, gradeDogLabelLines, gradeDogProduct, parseDogDoseFromLabel } from '../lib/scan/dog/dogGrade';
@@ -23,25 +24,63 @@ function assert(condition: unknown, message: string) {
 
 const ingredients = dogIngredients();
 const products = dogProducts();
-assert(ingredients.length === 555, `expected 555 dog ingredients, got ${ingredients.length}`);
-assert(products.length === 384, `expected 384 dog products, got ${products.length}`);
-assert(ingredients.filter((row) => row.grade === 'Clean').length === 527, 'expected 527 Clean dog ingredients');
-assert(ingredients.filter((row) => row.grade === 'Usable').length === 21, 'expected 21 Usable dog ingredients');
+assert(ingredients.length === 648, `expected 648 dog ingredients, got ${ingredients.length}`);
+assert(products.length === 497, `expected 497 dog products, got ${products.length}`);
+assert(ingredients.filter((row) => row.grade === 'Clean').length === 614, 'expected 614 Clean dog ingredients');
+assert(ingredients.filter((row) => row.grade === 'Usable').length === 27, 'expected 27 Usable dog ingredients');
 assert(ingredients.filter((row) => row.grade === 'Not clean').length === 5, 'expected 5 Not clean dog ingredients');
 assert(ingredients.filter((row) => row.grade === 'Not rated yet').length === 2, 'expected 2 Not rated yet dog ingredients');
-assert(products.filter((row) => row.grade === 'Clean').length === 150, 'expected 150 Clean dog products');
-assert(products.filter((row) => row.grade === 'Usable').length === 217, 'expected 217 Usable dog products');
-assert(products.filter((row) => row.grade === 'Not clean').length === 16, 'expected 16 Not clean dog products');
+assert(products.filter((row) => row.grade === 'Clean').length === 189, 'expected 189 Clean dog products');
+assert(products.filter((row) => row.grade === 'Usable').length === 282, 'expected 282 Usable dog products');
+assert(products.filter((row) => row.grade === 'Not clean').length === 25, 'expected 25 Not clean dog products');
 assert(products.filter((row) => row.grade === 'Not rated yet').length === 1, 'expected 1 Not rated yet dog product');
-assert(products.filter((row) => row.barcode).length === 380, 'expected 380 barcoded dog products');
+assert(products.filter((row) => row.barcode).length === 489, 'expected 489 barcoded dog products');
 assert(products.every((row) => row.imageUrl), 'every dog product should have an image');
-assert(products.filter((row) => !row.barcode).map((row) => row.id.slice(-3)).sort().join(',') === '299,318,365,383', 'held dog barcodes should stay empty');
+assert(new Set(ingredients.map((row) => row.id)).size === ingredients.length, 'duplicate dog ingredient ids');
+assert(new Set(products.map((row) => row.id)).size === products.length, 'duplicate dog product ids');
+const dogBarcodes = products.flatMap((row) => (row.barcode ?? '').split(/\s+/).filter(Boolean));
+assert(dogBarcodes.length === 703, `expected 703 dog barcodes, got ${dogBarcodes.length}`);
+assert(new Set(dogBarcodes).size === dogBarcodes.length, 'duplicate dog barcodes');
+assert(products.filter((row) => !row.barcode).length === 8, 'expected 8 dog products without a barcode');
+assert(products.every((row) => {
+  const url = row.imageUrl ?? '';
+  if (!url.startsWith('/')) return true;
+  return existsSync(`public${url}`);
+}), 'a local dog photo is missing on disk');
+assert(products.slice(384).every((row) => (row.imageUrl ?? '').startsWith('/dog-photos/') && existsSync(`public${row.imageUrl}`)), 'a treat photo file is missing on disk');
+assert(products.slice(384).every((row) => row.ingredients.every((item) => dogIngredientById(item.id))), 'a treat ingredient id is missing from the dog catalog');
+assert(products.slice(384).every((row) => row.grade === row.gradeBeforeDoseCheck), 'a treat stored grade contradicts its pre-dose grade');
+const treatCategories = new Set(products.slice(384).map((row) => row.category));
+assert(['Dog Treats — Dental chews', 'Dog Treats — Soft & chewy', 'Dog Treats — Freeze-dried', 'Dog Treats — Biscuits', 'Dog Treats — Training treats', 'Dog Treats — Jerky'].every((name) => treatCategories.has(name)), 'a treat category is missing');
 assert(dogProductByBarcode('850063385053')?.id.endsWith('-78'), '60 serving dental powder barcode missed');
 assert(dogProductByBarcode('850063385091')?.id.endsWith('-78'), '30 serving dental powder barcode missed');
 assert(dogProductByBarcode('0850063385091')?.id.endsWith('-78'), 'leading-zero dental powder barcode missed');
 assert(dogProductByBarcode('755970460735')?.id.endsWith('-300'), 'Dasuquin all-sizes barcode missed');
 assert(dogProductByBarcode('5060073040049')?.id.endsWith('-234'), 'PlaqueOff EAN-13 barcode missed');
-assert(!products.some((row) => row.id.endsWith('-82') || row.id.endsWith('-366')), 'merged dog rows should be gone');
+assert(dogProductByBarcode('079100536443')?.id === 'milk-bone-marosnacks-treats-large-40-oz-1', 'treat barcode missed');
+assert(dogProductByBarcode('0079100536443')?.id === 'milk-bone-marosnacks-treats-large-40-oz-1', 'leading-zero treat barcode missed');
+const aliasOwners = new Map<string, string>();
+for (const row of ingredients) {
+  for (const alias of row.aliases) {
+    const key = alias.trim().toLowerCase();
+    if (!key) continue;
+    const owner = aliasOwners.get(key);
+    assert(!owner || owner === row.id, `duplicate dog alias ${alias}`);
+    aliasOwners.set(key, row.id);
+  }
+}
+assert(lookupDogIngredient('Manganous Oxide')?.id === 'manganese', 'Manganous Oxide should map to manganese');
+assert(lookupDogIngredient('Dried Skim Milk')?.id === 'non-fat-milk-solids', 'Dried Skim Milk should map to non-fat milk solids');
+assert(lookupDogIngredient('Corn Starch')?.id === 'cornstarch', 'Corn Starch should map to cornstarch');
+let treatScans = 0;
+for (const product of products.slice(384)) {
+  const parsed = gradeDogLabelLines([product.ingredientsVerbatim]);
+  assert(parsed.unknown.length === 0, `${product.id} treat label left unknown: ${parsed.unknown.join(' | ')}`);
+  assert(parsed.grade === product.grade, `${product.id} treat label scan ${parsed.grade} != stored ${product.grade}`);
+  treatScans += 1;
+}
+assert(treatScans === 113, `expected 113 treat label scans, got ${treatScans}`);
+assert(!products.some((row) => row.id === 'pethonesty-fresh-breath-dental-powder-for-dogs-30-servings-30-servings-82' || row.id === 'nutramax-dasuquin-dasuquin-with-omega-3s-see-url-multiple-sizes-large-dogs-366'), 'merged dog rows should be gone');
 const usableDog = products.find((row) => row.grade === 'Usable' && row.category);
 assert(usableDog, 'need a Usable dog product for alternatives');
 const dogAlts = dogProductRecord(usableDog!, 25).cleanAlternatives ?? [];
@@ -221,7 +260,7 @@ const reopened = dogScanRecord({
 assert(reopened.inactiveIngredients.some((flag) => /garlic/i.test(flag.name)), 'blocked dog scan dropped actives');
 assert(reopened.honestNote === 'Not rated yet', 'blocked dog scan lost Not rated yet');
 assert(dogProductRecord(dogProductById('pethonesty-flea-tick-support-for-dogs-bacon-flavor-98')!, 25).sizeOrCount, 'dog product size missing');
-assert(compared === 384, `expected 384 catalog labels, compared ${compared}`);
+assert(compared === 497, `expected 497 catalog labels, compared ${compared}`);
 
 const rejoined = parseDogLabelLines('zinc | sulfate, citric | acid, glycerin');
 assert(rejoined.includes('zinc'), `zinc | sulfate did not rejoin: ${rejoined.join(' | ')}`);
