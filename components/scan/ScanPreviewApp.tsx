@@ -1070,7 +1070,7 @@ export default function ScanPreviewApp({
           flexDirection: 'column',
           position: 'relative',
         }}>
-          {!cameraOpen ? <AppHeader isMaster={isMasterUser} active={tab} /> : null}
+          {!cameraOpen ? <AppHeader isMaster={isMasterUser} active={tab} dog={Boolean(activeDog)} /> : null}
           {!cameraOpen && activeDog ? <DogStrip dogName={activeDog.name} /> : null}
           <div style={{
             flex: 1,
@@ -1149,7 +1149,7 @@ export default function ScanPreviewApp({
                 dogMultiNote={isDogRecordId(fullRecord.id) && family.profiles.filter((profile) => profile.relationship === 'dog').length > 1
                   ? "Grades depend on weight. If you have more than one dog, pick the one you're giving it to."
                   : null}
-                omitAlternatives={isDogRecordId(fullRecord.id)}
+                omitAlternatives={false}
                 dogCards={isDogRecordId(fullRecord.id) && dogCatalogReady()
                   ? dogCardsForFlags(fullRecord.inactiveIngredients)
                   : undefined}

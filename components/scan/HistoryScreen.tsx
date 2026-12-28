@@ -556,7 +556,7 @@ export function ScannedCard({
       }}
     >
       {thumb ? (
-        <img src={thumb} alt="" style={{ width: 54, height: 54, objectFit: 'cover', borderRadius: 8, background: '#111' }} />
+        <img src={thumb} alt="" style={{ width: 54, height: 54, objectFit: thumb.includes('/dog-photos/brand-marks/') ? 'contain' : 'cover', padding: thumb.includes('/dog-photos/brand-marks/') ? 4 : 0, boxSizing: 'border-box', borderRadius: 8, background: thumb.includes('/dog-photos/brand-marks/') ? '#fff' : '#111' }} />
       ) : null}
       <div style={{ minWidth: 0, flex: 1 }}>
         {item.title ? (

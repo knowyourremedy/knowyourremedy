@@ -38,6 +38,7 @@ export type ProductImage = {
   url: string;
   source: 'catalog' | 'user' | 'shopper-scan';
   verifiedSku: boolean;  // true only if image is confirmed matched to exact barcode/SKU
+  brandMark?: boolean;
 };
 
 // ─── Clean alternative reference (Section 6 — ranked swaps) ─

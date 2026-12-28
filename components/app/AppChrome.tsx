@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { openQuickGuide } from '@/components/app/QuickGuide';
 import { HEADER_CONTENT_ROW_PX } from '@/lib/account/profileName';
 import { readSession } from '@/lib/account/readSession';
+import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
 
 const GREEN = '#2d4a3e';
 const SAGE = '#7a9e7e';
@@ -59,9 +60,11 @@ function masterPillStyle(active: boolean): CSSProperties {
 export function AppHeader({
   isMaster = false,
   active = null,
+  dog = false,
 }: {
   isMaster?: boolean;
   active?: AppTab | null;
+  dog?: boolean;
 }) {
   const masterOn = active === 'master';
   return (
@@ -96,7 +99,10 @@ export function AppHeader({
           ) : null}
         </div>
         <Link href="/" aria-label="Know Your Remedy" style={{ textDecoration: 'none', justifySelf: 'center', minWidth: 0, maxWidth: '100%' }}>
-          <KnowYourRemedyWordmark size="clamp(0.84rem, 4.15vw, 1.18rem)" />
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, minWidth: 0 }}>
+            <KnowYourRemedyWordmark size="clamp(0.84rem, 4.15vw, 1.18rem)" />
+            {dog ? <span aria-label="Dog profile" style={{ fontSize: '1.05rem', lineHeight: 1 }}>🐕</span> : null}
+          </span>
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4, minWidth: 0, overflow: 'hidden' }}>
           <button
@@ -303,6 +309,8 @@ export function AppShell({
   const desktop = useDesktopFrame();
   const [fetchedMaster, setFetchedMaster] = useState(false);
   const isMaster = initialMaster !== undefined ? initialMaster : fetchedMaster;
+  const family = useFamilyProfiles();
+  const dog = family.profiles.some((profile) => profile.id === family.activeId && profile.relationship === 'dog');
   useEffect(() => {
     if (initialMaster !== undefined) return;
     let cancelled = false;
@@ -349,7 +357,7 @@ export function AppShell({
           display: 'flex',
           flexDirection: 'column',
         }}>
-          <AppHeader isMaster={isMaster} active={active} />
+          <AppHeader isMaster={isMaster} active={active} dog={dog} />
           <div style={{ flex: 1, minHeight: 0, overflow: 'auto', WebkitOverflowScrolling: 'touch' }}>{children}</div>
           <AppTabBar active={active} />
         </div>

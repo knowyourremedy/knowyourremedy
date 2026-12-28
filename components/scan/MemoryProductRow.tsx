@@ -45,7 +45,7 @@ function MemoryThumb({
         <img
           src={image.url}
           alt={productName}
-          style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#fff' }}
+          style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#fff', padding: image.brandMark ? 6 : 0, boxSizing: 'border-box' }}
         />
       </div>
     );

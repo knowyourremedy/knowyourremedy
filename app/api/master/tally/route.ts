@@ -7,7 +7,17 @@ export async function GET(request: Request) {
   if (master instanceof Response) return master;
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'The tally is unavailable until the server key is set.' }, { status: 503 });
-  const status = new URL(request.url).searchParams.get('status')?.trim() ?? '';
+  const params = new URL(request.url).searchParams;
+  const status = params.get('status')?.trim() ?? '';
+  if (params.get('species') === 'dog') {
+    let dogQuery = admin.from('dog_instant_grade_tally').select('id, product_name, brand_name, last_verdict, scan_count, status, last_seen_at').order('scan_count', { ascending: false }).limit(500);
+    if (status && STATUSES.has(status)) dogQuery = dogQuery.eq('status', status);
+    const dog = await dogQuery;
+    if (dog.error) return Response.json({ error: 'The dog tally is not ready yet.' }, { status: 503 });
+    return Response.json({
+      rows: (dog.data ?? []).map((row) => ({ ...row, barcode: null, latest_payload: null })),
+    });
+  }
   const columns = 'id, barcode, product_name, brand_name, last_verdict, scan_count, status, last_seen_at';
   let query = admin.from('instant_grade_tally').select(`${columns}, latest_payload`).order('scan_count', { ascending: false }).limit(500);
   if (status && STATUSES.has(status)) query = query.eq('status', status);
@@ -31,6 +41,11 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => ({})) as { id?: string; status?: string; latest_payload?: unknown };
   if (!body.id || !body.status || !STATUSES.has(body.status)) {
     return Response.json({ error: 'Missing tally update.' }, { status: 400 });
+  }
+  if (new URL(request.url).searchParams.get('species') === 'dog') {
+    const dogUpdated = await admin.from('dog_instant_grade_tally').update({ status: body.status }).eq('id', body.id);
+    if (dogUpdated.error) return Response.json({ error: 'Could not update that row.' }, { status: 503 });
+    return Response.json({ ok: true });
   }
   const patch: Record<string, unknown> = { status: body.status };
   if (body.latest_payload && typeof body.latest_payload === 'object') patch.latest_payload = body.latest_payload;

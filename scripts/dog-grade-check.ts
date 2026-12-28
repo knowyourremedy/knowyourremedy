@@ -23,17 +23,34 @@ function assert(condition: unknown, message: string) {
 const ingredients = dogIngredients();
 const products = dogProducts();
 assert(ingredients.length === 555, `expected 555 dog ingredients, got ${ingredients.length}`);
-assert(products.length === 386, `expected 386 dog products, got ${products.length}`);
+assert(products.length === 384, `expected 384 dog products, got ${products.length}`);
 assert(ingredients.filter((row) => row.grade === 'Clean').length === 527, 'expected 527 Clean dog ingredients');
 assert(ingredients.filter((row) => row.grade === 'Usable').length === 21, 'expected 21 Usable dog ingredients');
 assert(ingredients.filter((row) => row.grade === 'Not clean').length === 5, 'expected 5 Not clean dog ingredients');
 assert(ingredients.filter((row) => row.grade === 'Not rated yet').length === 2, 'expected 2 Not rated yet dog ingredients');
-assert(products.filter((row) => row.grade === 'Clean').length === 151, 'expected 151 Clean dog products');
-assert(products.filter((row) => row.grade === 'Usable').length === 218, 'expected 218 Usable dog products');
+assert(products.filter((row) => row.grade === 'Clean').length === 150, 'expected 150 Clean dog products');
+assert(products.filter((row) => row.grade === 'Usable').length === 217, 'expected 217 Usable dog products');
 assert(products.filter((row) => row.grade === 'Not clean').length === 16, 'expected 16 Not clean dog products');
 assert(products.filter((row) => row.grade === 'Not rated yet').length === 1, 'expected 1 Not rated yet dog product');
-assert(products.every((row) => !row.barcode), 'dog product barcodes should stay empty');
-assert(products.every((row) => !row.imageUrl), 'dog product images should stay empty');
+assert(products.filter((row) => row.barcode).length === 380, 'expected 380 barcoded dog products');
+assert(products.every((row) => row.imageUrl), 'every dog product should have an image');
+assert(products.filter((row) => !row.barcode).map((row) => row.id.slice(-3)).sort().join(',') === '299,318,365,383', 'held dog barcodes should stay empty');
+assert(dogProductByBarcode('850063385053')?.id.endsWith('-78'), '60 serving dental powder barcode missed');
+assert(dogProductByBarcode('850063385091')?.id.endsWith('-78'), '30 serving dental powder barcode missed');
+assert(dogProductByBarcode('0850063385091')?.id.endsWith('-78'), 'leading-zero dental powder barcode missed');
+assert(dogProductByBarcode('755970460735')?.id.endsWith('-300'), 'Dasuquin all-sizes barcode missed');
+assert(dogProductByBarcode('5060073040049')?.id.endsWith('-234'), 'PlaqueOff EAN-13 barcode missed');
+assert(!products.some((row) => row.id.endsWith('-82') || row.id.endsWith('-366')), 'merged dog rows should be gone');
+const usableDog = products.find((row) => row.grade === 'Usable' && row.category);
+assert(usableDog, 'need a Usable dog product for alternatives');
+const dogAlts = dogProductRecord(usableDog!, 25).cleanAlternatives ?? [];
+assert(dogAlts.length > 0, 'Usable dog product should have Clean alternatives');
+for (const alt of dogAlts) {
+  const other = dogProductById(alt.productId.replace(/^dog:/, ''));
+  assert(other, `alternative ${alt.productId} missing`);
+  assert(other!.category === usableDog!.category, 'dog alternative left its category');
+  assert(gradeDogProduct(other!, 25) === 'Clean', `dog alternative ${other!.id} is not Clean at 25 lb`);
+}
 
 for (const row of ingredients) {
   for (const name of [row.canonicalName, ...row.aliases]) {
@@ -203,7 +220,7 @@ const reopened = dogScanRecord({
 assert(reopened.inactiveIngredients.some((flag) => /garlic/i.test(flag.name)), 'blocked dog scan dropped actives');
 assert(reopened.honestNote === 'Not rated yet', 'blocked dog scan lost Not rated yet');
 assert(dogProductRecord(dogProductById('pethonesty-flea-tick-support-for-dogs-bacon-flavor-98')!, 25).sizeOrCount, 'dog product size missing');
-assert(compared === 386, `expected 386 catalog labels, compared ${compared}`);
+assert(compared === 384, `expected 384 catalog labels, compared ${compared}`);
 
 const rejoined = parseDogLabelLines('zinc | sulfate, citric | acid, glycerin');
 assert(rejoined.includes('zinc'), `zinc | sulfate did not rejoin: ${rejoined.join(' | ')}`);
@@ -238,7 +255,7 @@ const fixtureProduct = {
   ...payload.products[0],
   id: 'fixture-multi-barcode',
   barcode: '012345678905 012345678912',
-  barcodeCounts: { '012345678905': 30, '012345678912': 60 },
+  barcodeCountNumbers: { '012345678905': 30, '012345678912': 60 },
 };
 bindDogCatalog({ ...payload, products: [...payload.products, fixtureProduct] });
 assert(dogProductByBarcode('012345678905')?.id === 'fixture-multi-barcode', 'first space-separated barcode missed');
