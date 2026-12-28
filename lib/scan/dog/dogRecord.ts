@@ -164,6 +164,7 @@ export function dogProductRecord(product: DogProduct, weightLbs: number | null):
     category: product.category ?? 'Dog',
     barcode: product.barcode ?? undefined,
     form: product.form ?? undefined,
+    sizeOrCount: product.sizeOrCount ?? undefined,
     activeIngredients: [],
     inactiveIngredients: flags,
     verdict: dogGradeToVerdict(grade === 'Not rated yet' ? 'Clean' : grade),
@@ -172,6 +173,47 @@ export function dogProductRecord(product: DogProduct, weightLbs: number | null):
     productImage: product.imageUrl
       ? { url: product.imageUrl, source: 'catalog', verifiedSku: Boolean(product.barcode) }
       : undefined,
+    cleanAlternatives: [],
+  };
+}
+
+export function dogScanLines(scan: {
+  panel?: Array<{ name: string }>;
+  blocked?: string[];
+  identity?: { actives?: string[] };
+}): string[] {
+  if (scan.panel && scan.panel.length > 0) return scan.panel.map((line) => line.name);
+  return [...(scan.identity?.actives ?? []), ...(scan.blocked ?? [])];
+}
+
+export function dogScanRecord(scan: {
+  id: string;
+  upc: string;
+  verdict: 'clean' | 'caution' | 'avoid' | null;
+  front: string;
+  title?: string;
+  identity?: { productName?: string; category?: string; actives?: string[]; form?: string };
+  panel?: Array<{ name: string }>;
+  blocked?: string[];
+  honestNote?: string;
+  sizeOrCount?: string;
+}): RatingRecord {
+  const lines = dogScanLines(scan);
+  const notRated = scan.honestNote === 'Not rated yet' || scan.verdict == null;
+  return {
+    id: scan.id,
+    productName: scan.identity?.productName || scan.title || 'Dog product',
+    brand: '',
+    category: scan.identity?.category || 'Dog',
+    barcode: scan.upc || undefined,
+    form: scan.identity?.form,
+    sizeOrCount: scan.sizeOrCount,
+    activeIngredients: [],
+    inactiveIngredients: dogFlagsFromLabelLines(lines),
+    verdict: scan.verdict ?? 'clean',
+    honestNote: notRated ? 'Not rated yet' : scan.honestNote,
+    retailers: [],
+    productImage: scan.front ? { url: scan.front, source: 'user', verifiedSku: false } : undefined,
     cleanAlternatives: [],
   };
 }

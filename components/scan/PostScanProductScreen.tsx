@@ -346,11 +346,13 @@ function IngredientRow({
   name,
   riskLevel,
   unrated = false,
+  role,
   onOpen,
 }: {
   name: string;
   riskLevel: RiskLevel;
   unrated?: boolean;
+  role?: string;
   onOpen: () => void;
 }) {
   return (
@@ -396,7 +398,7 @@ function IngredientRow({
               marginTop: 3,
               lineHeight: 1.3,
             }}>
-              {unrated ? 'Not rated yet' : displayRole(name, riskLevel)}
+              {unrated ? 'Not rated yet' : (role || displayRole(name, riskLevel))}
             </div>
           </div>
           <GradePill grade={unrated ? 'Not rated yet' : shopperGrade(riskLevel)} />
@@ -1354,6 +1356,9 @@ export default function PostScanProductScreen({
               }}>
                 {stripLeadingBrand(record.productName, record.brand)}
               </h1>
+              {dogMode && record.sizeOrCount ? (
+                <div style={{ marginTop: 4, fontSize: '0.78rem', color: '#5c6660', lineHeight: 1.3 }}>{record.sizeOrCount}</div>
+              ) : null}
               <ActivesBlock key={`actives-${record.id}`} record={record} />
               <SizesRow packs={sizePacks} />
             </div>
@@ -1389,7 +1394,7 @@ export default function PostScanProductScreen({
         {dogMultiNote ? (
           <p style={{ margin: 0, fontSize: '0.78rem', lineHeight: 1.45, color: '#5b6f7e' }}>{dogMultiNote}</p>
         ) : null}
-        {record.honestNote && (
+        {!dogMode && record.honestNote && (
           <HonestNote key={record.id} note={record.honestNote} />
         )}
 
@@ -1410,6 +1415,7 @@ export default function PostScanProductScreen({
               name={ingredient.name}
               riskLevel={ingredient.riskLevel}
               unrated={dogMode && ingredient.source === 'Not rated yet'}
+              role={dogMode ? dogCards?.[ingredient.name]?.role : undefined}
               onOpen={() => setDetailIngredient(ingredient)}
             />
           ))}

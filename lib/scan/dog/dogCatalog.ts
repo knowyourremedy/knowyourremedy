@@ -226,6 +226,14 @@ const GENERIC_WORDS = new Set([
 
 const UNSPECIFIED_FLAVOR = /^(natural |artificial |natural and artificial )?(flavou?rs?|flavoring|flavouring)$/;
 
+function nutrientAlias(key: string): string | null {
+  if (/^(total )?omega ?6s?( fatty acids)?$/.test(key)) return 'omega-6-omega-9-fatty-acids';
+  if (/^(total )?omega ?3s?( fatty acids)?$/.test(key) || key === 'epa' || key === 'dha') {
+    return 'omega-3-fatty-acids-epa-dha';
+  }
+  return null;
+}
+
 export function lookupDogIngredient(name: string): DogIngredient | null {
   const key = normalizeDogName(name);
   if (!key) return null;
@@ -235,6 +243,11 @@ export function lookupDogIngredient(name: string): DogIngredient | null {
     return catalog().byId.get('natural-flavor-unspecified') ?? catalog().locks.get('natural flavor unspecified') ?? null;
   }
   if (GENERIC_WORDS.has(key)) return catalog().locks.get(key) ?? null;
+  const nutrient = nutrientAlias(key);
+  if (nutrient) {
+    const hit = catalog().byId.get(nutrient);
+    if (hit) return hit;
+  }
   for (const [pattern, replacement] of SYNONYMS) {
     if (!pattern.test(name) && !pattern.test(key)) continue;
     const mapped = normalizeDogName(name.replace(pattern, replacement));

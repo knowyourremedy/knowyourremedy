@@ -1,8 +1,8 @@
 import { bindDogCatalogFromFiles, dogCatalogPayload } from '../lib/scan/dog/dogCatalogData';
 import { bindDogCatalog, dogIngredientById, dogIngredients, dogProductBarcodeCount, dogProductByBarcode, dogProductById, dogProducts, lookupDogIngredient, normalizeDogName } from '../lib/scan/dog/dogCatalog';
-import { applyInstantDoseCheck, doseCheckForGroup, dogProductStaysUnrated, gradeDogLabelLines, gradeDogProduct, parseDogDoseFromLabel } from '../lib/scan/dog/dogGrade';
+import { applyInstantDoseCheck, doseCheckForGroup, doseNoteForProduct, dogProductStaysUnrated, formatDogDoseNote, gradeDogLabelLines, gradeDogProduct, parseDogDoseFromLabel } from '../lib/scan/dog/dogGrade';
 import { parseDogLabelLines } from '../lib/scan/dog/dogParse';
-import { dogCardsForFlags, dogFlagNote, dogFlagsFromLabelLines, dogProductRecord, dogRecordForBarcode, dogRecordNotRated } from '../lib/scan/dog/dogRecord';
+import { dogCardsForFlags, dogFlagNote, dogFlagsFromLabelLines, dogProductRecord, dogRecordForBarcode, dogRecordNotRated, dogScanRecord } from '../lib/scan/dog/dogRecord';
 import { cabinetVerdictStyle } from '../lib/scan/cabinetShelves';
 import { presentRatingRecord } from '../lib/ratings/useRatingCatalog';
 import { unratedDogIngredientDetail } from '../lib/scan-preview/ingredientDetail';
@@ -128,7 +128,36 @@ console.log(`verbatim parse reproduced ${reproduced}/${compared} stored grades`)
 console.log(`named-label parse reproduced ${namedReproduced}/${namedCompared} stored grades`);
 if (misses.length) console.log(misses.join('\n'));
 assert(namedCompared === 0 || namedReproduced / namedCompared >= 0.7, `named-label parse reproduced only ${namedReproduced}/${namedCompared}`);
-assert(reproduced >= 298, `verbatim parse reproduced only ${reproduced}/${compared}`);
+assert(reproduced >= 310, `verbatim parse reproduced only ${reproduced}/${compared}`);
+assert(lookupDogIngredient('Omega-6s')?.id === 'omega-6-omega-9-fatty-acids', 'Omega-6s should map to the omega-6 row');
+assert(lookupDogIngredient('Omega-3s')?.id === 'omega-3-fatty-acids-epa-dha', 'Omega-3s should map to the omega-3 row');
+assert(lookupDogIngredient('Total Omega-3s')?.id === 'omega-3-fatty-acids-epa-dha', 'Total Omega-3s should map to the omega-3 row');
+assert(lookupDogIngredient('EPA')?.id === 'omega-3-fatty-acids-epa-dha', 'EPA should map to the omega-3 row');
+assert(lookupDogIngredient('DHA')?.id === 'omega-3-fatty-acids-epa-dha', 'DHA should map to the omega-3 row');
+const toothArmor = parseDogLabelLines('Proprietary ToothArmor Blend, [Brown Kelp, Parsley]');
+assert(!toothArmor.some((line) => /tootharmor blend/i.test(line)), `named blend stayed blocked: ${toothArmor.join(' | ')}`);
+const freshBreath = parseDogLabelLines('Fresh Breath Blend (Decaffeinated Green Tea & Parsley)');
+assert(freshBreath.some((line) => /green tea|parsley/i.test(line)), `blend components missed: ${freshBreath.join(' | ')}`);
+const unnamedBlend = gradeDogLabelLines(['Proprietary Mystery Blend']);
+assert(unnamedBlend.blocked && unnamedBlend.grade === 'Not rated yet', 'unnamed blend should still block');
+const spineNote = doseNoteForProduct(dogProductById('vetriscience-healthy-spine-and-disc-for-dogs-184')!, 42);
+assert(spineNote?.includes('25 to 50 lb'), `dose note missing weight range: ${spineNote}`);
+assert(spineNote?.includes('176%') || spineNote?.includes('about 176%'), `dose note percent not whole: ${spineNote}`);
+assert(!spineNote?.includes('25 lb.'), `dose note still uses the evaluated end weight: ${spineNote}`);
+assert(formatDogDoseNote({ weightLbs: 42, grade: 'Not clean', nutrient: 'Manganese', percent: 175.7, onceADayAssumed: true }).includes('Assuming one serving a day'), 'once-a-day assumption missing');
+const reopened = dogScanRecord({
+  id: 'dog:-99',
+  upc: '',
+  verdict: null,
+  front: 'front',
+  title: 'Blocked dog scan',
+  identity: { productName: 'Blocked dog scan', category: 'Dog', actives: ['Garlic Powder'] },
+  blocked: ['Garlic Powder', 'Proprietary Mystery Blend'],
+  honestNote: 'Not rated yet',
+});
+assert(reopened.inactiveIngredients.some((flag) => /garlic/i.test(flag.name)), 'blocked dog scan dropped actives');
+assert(reopened.honestNote === 'Not rated yet', 'blocked dog scan lost Not rated yet');
+assert(dogProductRecord(dogProductById('pethonesty-flea-tick-support-for-dogs-bacon-flavor-98')!, 25).sizeOrCount, 'dog product size missing');
 assert(compared === 386, `expected 386 catalog labels, compared ${compared}`);
 
 const rejoined = parseDogLabelLines('zinc | sulfate, citric | acid, glycerin');

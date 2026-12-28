@@ -1,7 +1,7 @@
 import { lookupDogIngredient, normalizeDogName } from '@/lib/scan/dog/dogCatalog';
 
 const HEADER = /^(ingredients?|inactive ingredients?|other ingredients?|active ingredients?|actives|inactives|product facts|guaranteed analysis|calorie content|each (soft )?chew contains|each chewable tablet contains|each capsule contains|facts panel text|per (tablet|chew|capsule|scoop|serving))\b[:\s|]*/i;
-const SKIP = /^(crude (protein|fat|fiber)|moisture|ash|calorie content|kcal|guaranteed analysis|product facts|total omega|omega-?3s?|epa\b|dha\b|eta\b|small to medium dogs|large dogs|contains \d+% moisture|per (tablet|chew|capsule|scoop|serving|\d)|each (chew|tablet|capsule)|calculated|above ingredients|powered by|yielding|brush buddies|directions|feeding directions)\b/i;
+const SKIP = /^(crude (protein|fat|fiber)|moisture|ash|calorie content|kcal|guaranteed analysis|product facts|small to medium dogs|large dogs|contains \d+% moisture|per (tablet|chew|capsule|scoop|serving|\d)|each (chew|tablet|capsule)|calculated|above ingredients|powered by|yielding|brush buddies|directions|feeding directions)\b/i;
 const AMOUNT_ONLY = /^\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|ppm|kcal)?(?:\s*[▲▼†‡*])?$/i;
 const HTMLISH = /svg|aria-|x-show|@click|isExpanded|class=/i;
 const AMOUNT = /(?:\s*[-–—:]\s*|\s+)\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|million cfu|billion cfu|ppm)\b.*$/i;
@@ -129,14 +129,21 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
     .trim();
   const tokens = rejoinBrokenTokens(splitTopLevel(stripped));
   const lines: string[] = [];
-  for (const token of tokens) {
+  for (let index = 0; index < tokens.length; index += 1) {
+    const token = tokens[index];
     const cleaned = stripMarks(stripAmount(token.replace(HEADER, ''))).replace(/^and\s+/i, '').trim();
     if (!cleaned || HEADER.test(cleaned) || junk(cleaned)) continue;
     if (looksLikeBlend(cleaned) || cleaned.includes(',')) {
-      const components = nestedGroups(cleaned)
-        .filter((group) => group.includes(',') || /\band\b/i.test(group) || lookupDogIngredient(group))
-        .flatMap((group) => parseDogLabelLines(group, depth + 1));
+      const next = tokens[index + 1]?.trim() ?? '';
+      const nextGroup = /^[\[(]/.test(next) ? next.replace(/^[\[(]+/, '').replace(/[\])]+$/, '') : '';
+      const components = [
+        ...nestedGroups(cleaned)
+          .filter((group) => group.includes(',') || /\band\b|&/.test(group) || lookupDogIngredient(group))
+          .flatMap((group) => parseDogLabelLines(group, depth + 1)),
+        ...(nextGroup ? parseDogLabelLines(nextGroup, depth + 1) : []),
+      ];
       if (components.length > 0) {
+        if (nextGroup) index += 1;
         lines.push(...components);
         continue;
       }

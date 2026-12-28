@@ -52,6 +52,8 @@ export function scannedItemFromRemotePayload(payload: unknown, fallbackId?: stri
   if (item.panel) next.panel = item.panel;
   if (typeof item.title === 'string' && item.title.trim()) next.title = item.title.trim();
   if (typeof item.honestNote === 'string' && item.honestNote.trim()) next.honestNote = item.honestNote.trim();
+  if (typeof item.doseNote === 'string' && item.doseNote.trim()) next.doseNote = item.doseNote.trim();
+  if (typeof item.sizeOrCount === 'string' && item.sizeOrCount.trim()) next.sizeOrCount = item.sizeOrCount.trim();
   return next;
 }
 

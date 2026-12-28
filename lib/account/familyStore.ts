@@ -132,7 +132,32 @@ function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
   });
 }
 
+let refreshInflight: Promise<void> | null = null;
+let refreshUser: string | null = null;
+
+function keepLastGoodFamily(userId: string) {
+  if (snapshot.userId === userId && snapshot.profiles.length > 0) {
+    snapshot = { ...snapshot, ready: true };
+    emit();
+    return;
+  }
+  snapshot = { ready: true, userId, profiles: [], activeId: null };
+  emit();
+}
+
 export async function refreshFamily(userId: string | null): Promise<void> {
+  if (refreshInflight && refreshUser === userId) return refreshInflight;
+  refreshUser = userId;
+  refreshInflight = refreshFamilyNow(userId).finally(() => {
+    if (refreshUser === userId) {
+      refreshInflight = null;
+      refreshUser = null;
+    }
+  });
+  return refreshInflight;
+}
+
+async function refreshFamilyNow(userId: string | null): Promise<void> {
   if (!userId) {
     clearFamilySession(snapshot.userId);
     return;
@@ -160,22 +185,20 @@ export async function refreshFamily(userId: string | null): Promise<void> {
       if (!error) break;
     }
     if (error) {
-      snapshot = { ready: true, userId, profiles: [], activeId: null };
-      emit();
+      keepLastGoodFamily(userId);
       return;
     }
     const profiles = (data ?? []) as FamilyProfile[];
     if (profiles.length > 0 && !profiles.some((profile) => profile.relationship === 'self')) {
       const created = await ensureOwnerCabinet(userId);
       if (created) {
-        await refreshFamily(userId);
+        await refreshFamilyNow(userId);
         return;
       }
     }
     applyProfiles(userId, profiles);
   } catch {
-    snapshot = { ready: true, userId, profiles: [], activeId: null };
-    emit();
+    keepLastGoodFamily(userId);
   }
 }
 

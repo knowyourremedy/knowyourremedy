@@ -33,6 +33,8 @@ import { InstantGradeResult, ungradedCardText } from './InstantGradeFlow';
 import HistoryCheckbox from './HistoryCheckbox';
 import MemoryProductRow from './MemoryProductRow';
 import PostScanProductScreen from './PostScanProductScreen';
+import DogSavedScanScreen from './DogSavedScanScreen';
+import { isDogRecordId } from '@/lib/scan/dog/dogRecord';
 
 const CANVAS = '#f1ece2';
 const GREEN = '#2d4a3e';
@@ -208,11 +210,28 @@ export default function HistoryScreen({
   }
 
   const gradedRecord = useMemo(
-    () => (openScan?.verdict ? instantGradeRecord(openScan) : null),
+    () => (openScan?.verdict && !isDogRecordId(openScan.id) ? instantGradeRecord(openScan) : null),
     // The opened scan object stays put. Rebuild only when the scan id or verdict changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [openScan?.id, openScan?.verdict],
   );
+  if (openScan && isDogRecordId(openScan.id)) {
+    return (
+      <DogSavedScanScreen
+        scan={openScan}
+        catalog={catalog}
+        findRecord={findRecord}
+        saved={savedScanIds.includes(openScan.id)}
+        onToggleSaved={() => {
+          if (onToggleScan) return onToggleScan(openScan.id) ?? false;
+          return toggleSavedScanId(openScan.id).saved;
+        }}
+        onBack={() => setOpenScan(null)}
+        onOpenProduct={onOpenProduct}
+        onSearchCatalog={onSearchCatalog}
+      />
+    );
+  }
   if (openScan && gradedRecord) {
     return (
       <PostScanProductScreen

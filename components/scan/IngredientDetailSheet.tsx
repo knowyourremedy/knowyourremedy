@@ -285,7 +285,7 @@ export default function IngredientDetailSheet({
           <h3 style={sectionLabel}>{detail.whyHeading}</h3>
           <p style={bodyText}><LinkedText text={detail.whyBody} /></p>
           {detail.risks.length > 0 ? (
-            <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', color: INK, fontSize: '0.84rem', lineHeight: 1.45 }}>
+            <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', color: INK, fontSize: '0.84rem', lineHeight: 1.45, listStyleType: dogMode ? 'disc' : undefined }}>
               {detail.risks.map((risk) => <li key={risk}>{risk}</li>)}
             </ul>
           ) : null}

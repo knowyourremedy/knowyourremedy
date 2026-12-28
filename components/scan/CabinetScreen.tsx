@@ -20,6 +20,8 @@ import { stripLeadingBrand } from '@/lib/scan/displayName';
 import { instantGradePhotoNote, instantGradeRecord } from '@/lib/scan/instantGradeRecord';
 import { InstantGradeResult } from './InstantGradeFlow';
 import PostScanProductScreen from './PostScanProductScreen';
+import DogSavedScanScreen from './DogSavedScanScreen';
+import { isDogRecordId } from '@/lib/scan/dog/dogRecord';
 import CabinetContainer from './CabinetContainer';
 import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
@@ -584,11 +586,30 @@ export default function CabinetScreen({
   }, [reduced]);
 
   const gradedRecord = useMemo(
-    () => (openScan?.verdict ? instantGradeRecord(openScan) : null),
+    () => (openScan?.verdict && !isDogRecordId(openScan.id) ? instantGradeRecord(openScan) : null),
     // The opened scan object stays put. Rebuild only when the scan id or verdict changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [openScan?.id, openScan?.verdict],
   );
+  if (openScan && isDogRecordId(openScan.id)) {
+    return (
+      <DogSavedScanScreen
+        scan={openScan}
+        catalog={catalog}
+        findRecord={(id) => catalog.find((row) => row.id === id)}
+        saved
+        onToggleSaved={() => {
+          if (onToggleSaved) return onToggleSaved(openScan.id);
+          const next = toggleSavedScanId(openScan.id);
+          if (!next.saved) onUnsave(openScan.id);
+          return next.saved;
+        }}
+        onBack={() => setOpenScan(null)}
+        onOpenProduct={onOpenProduct}
+        onSearchCatalog={onSearchCatalog}
+      />
+    );
+  }
   if (openScan && gradedRecord) {
     return (
       <PostScanProductScreen

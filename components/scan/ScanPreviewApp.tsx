@@ -170,13 +170,14 @@ export default function ScanPreviewApp({
   const family = useFamilyProfiles();
   const activeDog = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'dog') ?? null;
   useEffect(() => {
+    if (!family.ready) return;
     try {
       if (activeDog) window.sessionStorage.setItem('kyr_dog_profile_id', activeDog.id);
       else window.sessionStorage.removeItem('kyr_dog_profile_id');
     } catch {
       // The dog grade route still checks the profile on the server.
     }
-  }, [activeDog]);
+  }, [activeDog, family.ready]);
   const dogWeight = activeDog?.weight_lbs ?? null;
   const [dogCatalogLoaded, setDogCatalogLoaded] = useState(false);
   const [dogInvite, setDogInvite] = useState<{ name: string; brand: string; imageUrl: string | null } | null>(null);
@@ -637,7 +638,19 @@ export default function ScanPreviewApp({
     tryNext(0);
   }
 
+  function dogProfileStillLoading(): boolean {
+    if (!family.ready) return true;
+    try {
+      const storedDog = window.sessionStorage.getItem('kyr_dog_profile_id');
+      if (storedDog && !family.profiles.some((profile) => profile.id === storedDog)) return true;
+    } catch {
+      // A blocked session store should not start a human scan over a dog profile.
+    }
+    return false;
+  }
+
   function openCamera() {
+    if (dogProfileStillLoading()) return;
     missSerial.current += 1;
     stripPreviewId();
     setKnownOutOfScope(null);
@@ -662,6 +675,7 @@ export default function ScanPreviewApp({
   }
 
   function openInstantGrade(override = false) {
+    if (dogProfileStillLoading()) return;
     stripPreviewId();
     setScopeOverride(override);
     setPhotoOpen(false);
@@ -1289,7 +1303,7 @@ export default function ScanPreviewApp({
                   missCode={storeBarcode ? null : missCode}
                   isMaster={isMasterUser}
                   onAddPhotos={openPhotos}
-                  onGradeFromScreenshots={() => setScreenshotOpen(true)}
+                  onGradeFromScreenshots={() => { if (!dogProfileStillLoading()) setScreenshotOpen(true); }}
                   cabinetIds={cabinetIds}
                   onToggleCabinet={handleToggleSaved}
                   dogMode
@@ -1305,7 +1319,7 @@ export default function ScanPreviewApp({
                   missCode={storeBarcode ? null : missCode}
                   isMaster={isMasterUser}
                   onAddPhotos={openPhotos}
-                  onGradeFromScreenshots={() => setScreenshotOpen(true)}
+                  onGradeFromScreenshots={() => { if (!dogProfileStillLoading()) setScreenshotOpen(true); }}
                   cabinetIds={cabinetIds}
                   onToggleCabinet={handleToggleSaved}
                 />}
