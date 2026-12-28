@@ -3,7 +3,7 @@ import { ingredientCountsTowardLimitedStack } from '@/lib/scan-preview/limitedSt
 import { publishedCitation, scrubConsumerWhy, type PublishedCitation } from '@/lib/scan-preview/consumerWhy';
 import { librarySources, lookupLibraryEntry } from '@/lib/scan-preview/ingredientLibrary';
 
-export type ShopperGrade = 'Not clean' | 'Usable' | 'Limited' | 'Clean';
+export type ShopperGrade = 'Not clean' | 'Usable' | 'Limited' | 'Clean' | 'Not rated yet';
 
 export type DetailLink = {
   label: string;
@@ -204,6 +204,23 @@ function caramelComparison(name: string, level: RiskLevel): GradeComparison | nu
 
 export function displayRole(name: string, level: RiskLevel): string {
   return lookupLibraryEntry(name, level)?.role ?? ingredientRole(name);
+}
+
+export function unratedDogIngredientDetail(name: string): IngredientDetail {
+  return {
+    name,
+    role: 'Not rated yet',
+    grade: 'Not rated yet',
+    whatItIs: `${name} has not been rated for dogs yet.`,
+    whyHeading: 'NOT RATED YET',
+    whyBody: `${name} is not rated yet for dogs.`,
+    risks: [],
+    opacity: false,
+    countsTowardStack: false,
+    comparison: null,
+    sources: [],
+    labelDatabaseNote: null,
+  };
 }
 
 export function ingredientDetail(ingredient: IngredientFlag, form?: string, whyBody?: string): IngredientDetail {

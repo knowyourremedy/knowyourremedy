@@ -1,0 +1,55 @@
+'use client';
+
+import { useState } from 'react';
+import { updateDogProfile } from '@/lib/account/familyStore';
+
+export default function EditDogModal({
+  userId,
+  profileId,
+  name,
+  weightLbs,
+  onClose,
+}: {
+  userId: string;
+  profileId: string;
+  name: string;
+  weightLbs: number | null;
+  onClose: () => void;
+}) {
+  const [draftName, setDraftName] = useState(name);
+  const [weight, setWeight] = useState(weightLbs != null ? String(weightLbs) : '');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const pounds = Number(weight);
+  const canSave = draftName.trim().length > 0 && Number.isFinite(pounds) && pounds > 0 && !saving;
+
+  return (
+    <div style={{ position: 'fixed', inset: 0, background: 'rgba(26,46,39,0.35)', zIndex: 80, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!canSave) return;
+          setSaving(true);
+          void updateDogProfile(userId, profileId, draftName, pounds).then((ok) => {
+            setSaving(false);
+            if (!ok) {
+              setError('Could not save that dog profile.');
+              return;
+            }
+            onClose();
+          });
+        }}
+        style={{ width: '100%', maxWidth: 440, background: '#faf7f2', borderRadius: '18px 18px 0 0', padding: '1rem' }}
+      >
+        <h2 style={{ margin: 0, color: '#1a2e27' }}>Edit {name}</h2>
+        <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', marginTop: 12 }}>Dog&apos;s name</label>
+        <input value={draftName} onChange={(event) => setDraftName(event.target.value)} style={{ width: '100%', boxSizing: 'border-box', marginTop: 4, borderRadius: 12, border: '1.5px solid #46627a', padding: '0.7rem' }} />
+        <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', marginTop: 12 }}>Weight (lbs)</label>
+        <input value={weight} onChange={(event) => setWeight(event.target.value)} inputMode="decimal" style={{ width: 120, borderRadius: 12, border: '1px solid #d4d1c5', padding: '0.7rem' }} />
+        {error ? <p style={{ color: '#8a2a1f', fontSize: '0.8rem' }}>{error}</p> : null}
+        <button type="submit" disabled={!canSave} style={{ width: '100%', marginTop: 12, background: canSave ? '#46627a' : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750 }}>{saving ? 'Saving…' : 'Save'}</button>
+        <button type="button" onClick={onClose} style={{ width: '100%', marginTop: 8, background: '#fff', border: '1px solid #d5ccb9', borderRadius: 12, padding: '0.75rem', fontWeight: 700 }}>Cancel</button>
+      </form>
+    </div>
+  );
+}

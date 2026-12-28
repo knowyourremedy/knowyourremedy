@@ -20,9 +20,11 @@ type Snapshot = {
   userId: string | null;
   profiles: FamilyProfile[];
   activeId: string | null;
+  loadFailed: boolean;
+  retriesExhausted: boolean;
 };
 
-const EMPTY: Snapshot = { ready: false, userId: null, profiles: [], activeId: null };
+const EMPTY: Snapshot = { ready: false, userId: null, profiles: [], activeId: null, loadFailed: false, retriesExhausted: false };
 let snapshot: Snapshot = EMPTY;
 const listeners = new Set<() => void>();
 
@@ -38,13 +40,36 @@ function readStored(userId: string): string | null {
   }
 }
 
-function writeStored(userId: string, profileId: string | null) {
+function dogFlagStorageKey(userId: string): string {
+  return `kyr_active_family_is_dog:${userId}`;
+}
+
+function writeStored(userId: string, profileId: string | null, relationship?: string | null) {
   try {
     const key = activeProfileStorageKey(userId);
     if (profileId) window.sessionStorage.setItem(key, profileId);
     else window.sessionStorage.removeItem(key);
+    if (profileId && relationship === 'dog') {
+      window.sessionStorage.setItem(dogFlagStorageKey(userId), '1');
+      window.sessionStorage.setItem('kyr_dog_profile_id', profileId);
+    } else {
+      window.sessionStorage.removeItem(dogFlagStorageKey(userId));
+      if (!profileId || relationship !== 'dog') window.sessionStorage.removeItem('kyr_dog_profile_id');
+    }
   } catch {
     // Private mode can block session storage. The picker can ask again.
+  }
+}
+
+export function storedActiveProfileIsDog(userId: string | null): boolean {
+  if (!userId) return false;
+  try {
+    if (window.sessionStorage.getItem(dogFlagStorageKey(userId)) === '1') return true;
+    const storedDog = window.sessionStorage.getItem('kyr_dog_profile_id');
+    const stored = readStored(userId);
+    return Boolean(storedDog && stored && storedDog === stored);
+  } catch {
+    return false;
   }
 }
 
@@ -80,11 +105,13 @@ export function clearFamilySession(userId?: string | null) {
     if (userId) {
       dropKey(activeProfileStorageKey(userId));
       dropKey(cabinetScopeStorageKey(userId));
+      dropKey(dogFlagStorageKey(userId));
+      dropKey('kyr_dog_profile_id');
     } else {
       const drop: string[] = [];
       for (let index = 0; index < window.sessionStorage.length; index += 1) {
         const key = window.sessionStorage.key(index);
-        if (key?.startsWith('kyr_active_family_profile:') || key?.startsWith('kyr_cabinet_scope:')) drop.push(key);
+        if (key?.startsWith('kyr_active_family_profile:') || key?.startsWith('kyr_cabinet_scope:') || key?.startsWith('kyr_active_family_is_dog:') || key === 'kyr_dog_profile_id') drop.push(key);
       }
       drop.forEach(dropKey);
     }
@@ -92,15 +119,35 @@ export function clearFamilySession(userId?: string | null) {
     // Ignore storage failures.
   }
   snapshot = { ...EMPTY, ready: true };
+  loadGeneration += 1;
+  refreshInflight = null;
+  refreshUser = null;
   emit();
 }
 
 function applyProfiles(userId: string, profiles: FamilyProfile[]) {
   const stored = readStored(userId);
   const activeId = resolveActiveProfileId(profiles, stored);
-  writeStored(userId, activeId);
-  snapshot = { ready: true, userId, profiles, activeId };
+  const active = profiles.find((profile) => profile.id === activeId);
+  writeStored(userId, activeId, active?.relationship);
+  snapshot = { ready: true, userId, profiles, activeId, loadFailed: false, retriesExhausted: false };
   emit();
+}
+
+export function getFamilyServerSnapshot(): Snapshot {
+  return EMPTY;
+}
+
+export function storedActiveProfileId(userId: string | null): string | null {
+  if (!userId) return null;
+  return readStored(userId);
+}
+
+export function familyScanBlocked(state: Snapshot = snapshot): boolean {
+  if (!state.userId) return false;
+  if (state.profiles.length > 0 && state.ready && !state.loadFailed) return false;
+  if (!storedActiveProfileIsDog(state.userId)) return false;
+  return !state.ready || state.loadFailed;
 }
 
 export function getFamilySnapshot(): Snapshot {
@@ -132,57 +179,106 @@ function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
   });
 }
 
-export async function refreshFamily(userId: string | null): Promise<void> {
-  if (!userId) {
-    clearFamilySession(snapshot.userId);
+let refreshInflight: Promise<void> | null = null;
+let refreshUser: string | null = null;
+let loadGeneration = 0;
+const RETRY_DELAYS_MS = [400, 1200, 2800];
+
+function keepLastGoodFamily(userId: string, generation: number, exhausted: boolean) {
+  if (generation !== loadGeneration) return;
+  if (snapshot.userId === userId && snapshot.profiles.length > 0) {
+    snapshot = { ...snapshot, ready: true, loadFailed: false, retriesExhausted: false };
+    emit();
     return;
   }
+  snapshot = {
+    ready: !storedActiveProfileIsDog(userId),
+    userId,
+    profiles: [],
+    activeId: null,
+    loadFailed: true,
+    retriesExhausted: exhausted,
+  };
+  emit();
+}
+
+function applyLoadedProfiles(userId: string, profiles: FamilyProfile[], generation: number) {
+  if (generation !== loadGeneration) return;
+  if (profiles.length > 0 && !profiles.some((profile) => profile.relationship === 'self')) {
+    void ensureOwnerCabinet(userId).then((created) => {
+      if (generation !== loadGeneration) return;
+      if (created) void refreshFamilyNow(userId, generation);
+      else applyProfiles(userId, profiles);
+    });
+    return;
+  }
+  applyProfiles(userId, profiles);
+}
+
+export async function refreshFamily(userId: string | null): Promise<void> {
+  if (refreshInflight && refreshUser === userId) return refreshInflight;
+  const generation = ++loadGeneration;
+  refreshUser = userId;
+  refreshInflight = refreshFamilyNow(userId, generation).finally(() => {
+    if (refreshUser === userId) {
+      refreshInflight = null;
+      refreshUser = null;
+    }
+  });
+  return refreshInflight;
+}
+
+async function fetchFamilyProfiles(userId: string): Promise<{ profiles: FamilyProfile[] | null; error: { message?: string } | null }> {
+  const selects = [
+    'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs, dog_notice_ack_at',
+    'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs',
+    'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at',
+    'id, name, created_at, date_of_birth, relationship, is_pregnant',
+  ];
+  let data: FamilyProfile[] | null = null;
+  let error: { message?: string } | null = null;
+  for (const columns of selects) {
+    const result = await supabase
+      .from('family_profiles')
+      .select(columns)
+      .eq('user_id', userId)
+      .order('created_at', { ascending: true });
+    data = (result.data ?? null) as FamilyProfile[] | null;
+    error = result.error;
+    if (!error) break;
+  }
+  return { profiles: data, error };
+}
+
+async function refreshFamilyNow(userId: string | null, generation: number, attempt = 0): Promise<void> {
+  if (!userId) {
+    if (generation === loadGeneration) clearFamilySession(snapshot.userId);
+    return;
+  }
+  const pending = fetchFamilyProfiles(userId);
   try {
-    const { data, error } = await withTimeout(
-      supabase
-        .from('family_profiles')
-        .select('id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at')
-        .eq('user_id', userId)
-        .order('created_at', { ascending: true }),
-      8000,
-    );
-    if (error) {
-      const fallback = await withTimeout(
-        supabase
-          .from('family_profiles')
-          .select('id, name, created_at, date_of_birth, relationship, is_pregnant')
-          .eq('user_id', userId)
-          .order('created_at', { ascending: true }),
-        8000,
-      );
-      if (fallback.error) {
-        snapshot = { ready: true, userId, profiles: [], activeId: null };
-        emit();
-        return;
-      }
-      const fallbackProfiles = (fallback.data ?? []) as FamilyProfile[];
-      if (fallbackProfiles.length > 0 && !fallbackProfiles.some((profile) => profile.relationship === 'self')) {
-        const created = await ensureOwnerCabinet(userId);
-        if (created) {
-          await refreshFamily(userId);
-          return;
-        }
-      }
-      applyProfiles(userId, fallbackProfiles);
+    const result = await withTimeout(pending, 8000);
+    if (generation !== loadGeneration) return;
+    if (result.error) throw new Error(result.error.message ?? 'family load failed');
+    applyLoadedProfiles(userId, (result.profiles ?? []) as FamilyProfile[], generation);
+  } catch {
+    if (generation !== loadGeneration) return;
+    void pending.then((late) => {
+      if (generation !== loadGeneration || late.error) return;
+      applyLoadedProfiles(userId, (late.profiles ?? []) as FamilyProfile[], generation);
+    }).catch(() => {});
+    if (snapshot.userId === userId && snapshot.profiles.length > 0) {
+      keepLastGoodFamily(userId, generation, false);
       return;
     }
-    const profiles = (data ?? []) as FamilyProfile[];
-    if (profiles.length > 0 && !profiles.some((profile) => profile.relationship === 'self')) {
-      const created = await ensureOwnerCabinet(userId);
-      if (created) {
-        await refreshFamily(userId);
-        return;
-      }
+    if (attempt < RETRY_DELAYS_MS.length) {
+      keepLastGoodFamily(userId, generation, false);
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
+      if (generation !== loadGeneration) return;
+      await refreshFamilyNow(userId, generation, attempt + 1);
+      return;
     }
-    applyProfiles(userId, profiles);
-  } catch {
-    snapshot = { ready: true, userId, profiles: [], activeId: null };
-    emit();
+    keepLastGoodFamily(userId, generation, true);
   }
 }
 
@@ -244,9 +340,35 @@ export async function renameFamilyProfile(userId: string, profileId: string, raw
 export function chooseFamilyProfile(profileId: string) {
   if (!snapshot.userId) return;
   if (!snapshot.profiles.some((profile) => profile.id === profileId)) return;
-  writeStored(snapshot.userId, profileId);
+  const chosen = snapshot.profiles.find((profile) => profile.id === profileId);
+  writeStored(snapshot.userId, profileId, chosen?.relationship);
   snapshot = { ...snapshot, activeId: profileId };
   emit();
+}
+
+export async function acknowledgeDogNotice(userId: string, profileId: string): Promise<boolean> {
+  const { error } = await supabase
+    .from('family_profiles')
+    .update({ dog_notice_ack_at: new Date().toISOString() })
+    .eq('id', profileId)
+    .eq('user_id', userId);
+  if (error) return false;
+  await refreshFamily(userId);
+  return true;
+}
+
+export async function updateDogProfile(userId: string, profileId: string, name: string, weightLbs: number): Promise<boolean> {
+  const trimmed = normalizeProfileName(name);
+  if (!trimmed || !Number.isFinite(weightLbs) || weightLbs <= 0) return false;
+  const { error } = await supabase
+    .from('family_profiles')
+    .update({ name: trimmed, weight_lbs: weightLbs })
+    .eq('id', profileId)
+    .eq('user_id', userId)
+    .eq('relationship', 'dog');
+  if (error) return false;
+  await refreshFamily(userId);
+  return true;
 }
 
 export function noteFamilyProfileDeleted(profileId: string) {
@@ -254,7 +376,10 @@ export function noteFamilyProfileDeleted(profileId: string) {
   const activeId = snapshot.activeId === profileId
     ? resolveActiveProfileId(profiles, null)
     : snapshot.activeId;
-  if (snapshot.userId) writeStored(snapshot.userId, activeId);
+  if (snapshot.userId) {
+    const active = profiles.find((profile) => profile.id === activeId);
+    writeStored(snapshot.userId, activeId, active?.relationship);
+  }
   snapshot = { ...snapshot, profiles, activeId };
   emit();
 }

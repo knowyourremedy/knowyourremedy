@@ -20,11 +20,16 @@ import { stripLeadingBrand } from '@/lib/scan/displayName';
 import { instantGradePhotoNote, instantGradeRecord } from '@/lib/scan/instantGradeRecord';
 import { InstantGradeResult } from './InstantGradeFlow';
 import PostScanProductScreen from './PostScanProductScreen';
+import DogSavedScanScreen from './DogSavedScanScreen';
+import { isDogRecordId } from '@/lib/scan/dog/dogRecord';
 import CabinetContainer from './CabinetContainer';
 import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
-import { chooseFamilyProfile } from '@/lib/account/familyStore';
 import { ownerCabinetName } from '@/lib/account/cabinetLinks';
+import AddDogModal from '@/components/dog/AddDogModal';
+import EditDogModal from '@/components/dog/EditDogModal';
+import { Paw } from '@/components/dog/DogStrip';
+import { chooseFamilyProfile } from '@/lib/account/familyStore';
 
 function PersonPlusIcon() {
   return (
@@ -336,9 +341,10 @@ function ShelfBay({
       productName: item.record.productName,
       form: item.record.form,
       verdict: item.record.verdict,
+      notRated: item.record.honestNote === 'Not rated yet',
       extra: item.record.activeIngredients.map((active) => [active.name, active.strength].filter(Boolean).join(' ')).join(' '),
     }
-    : { ...cabinetScanFace(item.scan), verdict: item.scan.verdict, extra: '' });
+    : { ...cabinetScanFace(item.scan), verdict: item.scan.verdict, notRated: item.scan.honestNote === 'Not rated yet', extra: '' });
   const labels = cabinetShelfLabels(faces);
   return (
     <div style={{ opacity: dimmed ? 0.36 : 1, transition: 'opacity 220ms ease' }}>
@@ -379,7 +385,7 @@ function ShelfBay({
             {row.map((item) => {
               const index = shelf.items.indexOf(item);
               const face = faces[index];
-              const verdict = cabinetVerdictStyle(face.verdict);
+              const verdict = cabinetVerdictStyle(face.verdict, face.notRated);
               const shape = containerShape({
                 id: item.kind === 'product' ? item.record.id : undefined,
                 form: face.form,
@@ -476,7 +482,7 @@ function ShelfBay({
                     lineHeight: 1.15,
                     whiteSpace: 'nowrap',
                   }}>
-                    <VerdictMark verdict={face.verdict} />
+                    <VerdictMark verdict={face.notRated ? null : face.verdict} />
                     {verdict.label}
                   </span>
                 </div>
@@ -552,7 +558,10 @@ export default function CabinetScreen({
   const family = useFamilyProfiles();
   const [menuOpen, setMenuOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
+  const [dogOpen, setDogOpen] = useState(false);
+  const [editDog, setEditDog] = useState(false);
   const cabinets = family.profiles;
+  const activeDog = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'dog') ?? null;
   const multi = cabinets.length >= 2;
   const title = profileName?.trim() ? `${profileName.trim()}'s Cabinet` : 'My Cabinet';
   const [doors, setDoors] = useState(true);
@@ -577,11 +586,30 @@ export default function CabinetScreen({
   }, [reduced]);
 
   const gradedRecord = useMemo(
-    () => (openScan?.verdict ? instantGradeRecord(openScan) : null),
+    () => (openScan?.verdict && !isDogRecordId(openScan.id) ? instantGradeRecord(openScan) : null),
     // The opened scan object stays put. Rebuild only when the scan id or verdict changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [openScan?.id, openScan?.verdict],
   );
+  if (openScan && isDogRecordId(openScan.id)) {
+    return (
+      <DogSavedScanScreen
+        scan={openScan}
+        catalog={catalog}
+        findRecord={(id) => catalog.find((row) => row.id === id)}
+        saved
+        onToggleSaved={() => {
+          if (onToggleSaved) return onToggleSaved(openScan.id);
+          const next = toggleSavedScanId(openScan.id);
+          if (!next.saved) onUnsave(openScan.id);
+          return next.saved;
+        }}
+        onBack={() => setOpenScan(null)}
+        onOpenProduct={onOpenProduct}
+        onSearchCatalog={onSearchCatalog}
+      />
+    );
+  }
   if (openScan && gradedRecord) {
     return (
       <PostScanProductScreen
@@ -623,6 +651,7 @@ export default function CabinetScreen({
           catalog={catalog}
           saved
           showPhotos
+          dogMode={isDogRecordId(openScan.id)}
           onToggleSaved={() => {
             const next = onToggleSaved
               ? onToggleSaved(openScan.id)
@@ -676,15 +705,25 @@ export default function CabinetScreen({
       `}</style>
       {doors ? <CabinetDoors /> : null}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flexWrap: 'wrap' }}>
         {multi ? (
           <button type="button" onClick={() => setMenuOpen((open) => !open)} style={{ background: 'transparent', border: 0, padding: 0, color: '#1a2e27', fontSize: '1.45rem', fontWeight: 750, letterSpacing: '-0.03em', lineHeight: 1.1, textAlign: 'left' }}>
-            {title} ▾
+            {activeDog ? <Paw size={18} /> : null}{title} ▾
           </button>
         ) : (
           <h1 style={{ margin: 0, color: '#1a2e27', fontSize: '1.45rem', fontWeight: 750, letterSpacing: '-0.03em', lineHeight: 1.1 }}>
             {title}
           </h1>
         )}
+        {activeDog ? (
+          <>
+            <span style={{ background: '#e6edf2', color: '#2b4254', borderRadius: 999, padding: '4px 10px', fontSize: '0.78rem', fontWeight: 700 }}>
+              {activeDog.weight_lbs != null ? `${activeDog.weight_lbs} lbs` : 'Weight needed'}
+            </span>
+            <button type="button" onClick={() => setEditDog(true)} style={{ background: 'transparent', border: 0, color: '#46627a', fontWeight: 700, fontSize: '0.78rem' }}>Edit</button>
+          </>
+        ) : null}
+        </div>
         {family.userId ? (
           <button type="button" onClick={() => setAddOpen(true)} style={{
             display: 'inline-flex',
@@ -720,12 +759,27 @@ export default function CabinetScreen({
       ) : (
         <p style={{ margin: '6px 0 0', color: '#6b756f', fontSize: '0.78rem' }}>Separate Cabinets for spouse & kids under 18</p>
       )}
+      {activeDog ? (
+        <p style={{ margin: '6px 0 0', color: '#5b6f7e', fontSize: '0.78rem' }}>Dog Cabinet · grades use {activeDog.name}&apos;s weight when a dose limit applies</p>
+      ) : family.userId ? (
+        <button type="button" onClick={() => setDogOpen(true)} style={{ marginTop: 10, width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 12, background: '#e6edf2', border: '1px solid #c9d6e0', textAlign: 'left' }}>
+          <Paw size={20} />
+          <span style={{ flex: 1 }}>
+            <span style={{ display: 'block', fontWeight: 750, color: '#2b4254' }}>Add a dog</span>
+            <span style={{ display: 'block', fontSize: '0.75rem', color: '#5b6f7e' }}>A separate Cabinet for your dog&apos;s medicines &amp; supplements</span>
+          </span>
+          <span style={{ color: '#46627a', fontSize: 18 }}>›</span>
+        </button>
+      ) : null}
+      {activeDog && family.profiles.filter((profile) => profile.relationship === 'dog').length > 1 ? (
+        <p style={{ margin: '6px 0 0', color: '#5b6f7e', fontSize: '0.75rem' }}>Grades depend on weight. If you have more than one dog, pick the one you&apos;re giving it to.</p>
+      ) : null}
       {menuOpen && multi ? (
         <div style={{ marginTop: 8, background: '#fff', border: '1px solid #e4ddd2', borderRadius: 14, padding: '0.7rem' }}>
           <p style={{ margin: '0 0 8px', fontSize: '0.68rem', letterSpacing: '0.08em', fontWeight: 750, color: '#6b756f' }}>YOUR HOUSEHOLD CABINETS</p>
           {cabinets.map((cabinet) => {
             const child = cabinet.relationship === 'child';
-            const role = child ? 'Child · Under 18' : `Adult · ${roleLabel(cabinet.relationship)}`;
+            const role = cabinet.relationship === 'dog' ? 'Dog' : child ? 'Child · Under 18' : `Adult · ${roleLabel(cabinet.relationship)}`;
             const count = savedCounts?.[cabinet.id] ?? 0;
             return (
               <button key={cabinet.id} type="button" onClick={() => { chooseFamilyProfile(cabinet.id); setMenuOpen(false); }} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, background: 'transparent', border: 0, padding: '0.45rem 0', textAlign: 'left' }}>
@@ -744,6 +798,25 @@ export default function CabinetScreen({
             <span style={{ display: 'block', fontSize: '0.72rem', color: '#6b756f' }}>2 adults max · unlimited kids under 18</span>
           </button>
         </div>
+      ) : null}
+      {dogOpen && family.userId ? (
+        <AddDogModal
+          userId={family.userId}
+          onClose={() => setDogOpen(false)}
+          onSaved={(id) => {
+            setDogOpen(false);
+            if (id) chooseFamilyProfile(id);
+          }}
+        />
+      ) : null}
+      {editDog && activeDog && family.userId ? (
+        <EditDogModal
+          userId={family.userId}
+          profileId={activeDog.id}
+          name={activeDog.name}
+          weightLbs={activeDog.weight_lbs ?? null}
+          onClose={() => setEditDog(false)}
+        />
       ) : null}
       {addOpen && family.userId ? (
         <AddFamilyMemberModal

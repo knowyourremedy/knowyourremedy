@@ -151,10 +151,12 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: 'upload' }, { status: 413 });
   }
 
+  const dogMode = String(form.get('dog') ?? '') === '1';
   const messages = labelReaderMessages(
     frontFile ? await dataUrl(frontFile) : '',
     await dataUrl(primary),
     supplementFile ? await dataUrl(supplementFile) : '',
+    dogMode,
   );
   const xai = process.env.XAI_API_KEY;
   let read: LabelRead | null = null;
@@ -184,7 +186,7 @@ export async function POST(request: Request) {
   const scanned = String(form.get('barcode') ?? '').replace(/\D/g, '');
   let linkRef = '';
   const admin = adminClient();
-  if (read && admin && /^\d{8}$|^\d{12}$|^\d{13}$|^\d{14}$/.test(scanned)) {
+  if (read && admin && !dogMode && /^\d{8}$|^\d{12}$|^\d{13}$|^\d{14}$/.test(scanned)) {
     const id = crypto.randomUUID();
     const folder = `${userId}/${id}`;
     const slots = [

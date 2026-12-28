@@ -92,7 +92,8 @@ export default function MemoryProductRow({
   lines?: { title: string; detail: string };
   front?: string;
 }) {
-  const color = VERDICT_COLORS[record.verdict];
+  const notRated = record.honestNote === 'Not rated yet';
+  const color = notRated ? '#6b756f' : VERDICT_COLORS[record.verdict];
 
   return (
     <div style={{
@@ -174,7 +175,7 @@ export default function MemoryProductRow({
           fontWeight: 700,
           letterSpacing: '0.01em',
         }}>
-          {VERDICT_LABELS[record.verdict]}
+          {notRated ? 'Not rated yet' : VERDICT_LABELS[record.verdict]}
         </span>
       </button>
       {selecting && onSelect ? <HistoryCheckbox checked={selected} onToggle={onSelect} /> : null}

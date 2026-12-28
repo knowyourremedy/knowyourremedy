@@ -6,6 +6,7 @@ import { ingredientWhy } from '@/lib/scan-preview/previewClient';
 import {
   ingredientDetail,
   linkedWhyParts,
+  unratedDogIngredientDetail,
   type ShopperGrade,
 } from '@/lib/scan-preview/ingredientDetail';
 
@@ -29,6 +30,9 @@ function sheetTheme(grade: ShopperGrade): {
   if (grade === 'Usable') {
     return { background: '#FCF6DA', chipBackground: '#FFFDF5', chipBorder: '#E6D7A0', closeBorder: '#E6D7A0' };
   }
+  if (grade === 'Not rated yet') {
+    return { background: '#EEF1F0', chipBackground: '#FFFFFF', chipBorder: '#D5DCDA', closeBorder: '#D5DCDA' };
+  }
   return { background: '#EDF7F1', chipBackground: '#FFFFFF', chipBorder: '#C6E2D1', closeBorder: '#C6E2D1' };
 }
 
@@ -40,6 +44,7 @@ export function gradePillStyle(grade: ShopperGrade): {
   if (grade === 'Not clean') return { background: '#c0392b', color: '#ffffff', border: '1px solid #c0392b' };
   if (grade === 'Usable') return { background: GOLD, color: '#1a2e27', border: `1px solid ${GOLD}` };
   if (grade === 'Limited') return { background: '#ffffff', color: GOLD_TEXT, border: `1px solid ${GOLD}` };
+  if (grade === 'Not rated yet') return { background: '#6b756f', color: '#ffffff', border: '1px solid #6b756f' };
   return { background: '#27ae60', color: '#ffffff', border: '1px solid #27ae60' };
 }
 
@@ -89,16 +94,57 @@ export default function IngredientDetailSheet({
   ingredient,
   form,
   onClose,
+  dogCard,
+  dogMode = false,
 }: {
   ingredient: IngredientFlag;
   form?: string;
   onClose: () => void;
+  dogMode?: boolean;
+  dogCard?: {
+    name: string;
+    role: string;
+    grade: ShopperGrade;
+    whatItIs: string;
+    why: string;
+    risks: string[];
+    doseNote: string | null;
+    opacityNote: string | null;
+    flagNote: { text: string; sources: { label: string; url: string }[] } | null;
+    sources: { label: string; url: string }[];
+  } | null;
 }) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const why = ingredientWhy(ingredient);
-  const detail = ingredientDetail(ingredient, form, why.body);
+  const humanDetail = ingredientDetail(ingredient, form, why.body);
+  const unratedDog = dogMode && (
+    ingredient.source === 'Not rated yet'
+    || !dogCard
+    || dogCard.grade === 'Not rated yet'
+  );
+  const detail = unratedDog
+    ? {
+      ...unratedDogIngredientDetail(dogCard?.name || ingredient.name),
+      whatItIs: dogCard?.whatItIs || unratedDogIngredientDetail(ingredient.name).whatItIs,
+      whyBody: dogCard?.why || unratedDogIngredientDetail(ingredient.name).whyBody,
+    }
+    : dogCard ? {
+      ...humanDetail,
+      name: dogCard.name,
+      role: dogCard.role,
+      grade: dogCard.grade,
+      whatItIs: dogCard.whatItIs,
+      whyHeading: dogCard.grade === 'Not clean' ? 'WHY IT\'S NOT CLEAN' : dogCard.grade === 'Usable' ? 'WHY IT\'S USABLE' : 'WHY IT\'S CLEAN',
+      whyBody: dogCard.why,
+      risks: dogCard.risks,
+      opacity: Boolean(dogCard.opacityNote),
+      countsTowardStack: false,
+      comparison: null,
+      sources: dogCard.sources.map((source) => ({ chip: source.label, name: source.label, href: source.url })),
+      labelDatabaseNote: null,
+    } : humanDetail;
   const theme = sheetTheme(detail.grade);
 
   useEffect(() => {
@@ -239,13 +285,41 @@ export default function IngredientDetailSheet({
           <h3 style={sectionLabel}>{detail.whyHeading}</h3>
           <p style={bodyText}><LinkedText text={detail.whyBody} /></p>
           {detail.risks.length > 0 ? (
-            <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', color: INK, fontSize: '0.84rem', lineHeight: 1.45 }}>
+            <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', color: INK, fontSize: '0.84rem', lineHeight: 1.45, listStyleType: dogMode ? 'disc' : undefined }}>
               {detail.risks.map((risk) => <li key={risk}>{risk}</li>)}
             </ul>
           ) : null}
         </section>
 
-        {detail.opacity ? (
+        {dogCard?.doseNote ? (
+          <section style={{ marginTop: '0.95rem' }}>
+            <h3 style={sectionLabel}>DOSE NOTE</h3>
+            <p style={bodyText}>{dogCard.doseNote}</p>
+          </section>
+        ) : null}
+
+        {dogCard?.opacityNote ? (
+          <section style={{ marginTop: '0.95rem' }}>
+            <h3 style={sectionLabel}>LABEL NOTE</h3>
+            <p style={bodyText}>{dogCard.opacityNote}</p>
+          </section>
+        ) : null}
+
+        {dogCard?.flagNote?.text ? (
+          <p style={{ ...bodyText, marginTop: '0.95rem' }}>
+            {dogCard.flagNote.text}
+            {dogCard.flagNote.sources.map((source) => (
+              <span key={source.url}>
+                {' '}
+                <a href={source.url} target="_blank" rel="noopener noreferrer" style={{ color: INK, fontWeight: 650 }}>
+                  {source.label}
+                </a>
+              </span>
+            ))}
+          </p>
+        ) : null}
+
+        {detail.opacity && !dogCard ? (
           <section style={{
             marginTop: '0.9rem',
             background: theme.chipBackground,

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import InstallAppBanner from '@/components/account/InstallAppBanner'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
-import { clearFamilySession, noteFamilyProfileDeleted, refreshFamily, renameFamilyProfile, saveSelfProfileName } from '@/lib/account/familyStore'
+import { clearFamilySession, noteFamilyProfileDeleted, refreshFamily, renameFamilyProfile, saveSelfProfileName, updateDogProfile } from '@/lib/account/familyStore'
 import { clearTips, queueGuide } from '@/lib/account/guideStore'
 import { openQuickGuide } from '@/components/app/QuickGuide'
 import { normalizeProfileName } from '@/lib/account/profileName'
@@ -729,8 +729,11 @@ function FamilyProfileCard({ userId, profile, onUpdate }: { userId: string; prof
             <p className="text-base font-medium text-[#1a1a1a]">{profile.name}</p>
           )}
           {profile.relationship && (
-            <p className="text-xs text-[#6b6b6b] capitalize">{profile.relationship}</p>
+            <p className="text-xs text-[#6b6b6b] capitalize">{profile.relationship === 'dog' ? 'Dog' : profile.relationship}</p>
           )}
+          {profile.relationship === 'dog' && profile.weight_lbs != null ? (
+            <p className="text-xs text-[#6b6b6b]">{profile.weight_lbs} lbs</p>
+          ) : null}
         </div>
         <button
           onClick={() => setShowMenu(!showMenu)}
@@ -742,8 +745,8 @@ function FamilyProfileCard({ userId, profile, onUpdate }: { userId: string; prof
       </div>
 
       <div className="text-xs text-[#6b6b6b] space-y-0.5">
-        {age !== null && <p>Age: {age}</p>}
-        {profile.is_pregnant && (
+        {profile.relationship !== 'dog' && age !== null && <p>Age: {age}</p>}
+        {profile.relationship !== 'dog' && profile.is_pregnant && (
           <p className="text-[#2d4a3e] font-medium">🤰 Currently pregnant</p>
         )}
       </div>
@@ -761,6 +764,20 @@ function FamilyProfileCard({ userId, profile, onUpdate }: { userId: string; prof
           >
             Edit name
           </button>
+          {profile.relationship === 'dog' ? (
+            <button
+              onClick={() => {
+                const next = window.prompt(`Weight for ${profile.name} (lbs)`, profile.weight_lbs != null ? String(profile.weight_lbs) : '')
+                const pounds = Number(next)
+                if (!next || !Number.isFinite(pounds) || pounds <= 0) return
+                void updateDogProfile(userId, profile.id, profile.name, pounds).then(() => onUpdate())
+                setShowMenu(false)
+              }}
+              className="w-full px-3 py-2 text-left text-xs text-[#2d4a3e] hover:bg-[#f3f7f4] transition-colors"
+            >
+              Edit weight
+            </button>
+          ) : null}
           <button
             onClick={handleDelete}
             className="w-full px-3 py-2 text-left text-xs text-[#c0392b] hover:bg-[#fdecea] transition-colors"

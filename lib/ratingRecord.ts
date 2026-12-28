@@ -66,6 +66,7 @@ export type RatingRecord = {
   audience?: Audience;
   minAge?: number;        // minimum labeled age in years
   form?: string;          // e.g. tablet / caplet / gelcap / liquid gel / ER caplet / film-coated tablet
+  sizeOrCount?: string;   // dog catalog size line, e.g. "90 soft chews"
   recordStatus?: RecordStatus;
   productType?: 'OTC' | 'Vitamin' | 'Supplement' | 'Protein Powder' | 'Drug'; // INTERNAL METADATA ONLY
   productSubtype?: string; // e.g. 'homeopathic' | 'herbal' — INTERNAL METADATA ONLY

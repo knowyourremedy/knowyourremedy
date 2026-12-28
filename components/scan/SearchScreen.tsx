@@ -13,6 +13,7 @@ import type { ProductImage, RatingRecord } from '@/lib/ratingRecord';
 import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
 import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
 import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
+import { dogRecordNotRated } from '@/lib/scan/dog/dogRecord';
 import {
   matchesSearchCategory,
   previewOverlayImage,
@@ -165,7 +166,9 @@ export default function SearchScreen({
   onGradeFromScreenshots,
   cabinetIds = [],
   onToggleCabinet,
-}: Props) {
+  dogMode = false,
+  dogWeightLbs = null,
+}: Props & { dogMode?: boolean; dogWeightLbs?: number | null }) {
   const { query, selectedCategory, selectedVerdicts, listScrollTop } = state;
   const selectedForms = state.selectedForms ?? [];
   const kidsOnly = state.kidsOnly === true;
@@ -189,6 +192,25 @@ export default function SearchScreen({
       setBarcodeHit(null);
       return;
     }
+    if (dogMode) {
+      let cancelled = false;
+      void import('@/lib/scan/dog/dogCatalog').then(async ({ loadDogCatalog, dogProductByBarcode }) => {
+        await loadDogCatalog();
+        if (cancelled) return;
+        const hit = dogProductByBarcode(barcodeQuery);
+        if (!hit) {
+          setBarcodeHit(null);
+          return;
+        }
+        const { dogProductRecord } = await import('@/lib/scan/dog/dogRecord');
+        setBarcodeHit(dogProductRecord(hit, dogWeightLbs));
+      }).catch(() => {
+        if (!cancelled) setBarcodeHit(null);
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
     let cancelled = false;
     fetchRatingByBarcode(barcodeQuery).then((result) => {
       if (cancelled) return;
@@ -204,7 +226,7 @@ export default function SearchScreen({
     return () => {
       cancelled = true;
     };
-  }, [barcodeQuery]);
+  }, [barcodeQuery, dogMode, dogWeightLbs]);
 
   useEffect(() => {
     const measure = () => {
@@ -266,8 +288,8 @@ export default function SearchScreen({
     return [...records, barcodeHit];
   }, [barcodeHit, records]);
   const tiles = useMemo(
-    () => collapseSearchTiles(kidsOnly ? drafts.filter((record) => isKidsAudience(record.audience)) : drafts),
-    [drafts, kidsOnly],
+    () => collapseSearchTiles(!dogMode && kidsOnly ? drafts.filter((record) => isKidsAudience(record.audience)) : drafts),
+    [drafts, kidsOnly, dogMode],
   );
   const categoryOn = selectedCategory != null;
   const typeOnly = !categoryOn && normalized.length > 0;
@@ -284,7 +306,7 @@ export default function SearchScreen({
     }
     if (selectedVerdicts.length > 0) {
       rows = rows.filter((tile) =>
-        tile.packs.some((record) => selectedVerdicts.includes(record.verdict)),
+        tile.packs.some((record) => !dogRecordNotRated(record) && selectedVerdicts.includes(record.verdict)),
       );
     }
     if (normalized) {
@@ -352,15 +374,15 @@ export default function SearchScreen({
     if (!filteredResults || brandBrowse || typedBrandFirst) return null;
     const faces = filteredResults.map((tile) => {
       const packs = selectedVerdicts.length > 0
-        ? tile.packs.filter((pack) => selectedVerdicts.includes(pack.verdict))
+        ? tile.packs.filter((pack) => !dogRecordNotRated(pack) && selectedVerdicts.includes(pack.verdict))
         : tile.packs;
       const pool = packs.length > 0 ? packs : [tile.record];
       const best = [...pool].sort((a, b) => compareSearchResults(a, b, normalized))[0];
       return { id: tile.record.id, brand: canonicalBrand(best.brand), productName: best.productName, form: best.form, tile };
     });
     const ordered = orderBySearchRelevance(faces, normalized).map((face) => face.tile);
-    return typeOnly ? ordered.slice(0, TYPE_ONLY_VISIBLE_CAP) : ordered;
-  }, [brandBrowse, filteredResults, normalized, selectedVerdicts, typeOnly, typedBrandFirst]);
+    return typeOnly && !dogMode ? ordered.slice(0, TYPE_ONLY_VISIBLE_CAP) : ordered;
+  }, [brandBrowse, dogMode, filteredResults, normalized, selectedVerdicts, typeOnly, typedBrandFirst]);
   const brandThumbs = useMemo(() => canonicalBrandThumbnails(drafts), [drafts]);
   const brandGroups = useMemo(() => {
     if (!brandBrowse || !filteredResults) return [];
@@ -379,7 +401,7 @@ export default function SearchScreen({
     if (!typedBrandFirst || !filteredResults) return null;
     const faces = filteredResults.map((tile) => {
       const packs = selectedVerdicts.length > 0
-        ? tile.packs.filter((pack) => selectedVerdicts.includes(pack.verdict))
+        ? tile.packs.filter((pack) => !dogRecordNotRated(pack) && selectedVerdicts.includes(pack.verdict))
         : tile.packs;
       const pool = packs.length > 0 ? packs : [tile.record];
       const best = [...pool].sort((a, b) => compareSearchResults(a, b, normalized))[0];
@@ -391,10 +413,10 @@ export default function SearchScreen({
         brand: group.brand,
         tiles: group.items.map((item) => item.tile),
       })),
-      products: part.products.slice(0, TYPE_ONLY_VISIBLE_CAP).map((item) => item.tile),
+      products: (dogMode ? part.products : part.products.slice(0, TYPE_ONLY_VISIBLE_CAP)).map((item) => item.tile),
       productTotal: part.products.length,
     };
-  }, [filteredResults, normalized, selectedVerdicts, typedBrandFirst]);
+  }, [dogMode, filteredResults, normalized, selectedVerdicts, typedBrandFirst]);
   const shownTypedGroups = typedLayout
     ? (brandsExpanded ? typedLayout.brandGroups : typedLayout.brandGroups.slice(0, SEARCH_BRAND_ROW_CAP))
     : [];
@@ -443,9 +465,10 @@ export default function SearchScreen({
 
   function productCard(tile: SearchTile, indent: boolean) {
     const record = selectedVerdicts.length > 0
-      ? tile.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? tile.record
+      ? tile.packs.find((pack) => !dogRecordNotRated(pack) && selectedVerdicts.includes(pack.verdict)) ?? tile.record
       : tile.record;
-    const color = VERDICT_COLORS[record.verdict];
+    const notRated = dogRecordNotRated(record);
+    const color = notRated ? '#6b756f' : VERDICT_COLORS[record.verdict];
     const saved = cabinetIds.includes(record.id);
     const lines = searchRowLines(record);
     return (
@@ -568,7 +591,7 @@ export default function SearchScreen({
             fontWeight: 700,
             letterSpacing: '0.01em',
           }}>
-            {VERDICT_LABELS[record.verdict]}
+            {notRated ? 'Not rated yet' : VERDICT_LABELS[record.verdict]}
           </span>
         </div>
       </div>
@@ -949,7 +972,7 @@ export default function SearchScreen({
                   )}
                 </div>
               )}
-              <button
+              {dogMode ? null : <button
                 type="button"
                 aria-pressed={kidsOnly}
                 onClick={() => onStateChange({ kidsOnly: !kidsOnly, listScrollTop: 0 })}
@@ -971,7 +994,7 @@ export default function SearchScreen({
                 }}
               >
                 🧒 Kids
-              </button>
+              </button>}
             </div>
           )}
           {formOpen && formChoices.length > 0 && (
@@ -1046,7 +1069,7 @@ export default function SearchScreen({
               {listGroups.map((group) => {
                 const open = openBrands.has(group.brand);
                 const count = group.tiles.length;
-                const shown = shownBrands.has(group.brand) ? group.tiles : group.tiles.slice(0, TYPE_ONLY_VISIBLE_CAP);
+                const shown = dogMode || shownBrands.has(group.brand) ? group.tiles : group.tiles.slice(0, TYPE_ONLY_VISIBLE_CAP);
                 const image = brandThumbs.get(brandThumbKey(group.brand));
                 const letter = group.brand.trim().charAt(0).toUpperCase() || '?';
                 return (

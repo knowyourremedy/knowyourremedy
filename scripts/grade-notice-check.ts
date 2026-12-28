@@ -34,6 +34,8 @@ assert.match(notice, /regardless of how it&apos;s graded on Know Your Remedy/);
 assert.doesNotMatch(notice, /Do this no matter what grade/);
 assert.doesNotMatch(notice, /check with your/);
 assert.match(notice, /I understand/);
+assert.match(notice, /inactive ingredients/);
+assert.match(notice, /dogName \? 'ingredients' : 'inactive ingredients'/);
 assert.doesNotMatch(notice, /Escape/);
 
 console.log('grade notice check ok');

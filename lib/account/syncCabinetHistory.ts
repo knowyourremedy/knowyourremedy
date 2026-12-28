@@ -26,6 +26,37 @@ import {
   type ViewedEntry,
 } from '@/lib/scan-preview/previewClient';
 
+/** Restore a saved Instant Grade scan, including dog scans with an empty upc. */
+export function scannedItemFromRemotePayload(payload: unknown, fallbackId?: string): PreviouslyScannedItem | null {
+  if (!payload || typeof payload !== 'object') return null;
+  const item = payload as Partial<PreviouslyScannedItem> & { id?: string };
+  const id = typeof item.id === 'string' && item.id ? item.id : fallbackId;
+  if (!id || typeof item.at !== 'string') return null;
+  const upc = typeof item.upc === 'string' ? item.upc : '';
+  if (item.verdict !== null && item.verdict !== undefined && item.verdict !== 'clean' && item.verdict !== 'caution' && item.verdict !== 'avoid') {
+    return null;
+  }
+  if (typeof item.front !== 'string' || typeof item.ingredients !== 'string') return null;
+  if (item.facts !== null && typeof item.facts !== 'string') return null;
+  const next: PreviouslyScannedItem = {
+    id,
+    upc,
+    at: item.at,
+    verdict: item.verdict ?? null,
+    front: item.front,
+    ingredients: item.ingredients,
+    facts: item.facts ?? null,
+  };
+  if (Array.isArray(item.blocked)) next.blocked = item.blocked.filter((line): line is string => typeof line === 'string');
+  if (item.identity) next.identity = item.identity;
+  if (item.panel) next.panel = item.panel;
+  if (typeof item.title === 'string' && item.title.trim()) next.title = item.title.trim();
+  if (typeof item.honestNote === 'string' && item.honestNote.trim()) next.honestNote = item.honestNote.trim();
+  if (typeof item.doseNote === 'string' && item.doseNote.trim()) next.doseNote = item.doseNote.trim();
+  if (typeof item.sizeOrCount === 'string' && item.sizeOrCount.trim()) next.sizeOrCount = item.sizeOrCount.trim();
+  return next;
+}
+
 function missingTable(error: { message?: string; code?: string } | null): boolean {
   if (!error) return false;
   const message = `${error.code ?? ''} ${error.message ?? ''}`.toLowerCase();
@@ -63,7 +94,9 @@ function cabinetRows(userId: string, scope: CabinetScope) {
   const saved = new Set(loadSavedScanIds());
   const stamp = new Date().toISOString();
   const rows: { user_id: string; item_key: string; kind: string; payload: object; updated_at: string }[] = [];
+  const keepRaw = new Set<string>();
   const add = (rawKey: string, kind: string, payload: object, updatedAt: string) => {
+    keepRaw.add(rawKey);
     const body = scope.profileId ? { ...payload, profileId: scope.profileId } : payload;
     for (const itemKey of remoteKeysForRaw(rawKey, scope)) {
       rows.push({ user_id: userId, item_key: itemKey, kind, payload: body, updated_at: updatedAt });
@@ -72,9 +105,14 @@ function cabinetRows(userId: string, scope: CabinetScope) {
   for (const id of products) add(id, 'product', { id }, stamp);
   for (const id of saved) {
     const item = starred.find((scan) => scan.id === id);
-    add(id, 'scan', item ?? { id }, item?.at ?? stamp);
+    if (!item) {
+      // Keep the saved id. Do not overwrite a stored scan payload this device could not rebuild.
+      keepRaw.add(id);
+      continue;
+    }
+    add(id, 'scan', item, item.at);
   }
-  return rows;
+  return { rows, keepRaw };
 }
 
 async function writeCabinet(
@@ -83,14 +121,13 @@ async function writeCabinet(
   scope: CabinetScope,
 ): Promise<boolean> {
   const cabinet = cabinetRows(userId, scope);
-  if (cabinet.length > 0) {
-    const cabinetWrite = await client.from('user_cabinet_items').upsert(cabinet, { onConflict: 'user_id,item_key' });
+  if (cabinet.rows.length > 0) {
+    const cabinetWrite = await client.from('user_cabinet_items').upsert(cabinet.rows, { onConflict: 'user_id,item_key' });
     if (cabinetWrite.error) return false;
   }
   const existing = await client.from('user_cabinet_items').select('item_key').eq('user_id', userId);
   if (existing.error) return false;
-  const keepRaw = new Set(cabinet.map((row) => parseCabinetKey(row.item_key).rawKey));
-  const drop = cabinetKeysToDrop((existing.data ?? []).map((row) => row.item_key), keepRaw, scope);
+  const drop = cabinetKeysToDrop((existing.data ?? []).map((row) => row.item_key), cabinet.keepRaw, scope);
   if (drop.length > 0) await client.from('user_cabinet_items').delete().eq('user_id', userId).in('item_key', drop);
   if (drop.length > 0) {
     const rawDrop = [...new Set(drop.map((key) => parseCabinetKey(key).rawKey))];
@@ -193,10 +230,8 @@ export function startAccountSync(
       if (row.kind === 'product') productIds.add(rawKey);
       if (row.kind === 'scan') {
         savedIds.add(rawKey);
-        const payload = row.payload;
-        if (payload && typeof payload === 'object' && 'upc' in payload && payload.upc) {
-          starred.set(rawKey, payload as PreviouslyScannedItem);
-        }
+        const restored = scannedItemFromRemotePayload(row.payload, rawKey);
+        if (restored) starred.set(rawKey, restored);
       }
     }
     const scanned = new Map(loadPreviouslyScanned().map((item) => [item.id, item]));
@@ -212,14 +247,15 @@ export function startAccountSync(
         });
         continue;
       }
-      if (row.payload && row.payload.id && row.payload.upc) {
-        const previous = scanned.get(row.payload.id);
-        const front = isCatalogFrontUrl(row.payload.front)
-          ? row.payload.front
+      const restoredHistory = scannedItemFromRemotePayload(row.payload, row.scan_id);
+      if (restoredHistory) {
+        const previous = scanned.get(restoredHistory.id);
+        const front = isCatalogFrontUrl(restoredHistory.front)
+          ? restoredHistory.front
           : isCatalogFrontUrl(previous?.front)
             ? previous.front
-            : row.payload.front;
-        scanned.set(row.payload.id, { ...row.payload, front });
+            : restoredHistory.front;
+        scanned.set(restoredHistory.id, { ...restoredHistory, front });
       }
     }
     applying = true;
@@ -254,7 +290,7 @@ export function startAccountSync(
   };
 }
 
-function cabinetFromRows(rows: CabinetRow[], scope: CabinetScope) {
+export function cabinetFromRows(rows: CabinetRow[], scope: CabinetScope) {
   const productIds = new Set<string>();
   const savedIds = new Set<string>();
   const starred = new Map<string, PreviouslyScannedItem>();
@@ -264,10 +300,8 @@ function cabinetFromRows(rows: CabinetRow[], scope: CabinetScope) {
     if (row.kind === 'product') productIds.add(rawKey);
     if (row.kind === 'scan') {
       savedIds.add(rawKey);
-      const payload = row.payload;
-      if (payload && typeof payload === 'object' && 'upc' in payload && payload.upc) {
-        starred.set(rawKey, payload as PreviouslyScannedItem);
-      }
+      const restored = scannedItemFromRemotePayload(row.payload, rawKey);
+      if (restored) starred.set(rawKey, restored);
     }
   }
   return {

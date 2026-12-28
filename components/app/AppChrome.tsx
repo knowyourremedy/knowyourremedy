@@ -224,10 +224,12 @@ export function AppTabBar({
   active,
   onSelect,
   onWarm,
+  dog = false,
 }: {
   active: AppTab | null;
   onSelect?: (tab: ScannerTab) => void;
   onWarm?: (tab: AppTab) => void;
+  dog?: boolean;
 }) {
   return (
     <nav aria-label="App" style={{
@@ -259,7 +261,7 @@ export function AppTabBar({
               onFocus={warm}
               onMouseEnter={warm}
               aria-current={selected ? 'page' : undefined}
-              style={tabStyle(selected)}
+              style={dog && selected ? { ...tabStyle(true), background: '#46627a', color: '#f1f6f9', boxShadow: '0 4px 10px rgba(70,98,122,0.22)' } : tabStyle(selected)}
             >
               {icon}
               {label}

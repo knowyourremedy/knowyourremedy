@@ -13,6 +13,7 @@ export default function ScannerStage({
   onSearch,
   camera,
   cameraError,
+  dog = false,
 }: {
   mode: 'rest' | 'camera';
   onScan: () => void;
@@ -20,6 +21,7 @@ export default function ScannerStage({
   onSearch?: () => void;
   camera?: ReactNode;
   cameraError: string | null;
+  dog?: boolean;
 }) {
   return (
     <div style={{
@@ -155,7 +157,7 @@ export default function ScannerStage({
               type="button"
               onClick={onScan}
               style={{
-                ...wideButton(GREEN),
+                ...wideButton(dog ? '#46627a' : GREEN),
                 boxSizing: 'border-box',
                 height: 84,
                 minHeight: 84,
