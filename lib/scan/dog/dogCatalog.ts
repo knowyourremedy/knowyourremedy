@@ -45,9 +45,12 @@ export type DogProduct = {
   sizeOrCount: string | null;
   category: string | null;
   barcode: string | null;
-  barcodeCounts?: Record<string, number> | null;
+  barcodeCounts?: Record<string, string> | null;
+  barcodeCountNumbers?: Record<string, number> | null;
+  barcodeSourceUrls?: Record<string, string> | null;
   ingredientListStatus?: string | null;
   imageUrl: string | null;
+  isBrandMark?: boolean;
   ingredientsVerbatim: string;
   ingredients: { canonicalName: string; id: string }[];
   grade: DogGrade;
@@ -135,12 +138,18 @@ export function bindDogCatalog(payload: DogCatalogPayload): void {
   const productsById = new Map(products.map((product) => [product.id, product]));
   const productsByBarcode = new Map<string, DogProduct>();
   for (const product of products) {
-    for (const token of (product.barcode ?? '').split(/\s+/)) {
+    const tokens = new Set([
+      ...(product.barcode ?? '').split(/\s+/),
+      ...Object.keys(product.barcodeCounts ?? {}),
+      ...Object.keys(product.barcodeCountNumbers ?? {}),
+    ]);
+    for (const token of tokens) {
       const digits = token.replace(/\D/g, '');
       if (digits.length < 8) continue;
       productsByBarcode.set(digits, product);
       if (digits.length === 13 && digits.startsWith('0')) productsByBarcode.set(digits.slice(1), product);
       if (digits.length === 12) productsByBarcode.set(`0${digits}`, product);
+      if (digits.length === 14 && digits.startsWith('00')) productsByBarcode.set(digits.slice(2), product);
     }
   }
   const looseLocks = new Map<string, DogIngredient>();
@@ -396,7 +405,7 @@ export function dogProductByBarcode(barcode: string): DogProduct | null {
 }
 
 export function dogProductBarcodeCount(product: DogProduct, barcode: string): number | null {
-  const counts = product.barcodeCounts;
+  const counts = product.barcodeCountNumbers;
   if (!counts) return null;
   const digits = barcode.replace(/\D/g, '');
   if (counts[digits] != null) return counts[digits];

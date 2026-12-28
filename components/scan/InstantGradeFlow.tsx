@@ -790,7 +790,7 @@ export default function InstantGradeFlow({
           masterCapture={dogMode ? undefined : masterCapture}
           dogMode={dogMode}
           dogDoseNote={dogMode ? doseNote || null : null}
-          omitAlternatives={dogMode}
+          omitAlternatives={false}
           dogCards={dogMode ? dogCardsForFlags(gradedRecord.inactiveIngredients ?? []) : undefined}
           showDeals={dogMode ? false : showDeals}
           onSeeDeal={onSeeDeal}
@@ -820,7 +820,6 @@ export default function InstantGradeFlow({
           onToggleSaved={savedId ? () => (onToggleSaved ? onToggleSaved(savedId) : toggleSavedScanId(savedId).saved) : undefined}
           dogMode
           dogNotRated
-          omitAlternatives
           dogCards={dogCardsForFlags(dogFlagsFromLabelLines([...(labelFields?.actives ?? []), ...(labelFields?.inactiveLines ?? blocked)]))}
           showDeals={false}
         />

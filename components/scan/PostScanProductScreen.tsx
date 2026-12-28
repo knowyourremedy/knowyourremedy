@@ -171,7 +171,7 @@ function ProductThumb({
           <img
             src={image.url}
             alt={productName}
-            style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#fff' }}
+            style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#fff', padding: image.brandMark ? 10 : 0, boxSizing: 'border-box' }}
           />
         </div>
       ) : (
@@ -251,7 +251,7 @@ function ProductTile({
         <img
           src={image.url}
           alt={productName}
-          style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#fff' }}
+          style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#fff', padding: image.brandMark ? 10 : 0, boxSizing: 'border-box' }}
         />
       </div>
     );
@@ -904,9 +904,10 @@ function AlternativesBlock({
     if (stored.pendingIds.length > 0) return orderShownAlternatives(stored.shown);
     const needed = stored.shown.length >= 5 ? 0 : 5 - stored.shown.length;
     const already = new Set(stored.shown.map((item) => item.record.id));
+    const fallback = record.id.startsWith('dog:') ? [] : fallbackProductAlternatives(record, catalog, already, needed, instantGrade);
     return orderShownAlternatives([
       ...stored.shown,
-      ...fallbackProductAlternatives(record, catalog, already, needed, instantGrade),
+      ...fallback,
     ]).slice(0, 5);
   }, [catalog, record, stored]);
   const waiting = stored.pendingIds.length > 0 && matches.length === 0;
@@ -1442,7 +1443,7 @@ export default function PostScanProductScreen({
 
         {showDeals && sale && !dogMode ? <OnSaleStrip offer={sale} onSee={() => onSeeDeal?.(record.id)} /> : null}
 
-        {!dogMode && !omitAlternatives && (record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
+        {!dogNotRated && !omitAlternatives && (record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
           <AlternativesBlock
             record={record}
             catalog={catalog}

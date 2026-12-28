@@ -4,6 +4,7 @@ import { barcodeCandidates } from '@/lib/scan/barcodeCandidates';
 import {
   dogIngredientById,
   dogProductByBarcode,
+  dogProducts,
   lookupDogIngredient,
   type DogFlagNote,
   type DogGrade,
@@ -171,10 +172,23 @@ export function dogProductRecord(product: DogProduct, weightLbs: number | null):
     honestNote: grade === 'Not rated yet' ? 'Not rated yet' : product.why,
     retailers: [],
     productImage: product.imageUrl
-      ? { url: product.imageUrl, source: 'catalog', verifiedSku: Boolean(product.barcode) }
+      ? { url: product.imageUrl, source: 'catalog', verifiedSku: Boolean(product.barcode), brandMark: product.isBrandMark === true }
       : undefined,
-    cleanAlternatives: [],
+    cleanAlternatives: dogCleanAlternatives(product, weightLbs),
   };
+}
+
+function dogCleanAlternatives(product: DogProduct, weightLbs: number | null): { productId: string; rankReason: string }[] {
+  const grade = gradeDogProduct(product, weightLbs);
+  if (grade === 'Clean' || grade === 'Not rated yet') return [];
+  const category = product.category ?? '';
+  const matches = dogProducts()
+    .filter((other) => other.id !== product.id && (other.category ?? '') === category && gradeDogProduct(other, weightLbs) === 'Clean')
+    .slice(0, 5);
+  return matches.map((other) => ({
+    productId: dogRecordId(other.id),
+    rankReason: 'Same category, Clean for this dog',
+  }));
 }
 
 export function dogScanLines(scan: {

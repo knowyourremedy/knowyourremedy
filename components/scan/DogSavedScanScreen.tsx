@@ -64,7 +64,6 @@ export default function DogSavedScanScreen({
       dogNotRated={notRated}
       dogDoseNote={scan.doseNote ?? null}
       dogMultiNote={dogMultiNote ?? null}
-      omitAlternatives
       showDeals={false}
       dogCards={dogCardsForFlags(record.inactiveIngredients)}
     />
