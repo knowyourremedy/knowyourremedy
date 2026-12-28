@@ -1596,9 +1596,9 @@ These don't fit the demerit-count system cleanly — each is a real, documented 
 
 **Worked example — benzyl alcohol (population split, v1.6).** Demonstrates the third kind of cap (alongside dose/frequency and nanoparticle-review): some ingredients split by WHO is using the product rather than how much or how often. Avoid for neonate/infant/under-3 products (documented "gasping syndrome," real infant deaths in the literature, FDA recommends exclusion for this population). Caution for general oral OTC use, where realistic label doses sit far below the danger threshold. The alternatives-matching engine must respect this split directly — a benzyl-alcohol Caution product for adults is never an acceptable "cleaner alternative" suggestion for a 2+ or infant product, even though it's not Avoid in its own right.
 
-## Dog methodology (Dec 27, 2026)
+## Dog methodology (Dec 28, 2026)
 
-Phase 1 covers dog medicines and supplements only: 356 products and 573 locked ingredients. Dog treats are a separate parked draft and are not part of this build.
+Phase 1 covers dog medicines and supplements only: 386 products and 555 locked ingredients. Dog treats are a separate parked draft and are not part of this build.
 
 Shopper grade names: Clean, Usable, Not clean, and Not rated yet.
 
@@ -1612,6 +1612,7 @@ General counting for non-additive ingredients such as plants, foods and botanica
 - One covering source that says it is fine is enough for Clean.
 - A lone flag does not downgrade. It becomes a note: "1 source flags this: <source>".
 - An ingredient is downgraded only by 3 or more flags, or when both of the only 2 covering sources flag it.
+- Lone-flag rule (Decision 31): a lone flag keeps a non-additive ingredient at Usable only when a formal feed or pet-food regulator or official nutrition authority (EFSA FEEDAP / EU Register, FDA CVM, or FEDIAF) directly concludes that the specific ingredient or extract is unsafe or toxic for dogs, together with the Decision 19 additive rules and the Decision 25 founder holds. A poison-control plant listing (ASPCA, Pet Poison Helpline) or a single study stays Clean, and the flag is shown only as card.flagNote on the ingredient tab. Example: lemongrass is Clean, with the ASPCA flag as a note.
 - Dose, excess or "too much" language never downgrades an ingredient. It becomes a "Dose matters" note.
 - A whole-plant flag applies to an extract, oil or other form only when the source names that form.
 
@@ -1626,18 +1627,25 @@ Carry-over: a regulator's mammal or lab-animal harm finding (genotoxicity, cance
 
 No coverage: an ingredient that no counted source lists, calls safe, or flags is Clean with the marker Not formally reviewed for dogs. The marker is not used when a counted source flags the ingredient.
 
-Real-reason Usable ingredients today: a lone flag on an additive or feed-additive flavoring (titanium dioxide, ginkgo biloba, aged garlic extract), the white willow bark hold (salicin is a salicylate; held at Usable), a Dose matters note (green tea extract), and vague-term docks (the unspecified natural flavor rows, fruit juice, fruit juice and turmeric color).
+Real-reason Usable ingredients today: a lone flag on an additive or feed-additive flavoring (titanium dioxide, ginkgo biloba, aged garlic extract), the white willow bark hold (salicin is a salicylate; held at Usable), the green tea extract founder hold for caffeine, and Decision 20 vague-term docks (the flavors whose source is not named, fruit juice, fruit juice and turmeric color).
 
 Vague terms: a vague term is docked only when a counted source or regulation shows it can legally or plausibly contain something harmful to dogs. Otherwise it takes the grade of its known clean parent, or Clean. A dock stays at Usable, except unnamed non-sugar sweeteners.
-- Unspecified natural flavor, natural and artificial flavors, vegetable flavor, natural vegetable flavor, natural pumpkin spice flavor = Usable, because natural flavor can legally hide garlic. Named flavors take the grade of the food they name.
+- Unified flavor rule (Decisions 27 and 31): a flavor is named only when the label names the actual animal, plant or wood-smoke source and does not use "imitation", "-type", "spice", or a broad multi-plant word such as "vegetable". Named flavors take the grade of the food they name. A flavor whose source is not named is Usable: natural flavor (unspecified), natural and artificial flavors, vegetable flavor, natural vegetable flavor, natural pumpkin spice flavor, natural imitation chicken flavor, imitation chicken flavor, natural imitation roast chicken flavor, natural cured meat type flavor, natural bacon type flavor, natural smoked type flavor, and natural smoked meal flavor. The ingredient tab says the label does not name the source; that FDA animal-food labeling rules allow a natural flavor to be made from extractives of spices or vegetables (21 CFR 501.22(a)(3)), and garlic and chives are listed among those sources (21 CFR 582.10), so a garlic or chives flavor extract could be included without being named; that garlic powder itself must be listed by its common name (21 CFR 501.22(h)(3)); and that no source says any specific product's flavor contains garlic. The grade flags the unnamed source and does not treat the product as if garlic is present. Named-flavor cards do not claim that a named flavor legally cannot contain garlic. Natural smoked flavor and other named smoke flavors stay Clean.
+- Artificial flavor (Dec 28, 2026 correction): artificial flavor, including artificial beef flavor, is Clean with the marker Not formally reviewed for dogs. It has no stack-3 substance key. Decision 20 docks a vague term only when a counted source or regulation shows the term can contain something, and a counted dog source shows that thing is harmful to dogs. FDA defines an artificial flavor as not derived from plant material (21 CFR 501.22(a)(1)), so the garlic reason used for unnamed natural flavors does not apply. "Natural and artificial flavors" stays Usable because it includes natural flavor.
+- Green tea (Decision 31): regular green tea extract is Usable, as the Decision 25/26 founder hold for caffeine. Green tea extract that the label says is decaffeinated is the separate row decaffeinated green tea extract: Clean, with the marker Not formally reviewed for dogs, and a note to give it with food.
+- Other vague terms follow Decision 20 exactly (Decision 31): organic acids (unspecified) is Clean, and polyphenols (unspecified source) is Clean with the marker Not formally reviewed for dogs.
 - Fruit juice and fruit juice and turmeric color = Usable, because fruit juice color (21 CFR 73.250) can legally include grapes or raisins.
 - An undisclosed proprietary blend with no components named = Not rated yet. A blend with all components named is graded on its components.
 
 Unnamed non-sugar sweeteners: Not clean. Xylitol can hide under "sweetener", "sugar-free", "birch sugar" or "wood sugar", and 4 of 4 counted dog sources flag xylitol. Named caloric sugars such as cane sugar or glucose are not part of this rule. This is a standing rule, not a row in the ingredient list.
 
-Not clean ingredients today: alpha-lipoic acid, aloe vera leaf / leaf powder / form not stated, garlic powder.
+Xylitol (Decision 31): xylitol is its own locked Not clean ingredient, flagged by FDA, ASPCA, Pet Poison Helpline and the Merck Veterinary Manual. Its aliases are only "xylitol" and "xylitol (birch sugar)". The generic terms stay with the unnamed non-sugar sweetener standing rule, so no alias belongs to both.
 
-Not rated yet (31 rows, mostly parse fragments and undisclosed blends) blocks grading: a product is not given a grade from a name that is not locked, and the name goes to the dog review queue.
+Not clean ingredients today: alpha-lipoic acid, aloe vera leaf / leaf powder / form not stated, garlic powder, xylitol.
+
+Not rated yet blocks grading (Decision 31): any Not rated yet ingredient, or a missing or FAQ-only label, makes the product Not rated yet, in both the catalog and Instant Grade. blocksGrading is true only on Not rated yet ingredients. Two Not rated yet rows remain, vitamin/mineral mix and mushroom blend; both are standing Instant Grade rows and no catalog product uses them. The name goes to the dog review queue.
+
+A Clean ingredient with a flag shows that flag only as one short sourced line (card.flagNote) inside the ingredient tab, never on the main product page.
 
 ### Product grades
 
@@ -1649,13 +1657,13 @@ Not rated yet (31 rows, mostly parse fragments and undisclosed blends) blocks gr
    - Result: at or above 50% of a limit lowers the product to Usable; above 100% lowers it to Not clean.
    - Energy basis: 130 kcal x body weight (kg)^0.75.
 
-A product with no usable ingredient list is Not rated yet.
+A product with no usable ingredient list, a PARTIAL ingredient list, or any Not rated yet ingredient is Not rated yet.
 
-Locked counts (Dec 27, 2026):
-- Ingredients: 527 Clean (126 with the marker Not formally reviewed for dogs), 12 Usable, 3 Not clean, 31 Not rated yet.
-- Products, before the dose check: 163 Clean, 161 Usable, 13 Not clean, 19 Not rated yet.
+Locked counts (Dec 28, 2026):
+- Ingredients: 555 rows. 530 Clean (130 with the marker Not formally reviewed for dogs), 19 Usable, 4 Not clean, 2 Not rated yet.
+- Products, before the dose check: 152 Clean, 218 Usable, 15 Not clean, 1 Not rated yet.
 
-Catalog rows that already carry a stored grade keep that stored grade when a leftover parse fragment is also listed.
+Every catalog product's computed grade equals its stored grade. A Not rated yet or missing ingredient blocks catalog products too.
 
 The active profile picks the methodology. A human profile uses the human rules. A dog profile uses the dog rules. A dog product on a human profile shows the dog invitation. A human product on a dog profile is not graded with dog rules.
 

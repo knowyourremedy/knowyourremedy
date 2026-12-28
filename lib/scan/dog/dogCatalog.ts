@@ -2,6 +2,12 @@ export type DogGrade = 'Clean' | 'Usable' | 'Not clean' | 'Not rated yet';
 
 export type DogSource = { label: string; name: string; url: string; urlStatus?: string };
 
+export type DogFlagNote = {
+  text: string;
+  sources: DogSource[];
+  showOn?: string;
+};
+
 export type DogIngredient = {
   id: string;
   canonicalName: string;
@@ -19,7 +25,7 @@ export type DogIngredient = {
     why: string;
     doseNote: string | null;
     opacityNote: string | null;
-    flagNote: string | null;
+    flagNote: string | DogFlagNote | null;
     sources: DogSource[];
   };
 };
@@ -223,12 +229,12 @@ const UNSPECIFIED_FLAVOR = /^(natural |artificial |natural and artificial )?(fla
 export function lookupDogIngredient(name: string): DogIngredient | null {
   const key = normalizeDogName(name);
   if (!key) return null;
+  const exact = catalog().locks.get(key);
+  if (exact) return exact;
   if (UNSPECIFIED_FLAVOR.test(key) || key === 'natural flavor unspecified') {
     return catalog().byId.get('natural-flavor-unspecified') ?? catalog().locks.get('natural flavor unspecified') ?? null;
   }
   if (GENERIC_WORDS.has(key)) return catalog().locks.get(key) ?? null;
-  const exact = catalog().locks.get(key);
-  if (exact) return exact;
   for (const [pattern, replacement] of SYNONYMS) {
     if (!pattern.test(name) && !pattern.test(key)) continue;
     const mapped = normalizeDogName(name.replace(pattern, replacement));

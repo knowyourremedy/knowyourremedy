@@ -468,7 +468,10 @@ export default function InstantGradeFlow({
             graded = result.verdict;
             nextPanel = instantGradePanel(result.flags);
             gradeNoteText = result.honestNote;
-          } else blockedLines = read.inactiveLines;
+          } else {
+            blockedLines = read.inactiveLines;
+            if (dogMode) gradeNoteText = 'Not rated yet';
+          }
           setReadFailures(result.readFailures);
           setUnknown(result.unknown);
           setUnsettled(result.unsettled);
@@ -781,14 +784,14 @@ export default function InstantGradeFlow({
       {!busy && step === 'result' && !readMiss && !gradedRecord && dogMode ? (
         <PostScanProductScreen
           record={{
-            id: `dog:blocked-${upc || 'scan'}`,
+            id: savedId ?? `dog:${upc || 'scan'}-${scannedAt || 'pending'}`,
             productName: labelTitle || 'Dog product',
             brand: labelFields?.brand ?? '',
             category: 'Dog',
             activeIngredients: [],
             inactiveIngredients: dogFlagsFromLabelLines(labelFields?.inactiveLines ?? blocked),
             verdict: 'clean',
-            honestNote: unknown[0] || 'Not rated yet',
+            honestNote: 'Not rated yet',
             retailers: [],
             cleanAlternatives: [],
           }}
@@ -796,6 +799,8 @@ export default function InstantGradeFlow({
           findRecord={() => undefined}
           onBack={onClose}
           onScanAnother={onClose}
+          saved={saved}
+          onToggleSaved={savedId ? () => (onToggleSaved ? onToggleSaved(savedId) : toggleSavedScanId(savedId).saved) : undefined}
           dogMode
           dogNotRated
           omitAlternatives

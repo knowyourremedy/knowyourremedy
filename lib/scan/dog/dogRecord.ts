@@ -5,6 +5,7 @@ import {
   dogIngredientById,
   dogProductByBarcode,
   lookupDogIngredient,
+  type DogFlagNote,
   type DogGrade,
   type DogIngredient,
   type DogProduct,
@@ -20,9 +21,29 @@ export type DogDetailCard = {
   risks: string[];
   doseNote: string | null;
   opacityNote: string | null;
-  flagNote: string | null;
+  flagNote: { text: string; sources: { label: string; url: string }[] } | null;
   sources: { label: string; url: string }[];
 };
+
+export function dogRecordNotRated(record: { honestNote?: string | null }): boolean {
+  return record.honestNote === 'Not rated yet';
+}
+
+export function dogFlagNote(note: string | DogFlagNote | null | undefined): { text: string; sources: { label: string; url: string }[] } | null {
+  if (!note) return null;
+  if (typeof note === 'string') {
+    const text = note.trim();
+    return text ? { text, sources: [] } : null;
+  }
+  const text = note.text?.trim() ?? '';
+  if (!text) return null;
+  return {
+    text,
+    sources: (note.sources ?? []).flatMap((source) => (
+      source?.url ? [{ label: source.label || source.name, url: source.url }] : []
+    )),
+  };
+}
 
 export const DOG_RECORD_PREFIX = 'dog:';
 
@@ -89,16 +110,17 @@ export function dogCardForFlag(flag: { name: string; source?: string }): DogDeta
   if (flag.source === 'Not rated yet') return dogUnratedCard(flag.name);
   const row = lookupDogIngredient(flag.name);
   if (!row || row.grade === 'Not rated yet' || row.blocksGrading) return dogUnratedCard(flag.name);
+  const flagNote = dogFlagNote(row.card.flagNote);
   return {
     name: row.displayName,
     role: row.card.role,
     grade: row.grade,
     whatItIs: row.card.whatItIs,
     why: row.card.why,
-    risks: row.card.risks,
+    risks: row.card.risks.filter((risk) => !flagNote || risk.trim() !== flagNote.text),
     doseNote: row.card.doseNote,
     opacityNote: row.card.opacityNote,
-    flagNote: row.card.flagNote,
+    flagNote,
     sources: row.card.sources.map((source) => ({ label: source.label, url: source.url })),
   };
 }

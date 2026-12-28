@@ -13,6 +13,7 @@ import type { ProductImage, RatingRecord } from '@/lib/ratingRecord';
 import { fetchRatingByBarcode } from '@/lib/ratings/supabaseRatings';
 import { fetchLiveProvisional } from '@/lib/search/liveProvisional';
 import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
+import { dogRecordNotRated } from '@/lib/scan/dog/dogRecord';
 import {
   matchesSearchCategory,
   previewOverlayImage,
@@ -466,7 +467,8 @@ export default function SearchScreen({
     const record = selectedVerdicts.length > 0
       ? tile.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? tile.record
       : tile.record;
-    const color = VERDICT_COLORS[record.verdict];
+    const notRated = dogRecordNotRated(record);
+    const color = notRated ? '#6b756f' : VERDICT_COLORS[record.verdict];
     const saved = cabinetIds.includes(record.id);
     const lines = searchRowLines(record);
     return (
@@ -589,7 +591,7 @@ export default function SearchScreen({
             fontWeight: 700,
             letterSpacing: '0.01em',
           }}>
-            {VERDICT_LABELS[record.verdict]}
+            {notRated ? 'Not rated yet' : VERDICT_LABELS[record.verdict]}
           </span>
         </div>
       </div>

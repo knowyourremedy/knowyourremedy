@@ -75,7 +75,7 @@ type Props = {
     risks: string[];
     doseNote: string | null;
     opacityNote: string | null;
-    flagNote: string | null;
+    flagNote: { text: string; sources: { label: string; url: string }[] } | null;
     sources: { label: string; url: string }[];
   }>;
 };

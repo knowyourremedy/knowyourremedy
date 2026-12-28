@@ -110,7 +110,7 @@ export default function IngredientDetailSheet({
     risks: string[];
     doseNote: string | null;
     opacityNote: string | null;
-    flagNote: string | null;
+    flagNote: { text: string; sources: { label: string; url: string }[] } | null;
     sources: { label: string; url: string }[];
   } | null;
 }) {
@@ -305,11 +305,18 @@ export default function IngredientDetailSheet({
           </section>
         ) : null}
 
-        {dogCard?.flagNote ? (
-          <section style={{ marginTop: '0.95rem' }}>
-            <h3 style={sectionLabel}>FLAG NOTE</h3>
-            <p style={bodyText}>{dogCard.flagNote}</p>
-          </section>
+        {dogCard?.flagNote?.text ? (
+          <p style={{ ...bodyText, marginTop: '0.95rem' }}>
+            {dogCard.flagNote.text}
+            {dogCard.flagNote.sources.map((source) => (
+              <span key={source.url}>
+                {' '}
+                <a href={source.url} target="_blank" rel="noopener noreferrer" style={{ color: INK, fontWeight: 650 }}>
+                  {source.label}
+                </a>
+              </span>
+            ))}
+          </p>
         ) : null}
 
         {detail.opacity && !dogCard ? (

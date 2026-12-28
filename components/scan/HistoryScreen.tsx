@@ -545,7 +545,20 @@ export function ScannedCard({
         {item.upc.trim() ? (
           <div style={{ fontSize: '0.82rem', color: '#5a635e' }}>{item.upc}</div>
         ) : null}
-        {item.verdict ? (
+        {item.honestNote === 'Not rated yet' ? (
+          <div style={{
+            display: 'inline-block',
+            marginTop: 6,
+            background: '#6b756f',
+            color: '#fff',
+            borderRadius: 999,
+            padding: '0.15rem 0.55rem',
+            fontSize: '0.75rem',
+            fontWeight: 700,
+          }}>
+            Not rated yet
+          </div>
+        ) : item.verdict ? (
           <div style={{
             display: 'inline-block',
             marginTop: 6,

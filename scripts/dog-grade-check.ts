@@ -2,7 +2,8 @@ import { bindDogCatalogFromFiles, dogCatalogPayload } from '../lib/scan/dog/dogC
 import { bindDogCatalog, dogIngredientById, dogIngredients, dogProductBarcodeCount, dogProductByBarcode, dogProductById, dogProducts, lookupDogIngredient, normalizeDogName } from '../lib/scan/dog/dogCatalog';
 import { applyInstantDoseCheck, doseCheckForGroup, dogProductStaysUnrated, gradeDogLabelLines, gradeDogProduct, parseDogDoseFromLabel } from '../lib/scan/dog/dogGrade';
 import { parseDogLabelLines } from '../lib/scan/dog/dogParse';
-import { dogCardsForFlags, dogFlagsFromLabelLines, dogProductRecord, dogRecordForBarcode } from '../lib/scan/dog/dogRecord';
+import { dogCardsForFlags, dogFlagNote, dogFlagsFromLabelLines, dogProductRecord, dogRecordForBarcode, dogRecordNotRated } from '../lib/scan/dog/dogRecord';
+import { cabinetVerdictStyle } from '../lib/scan/cabinetShelves';
 import { presentRatingRecord } from '../lib/ratings/useRatingCatalog';
 import { unratedDogIngredientDetail } from '../lib/scan-preview/ingredientDetail';
 import { cabinetFromRows, scannedItemFromRemotePayload } from '../lib/account/syncCabinetHistory';
@@ -20,8 +21,18 @@ function assert(condition: unknown, message: string) {
 
 const ingredients = dogIngredients();
 const products = dogProducts();
-assert(ingredients.length === 573, `expected 573 dog ingredients, got ${ingredients.length}`);
-assert(products.length === 356, `expected 356 dog products, got ${products.length}`);
+assert(ingredients.length === 555, `expected 555 dog ingredients, got ${ingredients.length}`);
+assert(products.length === 386, `expected 386 dog products, got ${products.length}`);
+assert(ingredients.filter((row) => row.grade === 'Clean').length === 530, 'expected 530 Clean dog ingredients');
+assert(ingredients.filter((row) => row.grade === 'Usable').length === 19, 'expected 19 Usable dog ingredients');
+assert(ingredients.filter((row) => row.grade === 'Not clean').length === 4, 'expected 4 Not clean dog ingredients');
+assert(ingredients.filter((row) => row.grade === 'Not rated yet').length === 2, 'expected 2 Not rated yet dog ingredients');
+assert(products.filter((row) => row.grade === 'Clean').length === 152, 'expected 152 Clean dog products');
+assert(products.filter((row) => row.grade === 'Usable').length === 218, 'expected 218 Usable dog products');
+assert(products.filter((row) => row.grade === 'Not clean').length === 15, 'expected 15 Not clean dog products');
+assert(products.filter((row) => row.grade === 'Not rated yet').length === 1, 'expected 1 Not rated yet dog product');
+assert(products.every((row) => !row.barcode), 'dog product barcodes should stay empty');
+assert(products.every((row) => !row.imageUrl), 'dog product images should stay empty');
 
 for (const row of ingredients) {
   for (const name of [row.canonicalName, ...row.aliases]) {
@@ -42,6 +53,12 @@ assert(lookupDogIngredient('sugar alcohols')?.canonicalName !== 'sugar', 'sugar 
 assert(lookupDogIngredient('flavor')?.id === 'natural-flavor-unspecified', 'bare flavor should use the unspecified natural flavor row');
 assert(lookupDogIngredient('flavors')?.id === 'natural-flavor-unspecified', 'bare flavors should use the unspecified natural flavor row');
 assert(lookupDogIngredient('powder')?.canonicalName !== 'peanut', 'bare powder must not resolve to peanut');
+assert(lookupDogIngredient('brown sugar')?.canonicalName === 'sugar (sucrose)', 'brown sugar should resolve to sugar');
+assert(lookupDogIngredient('cane sugar')?.canonicalName === 'sugar (sucrose)', 'cane sugar should resolve to sugar');
+assert(lookupDogIngredient('xylitol')?.grade === 'Not clean', 'xylitol should be Not clean');
+assert(lookupDogIngredient('artificial beef flavor')?.canonicalName === 'artificial flavor', 'artificial beef flavor should resolve to artificial flavor');
+assert(lookupDogIngredient('artificial flavor')?.canonicalName === 'artificial flavor', 'artificial flavor should use its own row');
+assert(lookupDogIngredient('artificial beef flavor')?.grade === 'Clean', 'artificial flavor should stay Clean');
 
 const birch = gradeDogLabelLines(['birch sugar']);
 assert(birch.grade === 'Not clean' && !birch.blocked, `birch sugar graded ${birch.grade}`);
@@ -67,12 +84,15 @@ for (const product of products) {
   if (staysUnrated) {
     assert(uiGrade === 'Not rated yet', `${product.id} UI should stay Not rated yet`);
     assert(dogProductRecord(product, 40).honestNote === 'Not rated yet', `${product.id} record should stay Not rated yet`);
+    assert(dogRecordNotRated(dogProductRecord(product, 40)), `${product.id} list row should stay Not rated yet`);
   } else if (product.grade === 'Not rated yet') {
     assert(product.gradeBeforeDoseCheck === 'Not rated yet', `${product.id} stored Not rated yet`);
     assert(uiGrade === 'Not rated yet', `${product.id} UI should stay Not rated yet`);
   } else {
     assert(uiGrade === product.gradeBeforeDoseCheck, `${product.id} UI rolled to ${uiGrade}, stored ${product.gradeBeforeDoseCheck}`);
   }
+  assert(uiGrade === product.grade || (product.doseCheck && uiGrade === product.gradeBeforeDoseCheck), `${product.id} computed ${uiGrade} != stored ${product.grade}`);
+  assert(gradeDogProduct(product, null) === product.grade, `${product.id} computed grade ${gradeDogProduct(product, null)} != stored ${product.grade}`);
   assert(product.grade === product.gradeBeforeDoseCheck, `${product.id} stored grade should match the pre-dose grade`);
   if (!product.doseCheck) continue;
   for (const [group, stored] of Object.entries(product.doseCheck.previouslyComputedByWeightGroup)) {
@@ -107,9 +127,9 @@ for (const product of products) {
 console.log(`verbatim parse reproduced ${reproduced}/${compared} stored grades`);
 console.log(`named-label parse reproduced ${namedReproduced}/${namedCompared} stored grades`);
 if (misses.length) console.log(misses.join('\n'));
-assert(namedReproduced / namedCompared >= 0.7, `named-label parse reproduced only ${namedReproduced}/${namedCompared}`);
-assert(reproduced >= 235, `verbatim parse reproduced only ${reproduced}/${compared}`);
-assert(reproduced / compared >= 0.6, `verbatim parse reproduced only ${reproduced}/${compared}`);
+assert(namedCompared === 0 || namedReproduced / namedCompared >= 0.7, `named-label parse reproduced only ${namedReproduced}/${namedCompared}`);
+assert(reproduced >= 298, `verbatim parse reproduced only ${reproduced}/${compared}`);
+assert(compared === 386, `expected 386 catalog labels, compared ${compared}`);
 
 const rejoined = parseDogLabelLines('zinc | sulfate, citric | acid, glycerin');
 assert(rejoined.includes('zinc'), `zinc | sulfate did not rejoin: ${rejoined.join(' | ')}`);
@@ -228,17 +248,54 @@ assert(parseCabinetKey('dog-profile::dog:-1798444526643').rawKey === dogScan.id,
 assert(itemInCabinet(dogScan.id, 'dog-profile', 'owner', { [dogScan.id]: ['dog-profile'] }), 'restored dog scan lost its dog profile link');
 assert(scannedItemFromRemotePayload({ ...dogScan, upc: '012345678905' })?.upc === '012345678905', 'human-style upc restore changed');
 
-const partial = dogProductById('native-pet-senior-daily-30-scoops-60-scoops-120-scoops-121');
-assert(partial?.ingredientListStatus === 'PARTIAL', 'Native Pet Senior Daily should stay marked PARTIAL');
-assert(partial?.grade === 'Clean', 'fixture still stores the old partial Clean grade');
-assert(gradeDogProduct(partial!, 40) === 'Not rated yet', `PARTIAL product graded ${gradeDogProduct(partial!, 40)}`);
-assert(dogProductRecord(partial!, 40).honestNote === 'Not rated yet', 'PARTIAL product record recomputed a grade');
-assert(presentRatingRecord(dogProductRecord(partial!, 40)).honestNote === 'Not rated yet', 'PARTIAL product page left Not rated yet');
-const nordicPartial = dogProductById('nordic-naturals-pet-omega-3-pet-soft-gels-90-soft-gels-355');
-assert(nordicPartial?.ingredientListStatus === 'PARTIAL', 'Nordic Naturals Pet Omega-3 should stay marked PARTIAL');
-assert(gradeDogProduct(nordicPartial!, null) === 'Not rated yet', 'second PARTIAL product was recomputed');
+const denosyl = dogProductById('nutramax-denosyl-denosyl-see-url-multiple-sizes-coated-cats-small-dogs-381');
+assert(denosyl?.name.includes('90 mg'), 'Denosyl 90 mg product missing');
+assert(denosyl?.ingredientListStatus === 'PARTIAL' || denosyl?.grade === 'Not rated yet', 'Denosyl 90 mg should stay Not rated yet');
+assert(gradeDogProduct(denosyl!, 40) === 'Not rated yet', `Denosyl 90 mg graded ${gradeDogProduct(denosyl!, 40)}`);
+assert(dogProductRecord(denosyl!, 40).honestNote === 'Not rated yet', 'Denosyl 90 mg record recomputed a grade');
+assert(dogRecordNotRated(presentRatingRecord(dogProductRecord(denosyl!, 40))), 'Denosyl 90 mg list row left Not rated yet');
+assert(cabinetVerdictStyle(dogProductRecord(denosyl!, 40).verdict, true).label === 'Not rated yet', 'Cabinet row should say Not rated yet');
 const storedUnrated = products.find((product) => product.grade === 'Not rated yet');
 assert(storedUnrated, 'catalog should still have a stored Not rated yet product');
 assert(gradeDogProduct(storedUnrated!, 25) === 'Not rated yet', `${storedUnrated!.id} stored Not rated yet was recomputed`);
+
+const flax = lookupDogIngredient('flaxseed');
+assert(flax?.card.flagNote, 'flaxseed should carry a flag note');
+const flaxNote = dogFlagNote(flax!.card.flagNote);
+assert(flaxNote?.text, 'flagNote.text missing');
+assert((flaxNote?.sources.length ?? 0) > 0, 'flagNote sources missing');
+const flaxCard = dogCardsForFlags([{ name: 'flaxseed' }]).flaxseed;
+assert(flaxCard?.flagNote?.text === flaxNote?.text, 'ingredient card dropped flagNote.text');
+assert(!flaxCard?.risks.includes(flaxNote!.text), 'flag note sentence was repeated in the risks list');
+
+const blockedA = `dog:-${Date.now()}`;
+const blockedB = `dog:-${Date.now() + 1}`;
+assert(blockedA !== blockedB, 'blocked dog scans need unique ids');
+assert(blockedA !== 'dog:blocked-scan', 'blocked dog scan kept the shared id');
+const blockedScan = {
+  id: blockedA,
+  upc: '',
+  at: '2026-12-28T09:00:00.000Z',
+  verdict: null,
+  front: 'front',
+  ingredients: 'ingredients',
+  facts: null,
+  title: 'Blocked dog scan',
+  honestNote: 'Not rated yet',
+  blocked: ['mushroom blend'],
+};
+const restoredBlocked = scannedItemFromRemotePayload(blockedScan);
+assert(restoredBlocked?.id === blockedA, 'blocked dog scan id was dropped');
+assert(restoredBlocked?.honestNote === 'Not rated yet', 'blocked dog scan lost Not rated yet');
+assert(restoredBlocked?.blocked?.[0] === 'mushroom blend', 'blocked dog scan lost its details');
+const restoredBlockedCabinet = cabinetFromRows(
+  [{ item_key: `dog-profile::${blockedA}`, kind: 'scan', payload: blockedScan }],
+  { profileId: 'dog-profile', legacyOwner: false },
+);
+assert(restoredBlockedCabinet.savedScanIds.includes(blockedA), 'blocked dog scan missing after cabinet restore');
+assert(restoredBlockedCabinet.starred[0]?.honestNote === 'Not rated yet', 'blocked dog scan lost its grade note');
+assert(itemInCabinet(blockedA, 'dog-profile', 'owner', { [blockedA]: ['dog-profile'] }), 'blocked dog scan lost its dog profile link');
+const gradedScan = { ...dogScan, id: 'dog:-1798444526644', verdict: 'clean' as const, honestNote: undefined };
+assert(scannedItemFromRemotePayload(gradedScan)?.verdict === 'clean', 'graded dog scan lost its grade on sync');
 
 console.log('dog grade check ok');

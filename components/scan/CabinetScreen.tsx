@@ -339,9 +339,10 @@ function ShelfBay({
       productName: item.record.productName,
       form: item.record.form,
       verdict: item.record.verdict,
+      notRated: item.record.honestNote === 'Not rated yet',
       extra: item.record.activeIngredients.map((active) => [active.name, active.strength].filter(Boolean).join(' ')).join(' '),
     }
-    : { ...cabinetScanFace(item.scan), verdict: item.scan.verdict, extra: '' });
+    : { ...cabinetScanFace(item.scan), verdict: item.scan.verdict, notRated: item.scan.honestNote === 'Not rated yet', extra: '' });
   const labels = cabinetShelfLabels(faces);
   return (
     <div style={{ opacity: dimmed ? 0.36 : 1, transition: 'opacity 220ms ease' }}>
@@ -382,7 +383,7 @@ function ShelfBay({
             {row.map((item) => {
               const index = shelf.items.indexOf(item);
               const face = faces[index];
-              const verdict = cabinetVerdictStyle(face.verdict);
+              const verdict = cabinetVerdictStyle(face.verdict, face.notRated);
               const shape = containerShape({
                 id: item.kind === 'product' ? item.record.id : undefined,
                 form: face.form,

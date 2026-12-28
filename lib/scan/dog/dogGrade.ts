@@ -43,7 +43,7 @@ function worse(a: DogGrade, b: DogGrade): DogGrade {
   return RANK[a] >= RANK[b] ? a : b;
 }
 
-export function gradeDogIngredientIds(ids: string[], options?: { catalog?: boolean }): { grade: DogGrade; blocked: boolean; stack3: boolean } {
+export function gradeDogIngredientIds(ids: string[]): { grade: DogGrade; blocked: boolean; stack3: boolean } {
   if (ids.length === 0) return { grade: 'Not rated yet', blocked: true, stack3: false };
   let grade: DogGrade = 'Clean';
   const substances = new Set<string>();
@@ -51,7 +51,6 @@ export function gradeDogIngredientIds(ids: string[], options?: { catalog?: boole
   for (const id of ids) {
     const row = dogIngredientById(id);
     if (!row || row.blocksGrading || row.grade === 'Not rated yet') {
-      if (options?.catalog) continue;
       return { grade: 'Not rated yet', blocked: true, stack3: false };
     }
     rated += 1;
@@ -130,7 +129,7 @@ export function dogProductStaysUnrated(product: Pick<DogProduct, 'ingredientList
 
 export function gradeDogProduct(product: DogProduct, weightLbs: number | null): DogGrade {
   if (dogProductStaysUnrated(product)) return 'Not rated yet';
-  const base = gradeDogIngredientIds(product.ingredients.map((row) => row.id), { catalog: true });
+  const base = gradeDogIngredientIds(product.ingredients.map((row) => row.id));
   if (base.blocked) return 'Not rated yet';
   if (weightLbs == null || !product.doseCheck) return base.grade;
   const checked = doseCheckForGroup(product, dogWeightGroup(weightLbs));

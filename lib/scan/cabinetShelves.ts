@@ -1048,7 +1048,8 @@ export function cabinetScanFace(scan: PreviouslyScannedItem): { brand: string; p
   return { brand, productName: title || scan.upc };
 }
 
-export function cabinetVerdictStyle(verdict: Verdict | null): { label: string; background: string; color: string; border: string } {
+export function cabinetVerdictStyle(verdict: Verdict | null, notRated = false): { label: string; background: string; color: string; border: string } {
+  if (notRated) return { label: 'Not rated yet', background: '#6b756f', color: '#fff', border: 'transparent' };
   if (verdict === 'clean') return { label: VERDICT_LABELS.clean, background: '#3a6343', color: '#fff', border: 'transparent' };
   if (verdict === 'caution') return { label: VERDICT_LABELS.caution, background: '#f7edd6', color: '#4a3b1f', border: '#e6d3a8' };
   if (verdict === 'avoid') return { label: VERDICT_LABELS.avoid, background: '#fdf3f2', color: '#8f2a24', border: '#f0d0cc' };
