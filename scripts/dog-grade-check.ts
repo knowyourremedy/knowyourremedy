@@ -161,7 +161,7 @@ assert(lookupDogIngredient('Chicken with Glycerin') == null, 'with join must not
 const postbiotic = parseDogLabelLines('Canine Oral Health Postbiotic (Pediococcus pentosaceus and Bacillus subtilis)');
 assert(!postbiotic.some((line) => /pediococcus pentosaceus$/i.test(line) || /^bacillus subtilis\)?$/i.test(line)), `postbiotic split inside parentheses: ${postbiotic.join(' | ')}`);
 const oligonol = parseDogLabelLines('Oligonol (low-molecular weight Lychee (fruit) and Green tea (leaf) extract)');
-assert(!oligonol.some((line) => /lychee \(fruit$/i.test(line) || /^green tea/i.test(line)), `Oligonol split inside parentheses: ${oligonol.join(' | ')}`);
+assert(oligonol.some((line) => /lychee fruit extract/i.test(line)) && oligonol.some((line) => /green tea extract/i.test(line)), `Oligonol split inside parentheses: ${oligonol.join(' | ')}`);
 const glucan = parseDogLabelLines('Yeast Extract (A source of beta (1,3)/(1,6) glucan)');
 assert(glucan.some((line) => /yeast extract \/ beta-glucan/i.test(line)), `chemical slash broke yeast extract: ${glucan.join(' | ')}`);
 assert(parseDogLabelLines('Hip & Joint Health Bacon').length === 0, 'Hip & Joint Health Bacon should stay ignored');
@@ -370,5 +370,84 @@ const dogHumanMix = withoutSameScan(
 assert(dogHumanMix.replacedIds.length === 0 && dogHumanMix.kept[0]?.id === 'human-scan', 'a dog scan replaced a human scan');
 assert(itemInCabinet('dog:-9', 'dog-profile', 'owner', {}, ['dog-profile']), 'unlinked dog scan missed the only dog Cabinet');
 assert(!itemInCabinet('dog:-9', 'owner', 'owner', {}, ['dog-profile']), 'unlinked dog scan counted on the owner Cabinet');
+
+function neverClean(label: string) {
+  const grade = gradeDogLabelLines([label]).grade;
+  assert(grade !== 'Clean' && grade !== 'Usable', `${label} graded ${grade}`);
+}
+for (const label of [
+  'Xylitol & Salmon Oil',
+  'EPA and Xylitol',
+  'Collagen and Xylitol',
+  '(Chicken, Garlic)',
+  '[Chicken, Garlic]',
+  'Proprietary Blend [(Chicken, Garlic)]',
+  'Peanut Butter: Xylitol',
+  'Chicken Flavor: Garlic',
+  'Chicken: Proprietary Hip & Joint Blend [Glucosamine, MSM, Xylitol]',
+  'Skin & Coat Blend (Fish Oil, Onion)',
+  'Avocado/Soybean Unsaponifiables and Xylitol',
+  'Calming Blend (Chamomile & Xylitol)',
+  'Calming Blend (Chamomile and Xylitol)',
+  'Mushroom Blend (Turkey Tail and Onion)',
+  'Chicken & Xylitol',
+]) neverClean(label);
+assert(parseDogLabelLines('Denosyl Chewable Tablets for Dogs: S-Adenosylmethionine 225 mg').some((line) => /same|adenosyl/i.test(line)), 'Denosyl colon dropped SAMe');
+assert(parseDogLabelLines('Chicken:').some((line) => /chicken/i.test(line)), 'trailing colon dropped chicken');
+assert(parseDogLabelLines('EPA + DHA').some((line) => /omega-3/i.test(line)), 'EPA + DHA did not resolve to omega-3');
+const oligonolLines = parseDogLabelLines('Oligonol (low-molecular weight Lychee (fruit) and Green tea (leaf) extract)');
+assert(oligonolLines.some((line) => /lychee fruit extract/i.test(line)) && oligonolLines.some((line) => /green tea extract/i.test(line)), `Oligonol missed extracts: ${oligonolLines.join(' | ')}`);
+const oligonolPipe = parseDogLabelLines('Oligonol (low-molecular weight Lychee | (fruit) and Green tea (leaf) extract)');
+assert(oligonolPipe.some((line) => /lychee fruit extract/i.test(line)) && oligonolPipe.some((line) => /green tea extract/i.test(line)), `Oligonol pipe split missed extracts: ${oligonolPipe.join(' | ')}`);
+assert(parseDogLabelLines('Omega-3 Fatty Acids (Fish Oil & Flaxseed)').some((line) => /flaxseed/i.test(line)), 'Omega-3 parenthetical list dropped flaxseed');
+assert(parseDogLabelLines('Total Enzymes (Protease, Garlic)').some((line) => /garlic/i.test(line)), 'Total Enzymes list dropped garlic');
+assert(parseDogLabelLines('(Thyme, Rosemary, Garlic) (Bioticks)').some((line) => /garlic/i.test(line)), 'paired paren lists dropped garlic');
+assert(parseDogLabelLines('Fish oil (from anchovies, sardines, mackerel, and herring)').some((line) => /fish oil/i.test(line)), 'fish oil source list dropped the oil');
+
+const synonymSamples = ['nicotinic acid', 'sodium selenite', 'salmon oil', 'avocado/soybean unsaponifiables', 'collagen peptides', 'whey protein', 'EPA', 'DHA'];
+const lockedSamples = dogIngredients().slice(0, 40).map((row) => row.canonicalName);
+for (const sample of [...synonymSamples, ...lockedSamples]) {
+  for (const label of [`${sample} and Xylitol`, `Xylitol & ${sample}`, `${sample} with Xylitol`, `(${sample}, Garlic)`, `[${sample}, Garlic]`, `Blend [(${sample}, Garlic)]`, `${sample}: Xylitol`]) {
+    neverClean(label);
+  }
+}
+
+const { execSync } = require('node:child_process') as typeof import('node:child_process');
+const { writeFileSync } = require('node:fs') as typeof import('node:fs');
+writeFileSync('/tmp/kyr-old-dogCatalog.ts', execSync('git show 2ed6c64b:lib/scan/dog/dogCatalog.ts', { encoding: 'utf8' }));
+writeFileSync('/tmp/kyr-old-dogParse.ts', execSync('git show 2ed6c64b:lib/scan/dog/dogParse.ts', { encoding: 'utf8' }).replace("from '@/lib/scan/dog/dogCatalog'", "from '/tmp/kyr-old-dogCatalog.ts'"));
+writeFileSync('/tmp/kyr-coverage-check.ts', `
+import { bindDogCatalog, lookupDogIngredient } from '/tmp/kyr-old-dogCatalog.ts';
+import { parseDogLabelLines as parseOld } from '/tmp/kyr-old-dogParse.ts';
+import { dogCatalogPayload } from '${process.cwd()}/lib/scan/dog/dogCatalogData.ts';
+import { dogProducts, lookupDogIngredient as lookupNow } from '${process.cwd()}/lib/scan/dog/dogCatalog.ts';
+import { parseDogLabelLines as parseNow } from '${process.cwd()}/lib/scan/dog/dogParse.ts';
+import { bindDogCatalogFromFiles } from '${process.cwd()}/lib/scan/dog/dogCatalogData.ts';
+bindDogCatalog(dogCatalogPayload());
+bindDogCatalogFromFiles();
+const misses: string[] = [];
+for (const product of dogProducts()) {
+  if (!product.ingredientsVerbatim.trim()) continue;
+  const stored = new Set(product.ingredients.map((row) => row.id));
+  const before = parseOld(product.ingredientsVerbatim);
+  const afterIds = new Set(parseNow(product.ingredientsVerbatim).map((line) => lookupNow(line)?.id).filter(Boolean));
+  for (const line of before) {
+    const hit = lookupDogIngredient(line);
+    if (!hit || !stored.has(hit.id) || afterIds.has(hit.id)) continue;
+    const covered = parseNow(product.ingredientsVerbatim).some((line) => {
+      const now = lookupNow(line);
+      return Boolean(now && (now.id === hit.id || now.mappedTo === hit.id || hit.mappedTo === now.id || now.canonicalName.includes(hit.canonicalName) || hit.canonicalName.includes(now.canonicalName)));
+    });
+    if (covered) continue;
+    misses.push(product.id + ': lost ' + hit.canonicalName);
+  }
+}
+if (misses.length) console.log(misses.join('\\n'));
+console.log('coverage-misses ' + misses.length);
+`);
+const coverageOut = execSync('npx tsx /tmp/kyr-coverage-check.ts', { encoding: 'utf8' });
+const coverageMisses = coverageOut.split('\n').filter((line) => line.includes(': lost '));
+if (coverageMisses.length) console.log(coverageMisses.join('\n'));
+assert(coverageOut.includes('coverage-misses 0'), `coverage lost stored ingredients parsed at 2ed6c64b`);
 
 console.log('dog grade check ok');

@@ -234,32 +234,76 @@ function nutrientAlias(key: string): string | null {
   return null;
 }
 
-export function lookupDogIngredient(name: string): DogIngredient | null {
-  const key = normalizeDogName(name);
-  if (!key) return null;
-  const exact = catalog().locks.get(key);
-  if (exact) return exact;
-  if (key === 'decaffeinated green tea') {
-    return catalog().byId.get('decaffeinated-green-tea-extract') ?? null;
+export function preprocessDogName(name: string): string {
+  return name
+    .replace(/\s+&\s+/g, ' and ')
+    .replace(/\s+\/\s+/g, '/')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function rawHasUnsafePartial(name: string): boolean {
+  if (/[,:]/.test(name)) return true;
+  let depth = 0;
+  for (let i = 0; i < name.length; i += 1) {
+    const char = name[i];
+    if (char === '(' || char === '[' || char === '{') depth += 1;
+    if ((char === ')' || char === ']' || char === '}') && depth > 0) depth -= 1;
+    if (depth !== 0) continue;
+    const rest = name.slice(i);
+    const prev = i === 0 ? ' ' : name[i - 1];
+    if ((/\s/.test(prev) || i === 0) && (/^(?:and|with)\b/i.test(rest) || char === '+' || char === '&')) return true;
+    if (char === '/' && !/\(\s*\d+\s*,\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*,\s*\d+\s*\)/.test(name) && !/avocado\/soybean/i.test(name)) return true;
   }
-  if (key === 'natural artificial flavor' || key === 'natural artificial flavors' || key === 'natural artificial flavoring') {
+  return false;
+}
+
+function wholeNameAlias(name: string, key: string): DogIngredient | null {
+  if (key === 'decaffeinated green tea') return catalog().byId.get('decaffeinated-green-tea-extract') ?? null;
+  if (key === 'natural and artificial flavor' || key === 'natural and artificial flavors' || key === 'natural and artificial flavoring' || key === 'natural artificial flavor' || key === 'natural artificial flavors' || key === 'natural artificial flavoring') {
     return catalog().byId.get('natural-and-artificial-flavors') ?? null;
   }
   if (key === 'pediococcus pentosaceus and bacillus subtilis' || key === 'pediococcus pentosaceus and bacillus subtils') {
     return catalog().byId.get('pediococcus-pentosaceus-and-bacillus-subtils') ?? null;
+  }
+  if (key === 'lychee fruit' || key === 'lychee fruit extract' || key === 'low molecular weight lychee fruit') {
+    return catalog().byId.get('lychee-fruit-extract') ?? null;
+  }
+  if (key === 'green tea leaf extract' || key === 'green tea leaf') {
+    return catalog().locks.get('green tea extract') ?? null;
+  }
+  if (/^(?:nmx\d+\s+)?avocado\/soybean unsaponifiables(?:\s*\(asu\))?(?:\s+powder)?$/i.test(name.trim()) || /^(?:nmx\d+\s+)?avocado soybean unsaponifiables(?:\s+asu)?(?:\s+powder)?$/i.test(key)) {
+    return catalog().locks.get(normalizeDogName('avocado/soybean unsaponifiables (ASU)')) ?? catalog().byId.get('avocado-soybean-unsaponifiables-asu') ?? null;
   }
   if (UNSPECIFIED_FLAVOR.test(key) || key === 'natural flavor unspecified') {
     return catalog().byId.get('natural-flavor-unspecified') ?? catalog().locks.get('natural flavor unspecified') ?? null;
   }
   if (GENERIC_WORDS.has(key)) return catalog().locks.get(key) ?? null;
   const nutrient = nutrientAlias(key);
-  if (nutrient) {
-    const hit = catalog().byId.get(nutrient);
+  if (nutrient) return catalog().byId.get(nutrient) ?? null;
+  return null;
+}
+
+export function lookupDogIngredientWhole(name: string): DogIngredient | null {
+  const prepared = preprocessDogName(name);
+  const keys = [...new Set([normalizeDogName(name), normalizeDogName(prepared)].filter(Boolean))];
+  for (const key of keys) {
+    const hit = catalog().locks.get(key) ?? wholeNameAlias(prepared, key) ?? wholeNameAlias(name, key);
     if (hit) return hit;
   }
+  return null;
+}
+
+export function lookupDogIngredient(name: string): DogIngredient | null {
+  const prepared = preprocessDogName(name);
+  const whole = lookupDogIngredientWhole(name);
+  if (whole) return whole;
+  if (rawHasUnsafePartial(prepared) || rawHasUnsafePartial(name)) return null;
+  const key = normalizeDogName(prepared);
+  if (!key) return null;
   for (const [pattern, replacement] of SYNONYMS) {
-    if (!pattern.test(name) && !pattern.test(key)) continue;
-    const mapped = normalizeDogName(name.replace(pattern, replacement));
+    if (!pattern.test(prepared) && !pattern.test(key)) continue;
+    const mapped = normalizeDogName(prepared.replace(pattern, replacement));
     const hit = catalog().locks.get(mapped) ?? catalog().locks.get(normalizeDogName(replacement));
     if (hit) return hit;
   }
@@ -276,14 +320,15 @@ export function lookupDogIngredient(name: string): DogIngredient | null {
     const hit = catalog().locks.get(saltless);
     if (hit) return hit;
   }
-  if (joinedIngredientName(name) || joinedIngredientName(key)) return null;
   let best: DogIngredient | null = null;
   let bestLen = 0;
-  for (const [lock, row] of catalog().locks) {
-    if (lock.length < 4 || lock.length <= bestLen || GENERIC_WORDS.has(lock)) continue;
-    if (key === lock || key.startsWith(`${lock} `) || key.endsWith(` ${lock}`)) {
-      best = row;
-      bestLen = lock.length;
+  for (const candidate of [key, stripped, saltless]) {
+    for (const [lock, row] of catalog().locks) {
+      if (lock.length < 4 || lock.length <= bestLen || GENERIC_WORDS.has(lock)) continue;
+      if (candidate === lock || candidate.startsWith(`${lock} `) || candidate.endsWith(` ${lock}`)) {
+        best = row;
+        bestLen = lock.length;
+      }
     }
   }
   return best;
@@ -294,46 +339,7 @@ export function joinedIngredientName(key: string): boolean {
 }
 
 export function lookupDogIngredientExactish(name: string): DogIngredient | null {
-  const key = normalizeDogName(name);
-  if (!key) return null;
-  const exact = catalog().locks.get(key);
-  if (exact) return exact;
-  if (key === 'decaffeinated green tea') return catalog().byId.get('decaffeinated-green-tea-extract') ?? null;
-  if (key === 'natural artificial flavor' || key === 'natural artificial flavors' || key === 'natural artificial flavoring') {
-    return catalog().byId.get('natural-and-artificial-flavors') ?? null;
-  }
-  if (key === 'pediococcus pentosaceus and bacillus subtilis' || key === 'pediococcus pentosaceus and bacillus subtils') {
-    return catalog().byId.get('pediococcus-pentosaceus-and-bacillus-subtils') ?? null;
-  }
-  if (UNSPECIFIED_FLAVOR.test(key) || key === 'natural flavor unspecified') {
-    return catalog().byId.get('natural-flavor-unspecified') ?? catalog().locks.get('natural flavor unspecified') ?? null;
-  }
-  if (GENERIC_WORDS.has(key)) return catalog().locks.get(key) ?? null;
-  const nutrient = nutrientAlias(key);
-  if (nutrient) {
-    const hit = catalog().byId.get(nutrient);
-    if (hit) return hit;
-  }
-  for (const [pattern, replacement] of SYNONYMS) {
-    if (!pattern.test(name) && !pattern.test(key)) continue;
-    const mapped = normalizeDogName(name.replace(pattern, replacement));
-    const hit = catalog().locks.get(mapped) ?? catalog().locks.get(normalizeDogName(replacement));
-    if (hit) return hit;
-  }
-  const stripped = key
-    .replace(/\b(supplement|powder|dried|organic|certified)\b/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (stripped && stripped !== key && !GENERIC_WORDS.has(stripped)) {
-    const hit = catalog().locks.get(stripped);
-    if (hit) return hit;
-  }
-  const saltless = stripped.replace(SALT, ' ').replace(/\s+/g, ' ').trim();
-  if (saltless && saltless !== stripped && !GENERIC_WORDS.has(saltless)) {
-    const hit = catalog().locks.get(saltless);
-    if (hit) return hit;
-  }
-  return null;
+  return lookupDogIngredientWhole(name);
 }
 
 export function exactDogLock(name: string): boolean {
