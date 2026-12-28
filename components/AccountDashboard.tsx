@@ -729,8 +729,11 @@ function FamilyProfileCard({ userId, profile, onUpdate }: { userId: string; prof
             <p className="text-base font-medium text-[#1a1a1a]">{profile.name}</p>
           )}
           {profile.relationship && (
-            <p className="text-xs text-[#6b6b6b] capitalize">{profile.relationship}</p>
+            <p className="text-xs text-[#6b6b6b] capitalize">{profile.relationship === 'dog' ? 'Dog' : profile.relationship}</p>
           )}
+          {profile.relationship === 'dog' && profile.weight_lbs != null ? (
+            <p className="text-xs text-[#6b6b6b]">{profile.weight_lbs} lbs</p>
+          ) : null}
         </div>
         <button
           onClick={() => setShowMenu(!showMenu)}
@@ -742,8 +745,8 @@ function FamilyProfileCard({ userId, profile, onUpdate }: { userId: string; prof
       </div>
 
       <div className="text-xs text-[#6b6b6b] space-y-0.5">
-        {age !== null && <p>Age: {age}</p>}
-        {profile.is_pregnant && (
+        {profile.relationship !== 'dog' && age !== null && <p>Age: {age}</p>}
+        {profile.relationship !== 'dog' && profile.is_pregnant && (
           <p className="text-[#2d4a3e] font-medium">🤰 Currently pregnant</p>
         )}
       </div>

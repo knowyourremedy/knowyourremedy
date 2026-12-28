@@ -165,7 +165,8 @@ export default function SearchScreen({
   onGradeFromScreenshots,
   cabinetIds = [],
   onToggleCabinet,
-}: Props) {
+  dogMode = false,
+}: Props & { dogMode?: boolean }) {
   const { query, selectedCategory, selectedVerdicts, listScrollTop } = state;
   const selectedForms = state.selectedForms ?? [];
   const kidsOnly = state.kidsOnly === true;
@@ -185,7 +186,7 @@ export default function SearchScreen({
   const barcodeQuery = /^\d{8,14}$/.test(query.trim()) ? query.trim() : '';
 
   useEffect(() => {
-    if (!barcodeQuery) {
+    if (!barcodeQuery || dogMode) {
       setBarcodeHit(null);
       return;
     }
@@ -204,7 +205,7 @@ export default function SearchScreen({
     return () => {
       cancelled = true;
     };
-  }, [barcodeQuery]);
+  }, [barcodeQuery, dogMode]);
 
   useEffect(() => {
     const measure = () => {
@@ -266,8 +267,8 @@ export default function SearchScreen({
     return [...records, barcodeHit];
   }, [barcodeHit, records]);
   const tiles = useMemo(
-    () => collapseSearchTiles(kidsOnly ? drafts.filter((record) => isKidsAudience(record.audience)) : drafts),
-    [drafts, kidsOnly],
+    () => collapseSearchTiles(!dogMode && kidsOnly ? drafts.filter((record) => isKidsAudience(record.audience)) : drafts),
+    [drafts, kidsOnly, dogMode],
   );
   const categoryOn = selectedCategory != null;
   const typeOnly = !categoryOn && normalized.length > 0;
@@ -359,8 +360,8 @@ export default function SearchScreen({
       return { id: tile.record.id, brand: canonicalBrand(best.brand), productName: best.productName, form: best.form, tile };
     });
     const ordered = orderBySearchRelevance(faces, normalized).map((face) => face.tile);
-    return typeOnly ? ordered.slice(0, TYPE_ONLY_VISIBLE_CAP) : ordered;
-  }, [brandBrowse, filteredResults, normalized, selectedVerdicts, typeOnly, typedBrandFirst]);
+    return typeOnly && !dogMode ? ordered.slice(0, TYPE_ONLY_VISIBLE_CAP) : ordered;
+  }, [brandBrowse, dogMode, filteredResults, normalized, selectedVerdicts, typeOnly, typedBrandFirst]);
   const brandThumbs = useMemo(() => canonicalBrandThumbnails(drafts), [drafts]);
   const brandGroups = useMemo(() => {
     if (!brandBrowse || !filteredResults) return [];
@@ -391,10 +392,10 @@ export default function SearchScreen({
         brand: group.brand,
         tiles: group.items.map((item) => item.tile),
       })),
-      products: part.products.slice(0, TYPE_ONLY_VISIBLE_CAP).map((item) => item.tile),
+      products: (dogMode ? part.products : part.products.slice(0, TYPE_ONLY_VISIBLE_CAP)).map((item) => item.tile),
       productTotal: part.products.length,
     };
-  }, [filteredResults, normalized, selectedVerdicts, typedBrandFirst]);
+  }, [dogMode, filteredResults, normalized, selectedVerdicts, typedBrandFirst]);
   const shownTypedGroups = typedLayout
     ? (brandsExpanded ? typedLayout.brandGroups : typedLayout.brandGroups.slice(0, SEARCH_BRAND_ROW_CAP))
     : [];
@@ -1046,7 +1047,7 @@ export default function SearchScreen({
               {listGroups.map((group) => {
                 const open = openBrands.has(group.brand);
                 const count = group.tiles.length;
-                const shown = shownBrands.has(group.brand) ? group.tiles : group.tiles.slice(0, TYPE_ONLY_VISIBLE_CAP);
+                const shown = dogMode || shownBrands.has(group.brand) ? group.tiles : group.tiles.slice(0, TYPE_ONLY_VISIBLE_CAP);
                 const image = brandThumbs.get(brandThumbKey(group.brand));
                 const letter = group.brand.trim().charAt(0).toUpperCase() || '?';
                 return (

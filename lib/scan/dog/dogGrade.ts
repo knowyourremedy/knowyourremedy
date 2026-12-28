@@ -1,12 +1,13 @@
 import {
-  DOG_DOSE_LIMITS,
-  DOG_ORGANIC_SELENIUM_LIMIT,
+  dogDoseLimits,
   dogIngredientById,
+  dogOrganicSeleniumLimit,
   lookupDogIngredient,
   type DogGrade,
   type DogIngredient,
   type DogProduct,
 } from '@/lib/scan/dog/dogCatalog';
+import { parseDogLabelLines } from '@/lib/scan/dog/dogParse';
 
 const RANK: Record<DogGrade, number> = { Clean: 0, Usable: 1, 'Not clean': 2, 'Not rated yet': 3 };
 
@@ -67,9 +68,10 @@ export function gradeDogIngredientIds(ids: string[], options?: { catalog?: boole
 }
 
 export function gradeDogLabelLines(lines: string[]): { grade: DogGrade; blocked: boolean; unknown: string[]; rows: DogIngredient[] } {
+  const parsed = parseDogLabelLines(lines);
   const rows: DogIngredient[] = [];
   const unknown: string[] = [];
-  for (const line of lines) {
+  for (const line of parsed) {
     const hit = lookupDogIngredient(line);
     if (!hit || hit.blocksGrading || hit.grade === 'Not rated yet') unknown.push(line);
     else rows.push(hit);
@@ -80,8 +82,8 @@ export function gradeDogLabelLines(lines: string[]): { grade: DogGrade; blocked:
 }
 
 function limitFor(nutrient: string, organic: boolean): number | null {
-  if (nutrient === 'Se' && organic) return DOG_ORGANIC_SELENIUM_LIMIT;
-  return DOG_DOSE_LIMITS[nutrient] ?? null;
+  if (nutrient === 'Se' && organic) return dogOrganicSeleniumLimit();
+  return dogDoseLimits()[nutrient] ?? null;
 }
 
 export function doseCheckForGroup(product: DogProduct, groupId: string): { grade: DogGrade; worstNutrient: string; percentOfLimit: number; evaluatedAtLb: number } | null {
@@ -121,10 +123,84 @@ export function doseCheckForGroup(product: DogProduct, groupId: string): { grade
 }
 
 export function gradeDogProduct(product: DogProduct, weightLbs: number | null): DogGrade {
-  const base = gradeDogIngredientIds(product.ingredients.map((row) => row.id));
+  const base = gradeDogIngredientIds(product.ingredients.map((row) => row.id), { catalog: true });
   if (base.blocked) return 'Not rated yet';
   if (weightLbs == null || !product.doseCheck) return base.grade;
   const checked = doseCheckForGroup(product, dogWeightGroup(weightLbs));
   if (!checked) return base.grade;
   return worse(base.grade, checked.grade);
+}
+
+const NUTRIENT_PATTERNS: Array<{ key: string; pattern: RegExp; unit: 'IU' | 'mg' | 'g' }> = [
+  { key: 'vitA', pattern: /vitamin\s*a[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(iu|i\.u\.)/i, unit: 'IU' },
+  { key: 'vitD', pattern: /vitamin\s*d3?[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(iu|i\.u\.)/i, unit: 'IU' },
+  { key: 'Ca', pattern: /calcium[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|g)/i, unit: 'mg' },
+  { key: 'P', pattern: /phosphorus[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|g)/i, unit: 'mg' },
+  { key: 'I', pattern: /iodine[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
+  { key: 'Se', pattern: /selenium[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
+  { key: 'Zn', pattern: /zinc[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
+  { key: 'Fe', pattern: /iron[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
+  { key: 'Mn', pattern: /manganese[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
+];
+
+function toCanonicalAmount(key: string, value: number, unit: string): number {
+  const lower = unit.toLowerCase();
+  if (key === 'Ca' || key === 'P') {
+    if (lower === 'mg') return value / 1000;
+    return value;
+  }
+  if (lower === 'mcg' || lower === 'µg' || lower === 'ug') return value / 1000;
+  return value;
+}
+
+export function parseDogDoseFromLabel(lines: string[]): {
+  amountsPerServing: Record<string, number>;
+  servingsPerDay: number | null;
+  organicSelenium: boolean;
+} | null {
+  const text = lines.join('\n');
+  if (!text.trim()) return null;
+  const amountsPerServing: Record<string, number> = {};
+  for (const row of NUTRIENT_PATTERNS) {
+    const match = text.match(row.pattern);
+    if (!match) continue;
+    amountsPerServing[row.key] = toCanonicalAmount(row.key, Number(match[1].replace(',', '.')), match[2]);
+  }
+  if (Object.keys(amountsPerServing).length === 0) return null;
+  let servingsPerDay: number | null = null;
+  const daily = text.match(/(\d+(?:[.,]\d+)?)\s*(?:chew|tablet|soft chew|scoop|packet|capsule|ml|teaspoon)s?\s*(?:per day|daily|a day|each day)/i)
+    ?? text.match(/(?:give|feed)\s+(\d+(?:[.,]\d+)?)\s*(?:chew|tablet|scoop|packet|capsule)/i);
+  if (daily) servingsPerDay = Number(daily[1].replace(',', '.'));
+  else if (/once daily|once a day|daily/i.test(text)) servingsPerDay = 1;
+  return {
+    amountsPerServing,
+    servingsPerDay,
+    organicSelenium: /selenomethionine|selenium yeast|organic selenium/i.test(text),
+  };
+}
+
+export function applyInstantDoseCheck(
+  base: DogGrade,
+  weightLbs: number | null,
+  parsed: ReturnType<typeof parseDogDoseFromLabel>,
+): DogGrade {
+  if (base === 'Not rated yet' || weightLbs == null || !parsed || parsed.servingsPerDay == null) return base;
+  const group = dogWeightGroup(weightLbs);
+  const ends = DOG_WEIGHT_GROUPS.find((row) => row.id === group)?.ends ?? [];
+  let worstPercent = -1;
+  for (const atLb of ends) {
+    const kg = atLb * 0.45359237;
+    const energy = 130 * kg ** 0.75;
+    for (const [nutrient, amount] of Object.entries(parsed.amountsPerServing)) {
+      const limit = limitFor(nutrient, parsed.organicSelenium);
+      if (!limit) continue;
+      const daily = amount * parsed.servingsPerDay;
+      const allowed = limit * (energy / 1000);
+      worstPercent = Math.max(worstPercent, (daily / allowed) * 100);
+    }
+  }
+  if (worstPercent < 0) return base;
+  if (worstPercent > 100) return 'Not clean';
+  if (worstPercent >= 50 && base === 'Clean') return 'Usable';
+  return base;
 }

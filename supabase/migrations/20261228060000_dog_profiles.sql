@@ -120,22 +120,28 @@ create table if not exists public.dog_instant_grade_tally (
   unique (user_id, dedupe_key)
 );
 
+create table if not exists public.dog_review_inbox (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  profile_id uuid,
+  product_name text,
+  brand_name text,
+  inactive_lines text[] not null default '{}',
+  verdict text,
+  front_photo_path text,
+  ingredients_photo_path text,
+  facts_photo_path text,
+  status text not null default 'inbox',
+  created_at timestamptz not null default now()
+);
+
 alter table public.dog_unlocked_token_queue enable row level security;
 alter table public.dog_instant_grade_tally enable row level security;
+alter table public.dog_review_inbox enable row level security;
 
-drop policy if exists "Dog review names are private" on public.dog_unlocked_token_queue;
-create policy "Dog review names are private"
-  on public.dog_unlocked_token_queue for all
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
-
-drop policy if exists "Dog grade tally is private" on public.dog_instant_grade_tally;
-create policy "Dog grade tally is private"
-  on public.dog_instant_grade_tally for all
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
-
-revoke all on public.dog_unlocked_token_queue from public, anon;
-revoke all on public.dog_instant_grade_tally from public, anon;
-grant select, insert, update, delete on public.dog_unlocked_token_queue to authenticated;
-grant select, insert, update, delete on public.dog_instant_grade_tally to authenticated;
+revoke all on public.dog_unlocked_token_queue from public, anon, authenticated;
+revoke all on public.dog_instant_grade_tally from public, anon, authenticated;
+revoke all on public.dog_review_inbox from public, anon, authenticated;
+grant all on public.dog_unlocked_token_queue to service_role;
+grant all on public.dog_instant_grade_tally to service_role;
+grant all on public.dog_review_inbox to service_role;

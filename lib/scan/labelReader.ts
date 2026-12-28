@@ -62,16 +62,19 @@ export function parseRead(raw: string): LabelRead | null {
   }
 }
 
-export function labelReaderMessages(frontUrl: string, ingredientsUrl: string, extraUrl = '') {
+const DOG_READER_NOTE =
+  'A dog profile is active. Pet and dog medicines and supplements are in scope. Still return brand, productName, form, count, category, actives, and inactiveLines for those products, including every ingredient printed on the label. Set outOfScope true only when the product is clearly a human medicine or supplement, or another non-dog product. If it is a human product, set outOfScope true and outOfScopeCategory other.';
+
+export function labelReaderMessages(frontUrl: string, ingredientsUrl: string, extraUrl = '', dogMode = false) {
   const images = [frontUrl, ingredientsUrl, extraUrl].filter((url, index, list) => {
     return (url.startsWith('data:image/') || url.startsWith('http')) && list.indexOf(url) === index;
   });
   return [
-    { role: 'system' as const, content: LABEL_READER_SYSTEM },
+    { role: 'system' as const, content: dogMode ? `${LABEL_READER_SYSTEM} ${DOG_READER_NOTE}` : LABEL_READER_SYSTEM },
     {
       role: 'user' as const,
       content: [
-        { type: 'text' as const, text: LABEL_READER_USER },
+        { type: 'text' as const, text: dogMode ? `${LABEL_READER_USER} ${DOG_READER_NOTE}` : LABEL_READER_USER },
         ...images.map((url) => ({ type: 'image_url' as const, image_url: { url } })),
       ],
     },

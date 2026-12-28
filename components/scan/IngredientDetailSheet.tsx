@@ -89,16 +89,44 @@ export default function IngredientDetailSheet({
   ingredient,
   form,
   onClose,
+  dogCard,
 }: {
   ingredient: IngredientFlag;
   form?: string;
   onClose: () => void;
+  dogCard?: {
+    name: string;
+    role: string;
+    grade: ShopperGrade;
+    whatItIs: string;
+    why: string;
+    risks: string[];
+    doseNote: string | null;
+    opacityNote: string | null;
+    flagNote: string | null;
+    sources: { label: string; url: string }[];
+  } | null;
 }) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const why = ingredientWhy(ingredient);
-  const detail = ingredientDetail(ingredient, form, why.body);
+  const humanDetail = ingredientDetail(ingredient, form, why.body);
+  const detail = dogCard ? {
+    ...humanDetail,
+    name: dogCard.name,
+    role: dogCard.role,
+    grade: dogCard.grade,
+    whatItIs: dogCard.whatItIs,
+    whyHeading: dogCard.grade === 'Not clean' ? 'WHY IT\'S NOT CLEAN' : dogCard.grade === 'Usable' ? 'WHY IT\'S USABLE' : 'WHY IT\'S CLEAN',
+    whyBody: dogCard.why,
+    risks: dogCard.risks,
+    opacity: Boolean(dogCard.opacityNote),
+    countsTowardStack: false,
+    comparison: null,
+    sources: dogCard.sources.map((source) => ({ chip: source.label, name: source.label, href: source.url })),
+    labelDatabaseNote: null,
+  } : humanDetail;
   const theme = sheetTheme(detail.grade);
 
   useEffect(() => {
@@ -245,7 +273,28 @@ export default function IngredientDetailSheet({
           ) : null}
         </section>
 
-        {detail.opacity ? (
+        {dogCard?.doseNote ? (
+          <section style={{ marginTop: '0.95rem' }}>
+            <h3 style={sectionLabel}>DOSE NOTE</h3>
+            <p style={bodyText}>{dogCard.doseNote}</p>
+          </section>
+        ) : null}
+
+        {dogCard?.opacityNote ? (
+          <section style={{ marginTop: '0.95rem' }}>
+            <h3 style={sectionLabel}>LABEL NOTE</h3>
+            <p style={bodyText}>{dogCard.opacityNote}</p>
+          </section>
+        ) : null}
+
+        {dogCard?.flagNote ? (
+          <section style={{ marginTop: '0.95rem' }}>
+            <h3 style={sectionLabel}>FLAG NOTE</h3>
+            <p style={bodyText}>{dogCard.flagNote}</p>
+          </section>
+        ) : null}
+
+        {detail.opacity && !dogCard ? (
           <section style={{
             marginTop: '0.9rem',
             background: theme.chipBackground,

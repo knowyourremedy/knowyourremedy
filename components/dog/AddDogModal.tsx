@@ -1,9 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { refreshFamily } from '@/lib/account/familyStore';
+import { chooseFamilyProfile, refreshFamily } from '@/lib/account/familyStore';
 import { supabase } from '@/lib/supabase';
-import { missingRelation } from '@/lib/account/devices';
 
 const DOG = '#46627a';
 
@@ -29,23 +28,21 @@ export default function AddDogModal({
     if (!canSave) return;
     setSaving(true);
     setError(null);
-    const row = { user_id: userId, name: name.trim(), relationship: 'dog', weight_lbs: pounds };
-    let inserted = await supabase.from('family_profiles').insert(row).select('id').single();
-    if (inserted.error && missingRelation(inserted.error)) {
-      inserted = await supabase.from('family_profiles').insert({ user_id: userId, name: row.name, relationship: 'dog' }).select('id').single();
-    }
+    const inserted = await supabase
+      .from('family_profiles')
+      .insert({ user_id: userId, name: name.trim(), relationship: 'dog', weight_lbs: pounds })
+      .select('id')
+      .single();
     setSaving(false);
     if (inserted.error || !inserted.data?.id) {
-      setError(inserted.error?.message || 'Dog Cabinet could not be created.');
+      setError(inserted.error?.message?.includes('weight_lbs')
+        ? 'Dog weight needs the dog profile update before a Cabinet can be created.'
+        : (inserted.error?.message || 'Dog Cabinet could not be created.'));
       return;
     }
-    try {
-      window.localStorage.setItem(`kyr_dog_weight:${inserted.data.id}`, String(pounds));
-    } catch {
-      // Weight still lives on the profile when the column is available.
-    }
     await refreshFamily(userId);
-    onSaved(inserted.data.id, row.name);
+    chooseFamilyProfile(inserted.data.id);
+    onSaved(inserted.data.id, name.trim());
   }
 
   return (

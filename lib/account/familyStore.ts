@@ -138,37 +138,30 @@ export async function refreshFamily(userId: string | null): Promise<void> {
     return;
   }
   try {
-    const { data, error } = await withTimeout(
-      supabase
-        .from('family_profiles')
-        .select('id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs, dog_notice_ack_at')
-        .eq('user_id', userId)
-        .order('created_at', { ascending: true }),
-      8000,
-    );
-    if (error) {
-      const fallback = await withTimeout(
+    const selects = [
+      'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs, dog_notice_ack_at',
+      'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs',
+      'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at',
+      'id, name, created_at, date_of_birth, relationship, is_pregnant',
+    ];
+    let data: FamilyProfile[] | null = null;
+    let error: { message?: string } | null = null;
+    for (const columns of selects) {
+      const result = await withTimeout(
         supabase
           .from('family_profiles')
-          .select('id, name, created_at, date_of_birth, relationship, is_pregnant')
+          .select(columns)
           .eq('user_id', userId)
           .order('created_at', { ascending: true }),
         8000,
       );
-      if (fallback.error) {
-        snapshot = { ready: true, userId, profiles: [], activeId: null };
-        emit();
-        return;
-      }
-      const fallbackProfiles = (fallback.data ?? []) as FamilyProfile[];
-      if (fallbackProfiles.length > 0 && !fallbackProfiles.some((profile) => profile.relationship === 'self')) {
-        const created = await ensureOwnerCabinet(userId);
-        if (created) {
-          await refreshFamily(userId);
-          return;
-        }
-      }
-      applyProfiles(userId, fallbackProfiles);
+      data = (result.data ?? null) as FamilyProfile[] | null;
+      error = result.error;
+      if (!error) break;
+    }
+    if (error) {
+      snapshot = { ready: true, userId, profiles: [], activeId: null };
+      emit();
       return;
     }
     const profiles = (data ?? []) as FamilyProfile[];
@@ -247,6 +240,31 @@ export function chooseFamilyProfile(profileId: string) {
   writeStored(snapshot.userId, profileId);
   snapshot = { ...snapshot, activeId: profileId };
   emit();
+}
+
+export async function acknowledgeDogNotice(userId: string, profileId: string): Promise<boolean> {
+  const { error } = await supabase
+    .from('family_profiles')
+    .update({ dog_notice_ack_at: new Date().toISOString() })
+    .eq('id', profileId)
+    .eq('user_id', userId);
+  if (error) return false;
+  await refreshFamily(userId);
+  return true;
+}
+
+export async function updateDogProfile(userId: string, profileId: string, name: string, weightLbs: number): Promise<boolean> {
+  const trimmed = normalizeProfileName(name);
+  if (!trimmed || !Number.isFinite(weightLbs) || weightLbs <= 0) return false;
+  const { error } = await supabase
+    .from('family_profiles')
+    .update({ name: trimmed, weight_lbs: weightLbs })
+    .eq('id', profileId)
+    .eq('user_id', userId)
+    .eq('relationship', 'dog');
+  if (error) return false;
+  await refreshFamily(userId);
+  return true;
 }
 
 export function noteFamilyProfileDeleted(profileId: string) {

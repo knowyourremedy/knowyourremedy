@@ -62,6 +62,20 @@ type Props = {
   masterCapture?: InstantGradeMasterCapture;
   showDeals?: boolean;
   onSeeDeal?: (productId: string) => void;
+  dogMode?: boolean;
+  dogNotRated?: boolean;
+  dogCards?: Record<string, {
+    name: string;
+    role: string;
+    grade: 'Clean' | 'Usable' | 'Not clean';
+    whatItIs: string;
+    why: string;
+    risks: string[];
+    doseNote: string | null;
+    opacityNote: string | null;
+    flagNote: string | null;
+    sources: { label: string; url: string }[];
+  }>;
 };
 
 function riskDotColor(level: RiskLevel): string {
@@ -1081,6 +1095,9 @@ export default function PostScanProductScreen({
   masterCapture,
   showDeals = false,
   onSeeDeal,
+  dogMode = false,
+  dogNotRated = false,
+  dogCards,
 }: Props) {
   const [savedLocal, setSavedLocal] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -1105,10 +1122,10 @@ export default function PostScanProductScreen({
     () => packsOnSearchTile(catalog, record.id),
     [catalog, record.id],
   );
-  const label = VERDICT_LABELS[record.verdict];
-  const color = VERDICT_COLORS[record.verdict];
-  const typeColor = VERDICT_TYPE_COLORS[record.verdict];
-  const subline = VERDICT_SUBLINES[record.verdict];
+  const label = dogNotRated ? 'Not rated yet' : VERDICT_LABELS[record.verdict];
+  const color = dogNotRated ? '#6b756f' : VERDICT_COLORS[record.verdict];
+  const typeColor = dogNotRated ? '#ffffff' : VERDICT_TYPE_COLORS[record.verdict];
+  const subline = dogNotRated ? null : VERDICT_SUBLINES[record.verdict];
   const [gradeFlash, setGradeFlash] = useState<'on' | 'out' | 'off'>('on');
   const catalogFront = catalogHistoryFront(record);
 
@@ -1188,7 +1205,7 @@ export default function PostScanProductScreen({
         style={{
           flex: 1,
           minWidth: 0,
-          background: BRAND_GREEN,
+          background: dogMode ? '#46627a' : BRAND_GREEN,
           color: '#fff',
           border: 'none',
           borderRadius: 12,
@@ -1404,9 +1421,9 @@ export default function PostScanProductScreen({
           ) : null}
         </div> : null}
 
-        {showDeals && sale ? <OnSaleStrip offer={sale} onSee={() => onSeeDeal?.(record.id)} /> : null}
+        {showDeals && sale && !dogMode ? <OnSaleStrip offer={sale} onSee={() => onSeeDeal?.(record.id)} /> : null}
 
-        {!omitAlternatives && (record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
+        {!dogMode && !omitAlternatives && (record.verdict !== 'clean' || (record.cleanAlternatives?.length ?? 0) > 0) && (
           <AlternativesBlock
             record={record}
             catalog={catalog}
@@ -1426,6 +1443,7 @@ export default function PostScanProductScreen({
         <IngredientDetailSheet
           ingredient={detailIngredient}
           form={record.form}
+          dogCard={dogCards?.[detailIngredient.name] ?? null}
           onClose={() => setDetailIngredient(null)}
         />
       ) : null}

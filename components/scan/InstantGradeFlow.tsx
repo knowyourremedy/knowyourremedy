@@ -28,7 +28,9 @@ import { fileToOcrJpeg } from '@/lib/scan/prepareUpload';
 import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
 import { touchLastActive } from '@/lib/account/lastActive';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, type ConfirmCandidate } from '@/lib/scan/gradeRules';
-import { gradeDogLabelLines } from '@/lib/scan/dog/dogGrade';
+import { applyInstantDoseCheck, gradeDogLabelLines, parseDogDoseFromLabel } from '@/lib/scan/dog/dogGrade';
+import { loadDogCatalog, dogCatalogMatch } from '@/lib/scan/dog/dogCatalog';
+import { lookupDogIngredient } from '@/lib/scan/dog/dogCatalog';
 import { readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence } from '@/lib/scan/instantGrade';
 import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 import { instantGradePanel, instantGradePhotoNote, instantGradeRecord, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
@@ -103,10 +105,11 @@ async function preparedPhotos(photos: Photos): Promise<Photos> {
   return { front, ingredients, facts };
 }
 
-async function readLabel(photos: Photos, headers: HeadersInit, upc: string): Promise<ReadOutcome> {
+async function readLabel(photos: Photos, headers: HeadersInit, upc: string, dogMode = false): Promise<ReadOutcome> {
   const body = new FormData();
   const frontShot = photos.front || photos.ingredients;
   body.set('barcode', upc);
+  if (dogMode) body.set('dog', '1');
   body.set('front', dataUrlToFile(frontShot, 'front.jpg'));
   body.set('facts', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
   if (photos.facts) body.set('supplement', dataUrlToFile(photos.facts, 'facts.jpg'));
@@ -214,11 +217,8 @@ async function savePrivateInbox(
   body.set('ingredients', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
   if (photos.facts) body.set('facts', dataUrlToFile(photos.facts, 'facts.jpg'));
   if (dogMode) {
-    await fetch('/api/dog/instant-grade', {
-      method: 'POST',
-      headers: { ...headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ productName: meta.productName, brand: meta.brand, verdict, unknown: meta.unknown, profileId: window.sessionStorage.getItem('kyr_dog_profile_id') }),
-    });
+    body.set('profileId', window.sessionStorage.getItem('kyr_dog_profile_id') ?? '');
+    await fetch('/api/dog/instant-grade', { method: 'POST', headers, body });
     return;
   }
   const response = await fetch('/api/instant-grade', { method: 'POST', headers, body });
@@ -252,6 +252,7 @@ export default function InstantGradeFlow({
   entry = 'camera',
   onToggleSaved,
   dogMode = false,
+  dogWeightLbs = null,
   onDogProduct,
 }: {
   upc: string;
@@ -268,7 +269,8 @@ export default function InstantGradeFlow({
   entry?: 'camera' | 'screenshots';
   onToggleSaved?: (id: string) => boolean | 'picker';
   dogMode?: boolean;
-  onDogProduct?: (productName: string) => void;
+  dogWeightLbs?: number | null;
+  onDogProduct?: (productName: string, brandName?: string) => void;
 }) {
   const [step, setStep] = useState<Step>(entry === 'screenshots' ? 'upload' : 'front');
   const [photos, setPhotos] = useState<Photos | null>(null);
@@ -316,7 +318,8 @@ export default function InstantGradeFlow({
     const thumb = await compressFrontThumbnail(thumbSource).catch(() => thumbSource);
     try {
       if (headers) {
-        const outcome = await readLabel(photosForRead, headers, upc);
+        if (dogMode) await loadDogCatalog();
+        const outcome = await readLabel(photosForRead, headers, upc, dogMode);
         if (outcome.status !== 'ok') {
           if (entry === 'screenshots') {
             try {
@@ -347,8 +350,8 @@ export default function InstantGradeFlow({
         linkRef = outcome.linkRef;
         if (read) {
           const digits = normalizeBarcode(upc);
-          if (read.outOfScope) {
-            if (!dogMode && read.outOfScopeCategory === 'pet' && onDogProduct) onDogProduct(read.productName || 'This product');
+          if (read.outOfScope && !(dogMode && (read.outOfScopeCategory === 'pet' || read.inactiveLines.length > 0 || read.actives.length > 0))) {
+            if (!dogMode && read.outOfScopeCategory === 'pet' && onDogProduct) onDogProduct(read.productName || 'This product', read.brand);
             setOutOfScopeCard({
               category: read.outOfScopeCategory,
               productName: read.productName,
@@ -376,7 +379,20 @@ export default function InstantGradeFlow({
               body: JSON.stringify({ barcode: digits }),
             }).catch(() => undefined);
           }
-          const match = confidentCatalogMatch(catalog, {
+          if (dogMode && read.outOfScope && read.outOfScopeCategory !== 'pet') {
+            setReadMiss(null);
+            setBusy(false);
+            setStep('result');
+            setUnknown(['This is a human product. Dog profiles grade dog medicines and supplements.']);
+            return;
+          }
+          const dogHit = dogMode ? dogCatalogMatch(read.productName ?? '') : null;
+          if (dogHit) {
+            setBusy(false);
+            onCatalogMatch(`dog:${dogHit.id}`);
+            return;
+          }
+          const match = dogMode ? null : confidentCatalogMatch(catalog, {
             brand: read.brand ?? '',
             productName: read.productName ?? '',
             form: read.form ?? '',
@@ -418,16 +434,18 @@ export default function InstantGradeFlow({
           };
           const result = dogMode
             ? (() => {
-              const dog = gradeDogLabelLines(read.inactiveLines);
+              const dog = gradeDogLabelLines([...read.actives, ...read.inactiveLines]);
+              const dose = parseDogDoseFromLabel([...read.actives, ...read.inactiveLines, read.count ?? '', read.form ?? '']);
+              const grade = applyInstantDoseCheck(dog.grade, dogWeightLbs, dose);
               return {
-                graded: !dog.blocked,
-                verdict: dog.grade === 'Clean' ? 'clean' as const : dog.grade === 'Usable' ? 'caution' as const : dog.grade === 'Not clean' ? 'avoid' as const : null,
+                graded: !dog.blocked && grade !== 'Not rated yet',
+                verdict: grade === 'Clean' ? 'clean' as const : grade === 'Usable' ? 'caution' as const : grade === 'Not clean' ? 'avoid' as const : null,
                 unknown: dog.unknown,
                 readFailures: [] as string[],
                 unsettled: [] as string[],
                 confirmCandidate: null,
-                flags: [],
-                honestNote: dog.blocked ? 'Not rated yet' : dog.grade,
+                flags: dog.rows.map((row) => ({ name: row.displayName, riskLevel: row.grade === 'Not clean' ? 'high' as const : row.grade === 'Usable' ? 'moderate' as const : 'cleared' as const, why: row.card.why, source: row.card.role })),
+                honestNote: dog.blocked ? 'Not rated yet' : grade,
               };
             })()
             : instantGradeFromLines(read.inactiveLines, read.unclear, read.form, {
@@ -466,7 +484,7 @@ export default function InstantGradeFlow({
       setStep('result');
       return;
     }
-    const id = `${upc}-${Date.now()}`;
+    const id = `${dogMode ? 'dog:' : ''}${upc}-${Date.now()}`;
     const at = new Date().toISOString();
     void touchLastActive();
     setScannedAt(at);
@@ -484,7 +502,7 @@ export default function InstantGradeFlow({
       ...(gradeNoteText ? { honestNote: gradeNoteText } : {}),
       ...(graded ? {} : { blocked: blockedLines }),
     });
-    if (headers && linkRef) await considerBarcodeLink(headers, linkRef, isMaster);
+    if (headers && linkRef && !dogMode) await considerBarcodeLink(headers, linkRef, isMaster);
     if (headers) {
       try {
         await savePrivateInbox(photosForRead, upc, graded, lines, headers, dogMode, {
@@ -740,7 +758,25 @@ export default function InstantGradeFlow({
           photoNote={instantGradePhotoNote(gradedScan)}
           onSearchCatalog={onSearchCatalog}
           onScanAnother={onClose}
-          masterCapture={masterCapture}
+          masterCapture={dogMode ? undefined : masterCapture}
+          dogMode={dogMode}
+          omitAlternatives={dogMode}
+          dogCards={dogMode ? Object.fromEntries((gradedRecord.inactiveIngredients ?? []).flatMap((flag) => {
+            const row = lookupDogIngredient(flag.name);
+            if (!row || row.grade === 'Not rated yet') return [];
+            return [[flag.name, {
+              name: row.displayName,
+              role: row.card.role,
+              grade: row.grade,
+              whatItIs: row.card.whatItIs,
+              why: row.card.why,
+              risks: row.card.risks,
+              doseNote: row.card.doseNote,
+              opacityNote: row.card.opacityNote,
+              flagNote: row.card.flagNote,
+              sources: row.card.sources.map((source) => ({ label: source.label, url: source.url })),
+            }]];
+          })) : undefined}
           showDeals={showDeals}
           onSeeDeal={onSeeDeal}
         />

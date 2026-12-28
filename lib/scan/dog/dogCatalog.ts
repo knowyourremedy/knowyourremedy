@@ -1,6 +1,3 @@
-import ingredientFile from '@/data/dog/dog-ingredients.json';
-import productFile from '@/data/dog/dog-products.json';
-
 export type DogGrade = 'Clean' | 'Usable' | 'Not clean' | 'Not rated yet';
 
 export type DogSource = { label: string; name: string; url: string; urlStatus?: string };
@@ -41,6 +38,8 @@ export type DogProduct = {
   form: string | null;
   sizeOrCount: string | null;
   category: string | null;
+  barcode: string | null;
+  imageUrl: string | null;
   ingredientsVerbatim: string;
   ingredients: { canonicalName: string; id: string }[];
   grade: DogGrade;
@@ -57,25 +56,23 @@ export type DogProduct = {
   };
 };
 
-type IngredientFile = { ingredients: DogIngredient[]; standingRuleCards: DogIngredient[] };
-type ProductFile = { products: DogProduct[]; doseCheck: { limitsPer1000kcalME: Record<string, number>; organicSeleniumLimitMg: number } };
+export type DogCatalogPayload = {
+  ingredients: DogIngredient[];
+  standingRuleCards: DogIngredient[];
+  products: DogProduct[];
+  doseLimits: Record<string, number>;
+  organicSeleniumLimit: number;
+};
 
-const ingredients = ingredientFile as unknown as IngredientFile;
-const products = productFile as unknown as ProductFile;
+type BoundCatalog = DogCatalogPayload & {
+  byId: Map<string, DogIngredient>;
+  productsById: Map<string, DogProduct>;
+  productsByBarcode: Map<string, DogProduct>;
+  locks: Map<string, DogIngredient>;
+};
 
-export const DOG_INGREDIENTS = ingredients.ingredients;
-export const DOG_STANDING_CARD = ingredients.standingRuleCards[0];
-export const DOG_PRODUCTS = products.products;
-export const DOG_DOSE_LIMITS = products.doseCheck.limitsPer1000kcalME;
-export const DOG_ORGANIC_SELENIUM_LIMIT = products.doseCheck.organicSeleniumLimitMg;
-
-export function dogIngredientById(id: string): DogIngredient | undefined {
-  return DOG_INGREDIENTS.find((row) => row.id === id);
-}
-
-export function dogProductById(id: string): DogProduct | undefined {
-  return DOG_PRODUCTS.find((row) => row.id === id);
-}
+let bound: BoundCatalog | null = null;
+let loading: Promise<void> | null = null;
 
 export function normalizeDogName(value: string): string {
   return value
@@ -86,28 +83,184 @@ export function normalizeDogName(value: string): string {
     .trim();
 }
 
-const LOCKS = new Map<string, DogIngredient>();
-for (const row of DOG_INGREDIENTS) {
-  const canonical = normalizeDogName(row.canonicalName);
-  if (canonical) LOCKS.set(canonical, row);
-}
-for (const row of DOG_INGREDIENTS) {
-  for (const name of row.aliases) {
-    const key = normalizeDogName(name);
-    if (key && !LOCKS.has(key)) LOCKS.set(key, row);
-  }
-}
-for (const name of DOG_STANDING_CARD.aliases) {
-  const key = normalizeDogName(name);
-  if (key && !LOCKS.has(key)) LOCKS.set(key, DOG_STANDING_CARD);
+function asIngredient(row: DogIngredient): DogIngredient {
+  return {
+    ...row,
+    aliases: row.aliases ?? [],
+    marker: row.marker ?? null,
+    blocksGrading: row.blocksGrading === true || row.grade === 'Not rated yet',
+    mappedTo: row.mappedTo ?? null,
+    stack3: row.stack3 ?? { substanceKey: null, realReasonUsable: false, realReason: null },
+  };
 }
 
+export function bindDogCatalog(payload: DogCatalogPayload): void {
+  const ingredients = payload.ingredients.map(asIngredient);
+  const standingRuleCards = payload.standingRuleCards.map(asIngredient);
+  const products = payload.products;
+  const byId = new Map<string, DogIngredient>();
+  for (const row of ingredients) byId.set(row.id, row);
+  for (const row of standingRuleCards) byId.set(row.id, row);
+  const locks = new Map<string, DogIngredient>();
+  const remember = (key: string, row: DogIngredient) => {
+    if (!key) return;
+    const current = locks.get(key);
+    if (!current || (current.blocksGrading && !row.blocksGrading)) locks.set(key, row);
+  };
+  for (const row of ingredients) remember(normalizeDogName(row.canonicalName), row);
+  for (const row of ingredients) {
+    for (const name of row.aliases) remember(normalizeDogName(name), row);
+  }
+  for (const row of standingRuleCards) {
+    const canonical = normalizeDogName(row.canonicalName);
+    if (canonical && !locks.has(canonical)) locks.set(canonical, row);
+    for (const name of row.aliases) {
+      const key = normalizeDogName(name);
+      if (key && !locks.has(key)) locks.set(key, row);
+    }
+  }
+  const productsById = new Map(products.map((product) => [product.id, product]));
+  const productsByBarcode = new Map<string, DogProduct>();
+  for (const product of products) {
+    const digits = (product.barcode ?? '').replace(/\D/g, '');
+    if (digits.length >= 8) productsByBarcode.set(digits, product);
+  }
+  bound = {
+    ingredients,
+    standingRuleCards,
+    products,
+    doseLimits: payload.doseLimits,
+    organicSeleniumLimit: payload.organicSeleniumLimit,
+    byId,
+    productsById,
+    productsByBarcode,
+    locks,
+  };
+}
+
+export function dogCatalogReady(): boolean {
+  return bound != null;
+}
+
+function catalog(): BoundCatalog {
+  if (!bound) throw new Error('Dog catalog is not loaded.');
+  return bound;
+}
+
+export function dogIngredients(): DogIngredient[] {
+  return catalog().ingredients;
+}
+
+export function dogStandingCards(): DogIngredient[] {
+  return catalog().standingRuleCards;
+}
+
+export function dogProducts(): DogProduct[] {
+  return catalog().products;
+}
+
+export function dogDoseLimits(): Record<string, number> {
+  return catalog().doseLimits;
+}
+
+export function dogOrganicSeleniumLimit(): number {
+  return catalog().organicSeleniumLimit;
+}
+
+export function dogIngredientById(id: string): DogIngredient | undefined {
+  return catalog().byId.get(id);
+}
+
+export function dogProductById(id: string): DogProduct | undefined {
+  return catalog().productsById.get(id);
+}
+
+const SALT = /\b(citrate|gluconate|oxide|sulfate|sulphate|picolinate|ascorbate|carbonate|chloride|lactate|fumarate|glycinate|bisglycinate|proteinate|chelate|mononitrate|hydrochloride|hcl)\b/g;
+
+const SYNONYMS: Array<[RegExp, string]> = [
+  [/\bdried\s+(.+?)\s+fermentation product\b/i, '$1'],
+  [/\bnatural\s+(.+?)\s+type flavoring\b/i, 'natural $1 flavor'],
+  [/\bnatural\s+(.+?)\s+flavoring\b/i, 'natural $1 flavor'],
+  [/^same$/i, 'SAMe (S-adenosylmethionine)'],
+  [/\bmedium chain triglycerides\b/i, 'mct'],
+  [/\bcollage?n\b/i, 'collagen / bone broth'],
+  [/\bzeaxanthin\b/i, 'carotenoids (lutein/astaxanthin/zeaxanthin)'],
+  [/\b(.+?)\s+flavoring\b/i, 'natural $1 flavor'],
+  [/\b(wild alaskan )?salmon oil\b/i, 'fish oil'],
+  [/\bpollock oil\b/i, 'fish oil'],
+  [/\b(eicosapentaenoic acid|docosahexaenoic acid|epa|dha)\b/i, 'omega-3 fatty acids (EPA/DHA)'],
+  [/\bsodium chondroitin sulfate\b/i, 'chondroitin sulfate'],
+  [/\bcollagen peptides?\b/i, 'collagen / bone broth'],
+  [/\bwhey protein\b/i, 'dairy (milk/whey/casein/cheese)'],
+  [/\bsaccharomyces cerevisiae\b/i, 'saccharomyces / yeast fermentate (postbiotic)'],
+  [/\bavocado\/?soybean unsaponifiables\b/i, 'avocado/soybean unsaponifiables (ASU)'],
+  [/\bnon-?fat dry milk\b/i, 'dairy (milk/whey/casein/cheese)'],
+];
+
 export function lookupDogIngredient(name: string): DogIngredient | null {
-  return LOCKS.get(normalizeDogName(name)) ?? null;
+  const key = normalizeDogName(name);
+  if (!key) return null;
+  const exact = catalog().locks.get(key);
+  if (exact) return exact;
+  for (const [pattern, replacement] of SYNONYMS) {
+    if (!pattern.test(name) && !pattern.test(key)) continue;
+    const mapped = normalizeDogName(name.replace(pattern, replacement));
+    const hit = catalog().locks.get(mapped) ?? catalog().locks.get(normalizeDogName(replacement));
+    if (hit) return hit;
+  }
+  const stripped = key
+    .replace(/\b(supplement|powder|dried|organic|certified)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (stripped && stripped !== key) {
+    const hit = catalog().locks.get(stripped);
+    if (hit) return hit;
+  }
+  const saltless = stripped.replace(SALT, ' ').replace(/\s+/g, ' ').trim();
+  if (saltless && saltless !== stripped) {
+    const hit = catalog().locks.get(saltless);
+    if (hit) return hit;
+  }
+  let best: DogIngredient | null = null;
+  let bestLen = 0;
+  for (const [lock, row] of catalog().locks) {
+    if (lock.length < 4 || lock.length <= bestLen) continue;
+    if (
+      key === lock
+      || key.startsWith(`${lock} `)
+      || key.endsWith(` ${lock}`)
+      || (key.length >= 6 && (lock.endsWith(` ${key}`) || lock.startsWith(`${key} `)))
+    ) {
+      best = row;
+      bestLen = lock.length;
+    }
+  }
+  return best;
 }
 
 export function dogCatalogMatch(productName: string): DogProduct | null {
   const key = normalizeDogName(productName);
   if (!key) return null;
-  return DOG_PRODUCTS.find((product) => normalizeDogName(product.name) === key || normalizeDogName(`${product.brand} ${product.name}`) === key) ?? null;
+  return catalog().products.find((product) => normalizeDogName(product.name) === key || normalizeDogName(`${product.brand} ${product.name}`) === key) ?? null;
+}
+
+export function dogProductByBarcode(barcode: string): DogProduct | null {
+  const digits = barcode.replace(/\D/g, '');
+  if (digits.length < 8) return null;
+  return catalog().productsByBarcode.get(digits) ?? null;
+}
+
+export async function loadDogCatalog(): Promise<void> {
+  if (bound) return;
+  if (!loading) {
+    loading = fetch('/api/dog/catalog')
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Dog catalog could not be loaded.');
+        bindDogCatalog(await response.json() as DogCatalogPayload);
+      })
+      .finally(() => {
+        loading = null;
+      });
+  }
+  await loading;
 }

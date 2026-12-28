@@ -1,0 +1,167 @@
+import { lookupDogIngredient, normalizeDogName } from '@/lib/scan/dog/dogCatalog';
+
+const HEADER = /^(ingredients?|inactive ingredients?|other ingredients?|active ingredients?|actives|inactives|product facts|guaranteed analysis|calorie content|each (soft )?chew contains|each chewable tablet contains|facts panel text)\b[:\s|]*/i;
+const SKIP = /^(crude (protein|fat|fiber)|moisture|ash|calorie content|kcal|guaranteed analysis|product facts|total omega|omega-?3s?|epa\b|dha\b|eta\b|small to medium dogs|large dogs|contains \d+% moisture|per \d|each chew|calculated|above ingredients|powered by|yielding|brush buddies)\b/i;
+const AMOUNT_ONLY = /^\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|ppm|kcal)?(?:\s*[▲▼†‡*])?$/i;
+const HTMLISH = /svg|aria-|x-show|@click|isExpanded|class=/i;
+const AMOUNT = /(?:\s*[-–—:]\s*|\s+)\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|million cfu|billion cfu|ppm)\b.*$/i;
+const TRAILING_AMOUNT = /\s+\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|iu|%|ppm)\b.*$/i;
+
+function splitTopLevel(text: string): string[] {
+  const parts: string[] = [];
+  let current = '';
+  let depth = 0;
+  for (const char of text) {
+    if (char === '(' || char === '[' || char === '{') depth += 1;
+    if ((char === ')' || char === ']' || char === '}') && depth > 0) depth -= 1;
+    if ((char === ',' || char === '|' || char === ';') && depth === 0) {
+      if (current.trim()) parts.push(current.trim());
+      current = '';
+      continue;
+    }
+    current += char;
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+function nestedGroups(value: string): string[] {
+  const groups: string[] = [];
+  let depth = 0;
+  let start = -1;
+  for (let i = 0; i < value.length; i += 1) {
+    const char = value[i];
+    if (char === '(' || char === '[' || char === '{') {
+      if (depth === 0) start = i + 1;
+      depth += 1;
+    } else if ((char === ')' || char === ']' || char === '}') && depth > 0) {
+      depth -= 1;
+      if (depth === 0 && start >= 0) {
+        groups.push(value.slice(start, i));
+        start = -1;
+      }
+    }
+  }
+  return groups;
+}
+
+function stripAmount(value: string): string {
+  return value.replace(AMOUNT, '').replace(TRAILING_AMOUNT, '').replace(/\s+/g, ' ').trim();
+}
+
+function stripMarks(value: string): string {
+  return value.replace(/[®™▴]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function looksLikeBlend(value: string): boolean {
+  return /\b(blend|proprietary|complex|formula)\b/i.test(value) || nestedGroups(value).some((group) => group.includes(','));
+}
+
+function candidatesFor(raw: string): string[] {
+  const cleaned = stripMarks(stripAmount(raw.replace(HEADER, '')));
+  if (!cleaned) return [];
+  const withoutParens = cleaned.replace(/[\(\[][^\)\]]*[\)\]]/g, ' ').replace(/\s+/g, ' ').trim();
+  const noOrganic = withoutParens.replace(/^(certified\s+)?organic\s+/i, '').trim();
+  const names = [cleaned, withoutParens, noOrganic];
+  for (const group of nestedGroups(cleaned)) {
+    if (!group.includes(',')) names.push(group.trim());
+  }
+  return [...new Set(names.filter(Boolean))];
+}
+
+function resolveName(raw: string): string | null {
+  for (const candidate of candidatesFor(raw)) {
+    const hit = lookupDogIngredient(candidate);
+    if (hit) return hit.canonicalName;
+  }
+  return null;
+}
+
+function junk(value: string): boolean {
+  const key = normalizeDogName(value);
+  return !key
+    || AMOUNT_ONLY.test(value.trim())
+    || SKIP.test(value)
+    || HTMLISH.test(value)
+    || key === 'n'
+    || key === 'extract'
+    || key === 'acids'
+    || key.startsWith('from ')
+    || key.includes('time released')
+    || key.includes('kcal')
+    || key.includes('minimum')
+    || key.includes('cfu')
+    || key.startsWith('per chew')
+    || key.startsWith('only in')
+    || key === 'dried'
+    || key === 'per'
+    || /^(lu|cmcu|pu)$/.test(key)
+    || /^\d/.test(key)
+    || key.startsWith('reported on')
+    || key.includes('specification')
+    || key.includes('farms')
+    || key.includes('organic') && key.includes('palm')
+    || key === 'fair trade'
+    || key.includes('inactive ingredients')
+    || key.includes('capsule contains')
+    || key.includes('tablespoon')
+    || key.includes('guarantees per')
+    || key.includes('grizzly pet');
+}
+
+export function parseDogLabelLines(input: string | string[], depth = 0): string[] {
+  const text = Array.isArray(input) ? input.join(', ') : input;
+  const stripped = text
+    .replace(/\u00a0/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/ingredients?\s*\|/ig, '')
+    .replace(/\bflea\s*&\s*tick\b/ig, '')
+    .replace(/\b(actives|inactives)\s*:/ig, ',')
+    .trim();
+  const tokens = splitTopLevel(stripped);
+  const lines: string[] = [];
+  for (const token of tokens) {
+    const cleaned = stripMarks(stripAmount(token.replace(HEADER, ''))).replace(/^and\s+/i, '').trim();
+    if (!cleaned || HEADER.test(cleaned) || junk(cleaned)) continue;
+    if (looksLikeBlend(cleaned) || cleaned.includes(',')) {
+      const components = nestedGroups(cleaned)
+        .filter((group) => group.includes(',') || /\band\b/i.test(group) || lookupDogIngredient(group))
+        .flatMap((group) => parseDogLabelLines(group, depth + 1));
+      if (components.length > 0) {
+        lines.push(...components);
+        continue;
+      }
+      const unwrapped = cleaned.replace(/^[(\[]+/, '').replace(/[)\]]+$/, '').trim();
+      if (depth < 6 && unwrapped !== cleaned && unwrapped.includes(',') && !lookupDogIngredient(cleaned)) {
+        lines.push(...parseDogLabelLines(unwrapped, depth + 1));
+        continue;
+      }
+      if (/\bproprietary\b/i.test(cleaned) && !resolveName(cleaned)) {
+        lines.push(cleaned);
+        continue;
+      }
+    }
+    const bare = cleaned.replace(/^[(\[]+/, '').replace(/[)\]]+$/, '').trim();
+    const resolved = resolveName(bare);
+    if (resolved) {
+      lines.push(resolved);
+      continue;
+    }
+    const nested = nestedGroups(cleaned).flatMap((group) => (group.includes(',') ? parseDogLabelLines(group, depth + 1) : []));
+    if (nested.length > 0) {
+      lines.push(...nested);
+      continue;
+    }
+    if (!junk(bare)) lines.push(bare.replace(/[)\].,:]+$/g, '').trim());
+  }
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const line of lines) {
+    const cleaned = line.replace(/[)\].,:]+$/g, '').trim();
+    const key = normalizeDogName(cleaned);
+    if (!key || seen.has(key) || junk(cleaned)) continue;
+    seen.add(key);
+    out.push(lookupDogIngredient(cleaned)?.canonicalName ?? cleaned);
+  }
+  return out;
+}

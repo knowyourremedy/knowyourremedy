@@ -12,10 +12,12 @@ export function BeforeYouStartCard({
   busy,
   error,
   onUnderstand,
+  dogName,
 }: {
   busy?: boolean;
   error?: string;
   onUnderstand: () => void;
+  dogName?: string;
 }) {
   return (
     <div
@@ -48,6 +50,11 @@ export function BeforeYouStartCard({
         >
           Before you start
         </h2>
+        {dogName ? (
+          <div style={{ display: 'inline-block', marginTop: 8, background: '#e6edf2', color: '#2b4254', borderRadius: 999, padding: '4px 10px', fontSize: 13, fontWeight: 700 }}>
+            {dogName}&apos;s dog profile
+          </div>
+        ) : null}
       </div>
       <div style={{ padding: '18px 20px 20px', fontSize: 17, lineHeight: 1.45 }}>
         <p style={{ margin: 0 }}>
@@ -57,11 +64,16 @@ export function BeforeYouStartCard({
           grades describe the inactive ingredients in a product.
         </p>
         <p style={{ margin: '14px 0 0' }}>
-          They are <strong>not advice</strong> to take, avoid, or combine any medicine or supplement.
+          They are <strong>not advice</strong> to {dogName ? 'give' : 'take'}, avoid, or combine any medicine or supplement{dogName ? ' for your dog' : ''}.
         </p>
         <div style={{ height: 1, background: '#e4ddd0', margin: '16px 0' }} />
+        {dogName ? (
+          <p style={{ margin: '0 0 14px' }}>
+            When dose limits apply, grades also consider your dog&apos;s weight and daily dose.
+          </p>
+        ) : null}
         <p style={{ margin: 0 }}>
-          <strong>Always ask your physician or pharmacist</strong> whether a product is right for you, or whether you can take it with something else, regardless of how it&apos;s graded on Know Your Remedy.
+          <strong>{dogName ? 'Always ask your veterinarian' : 'Always ask your physician or pharmacist'}</strong> whether a product is right for {dogName ? 'your dog' : 'you'}, or whether {dogName ? 'it can be given' : 'you can take it'} with something else, regardless of how it&apos;s graded on Know Your Remedy.
         </p>
         {error ? <p role="alert" style={{ margin: '12px 0 0', color: '#8a3a32', fontSize: 14 }}>{error}</p> : null}
         <button
@@ -74,7 +86,7 @@ export function BeforeYouStartCard({
             minHeight: 48,
             border: 0,
             borderRadius: 999,
-            background: '#2d4a3e',
+            background: dogName ? '#46627a' : '#2d4a3e',
             color: '#fff',
             font: 'inherit',
             fontSize: 17,

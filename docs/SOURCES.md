@@ -103,7 +103,7 @@ Alias stamps already on a locked row (Sept 28, 2026) — not new grades
 
 Do not turn this into a 400-row dump of every PubMed URL on day one. Add as we cite.
 
-## Dog sources (Dec 28, 2026)
+## Dog sources (Dec 27, 2026)
 
 Dog ingredient grades use the counted dog sources locked on Dec 27, 2026: ASPCA, Pet Poison Helpline, FDA CVM (including animal GRAS and the AFIC inventory), AAFCO, EU Register / EUR-Lex / EFSA FEEDAP, NRC, Merck Veterinary Manual, JECFA, FEDIAF September 2025 guidelines, GB Feed Additives Register, Cornell CVM, WSAVA, EFSA OpenFoodTox, and credited CC BY / CC0 dog-specific articles. IARC counts only through the carry-over rule. VCA, PetMD, and brand sites are not counted.
 
