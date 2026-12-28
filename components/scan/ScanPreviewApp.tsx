@@ -52,6 +52,13 @@ import type { SearchViewState } from './SearchScreen';
 import { parseViewSearch, pushViewUrl, replaceViewUrl, sanitizeCategory, type ViewTab, type ViewUrlState } from '@/lib/scan/viewUrl';
 import { isSearchIndexStub } from '@/lib/search/searchIndex';
 import { AppHeader, AppTabBar, type AppTab } from '@/components/app/AppChrome';
+import DogStrip from '@/components/dog/DogStrip';
+import DogSearchScreen from '@/components/dog/DogSearchScreen';
+import DogProductScreen from '@/components/dog/DogProductScreen';
+import DogInvite from '@/components/dog/DogInvite';
+import { dogCatalogMatch, type DogProduct } from '@/lib/scan/dog/dogCatalog';
+import AddDogModal from '@/components/dog/AddDogModal';
+import DogBeforeYouStart from '@/components/dog/DogBeforeYouStart';
 import { noteTrend } from '@/lib/deals/noteTrend';
 
 const screenLoading = () => <BrandLoadingScreen fill />;
@@ -160,6 +167,20 @@ export default function ScanPreviewApp({
   const [tab, setTab] = useState<ChromeTab>(start?.tab ?? 'home');
   const [dealHighlight, setDealHighlight] = useState<string | null>(start?.deal ?? null);
   const family = useFamilyProfiles();
+  const activeDog = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'dog') ?? null;
+  useEffect(() => {
+    try {
+      if (activeDog) window.sessionStorage.setItem('kyr_dog_profile_id', activeDog.id);
+      else window.sessionStorage.removeItem('kyr_dog_profile_id');
+    } catch {
+      // The dog grade route still checks the profile on the server.
+    }
+  }, [activeDog]);
+  const dogWeight = activeDog?.weight_lbs ?? (activeDog ? Number(typeof window === 'undefined' ? '' : window.localStorage.getItem(`kyr_dog_weight:${activeDog.id}`) || '') || null : null);
+  const [dogProduct, setDogProduct] = useState<DogProduct | null>(null);
+  const [dogInviteName, setDogInviteName] = useState<string | null>(null);
+  const [inviteAddDog, setInviteAddDog] = useState(false);
+  const [inviteNotice, setInviteNotice] = useState<{ id: string; name: string } | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
   const [masterCheckedToken, setMasterCheckedToken] = useState<string | null>(null);
@@ -452,6 +473,10 @@ export default function ScanPreviewApp({
           productName: body.productName ?? '',
           brandName: body.brandName ?? '',
         });
+        if (!activeDog && body.category === 'pet') {
+          const dogHit = dogCatalogMatch(body.productName ?? '');
+          if (dogHit) setDogInviteName(dogHit.name);
+        }
       } catch {
         // A failed lookup stays on the normal barcode miss.
       }
@@ -518,6 +543,11 @@ export default function ScanPreviewApp({
         setLookupBusy(false);
         setMissCode(null);
         setCameraError(null);
+        if (activeDog) {
+          setCameraOpen(false);
+          setToast('This is a human product. Dog profiles grade dog medicines and supplements.');
+          return;
+        }
         remember(result.record);
         noteTrend({
           kind: 'scan',
@@ -909,6 +939,7 @@ export default function ScanPreviewApp({
           position: 'relative',
         }}>
           {!cameraOpen ? <AppHeader isMaster={isMasterUser} active={tab} /> : null}
+          {!cameraOpen && activeDog ? <DogStrip dogName={activeDog.name} /> : null}
           <div style={{
             flex: 1,
             overflow: cameraOpen || productOpen || instantOpen || screenshotOpen || tab === 'search' ? 'hidden' : 'auto',
@@ -1014,6 +1045,11 @@ export default function ScanPreviewApp({
                 }}
                 onCatalogMatch={openCatalogMatch}
                 onToggleSaved={handleToggleSaved}
+                dogMode={Boolean(activeDog)}
+                onDogProduct={(name) => {
+                  const hit = dogCatalogMatch(name);
+                  if (hit) setDogInviteName(hit.name);
+                }}
               />
             ) : tab === 'home' ? (
               photoOpen && (storeBarcode || missCode) ? (
@@ -1044,6 +1080,11 @@ export default function ScanPreviewApp({
                   }}
                   onCatalogMatch={openCatalogMatch}
                   onToggleSaved={handleToggleSaved}
+                  dogMode={Boolean(activeDog)}
+                  onDogProduct={(name) => {
+                    const hit = dogCatalogMatch(name);
+                    if (hit) setDogInviteName(hit.name);
+                  }}
                 />
               ) : (storeBarcode || missCode) ? (
                 <ScanMissScreen
@@ -1103,9 +1144,17 @@ export default function ScanPreviewApp({
                 showDeals={liveDeals}
                 onSeeDeal={seeOnDeal}
               />
+            ) : dogInviteName ? (
+              <DogInvite
+                productName={dogInviteName}
+                onAddDog={() => { setDogInviteName(null); setInviteAddDog(true); goTab('cabinet'); }}
+                onScanAnother={() => { setDogInviteName(null); openCamera(); }}
+              />
+            ) : dogProduct ? (
+              <DogProductScreen product={dogProduct} weightLbs={dogWeight} onBack={() => setDogProduct(null)} />
             ) : tab === 'search' ? (
               <div style={{ flex: 1, minHeight: 0, height: '100%', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                <SearchScreen
+                {activeDog ? <DogSearchScreen weightLbs={dogWeight} onOpen={setDogProduct} /> : <SearchScreen
                   records={catalog.records}
                   categories={catalog.categories}
                   status={catalog.status}
@@ -1119,7 +1168,7 @@ export default function ScanPreviewApp({
                   onGradeFromScreenshots={() => setScreenshotOpen(true)}
                   cabinetIds={cabinetIds}
                   onToggleCabinet={handleToggleSaved}
-                />
+                />}
               </div>
             ) : (
               <CabinetScreen
@@ -1215,7 +1264,26 @@ export default function ScanPreviewApp({
           )}
 
           {!cameraOpen && !needsProfilePick ? (
-            <AppTabBar active={tab} onSelect={goTab} onWarm={warmTab} />
+            <AppTabBar active={tab} onSelect={goTab} onWarm={warmTab} dog={Boolean(activeDog)} />
+          ) : null}
+          {inviteAddDog && family.userId ? (
+            <AddDogModal
+              userId={family.userId}
+              onClose={() => setInviteAddDog(false)}
+              onSaved={(id, name) => {
+                setInviteAddDog(false);
+                if (id) setInviteNotice({ id, name });
+              }}
+            />
+          ) : null}
+          {inviteNotice ? (
+            <DogBeforeYouStart
+              dogName={inviteNotice.name}
+              onUnderstand={() => {
+                try { window.localStorage.setItem(`kyr_dog_notice:${inviteNotice.id}`, '1'); } catch { /* remembered locally until the column exists */ }
+                setInviteNotice(null);
+              }}
+            />
           ) : null}
           {savePickId ? (
             <SaveCabinetSheet

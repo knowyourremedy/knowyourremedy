@@ -13,7 +13,7 @@ export type HouseholdProfile = {
 };
 
 export function adultCount(profiles: readonly HouseholdProfile[]): number {
-  const extras = profiles.filter((profile) => profile.relationship !== 'child' && profile.relationship !== 'self').length;
+  const extras = profiles.filter((profile) => profile.relationship !== 'child' && profile.relationship !== 'self' && profile.relationship !== 'dog').length;
   return 1 + extras;
 }
 

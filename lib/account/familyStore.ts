@@ -141,7 +141,7 @@ export async function refreshFamily(userId: string | null): Promise<void> {
     const { data, error } = await withTimeout(
       supabase
         .from('family_profiles')
-        .select('id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at')
+        .select('id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs, dog_notice_ack_at')
         .eq('user_id', userId)
         .order('created_at', { ascending: true }),
       8000,

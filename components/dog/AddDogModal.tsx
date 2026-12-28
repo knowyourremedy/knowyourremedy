@@ -1,0 +1,73 @@
+'use client';
+
+import { useState } from 'react';
+import { refreshFamily } from '@/lib/account/familyStore';
+import { supabase } from '@/lib/supabase';
+import { missingRelation } from '@/lib/account/devices';
+
+const DOG = '#46627a';
+
+export default function AddDogModal({
+  userId,
+  onClose,
+  onSaved,
+}: {
+  userId: string;
+  onClose: () => void;
+  onSaved: (profileId: string | null, name: string) => void;
+}) {
+  const [name, setName] = useState('');
+  const [weight, setWeight] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const pounds = Number(weight);
+  const canSave = name.trim().length > 0 && Number.isFinite(pounds) && pounds > 0 && !saving;
+  const cta = name.trim() ? `Create ${name.trim()}'s Cabinet` : "Create this dog's Cabinet";
+
+  async function save(event: React.FormEvent) {
+    event.preventDefault();
+    if (!canSave) return;
+    setSaving(true);
+    setError(null);
+    const row = { user_id: userId, name: name.trim(), relationship: 'dog', weight_lbs: pounds };
+    let inserted = await supabase.from('family_profiles').insert(row).select('id').single();
+    if (inserted.error && missingRelation(inserted.error)) {
+      inserted = await supabase.from('family_profiles').insert({ user_id: userId, name: row.name, relationship: 'dog' }).select('id').single();
+    }
+    setSaving(false);
+    if (inserted.error || !inserted.data?.id) {
+      setError(inserted.error?.message || 'Dog Cabinet could not be created.');
+      return;
+    }
+    try {
+      window.localStorage.setItem(`kyr_dog_weight:${inserted.data.id}`, String(pounds));
+    } catch {
+      // Weight still lives on the profile when the column is available.
+    }
+    await refreshFamily(userId);
+    onSaved(inserted.data.id, row.name);
+  }
+
+  return (
+    <div style={{ position: 'fixed', inset: 0, background: 'rgba(26,46,39,0.35)', zIndex: 80, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
+      <form onSubmit={(event) => { void save(event); }} style={{ width: '100%', maxWidth: 440, background: '#faf7f2', borderRadius: '18px 18px 0 0', padding: '1rem 1rem 1.2rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <h2 style={{ margin: 0, color: '#1a2e27', fontSize: '1.25rem' }}>Add a dog</h2>
+          <button type="button" onClick={onClose} aria-label="Close" style={{ width: 32, height: 32, borderRadius: '50%', border: '1px solid #d5ccb9', background: '#fff' }}>×</button>
+        </div>
+        <p style={{ color: '#4d5c56', fontSize: '0.88rem', lineHeight: 1.4 }}>Your dog gets its own Cabinet, separate from Add member. Dog grades use your dog&apos;s weight when a dose limit applies.</p>
+        <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', marginTop: 8 }}>Dog&apos;s name</label>
+        <input value={name} onChange={(event) => setName(event.target.value)} style={{ width: '100%', boxSizing: 'border-box', marginTop: 4, borderRadius: 12, border: '1.5px solid #46627a', padding: '0.7rem' }} />
+        <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', marginTop: 12 }}>Weight (lbs)</label>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <input value={weight} onChange={(event) => setWeight(event.target.value)} inputMode="decimal" style={{ width: 120, borderRadius: 12, border: '1px solid #d4d1c5', padding: '0.7rem' }} />
+          <span>lbs</span>
+        </div>
+        <p style={{ color: '#6b756f', fontSize: '0.75rem' }}>Needed for dose limits. You can update it as {name.trim() || 'your dog'} grows.</p>
+        {error ? <p style={{ color: '#8a2a1f', fontSize: '0.8rem' }}>{error}</p> : null}
+        <button type="submit" disabled={!canSave} style={{ width: '100%', marginTop: 8, background: canSave ? DOG : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750 }}>{saving ? 'Creating…' : cta}</button>
+        <p style={{ textAlign: 'center', color: '#6b756f', fontSize: '0.75rem' }}>Next: a short note about dog grades.</p>
+      </form>
+    </div>
+  );
+}

@@ -7,6 +7,8 @@ export type FamilyProfileRow = {
   is_pregnant?: boolean | null;
   birth_year?: number | null;
   parent_consent_at?: string | null;
+  weight_lbs?: number | null;
+  dog_notice_ack_at?: string | null;
 };
 
 export type CabinetScope = {

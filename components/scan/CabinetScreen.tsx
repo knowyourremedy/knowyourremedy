@@ -25,6 +25,9 @@ import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
 import { ownerCabinetName } from '@/lib/account/cabinetLinks';
+import AddDogModal from '@/components/dog/AddDogModal';
+import DogBeforeYouStart from '@/components/dog/DogBeforeYouStart';
+import { Paw } from '@/components/dog/DogStrip';
 
 function PersonPlusIcon() {
   return (
@@ -552,7 +555,10 @@ export default function CabinetScreen({
   const family = useFamilyProfiles();
   const [menuOpen, setMenuOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
+  const [dogOpen, setDogOpen] = useState(false);
+  const [noticeDog, setNoticeDog] = useState<{ id: string; name: string } | null>(null);
   const cabinets = family.profiles;
+  const activeDog = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'dog') ?? null;
   const multi = cabinets.length >= 2;
   const title = profileName?.trim() ? `${profileName.trim()}'s Cabinet` : 'My Cabinet';
   const [doors, setDoors] = useState(true);
@@ -678,7 +684,7 @@ export default function CabinetScreen({
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         {multi ? (
           <button type="button" onClick={() => setMenuOpen((open) => !open)} style={{ background: 'transparent', border: 0, padding: 0, color: '#1a2e27', fontSize: '1.45rem', fontWeight: 750, letterSpacing: '-0.03em', lineHeight: 1.1, textAlign: 'left' }}>
-            {title} ▾
+            {activeDog ? <Paw size={18} /> : null}{title} ▾
           </button>
         ) : (
           <h1 style={{ margin: 0, color: '#1a2e27', fontSize: '1.45rem', fontWeight: 750, letterSpacing: '-0.03em', lineHeight: 1.1 }}>
@@ -720,12 +726,27 @@ export default function CabinetScreen({
       ) : (
         <p style={{ margin: '6px 0 0', color: '#6b756f', fontSize: '0.78rem' }}>Separate Cabinets for spouse & kids under 18</p>
       )}
+      {activeDog ? (
+        <p style={{ margin: '6px 0 0', color: '#5b6f7e', fontSize: '0.78rem' }}>Dog Cabinet · grades use {activeDog.name}&apos;s weight when a dose limit applies</p>
+      ) : family.userId ? (
+        <button type="button" onClick={() => setDogOpen(true)} style={{ marginTop: 10, width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 12, background: '#e6edf2', border: '1px solid #c9d6e0', textAlign: 'left' }}>
+          <Paw size={20} />
+          <span style={{ flex: 1 }}>
+            <span style={{ display: 'block', fontWeight: 750, color: '#2b4254' }}>Add a dog</span>
+            <span style={{ display: 'block', fontSize: '0.75rem', color: '#5b6f7e' }}>A separate Cabinet for your dog&apos;s medicines &amp; supplements</span>
+          </span>
+          <span style={{ color: '#46627a', fontSize: 18 }}>›</span>
+        </button>
+      ) : null}
+      {family.profiles.filter((profile) => profile.relationship === 'dog').length > 1 ? (
+        <p style={{ margin: '6px 0 0', color: '#5b6f7e', fontSize: '0.75rem' }}>Grades depend on weight. If you have more than one dog, pick the one you&apos;re giving it to.</p>
+      ) : null}
       {menuOpen && multi ? (
         <div style={{ marginTop: 8, background: '#fff', border: '1px solid #e4ddd2', borderRadius: 14, padding: '0.7rem' }}>
           <p style={{ margin: '0 0 8px', fontSize: '0.68rem', letterSpacing: '0.08em', fontWeight: 750, color: '#6b756f' }}>YOUR HOUSEHOLD CABINETS</p>
           {cabinets.map((cabinet) => {
             const child = cabinet.relationship === 'child';
-            const role = child ? 'Child · Under 18' : `Adult · ${roleLabel(cabinet.relationship)}`;
+            const role = cabinet.relationship === 'dog' ? 'Dog' : child ? 'Child · Under 18' : `Adult · ${roleLabel(cabinet.relationship)}`;
             const count = savedCounts?.[cabinet.id] ?? 0;
             return (
               <button key={cabinet.id} type="button" onClick={() => { chooseFamilyProfile(cabinet.id); setMenuOpen(false); }} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, background: 'transparent', border: 0, padding: '0.45rem 0', textAlign: 'left' }}>
@@ -744,6 +765,25 @@ export default function CabinetScreen({
             <span style={{ display: 'block', fontSize: '0.72rem', color: '#6b756f' }}>2 adults max · unlimited kids under 18</span>
           </button>
         </div>
+      ) : null}
+      {dogOpen && family.userId ? (
+        <AddDogModal
+          userId={family.userId}
+          onClose={() => setDogOpen(false)}
+          onSaved={(id, name) => {
+            setDogOpen(false);
+            if (id) setNoticeDog({ id, name });
+          }}
+        />
+      ) : null}
+      {noticeDog ? (
+        <DogBeforeYouStart
+          dogName={noticeDog.name}
+          onUnderstand={() => {
+            try { window.localStorage.setItem(`kyr_dog_notice:${noticeDog.id}`, '1'); } catch { /* local reminder is enough until the column exists */ }
+            setNoticeDog(null);
+          }}
+        />
       ) : null}
       {addOpen && family.userId ? (
         <AddFamilyMemberModal

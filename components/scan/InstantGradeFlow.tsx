@@ -28,6 +28,7 @@ import { fileToOcrJpeg } from '@/lib/scan/prepareUpload';
 import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
 import { touchLastActive } from '@/lib/account/lastActive';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, type ConfirmCandidate } from '@/lib/scan/gradeRules';
+import { gradeDogLabelLines } from '@/lib/scan/dog/dogGrade';
 import { readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence } from '@/lib/scan/instantGrade';
 import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
 import { instantGradePanel, instantGradePhotoNote, instantGradeRecord, type InstantGradeLine } from '@/lib/scan/instantGradeRecord';
@@ -53,6 +54,8 @@ const CANVAS = '#f1ece2';
 const FRONT_DIRECTION = 'Take a clear photo of the front of the package so we can see the product name and brand.';
 const INGREDIENTS_DIRECTION = 'Take a clear photo of the Other / Inactive ingredients panel — the full ingredient list.';
 const FACTS_DIRECTION = 'Take a clear photo of the Supplement or Drug Facts panel — the facts box.';
+const DOG_INGREDIENTS_DIRECTION = 'Take a clear photo of the Ingredients list.';
+const DOG_FACTS_DIRECTION = 'Amounts & feeding directions (if shown).';
 const REVIEW_LINE = 'Instant grade is for this scan only. It will not be added to the public catalog.';
 const FOUND_LINE = 'You can find this in Previously scanned. It will not be added to the public catalog.';
 const CAMERA_ERROR = 'The camera could not be opened. Allow camera access in your browser settings and try again.';
@@ -177,6 +180,7 @@ async function savePrivateInbox(
   verdict: Verdict | null,
   lines: string[] | null,
   headers: HeadersInit,
+  dogMode: boolean,
   meta: {
     brand: string;
     productName: string;
@@ -209,6 +213,14 @@ async function savePrivateInbox(
   if (photos.front) body.set('front', dataUrlToFile(photos.front, 'front.jpg'));
   body.set('ingredients', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
   if (photos.facts) body.set('facts', dataUrlToFile(photos.facts, 'facts.jpg'));
+  if (dogMode) {
+    await fetch('/api/dog/instant-grade', {
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ productName: meta.productName, brand: meta.brand, verdict, unknown: meta.unknown, profileId: window.sessionStorage.getItem('kyr_dog_profile_id') }),
+    });
+    return;
+  }
   const response = await fetch('/api/instant-grade', { method: 'POST', headers, body });
   if (!response.ok) {
     console.error('instant grade inbox was not written', response.status);
@@ -239,6 +251,8 @@ export default function InstantGradeFlow({
   onSeeDeal,
   entry = 'camera',
   onToggleSaved,
+  dogMode = false,
+  onDogProduct,
 }: {
   upc: string;
   catalog: RatingRecord[];
@@ -253,6 +267,8 @@ export default function InstantGradeFlow({
   onSeeDeal?: (productId: string) => void;
   entry?: 'camera' | 'screenshots';
   onToggleSaved?: (id: string) => boolean | 'picker';
+  dogMode?: boolean;
+  onDogProduct?: (productName: string) => void;
 }) {
   const [step, setStep] = useState<Step>(entry === 'screenshots' ? 'upload' : 'front');
   const [photos, setPhotos] = useState<Photos | null>(null);
@@ -304,7 +320,7 @@ export default function InstantGradeFlow({
         if (outcome.status !== 'ok') {
           if (entry === 'screenshots') {
             try {
-              await savePrivateInbox(photosForRead, upc, null, null, headers, {
+              await savePrivateInbox(photosForRead, upc, null, null, headers, dogMode, {
                 brand: '',
                 productName: '',
                 unknown: [],
@@ -332,6 +348,7 @@ export default function InstantGradeFlow({
         if (read) {
           const digits = normalizeBarcode(upc);
           if (read.outOfScope) {
+            if (!dogMode && read.outOfScopeCategory === 'pet' && onDogProduct) onDogProduct(read.productName || 'This product');
             setOutOfScopeCard({
               category: read.outOfScopeCategory,
               productName: read.productName,
@@ -399,7 +416,21 @@ export default function InstantGradeFlow({
             actives: read.actives,
             inactiveLines: read.inactiveLines,
           };
-          const result = instantGradeFromLines(read.inactiveLines, read.unclear, read.form, {
+          const result = dogMode
+            ? (() => {
+              const dog = gradeDogLabelLines(read.inactiveLines);
+              return {
+                graded: !dog.blocked,
+                verdict: dog.grade === 'Clean' ? 'clean' as const : dog.grade === 'Usable' ? 'caution' as const : dog.grade === 'Not clean' ? 'avoid' as const : null,
+                unknown: dog.unknown,
+                readFailures: [] as string[],
+                unsettled: [] as string[],
+                confirmCandidate: null,
+                flags: [],
+                honestNote: dog.blocked ? 'Not rated yet' : dog.grade,
+              };
+            })()
+            : instantGradeFromLines(read.inactiveLines, read.unclear, read.form, {
             productName: read.productName,
           });
           unknownTokens = result.unknown;
@@ -456,7 +487,7 @@ export default function InstantGradeFlow({
     if (headers && linkRef) await considerBarcodeLink(headers, linkRef, isMaster);
     if (headers) {
       try {
-        await savePrivateInbox(photosForRead, upc, graded, lines, headers, {
+        await savePrivateInbox(photosForRead, upc, graded, lines, headers, dogMode, {
           brand: readFields?.brand ?? '',
           productName: readFields?.productName || title,
           unknown: unknownTokens,
@@ -586,7 +617,7 @@ export default function InstantGradeFlow({
           key={`retake-${retake}`}
           photoStep={retake}
           retake
-          direction={retake === 'front' ? FRONT_DIRECTION : retake === 'ingredients' ? INGREDIENTS_DIRECTION : FACTS_DIRECTION}
+          direction={retake === 'front' ? FRONT_DIRECTION : retake === 'ingredients' ? (dogMode ? DOG_INGREDIENTS_DIRECTION : INGREDIENTS_DIRECTION) : (dogMode ? DOG_FACTS_DIRECTION : FACTS_DIRECTION)}
           allowSkip={false}
           torchOn={torchOn}
           onTorchChange={setTorchOn}
@@ -608,8 +639,8 @@ export default function InstantGradeFlow({
         <CaptureStep
           key={step}
           photoStep={step}
-          direction={step === 'front' ? FRONT_DIRECTION : step === 'ingredients' ? INGREDIENTS_DIRECTION : FACTS_DIRECTION}
-          allowSkip={false}
+          direction={step === 'front' ? FRONT_DIRECTION : step === 'ingredients' ? (dogMode ? DOG_INGREDIENTS_DIRECTION : INGREDIENTS_DIRECTION) : (dogMode ? DOG_FACTS_DIRECTION : FACTS_DIRECTION)}
+          allowSkip={dogMode && step === 'facts'}
           torchOn={torchOn}
           onTorchChange={setTorchOn}
           onBack={onClose}
@@ -631,14 +662,18 @@ export default function InstantGradeFlow({
             }));
             setStep('review');
           }}
-          onSkip={() => undefined}
+          onSkip={() => {
+            if (!dogMode || step !== 'facts') return;
+            setPhotos((current) => ({ front: current?.front ?? '', ingredients: current?.ingredients ?? '', facts: null }));
+            setStep('review');
+          }}
         />
       ) : null}
       {!busy && !retake && step === 'review' && photos ? (
         <div style={scroll}>
           <button type="button" onClick={onClose} style={textButton}>Back</button>
           <ReviewPhoto src={photos.front} label="Front of package" onRetake={() => setRetake('front')} />
-          <ReviewPhoto src={photos.ingredients} label="Other / Inactive ingredients" onRetake={() => setRetake('ingredients')} />
+          <ReviewPhoto src={photos.ingredients} label={dogMode ? 'Ingredients list' : 'Other / Inactive ingredients'} onRetake={() => setRetake('ingredients')} />
           {photos.facts ? (
             <ReviewPhoto
               src={photos.facts}

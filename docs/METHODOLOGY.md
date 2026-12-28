@@ -1595,3 +1595,15 @@ These don't fit the demerit-count system cleanly — each is a real, documented 
 **Worked example — caramel color (class-based split, v1.6).** Demonstrates that one common ingredient name can require THREE different grades depending on what's actually disclosed: undisclosed class → Avoid (treated as worst case), confirmed Class III/IV → Avoid (same basis, directly confirmed), confirmed Class I/II → Caution (still a color additive, but the 4-MEI mechanism doesn't apply). The honest note explains this distinction to the customer, which is itself an incentive for manufacturers to disclose.
 
 **Worked example — benzyl alcohol (population split, v1.6).** Demonstrates the third kind of cap (alongside dose/frequency and nanoparticle-review): some ingredients split by WHO is using the product rather than how much or how often. Avoid for neonate/infant/under-3 products (documented "gasping syndrome," real infant deaths in the literature, FDA recommends exclusion for this population). Caution for general oral OTC use, where realistic label doses sit far below the danger threshold. The alternatives-matching engine must respect this split directly — a benzyl-alcohol Caution product for adults is never an acceptable "cleaner alternative" suggestion for a 2+ or infant product, even though it's not Avoid in its own right.
+
+## Dog methodology (Dec 28, 2026)
+
+Phase 1 covers dog medicines and supplements only. Dog treats and dog food are not included. Happy Liver by Ritual Labs is not in this catalog.
+
+Shopper grades are Clean, Usable, Not clean, and Not rated yet. A product takes its worst ingredient grade. If that grade is Usable and the product has 3 or more distinct real-reason Usable substances, the product becomes Not clean. The daily-dose check can only lower a grade. It uses the dog's weight group and the label amount, and it never changes an ingredient grade. When a supplement label does not state frequency, the check assumes one serving once a day.
+
+Unnamed non-sugar sweeteners are Not clean. A Not rated yet name blocks Instant Grade. Catalog rows that already carry a stored grade keep that stored grade when a leftover parse fragment is also listed.
+
+The active profile picks the methodology. A human profile uses the human rules. A dog profile uses the dog rules. A dog product on a human profile shows the dog invitation. A human product on a dog profile is not graded with dog rules.
+
+Human grades, human locks, and rating_records are unchanged.
