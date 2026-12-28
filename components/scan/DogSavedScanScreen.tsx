@@ -4,8 +4,7 @@ import { useEffect, useState } from 'react';
 import type { RatingRecord } from '@/lib/ratingRecord';
 import type { PreviouslyScannedItem } from '@/lib/scan-preview/previewStorage';
 import { dogCatalogReady, loadDogCatalog } from '@/lib/scan/dog/dogCatalog';
-import { dogCardsForFlags, dogScanRecord } from '@/lib/scan/dog/dogRecord';
-import { instantGradePhotoNote } from '@/lib/scan/instantGradeRecord';
+import { dogCardsForFlags, dogScanPhotoNote, dogScanRecord } from '@/lib/scan/dog/dogRecord';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import PostScanProductScreen from './PostScanProductScreen';
 
@@ -59,7 +58,7 @@ export default function DogSavedScanScreen({
       onBack={onBack}
       saved={saved}
       onToggleSaved={onToggleSaved}
-      photoNote={instantGradePhotoNote(scan)}
+      photoNote={dogScanPhotoNote(scan)}
       onSearchCatalog={onSearchCatalog}
       dogMode
       dogNotRated={notRated}

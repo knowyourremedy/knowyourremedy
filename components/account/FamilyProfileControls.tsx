@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { chooseFamilyProfile, getFamilySnapshot, refreshFamily, saveSelfProfileName, subscribeFamily, type FamilyProfile } from '@/lib/account/familyStore';
+import { chooseFamilyProfile, getFamilyServerSnapshot, getFamilySnapshot, refreshFamily, saveSelfProfileName, subscribeFamily, type FamilyProfile } from '@/lib/account/familyStore';
 import { profileSubtitle } from '@/lib/account/familyCabinet';
 import { HEADER_COMPACT_NAME_PX, normalizeProfileName, PROFILE_MENU_MAX_HEIGHT, PROFILE_MENU_WIDTH } from '@/lib/account/profileName';
 import { readSession } from '@/lib/account/readSession';
@@ -36,14 +36,16 @@ function ProfileMark({ name, size = 44 }: { name: string; size?: number }) {
 }
 
 export function useFamilyProfiles() {
-  const [state, setState] = useState(getFamilySnapshot);
-  useEffect(() => subscribeFamily(() => setState(getFamilySnapshot())), []);
+  const state = useSyncExternalStore(subscribeFamily, getFamilySnapshot, getFamilyServerSnapshot);
   useEffect(() => {
     let cancelled = false;
     const boot = (userId: string | null) => {
       if (!cancelled) void refreshFamily(userId);
     };
-    void readSession().then(({ data }) => boot(data.session?.user.id ?? null));
+    void readSession().then((result) => {
+      if (cancelled || result.timedOut || result.error) return;
+      boot(result.data.session?.user.id ?? null);
+    });
     const { data } = supabase.auth.onAuthStateChange((_event, session) => {
       boot(session?.user.id ?? null);
     });

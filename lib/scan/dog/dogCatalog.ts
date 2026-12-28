@@ -239,6 +239,7 @@ export function lookupDogIngredient(name: string): DogIngredient | null {
   if (!key) return null;
   const exact = catalog().locks.get(key);
   if (exact) return exact;
+  if (joinedIngredientName(name) || joinedIngredientName(key)) return null;
   if (UNSPECIFIED_FLAVOR.test(key) || key === 'natural flavor unspecified') {
     return catalog().byId.get('natural-flavor-unspecified') ?? catalog().locks.get('natural flavor unspecified') ?? null;
   }
@@ -277,6 +278,15 @@ export function lookupDogIngredient(name: string): DogIngredient | null {
     }
   }
   return best;
+}
+
+export function joinedIngredientName(key: string): boolean {
+  return /(?:\band\b|&|\+|\/|\bwith\b)/.test(key);
+}
+
+export function exactDogLock(name: string): boolean {
+  const key = normalizeDogName(name);
+  return Boolean(key && catalog().locks.get(key));
 }
 
 export function dogCatalogMatch(productName: string): DogProduct | null {

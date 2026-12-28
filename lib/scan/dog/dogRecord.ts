@@ -182,8 +182,25 @@ export function dogScanLines(scan: {
   blocked?: string[];
   identity?: { actives?: string[] };
 }): string[] {
-  if (scan.panel && scan.panel.length > 0) return scan.panel.map((line) => line.name);
-  return [...(scan.identity?.actives ?? []), ...(scan.blocked ?? [])];
+  const lines = scan.panel && scan.panel.length > 0
+    ? scan.panel.map((line) => line.name)
+    : [...(scan.identity?.actives ?? []), ...(scan.blocked ?? [])];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const line of lines) {
+    const key = line.replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(line);
+  }
+  return out;
+}
+
+export function dogScanPhotoNote(scan: { panel?: unknown[]; blocked?: string[]; identity?: { actives?: string[] } }): string {
+  if ((scan.panel && scan.panel.length > 0) || (scan.blocked && scan.blocked.length > 0) || (scan.identity?.actives && scan.identity.actives.length > 0)) {
+    return 'Graded from your label photo. This is not a verified catalog entry.';
+  }
+  return 'Ingredient details weren’t saved on this older instant grade. Scan the label again to see the full breakdown.';
 }
 
 export function dogScanRecord(scan: {

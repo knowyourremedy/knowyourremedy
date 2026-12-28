@@ -20,9 +20,11 @@ type Snapshot = {
   userId: string | null;
   profiles: FamilyProfile[];
   activeId: string | null;
+  loadFailed: boolean;
+  retriesExhausted: boolean;
 };
 
-const EMPTY: Snapshot = { ready: false, userId: null, profiles: [], activeId: null };
+const EMPTY: Snapshot = { ready: false, userId: null, profiles: [], activeId: null, loadFailed: false, retriesExhausted: false };
 let snapshot: Snapshot = EMPTY;
 const listeners = new Set<() => void>();
 
@@ -92,6 +94,7 @@ export function clearFamilySession(userId?: string | null) {
     // Ignore storage failures.
   }
   snapshot = { ...EMPTY, ready: true };
+  loadGeneration += 1;
   emit();
 }
 
@@ -99,8 +102,24 @@ function applyProfiles(userId: string, profiles: FamilyProfile[]) {
   const stored = readStored(userId);
   const activeId = resolveActiveProfileId(profiles, stored);
   writeStored(userId, activeId);
-  snapshot = { ready: true, userId, profiles, activeId };
+  snapshot = { ready: true, userId, profiles, activeId, loadFailed: false, retriesExhausted: false };
   emit();
+}
+
+export function getFamilyServerSnapshot(): Snapshot {
+  return EMPTY;
+}
+
+export function storedActiveProfileId(userId: string | null): string | null {
+  if (!userId) return null;
+  return readStored(userId);
+}
+
+export function familyScanBlocked(state: Snapshot = snapshot): boolean {
+  if (!state.userId) return false;
+  if (state.profiles.length > 0 && state.ready && !state.loadFailed) return false;
+  if (!storedActiveProfileId(state.userId)) return false;
+  return !state.ready || state.loadFailed;
 }
 
 export function getFamilySnapshot(): Snapshot {
@@ -134,22 +153,47 @@ function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
 
 let refreshInflight: Promise<void> | null = null;
 let refreshUser: string | null = null;
+let loadGeneration = 0;
+const RETRY_DELAYS_MS = [400, 1200, 2800];
 
-function keepLastGoodFamily(userId: string) {
+function keepLastGoodFamily(userId: string, generation: number, exhausted: boolean) {
+  if (generation !== loadGeneration) return;
   if (snapshot.userId === userId && snapshot.profiles.length > 0) {
-    snapshot = { ...snapshot, ready: true };
+    snapshot = { ...snapshot, ready: true, loadFailed: false, retriesExhausted: false };
     emit();
     return;
   }
-  snapshot = { ready: true, userId, profiles: [], activeId: null };
+  const stored = storedActiveProfileId(userId);
+  snapshot = {
+    ready: !stored,
+    userId,
+    profiles: [],
+    activeId: null,
+    loadFailed: true,
+    retriesExhausted: exhausted,
+  };
   emit();
+}
+
+function applyLoadedProfiles(userId: string, profiles: FamilyProfile[], generation: number) {
+  if (generation !== loadGeneration) return;
+  if (profiles.length > 0 && !profiles.some((profile) => profile.relationship === 'self')) {
+    void ensureOwnerCabinet(userId).then((created) => {
+      if (generation !== loadGeneration) return;
+      if (created) void refreshFamilyNow(userId, generation);
+      else applyProfiles(userId, profiles);
+    });
+    return;
+  }
+  applyProfiles(userId, profiles);
 }
 
 export async function refreshFamily(userId: string | null): Promise<void> {
   if (refreshInflight && refreshUser === userId) return refreshInflight;
+  const generation = ++loadGeneration;
   refreshUser = userId;
-  refreshInflight = refreshFamilyNow(userId).finally(() => {
-    if (refreshUser === userId) {
+  refreshInflight = refreshFamilyNow(userId, generation).finally(() => {
+    if (refreshUser === userId && generation === loadGeneration) {
       refreshInflight = null;
       refreshUser = null;
     }
@@ -157,48 +201,57 @@ export async function refreshFamily(userId: string | null): Promise<void> {
   return refreshInflight;
 }
 
-async function refreshFamilyNow(userId: string | null): Promise<void> {
+async function fetchFamilyProfiles(userId: string): Promise<{ profiles: FamilyProfile[] | null; error: { message?: string } | null }> {
+  const selects = [
+    'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs, dog_notice_ack_at',
+    'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs',
+    'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at',
+    'id, name, created_at, date_of_birth, relationship, is_pregnant',
+  ];
+  let data: FamilyProfile[] | null = null;
+  let error: { message?: string } | null = null;
+  for (const columns of selects) {
+    const result = await supabase
+      .from('family_profiles')
+      .select(columns)
+      .eq('user_id', userId)
+      .order('created_at', { ascending: true });
+    data = (result.data ?? null) as FamilyProfile[] | null;
+    error = result.error;
+    if (!error) break;
+  }
+  return { profiles: data, error };
+}
+
+async function refreshFamilyNow(userId: string | null, generation: number, attempt = 0): Promise<void> {
   if (!userId) {
-    clearFamilySession(snapshot.userId);
+    if (generation === loadGeneration) clearFamilySession(snapshot.userId);
     return;
   }
+  const pending = fetchFamilyProfiles(userId);
   try {
-    const selects = [
-      'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs, dog_notice_ack_at',
-      'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs',
-      'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at',
-      'id, name, created_at, date_of_birth, relationship, is_pregnant',
-    ];
-    let data: FamilyProfile[] | null = null;
-    let error: { message?: string } | null = null;
-    for (const columns of selects) {
-      const result = await withTimeout(
-        supabase
-          .from('family_profiles')
-          .select(columns)
-          .eq('user_id', userId)
-          .order('created_at', { ascending: true }),
-        8000,
-      );
-      data = (result.data ?? null) as FamilyProfile[] | null;
-      error = result.error;
-      if (!error) break;
-    }
-    if (error) {
-      keepLastGoodFamily(userId);
+    const result = await withTimeout(pending, 8000);
+    if (generation !== loadGeneration) return;
+    if (result.error) throw new Error(result.error.message ?? 'family load failed');
+    applyLoadedProfiles(userId, (result.profiles ?? []) as FamilyProfile[], generation);
+  } catch {
+    if (generation !== loadGeneration) return;
+    void pending.then((late) => {
+      if (generation !== loadGeneration || late.error) return;
+      applyLoadedProfiles(userId, (late.profiles ?? []) as FamilyProfile[], generation);
+    }).catch(() => {});
+    if (snapshot.userId === userId && snapshot.profiles.length > 0) {
+      keepLastGoodFamily(userId, generation, false);
       return;
     }
-    const profiles = (data ?? []) as FamilyProfile[];
-    if (profiles.length > 0 && !profiles.some((profile) => profile.relationship === 'self')) {
-      const created = await ensureOwnerCabinet(userId);
-      if (created) {
-        await refreshFamilyNow(userId);
-        return;
-      }
+    if (attempt < RETRY_DELAYS_MS.length) {
+      keepLastGoodFamily(userId, generation, false);
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
+      if (generation !== loadGeneration) return;
+      await refreshFamilyNow(userId, generation, attempt + 1);
+      return;
     }
-    applyProfiles(userId, profiles);
-  } catch {
-    keepLastGoodFamily(userId);
+    keepLastGoodFamily(userId, generation, true);
   }
 }
 

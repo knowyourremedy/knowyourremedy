@@ -33,6 +33,7 @@ import {
 } from '@/lib/scan-preview/previewStorage';
 import { useSearchIndex } from '@/lib/search/useSearchIndex';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
+import { familyScanBlocked, refreshFamily } from '@/lib/account/familyStore';
 import { nextProfileId } from '@/lib/account/familyCabinet';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
 import { startAccountSync } from '@/lib/account/syncCabinetHistory';
@@ -170,14 +171,14 @@ export default function ScanPreviewApp({
   const family = useFamilyProfiles();
   const activeDog = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'dog') ?? null;
   useEffect(() => {
-    if (!family.ready) return;
+    if (!family.ready || family.loadFailed) return;
     try {
       if (activeDog) window.sessionStorage.setItem('kyr_dog_profile_id', activeDog.id);
       else window.sessionStorage.removeItem('kyr_dog_profile_id');
     } catch {
       // The dog grade route still checks the profile on the server.
     }
-  }, [activeDog, family.ready]);
+  }, [activeDog, family.ready, family.loadFailed]);
   const dogWeight = activeDog?.weight_lbs ?? null;
   const [dogCatalogLoaded, setDogCatalogLoaded] = useState(false);
   const [dogInvite, setDogInvite] = useState<{ name: string; brand: string; imageUrl: string | null } | null>(null);
@@ -639,7 +640,7 @@ export default function ScanPreviewApp({
   }
 
   function dogProfileStillLoading(): boolean {
-    if (!family.ready) return true;
+    if (!family.ready || familyScanBlocked(family)) return true;
     try {
       const storedDog = window.sessionStorage.getItem('kyr_dog_profile_id');
       if (storedDog && !family.profiles.some((profile) => profile.id === storedDog)) return true;
@@ -649,8 +650,17 @@ export default function ScanPreviewApp({
     return false;
   }
 
+  function blockScanUntilFamilyLoads(): boolean {
+    if (!dogProfileStillLoading()) return false;
+    if (family.retriesExhausted && family.userId) {
+      setToast('Could not load profiles. Try again.');
+      void refreshFamily(family.userId);
+    }
+    return true;
+  }
+
   function openCamera() {
-    if (dogProfileStillLoading()) return;
+    if (blockScanUntilFamilyLoads()) return;
     missSerial.current += 1;
     stripPreviewId();
     setKnownOutOfScope(null);
@@ -675,7 +685,7 @@ export default function ScanPreviewApp({
   }
 
   function openInstantGrade(override = false) {
-    if (dogProfileStillLoading()) return;
+    if (blockScanUntilFamilyLoads()) return;
     stripPreviewId();
     setScopeOverride(override);
     setPhotoOpen(false);
@@ -1303,7 +1313,7 @@ export default function ScanPreviewApp({
                   missCode={storeBarcode ? null : missCode}
                   isMaster={isMasterUser}
                   onAddPhotos={openPhotos}
-                  onGradeFromScreenshots={() => { if (!dogProfileStillLoading()) setScreenshotOpen(true); }}
+                  onGradeFromScreenshots={() => { if (!blockScanUntilFamilyLoads()) setScreenshotOpen(true); }}
                   cabinetIds={cabinetIds}
                   onToggleCabinet={handleToggleSaved}
                   dogMode
@@ -1319,7 +1329,7 @@ export default function ScanPreviewApp({
                   missCode={storeBarcode ? null : missCode}
                   isMaster={isMasterUser}
                   onAddPhotos={openPhotos}
-                  onGradeFromScreenshots={() => { if (!dogProfileStillLoading()) setScreenshotOpen(true); }}
+                  onGradeFromScreenshots={() => { if (!blockScanUntilFamilyLoads()) setScreenshotOpen(true); }}
                   cabinetIds={cabinetIds}
                   onToggleCabinet={handleToggleSaved}
                 />}

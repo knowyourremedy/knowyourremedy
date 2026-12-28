@@ -1,4 +1,4 @@
-import { lookupDogIngredient, normalizeDogName } from '@/lib/scan/dog/dogCatalog';
+import { exactDogLock, lookupDogIngredient, normalizeDogName } from '@/lib/scan/dog/dogCatalog';
 
 const HEADER = /^(ingredients?|inactive ingredients?|other ingredients?|active ingredients?|actives|inactives|product facts|guaranteed analysis|calorie content|each (soft )?chew contains|each chewable tablet contains|each capsule contains|facts panel text|per (tablet|chew|capsule|scoop|serving))\b[:\s|]*/i;
 const SKIP = /^(crude (protein|fat|fiber)|moisture|ash|calorie content|kcal|guaranteed analysis|product facts|small to medium dogs|large dogs|contains \d+% moisture|per (tablet|chew|capsule|scoop|serving|\d)|each (chew|tablet|capsule)|calculated|above ingredients|powered by|yielding|brush buddies|directions|feeding directions)\b/i;
@@ -133,17 +133,15 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
     const token = tokens[index];
     const cleaned = stripMarks(stripAmount(token.replace(HEADER, ''))).replace(/^and\s+/i, '').trim();
     if (!cleaned || HEADER.test(cleaned) || junk(cleaned)) continue;
+    if (exactDogLock(cleaned)) {
+      lines.push(lookupDogIngredient(cleaned)!.canonicalName);
+      continue;
+    }
     if (looksLikeBlend(cleaned) || cleaned.includes(',')) {
-      const next = tokens[index + 1]?.trim() ?? '';
-      const nextGroup = /^[\[(]/.test(next) ? next.replace(/^[\[(]+/, '').replace(/[\])]+$/, '') : '';
-      const components = [
-        ...nestedGroups(cleaned)
-          .filter((group) => group.includes(',') || /\band\b|&/.test(group) || lookupDogIngredient(group))
-          .flatMap((group) => parseDogLabelLines(group, depth + 1)),
-        ...(nextGroup ? parseDogLabelLines(nextGroup, depth + 1) : []),
-      ];
+      const components = nestedGroups(cleaned)
+        .filter((group) => group.includes(',') || /\band\b|&|\+|\/|\bwith\b/.test(group) || lookupDogIngredient(group))
+        .flatMap((group) => parseDogLabelLines(group, depth + 1));
       if (components.length > 0) {
-        if (nextGroup) index += 1;
         lines.push(...components);
         continue;
       }
@@ -154,6 +152,13 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
       }
       if (/\bproprietary\b/i.test(cleaned) && !resolveName(cleaned)) {
         lines.push(cleaned);
+        continue;
+      }
+    }
+    if (!exactDogLock(cleaned)) {
+      const joined = splitJoinedIngredients(cleaned);
+      if (joined.length > 1) {
+        for (const part of joined) lines.push(...parseDogLabelLines(part, depth + 1));
         continue;
       }
     }
@@ -179,6 +184,13 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
     out.push(lookupDogIngredient(cleaned)?.canonicalName ?? resolveName(cleaned) ?? cleaned);
   }
   return out;
+}
+
+function splitJoinedIngredients(value: string): string[] {
+  return value
+    .split(/\s*(?:&|\+|\/|\band\b|\bwith\b)\s*/i)
+    .map((part) => part.replace(/^[(\[]+/, '').replace(/[)\]]+$/, '').trim())
+    .filter(Boolean);
 }
 
 const LINE_BREAK_TAIL = /^(sulfates?|sulphates?|acids?|oxides?|chlorides?|citrates?|carbonates?|hydrochlorides?|mononitrates?|phosphates?|gluconates?|ascorbates?|stearates?|acetates?|hydroxides?)\b/i;
