@@ -4,9 +4,10 @@ const HEADER = /^(ingredients?|inactive ingredients?|other ingredients?|active i
 const SKIP = /^(crude (protein|fat|fiber)|moisture|ash|calorie content|kcal|guaranteed analysis|product facts|small to medium dogs|large dogs|contains \d+% moisture|per (tablet|chew|capsule|scoop|serving|\d)|each (chew|tablet|capsule)|calculated|above ingredients|powered by|yielding|brush buddies|directions|feeding directions)\b/i;
 const AMOUNT_ONLY = /^\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|ppm|kcal)?(?:\s*[▲▼†‡*])?$/i;
 const HTMLISH = /svg|aria-|x-show|@click|isExpanded|class=/i;
-const AMOUNT = /(?:\s*[-–—:]\s*|\s+)\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|million cfu|billion cfu|ppm)\b/i;
-const TRAILING_AMOUNT = /\s+\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|iu|%|ppm)\b/i;
-const LEADING_AMOUNT = /^(?:[-–—*•]\s*)?\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu)\b\s*/i;
+const UNIT_TAIL = '(?:\\s*\\/\\s*(?:chew|tablet|capsule|scoop|serving|ml|kg))?';
+const AMOUNT = new RegExp(`(?:\\s*[-–—:]\\s*|\\s+)\\d+(?:[.,]\\d+)?\\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|million cfu|billion cfu|ppm)\\b${UNIT_TAIL}`, 'i');
+const TRAILING_AMOUNT = new RegExp(`\\s+\\d+(?:[.,]\\d+)?\\s*(?:mg|mcg|µg|ug|g|iu|%|ppm)\\b${UNIT_TAIL}`, 'i');
+const LEADING_AMOUNT = new RegExp(`^(?:[-–—*•]\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu)\\b${UNIT_TAIL}\\s*`, 'i');
 const HEADER_BEFORE_COLON = /(?:denamarin|denosyl).*(?:tablets|chewable)|tablets for |one \d+(?:\.\d+)?\s*ml scoop contains|scoop contains|ingredients|contains|product facts|guaranteed analysis|per (?:scoop|chew|tablet|capsule)/i;
 const TITLE = /^(?:hip and joint health bacon|hip and joint turmeric|hip and joint oil|hip and joint health turmeric|hip and joint health chicken|hip and joint max strength|hip and joint health turmeric pumpkin coconut flavor|hip and joint health chicken flavor|hip and joint health max strength bacon flavor|skin and coat oil|wild alaskan omega-3 and salmon oil|multivitamin oil|multivitamin senior|multivitamin puppy|multivitamin max strength|dental fresh sticks|allergy support sticks|allergy support fresh sticks|allergy support max strength|allergy skin health|super pooper max strength|scoot stopper|grass green max strength|skin health omega|healthy teeth)$/i;
 
@@ -433,34 +434,54 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
   return out;
 }
 
-function notCleanNames(): string[] {
-  const names: string[] = [];
-  for (const row of [...dogIngredients(), ...dogStandingCards()]) {
-    if (row.grade !== 'Not clean') continue;
-    names.push(row.canonicalName, ...row.aliases);
+let nameCacheCatalog: unknown = null;
+let cachedNotCleanNames: Array<{ name: string; id: string }> = [];
+let cachedSafeCoverNames: string[] = [];
+
+function refreshNameCache() {
+  const rows = [...dogIngredients(), ...dogStandingCards()];
+  if (nameCacheCatalog === rows[0] && cachedNotCleanNames.length > 0) return;
+  nameCacheCatalog = rows[0];
+  const notClean: Array<{ name: string; id: string }> = [];
+  const safe: string[] = [];
+  for (const row of rows) {
+    if (row.grade === 'Not clean') {
+      for (const name of [row.canonicalName, ...row.aliases]) {
+        if (name.trim().length >= 4) notClean.push({ name: name.trim(), id: row.id });
+      }
+    } else {
+      for (const name of [row.canonicalName, ...row.aliases]) {
+        if (name.length >= 8) safe.push(name);
+      }
+    }
   }
-  return [...new Set(names.map((name) => name.trim()).filter((name) => name.length >= 4))].sort((a, b) => b.length - a.length);
+  cachedNotCleanNames = notClean.sort((a, b) => b.name.length - a.name.length);
+  cachedSafeCoverNames = safe;
+}
+
+function notCleanNames(): Array<{ name: string; id: string }> {
+  refreshNameCache();
+  return cachedNotCleanNames;
 }
 
 function safeCoverNames(): string[] {
-  const names: string[] = [];
-  for (const row of [...dogIngredients(), ...dogStandingCards()]) {
-    if (row.grade === 'Not clean') continue;
-    names.push(row.canonicalName, ...row.aliases);
-  }
-  return names.filter((name) => name.length >= 8);
+  refreshNameCache();
+  return cachedSafeCoverNames;
 }
 
 function addMissingNotClean(input: string, out: string[]) {
   const hay = ` ${input.toLowerCase()} `;
-  const present = out.map((line) => line.toLowerCase());
-  for (const name of notCleanNames()) {
-    const needle = name.toLowerCase();
+  const presentIds = new Set(out.map((line) => lookupDogIngredientWhole(line)?.id ?? lookupDogIngredient(line)?.id).filter(Boolean));
+  for (const entry of notCleanNames()) {
+    const needle = entry.name.toLowerCase();
+    const pattern = new RegExp(`(^|[^a-z0-9])${needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=[^a-z0-9]|$)`, 'i');
     let from = 0;
     let found = false;
     while (from < hay.length) {
-      const at = hay.indexOf(needle, from);
-      if (at < 0) break;
+      const slice = hay.slice(from);
+      const match = pattern.exec(slice);
+      if (!match || match.index == null) break;
+      const at = from + match.index + match[1].length;
       const covered = safeCoverNames().some((safe) => {
         const safeNeedle = safe.toLowerCase();
         if (!safeNeedle.includes(needle) || safeNeedle === needle) return false;
@@ -470,10 +491,9 @@ function addMissingNotClean(input: string, out: string[]) {
       if (!covered) found = true;
       from = at + needle.length;
     }
-    if (!found) continue;
-    if (present.some((line) => line.includes(needle) || needle.includes(line))) continue;
-    const hit = lookupDogIngredientWhole(name) ?? lookupDogIngredient(name);
-    out.push(hit?.canonicalName ?? name);
-    present.push((hit?.canonicalName ?? name).toLowerCase());
+    if (!found || presentIds.has(entry.id)) continue;
+    const hit = lookupDogIngredientWhole(entry.name) ?? lookupDogIngredient(entry.name);
+    out.push(hit?.canonicalName ?? entry.name);
+    if (hit?.id) presentIds.add(hit.id);
   }
 }

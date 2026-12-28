@@ -77,7 +77,12 @@ type BoundCatalog = DogCatalogPayload & {
   productsById: Map<string, DogProduct>;
   productsByBarcode: Map<string, DogProduct>;
   locks: Map<string, DogIngredient>;
+  looseLocks: Map<string, DogIngredient>;
 };
+
+function looseDogKey(value: string): string {
+  return normalizeDogName(value.replace(/&/g, ' ').replace(/\band\b/gi, ' '));
+}
 
 let bound: BoundCatalog | null = null;
 let loading: Promise<void> | null = null;
@@ -138,6 +143,11 @@ export function bindDogCatalog(payload: DogCatalogPayload): void {
       if (digits.length === 12) productsByBarcode.set(`0${digits}`, product);
     }
   }
+  const looseLocks = new Map<string, DogIngredient>();
+  for (const [lock, row] of locks) {
+    const key = looseDogKey(lock);
+    if (key && !looseLocks.has(key)) looseLocks.set(key, row);
+  }
   bound = {
     ingredients,
     standingRuleCards,
@@ -148,6 +158,7 @@ export function bindDogCatalog(payload: DogCatalogPayload): void {
     productsById,
     productsByBarcode,
     locks,
+    looseLocks,
   };
 }
 
@@ -298,14 +309,8 @@ export function lookupDogIngredientWhole(name: string): DogIngredient | null {
     const hit = catalog().locks.get(key) ?? wholeNameAlias(prepared, key) ?? wholeNameAlias(name, key);
     if (hit) return hit;
   }
-  const loose = (value: string) => normalizeDogName(value.replace(/&/g, ' ').replace(/\band\b/gi, ' '));
-  const want = loose(name);
-  if (want) {
-    for (const [lock, row] of catalog().locks) {
-      if (loose(lock) === want) return row;
-    }
-  }
-  return null;
+  const want = looseDogKey(name);
+  return want ? catalog().looseLocks.get(want) ?? null : null;
 }
 
 export function lookupDogIngredient(name: string): DogIngredient | null {

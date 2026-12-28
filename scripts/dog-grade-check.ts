@@ -468,4 +468,15 @@ for (const product of products) {
   assert(gradeDogLabelLines([product.ingredientsVerbatim]).grade !== 'Not clean', `${product.id} became Not clean`);
 }
 
+const parseStarted = Date.now();
+for (const product of products) {
+  if (product.ingredientsVerbatim.trim()) parseDogLabelLines(product.ingredientsVerbatim);
+}
+const parseMs = Date.now() - parseStarted;
+console.log(`386-label parse ${parseMs} ms`);
+assert(parseMs < 3000, `386-label parse took ${parseMs} ms`);
+const bladder = dogProductById('vetriscience-bladder-health-for-dogs-185');
+assert(bladder && gradeDogLabelLines([bladder.ingredientsVerbatim]).grade === 'Not clean', 'product 185 should grade Not clean');
+assert(gradeDogLabelLines(['aloe barbadensis leaf juice Aloe vera']).grade === 'Not clean', 'separate Aloe vera should grade Not clean');
+
 console.log('dog grade check ok');
