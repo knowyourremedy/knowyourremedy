@@ -8,7 +8,7 @@
     "Not clean",
     "Not rated yet"
   ],
-  "count": 555,
+  "count": 648,
   "ingredients": [
     {
       "id": "mixed-tocopherols",
@@ -27855,6 +27855,4422 @@
         ],
         "tally": "covering sources say it's fine [fine per: AAFCO, GB Feed Additives Register]",
         "gradeBasis": "Additive rule (decision 19): approved or said safe, and no counted source shows harm to dogs"
+      }
+    },
+    {
+      "id": "bha",
+      "canonicalName": "bha",
+      "displayName": "BHA",
+      "aliases": [
+        "bha"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 25,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Synthetic antioxidant preservative",
+        "whatItIs": "Butylated hydroxyanisole (BHA, E 320) is a synthetic antioxidant added to fats and biscuits to stop oils from going rancid.",
+        "risks": [
+          "No dog safety flags in counted veterinary or pet-food authorities. Rodent forestomach tumor findings seen in lab rats are rodent-specific because dogs do not have a forestomach."
+        ],
+        "why": "BHA is Clean under Know Your Remedy's dog rules because counted dog safety authorities explicitly evaluate and clear it for dogs: EFSA's FEEDAP panel (2019) concluded that up to 150 mg BHA/kg complete feed is safe for dogs, the GB Feed Additives Register authorizes BHA (E 320) for dogs, and AAFCO Chapter 6 / FDA 21 CFR 582.3169 permits it within total-preservative limits.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "EFSA FEEDAP (2019)",
+            "name": "EFSA FEEDAP Opinion on BHA for Dogs (PMC7008797)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7008797/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (BHA, E 320, feedadd-75)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-75",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO",
+          "EFSA FEEDAP",
+          "GB Feed Additives Register"
+        ],
+        "tally": "3 covering sources: 0 flag it, 3 say it is safe/authorized for dogs (EFSA FEEDAP 2019, GB Feed Register, AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): explicit counted dog safety sources clear it; rodent forestomach tumors do not carry over"
+      }
+    },
+    {
+      "id": "soy-flour",
+      "canonicalName": "soy flour",
+      "displayName": "Soy Flour",
+      "aliases": [
+        "soy flour"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 15,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Plant protein & dough flour",
+        "whatItIs": "Soy flour is finely milled, defatted or full-fat soybeans used in dog biscuits and dental chews for plant protein and structure.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Soy Flour is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "sodium-tripolyphosphate",
+      "canonicalName": "sodium tripolyphosphate",
+      "displayName": "Sodium Tripolyphosphate",
+      "aliases": [
+        "sodium tripolyphosphate"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 14,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Dental tartar-control sequestrant",
+        "whatItIs": "Sodium tripolyphosphate (STPP) is a mineral phosphate salt commonly coated on dog dental chews to bind salivary calcium and help slow tartar buildup.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Sodium tripolyphosphate is Clean: AAFCO Chapter 6 / FDA 21 CFR 582.6810 lists it as a GRAS sequestrant in animal feed, and no counted dog safety source flags it as harmful.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FEDIAF 2025",
+            "name": "FEDIAF Nutritional Guidelines (Sept 2025)",
+            "url": "https://europeanpetfood.org/wp-content/uploads/2025/09/FEDIAF-Nutritional-Guidelines_2025-ONLINE.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 lists it as GRAS (AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): no counted source flags this as harmful to dogs"
+      }
+    },
+    {
+      "id": "brewers-rice",
+      "canonicalName": "brewers rice",
+      "displayName": "Brewers Rice",
+      "aliases": [
+        "brewers rice"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 13,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Digestible grain carbohydrate",
+        "whatItIs": "Brewers rice consists of small milled fragments of rice kernels left over from milling whole rice, used as a digestible starch binder in dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Brewers Rice is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "sodium-metabisulfite",
+      "canonicalName": "sodium metabisulfite",
+      "displayName": "Sodium Metabisulfite",
+      "aliases": [
+        "sodium metabisulfite"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Usable",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": "sodium-metabisulfite",
+        "realReasonUsable": true,
+        "realReason": "sodium metabisulfite"
+      },
+      "productCount": 13,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Synthetic sulfite preservative & dough conditioner",
+        "whatItIs": "Sodium metabisulfite (E 223) is a synthetic sulfite salt used in baked dog biscuits as a preservative and dough conditioner.",
+        "risks": [
+          "EFSA's FAF Panel (2022) reported consistent adverse effects of oral sulfites on the central nervous system in mammal (rat) studies, and sulfites destroy vitamin B1 (thiamine), which is why FDA prohibits their use in meats or foods recognized as a source of vitamin B1."
+        ],
+        "why": "Sodium metabisulfite is Usable. FDA (21 CFR 582.3766) and AAFCO Chapter 6 list it as GRAS in animal feed with a restriction against use in meats or vitamin B1 sources, while EFSA FAF (2022) reported adverse central nervous system effects of oral sulfites in mammal studies. With no counted dog source explicitly clearing it as dog-safe, that EFSA finding carries over as a lone additive flag, setting the grade to Usable.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "FDA 21 CFR 582.3766",
+            "name": "FDA Sodium Metabisulfite Animal Feed (21 CFR 582.3766)",
+            "url": "https://www.law.cornell.edu/cfr/text/21/582.3766",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "EFSA FAF (2022)",
+            "name": "EFSA FAF Panel Follow-up on Sulfur Dioxide-Sulfites (E 220-228)",
+            "url": "https://www.efsa.europa.eu/sites/default/files/2022-11/EFS2_7594.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [
+          "Human-side finding: EFSA FAF 2022"
+        ],
+        "fineSources": [
+          "FDA CVM",
+          "AAFCO"
+        ],
+        "tally": "3 covering sources: 1 flags it (EFSA FAF 2022 carry-over), 2 list it as allowed (FDA CVM, AAFCO)",
+        "gradeBasis": "Decision 21 carry-over: one human-side organ-toxicity flag, then lone flag = Usable"
+      }
+    },
+    {
+      "id": "added-color",
+      "canonicalName": "added color",
+      "displayName": "Added Color",
+      "aliases": [
+        "added color"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Usable",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": "added-color",
+        "realReasonUsable": true,
+        "realReason": "added color"
+      },
+      "productCount": 12,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Undisclosed color additive",
+        "whatItIs": "Added color is a catch-all label term for one or more color additives used to give a treat a uniform appearance without naming which colorant was used.",
+        "risks": [
+          "Under FDA animal-food labeling rules (21 CFR 501.22(k)(2)), \"added color\" can legally include titanium dioxide (21 CFR 73.575), which EFSA (2021) flagged for genotoxicity concerns and the EU withdrew as a feed additive, or unnamed fruit juice color (21 CFR 73.250), which can include grapes or raisins."
+        ],
+        "why": "Added color is Usable because the specific colorant is not disclosed. FDA rules (21 CFR 501.22(k)(2)) allow exempt color additives such as titanium dioxide (21 CFR 73.575) and fruit juice (21 CFR 73.250) to be listed simply as \"added color.\" EFSA (2021) concluded genotoxicity of titanium dioxide could not be ruled out, and ASPCA and Pet Poison Helpline warn that grapes and raisins are toxic to dogs.",
+        "doseNote": null,
+        "opacityNote": "The label does not identify which color additive is used, so shoppers cannot verify whether it contains titanium dioxide or grape/raisin juice.",
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "FDA 21 CFR 501.22",
+            "name": "FDA Animal Food Labeling (21 CFR 501.22)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E/part-501/subpart-B/section-501.22",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FDA 21 CFR 73.575",
+            "name": "FDA Titanium Dioxide Color Additive (21 CFR 73.575)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.575",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "EFSA (2021)",
+            "name": "EFSA News: Titanium Dioxide (E171) No Longer Considered Safe",
+            "url": "https://www.efsa.europa.eu/en/news/titanium-dioxide-e171-no-longer-considered-safe-when-used-food-additive",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FDA 21 CFR 73.250",
+            "name": "FDA Fruit Juice Color Additive (21 CFR 73.250)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.250",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "Vague color term; can legally hide titanium dioxide or fruit juice color",
+        "gradeBasis": "Vague rule (decision 20): the term can hide something harmful to dogs"
+      }
+    },
+    {
+      "id": "beef-fat",
+      "canonicalName": "beef fat",
+      "displayName": "Beef Fat",
+      "aliases": [
+        "beef fat"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 12,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Rendered beef fat & energy source",
+        "whatItIs": "Beef fat (tallow) is rendered fat from beef tissue, used in dog treats for flavor, calories, and biscuit texture.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Beef Fat is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "propylene-glycol",
+      "canonicalName": "propylene glycol",
+      "displayName": "Propylene Glycol",
+      "aliases": [
+        "propylene glycol"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 12,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Synthetic humectant & moisture retainer",
+        "whatItIs": "Propylene glycol is a synthetic humectant used in soft and chewy dog treats to keep them moist and prevent drying out.",
+        "risks": [
+          "Propylene glycol is banned in cat food because cats are uniquely sensitive to Heinz body blood changes, and Merck Veterinary Manual notes very large overdoses (~9 mL/kg) can be toxic, but counted sources find typical dog-food levels safe for dogs."
+        ],
+        "why": "Propylene glycol is Clean for dogs because counted dog safety authorities clear it for canine use: JECFA (Series 5) cites a 2-year beagle feeding study at 2 g/kg/day with no adverse effect, and AAFCO Chapter 6 / FDA (21 CFR 582.1666; 21 CFR 589.1001) lists it as GRAS in animal feed except cat food.",
+        "doseNote": "Merck Veterinary Manual notes dogs tolerate propylene glycol far better than cats, with toxicity occurring only at large accidental ingestions (~9 mL/kg).",
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "JECFA",
+            "name": "JECFA Food Additives Series 5 (Propylene Glycol)",
+            "url": "https://www.inchem.org/documents/jecfa/jecmono/v05je90.htm",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FDA 21 CFR 589.1001",
+            "name": "FDA Propylene Glycol Cat Food Rule (21 CFR 589.1001)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E/part-589/subpart-B/section-589.1001",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "Merck Vet Manual",
+            "name": "Merck Veterinary Manual: Propylene Glycol Toxicosis in Animals",
+            "url": "https://www.merckvetmanual.com/toxicology/ethylene-glycol-toxicosis/propylene-glycol-toxicosis-in-animals",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO",
+          "JECFA",
+          "FDA CVM"
+        ],
+        "tally": "3 covering sources: 0 flag it for dogs, 3 clear/permit it for dogs (JECFA, FDA CVM, AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): explicit counted dog safety sources clear it for dogs (cat ban does not apply to dogs)"
+      }
+    },
+    {
+      "id": "bht",
+      "canonicalName": "bht",
+      "displayName": "BHT",
+      "aliases": [
+        "bht"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 11,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Synthetic antioxidant preservative",
+        "whatItIs": "Butylated hydroxytoluene (BHT, E 321) is a synthetic antioxidant used alongside or instead of BHA to keep fats fresh in dry dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "BHT is Clean because counted dog safety sources clear it with zero dog-harm flags: JECFA (Series 10) reports beagle feeding studies with no intoxication or bleeding, the GB Feed Additives Register authorizes BHT (E 321) for dogs, and AAFCO Chapter 6 / FDA 21 CFR 582.3173 lists it within total-preservative limits. EFSA FEEDAP (2022) noted a data gap for dogs rather than a harm finding.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "JECFA",
+            "name": "JECFA Food Additives Series 10 (BHT)",
+            "url": "https://inchem.org/documents/jecfa/jecmono/v10je03.htm",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (BHT, E 321, feedadd-78)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-78",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "EFSA FEEDAP (2022)",
+            "name": "EFSA FEEDAP Opinion on BHT (PMC9063719)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9063719/",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO",
+          "GB Feed Additives Register",
+          "JECFA"
+        ],
+        "tally": "3 covering sources: 0 flag it, 3 say it is safe/authorized for dogs (JECFA, GB Feed Register, AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): explicit counted dog safety sources clear it; 0 flags"
+      }
+    },
+    {
+      "id": "bone-phosphate",
+      "canonicalName": "bone phosphate",
+      "displayName": "Bone Phosphate",
+      "aliases": [
+        "bone phosphate"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 10,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Calcium & phosphorus mineral source",
+        "whatItIs": "Bone phosphate is a mineral supplement derived from animal bone that supplies calcium and phosphorus in baked dog biscuits.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Bone Phosphate is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): no counted source flags this as harmful to dogs"
+      }
+    },
+    {
+      "id": "meat-and-bone-meal",
+      "canonicalName": "meat and bone meal",
+      "displayName": "Meat and Bone Meal",
+      "aliases": [
+        "meat & bone meal",
+        "meat and bone meal"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 10,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Rendered mammalian protein & mineral meal",
+        "whatItIs": "Meat and bone meal is a rendered, dried product from mammalian tissues including bone, defined in AAFCO Chapter 6 as an animal-feed protein and mineral source.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Meat and Bone Meal is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "malted-barley-flour",
+      "canonicalName": "malted barley flour",
+      "displayName": "Malted Barley Flour",
+      "aliases": [
+        "malted barley flour"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 9,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Sprouted grain flour",
+        "whatItIs": "Malted barley flour is milled from sprouted, dried barley grain and used in baked dog biscuits for texture, browning, and flavor.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Malted Barley Flour is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "modified-food-starch",
+      "canonicalName": "modified food starch",
+      "displayName": "Modified Food Starch",
+      "aliases": [
+        "modified food starch"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 9,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Processed starch binder & thickener",
+        "whatItIs": "Modified food starch is food-grade starch treated to improve heat stability and texture, used as a binder in soft treats and dental chews.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Modified Food Starch is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): no counted source flags this as harmful to dogs"
+      }
+    },
+    {
+      "id": "oat",
+      "canonicalName": "oat",
+      "displayName": "Oat",
+      "aliases": [
+        "oat",
+        "oatmeal",
+        "oats",
+        "rolled oats"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 9,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Whole grain carbohydrate & fiber source",
+        "whatItIs": "Oats are whole cereal grains used in dog treats for digestible energy, soluble fiber, and biscuit structure.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Oat is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "chicken-by-product-meal",
+      "canonicalName": "chicken by-product meal",
+      "displayName": "Chicken By-product Meal",
+      "aliases": [
+        "chicken by-product meal"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 8,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Rendered poultry protein meal",
+        "whatItIs": "Chicken by-product meal is a rendered, dried meal made from clean non-rendered parts of slaughtered chickens (such as organs), defined by AAFCO Chapter 6.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Chicken By-product Meal is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "malt-extract",
+      "canonicalName": "malt extract",
+      "displayName": "Malt Extract",
+      "aliases": [
+        "malt extract"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 8,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Barley-derived flavoring & sweetener",
+        "whatItIs": "Malt extract is a concentrated syrup or powder made from malted barley grain, used in dog biscuits for toasted flavor and browning.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Malt Extract is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "potato-protein",
+      "canonicalName": "potato protein",
+      "displayName": "Potato Protein",
+      "aliases": [
+        "potato protein"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 8,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Plant-based protein isolate",
+        "whatItIs": "Potato protein is concentrated protein extracted from potatoes, used in dog treats for protein content and firm texture.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Potato Protein is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "animal-fat",
+      "canonicalName": "animal fat",
+      "displayName": "Animal Fat",
+      "aliases": [
+        "animal fat"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 7,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Animal fat & energy source",
+        "whatItIs": "Animal fat is rendered fat from mammalian or poultry tissues, added to dog biscuits for calories, palatability, and texture.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Animal Fat is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "bacon-fat",
+      "canonicalName": "bacon fat",
+      "displayName": "Bacon Fat",
+      "aliases": [
+        "bacon fat"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 7,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Pork fat & flavor source",
+        "whatItIs": "Bacon fat is rendered fat from cured pork belly, added to dog biscuits for flavor and energy.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Bacon Fat is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "oat-fiber",
+      "canonicalName": "oat fiber",
+      "displayName": "Oat Fiber",
+      "aliases": [
+        "oat fiber"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 7,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Insoluble plant fiber source",
+        "whatItIs": "Oat fiber is purified dietary fiber from oat hulls, used in dog treats and dental chews to add texture and bulk.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Oat Fiber is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "phosphoric-acid",
+      "canonicalName": "phosphoric acid",
+      "displayName": "Phosphoric Acid",
+      "aliases": [
+        "phosphoric acid"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 7,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Acidifier & freshness stabilizer",
+        "whatItIs": "Phosphoric acid is a food-grade mineral acid used in small amounts in soft dog treats to control pH and help inhibit spoilage.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Phosphoric acid is Clean: AAFCO Chapter 6 / FDA 21 CFR 582.1073 lists phosphoric acid as a GRAS acidifier in animal feed, and the GB Feed Additives Register authorizes orthophosphoric acid (1a338) for all animal species, with zero flags.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Orthophosphoric acid, 1a338, feedadd-64)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-64",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO",
+          "GB Feed Additives Register"
+        ],
+        "tally": "2 covering sources: 0 flag it, 2 authorize it for animal feed",
+        "gradeBasis": "Additive rule (decision 19): no counted source flags this as harmful to dogs"
+      }
+    },
+    {
+      "id": "squash",
+      "canonicalName": "squash",
+      "displayName": "Squash",
+      "aliases": [
+        "squash",
+        "organic squash"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 7,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Vegetable fiber & carbohydrate source",
+        "whatItIs": "Squash is a nutrient-rich vegetable added to dog treats for fiber, beta-carotene, and gentle moisture.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Squash is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "sunflower-seed",
+      "canonicalName": "sunflower seed",
+      "displayName": "Sunflower Seed",
+      "aliases": [
+        "sunflower seed",
+        "organic sunflower seeds"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 7,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Plant fat & vitamin E source",
+        "whatItIs": "Sunflower seeds are edible seeds added to dog treats for healthy plant fats, vitamin E, and crunch.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Sunflower Seed is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "soy-grits",
+      "canonicalName": "soy grits",
+      "displayName": "Soy Grits",
+      "aliases": [
+        "soy grits"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 6,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Coarsely ground soy protein",
+        "whatItIs": "Soy grits are coarsely ground soybean pieces used in baked dog biscuits for plant protein and crunchy texture.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Soy Grits is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "spearmint-extract",
+      "canonicalName": "spearmint extract",
+      "displayName": "Spearmint Extract",
+      "aliases": [
+        "spearmint extract"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 6,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Botanical breath-freshening extract",
+        "whatItIs": "Spearmint extract is a concentrated botanical extract from Mentha spicata leaves used in dental chews for mint flavor and breath freshening.",
+        "risks": [],
+        "why": "Spearmint extract is Clean with a flag note: EFSA FEEDAP (2025) concluded Mentha spicata oil is safe up to 10 mg/kg complete feed for all animal species and the GB Feed Additives Register authorizes it for all animal species. Under the plant lone-flag rule, ASPCA's Mint listing is shown as a note rather than lowering the grade.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": {
+          "text": "ASPCA lists mint (Mentha sp., including spearmint) as toxic to dogs and notes \"vomiting and diarrhea with large ingestions.\"",
+          "sources": [
+            {
+              "label": "ASPCA",
+              "name": "ASPCA Animal Poison Control, Mint",
+              "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mint"
+            }
+          ],
+          "showOn": "ingredient tab only"
+        },
+        "sources": [
+          {
+            "label": "EFSA FEEDAP (2025)",
+            "name": "EFSA FEEDAP Opinion on Spearmint Oil (PMC12712543)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12712543/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Spearmint oil, feedadd-987)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-987",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "ASPCA",
+            "name": "ASPCA Animal Poison Control: Mint (Mentha sp.)",
+            "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mint",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [
+          "ASPCA"
+        ],
+        "fineSources": [
+          "EFSA FEEDAP",
+          "GB Feed Additives Register"
+        ],
+        "tally": "3 covering sources: 1 flags it (ASPCA), 2 clear/authorize it (EFSA FEEDAP 2025, GB Feed Register)",
+        "gradeBasis": "Source vote (Dec 14 / Decision 31 plant lone-flag rule; matches peppermint oil in Phase 1)"
+      }
+    },
+    {
+      "id": "yellow-6",
+      "canonicalName": "yellow 6",
+      "displayName": "Yellow 6",
+      "aliases": [
+        "yellow #6",
+        "yellow 6"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 6,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Synthetic yellow-orange food colorant",
+        "whatItIs": "FD&C Yellow No. 6 (Sunset Yellow FCF, E 110) is a synthetic water-soluble yellow-orange dye used to color dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Yellow 6 is Clean because counted dog safety authorities explicitly clear it for dogs: EFSA's FEEDAP panel (2022, recorded in OpenFoodTox) concluded Sunset Yellow FCF is safe for dogs at up to 198 mg/kg complete feed, the GB Feed Additives Register authorizes it (E 110) for dogs and cats, and AAFCO Chapter 6 / FDA 21 CFR 74.706 approves it for animal food.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "EFSA FEEDAP (2022)",
+            "name": "EFSA FEEDAP Opinion on Sunset Yellow FCF for Dogs (PMC9069543)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9069543/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Sunset Yellow FCF, E 110, feedadd-233)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-233",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "EFSA OpenFoodTox",
+            "name": "EFSA OpenFoodTox Chemical Hazards Database",
+            "url": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "EFSA FEEDAP",
+          "EFSA OpenFoodTox",
+          "GB Feed Additives Register",
+          "AAFCO"
+        ],
+        "tally": "4 covering sources: 0 flag it, 4 clear/authorize it for dogs (EFSA FEEDAP 2022, OpenFoodTox, GB Feed Register, AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): EFSA FEEDAP 2022 explicit dog-safe conclusion; 0 flags"
+      }
+    },
+    {
+      "id": "calcium-propionate",
+      "canonicalName": "calcium propionate",
+      "displayName": "Calcium Propionate",
+      "aliases": [
+        "calcium propionate"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 5,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Mold-inhibiting preservative",
+        "whatItIs": "Calcium propionate is the calcium salt of propionic acid, used in baked and soft dog treats to prevent mold and bacterial spoilage.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Calcium propionate is Clean because AAFCO Chapter 6 / FDA 21 CFR 582.3221 lists it as a GRAS chemical preservative in animal feed and the GB Feed Additives Register authorizes calcium propionate for all animal species, with zero flags. This matches propionic acid in live Phase 1.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Calcium propionate, feedadd-57)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-57",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO",
+          "GB Feed Additives Register"
+        ],
+        "tally": "2 covering sources: 0 flag it, 2 authorize it for dogs/all species (AAFCO, GB Feed Register)",
+        "gradeBasis": "Additive rule (decision 19): authorized preservative with 0 flags (matches propionic acid in Phase 1)"
+      }
+    },
+    {
+      "id": "cooked-bone-marrow",
+      "canonicalName": "cooked bone marrow",
+      "displayName": "Cooked Bone Marrow",
+      "aliases": [
+        "cooked beef bone marrow",
+        "cooked bone marrow"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 5,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Savory marrow filling & fat source",
+        "whatItIs": "Cooked bone marrow is heat-processed fatty tissue from inside animal bones, used as a savory center filling in dog biscuits.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Cooked Bone Marrow is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "natural-poultry-flavor",
+      "canonicalName": "natural poultry flavor",
+      "displayName": "Natural Poultry Flavor",
+      "aliases": [
+        "natural poultry flavor"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 4,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Named natural poultry flavoring",
+        "whatItIs": "Natural poultry flavor is a poultry-derived natural flavoring used to boost palatability in dog biscuits and dental chews.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Natural Poultry Flavor is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "Named flavor rule (decision 26 marker)"
+      }
+    },
+    {
+      "id": "poultry-by-product-meal",
+      "canonicalName": "poultry by-product meal",
+      "displayName": "Poultry By-product Meal",
+      "aliases": [
+        "poultry by-product meal"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 4,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Rendered poultry protein meal",
+        "whatItIs": "Poultry by-product meal is a rendered, dried meal of clean parts of slaughtered poultry (such as organs), defined in AAFCO Chapter 6.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Poultry By-product Meal is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "spearmint-oil",
+      "canonicalName": "spearmint oil",
+      "displayName": "Spearmint Oil",
+      "aliases": [
+        "spearmint oil"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 4,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Botanical essential oil & flavoring",
+        "whatItIs": "Spearmint oil is an essential oil distilled from Mentha spicata leaves used in small amounts in dog dental chews for breath freshening.",
+        "risks": [],
+        "why": "Spearmint oil is Clean with a flag note: EFSA FEEDAP (2025) concluded Mentha spicata oil is safe up to 10 mg/kg complete feed for all animal species and the GB Feed Additives Register authorizes it for all animal species. Under the plant lone-flag rule, ASPCA's Mint listing is shown as a note rather than lowering the grade (matching peppermint oil in live Phase 1).",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": {
+          "text": "ASPCA lists mint (Mentha sp., including spearmint) as toxic to dogs and notes \"vomiting and diarrhea with large ingestions.\"",
+          "sources": [
+            {
+              "label": "ASPCA",
+              "name": "ASPCA Animal Poison Control, Mint",
+              "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mint"
+            }
+          ],
+          "showOn": "ingredient tab only"
+        },
+        "sources": [
+          {
+            "label": "EFSA FEEDAP (2025)",
+            "name": "EFSA FEEDAP Opinion on Spearmint Oil (PMC12712543)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12712543/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Spearmint oil, feedadd-987)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-987",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "ASPCA",
+            "name": "ASPCA Animal Poison Control: Mint (Mentha sp.)",
+            "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mint",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [
+          "ASPCA"
+        ],
+        "fineSources": [
+          "EFSA FEEDAP",
+          "GB Feed Additives Register"
+        ],
+        "tally": "3 covering sources: 1 flags it (ASPCA), 2 clear/authorize it (EFSA FEEDAP 2025, GB Feed Register)",
+        "gradeBasis": "Source vote (Dec 14 / Decision 31 plant lone-flag rule; matches peppermint oil in Phase 1)"
+      }
+    },
+    {
+      "id": "artificial-peanut-butter-flavor",
+      "canonicalName": "artificial peanut butter flavor",
+      "displayName": "Artificial Peanut Butter Flavor",
+      "aliases": [
+        "artificial peanut butter flavor"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Usable",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": "unspecified-artificial-flavor",
+        "realReasonUsable": true,
+        "realReason": "artificial flavor"
+      },
+      "productCount": 3,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Undisclosed synthetic flavoring",
+        "whatItIs": "Artificial peanut butter flavor is a synthetic flavoring blend designed to taste like peanut butter without being derived from actual peanuts.",
+        "risks": [
+          "The label does not disclose the specific synthetic flavoring chemicals used, and no counted dog safety authority clears unspecified artificial flavoring as Clean for dogs."
+        ],
+        "why": "Artificial peanut butter flavor is Usable. It is an undisclosed synthetic flavoring blend, and under FDA animal-food labeling rules (21 CFR 501.22; 21 CFR 582.60) manufacturers do not have to name the individual synthetic compounds used. Because no counted dog safety source clears unspecified artificial flavoring as Clean for dogs, it is graded Usable.",
+        "doseNote": null,
+        "opacityNote": "The label names the taste (\"peanut butter\") rather than the specific synthetic flavoring compounds used.",
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "FDA 21 CFR 501.22",
+            "name": "FDA Animal Food Labeling (21 CFR 501.22)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E/part-501/subpart-B/section-501.22",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FDA 21 CFR 582.60",
+            "name": "FDA Synthetic Flavoring Substances (21 CFR 582.60)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E/part-582/subpart-A/section-582.60",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "Great Britain Register of Feed Additives",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "Undisclosed synthetic flavoring; no counted dog source clears it as Clean",
+        "gradeBasis": "Dec 28 artificial/synthetic rule"
+      }
+    },
+    {
+      "id": "lamb-liver",
+      "canonicalName": "lamb liver",
+      "displayName": "Lamb Liver",
+      "aliases": [
+        "lamb liver",
+        "lamb livers"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 3,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Lamb liver is a nutrient-dense organ meat used in freeze-dried dog treats for protein, iron, and B vitamins.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Lamb Liver is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "poultry-digest",
+      "canonicalName": "poultry digest",
+      "displayName": "Poultry Digest",
+      "aliases": [
+        "poultry digest"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 3,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Hydrolyzed poultry palatant",
+        "whatItIs": "Poultry digest is enzymatically broken-down poultry tissue used as a savory palatability coating on dog biscuits, defined in AAFCO Chapter 6.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Poultry Digest is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "spearmint",
+      "canonicalName": "spearmint",
+      "displayName": "Spearmint",
+      "aliases": [
+        "spearmint"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 3,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Botanical breath-freshening herb",
+        "whatItIs": "Spearmint (Mentha spicata) is a culinary mint herb added to dog dental chews and treats to help freshen breath.",
+        "risks": [],
+        "why": "Spearmint is Clean with a flag note: EFSA FEEDAP (2025) concluded Mentha spicata oil is safe up to 10 mg/kg complete feed for all animal species and the GB Feed Additives Register authorizes it for all animal species. Under the plant lone-flag rule, ASPCA's Mint listing is shown as a note rather than lowering the grade (matching peppermint oil in live Phase 1).",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": {
+          "text": "ASPCA lists mint (Mentha sp., including spearmint) as toxic to dogs and notes \"vomiting and diarrhea with large ingestions.\"",
+          "sources": [
+            {
+              "label": "ASPCA",
+              "name": "ASPCA Animal Poison Control, Mint",
+              "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mint"
+            }
+          ],
+          "showOn": "ingredient tab only"
+        },
+        "sources": [
+          {
+            "label": "EFSA FEEDAP (2025)",
+            "name": "EFSA FEEDAP Opinion on Spearmint Oil (PMC12712543)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12712543/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Spearmint oil, feedadd-987)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-987",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "ASPCA",
+            "name": "ASPCA Animal Poison Control: Mint (Mentha sp.)",
+            "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mint",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [
+          "ASPCA"
+        ],
+        "fineSources": [
+          "EFSA FEEDAP",
+          "GB Feed Additives Register"
+        ],
+        "tally": "3 covering sources: 1 flags it (ASPCA), 2 clear/authorize it (EFSA FEEDAP 2025, GB Feed Register)",
+        "gradeBasis": "Source vote (Dec 14 / Decision 31 plant lone-flag rule; matches peppermint oil in Phase 1)"
+      }
+    },
+    {
+      "id": "wheat-bran",
+      "canonicalName": "wheat bran",
+      "displayName": "Wheat Bran",
+      "aliases": [
+        "wheat bran"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 3,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Whole-grain fiber source",
+        "whatItIs": "Wheat bran is the fibrous outer layer of the wheat kernel, used in baked dog biscuits for dietary fiber and texture.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Wheat Bran is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "artificial-smoke-flavor",
+      "canonicalName": "artificial smoke flavor",
+      "displayName": "Artificial Smoke Flavor",
+      "aliases": [
+        "artificial smoke flavor"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Usable",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": "unspecified-artificial-flavor",
+        "realReasonUsable": true,
+        "realReason": "artificial flavor"
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Undisclosed synthetic flavoring",
+        "whatItIs": "Artificial smoke flavor is a synthetic flavoring blend engineered to mimic wood smoke rather than being a wood-smoke condensate extract.",
+        "risks": [
+          "Unlike natural wood-smoke flavor extracts evaluated by EFSA FEEDAP for dogs, artificial smoke flavor is an undisclosed synthetic blend with no counted dog safety clearance."
+        ],
+        "why": "Artificial smoke flavor is Usable. Under FDA animal-food labeling rules (21 CFR 501.22; 21 CFR 582.60), artificial flavors do not list their specific synthetic components. Because no counted dog safety source clears unspecified artificial smoke flavoring as Clean for dogs, it is graded Usable.",
+        "doseNote": null,
+        "opacityNote": "The label does not disclose the specific synthetic compounds in this artificial smoke flavor.",
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "FDA 21 CFR 501.22",
+            "name": "FDA Animal Food Labeling (21 CFR 501.22)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E/part-501/subpart-B/section-501.22",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FDA 21 CFR 582.60",
+            "name": "FDA Synthetic Flavoring Substances (21 CFR 582.60)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E/part-582/subpart-A/section-582.60",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "Great Britain Register of Feed Additives",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "Undisclosed synthetic flavoring; no counted dog source clears it as Clean",
+        "gradeBasis": "Dec 28 artificial/synthetic rule"
+      }
+    },
+    {
+      "id": "beef-esophagus",
+      "canonicalName": "beef esophagus",
+      "displayName": "Beef Esophagus",
+      "aliases": [
+        "beef esophagus"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Single-ingredient chew & cartilage source",
+        "whatItIs": "Beef esophagus is dried bovine gullet tissue, naturally rich in protein and chondroitin, used in dog chews and jerky treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Beef Esophagus is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "beef-hide",
+      "canonicalName": "beef hide",
+      "displayName": "Beef Hide",
+      "aliases": [
+        "beef hide"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Chewable collagen hide",
+        "whatItIs": "Beef hide is the cleaned inner or outer layer of cattle hide, used in long-lasting dog chews.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Beef Hide is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "blue-1",
+      "canonicalName": "blue 1",
+      "displayName": "Blue 1",
+      "aliases": [
+        "blue 1"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Synthetic blue food colorant",
+        "whatItIs": "FD&C Blue No. 1 (Brilliant Blue FCF, E 133) is a synthetic water-soluble blue dye used to color dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Blue 1 is Clean because counted pet-food authorities explicitly authorize it for dogs with zero safety flags: the GB Feed Additives Register authorizes Brilliant Blue FCF (2a133) for dogs and cats (mirroring EU Commission Implementing Regulation 2020/173), and AAFCO Chapter 6 / FDA 21 CFR 74.101 approves it for animal food. This matches Red 40, Yellow 5, and Blue 2 in live Phase 1.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Brilliant Blue FCF, 2a133, feedadd-244)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-244",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "GB Feed Additives Register",
+          "AAFCO"
+        ],
+        "tally": "2 covering sources: 0 flag it, 2 authorize it for dogs (GB Feed Register, AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): authorized for dogs with 0 flags (matches Red 40, Yellow 5, Blue 2 in Phase 1)"
+      }
+    },
+    {
+      "id": "corn-flour",
+      "canonicalName": "corn flour",
+      "displayName": "Corn Flour",
+      "aliases": [
+        "corn flour"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Grain flour & binder",
+        "whatItIs": "Corn flour is finely milled whole or degerminated corn used to bind dough and add structure to baked dog treats and dental chews.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Corn Flour is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "dextrin",
+      "canonicalName": "dextrin",
+      "displayName": "Dextrin",
+      "aliases": [
+        "dextrin"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Starch-derived carbohydrate binder",
+        "whatItIs": "Dextrin is a water-soluble carbohydrate produced by partially breaking down starch, used as a binder and glaze in dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Dextrin is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): no counted source flags this as harmful to dogs"
+      }
+    },
+    {
+      "id": "fruit-juice-color",
+      "canonicalName": "fruit juice color",
+      "displayName": "Fruit Juice Color",
+      "aliases": [
+        "fruit juice color"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Usable",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": "fruit-juice-color",
+        "realReasonUsable": true,
+        "realReason": "fruit juice color"
+      },
+      "productCount": 5,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Undisclosed fruit-based color additive",
+        "whatItIs": "Fruit juice color is a plant-derived color additive made from pressed fruit juice or dried fruit infusions, without naming which fruit was used.",
+        "risks": [
+          "Because the fruit is unnamed, FDA rules allow grape or raisin juice under this term; grapes and raisins can cause acute kidney injury in dogs."
+        ],
+        "why": "Fruit juice color is Usable because the fruit is not named. FDA's color additive regulation (21 CFR 73.250) defines fruit juice color as juice from fresh edible fruits or water infusions of dried fruit, which can legally include grapes or raisins. ASPCA, Pet Poison Helpline, and FEDIAF warn that grapes and raisins are toxic to dogs. This matches the live Phase 1 grade for fruit juice.",
+        "doseNote": null,
+        "opacityNote": "The label does not name the source fruit, so shoppers cannot confirm it excludes grapes or raisins.",
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "FDA 21 CFR 73.250",
+            "name": "FDA Fruit Juice Color Additive (21 CFR 73.250)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-73/subpart-A/section-73.250",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "ASPCA",
+            "name": "ASPCA Animal Poison Control: People Foods to Avoid",
+            "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "Pet Poison Helpline",
+            "name": "Pet Poison Helpline: Grapes and Raisins",
+            "url": "https://www.petpoisonhelpline.com/poison/grapes/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FEDIAF 2025",
+            "name": "FEDIAF Nutritional Guidelines (Sept 2025)",
+            "url": "https://europeanpetfood.org/wp-content/uploads/2025/09/FEDIAF-Nutritional-Guidelines_2025-ONLINE.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "Vague color term; can legally include grape or raisin juice",
+        "gradeBasis": "Vague rule (decision 20): the term can hide something harmful to dogs"
+      }
+    },
+    {
+      "id": "lemongrass-oil",
+      "canonicalName": "lemongrass oil",
+      "displayName": "Lemongrass Oil",
+      "aliases": [
+        "lemongrass oil"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Botanical essential oil & flavoring",
+        "whatItIs": "Lemongrass oil is an essential oil distilled from Cymbopogon citratus used in small amounts in dental treats for aroma and freshness.",
+        "risks": [],
+        "why": "Lemongrass oil is Clean with a flag note: EFSA FEEDAP (2023) concluded lemongrass oil is safe for dogs up to 50 mg/kg complete feed and the GB Feed Additives Register authorizes it for all animal species. Under the plant lone-flag rule, ASPCA's single plant listing is shown as a note rather than lowering the grade (matching lemongrass in live Phase 1).",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": {
+          "text": "ASPCA lists lemon grass (Cymbopogon citratus) as toxic to dogs and cats, citing stomach upset from essential oils and cyanogenic glycosides.",
+          "sources": [
+            {
+              "label": "ASPCA",
+              "name": "ASPCA Animal Poison Control, Lemon Grass",
+              "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-grass"
+            }
+          ],
+          "showOn": "ingredient tab only"
+        },
+        "sources": [
+          {
+            "label": "EFSA FEEDAP (2023)",
+            "name": "EFSA FEEDAP Opinion on Lemongrass Oil for Dogs (PMC10369294)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10369294/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Lemongrass oil, feedadd-938)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-938",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "ASPCA",
+            "name": "ASPCA Animal Poison Control: Lemon Grass",
+            "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lemon-grass",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [
+          "ASPCA"
+        ],
+        "fineSources": [
+          "EFSA FEEDAP",
+          "GB Feed Additives Register"
+        ],
+        "tally": "3 covering sources: 1 flags it (ASPCA), 2 clear/authorize it (EFSA FEEDAP 2023, GB Feed Register)",
+        "gradeBasis": "Source vote (Dec 14 / Decision 31 plant lone-flag rule; matches lemongrass in Phase 1)"
+      }
+    },
+    {
+      "id": "malted-barley",
+      "canonicalName": "malted barley",
+      "displayName": "Malted Barley",
+      "aliases": [
+        "malted barley"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Sprouted grain ingredient",
+        "whatItIs": "Malted barley is barley grain that has been sprouted and kiln-dried, used in baked dog biscuits for flavor and enzyme activity.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Malted Barley is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "mono-and-diglycerides",
+      "canonicalName": "mono and diglycerides",
+      "displayName": "Mono and Diglycerides",
+      "aliases": [
+        "mono and diglycerides",
+        "monodiglycerides"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Fat-derived emulsifier",
+        "whatItIs": "Mono- and diglycerides are emulsifiers made from glycerol and fatty acids, used to keep fats and moisture evenly blended in soft dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Mono and Diglycerides is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): no counted source flags this as harmful to dogs"
+      }
+    },
+    {
+      "id": "natural-filet-mignon-flavor",
+      "canonicalName": "natural filet mignon flavor",
+      "displayName": "Natural Filet Mignon Flavor",
+      "aliases": [
+        "natural filet mignon flavor"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Named natural meat flavoring",
+        "whatItIs": "Natural filet mignon flavor is a beef-sourced natural flavoring added to dog treats for savory steak palatability.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Natural Filet Mignon Flavor is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "Named flavor rule (decision 26 marker)"
+      }
+    },
+    {
+      "id": "natural-sausage-flavor",
+      "canonicalName": "natural sausage flavor",
+      "displayName": "Natural Sausage Flavor",
+      "aliases": [
+        "natural sausage flavor"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Named natural meat flavoring",
+        "whatItIs": "Natural sausage flavor is a named natural meat flavoring used to add savory palatability to dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Natural Sausage Flavor is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "Named flavor rule (decision 26 marker)"
+      }
+    },
+    {
+      "id": "oat-hulls",
+      "canonicalName": "oat hulls",
+      "displayName": "Oat Hulls",
+      "aliases": [
+        "oat hulls"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "High-fiber grain outer shell",
+        "whatItIs": "Oat hulls are the fibrous outer covering of oat grains, defined by AAFCO Chapter 6 as a fiber source in animal feed.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Oat Hulls is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "paprika",
+      "canonicalName": "paprika",
+      "displayName": "Paprika",
+      "aliases": [
+        "paprika"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Mild pepper spice & natural colorant",
+        "whatItIs": "Paprika is dried, ground sweet red pepper (Capsicum annuum) used in tiny amounts in dog treats for warm red-orange color.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Paprika is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "paprika-oleoresin",
+      "canonicalName": "paprika oleoresin",
+      "displayName": "Paprika Oleoresin",
+      "aliases": [
+        "paprika extract",
+        "paprika oleoresin"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Pepper-derived natural colorant",
+        "whatItIs": "Paprika oleoresin is an oil-soluble natural red-orange color extract from sweet red peppers (Capsicum annuum).",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Paprika Oleoresin is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "rice-syrup",
+      "canonicalName": "rice syrup",
+      "displayName": "Rice Syrup",
+      "aliases": [
+        "rice syrup"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Grain-derived liquid sweetener & binder",
+        "whatItIs": "Rice syrup is a sweet liquid made by breaking down brown or white rice starch, used as a natural binder in soft dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Rice Syrup is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "sardines",
+      "canonicalName": "sardines",
+      "displayName": "Sardines",
+      "aliases": [
+        "sardines",
+        "whole sardines"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Whole fish protein & omega-3 source",
+        "whatItIs": "Sardines are small oily saltwater fish used in freeze-dried dog treats for digestible protein and omega-3 fatty acids.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Sardines is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "spinach",
+      "canonicalName": "spinach",
+      "displayName": "Spinach",
+      "aliases": [
+        "spinach"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Leafy green vegetable",
+        "whatItIs": "Spinach is a leafy green vegetable added to dog treats for plant fiber, iron, and natural green color.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Spinach is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "turkey-by-product-meal",
+      "canonicalName": "turkey by-product meal",
+      "displayName": "Turkey By-product Meal",
+      "aliases": [
+        "turkey by-product meal"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Rendered turkey protein meal",
+        "whatItIs": "Turkey by-product meal is a rendered, dried meal of clean parts of slaughtered turkeys, defined in AAFCO Chapter 6.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Turkey By-product Meal is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "turkey-liver",
+      "canonicalName": "turkey liver",
+      "displayName": "Turkey Liver",
+      "aliases": [
+        "turkey liver",
+        "turkey livers"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Turkey liver is a nutrient-dense organ meat used in freeze-dried dog treats for protein, vitamin A, and iron.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Turkey Liver is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "vegetable-protein",
+      "canonicalName": "vegetable protein",
+      "displayName": "Vegetable Protein",
+      "aliases": [
+        "vegetable protein"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 2,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Plant-derived protein concentrate",
+        "whatItIs": "Vegetable protein is a plant protein ingredient (such as wheat, corn, or soy protein) defined in AAFCO Chapter 6 for use in animal feed.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Vegetable Protein is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "agar-agar",
+      "canonicalName": "agar-agar",
+      "displayName": "Agar-agar",
+      "aliases": [
+        "agar-agar"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Seaweed-derived gelling & stabilizing agent",
+        "whatItIs": "Agar-agar is a gelatinous carbohydrate extracted from red algae (seaweed), used to thicken and stabilize soft dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Agar-agar is Clean: AAFCO Chapter 6 / FDA 21 CFR 582.7115 lists agar-agar as a GRAS stabilizer in animal feed, and the GB Feed Additives Register authorizes agar (E 406) for pets and non-food-producing animals, with zero safety flags.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Agar, E 406, feedadd-9)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-9",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO",
+          "GB Feed Additives Register"
+        ],
+        "tally": "2 covering sources: 0 flag it, 2 authorize it for pets/animal feed",
+        "gradeBasis": "Additive rule (decision 19): no counted source flags this as harmful to dogs"
+      }
+    },
+    {
+      "id": "anchovies",
+      "canonicalName": "anchovies",
+      "displayName": "Anchovies",
+      "aliases": [
+        "anchovies"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Whole fish protein & omega-3 source",
+        "whatItIs": "Anchovies are small oily saltwater fish used in freeze-dried dog treats for animal protein and omega-3 fatty acids.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Anchovies is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "annatto-color-extract",
+      "canonicalName": "annatto color extract",
+      "displayName": "Annatto Color Extract",
+      "aliases": [
+        "annatto color extract"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Plant-derived natural colorant",
+        "whatItIs": "Annatto color extract (norbixin/bixin) is a natural orange-yellow pigment extracted from the seeds of the achiote tree (Bixa orellana).",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Annatto color extract is Clean: EFSA FEEDAP (recorded in OpenFoodTox) concluded norbixin is safe for dogs at up to 16 mg/kg complete feed, the GB Feed Additives Register authorizes norbixin (2a160b) for dogs and cats, and AAFCO Chapter 6 / FDA 21 CFR 73.30 approves annatto extract as a color additive exempt from certification.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "EFSA FEEDAP (2017/2020)",
+            "name": "EFSA FEEDAP Opinion on Annatto/Norbixin for Dogs (PMC7009970)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7009970/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Norbixin/Annatto F, 2a160b, feedadd-248)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-248",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "EFSA OpenFoodTox",
+            "name": "EFSA OpenFoodTox Chemical Hazards Database",
+            "url": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO",
+          "EFSA FEEDAP",
+          "EFSA OpenFoodTox",
+          "GB Feed Additives Register"
+        ],
+        "tally": "4 covering sources: 0 flag it, 4 clear/authorize it for dogs",
+        "gradeBasis": "Additive rule (decision 19): no counted source flags this as harmful to dogs"
+      }
+    },
+    {
+      "id": "beef-with-ground-bone",
+      "canonicalName": "beef (with ground bone)",
+      "displayName": "Beef (with Ground Bone)",
+      "aliases": [
+        "beef (with ground bone)"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Whole beef & mineral protein source",
+        "whatItIs": "Beef with finely ground bone is a whole-animal protein ingredient used in freeze-dried dog treats that supplies protein, calcium, and phosphorus.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Beef (with Ground Bone) is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "beef-and-bone-meal",
+      "canonicalName": "beef and bone meal",
+      "displayName": "Beef and Bone Meal",
+      "aliases": [
+        "beef and bone meal"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Rendered beef protein & mineral meal",
+        "whatItIs": "Beef and bone meal is a rendered, dried protein and mineral meal made from beef tissues and bone, defined in AAFCO Chapter 6.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Beef and Bone Meal is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "beef-kidney",
+      "canonicalName": "beef kidney",
+      "displayName": "Beef Kidney",
+      "aliases": [
+        "beef kidney"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Beef kidney is a nutrient-dense organ meat used in freeze-dried dog treats for protein, B vitamins, and trace minerals.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Beef Kidney is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "beef-tripe",
+      "canonicalName": "beef tripe",
+      "displayName": "Beef Tripe",
+      "aliases": [
+        "beef tripe"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Beef tripe is the edible stomach lining of cattle, used in freeze-dried dog treats for protein and natural palatability.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Beef Tripe is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "beet-powder",
+      "canonicalName": "beet powder",
+      "displayName": "Beet Powder",
+      "aliases": [
+        "beet powder"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Plant color & fiber ingredient",
+        "whatItIs": "Beet powder is dried, ground red beetroot used in dog treats for natural reddish color and plant fiber.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Beet Powder is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "bison",
+      "canonicalName": "bison",
+      "displayName": "Bison",
+      "aliases": [
+        "bison"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Novel meat protein source",
+        "whatItIs": "Bison is lean red meat from American bison, used as a single-protein meat in freeze-dried dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Bison is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "celery",
+      "canonicalName": "celery",
+      "displayName": "Celery",
+      "aliases": [
+        "celery"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Low-calorie vegetable & fiber source",
+        "whatItIs": "Celery is a crunchy, water-rich vegetable used in dog treats for plant fiber and fresh flavor.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Celery is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "chicken-with-ground-bone",
+      "canonicalName": "chicken (with ground bone)",
+      "displayName": "Chicken (with Ground Bone)",
+      "aliases": [
+        "chicken (with ground bone)"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Whole poultry & mineral protein source",
+        "whatItIs": "Chicken with finely ground bone is a whole-poultry ingredient used in freeze-dried treats that supplies protein, calcium, and phosphorus.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Chicken (with Ground Bone) is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "chicken-gizzard",
+      "canonicalName": "chicken gizzard",
+      "displayName": "Chicken Gizzard",
+      "aliases": [
+        "chicken gizzard"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Chicken gizzard is muscular poultry organ meat used in freeze-dried dog treats for lean protein and minerals.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Chicken Gizzard is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "chicken-heart",
+      "canonicalName": "chicken heart",
+      "displayName": "Chicken Heart",
+      "aliases": [
+        "chicken heart"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Chicken heart is lean poultry organ meat naturally rich in taurine and B vitamins, used in freeze-dried dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Chicken Heart is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "dried-meat-by-products",
+      "canonicalName": "dried meat by-products",
+      "displayName": "Dried Meat By-products",
+      "aliases": [
+        "dried meat by-products"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Rendered animal organ protein",
+        "whatItIs": "Dried meat by-products are dehydrated non-rendered organ tissues from slaughtered mammals, defined as an accepted animal-feed ingredient in AAFCO Chapter 6.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Dried Meat By-products is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Vague rule (decision 20): not docked — AAFCO approved, no harmful possible content"
+      }
+    },
+    {
+      "id": "dried-yogurt",
+      "canonicalName": "dried yogurt",
+      "displayName": "Dried Yogurt",
+      "aliases": [
+        "dried yogurt"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Cultured dairy ingredient",
+        "whatItIs": "Dried yogurt is dehydrated cultured milk added to dog treats for tangy flavor, protein, and calcium.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Dried Yogurt is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "duck-liver",
+      "canonicalName": "duck liver",
+      "displayName": "Duck Liver",
+      "aliases": [
+        "duck liver"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Duck liver is a nutrient-dense poultry organ meat used in freeze-dried dog treats for protein, vitamin A, and iron.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Duck Liver is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "eucalyptus-oil",
+      "canonicalName": "eucalyptus oil",
+      "displayName": "Eucalyptus Oil",
+      "aliases": [
+        "eucalyptus oil"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Botanical breath-freshening essential oil",
+        "whatItIs": "Eucalyptus oil is a steam-distilled essential oil from Eucalyptus globulus leaves used in tiny amounts in dental treats for breath freshening.",
+        "risks": [],
+        "why": "Eucalyptus oil is Clean with a flag note under Know Your Remedy's plant-ingredient rule: EFSA FEEDAP (2023) concluded eucalyptus oil is safe for dogs up to 58 mg/kg complete feed and the GB Feed Additives Register authorizes it for all animal species, while ASPCA and Pet Poison Helpline flag eucalyptus/essential oils. Because fewer than 3 sources flag it and covering sources disagree, it stays Clean with the poison-control flags noted below (matching yucca schidigera in live Phase 1).",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": {
+          "text": "ASPCA lists eucalyptus as toxic to dogs (salivation, vomiting, diarrhea, depression, weakness), and Pet Poison Helpline lists eucalyptus oil among essential oils that can cause poisoning in dogs at toxic exposures.",
+          "sources": [
+            {
+              "label": "ASPCA",
+              "name": "ASPCA Animal Poison Control, Eucalyptus",
+              "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/eucalyptus"
+            },
+            {
+              "label": "Pet Poison Helpline",
+              "name": "Pet Poison Helpline, Essential Oils",
+              "url": "https://www.petpoisonhelpline.com/uncategorized/updates-on-essential-oils/"
+            }
+          ],
+          "showOn": "ingredient tab only"
+        },
+        "sources": [
+          {
+            "label": "EFSA FEEDAP (2023)",
+            "name": "EFSA FEEDAP Opinion on Eucalyptus Oil for Dogs (PMC10375361)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10375361/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "GB Feed Register",
+            "name": "GB Feed Additives Register (Eucalyptus oil, feedadd-951)",
+            "url": "https://data.food.gov.uk/regulated-products/feed_authorisations/feedadd-951",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "ASPCA",
+            "name": "ASPCA Animal Poison Control: Eucalyptus",
+            "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/eucalyptus",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "Pet Poison Helpline",
+            "name": "Pet Poison Helpline: Updates on Essential Oils",
+            "url": "https://www.petpoisonhelpline.com/uncategorized/updates-on-essential-oils/",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [
+          "ASPCA",
+          "Pet Poison Helpline"
+        ],
+        "fineSources": [
+          "EFSA FEEDAP",
+          "GB Feed Additives Register"
+        ],
+        "tally": "4 covering sources: 2 flag it (ASPCA, Pet Poison Helpline), 2 clear/authorize it (EFSA FEEDAP 2023, GB Feed Register)",
+        "gradeBasis": "Source vote (Dec 14 / Decision 31 plant rule: <3 flags and not 2/2; EFSA FEEDAP 2023 clears up to 58 mg/kg for dogs)"
+      }
+    },
+    {
+      "id": "flounder",
+      "canonicalName": "flounder",
+      "displayName": "Flounder",
+      "aliases": [
+        "flounder"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Lean white fish protein",
+        "whatItIs": "Flounder is a lean saltwater flatfish used in freeze-dried dog treats as a digestible fish protein source.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Flounder is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "lamb-with-ground-bone",
+      "canonicalName": "lamb (with ground bone)",
+      "displayName": "Lamb (with Ground Bone)",
+      "aliases": [
+        "lamb (with ground bone)"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Whole lamb & mineral protein source",
+        "whatItIs": "Lamb with finely ground bone is a whole-animal protein ingredient used in freeze-dried dog treats for protein, calcium, and phosphorus.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Lamb (with Ground Bone) is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "lamb-tripe",
+      "canonicalName": "lamb tripe",
+      "displayName": "Lamb Tripe",
+      "aliases": [
+        "lamb tripe"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Lamb tripe is the edible stomach lining of lamb, used in freeze-dried dog treats for protein and palatability.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Lamb Tripe is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "monocalcium-phosphate",
+      "canonicalName": "monocalcium phosphate",
+      "displayName": "Monocalcium Phosphate",
+      "aliases": [
+        "monocalcium phosphate"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Calcium & phosphorus mineral source",
+        "whatItIs": "Monocalcium phosphate is a mineral salt used in baked dog treats as a leavening agent and source of calcium and phosphorus.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Monocalcium Phosphate is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Additive rule (decision 19): no counted source flags this as harmful to dogs"
+      }
+    },
+    {
+      "id": "natural-ham-flavor",
+      "canonicalName": "natural ham flavor",
+      "displayName": "Natural Ham Flavor",
+      "aliases": [
+        "natural ham flavor"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Named natural pork flavoring",
+        "whatItIs": "Natural ham flavor is a pork-sourced natural flavoring added to dog treats for smoky ham palatability.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Natural Ham Flavor is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "Named flavor rule (decision 26 marker)"
+      }
+    },
+    {
+      "id": "natural-rotisserie-chicken-flavor-with-other-natural-flavors",
+      "canonicalName": "natural rotisserie chicken flavor with other natural flavors",
+      "displayName": "Natural Rotisserie Chicken Flavor with Other Natural Flavors",
+      "aliases": [
+        "natural rotisserie chicken flavor with other natural flavors"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Usable",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": "unspecified-natural-flavor",
+        "realReasonUsable": true,
+        "realReason": "unspecified natural flavor"
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Partially disclosed natural flavoring",
+        "whatItIs": "A chicken-tasting natural flavoring blend that also contains unnamed \"other natural flavors.\"",
+        "risks": [
+          "Under FDA animal-food labeling rules (21 CFR 501.22(a)(3) and 21 CFR 582.10), unnamed \"other natural flavors\" can legally include extractives of spices or vegetables such as garlic or chives, which can damage red blood cells in dogs."
+        ],
+        "why": "This flavor is Usable because it includes unnamed \"other natural flavors.\" Under FDA rules (21 CFR 501.22(a)(3); 21 CFR 582.10), undisclosed natural flavors can include Allium extractives (garlic, onion, chives), which ASPCA, Pet Poison Helpline, and FEDIAF flag as toxic to dogs. This matches live Phase 1's handling of unspecified natural flavors.",
+        "doseNote": null,
+        "opacityNote": "While chicken is named, the \"other natural flavors\" component is not disclosed on the label.",
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "FDA 21 CFR 501.22",
+            "name": "FDA Animal Food Labeling (21 CFR 501.22)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E/part-501/subpart-B/section-501.22",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FDA 21 CFR 582.10",
+            "name": "FDA Spices and Natural Seasonings (21 CFR 582.10)",
+            "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-E/part-582/subpart-A/section-582.10",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "ASPCA",
+            "name": "ASPCA Animal Poison Control: People Foods to Avoid",
+            "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "Pet Poison Helpline",
+            "name": "Pet Poison Helpline: Garlic",
+            "url": "https://www.petpoisonhelpline.com/poison/garlic/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FEDIAF 2025",
+            "name": "FEDIAF Nutritional Guidelines (Sept 2025)",
+            "url": "https://europeanpetfood.org/wp-content/uploads/2025/09/FEDIAF-Nutritional-Guidelines_2025-ONLINE.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "Vague flavor term; \"other natural flavors\" can legally include garlic or chives",
+        "gradeBasis": "Vague rule (decision 20): the term can hide something harmful to dogs"
+      }
+    },
+    {
+      "id": "natural-vanilla-flavor",
+      "canonicalName": "natural vanilla flavor",
+      "displayName": "Natural Vanilla Flavor",
+      "aliases": [
+        "natural vanilla flavor"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Named natural botanical flavoring",
+        "whatItIs": "Natural vanilla flavor is a flavoring derived from vanilla beans, used in sweet-style dog biscuits for aroma.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Natural Vanilla Flavor is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "Named flavor rule (decision 26 marker)"
+      }
+    },
+    {
+      "id": "organic-egg-shell",
+      "canonicalName": "organic egg shell",
+      "displayName": "Organic Egg Shell",
+      "aliases": [
+        "organic egg shell"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Natural calcium mineral source",
+        "whatItIs": "Organic ground eggshell is a natural source of calcium carbonate used in freeze-dried dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Organic Egg Shell is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "pacific-whiting",
+      "canonicalName": "pacific whiting",
+      "displayName": "Pacific Whiting",
+      "aliases": [
+        "pacific whiting"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Lean white fish protein",
+        "whatItIs": "Pacific whiting is a lean saltwater fish used in freeze-dried dog treats as a digestible protein source.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Pacific Whiting is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "pork-with-ground-bone",
+      "canonicalName": "pork (with ground bone)",
+      "displayName": "Pork (with Ground Bone)",
+      "aliases": [
+        "pork (with ground bone)"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Whole pork & mineral protein source",
+        "whatItIs": "Pork with finely ground bone is a whole-animal protein ingredient used in freeze-dried treats for protein, calcium, and phosphorus.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Pork (with Ground Bone) is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "pork-hide",
+      "canonicalName": "pork hide",
+      "displayName": "Pork Hide",
+      "aliases": [
+        "pork hide"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Chewable collagen hide",
+        "whatItIs": "Pork hide is cleaned, dried pig skin used in chewable dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Pork Hide is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "rabbit-with-ground-bone",
+      "canonicalName": "rabbit (with ground bone)",
+      "displayName": "Rabbit (with Ground Bone)",
+      "aliases": [
+        "rabbit (with ground bone)"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Novel whole meat & mineral protein",
+        "whatItIs": "Rabbit with finely ground bone is a lean novel meat ingredient used in freeze-dried dog treats for protein, calcium, and phosphorus.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Rabbit (with Ground Bone) is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "turkey-with-ground-bone",
+      "canonicalName": "turkey (with ground bone)",
+      "displayName": "Turkey (with Ground Bone)",
+      "aliases": [
+        "turkey (with ground bone)"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Whole poultry & mineral protein source",
+        "whatItIs": "Turkey with finely ground bone is a whole-poultry ingredient used in freeze-dried dog treats for protein, calcium, and phosphorus.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Turkey (with Ground Bone) is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "turkey-gizzard",
+      "canonicalName": "turkey gizzard",
+      "displayName": "Turkey Gizzard",
+      "aliases": [
+        "turkey gizzard"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Turkey gizzard is lean muscular organ meat used in freeze-dried dog treats for protein and trace minerals.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Turkey Gizzard is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "turkey-heart",
+      "canonicalName": "turkey heart",
+      "displayName": "Turkey Heart",
+      "aliases": [
+        "turkey heart"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Turkey heart is lean poultry organ meat naturally rich in taurine, used in freeze-dried dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Turkey Heart is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "venison",
+      "canonicalName": "venison",
+      "displayName": "Venison",
+      "aliases": [
+        "venison"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Novel lean meat protein",
+        "whatItIs": "Venison is lean deer meat used as a novel animal protein in freeze-dried dog treats.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Venison is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "venison-with-ground-bone",
+      "canonicalName": "venison (with ground bone)",
+      "displayName": "Venison (with Ground Bone)",
+      "aliases": [
+        "venison (with ground bone)"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Novel whole meat & mineral protein",
+        "whatItIs": "Venison with finely ground bone is a whole-animal novel meat ingredient used in freeze-dried dog treats for protein, calcium, and phosphorus.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Venison (with Ground Bone) is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "venison-liver",
+      "canonicalName": "venison liver",
+      "displayName": "Venison Liver",
+      "aliases": [
+        "venison liver",
+        "venison livers"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": "Not formally reviewed for dogs",
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Organ meat protein source",
+        "whatItIs": "Venison liver is a nutrient-dense deer organ meat used in freeze-dried dog treats for protein, vitamin A, and iron.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Venison Liver is Clean with the \"Not formally reviewed for dogs\" marker. None of the counted dog safety or poison-control sources we checked flag it as harmful to dogs, and none have published a formal canine safety review.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": []
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [],
+        "tally": "0 covering sources: no counted dog source lists or flags this ingredient",
+        "gradeBasis": "No-flag fallback (decision 26 marker)"
+      }
+    },
+    {
+      "id": "wheat-gluten",
+      "canonicalName": "wheat gluten",
+      "displayName": "Wheat Gluten",
+      "aliases": [
+        "wheat gluten"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 1,
+      "lockStatus": "Audited Dec 28, 2026 (Phase 2 treats)",
+      "card": {
+        "role": "Wheat-derived protein binder",
+        "whatItIs": "Wheat gluten is the natural elastic protein from wheat grain, used in chewy dog treats and dental chews for chewy texture.",
+        "risks": [
+          "No dog safety concerns were found in the counted veterinary and pet-food sources we checked."
+        ],
+        "why": "Wheat Gluten is Clean. AAFCO Official Publication Chapter 6 lists it as an accepted animal-feed ingredient, and none of the counted dog safety sources we checked flag it as harmful to dogs.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO"
+        ],
+        "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
       }
     }
   ],
