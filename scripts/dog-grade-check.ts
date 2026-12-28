@@ -59,6 +59,27 @@ assert(dogProductByBarcode('755970460735')?.id.endsWith('-300'), 'Dasuquin all-s
 assert(dogProductByBarcode('5060073040049')?.id.endsWith('-234'), 'PlaqueOff EAN-13 barcode missed');
 assert(dogProductByBarcode('079100536443')?.id === 'milk-bone-marosnacks-treats-large-40-oz-1', 'treat barcode missed');
 assert(dogProductByBarcode('0079100536443')?.id === 'milk-bone-marosnacks-treats-large-40-oz-1', 'leading-zero treat barcode missed');
+const aliasOwners = new Map<string, string>();
+for (const row of ingredients) {
+  for (const alias of row.aliases) {
+    const key = alias.trim().toLowerCase();
+    if (!key) continue;
+    const owner = aliasOwners.get(key);
+    assert(!owner || owner === row.id, `duplicate dog alias ${alias}`);
+    aliasOwners.set(key, row.id);
+  }
+}
+assert(lookupDogIngredient('Manganous Oxide')?.id === 'manganese', 'Manganous Oxide should map to manganese');
+assert(lookupDogIngredient('Dried Skim Milk')?.id === 'non-fat-milk-solids', 'Dried Skim Milk should map to non-fat milk solids');
+assert(lookupDogIngredient('Corn Starch')?.id === 'cornstarch', 'Corn Starch should map to cornstarch');
+let treatScans = 0;
+for (const product of products.slice(384)) {
+  const parsed = gradeDogLabelLines([product.ingredientsVerbatim]);
+  assert(parsed.unknown.length === 0, `${product.id} treat label left unknown: ${parsed.unknown.join(' | ')}`);
+  assert(parsed.grade === product.grade, `${product.id} treat label scan ${parsed.grade} != stored ${product.grade}`);
+  treatScans += 1;
+}
+assert(treatScans === 113, `expected 113 treat label scans, got ${treatScans}`);
 assert(!products.some((row) => row.id === 'pethonesty-fresh-breath-dental-powder-for-dogs-30-servings-30-servings-82' || row.id === 'nutramax-dasuquin-dasuquin-with-omega-3s-see-url-multiple-sizes-large-dogs-366'), 'merged dog rows should be gone');
 const usableDog = products.find((row) => row.grade === 'Usable' && row.category);
 assert(usableDog, 'need a Usable dog product for alternatives');

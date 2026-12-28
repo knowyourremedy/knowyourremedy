@@ -641,7 +641,8 @@
       "aliases": [
         "tapioca starch/flour",
         "tapioca flour",
-        "tapioca starch"
+        "tapioca starch",
+        "Tapioca"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -1794,7 +1795,8 @@
         "manganese gluconate",
         "manganese glycinate",
         "manganese proteinate",
-        "manganese sulfate"
+        "manganese sulfate",
+        "Manganous Oxide"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -2876,7 +2878,8 @@
         "riboflavin minimum",
         "riboflavin supplement",
         "vitamin b2 (riboflavin)",
-        "vitamin b2 [riboflavin]"
+        "vitamin b2 [riboflavin]",
+        "Vitamin B2"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -3503,7 +3506,9 @@
         "cranberry extract (incranable)",
         "cranberry fiber",
         "cranberry powder",
-        "cranberry juice extract"
+        "cranberry juice extract",
+        "Cranberries",
+        "Organic Cranberries"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -3673,7 +3678,8 @@
       "aliases": [
         "lactobacillus acidophilus",
         "dried lactobacillus acidophilus fermentation product",
-        "l. acidophilus"
+        "l. acidophilus",
+        "Liquid Lactobacillus acidophilus fermentation product"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -7043,7 +7049,8 @@
         "l. casei",
         "lacticaseibacillus casel",
         "lactobacillus casei (postbiotic)",
-        "lactobacillus casei subsp. casei"
+        "lactobacillus casei subsp. casei",
+        "Liquid Lactobacillus casei fermentation product"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -8444,7 +8451,8 @@
       "displayName": "Salt",
       "aliases": [
         "salt",
-        "sea salt"
+        "sea salt",
+        "Iodized Salt"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -9323,7 +9331,10 @@
         "apple",
         "apple fiber",
         "apple pectin",
-        "organic apple"
+        "organic apple",
+        "Apples",
+        "Organic Apples",
+        "Whole Apples"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -9669,7 +9680,8 @@
       "aliases": [
         "lactobacillus reuteri",
         "l. reuteri",
-        "limosilactobacillus reuteri"
+        "limosilactobacillus reuteri",
+        "Liquid Lactobacillus reuteri fermentation product"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -10964,7 +10976,8 @@
         "bifidobacterium animalis/lactis",
         "bifidobacterium animalis",
         "bifidobacterium animalis subsp. lactis cect8145",
-        "dried bifidobacterium animalis fermentation product"
+        "dried bifidobacterium animalis fermentation product",
+        "Liquid Bifidobacterium animalis fermentation product"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -14139,7 +14152,9 @@
       "aliases": [
         "wheat",
         "wheat germ oil",
-        "wheat starch"
+        "wheat starch",
+        "Whole Wheat Flour",
+        "Ground Whole Wheat Flour"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -15255,7 +15270,8 @@
       "canonicalName": "cornstarch",
       "displayName": "Cornstarch",
       "aliases": [
-        "cornstarch"
+        "cornstarch",
+        "Corn Starch"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -15610,7 +15626,8 @@
       "displayName": "Egg",
       "aliases": [
         "egg",
-        "egg powder"
+        "egg powder",
+        "Eggs"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -16986,7 +17003,8 @@
         "natural mint flavor",
         "natural mint flavoring",
         "natural mint flavors",
-        "natural mint flavorings"
+        "natural mint flavorings",
+        "Natural Peppermint Flavor"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -17051,7 +17069,8 @@
       "aliases": [
         "non-fat milk solids",
         "non-fat dry milk",
-        "nonfat dry milk"
+        "nonfat dry milk",
+        "Dried Skim Milk"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -18927,7 +18946,8 @@
       "canonicalName": "banana",
       "displayName": "Banana",
       "aliases": [
-        "banana"
+        "banana",
+        "Bananas"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -21808,7 +21828,8 @@
       "canonicalName": "ground barley",
       "displayName": "Ground Barley",
       "aliases": [
-        "ground barley"
+        "ground barley",
+        "Barley"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
@@ -24204,7 +24225,8 @@
       "canonicalName": "pea",
       "displayName": "Pea",
       "aliases": [
-        "pea"
+        "pea",
+        "Peas"
       ],
       "ambiguousAliases": [],
       "grade": "Clean",
