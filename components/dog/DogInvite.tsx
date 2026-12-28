@@ -38,7 +38,7 @@ export default function DogInvite({
         <h1 style={{ fontSize: '1.45rem', lineHeight: 1.15, color: '#1a2e27' }}>Want your dog&apos;s medicines or supplements graded?</h1>
         <p style={{ color: '#2b4254', lineHeight: 1.45 }}>
           You&apos;re on a human profile. {productName} is a dog product, and dog products are graded on a dog profile.
-          {hasDog ? ' Switch to your dog&apos;s Cabinet to grade it.' : ' Create a profile for your dog.'}
+          {hasDog ? " Switch to your dog's Cabinet to grade it." : ' Create a profile for your dog.'}
         </p>
         <button type="button" onClick={hasDog ? onSwitchCabinet : onAddDog} style={{ width: '100%', background: '#46627a', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750 }}>
           {hasDog ? 'Switch in Cabinet' : 'Add your dog'}

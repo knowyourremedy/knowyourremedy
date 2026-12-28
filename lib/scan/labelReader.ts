@@ -25,6 +25,8 @@ export type LabelRead = {
   unclear: string[];
   outOfScope: boolean;
   outOfScopeCategory: string;
+  species: '' | 'dog' | 'human';
+  directions: string;
 };
 
 function asString(value: unknown): string {
@@ -50,6 +52,8 @@ export function parseRead(raw: string): LabelRead | null {
       unclear: asList(body.unclear),
       outOfScope: body.outOfScope === true || body.outOfScope === 'true',
       outOfScopeCategory: '',
+      species: body.species === 'dog' || body.species === 'human' ? body.species : '',
+      directions: asString(body.directions),
     };
     if (read.outOfScope) {
       read.outOfScopeCategory = normalizeOutOfScopeCategory(body.outOfScopeCategory) || 'other';
@@ -62,19 +66,22 @@ export function parseRead(raw: string): LabelRead | null {
   }
 }
 
-const DOG_READER_NOTE =
-  'A dog profile is active. Pet and dog medicines and supplements are in scope. Still return brand, productName, form, count, category, actives, and inactiveLines for those products, including every ingredient printed on the label. Set outOfScope true only when the product is clearly a human medicine or supplement, or another non-dog product. If it is a human product, set outOfScope true and outOfScopeCategory other.';
+const DOG_READER_SYSTEM =
+  'Read dog medicine or dog supplement label photos. Return JSON only. Leave a field empty when it is not visible. Do not guess. Put one ingredient in each inactiveLines item, including ingredients printed as actives. Do not include footnotes or asterisks. Do not drop words from an ingredient. If a line is blurry or incomplete, put that text in unclear and do not invent the missing word. Dog and pet products are in scope. Say whether the product is for dogs or humans.';
+
+const DOG_READER_USER =
+  'The first image is the front when two or more images are attached. The later images are the ingredients list and the amounts or feeding directions, in that order when both are present. Return JSON with brand, productName, form, count, category, species (dog or human), directions (feeding directions text, including bands by weight), actives (array of strings), inactiveLines (array of strings, one ingredient each), unclear (array of strings), outOfScope (boolean), and outOfScopeCategory (human when the product is a human product, otherwise an empty string). Set species to dog for a dog or pet product and human for a human product. Set outOfScope true only for a human product. Never set outOfScope true just because the photo is hard to read.';
 
 export function labelReaderMessages(frontUrl: string, ingredientsUrl: string, extraUrl = '', dogMode = false) {
   const images = [frontUrl, ingredientsUrl, extraUrl].filter((url, index, list) => {
     return (url.startsWith('data:image/') || url.startsWith('http')) && list.indexOf(url) === index;
   });
   return [
-    { role: 'system' as const, content: dogMode ? `${LABEL_READER_SYSTEM} ${DOG_READER_NOTE}` : LABEL_READER_SYSTEM },
+    { role: 'system' as const, content: dogMode ? DOG_READER_SYSTEM : LABEL_READER_SYSTEM },
     {
       role: 'user' as const,
       content: [
-        { type: 'text' as const, text: dogMode ? `${LABEL_READER_USER} ${DOG_READER_NOTE}` : LABEL_READER_USER },
+        { type: 'text' as const, text: dogMode ? DOG_READER_USER : LABEL_READER_USER },
         ...images.map((url) => ({ type: 'image_url' as const, image_url: { url } })),
       ],
     },

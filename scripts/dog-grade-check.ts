@@ -1,6 +1,6 @@
 import { bindDogCatalogFromFiles } from '../lib/scan/dog/dogCatalogData';
 import { dogIngredientById, dogIngredients, dogProducts, lookupDogIngredient, normalizeDogName } from '../lib/scan/dog/dogCatalog';
-import { doseCheckForGroup, gradeDogLabelLines, gradeDogProduct } from '../lib/scan/dog/dogGrade';
+import { applyInstantDoseCheck, doseCheckForGroup, gradeDogLabelLines, gradeDogProduct, parseDogDoseFromLabel } from '../lib/scan/dog/dogGrade';
 import { INSTANT_LOCKS } from '../lib/scan/instantLockMap';
 import { instantGradeFromLines } from '../lib/scan/gradeRules';
 
@@ -29,6 +29,12 @@ for (const row of ingredients) {
 const sweetener = lookupDogIngredient('birch sugar');
 assert(sweetener?.grade === 'Not clean', 'unnamed non-sugar sweetener standing rule');
 assert(dogIngredientById('unnamed-non-sugar-sweetener')?.grade === 'Not clean', 'standing card is findable by id');
+assert(lookupDogIngredient('sugar alcohol')?.canonicalName !== 'sugar', 'sugar alcohol must not resolve to sugar');
+assert(lookupDogIngredient('sugar alcohols')?.canonicalName !== 'sugar', 'sugar alcohols must not resolve to sugar');
+assert(lookupDogIngredient('flavor')?.id === 'natural-flavor-unspecified', 'bare flavor should use the unspecified natural flavor row');
+assert(lookupDogIngredient('flavors')?.id === 'natural-flavor-unspecified', 'bare flavors should use the unspecified natural flavor row');
+assert(lookupDogIngredient('powder')?.canonicalName !== 'peanut', 'bare powder must not resolve to peanut');
+
 const birch = gradeDogLabelLines(['birch sugar']);
 assert(birch.grade === 'Not clean' && !birch.blocked, `birch sugar graded ${birch.grade}`);
 const unnamed = gradeDogLabelLines(['sweetener']);
@@ -91,5 +97,24 @@ console.log(`named-label parse reproduced ${namedReproduced}/${namedCompared} st
 if (misses.length) console.log(misses.join('\n'));
 assert(namedReproduced / namedCompared >= 0.7, `named-label parse reproduced only ${namedReproduced}/${namedCompared}`);
 assert(reproduced / compared >= 0.6, `verbatim parse reproduced only ${reproduced}/${compared}`);
+
+let doseCompared = 0;
+let doseMatched = 0;
+let servingsFound = 0;
+for (const product of products) {
+  if (!product.doseCheck) continue;
+  const parsed = parseDogDoseFromLabel([product.ingredientsVerbatim, product.name], 42);
+  if (parsed) servingsFound += 1;
+  for (const [group, stored] of Object.entries(product.doseCheck.previouslyComputedByWeightGroup)) {
+    doseCompared += 1;
+    const weight = group === '90+ lb' ? 90 : Number(group.split('-')[0]);
+    const labelDose = parseDogDoseFromLabel([product.ingredientsVerbatim], weight);
+    const base = gradeDogLabelLines([product.ingredientsVerbatim]);
+    const graded = applyInstantDoseCheck(base.blocked ? product.gradeBeforeDoseCheck : base.grade, weight, labelDose);
+    if (graded === stored.gradeAfterDoseCheck) doseMatched += 1;
+  }
+}
+console.log(`catalog labels with a parsed daily serving: ${servingsFound}/${products.filter((product) => product.doseCheck).length}`);
+console.log(`catalog label dose checks matched stored grades: ${doseMatched}/${doseCompared}`);
 
 console.log('dog grade check ok');

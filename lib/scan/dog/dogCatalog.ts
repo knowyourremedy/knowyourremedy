@@ -197,9 +197,21 @@ const SYNONYMS: Array<[RegExp, string]> = [
   [/\bnon-?fat dry milk\b/i, 'dairy (milk/whey/casein/cheese)'],
 ];
 
+const GENERIC_WORDS = new Set([
+  'sugar', 'sugars', 'flavor', 'flavors', 'flavour', 'flavours', 'powder', 'powders',
+  'oil', 'oils', 'extract', 'extracts', 'blend', 'vitamin', 'mineral', 'acid', 'salt',
+  'meal', 'flour', 'protein', 'fiber', 'fibre', 'starch', 'gum', 'color', 'colour',
+]);
+
+const UNSPECIFIED_FLAVOR = /^(natural |artificial |natural and artificial )?(flavou?rs?|flavoring|flavouring)$/;
+
 export function lookupDogIngredient(name: string): DogIngredient | null {
   const key = normalizeDogName(name);
   if (!key) return null;
+  if (UNSPECIFIED_FLAVOR.test(key) || key === 'natural flavor unspecified') {
+    return catalog().byId.get('natural-flavor-unspecified') ?? catalog().locks.get('natural flavor unspecified') ?? null;
+  }
+  if (GENERIC_WORDS.has(key)) return catalog().locks.get(key) ?? null;
   const exact = catalog().locks.get(key);
   if (exact) return exact;
   for (const [pattern, replacement] of SYNONYMS) {
@@ -212,25 +224,20 @@ export function lookupDogIngredient(name: string): DogIngredient | null {
     .replace(/\b(supplement|powder|dried|organic|certified)\b/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  if (stripped && stripped !== key) {
+  if (stripped && stripped !== key && !GENERIC_WORDS.has(stripped)) {
     const hit = catalog().locks.get(stripped);
     if (hit) return hit;
   }
   const saltless = stripped.replace(SALT, ' ').replace(/\s+/g, ' ').trim();
-  if (saltless && saltless !== stripped) {
+  if (saltless && saltless !== stripped && !GENERIC_WORDS.has(saltless)) {
     const hit = catalog().locks.get(saltless);
     if (hit) return hit;
   }
   let best: DogIngredient | null = null;
   let bestLen = 0;
   for (const [lock, row] of catalog().locks) {
-    if (lock.length < 4 || lock.length <= bestLen) continue;
-    if (
-      key === lock
-      || key.startsWith(`${lock} `)
-      || key.endsWith(` ${lock}`)
-      || (key.length >= 6 && (lock.endsWith(` ${key}`) || lock.startsWith(`${key} `)))
-    ) {
+    if (lock.length < 4 || lock.length <= bestLen || GENERIC_WORDS.has(lock)) continue;
+    if (key === lock || key.startsWith(`${lock} `) || key.endsWith(` ${lock}`)) {
       best = row;
       bestLen = lock.length;
     }

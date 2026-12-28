@@ -153,9 +153,31 @@ function toCanonicalAmount(key: string, value: number, unit: string): number {
   return value;
 }
 
-export function parseDogDoseFromLabel(lines: string[]): {
+function servingsFromDirections(text: string, weightLbs: number | null): number {
+  const bands = [...text.matchAll(/(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*(?:lb|lbs|pounds?)[^.\n]{0,40}?(\d+(?:\.\d+)?|1\/2|½)\s*(?:chew|tablet|soft chew|scoop|packet|capsule|ml)?/gi)];
+  if (weightLbs != null && bands.length > 0) {
+    for (const band of bands) {
+      const low = Number(band[1]);
+      const high = Number(band[2]);
+      if (weightLbs >= low && weightLbs <= high) {
+        const raw = band[3];
+        return raw === '1/2' || raw === '½' ? 0.5 : Number(raw);
+      }
+    }
+  }
+  const daily = text.match(/(\d+(?:[.,]\d+)?|1\/2|½)\s*(?:chew|tablet|soft chew|scoop|packet|capsule|ml|teaspoon)s?\s*(?:per day|daily|a day|each day)/i)
+    ?? text.match(/(?:give|feed)\s+(\d+(?:[.,]\d+)?|1\/2|½)\s*(?:chew|tablet|scoop|packet|capsule)/i);
+  if (daily) {
+    const raw = daily[1];
+    return raw === '1/2' || raw === '½' ? 0.5 : Number(String(raw).replace(',', '.'));
+  }
+  if (/twice daily|two times (?:a|per) day/i.test(text)) return 2;
+  return 1;
+}
+
+export function parseDogDoseFromLabel(lines: string[], weightLbs: number | null = null): {
   amountsPerServing: Record<string, number>;
-  servingsPerDay: number | null;
+  servingsPerDay: number;
   organicSelenium: boolean;
 } | null {
   const text = lines.join('\n');
@@ -167,14 +189,9 @@ export function parseDogDoseFromLabel(lines: string[]): {
     amountsPerServing[row.key] = toCanonicalAmount(row.key, Number(match[1].replace(',', '.')), match[2]);
   }
   if (Object.keys(amountsPerServing).length === 0) return null;
-  let servingsPerDay: number | null = null;
-  const daily = text.match(/(\d+(?:[.,]\d+)?)\s*(?:chew|tablet|soft chew|scoop|packet|capsule|ml|teaspoon)s?\s*(?:per day|daily|a day|each day)/i)
-    ?? text.match(/(?:give|feed)\s+(\d+(?:[.,]\d+)?)\s*(?:chew|tablet|scoop|packet|capsule)/i);
-  if (daily) servingsPerDay = Number(daily[1].replace(',', '.'));
-  else if (/once daily|once a day|daily/i.test(text)) servingsPerDay = 1;
   return {
     amountsPerServing,
-    servingsPerDay,
+    servingsPerDay: servingsFromDirections(text, weightLbs),
     organicSelenium: /selenomethionine|selenium yeast|organic selenium/i.test(text),
   };
 }
@@ -184,7 +201,7 @@ export function applyInstantDoseCheck(
   weightLbs: number | null,
   parsed: ReturnType<typeof parseDogDoseFromLabel>,
 ): DogGrade {
-  if (base === 'Not rated yet' || weightLbs == null || !parsed || parsed.servingsPerDay == null) return base;
+  if (base === 'Not rated yet' || weightLbs == null || !parsed) return base;
   const group = dogWeightGroup(weightLbs);
   const ends = DOG_WEIGHT_GROUPS.find((row) => row.id === group)?.ends ?? [];
   let worstPercent = -1;
@@ -203,4 +220,13 @@ export function applyInstantDoseCheck(
   if (worstPercent > 100) return 'Not clean';
   if (worstPercent >= 50 && base === 'Clean') return 'Usable';
   return base;
+}
+
+export function doseNoteForProduct(product: DogProduct, weightLbs: number | null): string | null {
+  if (weightLbs == null || !product.doseCheck) return null;
+  const checked = doseCheckForGroup(product, dogWeightGroup(weightLbs));
+  if (!checked) return null;
+  const before = gradeDogProduct(product, null);
+  if (checked.grade === before) return null;
+  return `Dose check for this weight lowers the grade to ${checked.grade}. ${checked.worstNutrient} is about ${checked.percentOfLimit}% of the daily limit at ${checked.evaluatedAtLb} lb.`;
 }

@@ -1,7 +1,7 @@
 import { lookupDogIngredient, normalizeDogName } from '@/lib/scan/dog/dogCatalog';
 
-const HEADER = /^(ingredients?|inactive ingredients?|other ingredients?|active ingredients?|actives|inactives|product facts|guaranteed analysis|calorie content|each (soft )?chew contains|each chewable tablet contains|facts panel text)\b[:\s|]*/i;
-const SKIP = /^(crude (protein|fat|fiber)|moisture|ash|calorie content|kcal|guaranteed analysis|product facts|total omega|omega-?3s?|epa\b|dha\b|eta\b|small to medium dogs|large dogs|contains \d+% moisture|per \d|each chew|calculated|above ingredients|powered by|yielding|brush buddies)\b/i;
+const HEADER = /^(ingredients?|inactive ingredients?|other ingredients?|active ingredients?|actives|inactives|product facts|guaranteed analysis|calorie content|each (soft )?chew contains|each chewable tablet contains|each capsule contains|facts panel text|per (tablet|chew|capsule|scoop|serving))\b[:\s|]*/i;
+const SKIP = /^(crude (protein|fat|fiber)|moisture|ash|calorie content|kcal|guaranteed analysis|product facts|total omega|omega-?3s?|epa\b|dha\b|eta\b|small to medium dogs|large dogs|contains \d+% moisture|per (tablet|chew|capsule|scoop|serving|\d)|each (chew|tablet|capsule)|calculated|above ingredients|powered by|yielding|brush buddies|directions|feeding directions)\b/i;
 const AMOUNT_ONLY = /^\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|ppm|kcal)?(?:\s*[▲▼†‡*])?$/i;
 const HTMLISH = /svg|aria-|x-show|@click|isExpanded|class=/i;
 const AMOUNT = /(?:\s*[-–—:]\s*|\s+)\d+(?:[.,]\d+)?\s*(?:mg|mcg|µg|ug|g|kg|iu|%|cfu|million cfu|billion cfu|ppm)\b.*$/i;
@@ -50,7 +50,7 @@ function stripAmount(value: string): string {
 }
 
 function stripMarks(value: string): string {
-  return value.replace(/[®™▴]/g, '').replace(/\s+/g, ' ').trim();
+  return value.replace(/[®™▴*†‡]/g, '').replace(/\s+/g, ' ').trim();
 }
 
 function looksLikeBlend(value: string): boolean {
@@ -106,7 +106,11 @@ function junk(value: string): boolean {
     || key.includes('capsule contains')
     || key.includes('tablespoon')
     || key.includes('guarantees per')
-    || key.includes('grizzly pet');
+    || key.includes('grizzly pet')
+    || key.startsWith('per tablet')
+    || key.startsWith('per capsule')
+    || key.includes('each chew contains')
+    || key.includes('feeding direction');
 }
 
 export function parseDogLabelLines(input: string | string[], depth = 0): string[] {

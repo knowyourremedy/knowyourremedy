@@ -54,7 +54,8 @@ import { isSearchIndexStub } from '@/lib/search/searchIndex';
 import { AppHeader, AppTabBar, type AppTab } from '@/components/app/AppChrome';
 import DogStrip from '@/components/dog/DogStrip';
 import DogInvite from '@/components/dog/DogInvite';
-import { dogCatalogReady, dogProductByBarcode, dogProductById, dogProducts, loadDogCatalog, lookupDogIngredient } from '@/lib/scan/dog/dogCatalog';
+import { dogCatalogMatch, dogCatalogReady, dogProductByBarcode, dogProductById, dogProducts, loadDogCatalog, lookupDogIngredient } from '@/lib/scan/dog/dogCatalog';
+import { doseNoteForProduct } from '@/lib/scan/dog/dogGrade';
 import { dogProductRecord, isDogRecordId, dogProductIdFromRecord } from '@/lib/scan/dog/dogRecord';
 import AddDogModal from '@/components/dog/AddDogModal';
 import DogBeforeYouStart from '@/components/dog/DogBeforeYouStart';
@@ -194,7 +195,6 @@ export default function ScanPreviewApp({
   const [sessionDogAck, setSessionDogAck] = useState<string | null>(null);
   const pendingDogNotice = activeDog && !activeDog.dog_notice_ack_at && sessionDogAck !== activeDog.id ? activeDog : null;
   const [inviteAddDog, setInviteAddDog] = useState(false);
-  const [inviteNotice, setInviteNotice] = useState<{ id: string; name: string } | null>(null);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
   const [masterCheckedToken, setMasterCheckedToken] = useState<string | null>(null);
@@ -493,6 +493,15 @@ export default function ScanPreviewApp({
         });
         if (!activeDog && body.category === 'pet') {
           setDogInvite({ name: body.productName || 'This product', brand: body.brandName ?? '', imageUrl: null });
+          void loadDogCatalog().then(() => {
+            const hit = dogCatalogMatch(body.productName ?? '') ?? dogProductByBarcode(digits);
+            if (!hit) return;
+            setDogInvite({
+              name: body.productName || hit.name,
+              brand: body.brandName || hit.brand,
+              imageUrl: hit.imageUrl,
+            });
+          }).catch(() => undefined);
         }
       } catch {
         // A failed lookup stays on the normal barcode miss.
@@ -708,8 +717,30 @@ export default function ScanPreviewApp({
       setToast(dogItem ? 'Dog products save to a dog Cabinet.' : 'Human products save to a human Cabinet.');
       return already;
     }
-    if (family.profiles.length >= 2) {
-      setSavePickInitial(already ? cabinetsForSavedItem(id, defaultId, cabinetLinks) : (family.activeId ? [family.activeId] : []));
+    const humanCabinets = family.profiles.filter((profile) => profile.relationship !== 'dog');
+    const dogCabinets = family.profiles.filter((profile) => profile.relationship === 'dog');
+    if (dogItem) {
+      if (dogCabinets.length >= 2) {
+        setSavePickInitial(already ? cabinetsForSavedItem(id, defaultId, cabinetLinks).filter((cabinetId) => dogCabinets.some((dog) => dog.id === cabinetId)) : (activeDog ? [activeDog.id] : []));
+        setSavePickId(id);
+        return 'picker';
+      }
+      const dogId = activeDog?.id ?? dogCabinets[0]?.id;
+      if (!dogId) {
+        setToast('Dog products save to a dog Cabinet.');
+        return already;
+      }
+      if (already) {
+        setBottleSaved(id, false);
+        if (family.userId) void assignCabinetLinks(family.userId, id, []);
+        return false;
+      }
+      setBottleSaved(id, true);
+      if (family.userId) void assignCabinetLinks(family.userId, id, [dogId]);
+      return true;
+    }
+    if (humanCabinets.length >= 2) {
+      setSavePickInitial(already ? cabinetsForSavedItem(id, defaultId, cabinetLinks) : (defaultId ? [defaultId] : humanCabinets[0] ? [humanCabinets[0].id] : []));
       setSavePickId(id);
       return 'picker';
     }
@@ -719,7 +750,8 @@ export default function ScanPreviewApp({
       return false;
     }
     setBottleSaved(id, true);
-    if (family.userId && defaultId) void assignCabinetLinks(family.userId, id, [defaultId]);
+    const humanId = humanCabinets[0]?.id ?? defaultId;
+    if (family.userId && humanId) void assignCabinetLinks(family.userId, id, [humanId]);
     return true;
   }
 
@@ -811,8 +843,8 @@ export default function ScanPreviewApp({
     [cabinetIds, activeCabinetId, defaultId, cabinetLinks],
   );
   const visibleSavedScans = useMemo(
-    () => savedScans.filter((scan) => itemInCabinet(scan.id, activeCabinetId, defaultId, cabinetLinks)),
-    [savedScans, activeCabinetId, defaultId, cabinetLinks],
+    () => savedScans.filter((scan) => itemInCabinet(scan.id, activeCabinetId, defaultId, cabinetLinks) && (activeDog ? isDogRecordId(scan.id) : !isDogRecordId(scan.id))),
+    [savedScans, activeCabinetId, defaultId, cabinetLinks, activeDog],
   );
   const cabinetSavedCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -1017,7 +1049,17 @@ export default function ScanPreviewApp({
                 )}
               />
             )}
-            {productOpen && fullRecord && !cameraOpen && !needsProfilePick && (
+            {dogInvite && !cameraOpen ? (
+              <DogInvite
+                productName={dogInvite.name}
+                brandName={dogInvite.brand}
+                imageUrl={dogInvite.imageUrl}
+                hasDog={hasDogProfile}
+                onAddDog={() => { setDogInvite(null); setInviteAddDog(true); goTab('cabinet'); }}
+                onSwitchCabinet={() => { setDogInvite(null); goTab('cabinet'); }}
+                onScanAnother={() => { setDogInvite(null); openCamera(); }}
+              />
+            ) : productOpen && fullRecord && !cameraOpen && !needsProfilePick && (
               <PostScanProductScreen
                 key={fullRecord.id}
                 record={fullRecord}
@@ -1040,6 +1082,11 @@ export default function ScanPreviewApp({
                 onSeeDeal={seeOnDeal}
                 dogMode={isDogRecordId(fullRecord.id)}
                 dogNotRated={fullRecord.honestNote === 'Not rated yet'}
+                dogDoseNote={(() => {
+                  if (!isDogRecordId(fullRecord.id) || !dogCatalogReady()) return null;
+                  const product = dogProductById(dogProductIdFromRecord(fullRecord.id));
+                  return product ? doseNoteForProduct(product, dogWeight) : null;
+                })()}
                 omitAlternatives={isDogRecordId(fullRecord.id)}
                 dogCards={isDogRecordId(fullRecord.id) && dogCatalogReady() ? Object.fromEntries(fullRecord.inactiveIngredients.flatMap((flag) => {
                   const row = lookupDogIngredient(flag.name);
@@ -1146,7 +1193,7 @@ export default function ScanPreviewApp({
                     setDogInvite({ name, brand: brand ?? '', imageUrl: null });
                   }}
                 />
-              ) : (storeBarcode || missCode) ? (
+              ) : (storeBarcode || missCode) && !(knownOutOfScope?.category === 'pet' && !activeDog) ? (
                 <ScanMissScreen
                   isMaster={isMasterUser}
                   storeBarcode={storeBarcode}
@@ -1204,16 +1251,6 @@ export default function ScanPreviewApp({
                 onSearchCatalog={() => setTab('search')}
                 showDeals={liveDeals}
                 onSeeDeal={seeOnDeal}
-              />
-            ) : dogInvite ? (
-              <DogInvite
-                productName={dogInvite.name}
-                brandName={dogInvite.brand}
-                imageUrl={dogInvite.imageUrl}
-                hasDog={hasDogProfile}
-                onAddDog={() => { setDogInvite(null); setInviteAddDog(true); goTab('cabinet'); }}
-                onSwitchCabinet={() => { setDogInvite(null); goTab('cabinet'); }}
-                onScanAnother={() => { setDogInvite(null); openCamera(); }}
               />
             ) : tab === 'search' ? (
               <div style={{ flex: 1, minHeight: 0, height: '100%', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -1354,21 +1391,14 @@ export default function ScanPreviewApp({
               }}
             />
           ) : null}
-          {pendingDogNotice && !inviteNotice ? (
+          {pendingDogNotice ? (
             <DogBeforeYouStart
               dogName={pendingDogNotice.name}
               onUnderstand={() => {
-                setSessionDogAck(pendingDogNotice.id);
-                if (family.userId) void acknowledgeDogNotice(family.userId, pendingDogNotice.id);
-              }}
-            />
-          ) : null}
-          {inviteNotice ? (
-            <DogBeforeYouStart
-              dogName={inviteNotice.name}
-              onUnderstand={() => {
-                if (family.userId) void acknowledgeDogNotice(family.userId, inviteNotice.id);
-                setInviteNotice(null);
+                if (!family.userId) return;
+                void acknowledgeDogNotice(family.userId, pendingDogNotice.id).then((saved) => {
+                  if (saved) setSessionDogAck(pendingDogNotice.id);
+                });
               }}
             />
           ) : null}
@@ -1376,6 +1406,7 @@ export default function ScanPreviewApp({
             <SaveCabinetSheet
               cabinets={family.profiles.filter((profile) => savePickId && isDogRecordId(savePickId) ? profile.relationship === 'dog' : profile.relationship !== 'dog').map((profile) => ({ id: profile.id, name: profile.relationship === 'self' ? (ownerCabinetName(profile.name) ?? 'My') : profile.name }))}
               initialIds={savePickInitial}
+              dog={Boolean(savePickId && isDogRecordId(savePickId))}
               onCancel={() => setSavePickId(null)}
               onAddMember={() => setAddFromSave(true)}
               onSave={(ids) => {

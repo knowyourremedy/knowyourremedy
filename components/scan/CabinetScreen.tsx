@@ -25,10 +25,9 @@ import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
 import { ownerCabinetName } from '@/lib/account/cabinetLinks';
 import AddDogModal from '@/components/dog/AddDogModal';
-import DogBeforeYouStart from '@/components/dog/DogBeforeYouStart';
 import EditDogModal from '@/components/dog/EditDogModal';
 import { Paw } from '@/components/dog/DogStrip';
-import { acknowledgeDogNotice, chooseFamilyProfile } from '@/lib/account/familyStore';
+import { chooseFamilyProfile } from '@/lib/account/familyStore';
 
 function PersonPlusIcon() {
   return (
@@ -557,7 +556,6 @@ export default function CabinetScreen({
   const [menuOpen, setMenuOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [dogOpen, setDogOpen] = useState(false);
-  const [noticeDog, setNoticeDog] = useState<{ id: string; name: string } | null>(null);
   const [editDog, setEditDog] = useState(false);
   const cabinets = family.profiles;
   const activeDog = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'dog') ?? null;
@@ -684,6 +682,7 @@ export default function CabinetScreen({
       `}</style>
       {doors ? <CabinetDoors /> : null}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flexWrap: 'wrap' }}>
         {multi ? (
           <button type="button" onClick={() => setMenuOpen((open) => !open)} style={{ background: 'transparent', border: 0, padding: 0, color: '#1a2e27', fontSize: '1.45rem', fontWeight: 750, letterSpacing: '-0.03em', lineHeight: 1.1, textAlign: 'left' }}>
             {activeDog ? <Paw size={18} /> : null}{title} ▾
@@ -693,6 +692,15 @@ export default function CabinetScreen({
             {title}
           </h1>
         )}
+        {activeDog ? (
+          <>
+            <span style={{ background: '#e6edf2', color: '#2b4254', borderRadius: 999, padding: '4px 10px', fontSize: '0.78rem', fontWeight: 700 }}>
+              {activeDog.weight_lbs != null ? `${activeDog.weight_lbs} lbs` : 'Weight needed'}
+            </span>
+            <button type="button" onClick={() => setEditDog(true)} style={{ background: 'transparent', border: 0, color: '#46627a', fontWeight: 700, fontSize: '0.78rem' }}>Edit</button>
+          </>
+        ) : null}
+        </div>
         {family.userId ? (
           <button type="button" onClick={() => setAddOpen(true)} style={{
             display: 'inline-flex',
@@ -729,12 +737,7 @@ export default function CabinetScreen({
         <p style={{ margin: '6px 0 0', color: '#6b756f', fontSize: '0.78rem' }}>Separate Cabinets for spouse & kids under 18</p>
       )}
       {activeDog ? (
-        <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span style={{ background: '#e6edf2', color: '#2b4254', borderRadius: 999, padding: '4px 10px', fontSize: '0.78rem', fontWeight: 700 }}>
-            {activeDog.weight_lbs != null ? `${activeDog.weight_lbs} lbs` : 'Weight needed'}
-          </span>
-          <button type="button" onClick={() => setEditDog(true)} style={{ background: 'transparent', border: 0, color: '#46627a', fontWeight: 700, fontSize: '0.78rem' }}>Edit</button>
-        </div>
+        <p style={{ margin: '6px 0 0', color: '#5b6f7e', fontSize: '0.78rem' }}>Dog Cabinet · grades use {activeDog.name}&apos;s weight when a dose limit applies</p>
       ) : family.userId ? (
         <button type="button" onClick={() => setDogOpen(true)} style={{ marginTop: 10, width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 12, background: '#e6edf2', border: '1px solid #c9d6e0', textAlign: 'left' }}>
           <Paw size={20} />
@@ -780,15 +783,6 @@ export default function CabinetScreen({
           onSaved={(id) => {
             setDogOpen(false);
             if (id) chooseFamilyProfile(id);
-          }}
-        />
-      ) : null}
-      {noticeDog ? (
-        <DogBeforeYouStart
-          dogName={noticeDog.name}
-          onUnderstand={() => {
-            if (family.userId) void acknowledgeDogNotice(family.userId, noticeDog.id);
-            setNoticeDog(null);
           }}
         />
       ) : null}

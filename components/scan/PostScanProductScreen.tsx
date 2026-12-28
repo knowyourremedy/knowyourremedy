@@ -64,6 +64,7 @@ type Props = {
   onSeeDeal?: (productId: string) => void;
   dogMode?: boolean;
   dogNotRated?: boolean;
+  dogDoseNote?: string | null;
   dogCards?: Record<string, {
     name: string;
     role: string;
@@ -1097,6 +1098,7 @@ export default function PostScanProductScreen({
   onSeeDeal,
   dogMode = false,
   dogNotRated = false,
+  dogDoseNote = null,
   dogCards,
 }: Props) {
   const [savedLocal, setSavedLocal] = useState(false);
@@ -1377,6 +1379,9 @@ export default function PostScanProductScreen({
           </p>
         ) : null}
 
+        {dogDoseNote ? (
+          <p style={{ margin: 0, fontSize: '0.82rem', lineHeight: 1.45, color: '#1a2e27' }}>{dogDoseNote}</p>
+        ) : null}
         {record.honestNote && (
           <HonestNote key={record.id} note={record.honestNote} />
         )}

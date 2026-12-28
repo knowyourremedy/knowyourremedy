@@ -93,6 +93,8 @@ type ReadOutcome =
     unclear: string[];
     outOfScope: boolean;
     outOfScopeCategory: string;
+    species: '' | 'dog' | 'human';
+    directions: string;
   } }
   | { status: 'upload' | 'network' | 'empty' };
 
@@ -135,6 +137,8 @@ async function readLabel(photos: Photos, headers: HeadersInit, upc: string, dogM
       count?: string;
       outOfScope?: boolean;
       outOfScopeCategory?: string;
+      species?: string;
+      directions?: string;
     } | null;
   };
   if (!payload.ok || !payload.read) return { status: 'empty' };
@@ -150,6 +154,8 @@ async function readLabel(photos: Photos, headers: HeadersInit, upc: string, dogM
     unclear: Array.isArray(read.unclear) ? read.unclear.filter((line) => typeof line === 'string') : [],
     outOfScope: read.outOfScope === true,
     outOfScopeCategory: typeof read.outOfScopeCategory === 'string' ? read.outOfScopeCategory : '',
+    species: (read.species === 'dog' || read.species === 'human' ? read.species : '') as '' | 'dog' | 'human',
+    directions: typeof read.directions === 'string' ? read.directions : '',
   };
   const readable = Boolean(parsed.productName || parsed.inactiveLines.length > 0 || parsed.actives.length > 0 || parsed.outOfScope);
   if (!readable) return { status: 'empty' };
@@ -379,11 +385,12 @@ export default function InstantGradeFlow({
               body: JSON.stringify({ barcode: digits }),
             }).catch(() => undefined);
           }
-          if (dogMode && read.outOfScope && read.outOfScopeCategory !== 'pet') {
+          if (dogMode && (read.species === 'human' || (read.outOfScope && read.species !== 'dog' && read.outOfScopeCategory !== 'pet'))) {
             setReadMiss(null);
             setBusy(false);
             setStep('result');
             setUnknown(['This is a human product. Dog profiles grade dog medicines and supplements.']);
+            setLabelTitle('This is a human product');
             return;
           }
           const dogHit = dogMode ? dogCatalogMatch(read.productName ?? '') : null;
@@ -435,7 +442,7 @@ export default function InstantGradeFlow({
           const result = dogMode
             ? (() => {
               const dog = gradeDogLabelLines([...read.actives, ...read.inactiveLines]);
-              const dose = parseDogDoseFromLabel([...read.actives, ...read.inactiveLines, read.count ?? '', read.form ?? '']);
+              const dose = parseDogDoseFromLabel([...read.actives, ...read.inactiveLines, read.count ?? '', read.form ?? '', read.directions ?? ''], dogWeightLbs);
               const grade = applyInstantDoseCheck(dog.grade, dogWeightLbs, dose);
               return {
                 graded: !dog.blocked && grade !== 'Not rated yet',
@@ -782,7 +789,30 @@ export default function InstantGradeFlow({
         />
         </div>
       ) : null}
-      {!busy && step === 'result' && !readMiss && !gradedRecord ? (
+      {!busy && step === 'result' && !readMiss && !gradedRecord && dogMode ? (
+        <PostScanProductScreen
+          record={{
+            id: `dog:blocked-${upc || 'scan'}`,
+            productName: labelTitle || 'Dog product',
+            brand: labelFields?.brand ?? '',
+            category: 'Dog',
+            activeIngredients: [],
+            inactiveIngredients: (labelFields?.inactiveLines ?? blocked).map((name) => ({ name, riskLevel: 'cleared' as const })),
+            verdict: 'clean',
+            honestNote: unknown[0] || 'Not rated yet',
+            retailers: [],
+            cleanAlternatives: [],
+          }}
+          catalog={[]}
+          findRecord={() => undefined}
+          onBack={onClose}
+          onScanAnother={onClose}
+          dogMode
+          dogNotRated
+          omitAlternatives
+        />
+      ) : null}
+      {!busy && step === 'result' && !readMiss && !gradedRecord && !dogMode ? (
         <InstantGradeResult
           upc={upc}
           verdict={verdict}

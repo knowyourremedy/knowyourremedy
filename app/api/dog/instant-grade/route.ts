@@ -4,6 +4,9 @@ import { missingRelation } from '@/lib/account/devices';
 const VERDICTS = new Set(['clean', 'caution', 'avoid']);
 const MAX_TEXT = 180;
 const MAX_LINES = 40;
+const MAX_PHOTO_BYTES = 2_000_000;
+const PHOTO_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif']);
+const HOURLY_LIMIT = 40;
 
 function squash(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -16,6 +19,10 @@ function clip(value: unknown, max = MAX_TEXT): string {
 function linesOf(value: FormDataEntryValue | null): string[] {
   if (typeof value !== 'string') return [];
   return value.split(/\r?\n/).map((line) => line.trim().slice(0, MAX_TEXT)).filter(Boolean).slice(0, MAX_LINES);
+}
+
+function photoFile(value: FormDataEntryValue | null): File | null {
+  return value instanceof File && value.size > 0 ? value : null;
 }
 
 export async function POST(request: Request) {
@@ -46,13 +53,28 @@ export async function POST(request: Request) {
   const unknown = linesOf(form.get('unknownTokens'));
   const inactiveLines = linesOf(form.get('inactiveLines'));
 
+  const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
   const recent = await admin
-    .from('dog_instant_grade_tally')
+    .from('dog_review_inbox')
     .select('id', { count: 'exact', head: true })
     .eq('user_id', user.id)
-    .gte('last_seen_at', new Date(Date.now() - 60 * 60 * 1000).toISOString());
-  if (!recent.error && (recent.count ?? 0) >= 40) {
+    .gte('created_at', since);
+  if (recent.error) {
+    return Response.json({ error: 'Dog scan could not be saved.' }, { status: 503 });
+  }
+  if ((recent.count ?? 0) >= HOURLY_LIMIT) {
     return Response.json({ error: 'Please wait before sending another dog scan.' }, { status: 429 });
+  }
+
+  const frontFile = photoFile(form.get('front'));
+  const ingredientsFile = photoFile(form.get('ingredients'));
+  const factsFile = photoFile(form.get('facts'));
+  const photos = [frontFile, ingredientsFile, factsFile];
+  if (photos.some((file) => file && file.size > MAX_PHOTO_BYTES)) {
+    return Response.json({ error: 'upload' }, { status: 413 });
+  }
+  if (photos.some((file) => file && file.type && !PHOTO_TYPES.has(file.type))) {
+    return Response.json({ error: 'Use a photo file.' }, { status: 400 });
   }
 
   const dedupe = `${squash(brand)}|${squash(productName)}`;
@@ -90,21 +112,12 @@ export async function POST(request: Request) {
     }
   }
 
-  const front = form.get('front');
-  const ingredients = form.get('ingredients');
-  const facts = form.get('facts');
-  const frontFile = front instanceof File && front.size > 0 ? front : null;
-  const ingredientsFile = ingredients instanceof File && ingredients.size > 0 ? ingredients : null;
-  const factsFile = facts instanceof File && facts.size > 0 ? facts : null;
-  if ([frontFile, ingredientsFile, factsFile].some((file) => file && file.size > 2_000_000)) {
-    return Response.json({ error: 'upload' }, { status: 413 });
-  }
-
   const id = crypto.randomUUID();
   const folder = `dog/${user.id}/${id}`;
   const paths: Record<string, string | null> = { front: null, ingredients: null, facts: null };
   for (const [name, file] of [['front', frontFile], ['ingredients', ingredientsFile], ['facts', factsFile]] as const) {
     if (!file) continue;
+    if (file.size > MAX_PHOTO_BYTES) return Response.json({ error: 'upload' }, { status: 413 });
     const path = `${folder}/${name}`;
     const saved = await admin.storage.from('review-inbox').upload(path, Buffer.from(await file.arrayBuffer()), {
       contentType: file.type || 'image/jpeg',
@@ -126,8 +139,8 @@ export async function POST(request: Request) {
     facts_photo_path: paths.facts,
     status: 'inbox',
   });
-  if (inbox.error && !missingRelation(inbox.error)) {
-    return Response.json({ error: 'The photos could not be saved.' }, { status: 500 });
+  if (inbox.error) {
+    return Response.json({ error: 'The photos could not be saved.' }, { status: missingRelation(inbox.error) ? 503 : 500 });
   }
 
   return Response.json({ ok: true, dog: true, id });

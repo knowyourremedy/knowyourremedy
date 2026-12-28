@@ -186,9 +186,28 @@ export default function SearchScreen({
   const barcodeQuery = /^\d{8,14}$/.test(query.trim()) ? query.trim() : '';
 
   useEffect(() => {
-    if (!barcodeQuery || dogMode) {
+    if (!barcodeQuery) {
       setBarcodeHit(null);
       return;
+    }
+    if (dogMode) {
+      let cancelled = false;
+      void import('@/lib/scan/dog/dogCatalog').then(async ({ loadDogCatalog, dogProductByBarcode }) => {
+        await loadDogCatalog();
+        if (cancelled) return;
+        const hit = dogProductByBarcode(barcodeQuery);
+        if (!hit) {
+          setBarcodeHit(null);
+          return;
+        }
+        const { dogProductRecord } = await import('@/lib/scan/dog/dogRecord');
+        setBarcodeHit(dogProductRecord(hit, null));
+      }).catch(() => {
+        if (!cancelled) setBarcodeHit(null);
+      });
+      return () => {
+        cancelled = true;
+      };
     }
     let cancelled = false;
     fetchRatingByBarcode(barcodeQuery).then((result) => {
@@ -950,7 +969,7 @@ export default function SearchScreen({
                   )}
                 </div>
               )}
-              <button
+              {dogMode ? null : <button
                 type="button"
                 aria-pressed={kidsOnly}
                 onClick={() => onStateChange({ kidsOnly: !kidsOnly, listScrollTop: 0 })}
@@ -972,7 +991,7 @@ export default function SearchScreen({
                 }}
               >
                 🧒 Kids
-              </button>
+              </button>}
             </div>
           )}
           {formOpen && formChoices.length > 0 && (
