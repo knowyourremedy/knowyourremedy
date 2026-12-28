@@ -32,10 +32,17 @@ import {
   type PreviouslyScannedItem,
 } from '@/lib/scan-preview/previewStorage';
 import { useSearchIndex } from '@/lib/search/useSearchIndex';
-import { useFamilyProfiles, WhoChecking } from '@/components/account/FamilyProfileControls';
-import { nextProfileId, pickerNeeded, sameCabinetScope } from '@/lib/account/familyCabinet';
-import { chooseFamilyProfile, familyScope, readCabinetScope, writeCabinetScope } from '@/lib/account/familyStore';
-import { startAccountSync, swapCabinetScope } from '@/lib/account/syncCabinetHistory';
+import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
+import { nextProfileId } from '@/lib/account/familyCabinet';
+import { chooseFamilyProfile } from '@/lib/account/familyStore';
+import { startAccountSync } from '@/lib/account/syncCabinetHistory';
+import { assignCabinetLinks, cabinetLinksSnapshot, cabinetsForSavedItem, defaultCabinetId, itemInCabinet, ownerCabinetName, refreshCabinetLinks, removeCabinetLink, subscribeCabinetLinks } from '@/lib/account/cabinetLinks';
+import { signOutThisDevice } from '@/lib/account/registerDevice';
+import SaveCabinetSheet from '@/components/account/SaveCabinetSheet';
+import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
+import DeviceLimitModal from '@/components/account/DeviceLimitModal';
+import { registerThisDevice } from '@/lib/account/registerDevice';
+import { toggleSavedScanId } from '@/lib/scan-preview/previewClient';
 import { readSession } from '@/lib/account/readSession';
 import { isFoundingPlan, showLiveDeals } from '@/lib/deals/dealsGate';
 import { supabase } from '@/lib/supabase';
@@ -157,7 +164,6 @@ export default function ScanPreviewApp({
   const [sessionReady, setSessionReady] = useState(false);
   const [masterCheckedToken, setMasterCheckedToken] = useState<string | null>(null);
   const [planCheckedToken, setPlanCheckedToken] = useState<string | null>(null);
-  const cabinetScopeRef = useRef<ReturnType<typeof familyScope> | null>(null);
   const [productOpen, setProductOpen] = useState(
     Boolean(start?.item) || (Boolean(initialBarcode?.trim()) && !normalizeAmazonFnsku(initialBarcode ?? '')),
   );
@@ -617,8 +623,33 @@ export default function ScanPreviewApp({
     goTab('deals');
   }
 
-  function handleToggleSaved(id: string) {
-    return togglePreviewCabinetId(id).saved;
+  function scanSave(id: string): boolean {
+    return savedScanIds.includes(id) || scanned.some((item) => item.id === id);
+  }
+
+  function setBottleSaved(id: string, saved: boolean) {
+    if (scanSave(id)) {
+      if (savedScanIds.includes(id) !== saved) toggleSavedScanId(id);
+      return;
+    }
+    if (cabinetIds.includes(id) !== saved) togglePreviewCabinetId(id);
+  }
+
+  function handleToggleSaved(id: string): boolean | 'picker' {
+    const already = cabinetIds.includes(id) || savedScanIds.includes(id);
+    if (family.profiles.length >= 2) {
+      setSavePickInitial(already ? cabinetsForSavedItem(id, defaultId, cabinetLinks) : (defaultId ? [defaultId] : family.profiles[0] ? [family.profiles[0].id] : []));
+      setSavePickId(id);
+      return 'picker';
+    }
+    if (already) {
+      setBottleSaved(id, false);
+      if (family.userId) void assignCabinetLinks(family.userId, id, []);
+      return false;
+    }
+    setBottleSaved(id, true);
+    if (family.userId && defaultId) void assignCabinetLinks(family.userId, id, [defaultId]);
+    return true;
   }
 
   useEffect(() => {
@@ -699,31 +730,74 @@ export default function ScanPreviewApp({
   }, [accessToken]);
 
   const profileKey = family.profiles.map((profile) => `${profile.id}:${profile.created_at}`).join('|');
-  const needsProfilePick = family.ready && pickerNeeded(family.profiles.length, family.activeId);
+  const needsProfilePick = false;
+  const linkJson = useSyncExternalStore(subscribeCabinetLinks, () => JSON.stringify(cabinetLinksSnapshot(family.userId)), () => '{}');
+  const cabinetLinks = useMemo(() => JSON.parse(linkJson) as Record<string, string[]>, [linkJson]);
+  const defaultId = defaultCabinetId(family.profiles);
+  const activeCabinetId = family.activeId ?? defaultId;
+  const visibleCabinetIds = useMemo(
+    () => cabinetIds.filter((id) => itemInCabinet(id, activeCabinetId, defaultId, cabinetLinks)),
+    [cabinetIds, activeCabinetId, defaultId, cabinetLinks],
+  );
+  const visibleSavedScans = useMemo(
+    () => savedScans.filter((scan) => itemInCabinet(scan.id, activeCabinetId, defaultId, cabinetLinks)),
+    [savedScans, activeCabinetId, defaultId, cabinetLinks],
+  );
+  const cabinetSavedCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const profile of family.profiles) {
+      counts[profile.id] = cabinetIds.filter((id) => itemInCabinet(id, profile.id, defaultId, cabinetLinks)).length
+        + savedScanIds.filter((id) => itemInCabinet(id, profile.id, defaultId, cabinetLinks)).length;
+    }
+    return counts;
+  }, [family.profiles, cabinetIds, savedScanIds, defaultId, cabinetLinks]);
+  const [savePickId, setSavePickId] = useState<string | null>(null);
+  const [savePickInitial, setSavePickInitial] = useState<string[]>([]);
+  const [addFromSave, setAddFromSave] = useState(false);
+  const [deviceBlock, setDeviceBlock] = useState<string | null>(null);
   const dealsAccessReady = dealsPreview || (sessionReady && (!accessToken || (masterCheckedToken === accessToken && planCheckedToken === accessToken)));
 
   useEffect(() => {
-    if (!accessToken || !family.ready || needsProfilePick) return;
-    const scope = familyScope(family);
-    const previous = cabinetScopeRef.current;
+    if (!accessToken || !family.ready) return;
     let stop = () => {};
     let cancelled = false;
-    void (async () => {
-      if (previous && !sameCabinetScope(previous, scope)) {
-        await swapCabinetScope(accessToken, previous, scope);
-      }
-      if (cancelled) return;
-      cabinetScopeRef.current = scope;
-      const remembered = readCabinetScope(family.userId);
-      const mergeLocal = remembered ? sameCabinetScope(remembered, scope) : scope.legacyOwner;
-      writeCabinetScope(family.userId, scope);
-      stop = startAccountSync(accessToken, scope, mergeLocal);
-    })();
+    void refreshCabinetLinks(family.userId).then(() => {
+      if (!cancelled) stop = startAccountSync(accessToken);
+    });
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void refreshCabinetLinks(family.userId);
+    };
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       cancelled = true;
       stop();
+      document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [accessToken, family, family.ready, family.activeId, family.userId, needsProfilePick, profileKey]);
+  }, [accessToken, family.ready, family.userId, profileKey]);
+
+  useEffect(() => {
+    if (!accessToken) return;
+    let cancelled = false;
+    const check = () => {
+      void registerThisDevice(accessToken).then((result) => {
+        if (cancelled) return;
+        if (result.signedOut) {
+          void supabase.auth.signOut({ scope: 'local' });
+          return;
+        }
+        if (result.blocked) setDeviceBlock(result.oldestLabel);
+      });
+    };
+    check();
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') check();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [accessToken]);
 
   useEffect(() => {
     if (!toast) return;
@@ -849,9 +923,7 @@ export default function ScanPreviewApp({
             flexDirection: 'column',
             position: 'relative',
           }}>
-            {needsProfilePick ? (
-              <WhoChecking profiles={family.profiles} />
-            ) : cameraOpen && (
+            {cameraOpen && (
               <ScannerStage
                 mode="camera"
                 onScan={openCamera}
@@ -941,6 +1013,7 @@ export default function ScanPreviewApp({
                   selectProduct(id);
                 }}
                 onCatalogMatch={openCatalogMatch}
+                onToggleSaved={handleToggleSaved}
               />
             ) : tab === 'home' ? (
               photoOpen && (storeBarcode || missCode) ? (
@@ -970,6 +1043,7 @@ export default function ScanPreviewApp({
                     selectProduct(id);
                   }}
                   onCatalogMatch={openCatalogMatch}
+                  onToggleSaved={handleToggleSaved}
                 />
               ) : (storeBarcode || missCode) ? (
                 <ScanMissScreen
@@ -1023,6 +1097,7 @@ export default function ScanPreviewApp({
                 savedScanIds={savedScanIds}
                 cabinetIds={cabinetIds}
                 onToggleCabinet={handleToggleSaved}
+                onToggleScan={handleToggleSaved}
                 onOpenProduct={selectProduct}
                 onSearchCatalog={() => setTab('search')}
                 showDeals={liveDeals}
@@ -1049,10 +1124,13 @@ export default function ScanPreviewApp({
             ) : (
               <CabinetScreen
                 key={cabinetLandKey}
-                saved={cabinetRecords}
-                savedScans={savedScans}
+                saved={cabinetRecords.filter((record) => visibleCabinetIds.includes(record.id))}
+                savedScans={visibleSavedScans}
+                savedCounts={cabinetSavedCounts}
                 catalog={catalog.records}
-                profileName={family.profiles.find((profile) => profile.id === family.activeId)?.name ?? null}
+                profileName={ownerCabinetName(family.profiles.find((profile) => profile.id === family.activeId)?.name) ?? (family.profiles.find((profile) => profile.id === family.activeId)?.relationship === 'self' ? null : family.profiles.find((profile) => profile.id === family.activeId)?.name ?? null)}
+                masterExempt={isMasterUser}
+                onToggleSaved={handleToggleSaved}
                 profileIds={family.profiles.map((profile) => profile.id)}
                 activeProfileId={family.activeId}
                 onSwitchProfile={(direction) => {
@@ -1064,7 +1142,15 @@ export default function ScanPreviewApp({
                 showDeals={liveDeals}
                 onSeeDeal={seeOnDeal}
                 onUnsave={(id) => {
-                  if (cabinetIds.includes(id)) handleToggleSaved(id);
+                  if (family.profiles.length >= 2 && family.userId && activeCabinetId) {
+                    void removeCabinetLink(family.userId, id, activeCabinetId).then((left) => {
+                      const stillLinked = left.length > 0;
+                      if (!stillLinked) setBottleSaved(id, false);
+                    });
+                    setToast('Removed.');
+                    return;
+                  }
+                  if (cabinetIds.includes(id) || savedScanIds.includes(id)) handleToggleSaved(id);
                   setToast('Removed.');
                 }}
               />
@@ -1130,6 +1216,46 @@ export default function ScanPreviewApp({
 
           {!cameraOpen && !needsProfilePick ? (
             <AppTabBar active={tab} onSelect={goTab} onWarm={warmTab} />
+          ) : null}
+          {savePickId ? (
+            <SaveCabinetSheet
+              cabinets={family.profiles.map((profile) => ({ id: profile.id, name: profile.relationship === 'self' ? (ownerCabinetName(profile.name) ?? 'My') : profile.name }))}
+              initialIds={savePickInitial}
+              onCancel={() => setSavePickId(null)}
+              onAddMember={() => setAddFromSave(true)}
+              onSave={(ids) => {
+                const id = savePickId;
+                if (ids.length === 0) setBottleSaved(id, false);
+                else setBottleSaved(id, true);
+                if (family.userId) void assignCabinetLinks(family.userId, id, ids);
+                setSavePickId(null);
+                setToast(ids.length === 0 ? 'Removed.' : ids.length === 1 ? 'Saved to your cabinet.' : `Saved to ${ids.length} Cabinets.`);
+              }}
+            />
+          ) : null}
+          {addFromSave && family.userId ? (
+            <AddFamilyMemberModal
+              userId={family.userId}
+              profiles={family.profiles}
+              masterExempt={isMasterUser}
+              onClose={() => setAddFromSave(false)}
+              onSaved={() => setAddFromSave(false)}
+            />
+          ) : null}
+          {deviceBlock ? (
+            <DeviceLimitModal
+              oldestLabel={deviceBlock}
+              onCancel={() => {
+                setDeviceBlock(null);
+                void signOutThisDevice();
+              }}
+              onContinue={() => {
+                if (!accessToken) return;
+                void registerThisDevice(accessToken, true).then((result) => {
+                  if (!result.blocked) setDeviceBlock(null);
+                });
+              }}
+            />
           ) : null}
         </div>
       </div>

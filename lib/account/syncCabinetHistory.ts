@@ -7,6 +7,7 @@ import {
   type CabinetScope,
 } from '@/lib/account/familyCabinet';
 import { isCatalogFrontUrl } from '@/lib/scan/catalogFrontPhoto';
+import { carryOverNamespacedCabinets, type CabinetLinkMap } from '@/lib/account/cabinetLinks';
 import {
   loadPreviewCabinetIds,
   loadPreviewViewed,
@@ -46,6 +47,16 @@ type HistoryRow = { scan_id: string; upc: string; scanned_at: string; payload: P
 
 const OPEN_SCOPE: CabinetScope = { profileId: null, legacyOwner: true };
 
+/** Drop every stored copy of a removed bottle, including legacy profileId::rawKey rows. */
+export function cabinetKeysToDrop(existing: readonly string[], keepRaw: ReadonlySet<string>, scope: CabinetScope = OPEN_SCOPE): string[] {
+  return existing.filter((key) => {
+    const raw = parseCabinetKey(key).rawKey;
+    if (keepRaw.has(raw) || keepRaw.has(key)) return false;
+    if (!scope.profileId) return true;
+    return keyInCabinetScope(key, scope) || parseCabinetKey(key).profileId === scope.profileId;
+  });
+}
+
 function cabinetRows(userId: string, scope: CabinetScope) {
   const products = loadPreviewCabinetIds();
   const starred = loadStarredScans();
@@ -78,11 +89,16 @@ async function writeCabinet(
   }
   const existing = await client.from('user_cabinet_items').select('item_key').eq('user_id', userId);
   if (existing.error) return false;
-  const keep = new Set(cabinet.map((row) => row.item_key));
-  const drop = (existing.data ?? [])
-    .map((row) => row.item_key)
-    .filter((key) => keyInCabinetScope(key, scope) && !keep.has(key));
+  const keepRaw = new Set(cabinet.map((row) => parseCabinetKey(row.item_key).rawKey));
+  const drop = cabinetKeysToDrop((existing.data ?? []).map((row) => row.item_key), keepRaw, scope);
   if (drop.length > 0) await client.from('user_cabinet_items').delete().eq('user_id', userId).in('item_key', drop);
+  if (drop.length > 0) {
+    const rawDrop = [...new Set(drop.map((key) => parseCabinetKey(key).rawKey))];
+    const linkDrop = await client.from('user_cabinet_profile_links').delete().eq('user_id', userId).in('item_key', rawDrop);
+    if (linkDrop.error && !missingTable(linkDrop.error)) {
+      // The cabinet rows are already gone. A missing link table is fine before the migration.
+    }
+  }
   return true;
 }
 
@@ -157,14 +173,23 @@ export function startAccountSync(
 
     const remoteCabinet = (cabinetRes.data ?? []) as CabinetRow[];
     const remoteHistory = (historyRes.data ?? []) as HistoryRow[];
-    const scopedKeys = rawKeysInScope(remoteCabinet.map((row) => row.item_key), scope);
+    const scopedKeys = scope.profileId
+      ? rawKeysInScope(remoteCabinet.map((row) => row.item_key), scope)
+      : remoteCabinet.map((row) => parseCabinetKey(row.item_key).rawKey);
     const productIds = new Set(mergeLocal ? loadPreviewCabinetIds() : []);
     const savedIds = new Set(mergeLocal ? loadSavedScanIds() : []);
     const starred = new Map((mergeLocal ? loadStarredScans() : []).map((item) => [item.id, item]));
     const allowed = new Set(scopedKeys);
+    const namespaced: CabinetLinkMap = {};
     for (const row of remoteCabinet) {
-      const rawKey = rawKeysInScope([row.item_key], scope)[0];
+      const parsed = parseCabinetKey(row.item_key);
+      const rawKey = scope.profileId ? rawKeysInScope([row.item_key], scope)[0] : parsed.rawKey;
       if (!rawKey || !allowed.has(rawKey)) continue;
+      if (parsed.profileId) {
+        const current = new Set(namespaced[rawKey] ?? []);
+        current.add(parsed.profileId);
+        namespaced[rawKey] = [...current];
+      }
       if (row.kind === 'product') productIds.add(rawKey);
       if (row.kind === 'scan') {
         savedIds.add(rawKey);
@@ -207,6 +232,7 @@ export function startAccountSync(
     });
     applying = false;
     remoteReady = true;
+    await carryOverNamespacedCabinets(userId, namespaced);
     await push(userId);
     if (stopped) return;
     const listen = () => schedule(userId);
@@ -233,7 +259,7 @@ function cabinetFromRows(rows: CabinetRow[], scope: CabinetScope) {
   const savedIds = new Set<string>();
   const starred = new Map<string, PreviouslyScannedItem>();
   for (const row of rows) {
-    const rawKey = rawKeysInScope([row.item_key], scope)[0];
+    const rawKey = scope.profileId ? rawKeysInScope([row.item_key], scope)[0] : parseCabinetKey(row.item_key).rawKey;
     if (!rawKey) continue;
     if (row.kind === 'product') productIds.add(rawKey);
     if (row.kind === 'scan') {

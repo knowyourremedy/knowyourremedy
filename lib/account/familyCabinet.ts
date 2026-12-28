@@ -5,6 +5,8 @@ export type FamilyProfileRow = {
   date_of_birth?: string | null;
   relationship?: string | null;
   is_pregnant?: boolean | null;
+  birth_year?: number | null;
+  parent_consent_at?: string | null;
 };
 
 export type CabinetScope = {
@@ -70,13 +72,13 @@ export function pickerNeeded(profileCount: number, activeId: string | null): boo
 }
 
 export function resolveActiveProfileId(
-  profiles: readonly { id: string }[],
+  profiles: readonly { id: string; relationship?: string | null }[],
   storedId: string | null,
 ): string | null {
   if (profiles.length === 0) return null;
-  if (profiles.length === 1) return profiles[0].id;
   if (storedId && profiles.some((profile) => profile.id === storedId)) return storedId;
-  return null;
+  const self = profiles.find((profile) => profile.relationship === 'self');
+  return self?.id ?? profiles[0].id;
 }
 
 export function nextProfileId(ids: readonly string[], activeId: string, direction: 1 | -1): string {
