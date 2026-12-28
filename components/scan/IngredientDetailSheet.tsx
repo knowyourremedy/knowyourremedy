@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef } from 'react';
+import { BottomSheetPortal, sheetFooterPad, useSheetFrame } from '@/components/app/BottomSheet';
 import type { IngredientFlag } from '@/lib/ratingRecord';
 import { ingredientWhy } from '@/lib/scan-preview/previewClient';
 import {
@@ -117,6 +118,7 @@ export default function IngredientDetailSheet({
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const frame = useSheetFrame();
   const why = ingredientWhy(ingredient);
   const humanDetail = ingredientDetail(ingredient, form, why.body);
   const unratedDog = dogMode && (
@@ -178,26 +180,13 @@ export default function IngredientDetailSheet({
   }, [onClose]);
 
   return (
-    <div
-      role="presentation"
-      onClick={onClose}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 40,
-        background: 'rgba(26, 46, 39, 0.46)',
-        display: 'flex',
-        alignItems: 'flex-end',
-        justifyContent: 'center',
-        padding: 0,
-      }}
-    >
+    <BottomSheetPortal background="rgba(26, 46, 39, 0.46)" onBackdropClick={onClose}>
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="kyr-ingredient-sheet"
+        className="kyr-ingredient-sheet kyr-bottom-sheet"
         onClick={(event) => event.stopPropagation()}
         style={{
           width: '100%',
@@ -206,7 +195,7 @@ export default function IngredientDetailSheet({
           overflow: 'auto',
           background: theme.background,
           borderRadius: '18px 18px 0 0',
-          padding: '0.85rem 1rem 1.4rem',
+          padding: `0.85rem 1rem ${sheetFooterPad(frame.tabClearance)}`,
           boxShadow: '0 -8px 28px rgba(26,46,39,0.18)',
         }}
       >
@@ -240,6 +229,7 @@ export default function IngredientDetailSheet({
             ref={closeRef}
             type="button"
             aria-label="Close ingredient details"
+            data-sheet-submit=""
             onClick={onClose}
             style={{
               width: 32,
@@ -431,7 +421,7 @@ export default function IngredientDetailSheet({
           }
         }
       `}</style>
-    </div>
+    </BottomSheetPortal>
   );
 }
 

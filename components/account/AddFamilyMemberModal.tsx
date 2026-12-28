@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { ensureOwnerCabinet, refreshFamily } from '@/lib/account/familyStore';
 import { supabase } from '@/lib/supabase';
 import { missingRelation } from '@/lib/account/devices';
+import { BottomSheetPortal, sheetBodyStyle, sheetFooterPad, sheetFooterStyle, sheetPanelStyle, useSheetFrame } from '@/components/app/BottomSheet';
 
 const GREEN = '#2d4a3e';
 
@@ -61,6 +62,7 @@ export default function AddFamilyMemberModal({
     () => 'Up to 2 adults (18+) and unlimited kids under 18. Applies to all accounts, including founders.',
     [],
   );
+  const frame = useSheetFrame();
 
   async function save(event: React.FormEvent) {
     event.preventDefault();
@@ -115,8 +117,9 @@ export default function AddFamilyMemberModal({
   }
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(26,46,39,0.35)', zIndex: 80, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-      <form onSubmit={(event) => { void save(event); }} style={{ width: '100%', maxWidth: 440, background: '#fff', borderRadius: '18px 18px 0 0', padding: '1.1rem 1rem 1.3rem', maxHeight: '92vh', overflowY: 'auto' }}>
+    <BottomSheetPortal>
+      <form className="kyr-bottom-sheet" onSubmit={(event) => { void save(event); }} style={{ ...sheetPanelStyle, background: '#fff', borderRadius: '18px 18px 0 0' }}>
+        <div style={{ ...sheetBodyStyle, padding: '1.1rem 1rem 0' }}>
         <h2 style={{ margin: 0, fontSize: '1.2rem', color: '#1a2e27' }}>Add family member</h2>
         <div style={{ marginTop: 12, background: '#f4f7f2', border: '1px solid #d7e3d6', borderRadius: 12, padding: '0.75rem' }}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -160,13 +163,16 @@ export default function AddFamilyMemberModal({
           </>
         ) : null}
         {error ? <p style={{ color: '#8a2a1f', fontSize: '0.8rem' }}>{error}</p> : null}
-        <button type="submit" disabled={!canSave} style={{ width: '100%', marginTop: 14, background: canSave ? GREEN : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.8rem', fontWeight: 700 }}>
+        </div>
+        <div style={{ ...sheetFooterStyle, padding: `0.4rem 1rem ${sheetFooterPad(frame.tabClearance)}` }}>
+        <button data-sheet-submit="" type="submit" disabled={!canSave} style={{ width: '100%', marginTop: 14, background: canSave ? GREEN : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.8rem', fontWeight: 700 }}>
           {saving ? 'Creating…' : cta}
         </button>
         <button type="button" onClick={onClose} style={{ width: '100%', marginTop: 8, background: 'transparent', border: 0, color: GREEN, fontWeight: 650 }}>Cancel</button>
         <p style={{ margin: '8px 0 0', textAlign: 'center', fontSize: '0.72rem', color: '#6b756f' }}>Household use only · up to 3 signed-in devices per account.</p>
+        </div>
       </form>
-    </div>
+    </BottomSheetPortal>
   );
 }
 

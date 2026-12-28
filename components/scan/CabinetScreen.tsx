@@ -535,6 +535,7 @@ export default function CabinetScreen({
   savedCounts,
   masterExempt = false,
   onToggleSaved,
+  onBlockingSheetChange,
 }: {
   saved: RatingRecord[];
   savedScans: PreviouslyScannedItem[];
@@ -551,6 +552,7 @@ export default function CabinetScreen({
   savedCounts?: Record<string, number>;
   masterExempt?: boolean;
   onToggleSaved?: (id: string) => boolean | 'picker';
+  onBlockingSheetChange?: (open: boolean) => void;
 }) {
   const reduced = useReducedMotion();
   const swipe = useRef<{ x: number; y: number } | null>(null);
@@ -574,6 +576,11 @@ export default function CabinetScreen({
   useEffect(() => {
     ensureStarredScansStored();
   }, [savedScans]);
+
+  useEffect(() => {
+    onBlockingSheetChange?.(dogOpen || addOpen || editDog);
+    return () => onBlockingSheetChange?.(false);
+  }, [dogOpen, addOpen, editDog, onBlockingSheetChange]);
 
   useEffect(() => {
     if (reduced) {
