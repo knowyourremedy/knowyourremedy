@@ -436,9 +436,7 @@
       "card": {
         "role": "Omega-3 seed & fiber source",
         "whatItIs": "Flaxseed (linseed) is the seed of the Linum usitatissimum plant, added to dog chews for plant-based omega-3 fatty acids (ALA), dietary fiber, and binding.",
-        "risks": [
-          "Pet Poison Helpline says flax seed and stalks hold cyanide-containing compounds, and that free cyanide can be released when the plant material is chewed or damaged."
-        ],
+        "risks": [],
         "why": "Two counted dog sources cover flaxseed: Pet Poison Helpline flags it, and AAFCO lists linseed meal and flaxseed screenings meal as defined feed ingredients. For a plant ingredient, one flag does not lower the grade, so flaxseed is Clean and the flag is shown as a note.",
         "doseNote": null,
         "opacityNote": null,
@@ -2118,7 +2116,7 @@
         "risks": [
           "Pet Poison Helpline and the Merck Veterinary Manual warn that excess zinc can cause stomach upset and red blood cell damage (hemolytic anemia) in dogs."
         ],
-        "why": "Pet Poison Helpline notes a dose/ingestion caution (zinc poisoning (coins, metal, ointments); excess zinc toxic). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with a minimum requirement. The EU Feed Register lists this ingredient (EU Reg 2024/265: zinc(II)-betaine complex authorised for all animal species except aquatic animals in marine aquaculture). The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs. EFSA's FEEDAP panel (in OpenFoodTox 3.0) evaluated this for dogs (zinc chelate of methionine sulphate is safe up to the authorised zinc maximum of 200 mg Zn/kg complete feed for dogs and cats).",
+        "why": "Pet Poison Helpline notes a dose warning (zinc poisoning (coins, metal, ointments); excess zinc toxic). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with a minimum requirement. The EU Feed Register lists this ingredient (EU Reg 2024/265: zinc(II)-betaine complex authorised for all animal species except aquatic animals in marine aquaculture). The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs. EFSA's FEEDAP panel (in OpenFoodTox 3.0) evaluated this for dogs (zinc chelate of methionine sulphate is safe up to the authorised zinc maximum of 200 mg Zn/kg complete feed for dogs and cats).",
         "doseNote": "Pet Poison Helpline and the Merck Veterinary Manual warn that excess zinc is toxic to dogs, and FEDIAF lists an EU legal maximum of 22.7 mg per 100 grams of dry dog food.",
         "opacityNote": null,
         "flagNote": null,
@@ -2653,7 +2651,7 @@
         "risks": [
           "ASPCA notes that while small amounts of coconut oil are unlikely to cause serious harm, the high fat content can cause stomach upset and diarrhea in dogs."
         ],
-        "why": "ASPCA notes a dose/amount caution (small amounts of coconut and coconut oil are not likely to cause serious harm; fat can cause stomach upset and diarrhea. AAFCO Chapter 6 defines it as an accepted animal feed ingredient (Vegetable Fat, or Oil: oil extracted from seeds or fruits commonly processed for edible purposes; the specific oil must be named correctly (this oil is not named individually).))",
+        "why": "ASPCA notes a dose warning (small amounts of coconut and coconut oil are not likely to cause serious harm; fat can cause stomach upset and diarrhea. AAFCO Chapter 6 defines it as an accepted animal feed ingredient (Vegetable Fat, or Oil: oil extracted from seeds or fruits commonly processed for edible purposes; the specific oil must be named correctly (this oil is not named individually).))",
         "doseNote": "ASPCA notes that small amounts of coconut and coconut oil are unlikely to cause serious harm, but the high fat content can trigger stomach upset and diarrhea in dogs.",
         "opacityNote": null,
         "flagNote": null,
@@ -3626,9 +3624,7 @@
       "card": {
         "role": "New Zealand shellfish joint ingredient",
         "whatItIs": "Green-lipped mussel (Perna canaliculus) is a New Zealand marine mollusk containing omega-3 fatty acids and glycosaminoglycans, widely used in dog joint chews.",
-        "risks": [
-          "In a 2026 dog study (Kashemsant et al.), one dog given meloxicam plus a green-lipped mussel lipid extract developed bloody diarrhea; the study says the event was \"possibly related to the study intervention, although treatment causality could not be definitively established.\""
-        ],
+        "risks": [],
         "why": "Two open-access dog studies cover green-lipped mussel, both testing lipid extracts. Both report no consistent safety concern across the dogs studied, and one of them recorded the single bloody-diarrhea event noted below. One flag does not lower the grade, so green-lipped mussel is Clean and the event is shown as a note.",
         "doseNote": "Short-term dog trials tested green-lipped mussel lipid extracts at 5 mg per kilogram of body weight once daily for 4 to 6 weeks; long-term high-dose data for whole mussel powder are limited.",
         "opacityNote": null,
@@ -3829,7 +3825,7 @@
         "risks": [
           "ASPCA, Pet Poison Helpline, FDA, and the Merck Veterinary Manual warn that excess vitamin D causes dangerous blood calcium spikes (hypercalcemia) and kidney damage in dogs."
         ],
-        "why": "ASPCA notes a dose/amount caution (supplements page, vitamin D). Pet Poison Helpline notes a dose/ingestion caution (vitamin D toxicity in dogs). FDA warns about toxicity at excessive doses (vitamin D toxicity in dogs). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with both minimum requirements and a set maximum limit. The EU authorizes this as a feed additive for all animal species under Commission Implementing Regulation (EU) 2017/1492. The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs.",
+        "why": "ASPCA notes a dose warning (supplements page, vitamin D). Pet Poison Helpline notes a dose warning (vitamin D toxicity in dogs). FDA warns about toxicity at excessive doses (vitamin D toxicity in dogs). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with both minimum requirements and a set maximum limit. The EU authorizes this as a feed additive for all animal species under Commission Implementing Regulation (EU) 2017/1492. The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs.",
         "doseNote": "ASPCA, Pet Poison Helpline, FDA, and the Merck Veterinary Manual all warn that too much vitamin D is toxic to dogs. Both AAFCO and FEDIAF set strict upper limits for vitamin D in dog food (FEDIAF lists an EU legal cap of 227 IU per 100 grams of dry food).",
         "opacityNote": null,
         "flagNote": null,
@@ -4056,9 +4052,7 @@
       "card": {
         "role": "Calming flower herb",
         "whatItIs": "Chamomile (Matricaria recutita or Chamaemelum nobile) is a flowering herb traditionally added to dog calming and digestive supplements.",
-        "risks": [
-          "ASPCA lists chamomile as toxic to dogs and says: \"Long term use can lead to bleeding tendencies.\""
-        ],
+        "risks": [],
         "why": "Two counted dog sources cover chamomile: ASPCA flags it, and AAFCO lists chamomile as generally recognized as safe for animal feed. For a plant ingredient, one flag does not lower the grade, so chamomile is Clean and the flag is shown as a note.",
         "doseNote": null,
         "opacityNote": null,
@@ -5499,9 +5493,7 @@
       "card": {
         "role": "Breath-freshening culinary herb",
         "whatItIs": "Parsley (Petroselinum crispum) is a leafy culinary herb added to dog dental and breath-freshening chews for its chlorophyll content and fresh aroma.",
-        "risks": [
-          "ASPCA lists parsley as toxic to dogs and says \"large amounts are needed to cause this effect\" (photosensitization)."
-        ],
+        "risks": [],
         "why": "Two counted dog sources cover parsley: ASPCA flags it, and AAFCO lists parsley as generally recognized as safe for animal feed. For a plant ingredient, one flag does not lower the grade, so parsley is Clean and the flag is shown as a note.",
         "doseNote": null,
         "opacityNote": null,
@@ -5872,7 +5864,7 @@
         "risks": [
           "ASPCA, Pet Poison Helpline, and the Merck Veterinary Manual warn that excess iron can cause severe stomach irritation, vomiting, diarrhea, and organ damage in dogs."
         ],
-        "why": "ASPCA notes a dose/amount caution (high doses of iron irritate/corrode the GI tract). Pet Poison Helpline notes a dose/ingestion caution (iron overdose is poisoning). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with both minimum requirements and a set maximum limit. The EU Feed Register lists this ingredient (EU Reg 2017/2330: iron compounds authorised for all animal species). The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs.",
+        "why": "ASPCA notes a dose warning (high doses of iron irritate/corrode the GI tract). Pet Poison Helpline notes a dose warning (iron overdose is poisoning). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with both minimum requirements and a set maximum limit. The EU Feed Register lists this ingredient (EU Reg 2017/2330: iron compounds authorised for all animal species). The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs.",
         "doseNote": "ASPCA, Pet Poison Helpline, and the Merck Veterinary Manual warn that excess iron is toxic to dogs, and both AAFCO and FEDIAF set maximum limits in dog food (FEDIAF lists an EU legal cap of 68.2 mg per 100 grams of dry food).",
         "opacityNote": null,
         "flagNote": null,
@@ -6194,9 +6186,7 @@
       "card": {
         "role": "Desert plant saponin ingredient",
         "whatItIs": "Yucca schidigera is a desert plant added to dog supplements to help reduce stool odor; when a label omits 'extract,' it is unclear whether whole plant material or purified extract is used.",
-        "risks": [
-          "ASPCA lists yucca as toxic to dogs, with vomiting as the sign in dogs. Pet Poison Helpline says the yucca plant \"typically causes only mild vomiting and diarrhea\" in dogs and cats."
-        ],
+        "risks": [],
         "why": "Three counted dog sources cover yucca when the label gives only the plant name: ASPCA and Pet Poison Helpline flag the plant, and the EU Catalogue of Feed Materials lists Mojave yucca (ground stems of Yucca schidigera) as a feed material. For a plant ingredient, it takes 3 or more flags, or both of the only 2 sources flagging it, to lower the grade, so this stays Clean and the flags are shown as a note. Yucca schidigera extract is graded separately.",
         "doseNote": null,
         "opacityNote": null,
@@ -6502,7 +6492,7 @@
         "risks": [
           "Pet Poison Helpline and the Merck Veterinary Manual warn that excessive calcium intake can disrupt mineral balance and contribute to skeletal or kidney problems in dogs."
         ],
-        "why": "Pet Poison Helpline notes a dose/ingestion caution (calcium supplement overdose). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with both minimum requirements and a set maximum limit. The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs.",
+        "why": "Pet Poison Helpline notes a dose warning (calcium supplement overdose). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with both minimum requirements and a set maximum limit. The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs.",
         "doseNote": "Pet Poison Helpline and the Merck Veterinary Manual warn against excess calcium in dogs, and both AAFCO and FEDIAF set upper limits for adult dog food (FEDIAF sets a nutritional maximum of 6.25 grams per 1,000 calories).",
         "opacityNote": null,
         "flagNote": null,
@@ -7233,11 +7223,7 @@
       "card": {
         "role": "Plant-derived natural flavoring blend",
         "whatItIs": "This natural flavoring blend is derived from oregano, flaxseed, and plum extracts to add aroma and mild preservation to soft chews.",
-        "risks": [
-          "ASPCA lists oregano as toxic to dogs and says it can cause mild vomiting and diarrhea.",
-          "ASPCA lists plum as toxic to dogs and says the stems, leaves, and seeds contain cyanide.",
-          "Pet Poison Helpline says flax seed and stalks hold cyanide-containing compounds, and that free cyanide can be released when the plant material is chewed or damaged."
-        ],
+        "risks": [],
         "why": "This flavor names the plants it comes from: oregano, flaxseed, and plum. Each of those plants is Clean for dogs on its own, so the flavor is Clean too. The plant warnings below are kept as a note.",
         "doseNote": null,
         "opacityNote": null,
@@ -8237,7 +8223,7 @@
         "risks": [
           "No dog safety concerns were found in the veterinary and pet-food sources we checked."
         ],
-        "why": "ASPCA flags this for dogs (Yucca spp. as toxic to dogs (saponins; vomiting). This warning is about the plant, not the extract). Pet Poison Helpline flags this for dogs (yucca plant causes mild vomiting/diarrhea in dogs. This warning is about the plant, not the extract). AAFCO Chapter 6 lists it as generally recognized as safe (GRAS) for animal feed (Yucca schidigera Extract: may be used as a flavoring agent in all animal foods (max 125 ppm; 21 CFR 172.510).)",
+        "why": "AAFCO Chapter 6 lists Yucca schidigera extract as generally recognized as safe (GRAS) for animal feed as a flavoring agent (21 CFR 172.510). Whole-plant yucca warnings do not apply to the extract.",
         "doseNote": null,
         "opacityNote": null,
         "flagNote": null,
@@ -8478,7 +8464,7 @@
         "risks": [
           "Pet Poison Helpline and the Merck Veterinary Manual warn that excess salt can cause sodium poisoning in dogs, leading to vomiting, tremors, and seizures."
         ],
-        "why": "Pet Poison Helpline notes a dose/ingestion caution (salt overdose). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with a minimum requirement. AAFCO Chapter 6 defines it as an accepted animal feed ingredient (Salt def). The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs.",
+        "why": "Pet Poison Helpline notes a dose warning (salt overdose). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with a minimum requirement. AAFCO Chapter 6 defines it as an accepted animal feed ingredient (Salt def). The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs.",
         "doseNote": "Pet Poison Helpline and the Merck Veterinary Manual warn that excess salt is toxic to dogs. FEDIAF notes that up to 3.75 grams of sodium and 5.87 grams of chloride per 1,000 calories are safe for healthy dogs.",
         "opacityNote": null,
         "flagNote": null,
@@ -8891,9 +8877,7 @@
       "card": {
         "role": "Stinging-nettle botanical herb",
         "whatItIs": "Nettle (stinging nettle, Urtica dioica) is a leafy perennial herb added to dog seasonal-allergy and skin supplements.",
-        "risks": [
-          "Pet Poison Helpline says that when an animal chews stinging nettle, the stinging hairs release toxic plant compounds, causing \"rapid onset oral swelling, itching and pain,\" and that dogs may also develop vomiting."
-        ],
+        "risks": [],
         "why": "One counted dog source covers nettle, and it flags the plant. For a plant ingredient, one flag does not lower the grade, so nettle is Clean and the flag is shown as a note. The \"Not formally reviewed for dogs\" marker is not used here, because that marker is only for ingredients that no counted source lists, calls safe, or flags.",
         "doseNote": null,
         "opacityNote": null,
@@ -9167,9 +9151,7 @@
       "card": {
         "role": "Breath-freshening mint essential oil",
         "whatItIs": "Peppermint oil is steam-distilled oil from Mentha piperita leaves used in tiny amounts in dog dental chews for fresh breath.",
-        "risks": [
-          "ASPCA lists mint (Mentha sp.) as toxic to dogs and says \"vomiting and diarrhea with large ingestions.\""
-        ],
+        "risks": [],
         "why": "Two counted dog sources cover peppermint oil: ASPCA flags mint, and the EU authorizes peppermint oil as a feed additive for all animal species. For a plant ingredient, one flag does not lower the grade, so peppermint oil is Clean and the flag is shown as a note.",
         "doseNote": null,
         "opacityNote": null,
@@ -9543,7 +9525,7 @@
           "EFSA FEEDAP (2021) concluded ginkgo leaf dry extract cannot be considered safe for dogs due to insufficient characterization and carcinogenicity signals in NTP studies of a comparable extract.",
           "Large ingestions can cause stomach upset, agitation, and seizures in dogs."
         ],
-        "why": "In 2021, the European Food Safety Authority (EFSA FEEDAP, via OpenFoodTox) concluded that ginkgo leaf dry extract cannot be considered safe for cats and dogs because of insufficient characterization and potential carcinogenicity signals in National Toxicology Program studies of a comparable extract. The Merck Veterinary Manual also notes that large ingestions can cause gastrointestinal signs, agitation, and seizures. Although the Great Britain Register of Feed Additives lists ginkgo biloba as a feed flavoring, EFSA's dog-specific safety flag and Merck's toxicity warning warrant caution.",
+        "why": "In 2021, the European Food Safety Authority (EFSA FEEDAP, via OpenFoodTox) concluded that ginkgo leaf dry extract cannot be considered safe for cats and dogs because of insufficient characterization and potential carcinogenicity signals in National Toxicology Program studies of a comparable extract. The Merck Veterinary Manual also notes that large ingestions can cause gastrointestinal signs, agitation, and seizures. Although the Great Britain Register of Feed Additives lists ginkgo biloba as a feed flavoring, EFSA's dog-specific safety flag and Merck's toxicity warning warrant a dose note.",
         "doseNote": "The Merck Veterinary Manual notes that large ingestions can cause stomach upset, agitation, and seizures in dogs.",
         "opacityNote": null,
         "flagNote": null,
@@ -11051,7 +11033,7 @@
         "risks": [
           "Only short-term (90-day) dog feeding data for Class IV caramel color are available in JECFA's monograph, and product labels typically do not specify which caramel color class (I–IV) is used."
         ],
-        "why": "AAFCO Chapter 6 permits caramel as an animal-food color additive, the EU/GB Feed Register lists caramel colors as authorized colorants for dogs and cats, and JECFA's monograph reports a 90-day beagle feeding study of Class IV caramel color with no significant adverse effects (though dog data are short-term only and labels typically omit the caramel class). none of the dog safety sources we checked reports harm to dogs.",
+        "why": "AAFCO Chapter 6 permits caramel as an animal-food color additive, the EU/GB Feed Register lists caramel colors as authorized colorants for dogs and cats, and JECFA's monograph reports a 90-day beagle feeding study of Class IV caramel color with no significant adverse effects (though dog data are short-term only and labels typically omit the caramel class). None of the dog safety sources we checked reports harm to dogs.",
         "doseNote": null,
         "opacityNote": null,
         "flagNote": null,
@@ -17021,9 +17003,7 @@
       "card": {
         "role": "Mint-leaf breath-freshening flavor",
         "whatItIs": "Natural mint flavor is a flavoring derived from mint leaves (peppermint or spearmint) added to dog dental chews to freshen breath.",
-        "risks": [
-          "ASPCA lists mint (Mentha sp.) as toxic to dogs and says \"vomiting and diarrhea with large ingestions.\""
-        ],
+        "risks": [],
         "why": "Natural mint flavor is a named flavor, so it takes the grade of mint. Mint (peppermint or spearmint) is Clean: AAFCO lists peppermint and spearmint as flavoring agents for animal food, and ASPCA flags mint. For a plant ingredient, one flag does not lower the grade, so natural mint flavor is Clean and the flag is shown as a note.",
         "doseNote": null,
         "opacityNote": null,
@@ -17747,7 +17727,7 @@
         "risks": [
           "No dog safety concerns were found in the veterinary and pet-food sources we checked."
         ],
-        "why": "The EU Catalogue of Feed Materials lists starch as a feed material, and named starches such as cornstarch, potato starch, and tapioca starch are Clean. No counted source or regulation says unspecified starch can contain something harmful to dogs, so under the vague-term rule it is not docked.",
+        "why": "The EU Catalogue of Feed Materials lists starch as a feed material, and named starches such as cornstarch, potato starch, and tapioca starch are Clean. No counted source or regulation says unspecified starch can contain something harmful to dogs, so under the vague-term rule it stays Clean.",
         "doseNote": null,
         "opacityNote": "The label does not name which plant the starch comes from. No source says unspecified starch can contain something harmful to dogs.",
         "flagNote": null,
@@ -18330,7 +18310,7 @@
         "aloe barbadensis leaf juice"
       ],
       "ambiguousAliases": [],
-      "grade": "Clean",
+      "grade": "Not clean",
       "marker": null,
       "blocksGrading": false,
       "mappedTo": null,
@@ -18342,12 +18322,12 @@
       "productCount": 1,
       "lockStatus": "Locked Dec 27, 2026",
       "card": {
-        "role": "Purified inner aloe gel liquid",
-        "whatItIs": "Aloe vera leaf juice (decolorized inner fillet juice) is processed to remove the irritating outer leaf latex (aloin) and added to dog digestive or skin supplements.",
+        "role": "Aloe leaf juice, form not specified as purified gel",
+        "whatItIs": "Aloe vera leaf juice, including Aloe Barbadensis Leaf Juice, is liquid from the aloe leaf. The label does not say it is decolorized or purified inner-fillet aloe gel, so it can contain the leaf saponins and anthraquinones.",
         "risks": [
-          "No dog safety concerns were found in the veterinary and pet-food sources we checked."
+          "Aloe Barbadensis Leaf Juice does not specify decolorized or purified inner-fillet aloe gel, and it can contain saponins and anthraquinones that can cause vomiting, diarrhea, and lethargy in dogs."
         ],
-        "why": "ASPCA flags this for dogs: toxic to dogs (saponins, anthraquinones); says the gel is considered edible. Pet Poison Helpline flags this for dogs (aloe plant causes vomiting/diarrhea (anthraquinone purgatives). FDA flags this on its potentially-dangerous-items page for pets (FDA potentially-dangerous-items page lists Aloe Vera (plant). AAFCO Chapter 6 defines it as an accepted animal feed ingredient (flavoring agents: Aloe (plant parts, fluid and solid extracts) listed for use in animal food, minimum quantity for the flavoring effect).))",
+        "why": "Aloe vera leaf juice is Not clean. Aloe Barbadensis Leaf Juice does not specify decolorized or purified inner-fillet aloe gel, so it can contain saponins and anthraquinones. Three counted dog sources flag aloe for dogs: ASPCA lists aloe as toxic to dogs because of saponins and anthraquinones, Pet Poison Helpline warns that aloe plant parts cause vomiting and diarrhea, and FDA CVM lists aloe vera among potentially dangerous items for pets. AAFCO Chapter 6 lists aloe as an animal-food flavoring, but three dog-toxicity flags make this Not clean.",
         "doseNote": null,
         "opacityNote": null,
         "flagNote": null,
@@ -18379,11 +18359,15 @@
         ]
       },
       "evidence": {
-        "flags": [],
+        "flags": [
+          "ASPCA",
+          "Pet Poison Helpline",
+          "FDA CVM"
+        ],
         "fineSources": [
           "AAFCO"
         ],
-        "tally": "1 covering source: 0 flag it, 1 say it's fine [fine per: AAFCO]",
+        "tally": "3 of 4 covering sources flag it [flagged by: ASPCA, Pet Poison Helpline, FDA CVM]; fine per: AAFCO",
         "gradeBasis": "Source vote"
       }
     },
@@ -22868,9 +22852,7 @@
       "card": {
         "role": "Aromatic culinary grass",
         "whatItIs": "Lemongrass (Cymbopogon citratus) is an aromatic grass used in small amounts in dog flea-and-tick and flavor blends.",
-        "risks": [
-          "ASPCA lists lemon grass as toxic to dogs and cats, with stomach upset as the clinical sign."
-        ],
+        "risks": [],
         "why": "ASPCA lists lemon grass as toxic to dogs (stomach upset). AAFCO lists lemongrass among spices and natural seasonings accepted for animal food. Lemongrass is a plant ingredient, and for plant ingredients one flag does not lower the grade, so lemongrass is Clean and the ASPCA flag is shown as a note.",
         "doseNote": null,
         "opacityNote": null,
@@ -24149,7 +24131,7 @@
         "risks": [
           "No dog safety concerns were found in the veterinary and pet-food sources we checked."
         ],
-        "why": "In feed rules, \"organic acids\" means the edible acid preservatives and acidifiers. The EU authorizes malic, citric, sorbic, acetic, propionic, formic, and lactic acids and their salts as feed additives for all animal species and calls them organic acids, and AAFCO lists the individual acids as chemical preservatives. No counted source or regulation says the term can contain an acid that is harmful to dogs, so under the vague-term rule it is not docked and is Clean.",
+        "why": "In feed rules, \"organic acids\" means the edible acid preservatives and acidifiers. The EU authorizes malic, citric, sorbic, acetic, propionic, formic, and lactic acids and their salts as feed additives for all animal species and calls them organic acids, and AAFCO lists the individual acids as chemical preservatives. No counted source or regulation says the term can contain an acid that is harmful to dogs, so under the vague-term rule it stays Clean.",
         "doseNote": null,
         "opacityNote": "The label names the group \"organic acids\" without listing which acids are used. The term refers to edible acid preservatives, and no source says it can contain an acid that is harmful to dogs.",
         "flagNote": null,
@@ -24540,9 +24522,7 @@
       "card": {
         "role": "Parsley culinary herb",
         "whatItIs": "Petroselinum crispum is the botanical name for parsley, a leafy culinary herb used in dog breath and dental chews.",
-        "risks": [
-          "ASPCA lists parsley (Petroselinum crispum) as toxic to dogs and says \"large amounts are needed to cause this effect\" (photosensitization)."
-        ],
+        "risks": [],
         "why": "Petroselinum crispum is the botanical name for parsley and is graded the same way. Two counted dog sources cover it: ASPCA flags it, and AAFCO lists parsley as generally recognized as safe for animal feed. For a plant ingredient, one flag does not lower the grade, so it is Clean and the flag is shown as a note.",
         "doseNote": null,
         "opacityNote": null,
@@ -24755,7 +24735,7 @@
         "risks": [
           "No dog safety concerns were found in the veterinary and pet-food sources we checked, though this ingredient has not been formally reviewed for dogs."
         ],
-        "why": "No counted source or regulation says unspecified \"polyphenols\" can contain a substance that is harmful to dogs, so under the vague-term rule the term is not docked. No counted source lists, calls safe, or flags the term itself, so it is Clean with the marker Not formally reviewed for dogs.",
+        "why": "No counted source or regulation says unspecified \"polyphenols\" can contain a substance that is harmful to dogs, so under the vague-term rule the term stays Clean. No counted source lists, calls safe, or flags the term itself, so it is Clean with the marker Not formally reviewed for dogs.",
         "doseNote": null,
         "opacityNote": "The label does not name which plant the polyphenols come from.",
         "flagNote": null,
@@ -25905,14 +25885,14 @@
         "sucralose"
       ],
       "ambiguousAliases": [],
-      "grade": "Clean",
-      "marker": "Not formally reviewed for dogs",
+      "grade": "Usable",
+      "marker": null,
       "blocksGrading": false,
       "mappedTo": null,
       "stack3": {
-        "substanceKey": null,
-        "realReasonUsable": false,
-        "realReason": null
+        "substanceKey": "sucralose",
+        "realReasonUsable": true,
+        "realReason": "artificial sweetener"
       },
       "productCount": 1,
       "lockStatus": "Locked Dec 27, 2026",
@@ -25920,19 +25900,19 @@
         "role": "Zero-calorie synthetic sweetener",
         "whatItIs": "Sucralose is a chlorinated, high-intensity artificial sweetener used in tiny amounts to sweeten flavored tablets or liquids without sugar or xylitol.",
         "risks": [
-          "No dog safety concerns were found in the veterinary and pet-food sources we checked, though this ingredient has not been formally reviewed for dogs."
+          "Sucralose is a synthetic artificial sweetener, and no counted dog safety source clears it as Clean for dogs."
         ],
-        "why": "None of the veterinary and pet-food sources we checked has formally reviewed Sucralose for dogs, and none flags it as harmful.",
+        "why": "Sucralose is Usable. It is a synthetic artificial sweetener, and no counted dog safety source clears it as Clean for dogs.",
         "doseNote": null,
-        "opacityNote": null,
+        "opacityNote": "Sucralose is a synthetic artificial sweetener. No counted dog safety source clears it as Clean for dogs, so it is graded Usable.",
         "flagNote": null,
         "sources": []
       },
       "evidence": {
         "flags": [],
         "fineSources": [],
-        "tally": "Clean, marked Not formally reviewed for dogs (decision 26): no counted source lists it, says it is safe, or flags it",
-        "gradeBasis": "Additive rule (decision 19): no listing and no harm flag; no-flag fallback"
+        "tally": "Usable: synthetic artificial sweetener. No counted dog source clears sucralose as Clean.",
+        "gradeBasis": "No counted dog safety source clears this synthetic artificial sweetener as Clean"
       }
     },
     {

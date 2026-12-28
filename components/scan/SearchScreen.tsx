@@ -306,7 +306,7 @@ export default function SearchScreen({
     }
     if (selectedVerdicts.length > 0) {
       rows = rows.filter((tile) =>
-        tile.packs.some((record) => selectedVerdicts.includes(record.verdict)),
+        tile.packs.some((record) => !dogRecordNotRated(record) && selectedVerdicts.includes(record.verdict)),
       );
     }
     if (normalized) {
@@ -374,7 +374,7 @@ export default function SearchScreen({
     if (!filteredResults || brandBrowse || typedBrandFirst) return null;
     const faces = filteredResults.map((tile) => {
       const packs = selectedVerdicts.length > 0
-        ? tile.packs.filter((pack) => selectedVerdicts.includes(pack.verdict))
+        ? tile.packs.filter((pack) => !dogRecordNotRated(pack) && selectedVerdicts.includes(pack.verdict))
         : tile.packs;
       const pool = packs.length > 0 ? packs : [tile.record];
       const best = [...pool].sort((a, b) => compareSearchResults(a, b, normalized))[0];
@@ -401,7 +401,7 @@ export default function SearchScreen({
     if (!typedBrandFirst || !filteredResults) return null;
     const faces = filteredResults.map((tile) => {
       const packs = selectedVerdicts.length > 0
-        ? tile.packs.filter((pack) => selectedVerdicts.includes(pack.verdict))
+        ? tile.packs.filter((pack) => !dogRecordNotRated(pack) && selectedVerdicts.includes(pack.verdict))
         : tile.packs;
       const pool = packs.length > 0 ? packs : [tile.record];
       const best = [...pool].sort((a, b) => compareSearchResults(a, b, normalized))[0];
@@ -465,7 +465,7 @@ export default function SearchScreen({
 
   function productCard(tile: SearchTile, indent: boolean) {
     const record = selectedVerdicts.length > 0
-      ? tile.packs.find((pack) => selectedVerdicts.includes(pack.verdict)) ?? tile.record
+      ? tile.packs.find((pack) => !dogRecordNotRated(pack) && selectedVerdicts.includes(pack.verdict)) ?? tile.record
       : tile.record;
     const notRated = dogRecordNotRated(record);
     const color = notRated ? '#6b756f' : VERDICT_COLORS[record.verdict];

@@ -426,9 +426,9 @@
           "id": "water"
         }
       ],
-      "grade": "Usable",
-      "gradeBeforeDoseCheck": "Usable",
-      "why": "Worst rated ingredient: green tea extract (Usable)",
+      "grade": "Not clean",
+      "gradeBeforeDoseCheck": "Not clean",
+      "why": "Worst rated ingredient: aloe vera leaf juice (Not clean)",
       "marker": null,
       "markedIngredients": [],
       "notRatedIngredients": [],
@@ -452,31 +452,31 @@
           "5-10 lb": {
             "worstNutrient": "Zinc",
             "percentOfLimit": 18.3,
-            "gradeAfterDoseCheck": "Usable",
+            "gradeAfterDoseCheck": "Not clean",
             "evaluatedAtLb": 5
           },
           "10-25 lb": {
             "worstNutrient": "Zinc",
             "percentOfLimit": 10.9,
-            "gradeAfterDoseCheck": "Usable",
+            "gradeAfterDoseCheck": "Not clean",
             "evaluatedAtLb": 10
           },
           "25-50 lb": {
             "worstNutrient": "Zinc",
             "percentOfLimit": 5.5,
-            "gradeAfterDoseCheck": "Usable",
+            "gradeAfterDoseCheck": "Not clean",
             "evaluatedAtLb": 25
           },
           "50-90 lb": {
             "worstNutrient": "Zinc",
             "percentOfLimit": 3.3,
-            "gradeAfterDoseCheck": "Usable",
+            "gradeAfterDoseCheck": "Not clean",
             "evaluatedAtLb": 50
           },
           "90+ lb": {
             "worstNutrient": "Zinc",
             "percentOfLimit": 2.1,
-            "gradeAfterDoseCheck": "Usable",
+            "gradeAfterDoseCheck": "Not clean",
             "evaluatedAtLb": 90
           }
         },
@@ -40592,16 +40592,20 @@
           "id": "natural-liver-flavor"
         }
       ],
-      "grade": "Clean",
-      "gradeBeforeDoseCheck": "Clean",
-      "why": "All rated ingredients are Clean",
+      "grade": "Usable",
+      "gradeBeforeDoseCheck": "Usable",
+      "why": "Worst rated ingredient: sucralose (Usable)",
       "marker": "Not formally reviewed for dogs",
       "markedIngredients": [
-        "sucralose",
         "natural liver flavor"
       ],
       "notRatedIngredients": [],
-      "realReasonUsableSubstances": [],
+      "realReasonUsableSubstances": [
+        {
+          "substanceKey": "sucralose",
+          "canonicalName": "sucralose"
+        }
+      ],
       "stack3Applied": false,
       "doseCheck": null
     },

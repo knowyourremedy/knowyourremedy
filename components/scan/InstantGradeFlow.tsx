@@ -943,6 +943,7 @@ export function InstantGradeResult({
   onRetake,
   onOpenProduct,
   showPhotos = false,
+  dogMode = false,
 }: {
   upc: string;
   verdict: Verdict | null;
@@ -963,6 +964,7 @@ export function InstantGradeResult({
   onRetake?: () => void;
   onOpenProduct: (id: string) => void;
   showPhotos?: boolean;
+  dogMode?: boolean;
 }) {
   const similar = !verdict && !confirmCandidate && identity ? similarCleanOrUsable(catalog, identity) : [];
   return (
@@ -1001,7 +1003,7 @@ export function InstantGradeResult({
             <StarIcon filled={saved} />
           </button>
         ) : null}
-        {!confirmCandidate && showPhotos && photos?.ingredients ? <PhotoFrame src={photos.ingredients} label="Other ingredients" /> : null}
+        {!confirmCandidate && showPhotos && photos?.ingredients ? <PhotoFrame src={photos.ingredients} label={dogMode ? 'Ingredients' : 'Other ingredients'} /> : null}
         {!confirmCandidate && showPhotos && photos?.facts ? <PhotoFrame src={photos.facts} label="Supplement or Drug Facts panel" /> : null}
         {!confirmCandidate && similar.length > 0 ? (
           <div>

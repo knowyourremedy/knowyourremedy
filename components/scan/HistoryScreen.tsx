@@ -271,6 +271,7 @@ export default function HistoryScreen({
           catalog={catalog}
           saved={savedScanIds.includes(openScan.id)}
           showPhotos
+          dogMode={isDogRecordId(openScan.id)}
           onToggleSaved={() => {
             if (onToggleScan) onToggleScan(openScan.id);
             else toggleSavedScanId(openScan.id);

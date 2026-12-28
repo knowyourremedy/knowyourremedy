@@ -482,7 +482,7 @@ function ShelfBay({
                     lineHeight: 1.15,
                     whiteSpace: 'nowrap',
                   }}>
-                    <VerdictMark verdict={face.verdict} />
+                    <VerdictMark verdict={face.notRated ? null : face.verdict} />
                     {verdict.label}
                   </span>
                 </div>
@@ -651,6 +651,7 @@ export default function CabinetScreen({
           catalog={catalog}
           saved
           showPhotos
+          dogMode={isDogRecordId(openScan.id)}
           onToggleSaved={() => {
             const next = onToggleSaved
               ? onToggleSaved(openScan.id)

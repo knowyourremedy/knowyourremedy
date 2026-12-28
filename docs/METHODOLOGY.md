@@ -1627,11 +1627,12 @@ Carry-over: a regulator's mammal or lab-animal harm finding (genotoxicity, cance
 
 No coverage: an ingredient that no counted source lists, calls safe, or flags is Clean with the marker Not formally reviewed for dogs. The marker is not used when a counted source flags the ingredient.
 
-Real-reason Usable ingredients today: a lone flag on an additive or feed-additive flavoring (titanium dioxide, ginkgo biloba, aged garlic extract), the white willow bark hold (salicin is a salicylate; held at Usable), the green tea extract founder hold for caffeine, Decision 20 vague-term docks (the flavors whose source is not named, fruit juice, fruit juice and turmeric color), and artificial flavor.
+Real-reason Usable ingredients today: a lone flag on an additive or feed-additive flavoring (titanium dioxide, ginkgo biloba, aged garlic extract), the white willow bark hold (salicin is a salicylate; held at Usable), the green tea extract founder hold for caffeine, Decision 20 vague-term docks (the flavors whose source is not named, fruit juice, fruit juice and turmeric color), artificial flavor, and sucralose.
 
 Vague terms: a vague term is docked only when a counted source or regulation shows it can legally or plausibly contain something harmful to dogs. Otherwise it takes the grade of its known clean parent, or Clean. A dock stays at Usable, except unnamed non-sugar sweeteners.
 - Unified flavor rule (Decisions 27 and 31): a flavor is named only when the label names the actual animal, plant or wood-smoke source and does not use "imitation", "-type", "spice", or a broad multi-plant word such as "vegetable". Named flavors take the grade of the food they name. A flavor whose source is not named is Usable: natural flavor (unspecified), natural and artificial flavors, vegetable flavor, natural vegetable flavor, natural pumpkin spice flavor, natural imitation chicken flavor, imitation chicken flavor, natural imitation roast chicken flavor, natural cured meat type flavor, natural bacon type flavor, natural smoked type flavor, and natural smoked meal flavor. The ingredient tab says the label does not name the source; that FDA animal-food labeling rules allow a natural flavor to be made from extractives of spices or vegetables (21 CFR 501.22(a)(3)), and garlic and chives are listed among those sources (21 CFR 582.10), so a garlic or chives flavor extract could be included without being named; that garlic powder itself must be listed by its common name (21 CFR 501.22(h)(3)); and that no source says any specific product's flavor contains garlic. The grade flags the unnamed source and does not treat the product as if garlic is present. Named-flavor cards do not claim that a named flavor legally cannot contain garlic. Natural smoked flavor and other named smoke flavors stay Clean.
 - Artificial flavor (Dec 28, 2026, Brandon): artificial flavor, including artificial beef flavor, is Usable. It is an undisclosed synthetic flavoring blend, and the label does not name the specific substances in it (FDA 21 CFR 501.22 and 21 CFR 582.60). No counted dog safety source clears unspecified artificial flavoring as Clean. It is a real-reason Usable ingredient with the stack-3 substance key unspecified-artificial-flavor. "Natural and artificial flavors" stays Usable.
+- Sucralose (Dec 28, 2026, Brandon): sucralose is Usable. It is a synthetic artificial sweetener, and no counted dog safety source clears it as Clean for dogs. It is a real-reason Usable ingredient with the stack-3 substance key sucralose.
 - Green tea (Decision 31): regular green tea extract is Usable, as the Decision 25/26 founder hold for caffeine. Green tea extract that the label says is decaffeinated is the separate row decaffeinated green tea extract: Clean, with the marker Not formally reviewed for dogs, and a note to give it with food.
 - Other vague terms follow Decision 20 exactly (Decision 31): organic acids (unspecified) is Clean, and polyphenols (unspecified source) is Clean with the marker Not formally reviewed for dogs.
 - Fruit juice and fruit juice and turmeric color = Usable, because fruit juice color (21 CFR 73.250) can legally include grapes or raisins.
@@ -1641,7 +1642,7 @@ Unnamed non-sugar sweeteners: Not clean. Xylitol can hide under "sweetener", "su
 
 Xylitol (Decision 31): xylitol is its own locked Not clean ingredient, flagged by FDA, ASPCA, Pet Poison Helpline and the Merck Veterinary Manual. Its aliases are only "xylitol" and "xylitol (birch sugar)". The generic terms stay with the unnamed non-sugar sweetener standing rule, so no alias belongs to both.
 
-Not clean ingredients today: alpha-lipoic acid, aloe vera leaf / leaf powder / form not stated, garlic powder, xylitol.
+Not clean ingredients today: alpha-lipoic acid, aloe vera leaf / leaf powder / form not stated, aloe vera leaf juice, garlic powder, xylitol. Aloe Barbadensis Leaf Juice does not specify decolorized or purified inner-fillet aloe gel, and ASPCA, Pet Poison Helpline, and FDA CVM flag aloe for dogs.
 
 Not rated yet blocks grading (Decision 31): any Not rated yet ingredient, or a missing or FAQ-only label, makes the product Not rated yet, in both the catalog and Instant Grade. blocksGrading is true only on Not rated yet ingredients. Two Not rated yet rows remain, vitamin/mineral mix and mushroom blend; both are standing Instant Grade rows and no catalog product uses them. The name goes to the dog review queue.
 
@@ -1660,8 +1661,8 @@ A Clean ingredient with a flag shows that flag only as one short sourced line (c
 A product with no usable ingredient list, a PARTIAL ingredient list, or any Not rated yet ingredient is Not rated yet.
 
 Locked counts (Dec 28, 2026):
-- Ingredients: 555 rows. 529 Clean (129 with the marker Not formally reviewed for dogs), 20 Usable, 4 Not clean, 2 Not rated yet.
-- Products, before the dose check: 152 Clean, 218 Usable, 15 Not clean, 1 Not rated yet.
+- Ingredients: 555 rows. 527 Clean (128 with the marker Not formally reviewed for dogs), 21 Usable, 5 Not clean, 2 Not rated yet.
+- Products, before the dose check: 151 Clean, 218 Usable, 16 Not clean, 1 Not rated yet.
 
 Every catalog product's computed grade equals its stored grade. A Not rated yet or missing ingredient blocks catalog products too.
 

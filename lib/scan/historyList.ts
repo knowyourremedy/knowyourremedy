@@ -183,6 +183,7 @@ export function buildHistoryList(
 }
 
 export function historyResult(row: HistoryRow): Verdict | 'cant' {
+  if (row.kind === 'product' ? row.record.honestNote === 'Not rated yet' : row.item.honestNote === 'Not rated yet') return 'cant';
   if (row.kind === 'product') return row.record.verdict;
   return row.item.verdict ?? 'cant';
 }
