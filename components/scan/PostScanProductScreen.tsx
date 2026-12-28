@@ -773,7 +773,7 @@ function SizesRow({ packs }: { packs: RatingRecord[] }) {
   );
 }
 
-function InactiveIngredientsLabel() {
+function InactiveIngredientsLabel({ dogMode = false }: { dogMode?: boolean }) {
   return (
     <div style={{ margin: '0.85rem 0 0.15rem' }}>
       <div style={{
@@ -784,7 +784,7 @@ function InactiveIngredientsLabel() {
         color: BLUE_B,
         marginBottom: '0.35rem',
       }}>
-        Inactive ingredients
+        {dogMode ? 'Ingredients' : 'Inactive ingredients'}
       </div>
       <div style={{
         width: 28,
@@ -1408,7 +1408,7 @@ export default function PostScanProductScreen({
             padding: photoNote ? '0.35rem 0.85rem 0.75rem' : '0.35rem 0.85rem 0.5rem',
           }}
         >
-          <InactiveIngredientsLabel />
+          <InactiveIngredientsLabel dogMode={dogMode} />
           {inactives.map((ingredient, index) => (
             <IngredientRow
               key={`${ingredient.name}-${index}`}

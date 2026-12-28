@@ -61,7 +61,7 @@ export function BeforeYouStartCard({
           <strong style={{ color: '#27ae60' }}>Clean</strong>,{' '}
           <strong style={{ color: '#c4a035' }}>Usable</strong>, and{' '}
           <strong style={{ color: '#c0392b' }}>Not clean</strong>{' '}
-          grades describe the inactive ingredients in a product.
+          grades describe the {dogName ? 'ingredients' : 'inactive ingredients'} in a product.
         </p>
         <p style={{ margin: '14px 0 0' }}>
           They are <strong>not advice</strong> to {dogName ? 'give' : 'take'}, avoid, or combine any medicine or supplement{dogName ? ' for your dog' : ''}.

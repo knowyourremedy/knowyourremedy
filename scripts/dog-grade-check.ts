@@ -24,8 +24,8 @@ const ingredients = dogIngredients();
 const products = dogProducts();
 assert(ingredients.length === 555, `expected 555 dog ingredients, got ${ingredients.length}`);
 assert(products.length === 386, `expected 386 dog products, got ${products.length}`);
-assert(ingredients.filter((row) => row.grade === 'Clean').length === 530, 'expected 530 Clean dog ingredients');
-assert(ingredients.filter((row) => row.grade === 'Usable').length === 19, 'expected 19 Usable dog ingredients');
+assert(ingredients.filter((row) => row.grade === 'Clean').length === 529, 'expected 529 Clean dog ingredients');
+assert(ingredients.filter((row) => row.grade === 'Usable').length === 20, 'expected 20 Usable dog ingredients');
 assert(ingredients.filter((row) => row.grade === 'Not clean').length === 4, 'expected 4 Not clean dog ingredients');
 assert(ingredients.filter((row) => row.grade === 'Not rated yet').length === 2, 'expected 2 Not rated yet dog ingredients');
 assert(products.filter((row) => row.grade === 'Clean').length === 152, 'expected 152 Clean dog products');
@@ -59,7 +59,10 @@ assert(lookupDogIngredient('cane sugar')?.canonicalName === 'sugar (sucrose)', '
 assert(lookupDogIngredient('xylitol')?.grade === 'Not clean', 'xylitol should be Not clean');
 assert(lookupDogIngredient('artificial beef flavor')?.canonicalName === 'artificial flavor', 'artificial beef flavor should resolve to artificial flavor');
 assert(lookupDogIngredient('artificial flavor')?.canonicalName === 'artificial flavor', 'artificial flavor should use its own row');
-assert(lookupDogIngredient('artificial beef flavor')?.grade === 'Clean', 'artificial flavor should stay Clean');
+assert(lookupDogIngredient('artificial beef flavor')?.grade === 'Usable', 'artificial flavor should be Usable');
+assert(lookupDogIngredient('artificial flavor')?.marker == null, 'Usable artificial flavor should not carry the Clean marker');
+assert(dogProductById('nutramax-proviable-proviable-forte-kits-see-url-multiple-sizes-307')?.why.includes('artificial flavor (Usable)'), 'Proviable-Forte Kits should list artificial flavor as Usable');
+assert(dogProductById('nutramax-proviable-proviable-kits-see-url-multiple-sizes-310')?.why.includes('artificial flavor (Usable)'), 'Proviable Kits should list artificial flavor as Usable');
 
 const birch = gradeDogLabelLines(['birch sugar']);
 assert(birch.grade === 'Not clean' && !birch.blocked, `birch sugar graded ${birch.grade}`);

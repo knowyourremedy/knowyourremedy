@@ -660,6 +660,7 @@ export default function InstantGradeFlow({
         <CaptureStep
           key={`retake-${retake}`}
           photoStep={retake}
+          dogMode={dogMode}
           retake
           direction={retake === 'front' ? FRONT_DIRECTION : retake === 'ingredients' ? (dogMode ? DOG_INGREDIENTS_DIRECTION : INGREDIENTS_DIRECTION) : (dogMode ? DOG_FACTS_DIRECTION : FACTS_DIRECTION)}
           allowSkip={false}
@@ -675,6 +676,7 @@ export default function InstantGradeFlow({
       ) : null}
       {!busy && !retake && step === 'upload' ? (
         <ScreenshotUpload
+          dogMode={dogMode}
           onClose={onClose}
           onReady={(shot) => { void submit(shot); }}
         />
@@ -683,6 +685,7 @@ export default function InstantGradeFlow({
         <CaptureStep
           key={step}
           photoStep={step}
+          dogMode={dogMode}
           direction={step === 'front' ? FRONT_DIRECTION : step === 'ingredients' ? (dogMode ? DOG_INGREDIENTS_DIRECTION : INGREDIENTS_DIRECTION) : (dogMode ? DOG_FACTS_DIRECTION : FACTS_DIRECTION)}
           allowSkip={dogMode && step === 'facts'}
           torchOn={torchOn}
@@ -1041,9 +1044,11 @@ const SCREENSHOT_SLOTS = [
 ] as const;
 
 function ScreenshotUpload({
+  dogMode = false,
   onClose,
   onReady,
 }: {
+  dogMode?: boolean;
   onClose: () => void;
   onReady: (photos: Photos) => void;
 }) {
@@ -1099,7 +1104,7 @@ function ScreenshotUpload({
         {SCREENSHOT_SLOTS.map((slot) => (
           <ScreenshotSlot
             key={slot.key}
-            label={slot.label}
+            label={dogMode && slot.key === 'ingredients' ? 'Ingredients' : slot.label}
             hint={slot.hint}
             value={values[slot.key]}
             busy={busy}
@@ -1463,6 +1468,7 @@ function ScreenshotX() {
 
 function CaptureStep({
   photoStep,
+  dogMode = false,
   retake = false,
   direction,
   allowSkip,
@@ -1473,6 +1479,7 @@ function CaptureStep({
   onSkip,
 }: {
   photoStep: 'front' | 'ingredients' | 'facts';
+  dogMode?: boolean;
   retake?: boolean;
   direction: string;
   allowSkip: boolean;
@@ -1606,11 +1613,11 @@ function CaptureStep({
   }
 
   const heading = retake
-    ? (photoStep === 'front' ? 'Front of package' : photoStep === 'ingredients' ? 'Other / Inactive ingredients' : 'Supplement or Drug Facts panel')
+    ? (photoStep === 'front' ? 'Front of package' : photoStep === 'ingredients' ? (dogMode ? 'Ingredients' : 'Other / Inactive ingredients') : 'Supplement or Drug Facts panel')
     : photoStep === 'front'
       ? '1. Front of package'
       : photoStep === 'ingredients'
-        ? '2. Other / Inactive ingredients'
+        ? (dogMode ? '2. Ingredients' : '2. Other / Inactive ingredients')
         : '3. Supplement or Drug Facts panel';
   const indicator = retake
     ? 'Retake'

@@ -27727,26 +27727,26 @@
         "artificial flavourings"
       ],
       "ambiguousAliases": [],
-      "grade": "Clean",
-      "marker": "Not formally reviewed for dogs",
+      "grade": "Usable",
+      "marker": null,
       "blocksGrading": false,
       "mappedTo": null,
       "stack3": {
-        "substanceKey": null,
-        "realReasonUsable": false,
-        "realReason": null
+        "substanceKey": "unspecified-artificial-flavor",
+        "realReasonUsable": true,
+        "realReason": "artificial flavor"
       },
       "productCount": 2,
       "lockStatus": "Locked Dec 27, 2026",
       "card": {
-        "role": "Flavoring",
+        "role": "Undisclosed synthetic flavoring",
         "whatItIs": "An artificial flavor is a flavoring that is not made from the spice, fruit, meat, or other food named on the label. If a label says \"artificial beef flavor,\" beef is the taste, not the source.",
         "risks": [
-          "The label does not name the flavoring substances. The artificial flavorings allowed in animal food are not flagged as harmful to dogs by the dog safety sources we checked."
+          "The label does not name the specific substances in this synthetic flavoring blend, so the shopper cannot see what the artificial flavor is made from."
         ],
-        "why": "Artificial flavor is Clean. The artificial flavorings allowed in animal food are not flagged as harmful to dogs, and they are not the garlic or onion flavors that can be hidden when a label only says natural flavor. Artificial flavor itself has not been formally reviewed for dogs.",
+        "why": "Artificial flavor is Usable. It is an undisclosed synthetic flavoring blend, and the label does not name the specific substances in it. FDA animal-food labeling rules allow a label to say artificial flavor without naming those substances (21 CFR 501.22), and FDA lists synthetic flavoring substances and adjuvants as a class (21 CFR 582.60). No counted dog safety source clears unspecified artificial flavoring as Clean, so this grade is Usable.",
         "doseNote": null,
-        "opacityNote": "The label does not name the actual flavoring substances.",
+        "opacityNote": "The label does not name the specific substances in this artificial flavor. FDA animal-food labeling rules allow artificial flavor to be declared without naming those substances (21 CFR 501.22), and FDA lists synthetic flavoring substances and adjuvants in 21 CFR 582.60. No counted dog source clears unspecified artificial flavoring as Clean, so it is graded Usable.",
         "flagNote": null,
         "sources": [
           {
@@ -27772,8 +27772,8 @@
       "evidence": {
         "flags": [],
         "fineSources": [],
-        "tally": "Clean, marked Not formally reviewed for dogs (decision 26): vague term not docked, because Decision 20 is not met. No stack-3 key.",
-        "gradeBasis": "Vague rule (decision 20): no dock, because no counted source shows a permitted artificial flavoring is harmful to dogs"
+        "tally": "Usable: undisclosed synthetic flavoring. No counted dog source clears unspecified artificial flavoring as Clean.",
+        "gradeBasis": "Vague rule: artificial flavor does not name its substances, and no counted dog source clears unspecified artificial flavoring as Clean"
       }
     },
     {

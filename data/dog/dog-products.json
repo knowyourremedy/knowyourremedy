@@ -39147,7 +39147,7 @@
       ],
       "grade": "Usable",
       "gradeBeforeDoseCheck": "Usable",
-      "why": "Worst rated ingredient: titanium dioxide (Usable)",
+      "why": "Worst rated ingredient: titanium dioxide (Usable); artificial flavor (Usable)",
       "marker": null,
       "markedIngredients": [],
       "notRatedIngredients": [],
@@ -39155,6 +39155,10 @@
         {
           "substanceKey": "titanium-dioxide",
           "canonicalName": "titanium dioxide"
+        },
+        {
+          "substanceKey": "unspecified-artificial-flavor",
+          "canonicalName": "artificial flavor"
         }
       ],
       "stack3Applied": false,
@@ -39433,7 +39437,7 @@
       ],
       "grade": "Usable",
       "gradeBeforeDoseCheck": "Usable",
-      "why": "Worst rated ingredient: titanium dioxide (Usable)",
+      "why": "Worst rated ingredient: titanium dioxide (Usable); artificial flavor (Usable)",
       "marker": null,
       "markedIngredients": [],
       "notRatedIngredients": [],
@@ -39441,6 +39445,10 @@
         {
           "substanceKey": "titanium-dioxide",
           "canonicalName": "titanium dioxide"
+        },
+        {
+          "substanceKey": "unspecified-artificial-flavor",
+          "canonicalName": "artificial flavor"
         }
       ],
       "stack3Applied": false,
