@@ -63700,10 +63700,10 @@
       "brand": "Merrick",
       "name": "Fresh Kisses Infused With Pumpkin & Cinnamon - For Medium Dogs (25-50 Lbs) Dog Dental Chews",
       "form": "Dental chews",
-      "sizeOrCount": "50 Lbs",
+      "sizeOrCount": "5 count (5 oz); 20 count (20 oz); 27 count (1.9 lb)",
       "category": "Dog Treats — Dental chews",
       "species": "dog",
-      "barcode": null,
+      "barcode": "022808660781 022808010685",
       "productUrl": "https://www.merrickpetcare.com/dog/shop/fresh-kisses-pumpkin-cinnamon-medium-dog-dental-treats",
       "imageUrl": "/dog-photos/merrick-fresh-kisses-infused-with-pumpkin-cinnamon-for-medium-dogs-25-50-lbs-dog-dental-chews-21.jpg",
       "ingredientListStatus": "OK",
@@ -63773,7 +63773,10 @@
       ],
       "stack3Applied": false,
       "doseCheck": null,
-      "barcodeCounts": null,
+      "barcodeCounts": {
+        "022808660781": "20 count (20 oz)",
+        "022808010685": "27 count (1.9 lb box)"
+      },
       "barcodeCountNumbers": null,
       "barcodeSourceUrls": null,
       "isBrandMark": false
@@ -64042,10 +64045,10 @@
       "brand": "Merrick",
       "name": "Fresh Kisses Peanut Butter & Banana Small Dog Treats",
       "form": "Dental chews",
-      "sizeOrCount": "",
+      "sizeOrCount": "36 count (23 oz box)",
       "category": "Dog Treats — Dental chews",
       "species": "dog",
-      "barcode": null,
+      "barcode": "022808001188",
       "productUrl": "https://www.merrickpetcare.com/dog/shop/fresh-kisses-peanut-butter-banana-small-dog-treats",
       "imageUrl": "/dog-photos/merrick-fresh-kisses-peanut-butter-banana-small-dog-treats-26.jpg",
       "ingredientListStatus": "OK",
@@ -64111,7 +64114,9 @@
       ],
       "stack3Applied": false,
       "doseCheck": null,
-      "barcodeCounts": null,
+      "barcodeCounts": {
+        "022808001188": "36 count (23 oz box)"
+      },
       "barcodeCountNumbers": null,
       "barcodeSourceUrls": null,
       "isBrandMark": false
@@ -64121,10 +64126,10 @@
       "brand": "Merrick",
       "name": "Fresh Kisses Peanut Butter & Banana Medium Dog Treats",
       "form": "Dental chews",
-      "sizeOrCount": "",
+      "sizeOrCount": "22 count (23 oz box); 30 count (1.88 lb box)",
       "category": "Dog Treats — Dental chews",
       "species": "dog",
-      "barcode": null,
+      "barcode": "022808001225 022808001249",
       "productUrl": "https://www.merrickpetcare.com/dog/shop/fresh-kisses-peanut-butter-banana-medium-dog-treats",
       "imageUrl": "/dog-photos/merrick-fresh-kisses-peanut-butter-banana-medium-dog-treats-25.jpg",
       "ingredientListStatus": "OK",
@@ -64190,7 +64195,10 @@
       ],
       "stack3Applied": false,
       "doseCheck": null,
-      "barcodeCounts": null,
+      "barcodeCounts": {
+        "022808001225": "22 count (23 oz box)",
+        "022808001249": "30 count (1.88 lb box)"
+      },
       "barcodeCountNumbers": null,
       "barcodeSourceUrls": null,
       "isBrandMark": false
@@ -64200,10 +64208,10 @@
       "brand": "Merrick",
       "name": "Fresh Kisses Peanut Butter & Banana Large Dog Treats",
       "form": "Dental chews",
-      "sizeOrCount": "",
+      "sizeOrCount": "16 count (27 oz box); 22 count (2.23 lb box)",
       "category": "Dog Treats — Dental chews",
       "species": "dog",
-      "barcode": null,
+      "barcode": "022808001270 022808001294",
       "productUrl": "https://www.merrickpetcare.com/dog/shop/fresh-kisses-peanut-butter-banana-large-dog-treats",
       "imageUrl": "/dog-photos/merrick-fresh-kisses-peanut-butter-banana-large-dog-treats-24.jpg",
       "ingredientListStatus": "OK",
@@ -64269,7 +64277,10 @@
       ],
       "stack3Applied": false,
       "doseCheck": null,
-      "barcodeCounts": null,
+      "barcodeCounts": {
+        "022808001270": "16 count (27 oz box)",
+        "022808001294": "22 count (2.23 lb box)"
+      },
       "barcodeCountNumbers": null,
       "barcodeSourceUrls": null,
       "isBrandMark": false
