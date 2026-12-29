@@ -33,6 +33,7 @@ import DogWeightCheckInCard from '@/components/dog/DogWeightCheckInCard';
 import { confirmDogWeight, dogGrowingColumnsReady, updateDogProfile } from '@/lib/account/familyStore';
 import { dogWeightCheckInDismissKey, dogWeightCheckInDue, dogWeightUpdatedToast } from '@/lib/account/dogWeightCheckIn';
 import { Paw } from '@/components/dog/DogStrip';
+import { GuideDogArt } from '@/components/app/GuideHouseholdArt';
 import { dismissDogReminder, dogReminderDismissed } from '@/lib/account/guideStore';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
 import DeleteCabinetSheet from './DeleteCabinetSheet';
@@ -756,18 +757,6 @@ export default function CabinetScreen({
         .kyr-cabinet-jump::-webkit-scrollbar { display: none; }
       `}</style>
       {doors ? <CabinetDoors /> : null}
-      {family.userId && !activeDog && !cabinets.some((cabinet) => cabinet.relationship === 'dog') && !dogReminderOff && !dogReminderDismissed(family.userId) && (cabinets.find((cabinet) => cabinet.id === activeProfileId)?.relationship ?? 'self') === 'self' ? (
-        <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', background: '#e7f4ee', border: '1px solid #c5dccf', borderRadius: 14, padding: '10px 12px', marginBottom: 12 }}>
-          <span style={{ width: 32, height: 32, borderRadius: 10, background: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 32px' }}>
-            <Paw size={18} />
-          </span>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ margin: 0, color: '#1a2e27', fontSize: '0.86rem', fontWeight: 700, lineHeight: 1.35 }}>Have a dog? We grade dog supplements and treats too.</p>
-            <button type="button" onClick={() => setDogOpen(true)} style={{ marginTop: 8, border: 0, borderRadius: 999, background: '#2d4a3e', color: '#fff', fontWeight: 750, fontSize: '0.78rem', padding: '0.4rem 0.8rem' }}>Add a dog</button>
-          </div>
-          <button type="button" aria-label="Dismiss" onClick={() => { dismissDogReminder(family.userId!); setDogReminderOff(true); }} style={{ border: 0, background: 'transparent', color: '#5c665f', fontSize: 18, lineHeight: 1, padding: 0 }}>×</button>
-        </div>
-      ) : null}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flexWrap: 'wrap' }}>
         {family.userId ? (
@@ -809,6 +798,20 @@ export default function CabinetScreen({
           </button>
         ) : null}
       </div>
+      {family.userId && !activeDog && !cabinets.some((cabinet) => cabinet.relationship === 'dog') && !dogReminderOff && !dogReminderDismissed(family.userId) && (cabinets.find((cabinet) => cabinet.id === activeProfileId)?.relationship ?? 'self') === 'self' ? (
+        <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: '45px minmax(0,1fr)', gridTemplateRows: 'auto auto', columnGap: 10, rowGap: 7, marginTop: 12, padding: '11px 12px 11px 11px', background: 'linear-gradient(120deg,#e2ecd9,#edf1df)', border: '1.5px solid #9fb69b', borderRadius: 17, boxShadow: '0 3px 9px rgba(47,74,58,.07)' }}>
+          <span style={{ gridColumn: 1, gridRow: '1 / span 2', width: 45, height: 45, borderRadius: '50%', background: '#f4d47f', border: '2px solid #fffaf0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <GuideDogArt size={36} />
+          </span>
+          <p style={{ gridColumn: 2, gridRow: 1, margin: 0, paddingRight: 20, fontSize: 13.5, lineHeight: 1.36, color: '#2c4033' }}>
+            <strong style={{ fontWeight: 800, color: '#233f30' }}>Have a dog?</strong> We grade dog supplements and treats too.
+          </p>
+          <button type="button" onClick={() => setDogOpen(true)} style={{ gridColumn: 2, gridRow: 2, justifySelf: 'end', border: 0, borderRadius: 999, background: '#2F4A3A', color: '#fff', fontWeight: 750, fontSize: 12.5, padding: '7px 14px' }}>Add a dog</button>
+          <button type="button" aria-label="Dismiss" onClick={() => { dismissDogReminder(family.userId!); setDogReminderOff(true); }} style={{ position: 'absolute', top: 5, right: 5, width: 28, height: 28, border: 0, borderRadius: '50%', background: 'rgba(255,255,255,.65)', color: '#526557', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+      ) : null}
       {multi ? (
         <>
           <div aria-hidden="true" style={{ display: 'flex', gap: 6, marginTop: 8 }}>
