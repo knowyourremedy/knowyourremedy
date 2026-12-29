@@ -34,14 +34,14 @@ assert(products.filter((row) => row.grade === 'Clean').length === 189, 'expected
 assert(products.filter((row) => row.grade === 'Usable').length === 282, 'expected 282 Usable dog products');
 assert(products.filter((row) => row.grade === 'Not clean').length === 25, 'expected 25 Not clean dog products');
 assert(products.filter((row) => row.grade === 'Not rated yet').length === 1, 'expected 1 Not rated yet dog product');
-assert(products.filter((row) => row.barcode).length === 489, 'expected 489 barcoded dog products');
+assert(products.filter((row) => row.barcode).length === 493, 'expected 493 barcoded dog products');
 assert(products.every((row) => row.imageUrl), 'every dog product should have an image');
 assert(new Set(ingredients.map((row) => row.id)).size === ingredients.length, 'duplicate dog ingredient ids');
 assert(new Set(products.map((row) => row.id)).size === products.length, 'duplicate dog product ids');
 const dogBarcodes = products.flatMap((row) => (row.barcode ?? '').split(/\s+/).filter(Boolean));
-assert(dogBarcodes.length === 703, `expected 703 dog barcodes, got ${dogBarcodes.length}`);
+assert(dogBarcodes.length === 710, `expected 710 dog barcodes, got ${dogBarcodes.length}`);
 assert(new Set(dogBarcodes).size === dogBarcodes.length, 'duplicate dog barcodes');
-assert(products.filter((row) => !row.barcode).length === 8, 'expected 8 dog products without a barcode');
+assert(products.filter((row) => !row.barcode).length === 4, 'expected 4 dog products without a barcode');
 assert(products.every((row) => {
   const url = row.imageUrl ?? '';
   if (!url.startsWith('/')) return true;
