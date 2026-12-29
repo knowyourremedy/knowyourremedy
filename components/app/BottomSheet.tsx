@@ -4,33 +4,34 @@ import { useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom';
 
 export const SHEET_Z_INDEX = 200;
+export const DOG_NOTICE_Z_INDEX = 220;
 
 type SheetFrame = {
-  top: number;
-  height: number;
   tabClearance: number;
+  keyboardInset: number;
 };
 
-const SERVER_FRAME: SheetFrame = { top: 0, height: 0, tabClearance: 0 };
+const SERVER_FRAME: SheetFrame = { tabClearance: 0, keyboardInset: 0 };
 let cachedFrame: SheetFrame = SERVER_FRAME;
 
 function readSheetFrame(): SheetFrame {
+  const layoutHeight = window.innerHeight;
   const viewport = window.visualViewport;
-  const top = viewport?.offsetTop ?? 0;
-  const height = viewport?.height ?? window.innerHeight;
-  const visibleBottom = top + height;
+  const visibleHeight = viewport?.height ?? layoutHeight;
+  const visibleTop = viewport?.offsetTop ?? 0;
+  const keyboardInset = Math.max(0, Math.round(layoutHeight - visibleHeight - visibleTop));
   const nav = document.querySelector('nav[aria-label="App"]');
   let tabClearance = 0;
   if (nav) {
     const rect = nav.getBoundingClientRect();
-    if (rect.height > 0 && rect.top < visibleBottom && rect.bottom > top) {
-      tabClearance = Math.max(0, visibleBottom - Math.max(rect.top, top));
+    if (rect.height > 0 && rect.top < layoutHeight) {
+      tabClearance = Math.max(0, Math.round(layoutHeight - rect.top));
     }
   }
-  if (cachedFrame.top === top && cachedFrame.height === height && cachedFrame.tabClearance === tabClearance) {
+  if (cachedFrame.tabClearance === tabClearance && cachedFrame.keyboardInset === keyboardInset) {
     return cachedFrame;
   }
-  cachedFrame = { top, height, tabClearance };
+  cachedFrame = { tabClearance, keyboardInset };
   return cachedFrame;
 }
 
@@ -54,8 +55,9 @@ export function useSheetFrame(): SheetFrame {
   return useSyncExternalStore(subscribeSheetFrame, readSheetFrame, () => SERVER_FRAME);
 }
 
-export function sheetFooterPad(tabClearance: number): string {
-  return `calc(0.75rem + env(safe-area-inset-bottom) + ${tabClearance}px)`;
+export function sheetFooterPad(tabClearance: number, keyboardInset = 0): string {
+  const lift = keyboardInset > 0 ? keyboardInset : tabClearance;
+  return `calc(0.75rem + env(safe-area-inset-bottom) + ${lift}px)`;
 }
 
 export function BottomSheetPortal({
@@ -69,9 +71,8 @@ export function BottomSheetPortal({
   background?: string;
   onBackdropClick?: () => void;
 }) {
-  const frame = useSheetFrame();
   const ready = useSyncExternalStore(subscribeReady, () => true, () => false);
-  if (!ready || frame.height <= 0 || typeof document === 'undefined') return null;
+  if (!ready || typeof document === 'undefined') return null;
   return createPortal(
     <div
       role="presentation"
@@ -79,10 +80,7 @@ export function BottomSheetPortal({
       onClick={onBackdropClick}
       style={{
         position: 'fixed',
-        top: frame.top,
-        left: 0,
-        right: 0,
-        height: frame.height,
+        inset: 0,
         zIndex,
         background,
         display: 'flex',
@@ -121,3 +119,15 @@ export const sheetBodyStyle: CSSProperties = {
 export const sheetFooterStyle: CSSProperties = {
   flexShrink: 0,
 };
+
+let addDogSheetOwner: symbol | null = null;
+
+export function claimAddDogSheet(owner: symbol): boolean {
+  if (addDogSheetOwner && addDogSheetOwner !== owner) return false;
+  addDogSheetOwner = owner;
+  return true;
+}
+
+export function releaseAddDogSheet(owner: symbol) {
+  if (addDogSheetOwner === owner) addDogSheetOwner = null;
+}

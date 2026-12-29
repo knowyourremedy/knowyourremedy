@@ -1439,9 +1439,8 @@ export default function ScanPreviewApp({
             <AddDogModal
               userId={family.userId}
               onClose={() => setInviteAddDog(false)}
-              onSaved={(id) => {
+              onSaved={() => {
                 setInviteAddDog(false);
-                if (id) chooseFamilyProfile(id);
               }}
             />
           ) : null}

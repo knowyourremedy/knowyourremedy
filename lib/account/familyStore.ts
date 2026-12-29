@@ -215,6 +215,21 @@ function applyLoadedProfiles(userId: string, profiles: FamilyProfile[], generati
   applyProfiles(userId, profiles);
 }
 
+export function familyHasProfile(profileId: string): boolean {
+  return snapshot.profiles.some((profile) => profile.id === profileId);
+}
+
+export async function refreshFamilyUntilPresent(userId: string, profileId: string): Promise<boolean> {
+  if (refreshInflight) await refreshInflight;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    if (refreshInflight) await refreshInflight;
+    await refreshFamily(userId);
+    if (familyHasProfile(profileId)) return true;
+    await new Promise((resolve) => setTimeout(resolve, 150 * (attempt + 1)));
+  }
+  return familyHasProfile(profileId);
+}
+
 export async function refreshFamily(userId: string | null): Promise<void> {
   if (refreshInflight && refreshUser === userId) return refreshInflight;
   const generation = ++loadGeneration;
