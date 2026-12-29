@@ -410,6 +410,7 @@ export default function MasterInvitesPage() {
           <button type="button" onClick={() => setTab('deals')} className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold ${tab === 'deals' ? 'bg-[#1D4ED8] text-white' : 'bg-white border border-[#dad2c3] text-[#3a3a3a]'}`}>Deal$</button>
           <button type="button" onClick={() => setTab('trends')} className={`w-full min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold ${tab === 'trends' ? 'bg-[#1D4ED8] text-white' : 'bg-white border border-[#dad2c3] text-[#3a3a3a]'}`}>Trends</button>
         </div>
+        <Link href="/master/most-saved" className="mb-4 flex min-h-11 items-center justify-center rounded-xl border border-[#dad2c3] bg-white text-sm font-semibold text-[#3a3a3a]">Most saved</Link>
         {error && tab !== 'invites' && tab !== 'deals' && tab !== 'trends' ? <p className="text-sm text-[#8a2a1f] mb-4">{error}</p> : null}
         {tab === 'launches' ? (
           <section>
