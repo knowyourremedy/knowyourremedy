@@ -182,6 +182,14 @@ export default function ScanPreviewApp({
   }, [activeDog, family.ready, family.loadFailed]);
   const dogWeight = activeDog?.weight_lbs ?? null;
   const [dogCatalogLoaded, setDogCatalogLoaded] = useState(false);
+  const dogSearchRecords = useMemo(
+    () => (dogCatalogLoaded ? dogProducts().map((product) => dogProductRecord(product, dogWeight)) : []),
+    [dogCatalogLoaded, dogWeight],
+  );
+  const dogSearchCategories = useMemo(
+    () => [...new Set(dogCatalogLoaded ? dogProducts().map((product) => product.category || 'Dog') : [])],
+    [dogCatalogLoaded],
+  );
   const [dogInvite, setDogInvite] = useState<{ name: string; brand: string; imageUrl: string | null } | null>(null);
   useEffect(() => {
     if (!activeDog && !dogInvite) return;
@@ -706,7 +714,18 @@ export default function ScanPreviewApp({
   }
 
   function patchSearch(patch: Partial<SearchViewState>) {
-    setSearchState((current) => ({ ...current, ...patch }));
+    setSearchState((current) => {
+      const keys = Object.keys(patch) as Array<keyof SearchViewState>;
+      const unchanged = keys.every((key) => {
+        const next = patch[key];
+        const prev = current[key];
+        if (Array.isArray(next) && Array.isArray(prev)) {
+          return next.length === prev.length && next.every((value, index) => value === prev[index]);
+        }
+        return next === prev;
+      });
+      return unchanged ? current : { ...current, ...patch };
+    });
   }
 
   function selectProduct(id: string) {
@@ -1309,8 +1328,8 @@ export default function ScanPreviewApp({
             ) : tab === 'search' ? (
               <div style={{ flex: 1, minHeight: 0, height: '100%', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 {activeDog ? <SearchScreen
-                  records={dogCatalogLoaded ? dogProducts().map((product) => dogProductRecord(product, dogWeight)) : []}
-                  categories={[...new Set(dogCatalogLoaded ? dogProducts().map((product) => product.category || 'Dog') : [])]}
+                  records={dogSearchRecords}
+                  categories={dogSearchCategories}
                   status={dogCatalogLoaded ? 'ready' : 'loading'}
                   error={null}
                   state={searchState}
