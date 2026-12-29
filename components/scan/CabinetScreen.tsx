@@ -33,6 +33,7 @@ import DogWeightCheckInCard from '@/components/dog/DogWeightCheckInCard';
 import { confirmDogWeight, dogGrowingColumnsReady, updateDogProfile } from '@/lib/account/familyStore';
 import { dogWeightCheckInDismissKey, dogWeightCheckInDue, dogWeightUpdatedToast } from '@/lib/account/dogWeightCheckIn';
 import { Paw } from '@/components/dog/DogStrip';
+import { dismissDogReminder, dogReminderDismissed } from '@/lib/account/guideStore';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
 import DeleteCabinetSheet from './DeleteCabinetSheet';
 import EditChildBirthYear from '@/components/account/EditChildBirthYear';
@@ -584,6 +585,7 @@ export default function CabinetScreen({
   const [editChild, setEditChild] = useState(false);
   const [weightToast, setWeightToast] = useState<string | null>(null);
   const [dismissedCheckInId, setDismissedCheckInId] = useState<string | null>(null);
+  const [dogReminderOff, setDogReminderOff] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const cabinets = family.profiles;
   const activeDog = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'dog') ?? null;
@@ -754,6 +756,18 @@ export default function CabinetScreen({
         .kyr-cabinet-jump::-webkit-scrollbar { display: none; }
       `}</style>
       {doors ? <CabinetDoors /> : null}
+      {family.userId && !activeDog && !cabinets.some((cabinet) => cabinet.relationship === 'dog') && !dogReminderOff && !dogReminderDismissed(family.userId) && (cabinets.find((cabinet) => cabinet.id === activeProfileId)?.relationship ?? 'self') === 'self' ? (
+        <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', background: '#e7f4ee', border: '1px solid #c5dccf', borderRadius: 14, padding: '10px 12px', marginBottom: 12 }}>
+          <span style={{ width: 32, height: 32, borderRadius: 10, background: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 32px' }}>
+            <Paw size={18} />
+          </span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <p style={{ margin: 0, color: '#1a2e27', fontSize: '0.86rem', fontWeight: 700, lineHeight: 1.35 }}>Have a dog? We grade dog supplements and treats too.</p>
+            <button type="button" onClick={() => setDogOpen(true)} style={{ marginTop: 8, border: 0, borderRadius: 999, background: '#2d4a3e', color: '#fff', fontWeight: 750, fontSize: '0.78rem', padding: '0.4rem 0.8rem' }}>Add a dog</button>
+          </div>
+          <button type="button" aria-label="Dismiss" onClick={() => { dismissDogReminder(family.userId!); setDogReminderOff(true); }} style={{ border: 0, background: 'transparent', color: '#5c665f', fontSize: 18, lineHeight: 1, padding: 0 }}>×</button>
+        </div>
+      ) : null}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flexWrap: 'wrap' }}>
         {family.userId ? (

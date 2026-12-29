@@ -1,6 +1,7 @@
 const PENDING = 'kyr_guide_pending';
 const SEEN_PREFIX = 'kyr_guide_seen:';
 const HINT_PREFIX = 'kyr_hint_off:';
+const DOG_REMINDER_PREFIX = 'kyr_dog_reminder_off:';
 
 function read(key: string): string | null {
   try {
@@ -41,6 +42,14 @@ export function guideSeen(scope: string): boolean {
 export function markGuideSeen(scope: string) {
   write(`${SEEN_PREFIX}${scope}`, '1');
   if (read(PENDING) === scope) remove(PENDING);
+}
+
+export function dogReminderDismissed(userId: string): boolean {
+  return read(`${DOG_REMINDER_PREFIX}${userId}`) === '1';
+}
+
+export function dismissDogReminder(userId: string) {
+  write(`${DOG_REMINDER_PREFIX}${userId}`, '1');
 }
 
 export function clearTips(userId: string) {

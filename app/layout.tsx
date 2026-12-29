@@ -53,7 +53,7 @@ export default function RootLayout({
       }}>
         <UpdateAvailableBanner />
         <LastActive />
-        <QuickGuide />
+        <QuickGuide dealsPreview={process.env.VERCEL_ENV === 'preview'} />
         <BeforeYouStart />
         {children}
       </body>
