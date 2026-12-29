@@ -27,7 +27,7 @@ const EMPTY: Trends = {
   actives: [],
 };
 
-export default function MasterTrendsPanel() {
+export default function MasterTrendsPanel({ species = 'human' }: { species?: 'human' | 'dog' }) {
   const [trends, setTrends] = useState<Trends>(EMPTY);
   const [error, setError] = useState('');
 
@@ -36,7 +36,7 @@ export default function MasterTrendsPanel() {
       const { data } = await supabase.auth.getSession();
       const access = data.session?.access_token;
       if (!access) return;
-      const response = await fetch('/api/master/trends', { headers: { Authorization: `Bearer ${access}` } });
+      const response = await fetch(`/api/master/trends?species=${species}`, { headers: { Authorization: `Bearer ${access}` } });
       const body = await response.json().catch(() => ({})) as Trends & { error?: string };
       if (!response.ok && !body.products) {
         setError(body.error || 'Trends are not ready yet.');
@@ -44,7 +44,7 @@ export default function MasterTrendsPanel() {
       }
       setTrends({ ...EMPTY, ...body });
     })();
-  }, []);
+  }, [species]);
 
   return (
     <section>

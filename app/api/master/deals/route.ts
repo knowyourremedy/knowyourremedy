@@ -42,33 +42,57 @@ function duplicateStore(error: { code?: string; message?: string } | null): bool
   return error?.code === '23505' || /23505|duplicate key/i.test(error?.message ?? '');
 }
 
+function dealTables(request: Request) {
+  const dog = new URL(request.url).searchParams.get('species') === 'dog';
+  return dog
+    ? { deals: 'dog_deals', promos: 'dog_deal_promos' }
+    : { deals: 'deals', promos: 'deal_promos' };
+}
+
 export async function GET(request: Request) {
   const master = await requireMaster(request);
   if (master instanceof Response) return master;
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'Deals are unavailable until the server key is set.' }, { status: 503 });
+  const tables = dealTables(request);
   const base = 'id, product_id, store_name, product_url, sale_price, regular_price, pct_off, coupon_note, last_checked_at, expires_at, in_stock, is_affiliate, created_at';
   const extended = await admin
-    .from('deals')
+    .from(tables.deals)
     .select(`${base}, offer_type, offer_text, effective_pct_off, promo_id`)
     .order('created_at', { ascending: false })
     .limit(200);
   const listed = extended.error && /offer_type|promo_id|effective_pct_off|column/i.test(extended.error.message)
-    ? await admin.from('deals').select(base).order('created_at', { ascending: false }).limit(200)
+    ? await admin.from(tables.deals).select(base).order('created_at', { ascending: false }).limit(200)
     : extended;
   if (listed.error) {
     const status = missingTable(listed.error.message) ? 503 : 500;
     return Response.json({ error: 'The deals table is not on the database yet.', rows: [], promos: [] }, { status });
   }
   const promos = await admin
-    .from('deal_promos')
+    .from(tables.promos)
     .select('id, brand, store_name, offer_type, offer_text, promo_url, expires_at, last_checked_at, created_at')
     .order('created_at', { ascending: false })
     .limit(100);
   return Response.json({ rows: listed.data ?? [], promos: promos.error ? [] : promos.data ?? [] });
 }
 
-async function productVerdict(admin: NonNullable<ReturnType<typeof adminClient>>, productId: string): Promise<'clean' | 'caution' | 'avoid' | null> {
+async function productVerdict(admin: NonNullable<ReturnType<typeof adminClient>>, productId: string, dog = false): Promise<'clean' | 'caution' | 'avoid' | null> {
+  if (dog) {
+    const { dogCatalogPayload } = await import('@/lib/scan/dog/dogCatalogData');
+    const { bindDogCatalog, dogProductById } = await import('@/lib/scan/dog/dogCatalog');
+    const { mergeDogCatalogRows } = await import('@/lib/scan/dog/dogCatalogStore');
+    type DogCatalogRow = import('@/lib/scan/dog/dogCatalogStore').DogCatalogRow;
+    const { dogGradeToVerdict } = await import('@/lib/scan/dog/dogRecord');
+    const rows = await admin
+      .from('dog_catalog_products')
+      .select('id, published, overlay_of, brand, name, form, size_or_count, category, barcode, barcode_counts, barcode_count_numbers, image_url, ingredients_verbatim, ingredients, grade, grade_before_dose_check, why, dose_check')
+      .eq('published', true);
+    const payload = rows.error ? dogCatalogPayload() : mergeDogCatalogRows(dogCatalogPayload(), (rows.data ?? []) as DogCatalogRow[]);
+    bindDogCatalog(payload);
+    const product = dogProductById(productId);
+    if (!product) return null;
+    return dogGradeToVerdict(product.gradeBeforeDoseCheck);
+  }
   const found = await admin.from('rating_records').select('id, verdict').eq('id', productId).maybeSingle();
   const verdict = found.data?.verdict;
   if (verdict === 'clean' || verdict === 'caution' || verdict === 'avoid') return verdict;
@@ -122,14 +146,15 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => ({})) as DealBody;
   const productId = text(body.productId);
   if (!productId) return Response.json({ error: 'Add the catalog product id.' }, { status: 400 });
-  const verdict = await productVerdict(admin, productId);
+  const dog = new URL(request.url).searchParams.get('species') === 'dog';
+  const verdict = await productVerdict(admin, productId, dog);
   if (!verdict) return Response.json({ error: 'That product is not in the catalog.' }, { status: 400 });
   if (verdict === 'avoid') return Response.json({ error: 'Not clean products are not listed as deals.' }, { status: 400 });
   const built = dealPatch(body);
   if ('error' in built) return Response.json({ error: built.error }, { status: 400 });
-  const promo = await promoIdFor(admin, body);
+  const promo = await promoIdFor(admin, body, dog);
   if ('error' in promo) return Response.json({ error: promo.error }, { status: 400 });
-  const inserted = await insertDeal(admin, { ...built.row, product_id: productId, promo_id: promo.id });
+  const inserted = await insertDeal(admin, { ...built.row, product_id: productId, promo_id: promo.id }, dog);
   if (inserted.error) {
     if (duplicateStore(inserted.error)) return Response.json({ error: DUPLICATE_STORE }, { status: 409 });
     if (missingTable(inserted.error.message)) return Response.json({ error: 'The deals table is not on the database yet.' }, { status: 503 });
@@ -144,6 +169,7 @@ export async function POST(request: Request) {
 async function promoIdFor(
   admin: NonNullable<ReturnType<typeof adminClient>>,
   body: DealBody,
+  dog = false,
 ): Promise<{ id: string | null } | { error: string }> {
   const existing = text(body.promoId);
   if (existing) return { id: existing };
@@ -151,7 +177,7 @@ async function promoIdFor(
   if (!brand) return { id: null };
   const promoUrl = text(body.promoUrl);
   if (promoUrl && !isProductPageUrl(promoUrl)) return { error: 'The promo link has to be a product or brand page.' };
-  const created = await admin.from('deal_promos').insert({
+  const created = await admin.from(dog ? 'dog_deal_promos' : 'deal_promos').insert({
     brand,
     store_name: text(body.storeName),
     offer_type: offerTypeOf(body.offerType),
@@ -166,8 +192,10 @@ async function promoIdFor(
 async function insertDeal(
   admin: NonNullable<ReturnType<typeof adminClient>>,
   row: Record<string, unknown>,
+  dog = false,
 ) {
-  const inserted = await admin.from('deals').insert(row);
+  const table = dog ? 'dog_deals' : 'deals';
+  const inserted = await admin.from(table).insert(row);
   if (
     inserted.error
     && /offer_type|promo_id|column/i.test(inserted.error.message)
@@ -178,7 +206,7 @@ async function insertDeal(
     delete rest.offer_type;
     delete rest.offer_text;
     delete rest.promo_id;
-    return admin.from('deals').insert(rest);
+    return admin.from(table).insert(rest);
   }
   return inserted;
 }
@@ -191,8 +219,10 @@ export async function PATCH(request: Request) {
   const body = await request.json().catch(() => ({})) as DealBody;
   const id = text(body.id);
   if (!id) return Response.json({ error: 'Missing deal.' }, { status: 400 });
+  const dog = new URL(request.url).searchParams.get('species') === 'dog';
+  const dealsTable = dog ? 'dog_deals' : 'deals';
   if (body.expire === true) {
-    const expired = await admin.from('deals').update({
+    const expired = await admin.from(dealsTable).update({
       expires_at: new Date().toISOString(),
       in_stock: false,
       last_checked_at: new Date().toISOString(),
@@ -201,15 +231,15 @@ export async function PATCH(request: Request) {
     if (expired.error) return Response.json({ error: 'Could not expire that deal.' }, { status: 503 });
     return Response.json({ ok: true });
   }
-  const existing = await admin.from('deals').select('product_id').eq('id', id).maybeSingle();
+  const existing = await admin.from(dealsTable).select('product_id').eq('id', id).maybeSingle();
   const productId = text(body.productId) || text(existing.data?.product_id);
-  const verdict = productId ? await productVerdict(admin, productId) : null;
+  const verdict = productId ? await productVerdict(admin, productId, dog) : null;
   if (!verdict || verdict === 'avoid') return Response.json({ error: 'That product cannot be a deal.' }, { status: 400 });
   const built = dealPatch(body);
   if ('error' in built) return Response.json({ error: built.error }, { status: 400 });
-  const promo = await promoIdFor(admin, body);
+  const promo = await promoIdFor(admin, body, dog);
   if ('error' in promo) return Response.json({ error: promo.error }, { status: 400 });
-  const updated = await admin.from('deals').update({ ...built.row, product_id: productId, promo_id: promo.id }).eq('id', id);
+  const updated = await admin.from(dealsTable).update({ ...built.row, product_id: productId, promo_id: promo.id }).eq('id', id);
   if (updated.error) {
     if (duplicateStore(updated.error)) return Response.json({ error: DUPLICATE_STORE }, { status: 409 });
     if (/offer_type|promo_id|null value in column "sale_price"/i.test(updated.error.message)) {

@@ -66,7 +66,7 @@ function PhotoPair({ beforeUrl, afterUrl }: { beforeUrl: string; afterUrl: strin
   );
 }
 
-export default function AutoLinkedBarcodes({ onBack, embedded = false }: { onBack: () => void; embedded?: boolean }) {
+export default function AutoLinkedBarcodes({ onBack, embedded = false, species = 'human' }: { onBack: () => void; embedded?: boolean; species?: 'human' | 'dog' }) {
   const [range, setRange] = useState<Range>('week');
   const [rows, setRows] = useState<LinkedRow[]>([]);
   const [total, setTotal] = useState(0);
@@ -80,7 +80,7 @@ export default function AutoLinkedBarcodes({ onBack, embedded = false }: { onBac
     void (async () => {
       const access = await accessToken();
       if (!access) return;
-      const response = await fetch(`/api/master/auto-linked?range=${range}&tzOffset=${new Date().getTimezoneOffset()}`, {
+      const response = await fetch(`/api/master/auto-linked?range=${range}&tzOffset=${new Date().getTimezoneOffset()}&species=${species}`, {
         headers: { Authorization: `Bearer ${access}` },
       });
       const body = await response.json() as {
@@ -109,7 +109,7 @@ export default function AutoLinkedBarcodes({ onBack, embedded = false }: { onBac
       setWeekLinks(body.weekLinks ?? 0);
     })();
     return () => { cancel = true; };
-  }, [range, busy]);
+  }, [range, busy, species]);
 
   async function decide(id: string, action: 'approve' | 'undo' | 'dismiss') {
     setBusy(id);

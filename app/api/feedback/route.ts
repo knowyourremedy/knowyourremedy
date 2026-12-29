@@ -5,7 +5,7 @@ const CATEGORIES = new Set(['feedback', 'bug', 'correction', 'other']);
 export async function POST(request: Request) {
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'Feedback is unavailable right now.' }, { status: 503 });
-  const body = await request.json().catch(() => ({})) as { category?: string; message?: string; email?: string };
+  const body = await request.json().catch(() => ({})) as { category?: string; message?: string; email?: string; species?: string };
   const category = typeof body.category === 'string' ? body.category : '';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
   const typedEmail = typeof body.email === 'string' ? body.email.trim().slice(0, 200) : '';
@@ -23,12 +23,23 @@ export async function POST(request: Request) {
     if (countError) return Response.json({ error: 'Feedback is not ready yet.' }, { status: 503 });
     if ((count ?? 0) >= 5) return Response.json({ error: 'Please wait a few minutes before sending another note.' }, { status: 429 });
   }
-  const { error } = await admin.from('user_feedback').insert({
+  const species = body.species === 'dog' ? 'dog' : 'human';
+  let { error } = await admin.from('user_feedback').insert({
     user_id: user?.id ?? null,
     user_email: userEmail,
     category,
     message,
+    species,
   });
+  if (error && /species|column/i.test(error.message)) {
+    const retry = await admin.from('user_feedback').insert({
+      user_id: user?.id ?? null,
+      user_email: userEmail,
+      category,
+      message,
+    });
+    error = retry.error;
+  }
   if (error) return Response.json({ error: 'Feedback could not be saved yet.' }, { status: 503 });
   return Response.json({ ok: true });
 }

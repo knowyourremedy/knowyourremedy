@@ -241,6 +241,25 @@ export async function GET(request: Request) {
     supabaseAdmin: Boolean(admin),
   };
   if (!admin) return Response.json({ ok: true, envStatus, rows: [] });
+  const dog = new URL(request.url).searchParams.get('species') === 'dog';
+  if (dog) {
+    const listed = await admin
+      .from('dog_review_inbox')
+      .select('id, created_at, barcode, inactive_lines, front_photo_path')
+      .not('front_photo_path', 'is', null)
+      .order('created_at', { ascending: false })
+      .limit(20);
+    if (listed.error) return Response.json({ ok: true, envStatus, rows: [] });
+    const rows = (listed.data ?? []).map((row) => ({
+      id: String(row.id),
+      createdAt: typeof row.created_at === 'string' ? row.created_at : '',
+      upc: typeof row.barcode === 'string' ? row.barcode : '',
+      storedInactiveLines: stringList(row.inactive_lines),
+      hasFront: true,
+      hasIngredients: false,
+    }));
+    return Response.json({ ok: true, envStatus, rows });
+  }
   const { data, error } = await admin
     .from('review_inbox')
     .select('id, created_at, upc, inactive_lines, front_photo_path, facts_photo_path')

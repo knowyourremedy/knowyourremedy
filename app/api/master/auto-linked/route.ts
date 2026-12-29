@@ -32,6 +32,25 @@ export async function GET(request: Request) {
   if (master instanceof Response) return master;
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'Auto-linked barcodes are unavailable until the server key is set.' }, { status: 503 });
+  if (new URL(request.url).searchParams.get('species') === 'dog') {
+    const dog = await admin.from('dog_barcode_link_log').select('id, product_id, barcode, pack_count, source, created_at').order('created_at', { ascending: false }).limit(100);
+    if (dog.error) return Response.json({ rows: [], ready: false });
+    return Response.json({
+      ready: true,
+      rows: (dog.data ?? []).map((row) => ({
+        id: row.id,
+        rowId: row.product_id,
+        productName: row.product_id,
+        brand: '',
+        count: row.pack_count ?? '',
+        barcode: row.barcode,
+        source: row.source === 'auto' ? 'auto' : 'master_approved',
+        createdAt: row.created_at,
+        thumbUrl: '',
+        photo: null,
+      })),
+    });
+  }
   const url = new URL(request.url);
   const range = url.searchParams.get('range') === 'today' || url.searchParams.get('range') === 'all'
     ? url.searchParams.get('range')!

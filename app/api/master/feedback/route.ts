@@ -7,10 +7,21 @@ export async function GET(request: Request) {
   if (master instanceof Response) return master;
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'Feedback is unavailable until the server key is set.' }, { status: 503 });
-  const status = new URL(request.url).searchParams.get('status')?.trim() ?? '';
-  let query = admin.from('user_feedback').select('id, user_email, category, message, status, created_at').order('created_at', { ascending: false }).limit(500);
+  const params = new URL(request.url).searchParams;
+  const status = params.get('status')?.trim() ?? '';
+  const species = params.get('species') === 'dog' ? 'dog' : 'human';
+  let query = admin.from('user_feedback').select('id, user_email, category, message, status, created_at, species').order('created_at', { ascending: false }).limit(500);
   if (status && STATUSES.has(status)) query = query.eq('status', status);
-  const { data, error } = await query;
+  query = query.eq('species', species);
+  let { data, error } = await query;
+  if (error && /species|column/i.test(error.message)) {
+    if (species === 'dog') return Response.json({ rows: [] });
+    let fallback = admin.from('user_feedback').select('id, user_email, category, message, status, created_at').order('created_at', { ascending: false }).limit(500);
+    if (status && STATUSES.has(status)) fallback = fallback.eq('status', status);
+    const plain = await fallback;
+    data = (plain.data ?? []).map((row) => ({ ...row, species: 'human' }));
+    error = plain.error;
+  }
   if (error) return Response.json({ error: 'Feedback is not ready yet. Apply the accounts queue migration first.' }, { status: 503 });
   return Response.json({ rows: data ?? [] });
 }
