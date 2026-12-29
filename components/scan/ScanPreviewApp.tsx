@@ -197,6 +197,7 @@ export default function ScanPreviewApp({
   const [sessionDogAck, setSessionDogAck] = useState<string | null>(null);
   const pendingDogNotice = activeDog && !activeDog.dog_notice_ack_at && sessionDogAck !== activeDog.id ? activeDog : null;
   const [inviteAddDog, setInviteAddDog] = useState(false);
+  const [cabinetSheetOpen, setCabinetSheetOpen] = useState(false);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
   const [masterCheckedToken, setMasterCheckedToken] = useState<string | null>(null);
@@ -1357,6 +1358,7 @@ export default function ScanPreviewApp({
                 onSearchCatalog={() => setTab('search')}
                 showDeals={liveDeals}
                 onSeeDeal={seeOnDeal}
+                onBlockingSheetChange={setCabinetSheetOpen}
                 onUnsave={(id) => {
                   if (family.profiles.length >= 2 && family.userId && activeCabinetId) {
                     void removeCabinetLink(family.userId, id, activeCabinetId).then((left) => {
@@ -1374,7 +1376,7 @@ export default function ScanPreviewApp({
             </div>
           </div>
 
-          {(tab === 'history' || tab === 'cabinet') && !needsProfilePick && !productOpen && !cameraOpen && !photoOpen && !instantOpen && !screenshotOpen && (
+          {(tab === 'history' || tab === 'cabinet') && !needsProfilePick && !productOpen && !cameraOpen && !photoOpen && !instantOpen && !screenshotOpen && !cabinetSheetOpen && !inviteAddDog && !addFromSave && !savePickId && (
             <button
               type="button"
               aria-label="Tap to scan"

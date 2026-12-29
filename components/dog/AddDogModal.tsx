@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { chooseFamilyProfile, refreshFamily } from '@/lib/account/familyStore';
 import { supabase } from '@/lib/supabase';
+import { BottomSheetPortal, sheetBodyStyle, sheetFooterPad, sheetFooterStyle, sheetPanelStyle, useSheetFrame } from '@/components/app/BottomSheet';
 
 const DOG = '#46627a';
 
@@ -19,6 +20,7 @@ export default function AddDogModal({
   const [weight, setWeight] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const frame = useSheetFrame();
   const pounds = Number(weight);
   const canSave = name.trim().length > 0 && Number.isFinite(pounds) && pounds > 0 && !saving;
   const cta = name.trim() ? `Create ${name.trim()}'s Cabinet` : "Create this dog's Cabinet";
@@ -46,25 +48,29 @@ export default function AddDogModal({
   }
 
   return (
-    <div style={{ position: 'fixed', inset: 0, background: 'rgba(26,46,39,0.35)', zIndex: 80, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-      <form onSubmit={(event) => { void save(event); }} style={{ width: '100%', maxWidth: 440, background: '#faf7f2', borderRadius: '18px 18px 0 0', padding: '1rem 1rem 1.2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h2 style={{ margin: 0, color: '#1a2e27', fontSize: '1.25rem' }}>Add a dog</h2>
-          <button type="button" onClick={onClose} aria-label="Close" style={{ width: 32, height: 32, borderRadius: '50%', border: '1px solid #d5ccb9', background: '#fff' }}>×</button>
+    <BottomSheetPortal>
+      <form className="kyr-bottom-sheet" onSubmit={(event) => { void save(event); }} style={{ ...sheetPanelStyle, background: '#faf7f2', borderRadius: '18px 18px 0 0' }}>
+        <div style={{ ...sheetBodyStyle, padding: '1rem 1rem 0' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <h2 style={{ margin: 0, color: '#1a2e27', fontSize: '1.25rem' }}>Add a dog</h2>
+            <button type="button" onClick={onClose} aria-label="Close" style={{ width: 32, height: 32, borderRadius: '50%', border: '1px solid #d5ccb9', background: '#fff' }}>×</button>
+          </div>
+          <p style={{ color: '#4d5c56', fontSize: '0.88rem', lineHeight: 1.4 }}>Your dog gets its own Cabinet, separate from Add member. Dog grades use your dog&apos;s weight when a dose limit applies.</p>
+          <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', marginTop: 8 }}>Dog&apos;s name</label>
+          <input value={name} onChange={(event) => setName(event.target.value)} style={{ width: '100%', boxSizing: 'border-box', marginTop: 4, borderRadius: 12, border: '1.5px solid #46627a', padding: '0.7rem' }} />
+          <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', marginTop: 12 }}>Weight (lbs)</label>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <input value={weight} onChange={(event) => setWeight(event.target.value)} inputMode="decimal" style={{ width: 120, borderRadius: 12, border: '1px solid #d4d1c5', padding: '0.7rem' }} />
+            <span>lbs</span>
+          </div>
+          <p style={{ color: '#6b756f', fontSize: '0.75rem' }}>Needed for dose limits. You can update it as {name.trim() || 'your dog'} grows.</p>
+          {error ? <p style={{ color: '#8a2a1f', fontSize: '0.8rem' }}>{error}</p> : null}
         </div>
-        <p style={{ color: '#4d5c56', fontSize: '0.88rem', lineHeight: 1.4 }}>Your dog gets its own Cabinet, separate from Add member. Dog grades use your dog&apos;s weight when a dose limit applies.</p>
-        <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', marginTop: 8 }}>Dog&apos;s name</label>
-        <input value={name} onChange={(event) => setName(event.target.value)} style={{ width: '100%', boxSizing: 'border-box', marginTop: 4, borderRadius: 12, border: '1.5px solid #46627a', padding: '0.7rem' }} />
-        <label style={{ display: 'block', fontWeight: 700, fontSize: '0.82rem', marginTop: 12 }}>Weight (lbs)</label>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <input value={weight} onChange={(event) => setWeight(event.target.value)} inputMode="decimal" style={{ width: 120, borderRadius: 12, border: '1px solid #d4d1c5', padding: '0.7rem' }} />
-          <span>lbs</span>
+        <div style={{ ...sheetFooterStyle, padding: `0.5rem 1rem ${sheetFooterPad(frame.tabClearance)}` }}>
+          <button data-sheet-submit="" type="submit" disabled={!canSave} style={{ width: '100%', marginTop: 8, background: canSave ? DOG : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750 }}>{saving ? 'Creating…' : cta}</button>
+          <p style={{ textAlign: 'center', color: '#6b756f', fontSize: '0.75rem' }}>Next: a short note about dog grades.</p>
         </div>
-        <p style={{ color: '#6b756f', fontSize: '0.75rem' }}>Needed for dose limits. You can update it as {name.trim() || 'your dog'} grows.</p>
-        {error ? <p style={{ color: '#8a2a1f', fontSize: '0.8rem' }}>{error}</p> : null}
-        <button type="submit" disabled={!canSave} style={{ width: '100%', marginTop: 8, background: canSave ? DOG : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750 }}>{saving ? 'Creating…' : cta}</button>
-        <p style={{ textAlign: 'center', color: '#6b756f', fontSize: '0.75rem' }}>Next: a short note about dog grades.</p>
       </form>
-    </div>
+    </BottomSheetPortal>
   );
 }
