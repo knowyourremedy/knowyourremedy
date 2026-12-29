@@ -155,6 +155,7 @@ export function productFromRecord(record: RatingRecord): DealProduct {
     verdict: record.verdict,
     form: record.form ?? '',
     audience: record.audience === 'kids' || record.audience === 'adult' ? record.audience : '',
+    minAge: typeof record.minAge === 'number' ? record.minAge : undefined,
     imageUrl: record.productImage?.url ?? '',
     actives: record.activeIngredients.map((item) => item.name).filter(Boolean),
   };
@@ -164,7 +165,7 @@ export async function loadDealProducts(ids: string[]): Promise<DealProduct[]> {
   if (ids.length === 0) return [];
   const { data, error } = await supabase
     .from('rating_records')
-    .select('id, productName, brand, category, verdict, form, audience, productImage, activeIngredients')
+    .select('id, productName, brand, category, verdict, form, audience, "minAge", productImage, activeIngredients')
     .in('id', ids);
   if (error || !data) return [];
   return (data as Record<string, unknown>[]).flatMap((row) => {
@@ -179,6 +180,7 @@ export async function loadDealProducts(ids: string[]): Promise<DealProduct[]> {
       verdict,
       form: typeof row.form === 'string' ? row.form : '',
       audience: row.audience === 'kids' || row.audience === 'adult' ? row.audience : '',
+      minAge: typeof row.minAge === 'number' ? row.minAge : typeof row.minAge === 'string' && Number.isFinite(Number(row.minAge)) ? Number(row.minAge) : undefined,
       imageUrl: imageUrl(row.productImage),
       actives: actives(row.activeIngredients),
     }];

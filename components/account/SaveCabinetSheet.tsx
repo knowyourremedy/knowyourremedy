@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { BottomSheetPortal, sheetBodyStyle, sheetFooterPad, sheetFooterStyle, sheetPanelStyle, useSheetFrame } from '@/components/app/BottomSheet';
 import { cabinetVerdictStyle } from '@/lib/scan/cabinetShelves';
 import type { Verdict } from '@/lib/clean-picks/verdictLabels';
+import { SaveAgePill } from '@/components/account/ChildAgeNotice';
 
 const GREEN = '#2d4a3e';
 const GOLD = '#F5B301';
@@ -14,6 +15,7 @@ export type SaveCabinetChoice = {
   weightLbs?: number | null;
   verdict?: Verdict | null;
   notRated?: boolean;
+  ageWarn?: string | null;
 };
 
 export default function SaveCabinetSheet({
@@ -62,7 +64,10 @@ export default function SaveCabinetSheet({
                       {note ? <span style={{ display: 'block', marginTop: 2, color: chip?.label === 'Not clean' ? '#8f2a24' : '#4a3b1f', fontSize: '0.72rem', fontWeight: 650 }}>{note}</span> : null}
                     </span>
                   ) : (
-                    <span>{cabinet.name === 'My' ? 'My Cabinet' : `${cabinet.name}'s Cabinet`}</span>
+                    <span style={{ flex: 1, minWidth: 0 }}>
+                      <span style={{ display: 'block' }}>{cabinet.name === 'My' ? 'My Cabinet' : `${cabinet.name}'s Cabinet`}</span>
+                      {cabinet.ageWarn ? <span style={{ display: 'block', marginTop: 4 }}><SaveAgePill name={cabinet.ageWarn} /></span> : null}
+                    </span>
                   )}
                   {chip ? <span style={{ flexShrink: 0, background: chip.background, color: chip.color, border: `1px solid ${chip.border}`, borderRadius: 999, padding: '3px 8px', fontSize: '0.68rem', fontWeight: 750 }}>{chip.label}</span> : null}
                   <span aria-hidden="true">{on ? '✓' : ''}</span>

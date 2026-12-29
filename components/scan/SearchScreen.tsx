@@ -35,6 +35,8 @@ import {
   type FormBucket,
 } from '@/lib/scan-preview/searchDisplay';
 import { canonicalBrand, isKidsAudience } from '@/lib/scan/brandNames';
+import { ChildAgePill, useChildAgeGuard } from '@/components/account/ChildAgeNotice';
+import { childAgeHelperLine, labelAgeMismatch, sortAgeMismatchesLast } from '@/lib/account/childAge';
 import { searchKeyboardOpen, searchPaneHeight } from '@/lib/scan/searchKeyboard';
 import { SavedScanChip, SearchEmptyMiss } from './ScanMissScreen';
 
@@ -172,6 +174,7 @@ export default function SearchScreen({
   const { query, selectedCategory, selectedVerdicts, listScrollTop } = state;
   const selectedForms = state.selectedForms ?? [];
   const kidsOnly = state.kidsOnly === true;
+  const childGuard = useChildAgeGuard();
   const listRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -420,8 +423,15 @@ export default function SearchScreen({
   const shownTypedGroups = typedLayout
     ? (brandsExpanded ? typedLayout.brandGroups : typedLayout.brandGroups.slice(0, SEARCH_BRAND_ROW_CAP))
     : [];
-  const listGroups = brandBrowse ? brandGroups : shownTypedGroups;
-  const listProducts = brandBrowse ? [] : typedBrandFirst ? (typedLayout?.products ?? []) : (visibleResults ?? []);
+  const listGroups = (brandBrowse ? brandGroups : shownTypedGroups).map((group) => ({
+    ...group,
+    tiles: sortAgeMismatchesLast(group.tiles, (tile) => tile.record.minAge, dogMode ? null : childGuard),
+  }));
+  const listProducts = sortAgeMismatchesLast(
+    brandBrowse ? [] : typedBrandFirst ? (typedLayout?.products ?? []) : (visibleResults ?? []),
+    (tile) => tile.record.minAge,
+    dogMode ? null : childGuard,
+  );
   const showNarrowCue = Boolean(
     typedBrandFirst && typedLayout && (
       typedLayout.productTotal > TYPE_ONLY_VISIBLE_CAP
@@ -593,6 +603,7 @@ export default function SearchScreen({
           }}>
             {notRated ? 'Not rated yet' : VERDICT_LABELS[record.verdict]}
           </span>
+          {!dogMode && childGuard?.age != null && labelAgeMismatch(childGuard, record.minAge) ? <ChildAgePill age={childGuard.age} /> : null}
         </div>
       </div>
     );
@@ -997,6 +1008,9 @@ export default function SearchScreen({
               </button>}
             </div>
           )}
+          {!dogMode && childGuard?.age != null && childGuard.age < 12 ? (
+            <p style={{ margin: '8px 0 0', color: '#5c675f', fontSize: '0.75rem' }}>{childAgeHelperLine(childGuard.name)}</p>
+          ) : null}
           {formOpen && formChoices.length > 0 && (
             <div style={{
               display: 'flex',

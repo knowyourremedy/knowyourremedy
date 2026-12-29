@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { chooseFamilyProfile, getFamilyServerSnapshot, getFamilySnapshot, refreshFamily, saveSelfProfileName, subscribeFamily, type FamilyProfile } from '@/lib/account/familyStore';
+import { PROFILE_SWITCHER_EVENT } from '@/lib/account/childAge';
 import { profileSubtitle } from '@/lib/account/familyCabinet';
 import { HEADER_COMPACT_NAME_PX, normalizeProfileName, PROFILE_MENU_MAX_HEIGHT, PROFILE_MENU_WIDTH } from '@/lib/account/profileName';
 import { readSession } from '@/lib/account/readSession';
@@ -91,6 +92,11 @@ export function FamilyProfileMenu() {
   const compact = useCompactHeaderName();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const openSwitcher = () => setOpen(true);
+    window.addEventListener(PROFILE_SWITCHER_EVENT, openSwitcher);
+    return () => window.removeEventListener(PROFILE_SWITCHER_EVENT, openSwitcher);
+  }, []);
   const active = profiles.find((profile) => profile.id === activeId);
   if (!ready || !userId) return null;
   const label = active?.name ?? 'You';

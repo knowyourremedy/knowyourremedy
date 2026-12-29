@@ -40,6 +40,7 @@ export type DealProduct = {
   verdict: 'clean' | 'caution' | 'avoid';
   form: string;
   audience: 'adult' | 'kids' | '';
+  minAge?: number;
   imageUrl: string;
   imageIsBrandMark?: boolean;
   actives: string[];

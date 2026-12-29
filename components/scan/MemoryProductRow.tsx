@@ -8,6 +8,8 @@ import type { ProductImage, RatingRecord } from '@/lib/ratingRecord';
 import { previewOverlayImage } from '@/lib/scan-preview/previewClient';
 import { stripLeadingBrand } from '@/lib/scan/displayName';
 import HistoryCheckbox from './HistoryCheckbox';
+import { ChildAgePill, useChildAgeGuard } from '@/components/account/ChildAgeNotice';
+import { labelAgeMismatch } from '@/lib/account/childAge';
 
 const BRAND_GREEN = '#2d4a3e';
 const HAIRLINE = '#dad2c3';
@@ -94,6 +96,7 @@ export default function MemoryProductRow({
 }) {
   const notRated = record.honestNote === 'Not rated yet';
   const color = notRated ? '#6b756f' : VERDICT_COLORS[record.verdict];
+  const childGuard = useChildAgeGuard();
 
   return (
     <div style={{
@@ -177,6 +180,7 @@ export default function MemoryProductRow({
         }}>
           {notRated ? 'Not rated yet' : VERDICT_LABELS[record.verdict]}
         </span>
+        {childGuard?.age != null && labelAgeMismatch(childGuard, record.minAge) ? <ChildAgePill age={childGuard.age} /> : null}
       </button>
       {selecting && onSelect ? <HistoryCheckbox checked={selected} onToggle={onSelect} /> : null}
       {onToggleSaved && !selecting && (

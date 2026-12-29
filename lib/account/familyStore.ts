@@ -352,6 +352,20 @@ export async function saveSelfProfileName(userId: string, rawName: string): Prom
   return data.id;
 }
 
+export async function updateChildBirthYear(userId: string, profileId: string, birthYear: number): Promise<boolean> {
+  const year = new Date().getFullYear();
+  if (!Number.isInteger(birthYear) || birthYear < year - 17 || birthYear > year) return false;
+  const { error } = await supabase
+    .from('family_profiles')
+    .update({ birth_year: birthYear })
+    .eq('id', profileId)
+    .eq('user_id', userId)
+    .eq('relationship', 'child');
+  if (error) return false;
+  await refreshFamily(userId);
+  return true;
+}
+
 export async function renameFamilyProfile(userId: string, profileId: string, rawName: string): Promise<string | null> {
   const name = normalizeProfileName(rawName);
   if (!name) return null;

@@ -54,6 +54,8 @@ import { parseViewSearch, pushViewUrl, replaceViewUrl, sanitizeCategory, type Vi
 import { isSearchIndexStub } from '@/lib/search/searchIndex';
 import { AppHeader, AppTabBar, type AppTab } from '@/components/app/AppChrome';
 import DogStrip from '@/components/dog/DogStrip';
+import ChildStrip from '@/components/account/ChildAgeNotice';
+import { childAgeGuard, labelAgeMismatch, saveAgeToast } from '@/lib/account/childAge';
 import DogInvite from '@/components/dog/DogInvite';
 import { dogCatalogMatch, dogCatalogReady, dogProductByBarcode, dogProductById, dogProducts, loadDogCatalog } from '@/lib/scan/dog/dogCatalog';
 import { doseNoteForProduct, gradeDogProduct } from '@/lib/scan/dog/dogGrade';
@@ -171,6 +173,8 @@ export default function ScanPreviewApp({
   const [dealHighlight, setDealHighlight] = useState<string | null>(start?.deal ?? null);
   const family = useFamilyProfiles();
   const activeDog = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'dog') ?? null;
+  const activeChild = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'child') ?? null;
+  const childGuard = childAgeGuard(activeChild);
   useEffect(() => {
     if (!family.ready || family.loadFailed) return;
     try {
@@ -207,6 +211,7 @@ export default function ScanPreviewApp({
     Boolean(start?.item) || (Boolean(initialBarcode?.trim()) && !normalizeAmazonFnsku(initialBarcode ?? '')),
   );
   const [toast, setToast] = useState<string | null>(null);
+  const [toastWarn, setToastWarn] = useState(false);
   const [searchState, setSearchState] = useState<SearchViewState>({
     query: start?.tab === 'search' ? start.query : '',
     selectedCategory: start?.tab === 'search' ? start.category : null,
@@ -812,6 +817,12 @@ export default function ScanPreviewApp({
     setBottleSaved(id, true);
     const humanId = humanCabinets[0]?.id ?? defaultId;
     if (family.userId && humanId) void assignCabinetLinks(family.userId, id, [humanId]);
+    const savedProfile = family.profiles.find((profile) => profile.id === humanId);
+    const guard = childAgeGuard(savedProfile);
+    if (labelAgeMismatch(guard, findRecord(id)?.minAge) && guard) {
+      setToastWarn(true);
+      setToast(saveAgeToast(guard.name));
+    }
     return true;
   }
 
@@ -965,7 +976,7 @@ export default function ScanPreviewApp({
 
   useEffect(() => {
     if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 1800);
+    const timer = window.setTimeout(() => { setToast(null); setToastWarn(false); }, 1800);
     return () => window.clearTimeout(timer);
   }, [toast]);
 
@@ -1074,6 +1085,7 @@ export default function ScanPreviewApp({
         }}>
           {!cameraOpen ? <AppHeader isMaster={isMasterUser} active={tab} dog={Boolean(activeDog)} /> : null}
           {!cameraOpen && activeDog ? <DogStrip dogName={activeDog.name} /> : null}
+          {!cameraOpen && !activeDog && childGuard ? <ChildStrip name={childGuard.name} age={childGuard.age} /> : null}
           <div style={{
             flex: 1,
             overflow: cameraOpen || productOpen || instantOpen || screenshotOpen || tab === 'search' ? 'hidden' : 'auto',
@@ -1134,7 +1146,8 @@ export default function ScanPreviewApp({
                 }}
                 saved={cabinetIds.includes(fullRecord.id)}
                 onToggleSaved={handleToggleSaved}
-                onToast={setToast}
+                onToast={(message) => { setToastWarn(false); setToast(message); }}
+                childGuard={childGuard}
                 onScanAnother={() => {
                   setTab('home');
                   openCamera();
@@ -1205,6 +1218,7 @@ export default function ScanPreviewApp({
                 onToggleSaved={handleToggleSaved}
                 dogMode={Boolean(activeDog)}
                 dogWeightLbs={dogWeight}
+                childGuard={childGuard}
                 onDogProduct={(name, brand) => {
                   setDogInvite({ name, brand: brand ?? '', imageUrl: null });
                 }}
@@ -1240,6 +1254,7 @@ export default function ScanPreviewApp({
                   onToggleSaved={handleToggleSaved}
                   dogMode={Boolean(activeDog)}
                   dogWeightLbs={dogWeight}
+                  childGuard={childGuard}
                   onDogProduct={(name, brand) => {
                     setDogInvite({ name, brand: brand ?? '', imageUrl: null });
                   }}
@@ -1350,6 +1365,10 @@ export default function ScanPreviewApp({
                 profileName={ownerCabinetName(family.profiles.find((profile) => profile.id === family.activeId)?.name) ?? (family.profiles.find((profile) => profile.id === family.activeId)?.relationship === 'self' ? null : family.profiles.find((profile) => profile.id === family.activeId)?.name ?? null)}
                 masterExempt={isMasterUser}
                 onToggleSaved={handleToggleSaved}
+                onMoveToCabinet={(id) => {
+                  setSavePickInitial(cabinetsForSavedItem(id, defaultId, cabinetLinks, dogCabinetIds));
+                  setSavePickId(id);
+                }}
                 profileIds={family.profiles.map((profile) => profile.id)}
                 activeProfileId={family.activeId}
                 onSwitchProfile={(direction) => {
@@ -1419,7 +1438,7 @@ export default function ScanPreviewApp({
                 left: 16,
                 right: 16,
                 bottom: 72,
-                background: BRAND_GREEN,
+                background: toastWarn ? '#C62828' : BRAND_GREEN,
                 color: '#fff',
                 textAlign: 'center',
                 padding: '0.65rem 0.9rem',
@@ -1461,7 +1480,11 @@ export default function ScanPreviewApp({
             <SaveCabinetSheet
               cabinets={family.profiles.filter((profile) => savePickId && isDogRecordId(savePickId) ? profile.relationship === 'dog' : profile.relationship !== 'dog').map((profile) => {
                 const name = profile.relationship === 'self' ? (ownerCabinetName(profile.name) ?? 'My') : profile.name;
-                if (!savePickId || !isDogRecordId(savePickId)) return { id: profile.id, name };
+                if (!savePickId || !isDogRecordId(savePickId)) {
+                  const guard = childAgeGuard(profile);
+                  const minAge = savePickId ? findRecord(savePickId)?.minAge : undefined;
+                  return { id: profile.id, name, ageWarn: labelAgeMismatch(guard, minAge) ? profile.name : null };
+                }
                 const scan = savedScans.find((item) => item.id === savePickId) ?? scanned.find((item) => item.id === savePickId) ?? null;
                 const product = dogCatalogReady() ? dogProductById(dogProductIdFromRecord(savePickId)) : undefined;
                 const shown = product
@@ -1484,7 +1507,14 @@ export default function ScanPreviewApp({
                 else setBottleSaved(id, true);
                 if (family.userId) void assignCabinetLinks(family.userId, id, ids);
                 setSavePickId(null);
-                setToast(ids.length === 0 ? 'Removed.' : ids.length === 1 ? 'Saved to your cabinet.' : `Saved to ${ids.length} Cabinets.`);
+                const savedRecord = id ? findRecord(id) ?? catalog.records.find((record) => record.id === id) : undefined;
+                const mismatch = ids.some((cabinetId) => {
+                  const profile = family.profiles.find((row) => row.id === cabinetId);
+                  return labelAgeMismatch(childAgeGuard(profile), savedRecord?.minAge);
+                });
+                const warned = family.profiles.find((profile) => ids.includes(profile.id) && labelAgeMismatch(childAgeGuard(profile), savedRecord?.minAge));
+                setToastWarn(mismatch);
+                setToast(ids.length === 0 ? 'Removed.' : mismatch && warned ? saveAgeToast(warned.name) : ids.length === 1 ? 'Saved to your cabinet.' : `Saved to ${ids.length} Cabinets.`);
               }}
             />
           ) : null}
