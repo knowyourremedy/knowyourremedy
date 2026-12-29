@@ -9,7 +9,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <AppShell>
-    <LegalPageLayout title="Privacy Policy" lastUpdated="December 25, 2026">
+    <LegalPageLayout title="Privacy Policy" lastUpdated="December 29, 2026">
 
       <p>
         This Privacy Policy explains what Know Your Remedy (&ldquo;Know Your Remedy,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) collects when you use KnowYourRemedy.com, the barcode scanner, search, Medicine Cabinet, Scan History, Instant Grade, and accounts (the &ldquo;Services&rdquo;), and how we use it. If you do not agree, do not use the Services.
@@ -64,6 +64,15 @@ export default function PrivacyPage() {
       <h2>5. How we use information, and who processes it</h2>
       <p>
         We use this information to run the scanner and your account, to read labels you submit, to keep Cabinet and History available when you are signed in, to apply a founding invite, to answer a correction or privacy request, and to enforce our Terms.
+      </p>
+      <p>
+        Anonymous Cabinet totals. We count how many households save each product and each brand to their Cabinets. This includes adult, child, and dog Cabinets saved to an account. A household counts only once for the same product or brand, even if it saves that item in more than one Cabinet. These are anonymous totals. They do not show who saved a product. Only the Know Your Remedy admin can see these totals. A product is included only when at least 10 households have saved it. Cabinets kept only on a signed-out device are not counted.
+      </p>
+      <p>
+        We use these totals only to improve the app and decide which Deal$ to look for, including which brands to contact about featured Deal$. We never sell or share these totals or anything about what&apos;s in your Cabinet. We will update this Privacy Policy before that ever changes.
+      </p>
+      <p>
+        Any sponsored or affiliate Deal$ is labeled to show that it is sponsored or that we may earn a commission. Payment or a commission never changes a product&apos;s grade.
       </p>
       <p>
         The processors that actually handle personal information are:
