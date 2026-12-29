@@ -79,9 +79,10 @@ export default function MostSavedPage() {
   return (
     <AppShell active="master" initialMaster>
       <div className="min-h-full bg-[#f1ece2] px-4 pt-4 pb-8 text-[#1a2e27]">
-        <Link href="/master" className="text-sm font-semibold text-[#2d4a3e]">‹ Back to Master</Link>
-        <p className="mt-3 inline-flex rounded-full bg-[#2d4a3e] px-3 py-1 text-xs font-bold text-white">Master</p>
-        <h1 className="mt-2 font-serif text-3xl">Most saved</h1>
+        <div className="flex items-baseline justify-between gap-3">
+          <h1 className="font-serif text-3xl">Most saved</h1>
+          <Link href="/master" className="shrink-0 text-sm font-semibold text-[#2d4a3e]">‹ Back to Master</Link>
+        </div>
         <div className="mt-3 flex gap-4 border-b border-[#dad2c3]">
           {(['products', 'brands'] as const).map((item) => (
             <button key={item} type="button" onClick={() => setTab(item)} className={`pb-2 text-sm font-semibold ${tab === item ? 'border-b-2 border-[#2d4a3e] text-[#2d4a3e]' : 'text-[#5c665f]'}`}>

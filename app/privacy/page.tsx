@@ -66,7 +66,7 @@ export default function PrivacyPage() {
         We use this information to run the scanner and your account, to read labels you submit, to keep Cabinet and History available when you are signed in, to apply a founding invite, to answer a correction or privacy request, and to enforce our Terms.
       </p>
       <p>
-        Anonymous Cabinet totals. We count how many households save each product and each brand to their Cabinets. This includes adult, child, and dog Cabinets saved to an account. A household counts only once for the same product or brand, even if it saves that item in more than one Cabinet. These are anonymous totals. They do not show who saved a product. Only the Know Your Remedy admin can see these totals. A product is included only when at least 10 households have saved it. Cabinets kept only on a signed-out device are not counted.
+        <strong>Anonymous Cabinet totals.</strong> We count how many households save each product and each brand to their Cabinets. This includes adult, child, and dog Cabinets saved to an account. A household counts only once for the same product or brand, even if it saves that item in more than one Cabinet. These are anonymous totals. They do not show who saved a product. Only the Know Your Remedy admin can see these totals. A product is included only when at least 10 households have saved it. Cabinets kept only on a signed-out device are not counted.
       </p>
       <p>
         We use these totals only to improve the app and decide which Deal$ to look for, including which brands to contact about featured Deal$. We never sell or share these totals or anything about what&apos;s in your Cabinet. We will update this Privacy Policy before that ever changes.
