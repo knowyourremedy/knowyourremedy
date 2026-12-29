@@ -24,5 +24,7 @@ assert.doesNotMatch(sql, /alter table public\.rating_records/i);
 const route = readFileSync('app/api/launch-signup/route.ts', 'utf8');
 assert.match(route, /ignoreDuplicates: true/);
 assert.match(route, /requireMaster/);
+assert.match(route, /consumeRateLimit/);
+assert.match(route, /Too many tries|RATE_LIMIT_MESSAGE/);
 
 console.log('launch signup check ok');

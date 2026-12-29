@@ -66,7 +66,7 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Dog scan could not be saved.' }, { status: 503 });
   }
   if ((recent.count ?? 0) >= HOURLY_LIMIT) {
-    return Response.json({ error: 'Please wait before sending another dog scan.' }, { status: 429 });
+    return Response.json({ error: 'Too many tries. Please wait a bit and try again.' }, { status: 429 });
   }
 
   const frontFile = photoFile(form.get('front'));

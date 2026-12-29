@@ -84,7 +84,7 @@ export default function PrivacyPage() {
         <li><strong>Apple App Store</strong> and <strong>Google Play</strong> &mdash; only if you later subscribe in a native app. They bill and manage that subscription under their own policies. This website does not charge a card during the soft launch</li>
       </ul>
       <p>
-        Account email, such as a confirmation or password reset, is sent through Supabase Auth. We do not sell or share your personal information for cross-context behavioral advertising. We may disclose information if the law, a subpoena, or a court requires it, or if we reasonably believe disclosure is needed to protect the rights, safety, or security of Know Your Remedy, our users, or the public. If we sell or transfer the Services, account information may transfer with them, and we will post a notice on the site.
+        Account email, such as a sign-in code, is sent through Supabase Auth. We do not sell or share your personal information for cross-context behavioral advertising. We may disclose information if the law, a subpoena, or a court requires it, or if we reasonably believe disclosure is needed to protect the rights, safety, or security of Know Your Remedy, our users, or the public. If we sell or transfer the Services, account information may transfer with them, and we will post a notice on the site.
       </p>
 
       <h2>6. Children</h2>

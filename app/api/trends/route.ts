@@ -1,3 +1,4 @@
+import { consumeRateLimit, requestIp } from '@/lib/server/rateLimit';
 import { adminClient } from '@/lib/supabase/serverAuth';
 
 const KINDS = new Set(['scan', 'search', 'clean_alternative', 'deal_click']);
@@ -48,6 +49,8 @@ export async function POST(request: Request) {
   }
   const productId = typeof body.productId === 'string' ? body.productId.trim() : '';
   if (productId && !PRODUCT_ID.test(productId)) return Response.json({ ok: true });
+  const allowed = await consumeRateLimit(`trends:${requestIp(request)}`, 300);
+  if (!allowed) return Response.json({ ok: false }, { status: 429 });
   const admin = adminClient();
   if (!admin) return Response.json({ ok: true });
   const inserted = await admin.from('deal_trend_events').insert({

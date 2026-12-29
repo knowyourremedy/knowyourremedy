@@ -114,7 +114,7 @@ type ReadOutcome =
     species: '' | 'dog' | 'human';
     directions: string;
   } }
-  | { status: 'upload' | 'network' | 'empty' };
+  | { status: 'upload' | 'network' | 'empty' | 'limit' };
 
 async function preparedPhotos(photos: Photos): Promise<Photos> {
   const [front, ingredients, facts] = await Promise.all([
@@ -140,6 +140,7 @@ async function readLabel(photos: Photos, headers: HeadersInit, upc: string, dogM
     return { status: 'network' };
   }
   if (response.status === 413 || response.status === 408 || response.status === 504) return { status: 'upload' };
+  if (response.status === 429) return { status: 'limit' };
   if (!response.ok) return { status: 'network' };
   const payload = await response.json() as {
     ok?: boolean;
@@ -321,7 +322,7 @@ export default function InstantGradeFlow({
   const [savedId, setSavedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [outOfScopeCard, setOutOfScopeCard] = useState<{ category: string; productName: string } | null>(null);
-  const [readMiss, setReadMiss] = useState<null | 'upload' | 'network' | 'empty'>(null);
+  const [readMiss, setReadMiss] = useState<null | 'upload' | 'network' | 'empty' | 'limit'>(null);
   const [humanProduct, setHumanProduct] = useState(false);
   const [retake, setRetake] = useState<null | 'front' | 'ingredients' | 'facts'>(null);
   const [torchOn, setTorchOn] = useState(false);
@@ -798,9 +799,11 @@ export default function InstantGradeFlow({
           <button type="button" onClick={onClose} style={textButton}>Back</button>
           <div style={resultCard}>
             {userFrontSrc(photos?.front) ? <img src={userFrontSrc(photos?.front)} alt="" style={frontPhoto} /> : null}
-            <h2 style={productTitle}>We couldn&apos;t read this label.</h2>
+            <h2 style={productTitle}>{readMiss === 'limit' ? 'Too many tries.' : 'We couldn\'t read this label.'}</h2>
             <p style={cant}>
-              {readMiss === 'empty'
+              {readMiss === 'limit'
+                ? 'Too many tries. Please wait a bit and try again.'
+                : readMiss === 'empty'
                 ? 'The photo may be blurry, or the ingredients panel may be out of the frame.'
                 : 'The photo did not upload. Check your connection, then try again.'}
             </p>
