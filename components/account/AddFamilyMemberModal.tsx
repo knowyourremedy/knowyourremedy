@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ensureOwnerCabinet, refreshFamily } from '@/lib/account/familyStore';
 import { supabase } from '@/lib/supabase';
 import { missingRelation } from '@/lib/account/devices';
@@ -63,10 +63,12 @@ export default function AddFamilyMemberModal({
     [],
   );
   const frame = useSheetFrame();
+  const savingLock = useRef(false);
 
   async function save(event: React.FormEvent) {
     event.preventDefault();
-    if (!canSave) return;
+    if (savingLock.current || !canSave) return;
+    savingLock.current = true;
     setSaving(true);
     setError(null);
     const birth = year === '' ? null : Number(year);
@@ -112,6 +114,7 @@ export default function AddFamilyMemberModal({
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Cabinet could not be created.');
     } finally {
+      savingLock.current = false;
       setSaving(false);
     }
   }
@@ -164,7 +167,7 @@ export default function AddFamilyMemberModal({
         ) : null}
         {error ? <p style={{ color: '#8a2a1f', fontSize: '0.8rem' }}>{error}</p> : null}
         </div>
-        <div style={{ ...sheetFooterStyle, padding: `0.4rem 1rem ${sheetFooterPad(frame.tabClearance)}` }}>
+        <div style={{ ...sheetFooterStyle, padding: `0.4rem 1rem ${sheetFooterPad(frame.tabClearance, frame.keyboardInset)}` }}>
         <button data-sheet-submit="" type="submit" disabled={!canSave} style={{ width: '100%', marginTop: 14, background: canSave ? GREEN : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.8rem', fontWeight: 700 }}>
           {saving ? 'Creating…' : cta}
         </button>

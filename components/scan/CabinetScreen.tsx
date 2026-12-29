@@ -810,9 +810,8 @@ export default function CabinetScreen({
         <AddDogModal
           userId={family.userId}
           onClose={() => setDogOpen(false)}
-          onSaved={(id) => {
+          onSaved={() => {
             setDogOpen(false);
-            if (id) chooseFamilyProfile(id);
           }}
         />
       ) : null}

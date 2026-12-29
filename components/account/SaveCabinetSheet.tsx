@@ -55,7 +55,7 @@ export default function SaveCabinetSheet({
           </div>
           {dog ? null : <button type="button" onClick={onAddMember} style={{ marginTop: 10, background: 'transparent', border: 0, color: GREEN, fontWeight: 700 }}>+ Add family member</button>}
         </div>
-        <div style={{ ...sheetFooterStyle, padding: `0.4rem 1rem ${sheetFooterPad(frame.tabClearance)}` }}>
+        <div style={{ ...sheetFooterStyle, padding: `0.4rem 1rem ${sheetFooterPad(frame.tabClearance, frame.keyboardInset)}` }}>
           <button data-sheet-submit="" type="button" onClick={() => onSave(picked)} style={{ width: '100%', marginTop: 12, background: accent, color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
             <span aria-hidden="true" style={{ color: GOLD }}>★</span>
             {label}

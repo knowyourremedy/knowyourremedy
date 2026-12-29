@@ -97,17 +97,69 @@ async function main() {
 
       await page.getByRole('button', { name: 'Open dog' }).click();
       await page.waitForSelector('[data-sheet-submit]');
-      await page.setViewportSize({ width: size.width, height: Math.round(size.height * 0.55) });
+      const beforeTop = await page.evaluate(() => document.querySelector('[data-kyr-sheet]')?.getBoundingClientRect().top ?? -1);
+      await page.evaluate((height) => {
+        const viewport = {
+          width: window.innerWidth,
+          height,
+          offsetTop: 0,
+          offsetLeft: 0,
+          pageTop: 0,
+          pageLeft: 0,
+          scale: 1,
+          addEventListener() {},
+          removeEventListener() {},
+        };
+        Object.defineProperty(window, 'visualViewport', { configurable: true, value: viewport });
+        window.dispatchEvent(new Event('resize'));
+      }, Math.round(size.height * 0.55));
       await page.waitForTimeout(50);
-      const keyboard = await page.evaluate(() => {
+      const keyboard = await page.evaluate((sheetTop) => {
         const button = document.querySelector('[data-sheet-submit]');
-        if (!(button instanceof HTMLElement)) return { ok: false, reason: 'missing submit' };
+        const sheet = document.querySelector('[data-kyr-sheet]');
+        if (!(button instanceof HTMLElement) || !(sheet instanceof HTMLElement)) return { ok: false, reason: 'missing submit' };
         const rect = button.getBoundingClientRect();
+        const visibleBottom = window.visualViewport?.height ?? window.innerHeight;
         const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
         const hitOk = hit === button || (hit instanceof Node && button.contains(hit));
-        return { ok: rect.top >= 0 && rect.bottom <= window.innerHeight + 0.5 && hitOk, bottom: rect.bottom, height: window.innerHeight };
-      });
+        return {
+          ok: sheet.getBoundingClientRect().top === sheetTop && rect.top >= 0 && rect.bottom <= visibleBottom + 0.5 && hitOk,
+          sheetTop: sheet.getBoundingClientRect().top,
+          bottom: rect.bottom,
+          visibleBottom,
+        };
+      }, beforeTop);
       assert(keyboard.ok, `dog keyboard at ${size.width}x${size.height} failed ${JSON.stringify(keyboard)}`);
+
+      await page.evaluate(() => {
+        const close = document.querySelector('[aria-label="Close"]');
+        if (close instanceof HTMLElement) close.click();
+      });
+      await page.getByRole('button', { name: 'Open two dogs' }).click();
+      await page.waitForTimeout(80);
+      const sheetCount = await page.locator('h2', { hasText: 'Add a dog' }).count();
+      assert(sheetCount === 1, `expected one Add a dog sheet at ${size.width}x${size.height}, got ${sheetCount}`);
+      await page.evaluate(() => {
+        const close = document.querySelector('[aria-label="Close"]');
+        if (close instanceof HTMLElement) close.click();
+      });
+
+      await page.getByRole('button', { name: 'Open dog' }).click();
+      await page.waitForSelector('[data-sheet-submit]');
+      await page.locator('input').nth(0).fill('Cali');
+      await page.locator('input').nth(1).fill('22');
+      await page.locator('[data-sheet-submit]').click({ clickCount: 2, delay: 10 });
+      await page.waitForFunction(() => document.body.dataset.activeProfile === 'dog-new');
+      const created = await page.evaluate(() => ({
+        active: document.body.dataset.activeProfile,
+        inserts: document.body.dataset.inserts,
+        sheetOpen: Boolean(document.querySelector('[data-kyr-sheet]')),
+        notice: Boolean(document.querySelector('[data-dog-notice]')),
+      }));
+      assert(created.active === 'dog-new', `active profile was ${created.active} at ${size.width}x${size.height}`);
+      assert(created.inserts === '1', `double tap inserted ${created.inserts} times at ${size.width}x${size.height}`);
+      assert(!created.sheetOpen, 'Add a dog sheet stayed open after Create');
+      assert(created.notice, 'dog notice did not show after Create');
       await page.close();
     }
   } finally {

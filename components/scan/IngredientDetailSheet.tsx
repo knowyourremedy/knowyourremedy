@@ -195,7 +195,7 @@ export default function IngredientDetailSheet({
           overflow: 'auto',
           background: theme.background,
           borderRadius: '18px 18px 0 0',
-          padding: `0.85rem 1rem ${sheetFooterPad(frame.tabClearance)}`,
+          padding: `0.85rem 1rem ${sheetFooterPad(frame.tabClearance, frame.keyboardInset)}`,
           boxShadow: '0 -8px 28px rgba(26,46,39,0.18)',
         }}
       >

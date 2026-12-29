@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
-import { chooseFamilyProfile, refreshFamily } from '@/lib/account/familyStore';
+import { useEffect, useRef, useState } from 'react';
+import { chooseFamilyProfile, refreshFamilyUntilPresent } from '@/lib/account/familyStore';
 import { supabase } from '@/lib/supabase';
-import { BottomSheetPortal, sheetBodyStyle, sheetFooterPad, sheetFooterStyle, sheetPanelStyle, useSheetFrame } from '@/components/app/BottomSheet';
+import { BottomSheetPortal, claimAddDogSheet, releaseAddDogSheet, sheetBodyStyle, sheetFooterPad, sheetFooterStyle, sheetPanelStyle, useSheetFrame } from '@/components/app/BottomSheet';
 
 const DOG = '#46627a';
 
@@ -20,14 +20,22 @@ export default function AddDogModal({
   const [weight, setWeight] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sheetOwner] = useState(() => Symbol('add-dog-sheet'));
+  const claimed = claimAddDogSheet(sheetOwner);
+  const savingLock = useRef(false);
   const frame = useSheetFrame();
   const pounds = Number(weight);
   const canSave = name.trim().length > 0 && Number.isFinite(pounds) && pounds > 0 && !saving;
   const cta = name.trim() ? `Create ${name.trim()}'s Cabinet` : "Create this dog's Cabinet";
 
+  useEffect(() => {
+    return () => releaseAddDogSheet(sheetOwner);
+  }, [sheetOwner]);
+
   async function save(event: React.FormEvent) {
     event.preventDefault();
-    if (!canSave) return;
+    if (savingLock.current || !canSave) return;
+    savingLock.current = true;
     setSaving(true);
     setError(null);
     const inserted = await supabase
@@ -35,17 +43,22 @@ export default function AddDogModal({
       .insert({ user_id: userId, name: name.trim(), relationship: 'dog', weight_lbs: pounds })
       .select('id')
       .single();
-    setSaving(false);
     if (inserted.error || !inserted.data?.id) {
+      savingLock.current = false;
+      setSaving(false);
       setError(inserted.error?.message?.includes('weight_lbs')
         ? 'Dog weight needs the dog profile update before a Cabinet can be created.'
         : (inserted.error?.message || 'Dog Cabinet could not be created.'));
       return;
     }
-    await refreshFamily(userId);
-    chooseFamilyProfile(inserted.data.id);
-    onSaved(inserted.data.id, name.trim());
+    const newId = inserted.data.id;
+    const dogName = name.trim();
+    onSaved(newId, dogName);
+    await refreshFamilyUntilPresent(userId, newId);
+    chooseFamilyProfile(newId);
   }
+
+  if (!claimed) return null;
 
   return (
     <BottomSheetPortal>
@@ -66,7 +79,7 @@ export default function AddDogModal({
           <p style={{ color: '#6b756f', fontSize: '0.75rem' }}>Needed for dose limits. You can update it as {name.trim() || 'your dog'} grows.</p>
           {error ? <p style={{ color: '#8a2a1f', fontSize: '0.8rem' }}>{error}</p> : null}
         </div>
-        <div style={{ ...sheetFooterStyle, padding: `0.5rem 1rem ${sheetFooterPad(frame.tabClearance)}` }}>
+        <div style={{ ...sheetFooterStyle, padding: `0.5rem 1rem ${sheetFooterPad(frame.tabClearance, frame.keyboardInset)}` }}>
           <button data-sheet-submit="" type="submit" disabled={!canSave} style={{ width: '100%', marginTop: 8, background: canSave ? DOG : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750 }}>{saving ? 'Creating…' : cta}</button>
           <p style={{ textAlign: 'center', color: '#6b756f', fontSize: '0.75rem' }}>Next: a short note about dog grades.</p>
         </div>

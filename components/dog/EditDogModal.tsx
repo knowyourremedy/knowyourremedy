@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { updateDogProfile } from '@/lib/account/familyStore';
 import { BottomSheetPortal, sheetBodyStyle, sheetFooterPad, sheetFooterStyle, sheetPanelStyle, useSheetFrame } from '@/components/app/BottomSheet';
 
@@ -21,6 +21,7 @@ export default function EditDogModal({
   const [weight, setWeight] = useState(weightLbs != null ? String(weightLbs) : '');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const savingLock = useRef(false);
   const frame = useSheetFrame();
   const pounds = Number(weight);
   const canSave = draftName.trim().length > 0 && Number.isFinite(pounds) && pounds > 0 && !saving;
@@ -31,9 +32,11 @@ export default function EditDogModal({
         className="kyr-bottom-sheet"
         onSubmit={(event) => {
           event.preventDefault();
-          if (!canSave) return;
+          if (savingLock.current || !canSave) return;
+          savingLock.current = true;
           setSaving(true);
           void updateDogProfile(userId, profileId, draftName, pounds).then((ok) => {
+            savingLock.current = false;
             setSaving(false);
             if (!ok) {
               setError('Could not save that dog profile.');
@@ -52,7 +55,7 @@ export default function EditDogModal({
           <input value={weight} onChange={(event) => setWeight(event.target.value)} inputMode="decimal" style={{ width: 120, borderRadius: 12, border: '1px solid #d4d1c5', padding: '0.7rem' }} />
           {error ? <p style={{ color: '#8a2a1f', fontSize: '0.8rem' }}>{error}</p> : null}
         </div>
-        <div style={{ ...sheetFooterStyle, padding: `0.5rem 1rem ${sheetFooterPad(frame.tabClearance)}` }}>
+        <div style={{ ...sheetFooterStyle, padding: `0.5rem 1rem ${sheetFooterPad(frame.tabClearance, frame.keyboardInset)}` }}>
           <button data-sheet-submit="" type="submit" disabled={!canSave} style={{ width: '100%', marginTop: 12, background: canSave ? '#46627a' : '#c0bdb1', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750 }}>{saving ? 'Saving…' : 'Save'}</button>
           <button type="button" onClick={onClose} style={{ width: '100%', marginTop: 8, background: '#fff', border: '1px solid #d5ccb9', borderRadius: 12, padding: '0.75rem', fontWeight: 700 }}>Cancel</button>
         </div>
