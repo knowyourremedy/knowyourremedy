@@ -113,7 +113,7 @@ export default function TermsPage() {
         During this soft launch, a single-use invite link can grant <strong>founding access at no charge for as long as the account remains open</strong>, unless the account violates these Terms or we must close it for a legal or security reason. An invite works once. It cannot be transferred. A founding account is not a paid subscription and it is not a promise that every future feature is free.
       </p>
       <p>
-        The public paid price, when billing is on, is: <strong>Early member rate: $10/year &mdash; locked in as long as you stay subscribed.</strong> The paid plan starts with a <strong>7-day free trial</strong>. You can <strong>cancel anytime</strong>.
+        The public paid price, when billing is on, is: <strong>Early member rate: $10 a YEAR &mdash; locked in as long as you stay subscribed.</strong> The paid plan starts with a <strong>7-day free trial</strong>. You can <strong>cancel anytime</strong>.
       </p>
       <p>
         A paid subscription renews each year at the locked early-member rate until you cancel. Cancel before the renewal date if you do not want the next year charged. Cancellation stops future charges. Access continues through the end of the period you already paid for. We do not refund a partial year unless the law or the app store requires it. If you cancel and subscribe again later, the price then in effect applies, not the earlier locked rate. While the service is in soft launch, we do not charge a card on this website. When native apps launch, subscriptions are billed and managed by the Apple App Store or Google Play under that store&rsquo;s payment, renewal, cancellation, and refund rules. Those store terms control the charge.

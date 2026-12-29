@@ -120,7 +120,7 @@ export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
                 lineHeight: '1.6',
                 marginBottom: '1.25rem',
               }}>
-                Early member rate: $10/year — locked in as long as you stay subscribed. 7-day free trial. Cancel anytime.
+                Early member rate: $10 a YEAR — locked in as long as you stay subscribed. 7-day free trial. Cancel anytime.
               </div>
             )}
 

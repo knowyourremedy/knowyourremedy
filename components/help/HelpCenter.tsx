@@ -30,7 +30,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What does membership cost?',
-    a: 'Early member rate: $10/year — locked in as long as you stay subscribed. It starts with a 7-day free trial. You can cancel anytime.',
+    a: 'Early member rate: $10 a YEAR — locked in as long as you stay subscribed. It starts with a 7-day free trial. You can cancel anytime.',
   },
   {
     q: 'How do I reset my password?',

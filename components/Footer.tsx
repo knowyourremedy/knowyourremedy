@@ -119,7 +119,7 @@ export default function Footer() {
               lineHeight: '1.6',
               marginBottom: '1rem'
             }}>
-              Barcode scanner, saved family profiles, offline access. Early member rate: $10/year — locked in as long as you stay subscribed. 7-day free trial. Cancel anytime.
+              Barcode scanner, saved family profiles, offline access. Early member rate: $10 a YEAR — locked in as long as you stay subscribed. 7-day free trial. Cancel anytime.
             </p>
             <div style={{
               display: 'inline-block',
