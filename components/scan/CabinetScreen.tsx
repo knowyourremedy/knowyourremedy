@@ -30,6 +30,7 @@ import AddDogModal from '@/components/dog/AddDogModal';
 import EditDogModal from '@/components/dog/EditDogModal';
 import { Paw } from '@/components/dog/DogStrip';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
+import DeleteCabinetSheet from './DeleteCabinetSheet';
 
 function PersonPlusIcon() {
   return (
@@ -562,10 +563,12 @@ export default function CabinetScreen({
   const [addOpen, setAddOpen] = useState(false);
   const [dogOpen, setDogOpen] = useState(false);
   const [editDog, setEditDog] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const cabinets = family.profiles;
   const activeDog = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'dog') ?? null;
   const multi = cabinets.length >= 2;
   const title = profileName?.trim() ? `${profileName.trim()}'s Cabinet` : 'My Cabinet';
+  const deleteTarget = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship !== 'self') ?? null;
   const [doors, setDoors] = useState(true);
   const [activeShelf, setActiveShelf] = useState<string | null>(null);
   const [openScan, setOpenScan] = useState<PreviouslyScannedItem | null>(null);
@@ -578,9 +581,9 @@ export default function CabinetScreen({
   }, [savedScans]);
 
   useEffect(() => {
-    onBlockingSheetChange?.(dogOpen || addOpen || editDog);
+    onBlockingSheetChange?.(dogOpen || addOpen || editDog || menuOpen || deleteOpen);
     return () => onBlockingSheetChange?.(false);
-  }, [dogOpen, addOpen, editDog, onBlockingSheetChange]);
+  }, [dogOpen, addOpen, editDog, menuOpen, deleteOpen, onBlockingSheetChange]);
 
   useEffect(() => {
     if (reduced) {
@@ -713,7 +716,7 @@ export default function CabinetScreen({
       {doors ? <CabinetDoors /> : null}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flexWrap: 'wrap' }}>
-        {multi ? (
+        {family.userId ? (
           <button type="button" onClick={() => setMenuOpen((open) => !open)} style={{ background: 'transparent', border: 0, padding: 0, color: '#1a2e27', fontSize: '1.45rem', fontWeight: 750, letterSpacing: '-0.03em', lineHeight: 1.1, textAlign: 'left' }}>
             {activeDog ? <Paw size={18} /> : null}{title} ▾
           </button>
@@ -732,7 +735,7 @@ export default function CabinetScreen({
         ) : null}
         </div>
         {family.userId ? (
-          <button type="button" onClick={() => setAddOpen(true)} style={{
+          <button type="button" onClick={() => setMenuOpen(true)} style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: 6,
@@ -768,31 +771,23 @@ export default function CabinetScreen({
       )}
       {activeDog ? (
         <p style={{ margin: '6px 0 0', color: '#5b6f7e', fontSize: '0.78rem' }}>Dog Cabinet · grades use {activeDog.name}&apos;s weight when a dose limit applies</p>
-      ) : family.userId ? (
-        <button type="button" onClick={() => setDogOpen(true)} style={{ marginTop: 10, width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px', borderRadius: 12, background: '#e6edf2', border: '1px solid #c9d6e0', textAlign: 'left' }}>
-          <Paw size={20} />
-          <span style={{ flex: 1 }}>
-            <span style={{ display: 'block', fontWeight: 750, color: '#2b4254' }}>Add a dog</span>
-            <span style={{ display: 'block', fontSize: '0.75rem', color: '#5b6f7e' }}>A separate Cabinet for your dog&apos;s medicines &amp; supplements</span>
-          </span>
-          <span style={{ color: '#46627a', fontSize: 18 }}>›</span>
-        </button>
       ) : null}
       {activeDog && family.profiles.filter((profile) => profile.relationship === 'dog').length > 1 ? (
         <p style={{ margin: '6px 0 0', color: '#5b6f7e', fontSize: '0.75rem' }}>Grades depend on weight. If you have more than one dog, pick the one you&apos;re giving it to.</p>
       ) : null}
-      {menuOpen && multi ? (
-        <div style={{ marginTop: 8, background: '#fff', border: '1px solid #e4ddd2', borderRadius: 14, padding: '0.7rem' }}>
+      {menuOpen && family.userId ? (
+        <div data-cabinet-menu="" style={{ marginTop: 8, background: '#fff', border: '1px solid #e4ddd2', borderRadius: 14, padding: '0.7rem', maxHeight: 'min(52vh, 360px)', overflowY: 'auto' }}>
           <p style={{ margin: '0 0 8px', fontSize: '0.68rem', letterSpacing: '0.08em', fontWeight: 750, color: '#6b756f' }}>YOUR HOUSEHOLD CABINETS</p>
           {cabinets.map((cabinet) => {
             const child = cabinet.relationship === 'child';
             const role = cabinet.relationship === 'dog' ? 'Dog' : child ? 'Child · Under 18' : `Adult · ${roleLabel(cabinet.relationship)}`;
             const count = savedCounts?.[cabinet.id] ?? 0;
+            const label = cabinet.relationship === 'self' && !ownerCabinetName(cabinet.name) ? 'My Cabinet' : `${cabinet.name}'s Cabinet`;
             return (
               <button key={cabinet.id} type="button" onClick={() => { chooseFamilyProfile(cabinet.id); setMenuOpen(false); }} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, background: 'transparent', border: 0, padding: '0.45rem 0', textAlign: 'left' }}>
                 <span style={{ width: 32, height: 32, borderRadius: '50%', background: '#e7efe9', color: BRAND_GREEN, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700 }}>{cabinet.name.trim().charAt(0).toUpperCase() || '?'}</span>
                 <span style={{ flex: 1, minWidth: 0 }}>
-                  <span style={{ display: 'block', fontWeight: 700, color: '#1a2e27' }}>{cabinet.relationship === 'self' && !ownerCabinetName(cabinet.name) ? 'My Cabinet' : `${cabinet.name}'s Cabinet`}</span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, color: '#1a2e27' }}>{cabinet.relationship === 'dog' ? <Paw size={14} /> : null}{label}</span>
                   <span style={{ display: 'block', fontSize: '0.72rem', color: '#6b756f' }}>{role} · {count} saved</span>
                 </span>
                 {cabinet.id === activeProfileId ? <span aria-hidden="true" style={{ color: BRAND_GREEN, fontWeight: 800 }}>✓</span> : null}
@@ -804,6 +799,18 @@ export default function CabinetScreen({
             <span style={{ display: 'block', fontWeight: 700, color: BRAND_GREEN }}>Add family member</span>
             <span style={{ display: 'block', fontSize: '0.72rem', color: '#6b756f' }}>2 adults max · unlimited kids under 18</span>
           </button>
+          <button type="button" onClick={() => { setMenuOpen(false); setDogOpen(true); }} style={{ width: '100%', background: 'transparent', border: 0, textAlign: 'left', padding: '0.35rem 0' }}>
+            <span style={{ display: 'block', fontWeight: 700, color: '#2b4254' }}>Add a dog</span>
+            <span style={{ display: 'block', fontSize: '0.72rem', color: '#6b756f' }}>A separate Cabinet for your dog&apos;s medicines &amp; supplements</span>
+          </button>
+          {deleteTarget ? (
+            <>
+              <div style={{ height: 1, background: '#e4ddd2', margin: '6px 0' }} />
+              <button type="button" onClick={() => { setMenuOpen(false); setDeleteOpen(true); }} style={{ width: '100%', background: 'transparent', border: 0, textAlign: 'left', padding: '0.45rem 0', color: '#c0392b', fontWeight: 750 }}>
+                Delete {deleteTarget.name}&apos;s Cabinet
+              </button>
+            </>
+          ) : null}
         </div>
       ) : null}
       {dogOpen && family.userId ? (
@@ -831,6 +838,14 @@ export default function CabinetScreen({
           masterExempt={masterExempt}
           onClose={() => setAddOpen(false)}
           onSaved={() => setAddOpen(false)}
+        />
+      ) : null}
+      {deleteOpen && activeProfileId ? (
+        <DeleteCabinetSheet
+          profileId={activeProfileId}
+          name={cabinets.find((cabinet) => cabinet.id === activeProfileId)?.name ?? ''}
+          onClose={() => setDeleteOpen(false)}
+          onDeleted={() => setDeleteOpen(false)}
         />
       ) : null}
       <div style={{ height: 1, background: '#e4ddd2', margin: '0.55rem 0 0.75rem' }} />

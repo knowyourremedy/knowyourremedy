@@ -5,11 +5,11 @@ import Link from 'next/link'
 import InstallAppBanner from '@/components/account/InstallAppBanner'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
-import { clearFamilySession, noteFamilyProfileDeleted, refreshFamily, renameFamilyProfile, saveSelfProfileName, updateDogProfile } from '@/lib/account/familyStore'
+import { clearFamilySession, refreshFamily, renameFamilyProfile, saveSelfProfileName, updateDogProfile } from '@/lib/account/familyStore'
 import { clearTips, queueGuide } from '@/lib/account/guideStore'
 import { openQuickGuide } from '@/components/app/QuickGuide'
 import { normalizeProfileName } from '@/lib/account/profileName'
-import { deleteProfileCabinet } from '@/lib/account/syncCabinetHistory'
+import { deleteHouseholdCabinet } from '@/lib/account/deleteHouseholdCabinet'
 import { clearLocalAccountData } from '@/lib/scan-preview/previewClient'
 import { supabase } from '@/lib/supabase'
 import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal'
@@ -667,11 +667,8 @@ function FamilyProfileCard({ userId, profile, onUpdate }: { userId: string; prof
 
   const handleDelete = async () => {
     if (!confirm(`Delete profile for ${profile.name}? This cannot be undone.`)) return
-    const { data } = await supabase.auth.getSession()
-    const token = data.session?.access_token
-    if (token) await deleteProfileCabinet(token, profile.id)
-    await supabase.from('family_profiles').delete().eq('id', profile.id)
-    noteFamilyProfileDeleted(profile.id)
+    const deleted = await deleteHouseholdCabinet(profile.id)
+    if (!deleted) return
     onUpdate()
   }
 
