@@ -20,6 +20,35 @@ assert.match(sql, /set search_path = public, pg_temp/);
 assert.doesNotMatch(sql, /alter table public\.rating_records/i);
 assert.doesNotMatch(sql, /drop policy if exists review_inbox_storage_insert/);
 
+const inviteFn = sql.slice(
+  sql.indexOf('create or replace function public.signup_invite_allowed'),
+  sql.indexOf('revoke all on function public.signup_invite_allowed'),
+);
+assert.match(inviteFn, /\bv_required boolean;/);
+assert.match(inviteFn, /\bv_masters text\[\];/);
+assert.match(inviteFn, /\bv_token text;/);
+assert.match(inviteFn, /invite\.token = v_token/);
+assert.doesNotMatch(inviteFn, /^\s+(required|masters|token|email)\s+/m);
+assert.doesNotMatch(inviteFn, /invite\.token = token\b/);
+
+const hookFn = sql.slice(
+  sql.indexOf('create or replace function public.hook_require_founding_invite'),
+  sql.indexOf('revoke all on function public.hook_require_founding_invite'),
+);
+assert.match(hookFn, /\bv_email text;/);
+assert.match(hookFn, /\bv_token text;/);
+assert.doesNotMatch(hookFn, /^\s+(email|token)\s+text;/m);
+
+const inviteLinkColumns = ['id', 'token', 'label', 'plan_status', 'created_by', 'created_at', 'used_by', 'used_by_email', 'used_at', 'revoked_at'];
+for (const block of [inviteFn, hookFn]) {
+  const declared = [...block.matchAll(/^\s+([a-z_][a-z0-9_]*)\s+/gm)].map((match) => match[1]);
+  for (const name of declared) {
+    if (inviteLinkColumns.includes(name)) {
+      throw new Error(`unqualified local variable ${name} matches an invite_links column`);
+    }
+  }
+}
+
 const readLabel = readFileSync('app/api/read-label/route.ts', 'utf8');
 assert.match(readLabel, /consumeRateLimit\(`read-label:\$\{userId\}`, 30\)/);
 assert.match(readLabel, /isMaster/);

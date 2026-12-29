@@ -79,36 +79,36 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  required boolean;
-  masters text[];
-  token text;
+  v_required boolean;
+  v_masters text[];
+  v_token text;
 begin
   select s.invite_required, s.master_emails
-    into required, masters
+    into v_required, v_masters
   from public.app_launch_settings s
   where s.id = 1;
 
-  if required is distinct from true then
+  if v_required is distinct from true then
     return true;
   end if;
 
   if p_email is not null and exists (
     select 1
-    from unnest(coalesce(masters, '{}')) as master_email
+    from unnest(coalesce(v_masters, '{}')) as master_email
     where lower(btrim(master_email)) = lower(btrim(p_email))
   ) then
     return true;
   end if;
 
-  token := nullif(btrim(coalesce(p_invite_token, '')), '');
-  if token is null then
+  v_token := nullif(btrim(coalesce(p_invite_token, '')), '');
+  if v_token is null then
     return false;
   end if;
 
   return exists (
     select 1
     from public.invite_links invite
-    where invite.token = token
+    where invite.token = v_token
       and invite.used_at is null
       and invite.revoked_at is null
   );
@@ -128,12 +128,12 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  email text;
-  token text;
+  v_email text;
+  v_token text;
 begin
-  email := event->'user'->>'email';
-  token := event->'user'->'user_metadata'->>'invite_token';
-  if public.signup_invite_allowed(email, token) then
+  v_email := event->'user'->>'email';
+  v_token := event->'user'->'user_metadata'->>'invite_token';
+  if public.signup_invite_allowed(v_email, v_token) then
     return '{}'::jsonb;
   end if;
   return jsonb_build_object(
