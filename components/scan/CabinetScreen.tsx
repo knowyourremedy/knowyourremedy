@@ -35,6 +35,9 @@ import { dogWeightCheckInDismissKey, dogWeightCheckInDue, dogWeightUpdatedToast 
 import { Paw } from '@/components/dog/DogStrip';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
 import DeleteCabinetSheet from './DeleteCabinetSheet';
+import EditChildBirthYear from '@/components/account/EditChildBirthYear';
+import { ChildAgePill } from '@/components/account/ChildAgeNotice';
+import { childAgeGuard, labelAgeMismatch } from '@/lib/account/childAge';
 
 function dogWeightCheckInDismissed(profileId: string): boolean {
   if (typeof window === 'undefined') return false;
@@ -549,6 +552,7 @@ export default function CabinetScreen({
   savedCounts,
   masterExempt = false,
   onToggleSaved,
+  onMoveToCabinet,
   onBlockingSheetChange,
 }: {
   saved: RatingRecord[];
@@ -566,6 +570,7 @@ export default function CabinetScreen({
   savedCounts?: Record<string, number>;
   masterExempt?: boolean;
   onToggleSaved?: (id: string) => boolean | 'picker';
+  onMoveToCabinet?: (id: string) => void;
   onBlockingSheetChange?: (open: boolean) => void;
 }) {
   const reduced = useReducedMotion();
@@ -576,11 +581,14 @@ export default function CabinetScreen({
   const [addOpen, setAddOpen] = useState(false);
   const [dogOpen, setDogOpen] = useState(false);
   const [editDog, setEditDog] = useState(false);
+  const [editChild, setEditChild] = useState(false);
   const [weightToast, setWeightToast] = useState<string | null>(null);
   const [dismissedCheckInId, setDismissedCheckInId] = useState<string | null>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const cabinets = family.profiles;
   const activeDog = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'dog') ?? null;
+  const activeChild = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'child') ?? null;
+  const childGuard = childAgeGuard(activeChild);
   const dogWeight = activeDog?.weight_lbs ?? null;
   const shownScans = useMemo(() => (activeDog ? presentDogScans(savedScans, dogWeight) : savedScans), [activeDog, dogWeight, savedScans]);
   const multi = cabinets.length >= 2;
@@ -589,7 +597,15 @@ export default function CabinetScreen({
   const [doors, setDoors] = useState(true);
   const [activeShelf, setActiveShelf] = useState<string | null>(null);
   const [openScan, setOpenScan] = useState<PreviouslyScannedItem | null>(null);
-  const shelves = useMemo(() => buildCabinetShelves(saved, shownScans), [saved, shownScans]);
+  const checkItems = useMemo(() => {
+    if (!childGuard || childGuard.age == null || childGuard.age >= 12) return [];
+    const products = saved.filter((record) => labelAgeMismatch(childGuard, record.minAge)).map((record) => ({ kind: 'product' as const, record }));
+    const scans = shownScans.filter((scan) => labelAgeMismatch(childGuard, catalog.find((record) => record.id === scan.id)?.minAge)).map((scan) => ({ kind: 'scan' as const, scan }));
+    return [...products, ...scans];
+  }, [catalog, childGuard, saved, shownScans]);
+  const shelfSaved = useMemo(() => saved.filter((record) => !checkItems.some((item) => item.kind === 'product' && item.record.id === record.id)), [checkItems, saved]);
+  const shelfScans = useMemo(() => shownScans.filter((scan) => !checkItems.some((item) => item.kind === 'scan' && item.scan.id === scan.id)), [checkItems, shownScans]);
+  const shelves = useMemo(() => buildCabinetShelves(shelfSaved, shelfScans), [shelfSaved, shelfScans]);
   const showJump = shelves.length >= 2 || cabinetJumpBarVisible(cabinetShelfRowCount(shelves));
   const activeId = shelves.some((shelf) => shelf.id === activeShelf) ? activeShelf : null;
 
@@ -604,9 +620,9 @@ export default function CabinetScreen({
   }, [weightToast]);
 
   useEffect(() => {
-    onBlockingSheetChange?.(dogOpen || addOpen || editDog || menuOpen || deleteOpen);
+    onBlockingSheetChange?.(dogOpen || addOpen || editDog || editChild || menuOpen || deleteOpen);
     return () => onBlockingSheetChange?.(false);
-  }, [dogOpen, addOpen, editDog, menuOpen, deleteOpen, onBlockingSheetChange]);
+  }, [dogOpen, addOpen, editDog, editChild, menuOpen, deleteOpen, onBlockingSheetChange]);
 
   useEffect(() => {
     if (reduced) {
@@ -757,6 +773,9 @@ export default function CabinetScreen({
             <button type="button" onClick={() => setEditDog(true)} style={{ background: 'transparent', border: 0, color: '#46627a', fontWeight: 700, fontSize: '0.78rem' }}>Edit</button>
           </>
         ) : null}
+        {activeChild && family.userId ? (
+          <button type="button" onClick={() => setEditChild(true)} style={{ background: 'transparent', border: 0, color: BRAND_GREEN, fontWeight: 700, fontSize: '0.78rem' }}>Edit</button>
+        ) : null}
         </div>
         {family.userId ? (
           <button type="button" onClick={() => setMenuOpen(true)} style={{
@@ -819,6 +838,14 @@ export default function CabinetScreen({
           }}
         />
       ) : null}
+      {childGuard?.birthYearMissing ? (
+        <div style={{ marginTop: 10, background: '#fff8ee', border: '1px solid #ead7bc', borderRadius: 12, padding: '0.7rem 0.8rem' }}>
+          <p style={{ margin: 0, color: '#5c4632', fontSize: '0.82rem', lineHeight: 1.4 }}>Add {childGuard.name}&apos;s birth year so we can check age labels. Grades stay the same.</p>
+          {family.userId ? (
+            <button type="button" onClick={() => setEditChild(true)} style={{ marginTop: 6, background: 'transparent', border: 0, padding: 0, color: BRAND_GREEN, fontWeight: 750, fontSize: '0.8rem' }}>Add birth year</button>
+          ) : null}
+        </div>
+      ) : null}
       {weightToast ? (
         <div role="status" style={{ marginTop: 10, background: '#2d4a3e', color: '#fff', borderRadius: 10, padding: '0.65rem 0.8rem', fontSize: '0.82rem', fontWeight: 600 }}>
           {weightToast}
@@ -879,6 +906,15 @@ export default function CabinetScreen({
           weightLbs={activeDog.weight_lbs ?? null}
           isGrowing={activeDog.is_growing === true}
           onClose={() => setEditDog(false)}
+        />
+      ) : null}
+      {editChild && activeChild && family.userId ? (
+        <EditChildBirthYear
+          userId={family.userId}
+          profileId={activeChild.id}
+          name={activeChild.name}
+          birthYear={activeChild.birth_year ?? null}
+          onClose={() => setEditChild(false)}
         />
       ) : null}
       {addOpen && family.userId ? (
@@ -961,8 +997,33 @@ export default function CabinetScreen({
           </div>
         </div>
       ) : null}
+      {checkItems.length > 0 && childGuard?.age != null ? (
+        <section style={{ margin: '0 0 12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <h2 style={{ margin: 0, fontSize: '0.95rem', color: '#8f2a24' }}>{`Check these · ${checkItems.length}`}</h2>
+          {checkItems.map((item) => {
+            const id = item.kind === 'product' ? item.record.id : item.scan.id;
+            const titleText = item.kind === 'product' ? item.record.productName : cabinetScanFace(item.scan).productName;
+            const verdict = item.kind === 'product' ? item.record.verdict : item.scan.verdict;
+            const notRated = item.kind === 'product' ? item.record.honestNote === 'Not rated yet' : item.scan.honestNote === 'Not rated yet';
+            const badge = cabinetVerdictStyle(verdict, notRated);
+            return (
+              <article key={id} style={{ opacity: 0.72, background: '#fff', border: '1.5px solid #C62828', borderLeft: '5px solid #C62828', borderRadius: 12, padding: '0.7rem 0.75rem' }}>
+                <button type="button" onClick={() => item.kind === 'product' ? onOpenProduct(item.record.id) : setOpenScan(item.scan)} style={{ display: 'block', width: '100%', background: 'transparent', border: 0, padding: 0, textAlign: 'left', fontFamily: 'inherit', cursor: 'pointer' }}>
+                  <span style={{ display: 'block', fontWeight: 750, color: '#1a2e27' }}>{titleText}</span>
+                  <span style={{ display: 'inline-block', marginTop: 6, background: '#eceae6', color: '#6b756f', border: '1px solid #d5d1cb', borderRadius: 999, padding: '2px 8px', fontSize: '0.66rem', fontWeight: 750 }}>{badge.label}</span>
+                </button>
+                <div style={{ marginTop: 8 }}><ChildAgePill age={childGuard.age ?? 0} cabinet name={childGuard.name} /></div>
+                <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+                  <button type="button" onClick={() => onMoveToCabinet?.(id)} style={{ flex: 1, background: '#fff', border: '1px solid #C62828', color: '#C62828', borderRadius: 10, padding: '0.45rem', fontWeight: 750, fontFamily: 'inherit' }}>Move to another Cabinet</button>
+                  <button type="button" onClick={() => onUnsave(id)} style={{ flex: 1, background: '#fff', border: '1px solid #d7cebe', color: '#5c4632', borderRadius: 10, padding: '0.45rem', fontWeight: 750, fontFamily: 'inherit' }}>Remove</button>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      ) : null}
       <OakFrame>
-          {shelves.length === 0 ? (
+          {shelves.length === 0 && checkItems.length === 0 ? (
             <div style={{ padding: '0.85rem 0.7rem 0.35rem' }}>
               <EmptyBay />
               <EmptyBay openHeight={156}>

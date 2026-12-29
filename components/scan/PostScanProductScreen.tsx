@@ -7,6 +7,8 @@ import {
   VERDICT_SUBLINES,
   VERDICT_TYPE_COLORS,
 } from '@/lib/clean-picks/verdictLabels';
+import { ChildAgeAlert, ChildAgeUnknownNote, useChildAgeGuard } from '@/components/account/ChildAgeNotice';
+import { labelAgeMismatch, labelAgeUnknown } from '@/lib/account/childAge';
 import type { ActiveIngredient, ActiveSafetyFlag, ProductImage, RatingRecord, RiskLevel } from '@/lib/ratingRecord';
 import { fetchRatingById } from '@/lib/ratings/supabaseRatings';
 import { loadBestDeal } from '@/lib/deals/loadDeals';
@@ -66,6 +68,7 @@ type Props = {
   dogNotRated?: boolean;
   dogDoseNote?: string | null;
   dogMultiNote?: string | null;
+  childGuard?: import('@/lib/account/childAge').ChildAgeGuard | null;
   dogCards?: Record<string, {
     name: string;
     role: string;
@@ -1107,7 +1110,10 @@ export default function PostScanProductScreen({
   dogDoseNote = null,
   dogMultiNote = null,
   dogCards,
+  childGuard: childGuardProp = null,
 }: Props) {
+  const activeChildGuard = useChildAgeGuard();
+  const childGuard = childGuardProp ?? activeChildGuard;
   const [savedLocal, setSavedLocal] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [starBounce, setStarBounce] = useState(false);
@@ -1266,6 +1272,8 @@ export default function PostScanProductScreen({
         </div>
       ) : null}
       <div style={{ flex: 1, minHeight: 0, overflow: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      {!dogMode && labelAgeMismatch(childGuard, record.minAge) && childGuard?.age != null ? <ChildAgeAlert name={childGuard.name} age={childGuard.age} /> : null}
+      {!dogMode && labelAgeUnknown(childGuard, record.minAge) && childGuard ? <ChildAgeUnknownNote name={childGuard.name} /> : null}
       <div style={{
         display: 'grid',
         gridTemplateColumns: '44px 1fr 44px',

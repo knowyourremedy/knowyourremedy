@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ChangeEvent, type CSSProperties, type MouseEvent } from 'react';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
+import { ChildAgeUnknownNote, useChildAgeGuard } from '@/components/account/ChildAgeNotice';
+import { labelAgeUnknown } from '@/lib/account/childAge';
 import {
   VERDICT_COLORS,
   VERDICT_LABELS,
@@ -292,6 +294,7 @@ export default function InstantGradeFlow({
   onToggleSaved?: (id: string) => boolean | 'picker';
   dogMode?: boolean;
   dogWeightLbs?: number | null;
+  childGuard?: import('@/lib/account/childAge').ChildAgeGuard | null;
   onDogProduct?: (productName: string, brandName?: string) => void;
 }) {
   const frozenDog = useRef({ dogMode: dogModeProp }).current;
@@ -1013,6 +1016,7 @@ export function InstantGradeResult({
   dogMode = false,
   humanProduct = false,
 }: {
+  childGuard?: import('@/lib/account/childAge').ChildAgeGuard | null;
   upc: string;
   verdict: Verdict | null;
   blocked: string[];
@@ -1036,11 +1040,13 @@ export function InstantGradeResult({
   humanProduct?: boolean;
 }) {
   const similar = !verdict && !confirmCandidate && identity ? similarCleanOrUsable(catalog, identity) : [];
+  const activeChildGuard = useChildAgeGuard();
   return (
     <div style={scroll}>
       <style>{GRADE_BUTTON_CSS}</style>
       <button type="button" onClick={onBack} style={textButton}>Back</button>
       <div style={resultCard}>
+        {!dogMode && !humanProduct && !confirmCandidate && labelAgeUnknown(activeChildGuard, null) && activeChildGuard ? <ChildAgeUnknownNote name={activeChildGuard.name} /> : null}
         {userFrontSrc(photos?.front) ? <img src={userFrontSrc(photos?.front)} alt="" style={frontPhoto} /> : null}
         {title ? <h2 style={productTitle}>{canonicalGradeTitle(title)}</h2> : null}
         <p style={upcLine}>{upc}</p>

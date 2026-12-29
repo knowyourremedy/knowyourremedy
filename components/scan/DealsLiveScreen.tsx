@@ -12,6 +12,8 @@ import { offerHelper, offerLabel } from '@/lib/deals/offers';
 import { dealUseLabel } from '@/lib/deals/useLabel';
 import { bestEffectivePct, brandStoreLine, brandStores, categoryCounts, keyText, rankCabinetDeals, rankCleanDeals, rankTopDeals, type DealSignals } from '@/lib/deals/rankDeals';
 import type { DealOffer, DealProduct, DealPromo, FeedItem, RankedDeal } from '@/lib/deals/types';
+import { ChildAgePill, useChildAgeGuard } from '@/components/account/ChildAgeNotice';
+import { labelAgeMismatch, sortAgeMismatchesLast } from '@/lib/account/childAge';
 const GREEN = '#2d4a3e';
 const BLUE = '#1D4ED8';
 const CANVAS = '#f1ece2';
@@ -177,6 +179,12 @@ function DealChevron() {
   );
 }
 
+function DealAgePill({ minAge }: { minAge?: number }) {
+  const guard = useChildAgeGuard();
+  if (guard?.age == null || !labelAgeMismatch(guard, minAge)) return null;
+  return <ChildAgePill age={guard.age} />;
+}
+
 function DealCard({
   row,
   showGrade,
@@ -251,6 +259,7 @@ function DealCard({
               {usable ? 'Usable' : 'Clean'}
             </span>
           ) : null}
+          <DealAgePill minAge={row.product.minAge} />
         </div>
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
@@ -502,6 +511,7 @@ function BrandDealRow({
             </div>
             {onOpen ? <DealChevron /> : null}
           </div>
+          <DealAgePill minAge={row.product.minAge} />
           {usedFor ? (
             <div style={usePillStyle}>{usedFor}</div>
           ) : null}
@@ -582,7 +592,8 @@ function BrandDealCard({
   onOpen?: (id: string) => void;
   highlightId?: string | null;
 }) {
-  const products = item.products;
+  const childGuard = useChildAgeGuard();
+  const products = sortAgeMismatchesLast(item.products, (row) => row.product.minAge, childGuard);
   const count = products.length;
   const targetIndex = highlightId ? products.findIndex((row) => row.product.id === highlightId) : -1;
   const [open, setOpen] = useState(targetIndex >= 0);
@@ -850,8 +861,17 @@ export default function DealsLiveScreen({
   const pickedRows = snapshot?.picked ?? [];
   const topItems = snapshot?.top ?? [];
   const categories = categoryCounts(chip === 'picked' ? pickedRows : feedProducts(topItems));
-  const shownPicked = category ? pickedRows.filter((row) => row.product.category === category) : pickedRows;
-  const shownTop = category ? topItems.flatMap((item) => filterFeed(item, category)) : topItems;
+  const childGuard = useChildAgeGuard();
+  const shownPicked = sortAgeMismatchesLast(category ? pickedRows.filter((row) => row.product.category === category) : pickedRows, (row) => row.product.minAge, dog ? null : childGuard);
+  const topFeed = category ? topItems.flatMap((item) => filterFeed(item, category)) : topItems;
+  const shownTop = [
+    ...topFeed.filter((item) => item.kind === 'brand'),
+    ...sortAgeMismatchesLast(
+      topFeed.filter((item): item is Extract<FeedItem, { kind: 'product' }> => item.kind === 'product'),
+      (item) => item.deal.product.minAge,
+      dog ? null : childGuard,
+    ),
+  ];
   const affiliate = feedProducts(topItems).some((row) => row.offer.isAffiliate)
     || (snapshot?.onSale ?? []).some((row) => row.offer.isAffiliate)
     || (snapshot?.similar ?? []).some((row) => row.offer.isAffiliate);

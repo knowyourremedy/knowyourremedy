@@ -36,6 +36,8 @@ import PostScanProductScreen from './PostScanProductScreen';
 import DogSavedScanScreen from './DogSavedScanScreen';
 import { isDogRecordId } from '@/lib/scan/dog/dogRecord';
 import { presentDogScan, presentDogScans } from '@/lib/scan/dog/dogScanGrade';
+import { useChildAgeGuard } from '@/components/account/ChildAgeNotice';
+import { sortAgeMismatchesLast } from '@/lib/account/childAge';
 
 const CANVAS = '#f1ece2';
 const GREEN = '#2d4a3e';
@@ -139,7 +141,9 @@ export default function HistoryScreen({
       }
     }
   }, [rows, shownScanned, viewed]);
-  const visible = filter ? rows.filter((row) => historyResult(row) === filter) : rows;
+  const childGuard = useChildAgeGuard();
+  const filtered = filter ? rows.filter((row) => historyResult(row) === filter) : rows;
+  const visible = sortAgeMismatchesLast(filtered, (row) => row.kind === 'product' ? row.record.minAge : findRecord(row.item.id)?.minAge, childGuard);
   const selecting = selectMode && rows.length > 0;
   const selectedVisible = visible.filter((row) => selectedIds.has(historyRowKey(row)));
   const allVisibleSelected = visible.length > 0 && selectedVisible.length === visible.length;

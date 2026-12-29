@@ -18,6 +18,14 @@ export type FamilyProfile = FamilyProfileRow & {
 };
 
 let growingColumnsReady = false;
+let proofFamilyHold = false;
+
+/** Local UI proof only. The app never calls this. */
+export function seedFamilyForProof(userId: string, profiles: FamilyProfile[], activeId: string) {
+  proofFamilyHold = true;
+  snapshot = { ready: true, userId, profiles, activeId, loadFailed: false, retriesExhausted: false };
+  emit();
+}
 
 export function dogGrowingColumnsReady(): boolean {
   return growingColumnsReady;
@@ -279,6 +287,7 @@ async function fetchFamilyProfiles(userId: string): Promise<{ profiles: FamilyPr
 }
 
 async function refreshFamilyNow(userId: string | null, generation: number, attempt = 0): Promise<void> {
+  if (proofFamilyHold) return;
   if (!userId) {
     if (generation === loadGeneration) clearFamilySession(snapshot.userId);
     return;
@@ -350,6 +359,20 @@ export async function saveSelfProfileName(userId: string, rawName: string): Prom
   await refreshFamily(userId);
   chooseFamilyProfile(data.id);
   return data.id;
+}
+
+export async function updateChildBirthYear(userId: string, profileId: string, birthYear: number): Promise<boolean> {
+  const year = new Date().getFullYear();
+  if (!Number.isInteger(birthYear) || birthYear < year - 17 || birthYear > year) return false;
+  const { error } = await supabase
+    .from('family_profiles')
+    .update({ birth_year: birthYear })
+    .eq('id', profileId)
+    .eq('user_id', userId)
+    .eq('relationship', 'child');
+  if (error) return false;
+  await refreshFamily(userId);
+  return true;
 }
 
 export async function renameFamilyProfile(userId: string, profileId: string, rawName: string): Promise<string | null> {
