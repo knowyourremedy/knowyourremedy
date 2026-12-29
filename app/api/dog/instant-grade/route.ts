@@ -53,6 +53,8 @@ export async function POST(request: Request) {
   const verdict = VERDICTS.has(verdictRaw) ? verdictRaw : null;
   const unknown = linesOf(form.get('unknownTokens'));
   const inactiveLines = linesOf(form.get('inactiveLines'));
+  const activeLines = linesOf(form.get('factsLines'));
+  const panelLines = [...activeLines, ...inactiveLines];
 
   const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
   const recent = await admin
@@ -148,7 +150,7 @@ export async function POST(request: Request) {
     pack_count: packCount || null,
     form: formName || null,
     category: category || null,
-    inactive_lines: inactiveLines,
+    inactive_lines: panelLines,
     front_photo_path: paths.front,
     ingredients_photo_path: paths.ingredients,
     facts_photo_path: paths.facts,
@@ -170,7 +172,7 @@ export async function POST(request: Request) {
     profile_id: profileId,
     product_name: productName,
     brand_name: brand || null,
-    inactive_lines: inactiveLines,
+    inactive_lines: panelLines,
     verdict,
     front_photo_path: paths.front,
     ingredients_photo_path: paths.ingredients,
@@ -188,6 +190,12 @@ export async function POST(request: Request) {
   }
   if (inbox.error) {
     return Response.json({ error: 'The photos could not be saved.' }, { status: missingRelation(inbox.error) ? 503 : 500 });
+  }
+  if (!tally.error) {
+    const linked = await admin.from('dog_instant_grade_tally').update({ latest_inbox_id: id }).eq('user_id', user.id).eq('dedupe_key', dedupe);
+    if (linked.error && !/latest_inbox_id|column/i.test(linked.error.message)) {
+      console.error('dog tally inbox link was not saved', linked.error.message);
+    }
   }
 
   return Response.json({ ok: true, dog: true, id });

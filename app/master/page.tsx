@@ -12,6 +12,7 @@ import MasterTrendsPanel from '@/components/master/MasterTrendsPanel';
 import { lastUsedLine } from '@/lib/account/lastActive';
 import InviteAckNote from '@/components/master/InviteAckNote';
 import BarcodeLinkQueue from '@/components/master/BarcodeLinkQueue';
+import ShopperPhotoViewer, { reviewPhotos } from '@/components/master/ShopperPhotoViewer';
 import AutoLinkedBarcodes from '@/components/master/AutoLinkedBarcodes';
 import { supabase } from '@/lib/supabase';
 
@@ -44,6 +45,9 @@ type TallyRow = {
   inactive_lines?: string[] | null;
   front_photo_path?: string | null;
   front_photo_url?: string | null;
+  ingredients_photo_path?: string | null;
+  facts_photo_path?: string | null;
+  photos?: { front: string | null; ingredients: string | null; facts: string | null };
   product_name: string;
   brand_name: string | null;
   last_verdict: string | null;
@@ -121,6 +125,7 @@ export default function MasterInvitesPage() {
   const [tally, setTally] = useState<TallyRow[]>([]);
   const [reviewRow, setReviewRow] = useState<TallyRow | null>(null);
   const [dogReview, setDogReview] = useState<DogReviewSeed | null>(null);
+  const [inboxViewer, setInboxViewer] = useState<{ title: string; code: string; photos: ReturnType<typeof reviewPhotos>; startIndex: number } | null>(null);
   const [tokens, setTokens] = useState<TokenRow[]>([]);
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [counts, setCounts] = useState({ tally: 0, tokens: 0, feedback: 0, links: 0, autoLinks: 0, dogTally: 0, dogTokens: 0, dogInbox: 0 });
@@ -541,6 +546,7 @@ export default function MasterInvitesPage() {
                     lines: ((row as TallyRow & { inactive_lines?: string[] | null }).inactive_lines ?? []).join('\n'),
                     frontPhotoPath: (row as TallyRow & { front_photo_path?: string | null }).front_photo_path ?? null,
                     frontUrl: (row as TallyRow & { front_photo_url?: string | null }).front_photo_url ?? null,
+                    photos: (row as TallyRow).photos ?? { front: (row as TallyRow).front_photo_url ?? null, ingredients: null, facts: null },
                   });
                 }} className={`mt-3 px-3 py-1.5 rounded-full text-xs font-semibold text-white ${species === 'dog' ? 'bg-[#2d4a3e]' : 'bg-[#1D4ED8]'}`}>
                   {row.status === 'added' ? 'Review' : 'Review & Add'}
@@ -604,16 +610,19 @@ export default function MasterInvitesPage() {
                   lines: (row.inactive_lines ?? []).join('\n'),
                   frontPhotoPath: row.front_photo_path ?? null,
                   frontUrl: row.photos?.front ?? null,
+                  photos: row.photos ?? { front: null, ingredients: null, facts: null },
                 })} className="mt-3 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2d4a3e] text-white">
                   Review & Add
                 </button>
                 <p className="text-[#5c665f] mt-1">{new Date(row.created_at).toLocaleString()}</p>
                 {row.inactive_lines?.length ? <p className="mt-2 whitespace-pre-wrap">{row.inactive_lines.join(', ')}</p> : null}
                 <div className="flex gap-2 mt-3 overflow-x-auto">
-                  {(['front', 'ingredients', 'facts'] as const).map((key) => row.photos?.[key] ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={key} src={row.photos[key] ?? ''} alt="" className="h-24 w-24 object-contain rounded-lg bg-[#f4f1ea]" />
-                  ) : null)}
+                  {reviewPhotos(row.photos).map((photo, index) => (
+                    <button key={photo.label} type="button" onClick={() => setInboxViewer({ title: row.product_name || 'Dog scan', code: row.barcode ?? '', photos: reviewPhotos(row.photos), startIndex: index })} className="border-0 bg-transparent p-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={photo.url} alt="" className="h-24 w-24 object-contain rounded-lg bg-[#f4f1ea]" />
+                    </button>
+                  ))}
                 </div>
                 <StatusButtons current={row.status} options={['inbox', 'reviewed', 'ignored']} onPick={(status) => void setStatus('/api/master/dog-inbox', row.id, row.status, status, async () => {
                   const rows = await loadQueue('/api/master/dog-inbox', inboxFilter);
@@ -647,6 +656,7 @@ export default function MasterInvitesPage() {
           </QueuePanel>
         ) : null}
         <p className="mt-6 text-sm"><Link href={species === 'dog' ? '/master/compare-readers?species=dog' : '/master/compare-readers'} className="text-[#2d4a3e] underline">Compare readers</Link></p>
+        {inboxViewer ? <ShopperPhotoViewer title={inboxViewer.title} code={inboxViewer.code} photos={inboxViewer.photos} startIndex={inboxViewer.startIndex} onClose={() => setInboxViewer(null)} /> : null}
         {dogReview ? (
           <DogReviewSheet
             seed={dogReview}
