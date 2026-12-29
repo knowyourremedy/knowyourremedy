@@ -28,11 +28,22 @@ export async function GET(request: Request) {
   const status = new URL(request.url).searchParams.get('status')?.trim() ?? '';
   let query = admin
     .from('dog_review_inbox')
-    .select('id, product_name, brand_name, inactive_lines, verdict, front_photo_path, ingredients_photo_path, facts_photo_path, status, created_at')
+    .select('id, product_name, brand_name, barcode, pack_count, form, category, inactive_lines, verdict, front_photo_path, ingredients_photo_path, facts_photo_path, status, created_at')
     .order('created_at', { ascending: false })
     .limit(200);
   if (status && STATUSES.has(status)) query = query.eq('status', status);
-  const { data, error } = await query;
+  let { data, error } = await query;
+  if (error && /barcode|pack_count|column/i.test(error.message)) {
+    let fallback = admin
+      .from('dog_review_inbox')
+      .select('id, product_name, brand_name, inactive_lines, verdict, front_photo_path, ingredients_photo_path, facts_photo_path, status, created_at')
+      .order('created_at', { ascending: false })
+      .limit(200);
+    if (status && STATUSES.has(status)) fallback = fallback.eq('status', status);
+    const plain = await fallback;
+    data = (plain.data ?? []).map((row) => ({ ...row, barcode: null, pack_count: null, form: null, category: null }));
+    error = plain.error;
+  }
   if (error) return Response.json({ error: 'The dog review inbox is not ready yet.' }, { status: 503 });
   const rows = [];
   for (const row of data ?? []) {

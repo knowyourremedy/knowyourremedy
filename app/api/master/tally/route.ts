@@ -10,13 +10,27 @@ export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const status = params.get('status')?.trim() ?? '';
   if (params.get('species') === 'dog') {
-    let dogQuery = admin.from('dog_instant_grade_tally').select('id, product_name, brand_name, last_verdict, scan_count, status, last_seen_at').order('scan_count', { ascending: false }).limit(500);
+    let dogQuery = admin.from('dog_instant_grade_tally').select('id, product_name, brand_name, barcode, pack_count, form, category, inactive_lines, front_photo_path, ingredients_photo_path, facts_photo_path, latest_payload, last_verdict, scan_count, status, last_seen_at').order('scan_count', { ascending: false }).limit(500);
     if (status && STATUSES.has(status)) dogQuery = dogQuery.eq('status', status);
     const dog = await dogQuery;
+    if (dog.error && /barcode|pack_count|latest_payload|column/i.test(dog.error.message)) {
+      let fallback = admin.from('dog_instant_grade_tally').select('id, product_name, brand_name, last_verdict, scan_count, status, last_seen_at').order('scan_count', { ascending: false }).limit(500);
+      if (status && STATUSES.has(status)) fallback = fallback.eq('status', status);
+      const plain = await fallback;
+      if (plain.error) return Response.json({ error: 'The dog tally is not ready yet.' }, { status: 503 });
+      return Response.json({ rows: (plain.data ?? []).map((row) => ({ ...row, barcode: null, latest_payload: null })) });
+    }
     if (dog.error) return Response.json({ error: 'The dog tally is not ready yet.' }, { status: 503 });
-    return Response.json({
-      rows: (dog.data ?? []).map((row) => ({ ...row, barcode: null, latest_payload: null })),
-    });
+    const rows = [];
+    for (const row of dog.data ?? []) {
+      let frontUrl: string | null = null;
+      if (row.front_photo_path) {
+        const signed = await admin.storage.from('review-inbox').createSignedUrl(row.front_photo_path, 600);
+        frontUrl = signed.data?.signedUrl ?? null;
+      }
+      rows.push({ ...row, front_photo_url: frontUrl });
+    }
+    return Response.json({ rows });
   }
   const columns = 'id, barcode, product_name, brand_name, last_verdict, scan_count, status, last_seen_at';
   let query = admin.from('instant_grade_tally').select(`${columns}, latest_payload`).order('scan_count', { ascending: false }).limit(500);

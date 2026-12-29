@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { AppShell } from '@/components/app/AppChrome';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import TallyReviewSheet from '@/components/master/TallyReviewSheet';
+import DogReviewSheet, { type DogReviewSeed } from '@/components/master/DogReviewSheet';
+import { masterGradeLabel } from '@/lib/master/gradeLabel';
 import MasterDealsPanel from '@/components/master/MasterDealsPanel';
 import MasterTrendsPanel from '@/components/master/MasterTrendsPanel';
 import { lastUsedLine } from '@/lib/account/lastActive';
@@ -36,6 +38,12 @@ type LaunchSignup = {
 type TallyRow = {
   id: string;
   barcode: string | null;
+  pack_count?: string | null;
+  form?: string | null;
+  category?: string | null;
+  inactive_lines?: string[] | null;
+  front_photo_path?: string | null;
+  front_photo_url?: string | null;
   product_name: string;
   brand_name: string | null;
   last_verdict: string | null;
@@ -56,6 +64,11 @@ type DogInboxRow = {
   id: string;
   product_name: string | null;
   brand_name: string | null;
+  barcode?: string | null;
+  pack_count?: string | null;
+  form?: string | null;
+  category?: string | null;
+  front_photo_path?: string | null;
   inactive_lines: string[];
   verdict: string | null;
   status: string;
@@ -107,6 +120,7 @@ export default function MasterInvitesPage() {
   const [feedbackFilter, setFeedbackFilter] = useState('new');
   const [tally, setTally] = useState<TallyRow[]>([]);
   const [reviewRow, setReviewRow] = useState<TallyRow | null>(null);
+  const [dogReview, setDogReview] = useState<DogReviewSeed | null>(null);
   const [tokens, setTokens] = useState<TokenRow[]>([]);
   const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [counts, setCounts] = useState({ tally: 0, tokens: 0, feedback: 0, links: 0, autoLinks: 0, dogTally: 0, dogTokens: 0, dogInbox: 0 });
@@ -505,17 +519,29 @@ export default function MasterInvitesPage() {
               setTallyFilter(value);
               void loadQueue('/api/master/tally', value).then((rows) => { if (rows) setTally(rows as TallyRow[]); });
             }}
-            onExport={() => downloadCsv('instant-grade-tally.csv', ['product', 'brand', 'barcode', 'verdict', 'scans', 'status'], tally.map((row) => [row.product_name, row.brand_name ?? '', row.barcode ?? '', row.last_verdict ?? '', String(row.scan_count), row.status]))}
+            onExport={() => downloadCsv(species === 'dog' ? 'dog-instant-grade-tally.csv' : 'instant-grade-tally.csv', ['product', 'brand', 'barcode', 'verdict', 'scans', 'status'], tally.map((row) => [row.product_name, row.brand_name ?? '', row.barcode ?? '', masterGradeLabel(row.last_verdict), String(row.scan_count), row.status]))}
           >
             {tally.map((row) => (
               <li key={row.id} className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm">
                 <p className="font-semibold">{row.product_name}</p>
-                <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'} · {row.barcode || 'No barcode'} · {row.last_verdict || 'ungraded'} · {row.scan_count} scans</p>
-                {species === 'human' ? (
-                <button type="button" onClick={() => setReviewRow(row)} className="mt-3 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D4ED8] text-white">
+                <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'} · {row.barcode || 'No barcode'} · {masterGradeLabel(row.last_verdict)} · {row.scan_count} scans</p>
+                <button type="button" onClick={() => {
+                  if (species === 'human') setReviewRow(row);
+                  else setDogReview({
+                    tallyId: row.id,
+                    brand: row.brand_name ?? '',
+                    name: row.product_name,
+                    barcode: row.barcode ?? '',
+                    form: (row as TallyRow & { form?: string | null }).form ?? '',
+                    sizeOrCount: (row as TallyRow & { pack_count?: string | null }).pack_count ?? '',
+                    category: (row as TallyRow & { category?: string | null }).category ?? '',
+                    lines: ((row as TallyRow & { inactive_lines?: string[] | null }).inactive_lines ?? []).join('\n'),
+                    frontPhotoPath: (row as TallyRow & { front_photo_path?: string | null }).front_photo_path ?? null,
+                    frontUrl: (row as TallyRow & { front_photo_url?: string | null }).front_photo_url ?? null,
+                  });
+                }} className="mt-3 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D4ED8] text-white">
                   {row.status === 'added' ? 'Review' : 'Review & Add'}
                 </button>
-                ) : null}
                 <StatusButtons current={row.status} options={['new', 'added', 'ignored']} onPick={(status) => void setStatus('/api/master/tally', row.id, row.status, status, async () => {
                   const rows = await loadQueue('/api/master/tally', tallyFilter);
                   if (rows) setTally(rows as TallyRow[]);
@@ -555,12 +581,26 @@ export default function MasterInvitesPage() {
               setInboxFilter(value);
               void loadQueue('/api/master/dog-inbox', value).then((rows) => { if (rows) setInbox(rows as DogInboxRow[]); });
             }}
-            onExport={() => downloadCsv('dog-review-inbox.csv', ['when', 'product', 'brand', 'verdict', 'status'], inbox.map((row) => [row.created_at, row.product_name ?? '', row.brand_name ?? '', row.verdict ?? '', row.status]))}
+            onExport={() => downloadCsv('dog-review-inbox.csv', ['when', 'product', 'brand', 'verdict', 'status'], inbox.map((row) => [row.created_at, row.product_name ?? '', row.brand_name ?? '', masterGradeLabel(row.verdict), row.status]))}
           >
             {inbox.map((row) => (
               <li key={row.id} className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm">
                 <p className="font-semibold">{row.product_name || 'Dog scan'}</p>
-                <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'} · {row.verdict || 'ungraded'}</p>
+                <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'} · {masterGradeLabel(row.verdict)}</p>
+                <button type="button" onClick={() => setDogReview({
+                  inboxId: row.id,
+                  brand: row.brand_name ?? '',
+                  name: row.product_name ?? '',
+                  barcode: row.barcode ?? '',
+                  form: row.form ?? '',
+                  sizeOrCount: row.pack_count ?? '',
+                  category: row.category ?? '',
+                  lines: (row.inactive_lines ?? []).join('\n'),
+                  frontPhotoPath: row.front_photo_path ?? null,
+                  frontUrl: row.photos?.front ?? null,
+                })} className="mt-3 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D4ED8] text-white">
+                  Review & Add
+                </button>
                 <p className="text-[#5c665f] mt-1">{new Date(row.created_at).toLocaleString()}</p>
                 {row.inactive_lines?.length ? <p className="mt-2 whitespace-pre-wrap">{row.inactive_lines.join(', ')}</p> : null}
                 <div className="flex gap-2 mt-3 overflow-x-auto">
@@ -601,6 +641,16 @@ export default function MasterInvitesPage() {
           </QueuePanel>
         ) : null}
         <p className="mt-6 text-sm"><Link href="/master/compare-readers" className="text-[#2d4a3e] underline">Compare readers</Link></p>
+        {dogReview ? (
+          <DogReviewSheet
+            seed={dogReview}
+            onClose={() => setDogReview(null)}
+            onAdded={() => {
+              void loadQueue('/api/master/dog-inbox', inboxFilter).then((rows) => { if (rows) setInbox(rows as DogInboxRow[]); });
+              void loadQueue('/api/master/tally', tallyFilter, 'dog').then((rows) => { if (rows) setTally(rows as TallyRow[]); });
+            }}
+          />
+        ) : null}
         {reviewRow ? (
           <TallyReviewSheet
             row={reviewRow}
