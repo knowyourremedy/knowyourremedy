@@ -1,3 +1,4 @@
+import { consumeRateLimit, RATE_LIMIT_MESSAGE, requestIp } from '@/lib/server/rateLimit';
 import { adminClient, bearerUser } from '@/lib/supabase/serverAuth';
 
 const CATEGORIES = new Set(['feedback', 'bug', 'correction', 'other']);
@@ -14,6 +15,8 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Write between 8 and 2000 characters.' }, { status: 400 });
   }
   const user = await bearerUser(request);
+  const allowed = await consumeRateLimit(`feedback:${user?.id ?? requestIp(request)}`, 10);
+  if (!allowed) return Response.json({ error: RATE_LIMIT_MESSAGE }, { status: 429 });
   const userEmail = user?.email || typedEmail || null;
   const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
   if (user?.id || userEmail) {

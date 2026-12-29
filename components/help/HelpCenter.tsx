@@ -33,8 +33,8 @@ const FAQS: { q: string; a: string }[] = [
     a: 'Early member rate: $10 a YEAR — locked in as long as you stay subscribed. It starts with a 7-day free trial. You can cancel anytime.',
   },
   {
-    q: 'How do I reset my password?',
-    a: 'On the Log In tab, enter your email and tap Forgot your password? The email link opens a page where you set a new password. Signed in, use Change password in Account Settings.',
+    q: 'How do I sign in?',
+    a: 'Enter your email and we send a 6-digit code. Type that code in. If it does not arrive, check spam or tap to resend. There is no password to remember.',
   },
   {
     q: 'What happens to my camera and photos?',
@@ -95,7 +95,9 @@ export default function HelpCenter() {
       });
       const body = await response.json().catch(() => ({})) as { error?: string };
       if (!response.ok) {
-        setError(body.error || 'Could not send that note.');
+        setError(response.status === 429
+          ? 'Too many tries. Please wait a bit and try again.'
+          : (body.error || 'Could not send that note.'));
         return;
       }
       setMessage('');

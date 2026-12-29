@@ -57,12 +57,6 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
   const [cancelPrompt, setCancelPrompt] = useState(false)
   const [isAdmin, setIsAdmin] = useState(false)
   const [inviteNote, setInviteNote] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
-  const [nextPassword, setNextPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
-  const [passwordSaving, setPasswordSaving] = useState(false)
-  const [passwordError, setPasswordError] = useState('')
-  const [passwordSaved, setPasswordSaved] = useState('')
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [deleteText, setDeleteText] = useState('')
   const [deleteError, setDeleteError] = useState('')
@@ -241,7 +235,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
                 📧 Verify your email
               </p>
               <p className="text-xs text-[#5c4a1f] leading-relaxed">
-                Verify your email so we can help you recover your account if you forget your password.
+                Verify your email so we can send your 6-digit sign-in codes.
               </p>
             </div>
             <div className="flex items-center gap-2 flex-shrink-0">
@@ -438,75 +432,9 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
               Help
             </a>
             <div>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowPassword((open) => !open)
-                  setPasswordError('')
-                  setPasswordSaved('')
-                }}
-                className="w-full px-4 py-3 text-left text-sm text-[#1a1a1a] hover:bg-[#fafaf7] transition-colors"
-              >
-                Change password
-              </button>
-              {showPassword ? (
-                <form
-                  className="px-4 pb-4"
-                  onSubmit={async (event) => {
-                    event.preventDefault()
-                    setPasswordError('')
-                    setPasswordSaved('')
-                    if (nextPassword.length < 8) {
-                      setPasswordError('Use at least 8 characters.')
-                      return
-                    }
-                    if (nextPassword !== confirmPassword) {
-                      setPasswordError('Those passwords do not match.')
-                      return
-                    }
-                    setPasswordSaving(true)
-                    const { error } = await supabase.auth.updateUser({ password: nextPassword })
-                    setPasswordSaving(false)
-                    if (error) {
-                      setPasswordError(error.message)
-                      return
-                    }
-                    setNextPassword('')
-                    setConfirmPassword('')
-                    setPasswordSaved('Password updated.')
-                  }}
-                >
-                  <label className="block text-xs font-semibold text-[#3a3a3a] mb-1.5" htmlFor="new-password">New password</label>
-                  <input
-                    id="new-password"
-                    type="password"
-                    value={nextPassword}
-                    onChange={(event) => setNextPassword(event.target.value)}
-                    autoComplete="new-password"
-                    minLength={8}
-                    className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base mb-3"
-                  />
-                  <label className="block text-xs font-semibold text-[#3a3a3a] mb-1.5" htmlFor="confirm-password">Confirm password</label>
-                  <input
-                    id="confirm-password"
-                    type="password"
-                    value={confirmPassword}
-                    onChange={(event) => setConfirmPassword(event.target.value)}
-                    autoComplete="new-password"
-                    minLength={8}
-                    className="w-full px-3 py-2.5 border border-[#d4d1c5] rounded-md text-base mb-3"
-                  />
-                  {passwordError ? <p className="text-xs text-[#a04545] mb-3">{passwordError}</p> : null}
-                  {passwordSaved ? <p className="text-xs font-semibold text-[#1f5132] mb-3">{passwordSaved}</p> : null}
-                  <button
-                    type="submit"
-                    disabled={passwordSaving || nextPassword.length < 8 || nextPassword !== confirmPassword}
-                    className="px-4 py-2.5 bg-[#2d4a3e] text-white text-sm font-semibold rounded-md disabled:bg-[#c0bdb1] disabled:cursor-not-allowed"
-                  >
-                    {passwordSaving ? 'Saving...' : 'Update password'}
-                  </button>
-                </form>
-              ) : null}
+              <p className="w-full px-4 py-3 text-left text-sm text-[#1a1a1a]">
+                Sign-in uses a 6-digit email code. There is no password to remember.
+              </p>
             </div>
 
           </div>

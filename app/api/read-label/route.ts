@@ -1,6 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
+import { isMaster } from '@/lib/auth/master';
 import { labelReaderMessages, parseRead, type LabelRead } from '@/lib/scan/labelReader';
-import { adminClient } from '@/lib/supabase/serverAuth';
+import { consumeRateLimit, rateLimitResponse } from '@/lib/server/rateLimit';
+import { adminClient, bearerUser } from '@/lib/supabase/serverAuth';
 
 export const maxDuration = 60;
 
@@ -125,9 +127,14 @@ async function readProvider(options: {
 }
 
 export async function POST(request: Request) {
-  const userId = await signedInUser(request);
+  const user = await bearerUser(request);
+  const userId = user?.id ?? await signedInUser(request);
   if (!userId) {
     return Response.json({ ok: false, error: 'Sign in to read a label.' }, { status: 401 });
+  }
+  if (!isMaster(user?.email)) {
+    const allowed = await consumeRateLimit(`read-label:${userId}`, 30);
+    if (!allowed) return rateLimitResponse();
   }
 
   let form: FormData;

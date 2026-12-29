@@ -83,6 +83,11 @@ export default function PhotoSubmitScreen({
       body.set('front', nextFront);
       body.set('facts', nextFacts);
       const response = await fetch('/api/read-label', { method: 'POST', headers, body });
+      if (response.status === 429) {
+        setFromPhoto(new Set());
+        setReadNote('Too many tries. Please wait a bit and try again.');
+        return;
+      }
       const payload = await response.json() as { ok?: boolean; read?: LabelRead | null };
       if (!payload.ok || !payload.read) {
         setFromPhoto(new Set());

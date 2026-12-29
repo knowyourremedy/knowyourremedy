@@ -147,8 +147,8 @@ export default function AccountPage() {
       <AppShell>
         <div className="px-4 py-6">
           <div className="bg-white rounded-xl border border-[#e5e3dc] shadow-sm p-8">
-            <h1 className="text-2xl font-serif text-[#1a1a1a] mb-2">Set a new password</h1>
-            <p className="text-sm text-[#6b6b6b] mb-6">Choose a password with at least 8 characters.</p>
+            <h1 className="text-2xl font-serif text-[#1a1a1a] mb-2">Sign in with a 6-digit code</h1>
+            <p className="text-sm text-[#6b6b6b] mb-6">Enter your email on the Log In tab. We send a 6-digit code. There is no password to remember.</p>
             <form onSubmit={(event) => { void saveRecoveryPassword(event) }}>
               <label className="block text-xs font-semibold text-[#3a3a3a] mb-1.5" htmlFor="recovery-password">New password</label>
               <input
@@ -176,7 +176,7 @@ export default function AccountPage() {
                 disabled={saving || nextPassword.length < 8 || nextPassword !== confirmPassword}
                 className="w-full py-3 bg-[#2d4a3e] text-white text-sm font-semibold rounded-md hover:bg-[#1f3329] disabled:bg-[#c0bdb1] disabled:cursor-not-allowed"
               >
-                {saving ? 'Saving...' : 'Set a new password'}
+                {saving ? 'Saving...' : 'Back to Log In'}
               </button>
             </form>
           </div>
@@ -190,9 +190,9 @@ export default function AccountPage() {
       <AppShell>
         <div className="px-4 py-6">
           <div className="bg-white rounded-xl border border-[#e5e3dc] shadow-sm p-8">
-            <h1 className="text-2xl font-serif text-[#1a1a1a] mb-2">That reset link is no longer valid</h1>
+            <h1 className="text-2xl font-serif text-[#1a1a1a] mb-2">Sign in with a 6-digit code</h1>
             <p className="text-sm text-[#3a3a3a] leading-relaxed mb-6">
-              This password reset link has expired or was already used. Request a new one from the Log In tab.
+              Enter your email on the Log In tab. We send a 6-digit code. If it does not arrive, check spam or tap to resend. There is no password to remember.
             </p>
             <button
               type="button"

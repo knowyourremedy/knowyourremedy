@@ -1,7 +1,10 @@
 import { normalizeLaunchEmail } from '@/lib/landing/launchEmail';
+import { consumeRateLimit, RATE_LIMIT_MESSAGE, requestIp } from '@/lib/server/rateLimit';
 import { adminClient, requireMaster } from '@/lib/supabase/serverAuth';
 
 export async function POST(request: Request) {
+  const allowed = await consumeRateLimit(`launch-signup:${requestIp(request)}`, 5);
+  if (!allowed) return Response.json({ error: RATE_LIMIT_MESSAGE }, { status: 429 });
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'We couldn\'t save that yet. Try again in a moment.' }, { status: 503 });
   const body = await request.json().catch(() => ({})) as { email?: unknown };
