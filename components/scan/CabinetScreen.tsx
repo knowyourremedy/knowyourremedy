@@ -29,9 +29,21 @@ import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
 import { ownerCabinetName } from '@/lib/account/cabinetLinks';
 import AddDogModal from '@/components/dog/AddDogModal';
 import EditDogModal from '@/components/dog/EditDogModal';
+import DogWeightCheckInCard from '@/components/dog/DogWeightCheckInCard';
+import { confirmDogWeight, dogGrowingColumnsReady, updateDogProfile } from '@/lib/account/familyStore';
+import { dogWeightCheckInDismissKey, dogWeightCheckInDue, dogWeightUpdatedToast } from '@/lib/account/dogWeightCheckIn';
 import { Paw } from '@/components/dog/DogStrip';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
 import DeleteCabinetSheet from './DeleteCabinetSheet';
+
+function dogWeightCheckInDismissed(profileId: string): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.sessionStorage.getItem(dogWeightCheckInDismissKey(profileId)) === '1';
+  } catch {
+    return false;
+  }
+}
 
 function PersonPlusIcon() {
   return (
@@ -564,6 +576,8 @@ export default function CabinetScreen({
   const [addOpen, setAddOpen] = useState(false);
   const [dogOpen, setDogOpen] = useState(false);
   const [editDog, setEditDog] = useState(false);
+  const [weightToast, setWeightToast] = useState<string | null>(null);
+  const [dismissedCheckInId, setDismissedCheckInId] = useState<string | null>(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const cabinets = family.profiles;
   const activeDog = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'dog') ?? null;
@@ -582,6 +596,12 @@ export default function CabinetScreen({
   useEffect(() => {
     ensureStarredScansStored();
   }, [savedScans]);
+
+  useEffect(() => {
+    if (!weightToast) return;
+    const timer = window.setTimeout(() => setWeightToast(null), 4200);
+    return () => window.clearTimeout(timer);
+  }, [weightToast]);
 
   useEffect(() => {
     onBlockingSheetChange?.(dogOpen || addOpen || editDog || menuOpen || deleteOpen);
@@ -779,6 +799,31 @@ export default function CabinetScreen({
       {activeDog && family.profiles.filter((profile) => profile.relationship === 'dog').length > 1 ? (
         <p style={{ margin: '6px 0 0', color: '#5b6f7e', fontSize: '0.75rem' }}>Grades depend on weight. If you have more than one dog, pick the one you&apos;re giving it to.</p>
       ) : null}
+      {activeDog && family.userId && dogGrowingColumnsReady() && dismissedCheckInId !== activeDog.id && !dogWeightCheckInDismissed(activeDog.id) && dogWeightCheckInDue({
+        isGrowing: activeDog.is_growing,
+        weightUpdatedAt: activeDog.weight_updated_at,
+      }) && activeDog.weight_lbs != null && activeDog.weight_updated_at ? (
+        <DogWeightCheckInCard
+          name={activeDog.name}
+          weightLbs={activeDog.weight_lbs}
+          weightUpdatedAt={activeDog.weight_updated_at}
+          onUpdate={async (weightLbs) => {
+            const ok = await updateDogProfile(family.userId!, activeDog.id, activeDog.name, weightLbs, activeDog.is_growing === true);
+            if (ok) setWeightToast(dogWeightUpdatedToast(activeDog.name, weightLbs));
+            return ok;
+          }}
+          onSameWeight={async () => confirmDogWeight(family.userId!, activeDog.id)}
+          onDismiss={() => {
+            try { window.sessionStorage.setItem(dogWeightCheckInDismissKey(activeDog.id), '1'); } catch { /* Session storage is optional. */ }
+            setDismissedCheckInId(activeDog.id);
+          }}
+        />
+      ) : null}
+      {weightToast ? (
+        <div role="status" style={{ marginTop: 10, background: '#2d4a3e', color: '#fff', borderRadius: 10, padding: '0.65rem 0.8rem', fontSize: '0.82rem', fontWeight: 600 }}>
+          {weightToast}
+        </div>
+      ) : null}
       {menuOpen && family.userId ? (
         <div data-cabinet-menu="" style={{ marginTop: 8, background: '#fff', border: '1px solid #e4ddd2', borderRadius: 14, padding: '0.7rem', maxHeight: 'min(52vh, 360px)', overflowY: 'auto' }}>
           <p style={{ margin: '0 0 8px', fontSize: '0.68rem', letterSpacing: '0.08em', fontWeight: 750, color: '#6b756f' }}>YOUR HOUSEHOLD CABINETS</p>
@@ -832,6 +877,7 @@ export default function CabinetScreen({
           profileId={activeDog.id}
           name={activeDog.name}
           weightLbs={activeDog.weight_lbs ?? null}
+          isGrowing={activeDog.is_growing === true}
           onClose={() => setEditDog(false)}
         />
       ) : null}
