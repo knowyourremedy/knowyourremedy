@@ -33,6 +33,7 @@ export type DogPublishInput = {
   lines: string[];
   frontPath: string | null;
   addBarcodeTo?: string | null;
+  forceNew?: boolean;
 };
 
 function digits(value: string): string {
@@ -134,7 +135,10 @@ export function dogPublishBlock(input: DogPublishInput): string | null {
     return `Not rated yet: ${graded.unknown.join(', ') || 'the ingredient list'}`;
   }
   const match = dogPublishMatch(input);
-  if (match && input.addBarcodeTo !== match.id) {
+  if (input.forceNew && dogProductByBarcode(input.barcode)) {
+    return 'That barcode is already on a catalog product.';
+  }
+  if (match && !input.forceNew && input.addBarcodeTo !== match.id) {
     return `This matches ${match.name}. Add the barcode to that product.`;
   }
   if (input.addBarcodeTo && match && match.id !== input.addBarcodeTo) {

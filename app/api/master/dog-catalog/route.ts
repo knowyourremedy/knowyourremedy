@@ -36,6 +36,7 @@ export async function POST(request: Request) {
     inboxId?: string;
     tallyId?: string;
     frontPhotoPath?: string;
+    forceNew?: boolean;
   };
   const input: DogPublishInput = {
     brand: String(body.brand ?? ''),
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
     lines: Array.isArray(body.lines) ? body.lines.map((line) => String(line).trim()).filter(Boolean) : [],
     frontPath: typeof body.frontPhotoPath === 'string' && body.frontPhotoPath ? body.frontPhotoPath : null,
     addBarcodeTo: typeof body.addBarcodeTo === 'string' ? body.addBarcodeTo : null,
+    forceNew: body.forceNew === true,
   };
 
   let rows: DogCatalogRow[] = [];

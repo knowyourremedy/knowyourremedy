@@ -539,7 +539,7 @@ export default function MasterInvitesPage() {
                     frontPhotoPath: (row as TallyRow & { front_photo_path?: string | null }).front_photo_path ?? null,
                     frontUrl: (row as TallyRow & { front_photo_url?: string | null }).front_photo_url ?? null,
                   });
-                }} className="mt-3 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D4ED8] text-white">
+                }} className={`mt-3 px-3 py-1.5 rounded-full text-xs font-semibold text-white ${species === 'dog' ? 'bg-[#2d4a3e]' : 'bg-[#1D4ED8]'}`}>
                   {row.status === 'added' ? 'Review' : 'Review & Add'}
                 </button>
                 <StatusButtons current={row.status} options={['new', 'added', 'ignored']} onPick={(status) => void setStatus('/api/master/tally', row.id, row.status, status, async () => {
@@ -585,8 +585,11 @@ export default function MasterInvitesPage() {
           >
             {inbox.map((row) => (
               <li key={row.id} className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm">
-                <p className="font-semibold">{row.product_name || 'Dog scan'}</p>
-                <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'} · {masterGradeLabel(row.verdict)}</p>
+                <div className="flex items-start justify-between gap-3">
+                  <p className="font-semibold">{row.product_name || 'Dog scan'}</p>
+                  <GradePill label={masterGradeLabel(row.verdict)} />
+                </div>
+                <p className="text-[#5c665f] mt-1">{row.brand_name || 'No brand'}</p>
                 <button type="button" onClick={() => setDogReview({
                   inboxId: row.id,
                   brand: row.brand_name ?? '',
@@ -598,7 +601,7 @@ export default function MasterInvitesPage() {
                   lines: (row.inactive_lines ?? []).join('\n'),
                   frontPhotoPath: row.front_photo_path ?? null,
                   frontUrl: row.photos?.front ?? null,
-                })} className="mt-3 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1D4ED8] text-white">
+                })} className="mt-3 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2d4a3e] text-white">
                   Review & Add
                 </button>
                 <p className="text-[#5c665f] mt-1">{new Date(row.created_at).toLocaleString()}</p>
@@ -698,6 +701,17 @@ function QueuePanel({
       <ul className="space-y-3">{children}</ul>
     </div>
   );
+}
+
+function GradePill({ label }: { label: string }) {
+  const tone = label === 'Clean'
+    ? { background: '#27ae60', color: '#ffffff' }
+    : label === 'Usable'
+      ? { background: '#c4a035', color: '#000000' }
+      : label === 'Not clean'
+        ? { background: '#c0392b', color: '#ffffff' }
+        : { background: '#e5dfd4', color: '#1a2e27' };
+  return <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold" style={tone}>{label}</span>;
 }
 
 function StatusButtons({ current, options, onPick }: { current: string; options: string[]; onPick: (status: string) => void }) {
