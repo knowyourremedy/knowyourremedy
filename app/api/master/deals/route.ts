@@ -80,7 +80,8 @@ async function productVerdict(admin: NonNullable<ReturnType<typeof adminClient>>
   if (dog) {
     const { dogCatalogPayload } = await import('@/lib/scan/dog/dogCatalogData');
     const { bindDogCatalog, dogProductById } = await import('@/lib/scan/dog/dogCatalog');
-    const { mergeDogCatalogRows, type DogCatalogRow } = await import('@/lib/scan/dog/dogCatalogStore');
+    const { mergeDogCatalogRows } = await import('@/lib/scan/dog/dogCatalogStore');
+    type DogCatalogRow = import('@/lib/scan/dog/dogCatalogStore').DogCatalogRow;
     const { dogGradeToVerdict } = await import('@/lib/scan/dog/dogRecord');
     const rows = await admin
       .from('dog_catalog_products')
