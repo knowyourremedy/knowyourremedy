@@ -10,10 +10,6 @@ const GRAY = '#8a918c';
 const SEARCH_HEADLINE = 'No match in the catalog.';
 const SEARCH_HOOK = 'Add photos of this bottle for an instant grade.';
 const SEARCH_HELPER = 'Grade is from your label photos and pending verification. Not a verified catalog listing yet.';
-const PHOTO_TOAST = 'Photo review coming soon.';
-
-export { PHOTO_TOAST };
-
 function Magnifier() {
   return (
     <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
