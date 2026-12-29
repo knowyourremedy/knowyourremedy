@@ -30,11 +30,11 @@ async function main() {
   for (const product of dogProducts()) {
     const matched = (product.barcode ? dogProductByBarcode(product.barcode.split(/\s+/)[0] ?? '') : null)
       ?? dogCatalogMatch({
-        barcode: product.barcode,
+        barcode: product.barcode ?? undefined,
         brand: product.brand,
         productName: product.name,
-        form: product.form,
-        count: product.sizeOrCount,
+        form: product.form ?? undefined,
+        count: product.sizeOrCount ?? undefined,
       });
     assert(matched?.id === product.id, `dog match missed ${product.id}`);
     for (const weight of WEIGHTS) {
@@ -62,7 +62,7 @@ async function main() {
   for (const id of DOSE_IDS) {
     const product = dogProducts().find((row) => row.id === id);
     assert(product, `dose product missing ${id}`);
-    const matched = dogCatalogMatch({ brand: product!.brand, productName: product!.name, form: product!.form, count: product!.sizeOrCount });
+    const matched = dogCatalogMatch({ brand: product!.brand, productName: product!.name, form: product!.form ?? undefined, count: product!.sizeOrCount ?? undefined });
     assert(matched?.id === id, `dose product match missed ${id}`);
     for (const weight of WEIGHTS) {
       assert(gradeDogProduct(matched!, weight) === gradeDogProduct(product!, weight), `${id} matched dose grade drifted at ${weight}`);
