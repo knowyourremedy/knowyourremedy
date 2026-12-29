@@ -42,8 +42,8 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  window_start timestamptz;
-  next_count integer;
+  v_window_start timestamptz;
+  v_next_count integer;
 begin
   if p_bucket is null or btrim(p_bucket) = '' or p_limit is null or p_limit < 1 then
     return false;
@@ -52,18 +52,18 @@ begin
     p_window_seconds := 3600;
   end if;
 
-  window_start := to_timestamp(floor(extract(epoch from now()) / p_window_seconds) * p_window_seconds);
+  v_window_start := to_timestamp(floor(extract(epoch from now()) / p_window_seconds) * p_window_seconds);
 
-  insert into public.api_rate_limits (bucket, window_start, hit_count)
-  values (p_bucket, window_start, 1)
+  insert into public.api_rate_limits as r (bucket, window_start, hit_count)
+  values (p_bucket, v_window_start, 1)
   on conflict (bucket, window_start)
-  do update set hit_count = public.api_rate_limits.hit_count + 1
-  returning hit_count into next_count;
+  do update set hit_count = r.hit_count + 1
+  returning r.hit_count into v_next_count;
 
-  delete from public.api_rate_limits
-  where window_start < now() - interval '2 days';
+  delete from public.api_rate_limits r2
+  where r2.window_start < now() - interval '2 days';
 
-  return next_count <= p_limit;
+  return v_next_count <= p_limit;
 end;
 $$;
 

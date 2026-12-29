@@ -49,6 +49,57 @@ for (const block of [inviteFn, hookFn]) {
   }
 }
 
+const rateFn = sql.slice(
+  sql.indexOf('create or replace function public.consume_api_rate_limit'),
+  sql.indexOf('revoke all on function public.consume_api_rate_limit'),
+);
+assert.match(rateFn, /\bv_window_start timestamptz;/);
+assert.match(rateFn, /\bv_next_count integer;/);
+assert.match(rateFn, /insert into public\.api_rate_limits as r \(bucket, window_start, hit_count\)/);
+assert.match(rateFn, /returning r\.hit_count into v_next_count;/);
+assert.match(rateFn, /delete from public\.api_rate_limits r2/);
+assert.match(rateFn, /return v_next_count <= p_limit;/);
+assert.doesNotMatch(rateFn, /^\s+window_start\s+/m);
+assert.doesNotMatch(rateFn, /^\s+next_count\s+/m);
+
+const tableColumns: Record<string, string[]> = {
+  api_rate_limits: ['bucket', 'window_start', 'hit_count'],
+  invite_links: inviteLinkColumns,
+  app_launch_settings: ['id', 'invite_required', 'master_emails', 'updated_at'],
+  review_inbox: ['id', 'upc', 'product_name', 'form', 'pack_count', 'inactive_lines', 'front_photo_path', 'facts_photo_path', 'submitted_by', 'status', 'gate', 'created_at'],
+  dog_review_inbox: ['id', 'user_id', 'profile_id', 'product_name', 'brand_name', 'inactive_lines', 'verdict', 'front_photo_path', 'ingredients_photo_path', 'facts_photo_path', 'status', 'created_at'],
+  profiles: ['id', 'email', 'created_at'],
+};
+
+function declaredLocals(block: string): string[] {
+  const declare = block.match(/declare([\s\S]*?)\bbegin\b/i);
+  if (!declare) return [];
+  return [...declare[1].matchAll(/^\s*([a-z_][a-z0-9_]*)\s+/gm)].map((match) => match[1]);
+}
+
+function writtenTables(block: string): string[] {
+  const names = new Set<string>();
+  for (const match of block.matchAll(/\b(?:insert\s+into|update|delete\s+from)\s+(?:public\.)?([a-z_][a-z0-9_]*)/gi)) {
+    names.add(match[1].toLowerCase());
+  }
+  return [...names];
+}
+
+const functionBlocks = [...sql.matchAll(/create or replace function public\.([a-z0-9_]+)\([\s\S]*?\$\$;?/gi)];
+for (const match of functionBlocks) {
+  const fnName = match[1];
+  const block = match[0];
+  const locals = declaredLocals(block);
+  for (const table of writtenTables(block)) {
+    const columns = tableColumns[table] ?? [];
+    for (const local of locals) {
+      if (columns.includes(local)) {
+        throw new Error(`${fnName} local ${local} matches a column on written table ${table}`);
+      }
+    }
+  }
+}
+
 const readLabel = readFileSync('app/api/read-label/route.ts', 'utf8');
 assert.match(readLabel, /consumeRateLimit\(`read-label:\$\{userId\}`, 30\)/);
 assert.match(readLabel, /isMaster/);
