@@ -41,6 +41,14 @@ const FAQS: { q: string; a: string }[] = [
     a: 'The camera is used only while you scan a barcode or take a product photo. Barcode decoding stays in the browser. Instant Grade photos are sent over HTTPS to read the label and are stored in a private review inbox. Please do not include faces, prescriptions, or other personal documents.',
   },
   {
+    q: 'How are dog products graded?',
+    a: 'On a dog profile, grades use the dog ingredient list and, when dose limits apply, that dog\'s current weight. Clean, Usable, and Not clean describe the ingredients. They are not advice to give, avoid, or combine a product for your dog. Ask your veterinarian.',
+  },
+  {
+    q: 'Why did a dog barcode miss?',
+    a: 'A miss means that exact dog barcode is not in the dog catalog yet. Instant Grade can photograph the dog label for this scan. Master can add the product, or add the barcode to the existing product and size.',
+  },
+  {
     q: 'How do I correct a label or ask for a product to be added?',
     a: 'Use the form on this page and choose Label correction, or email hello@knowyourremedy.com with a photo of the current panel or a DailyMed or DSLD link. A disagreement with an editorial tier, by itself, is not an error of fact.',
   },
@@ -83,7 +91,7 @@ export default function HelpCenter() {
           'Content-Type': 'application/json',
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
-        body: JSON.stringify({ category, message, email }),
+        body: JSON.stringify({ category, message, email, species: window.sessionStorage.getItem('kyr_dog_profile_id') ? 'dog' : 'human' }),
       });
       const body = await response.json().catch(() => ({})) as { error?: string };
       if (!response.ok) {

@@ -27,6 +27,26 @@ export async function GET(request: Request) {
   if (master instanceof Response) return master;
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'Barcode links are unavailable until the server key is set.' }, { status: 503 });
+  if (new URL(request.url).searchParams.get('species') === 'dog') {
+    const dog = await admin
+      .from('dog_barcode_link_proposals')
+      .select('id, scanned_code, candidate_row_ids, label_title, front_photo_path, created_at')
+      .eq('status', 'pending')
+      .order('created_at', { ascending: false })
+      .limit(50);
+    if (dog.error) return Response.json({ proposals: [], ready: false });
+    return Response.json({
+      ready: true,
+      proposals: (dog.data ?? []).map((row) => ({
+        id: row.id,
+        scannedCode: row.scanned_code,
+        labelTitle: row.label_title,
+        reason: 'Dog barcode',
+        createdAt: row.created_at,
+        candidates: [],
+      })),
+    });
+  }
   const proposals = await admin
     .from('barcode_link_proposals')
     .select('id, scanned_code, candidate_row_ids, match_results, reason, label_title, front_photo_path, missing_photos, created_at')

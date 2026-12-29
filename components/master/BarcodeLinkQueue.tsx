@@ -209,7 +209,7 @@ function barcodeTokens(value: string | undefined): string[] {
   return (value ?? '').split(/\s+/).map((item) => item.trim()).filter(Boolean);
 }
 
-export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
+export default function BarcodeLinkQueue({ onBack, species = 'human' }: { onBack: () => void; species?: 'human' | 'dog' }) {
   const [rows, setRows] = useState<Proposal[]>([]);
   const [note, setNote] = useState('');
   const [picked, setPicked] = useState<Record<string, string>>({});
@@ -230,7 +230,7 @@ export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
     const load = () => {
       void accessToken().then(async (access) => {
         if (!access) return;
-        const response = await fetch('/api/master/barcode-links', { headers: { Authorization: `Bearer ${access}` } });
+        const response = await fetch(`/api/master/barcode-links?species=${species}`, { headers: { Authorization: `Bearer ${access}` } });
         const body = await response.json() as { proposals?: Proposal[]; error?: string; ready?: boolean };
         if (!response.ok) {
           setNote(body.error || 'Proposed barcode links are not ready yet.');
@@ -285,7 +285,7 @@ export default function BarcodeLinkQueue({ onBack }: { onBack: () => void }) {
     if (decision === 'approve' && !rowId) return;
     setBusy(proposal.id);
     setNote('');
-    const response = await fetch('/api/master/barcode-links', {
+    const response = await fetch(`/api/master/barcode-links?species=${species}`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: proposal.id, decision, rowId }),

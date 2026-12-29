@@ -85,7 +85,7 @@ export default function CompareReadersPage() {
           if (!cancelled) setGate('denied');
           return;
         }
-        const response = await fetch('/api/master/compare-readers', {
+        const response = await fetch(`/api/master/compare-readers${window.location.search.includes('species=dog') ? '?species=dog' : ''}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (response.status === 401 || response.status === 403) {

@@ -35,6 +35,22 @@ export async function GET(request: Request) {
   if (master instanceof Response) return master;
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'Trends are unavailable until the server key is set.', ...EMPTY }, { status: 503 });
+  if (new URL(request.url).searchParams.get('species') === 'dog') {
+    const since = new Date(Date.now() - daysFrom(request) * 86_400_000).toISOString();
+    const tally = await admin.from('dog_instant_grade_tally').select('product_name, brand_name, scan_count, last_seen_at').gte('last_seen_at', since).limit(500);
+    if (tally.error) return Response.json(EMPTY);
+    const products = new Map<string, number>();
+    const brands = new Map<string, number>();
+    let scans = 0;
+    for (const row of tally.data ?? []) {
+      const count = Number(row.scan_count) || 0;
+      scans += count;
+      if (row.product_name) products.set(row.product_name, (products.get(row.product_name) ?? 0) + count);
+      if (row.brand_name) brands.set(row.brand_name, (brands.get(row.brand_name) ?? 0) + count);
+    }
+    const top = (map: Map<string, number>) => [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([name, count]) => ({ name, count }));
+    return Response.json({ ...EMPTY, missing: false, scans, products: top(products), brands: top(brands) });
+  }
   const summary = await admin.rpc('deal_trends_summary', { p_days: daysFrom(request) });
   if (summary.error || summary.data == null) return Response.json(EMPTY);
   let body: Record<string, unknown>;

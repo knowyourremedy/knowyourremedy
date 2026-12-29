@@ -221,7 +221,7 @@ export default function MasterInvitesPage() {
     if (!access) return null;
     const query = new URLSearchParams();
     if (filter) query.set('status', filter);
-    if (forSpecies === 'dog' && (path.includes('/tally') || path.includes('/tokens'))) query.set('species', 'dog');
+    if (forSpecies === 'dog') query.set('species', 'dog');
     const suffix = query.toString() ? `?${query.toString()}` : '';
     const res = await fetch(`${path}${suffix}`, { headers: { Authorization: `Bearer ${access}` } });
     const body = await res.json() as { rows?: unknown[]; error?: string };
@@ -306,9 +306,9 @@ export default function MasterInvitesPage() {
     <AppShell active="master" initialMaster>
       <div className="min-h-full min-w-0 max-w-full overflow-x-clip bg-[#f1ece2] px-4 pt-4 pb-6 text-[#1a1a1a] [overflow-wrap:anywhere]">
         {tab === 'links' ? (
-          <BarcodeLinkQueue onBack={() => setTab('invites')} />
+          <BarcodeLinkQueue onBack={() => setTab('invites')} species={species} />
         ) : tab === 'linked' ? (
-          <AutoLinkedBarcodes onBack={() => setTab('invites')} />
+          <AutoLinkedBarcodes onBack={() => setTab('invites')} species={species} />
         ) : (
         <>
         <h1 className="font-serif text-2xl mb-3">Master</h1>
@@ -328,6 +328,7 @@ export default function MasterInvitesPage() {
                   void loadQueue('/api/master/tally', 'new', 'dog').then((rows) => { if (rows) setTally(rows as TallyRow[]); });
                   void loadQueue('/api/master/tokens', 'open', 'dog').then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
                   void loadQueue('/api/master/dog-inbox', 'inbox', 'dog').then((rows) => { if (rows) setInbox(rows as DogInboxRow[]); });
+                  void loadQueue('/api/master/feedback', 'new', 'dog').then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
                 } else {
                   void loadQueue('/api/master/tally', tallyFilter, 'human').then((rows) => { if (rows) setTally(rows as TallyRow[]); });
                   void loadQueue('/api/master/tokens', tokenFilter, 'human').then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
@@ -347,6 +348,7 @@ export default function MasterInvitesPage() {
             ['tally', 'Dog Instant Grade Tally', counts.dogTally, true],
             ['tokens', 'Dog Unlocked Tokens', counts.dogTokens, true],
             ['inbox', 'Dog Review Inbox', counts.dogInbox, true],
+            ['feedback', 'Dog Feedback', counts.feedback, true],
           ] as const : [
             ['invites', 'Invites', invites.filter((row) => row.status === 'used').length, false],
             ['tally', 'Instant Grade Tally', counts.tally, true],
@@ -441,8 +443,8 @@ export default function MasterInvitesPage() {
             </ul>
           </section>
         ) : null}
-        {tab === 'deals' ? <MasterDealsPanel /> : null}
-        {tab === 'trends' ? <MasterTrendsPanel /> : null}
+        {tab === 'deals' ? <MasterDealsPanel species={species} /> : null}
+        {tab === 'trends' ? <MasterTrendsPanel species={species} /> : null}
         {tab !== 'invites' ? null : (
         <>
         <h2 className="font-serif text-2xl mb-2">Invite links</h2>
@@ -643,7 +645,7 @@ export default function MasterInvitesPage() {
             ))}
           </QueuePanel>
         ) : null}
-        <p className="mt-6 text-sm"><Link href="/master/compare-readers" className="text-[#2d4a3e] underline">Compare readers</Link></p>
+        <p className="mt-6 text-sm"><Link href={species === 'dog' ? '/master/compare-readers?species=dog' : '/master/compare-readers'} className="text-[#2d4a3e] underline">Compare readers</Link></p>
         {dogReview ? (
           <DogReviewSheet
             seed={dogReview}

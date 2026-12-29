@@ -46,7 +46,7 @@ async function token(): Promise<string | null> {
   return data.session?.access_token ?? null;
 }
 
-export default function MasterDealsPanel() {
+export default function MasterDealsPanel({ species = 'human' }: { species?: 'human' | 'dog' }) {
   const [rows, setRows] = useState<DealRow[]>([]);
   const [promos, setPromos] = useState<PromoRow[]>([]);
   const [form, setForm] = useState(EMPTY);
@@ -57,7 +57,7 @@ export default function MasterDealsPanel() {
   async function load() {
     const access = await token();
     if (!access) return;
-    const response = await fetch('/api/master/deals', { headers: { Authorization: `Bearer ${access}` } });
+    const response = await fetch(`/api/master/deals?species=${species}`, { headers: { Authorization: `Bearer ${access}` } });
     const body = await response.json().catch(() => ({})) as { rows?: DealRow[]; promos?: PromoRow[]; error?: string };
     setRows(body.rows ?? []);
     setPromos(body.promos ?? []);
@@ -69,7 +69,7 @@ export default function MasterDealsPanel() {
     void supabase.auth.getSession().then(({ data }) => {
       const access = data.session?.access_token;
       if (!access) return;
-      void fetch('/api/master/deals', { headers: { Authorization: `Bearer ${access}` } })
+      void fetch(`/api/master/deals?species=${species}`, { headers: { Authorization: `Bearer ${access}` } })
         .then(async (response) => ({ response, body: await response.json() as { rows?: DealRow[]; promos?: PromoRow[]; error?: string } }))
         .then(({ response, body }) => {
           setRows(body.rows ?? []);
@@ -107,7 +107,7 @@ export default function MasterDealsPanel() {
       promoBrand: form.promoId === 'new' ? form.promoBrand : '',
       promoUrl: form.promoId === 'new' ? form.promoUrl : '',
     };
-    const response = await fetch('/api/master/deals', {
+    const response = await fetch(`/api/master/deals?species=${species}`, {
       method: form.id ? 'PATCH' : 'POST',
       headers: { Authorization: `Bearer ${access}`, 'content-type': 'application/json' },
       body: JSON.stringify(payload),
@@ -127,7 +127,7 @@ export default function MasterDealsPanel() {
   async function expire(id: string) {
     const access = await token();
     if (!access) return;
-    await fetch('/api/master/deals', {
+    await fetch(`/api/master/deals?species=${species}`, {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${access}`, 'content-type': 'application/json' },
       body: JSON.stringify({ id, expire: true }),
