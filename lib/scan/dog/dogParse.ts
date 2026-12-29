@@ -83,23 +83,17 @@ function junk(value: string): boolean {
     || key === 'paste'
     || key === 'none'
     || key === 'inactive none'
-    || key === 'and'
-    || key === 'color'
-    || key === 'blue'
     || key === 'p combo'
+    || /^color\s*:\s*[a-z]+;?$/i.test(value.trim())
     || key.startsWith('each ') && key.includes('contains')
     || key.includes('not recognized as an essential nutrient')
     || key.includes('contains beta')
     || key.startsWith('to yield')
     || /veterinarian recommended|quality checks|backed by science|brain health|high quality supplements|overall wellness|digestive health/.test(key)
-    || key === 'ala'
-    || key === 'eta'
-    || key === 'hda'
     || key === 'inc'
-    || key === 'extract and'
-    || key.startsWith('dasuquin ')
-    || key.startsWith('cobalequin ')
-    || key.startsWith('dermaquin ')
+    || /^dasuquin\b/.test(key) && /joint health|supplement|recommended|backed by science|soft chews|senior|advanced/.test(key)
+    || /^cobalequin for\b/.test(key)
+    || /^dermaquin (large|small)\b/.test(key)
     || key.includes('supplement brand')
     || key.includes('leader in pet health')
     || key.includes('nutramax laboratories')
@@ -474,7 +468,9 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
     const key = normalizeDogName(cleaned);
     if (!key || seen.has(key) || junk(cleaned)) continue;
     seen.add(key);
-    out.push(lookupDogIngredientWhole(cleaned)?.canonicalName ?? lookupDogIngredient(cleaned)?.canonicalName ?? cleaned);
+    const lipoicContext = /alpha[- ]?lipoic/i.test(text) || (/\bdasuquin\b/i.test(text) && /\b(senior|advanced)\b/i.test(text));
+    const contextual = key === 'ala' && lipoicContext ? 'alpha-lipoic acid' : cleaned;
+    out.push(lookupDogIngredientWhole(contextual)?.canonicalName ?? lookupDogIngredient(contextual)?.canonicalName ?? contextual);
   }
   if (depth === 0) addMissingNotClean(text, out);
   return out;
