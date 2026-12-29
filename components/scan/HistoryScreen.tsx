@@ -35,6 +35,7 @@ import MemoryProductRow from './MemoryProductRow';
 import PostScanProductScreen from './PostScanProductScreen';
 import DogSavedScanScreen from './DogSavedScanScreen';
 import { isDogRecordId } from '@/lib/scan/dog/dogRecord';
+import { presentDogScan, presentDogScans } from '@/lib/scan/dog/dogScanGrade';
 
 const CANVAS = '#f1ece2';
 const GREEN = '#2d4a3e';
@@ -60,6 +61,7 @@ export default function HistoryScreen({
   onSearchCatalog,
   showDeals = false,
   onSeeDeal,
+  dogWeightLbs = null,
 }: {
   viewed: ViewedEntry[];
   findRecord: (id: string) => RatingRecord | undefined;
@@ -73,16 +75,18 @@ export default function HistoryScreen({
   onSearchCatalog?: () => void;
   showDeals?: boolean;
   onSeeDeal?: (productId: string) => void;
+  dogWeightLbs?: number | null;
 }) {
   const [filter, setFilter] = useState<ResultFilter | null>(null);
   const [upgrades, setUpgrades] = useState<ReadonlyMap<string, RatingRecord | null>>(() => new Map());
   const [openScan, setOpenScan] = useState<PreviouslyScannedItem | null>(null);
+  const shownScanned = useMemo(() => presentDogScans(scanned, dogWeightLbs), [scanned, dogWeightLbs]);
   const [selectMode, setSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(() => new Set());
 
   useEffect(() => {
     let cancelled = false;
-    const targets = scanned.filter((item) => item.verdict === null);
+    const targets = shownScanned.filter((item) => item.verdict === null);
     for (const item of targets) {
       const candidates = barcodeCandidates(item.upc);
       const finish = (record: RatingRecord | null) => {
@@ -117,24 +121,24 @@ export default function HistoryScreen({
     return () => {
       cancelled = true;
     };
-  }, [scanned]);
+  }, [shownScanned]);
 
   const rows = useMemo(
-    () => buildHistoryList(viewed, scanned, findRecord, upgrades),
-    [findRecord, scanned, upgrades, viewed],
+    () => buildHistoryList(viewed, shownScanned, findRecord, upgrades),
+    [findRecord, shownScanned, upgrades, viewed],
   );
   useEffect(() => {
     for (const row of rows) {
       if (row.kind !== 'product' || !isCatalogFrontUrl(row.front)) continue;
       const entry = viewed.find((item) => item.id === row.record.id);
       if (entry && entry.front !== row.front) rememberPreviewViewedFront(row.record.id, row.front);
-      for (const item of scanned) {
+      for (const item of shownScanned) {
         if (item.front === row.front) continue;
         if (!storedBarcodeMatches(row.record.barcode, item.upc)) continue;
         rememberScannedCatalogFront(item.id, row.front);
       }
     }
-  }, [rows, scanned, viewed]);
+  }, [rows, shownScanned, viewed]);
   const visible = filter ? rows.filter((row) => historyResult(row) === filter) : rows;
   const selecting = selectMode && rows.length > 0;
   const selectedVisible = visible.filter((row) => selectedIds.has(historyRowKey(row)));
@@ -181,7 +185,7 @@ export default function HistoryScreen({
   }
 
   function removalFor(row: HistoryRow) {
-    const found = historyRemovalTargets(row, viewed, scanned, findRecord, upgrades);
+    const found = historyRemovalTargets(row, viewed, shownScanned, findRecord, upgrades);
     if (found.viewedIds.length === 0 && found.scanIds.length === 0) {
       return row.kind === 'product'
         ? { viewedIds: [row.record.id], scanIds: [] as string[] }
@@ -218,7 +222,8 @@ export default function HistoryScreen({
   if (openScan && isDogRecordId(openScan.id)) {
     return (
       <DogSavedScanScreen
-        scan={openScan}
+        scan={presentDogScan(openScan, dogWeightLbs)}
+        dogWeightLbs={dogWeightLbs}
         catalog={catalog}
         findRecord={findRecord}
         saved={savedScanIds.includes(openScan.id)}

@@ -79,6 +79,35 @@ function junk(value: string): boolean {
     || key === 'preserved'
     || key === 'vitamins'
     || key === 'per'
+    || key === 'capsule'
+    || key === 'paste'
+    || key === 'none'
+    || key === 'inactive none'
+    || key === 'p combo'
+    || /^color\s*:\s*[a-z]+;?$/i.test(value.trim())
+    || key.startsWith('each ') && key.includes('contains')
+    || key.includes('not recognized as an essential nutrient')
+    || key.includes('contains beta')
+    || key.startsWith('to yield')
+    || /veterinarian recommended|quality checks|backed by science|brain health|high quality supplements|overall wellness|digestive health/.test(key)
+    || key === 'inc'
+    || /^dasuquin\b/.test(key) && /joint health|supplement|recommended|backed by science|soft chews|senior|advanced/.test(key)
+    || /^cobalequin for\b/.test(key)
+    || /^dermaquin (large|small)\b/.test(key)
+    || key.includes('supplement brand')
+    || key.includes('leader in pet health')
+    || key.includes('nutramax laboratories')
+    || key.includes('support joint health')
+    || key.startsWith('gut health supplement')
+    || key.startsWith('senior supplement')
+    || key.includes('no artificial colors')
+    || key.includes('specially formulated')
+    || key.includes('cognitive maintenance')
+    || key.includes('immune systems')
+    || key.includes('maturing pets')
+    || key.includes('nmxslq')
+    || key === 'nmx72595'
+    || key.startsWith('by epicor')
     || /^(lu|cmcu|pu)$/.test(key)
     || (/^\d/.test(key) && !lookupDogIngredientWhole(value) && !/^\d+-?mthf\b/i.test(value.trim()))
     || key.startsWith('reported on')
@@ -439,7 +468,9 @@ export function parseDogLabelLines(input: string | string[], depth = 0): string[
     const key = normalizeDogName(cleaned);
     if (!key || seen.has(key) || junk(cleaned)) continue;
     seen.add(key);
-    out.push(lookupDogIngredientWhole(cleaned)?.canonicalName ?? lookupDogIngredient(cleaned)?.canonicalName ?? cleaned);
+    const lipoicContext = /alpha[- ]?lipoic/i.test(text) || (/\bdasuquin\b/i.test(text) && /\b(senior|advanced)\b/i.test(text));
+    const contextual = key === 'ala' && lipoicContext ? 'alpha-lipoic acid' : cleaned;
+    out.push(lookupDogIngredientWhole(contextual)?.canonicalName ?? lookupDogIngredient(contextual)?.canonicalName ?? contextual);
   }
   if (depth === 0) addMissingNotClean(text, out);
   return out;

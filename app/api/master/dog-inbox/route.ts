@@ -1,4 +1,22 @@
 import { adminClient, requireMaster } from '@/lib/supabase/serverAuth';
+import { bindDogCatalogFromFiles } from '@/lib/scan/dog/dogCatalogData';
+import { applyInstantDoseCheck, gradeDogLabelLines, parseDogDoseFromLabel } from '@/lib/scan/dog/dogGrade';
+import { dogGradeToVerdict } from '@/lib/scan/dog/dogRecord';
+
+function inboxVerdict(lines: string[] | null, stored: string | null): string | null {
+  if (!lines || lines.length === 0) return stored;
+  try {
+    bindDogCatalogFromFiles();
+    const base = gradeDogLabelLines(lines);
+    if (base.blocked) return null;
+    const dose = parseDogDoseFromLabel(lines, null);
+    const grade = applyInstantDoseCheck(base.grade, null, dose);
+    if (grade === 'Not rated yet') return null;
+    return dogGradeToVerdict(grade);
+  } catch {
+    return stored;
+  }
+}
 
 const STATUSES = new Set(['inbox', 'reviewed', 'ignored']);
 
@@ -24,7 +42,7 @@ export async function GET(request: Request) {
       const signed = await admin.storage.from('review-inbox').createSignedUrl(path, 600);
       photos[key] = signed.data?.signedUrl ?? null;
     }
-    rows.push({ ...row, photos });
+    rows.push({ ...row, verdict: inboxVerdict(row.inactive_lines, row.verdict), photos });
   }
   return Response.json({ rows });
 }

@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { chooseFamilyProfile, refreshFamilyUntilPresent } from '@/lib/account/familyStore';
-import { supabase } from '@/lib/supabase';
+import { chooseFamilyProfile, createDogProfile, dogGrowingColumnsReady, refreshFamilyUntilPresent } from '@/lib/account/familyStore';
+import GrowingDogCheckbox from '@/components/dog/GrowingDogCheckbox';
 import { BottomSheetPortal, claimAddDogSheet, releaseAddDogSheet, sheetBodyStyle, sheetFooterPad, sheetFooterStyle, sheetPanelStyle, useSheetFrame } from '@/components/app/BottomSheet';
 
 const DOG = '#46627a';
@@ -18,6 +18,8 @@ export default function AddDogModal({
 }) {
   const [name, setName] = useState('');
   const [weight, setWeight] = useState('');
+  const [growing, setGrowing] = useState(false);
+  const growingReady = dogGrowingColumnsReady();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sheetOwner] = useState(() => Symbol('add-dog-sheet'));
@@ -38,20 +40,16 @@ export default function AddDogModal({
     savingLock.current = true;
     setSaving(true);
     setError(null);
-    const inserted = await supabase
-      .from('family_profiles')
-      .insert({ user_id: userId, name: name.trim(), relationship: 'dog', weight_lbs: pounds })
-      .select('id')
-      .single();
-    if (inserted.error || !inserted.data?.id) {
+    const inserted = await createDogProfile(userId, name.trim(), pounds, growing);
+    if (!inserted.id) {
       savingLock.current = false;
       setSaving(false);
-      setError(inserted.error?.message?.includes('weight_lbs')
+      setError(inserted.error?.includes('weight_lbs')
         ? 'Dog weight needs the dog profile update before a Cabinet can be created.'
-        : (inserted.error?.message || 'Dog Cabinet could not be created.'));
+        : (inserted.error || 'Dog Cabinet could not be created.'));
       return;
     }
-    const newId = inserted.data.id;
+    const newId = inserted.id;
     const dogName = name.trim();
     onSaved(newId, dogName);
     await refreshFamilyUntilPresent(userId, newId);
@@ -77,6 +75,7 @@ export default function AddDogModal({
             <span>lbs</span>
           </div>
           <p style={{ color: '#6b756f', fontSize: '0.75rem' }}>Needed for dose limits. You can update it as {name.trim() || 'your dog'} grows.</p>
+          {growingReady ? <GrowingDogCheckbox checked={growing} onChange={setGrowing} /> : null}
           {error ? <p style={{ color: '#8a2a1f', fontSize: '0.8rem' }}>{error}</p> : null}
         </div>
         <div style={{ ...sheetFooterStyle, padding: `0.5rem 1rem ${sheetFooterPad(frame.tabClearance, frame.keyboardInset)}` }}>

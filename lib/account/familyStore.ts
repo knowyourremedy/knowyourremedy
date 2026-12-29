@@ -13,7 +13,15 @@ export type FamilyProfile = FamilyProfileRow & {
   user_id?: string;
   weight_lbs?: number | null;
   notes?: string | null;
+  is_growing?: boolean | null;
+  weight_updated_at?: string | null;
 };
+
+let growingColumnsReady = false;
+
+export function dogGrowingColumnsReady(): boolean {
+  return growingColumnsReady;
+}
 
 type Snapshot = {
   ready: boolean;
@@ -245,6 +253,7 @@ export async function refreshFamily(userId: string | null): Promise<void> {
 
 async function fetchFamilyProfiles(userId: string): Promise<{ profiles: FamilyProfile[] | null; error: { message?: string } | null }> {
   const selects = [
+    'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs, dog_notice_ack_at, is_growing, weight_updated_at',
     'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs, dog_notice_ack_at',
     'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs',
     'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at',
@@ -260,8 +269,12 @@ async function fetchFamilyProfiles(userId: string): Promise<{ profiles: FamilyPr
       .order('created_at', { ascending: true });
     data = (result.data ?? null) as FamilyProfile[] | null;
     error = result.error;
-    if (!error) break;
+    if (!error) {
+      growingColumnsReady = columns.includes('is_growing');
+      break;
+    }
   }
+  if (error) growingColumnsReady = false;
   return { profiles: data, error };
 }
 
@@ -372,18 +385,70 @@ export async function acknowledgeDogNotice(userId: string, profileId: string): P
   return true;
 }
 
-export async function updateDogProfile(userId: string, profileId: string, name: string, weightLbs: number): Promise<boolean> {
+export async function updateDogProfile(
+  userId: string,
+  profileId: string,
+  name: string,
+  weightLbs: number,
+  isGrowing?: boolean,
+): Promise<boolean> {
   const trimmed = normalizeProfileName(name);
   if (!trimmed || !Number.isFinite(weightLbs) || weightLbs <= 0) return false;
+  const current = snapshot.profiles.find((profile) => profile.id === profileId);
+  const weightChanged = current?.weight_lbs !== weightLbs;
+  const patch: Record<string, string | number | boolean> = { name: trimmed, weight_lbs: weightLbs };
+  if (growingColumnsReady) {
+    if (weightChanged || !current?.weight_updated_at) patch.weight_updated_at = new Date().toISOString();
+    if (typeof isGrowing === 'boolean') patch.is_growing = isGrowing;
+  }
   const { error } = await supabase
     .from('family_profiles')
-    .update({ name: trimmed, weight_lbs: weightLbs })
+    .update(patch)
     .eq('id', profileId)
     .eq('user_id', userId)
     .eq('relationship', 'dog');
   if (error) return false;
   await refreshFamily(userId);
   return true;
+}
+
+export async function confirmDogWeight(userId: string, profileId: string): Promise<boolean> {
+  if (!growingColumnsReady) return false;
+  const { error } = await supabase
+    .from('family_profiles')
+    .update({ weight_updated_at: new Date().toISOString() })
+    .eq('id', profileId)
+    .eq('user_id', userId)
+    .eq('relationship', 'dog');
+  if (error) return false;
+  await refreshFamily(userId);
+  return true;
+}
+
+export async function createDogProfile(userId: string, name: string, weightLbs: number, isGrowing: boolean): Promise<{ id: string | null; error: string | null }> {
+  const row: Record<string, string | number | boolean> = {
+    user_id: userId,
+    name,
+    relationship: 'dog',
+    weight_lbs: weightLbs,
+  };
+  if (growingColumnsReady) {
+    row.is_growing = isGrowing;
+    row.weight_updated_at = new Date().toISOString();
+  }
+  const inserted = await supabase.from('family_profiles').insert(row).select('id').single();
+  if (!inserted.error && inserted.data?.id) return { id: inserted.data.id, error: null };
+  if (growingColumnsReady && inserted.error?.message && /is_growing|weight_updated_at/.test(inserted.error.message)) {
+    growingColumnsReady = false;
+    const retry = await supabase
+      .from('family_profiles')
+      .insert({ user_id: userId, name, relationship: 'dog', weight_lbs: weightLbs })
+      .select('id')
+      .single();
+    if (!retry.error && retry.data?.id) return { id: retry.data.id, error: null };
+    return { id: null, error: retry.error?.message ?? 'Dog Cabinet could not be created.' };
+  }
+  return { id: null, error: inserted.error?.message ?? 'Dog Cabinet could not be created.' };
 }
 
 export function noteFamilyProfileDeleted(profileId: string) {

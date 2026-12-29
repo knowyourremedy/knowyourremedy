@@ -138,15 +138,15 @@ export function gradeDogProduct(product: DogProduct, weightLbs: number | null): 
 }
 
 const NUTRIENT_PATTERNS: Array<{ key: string; pattern: RegExp; unit: 'IU' | 'mg' | 'g' }> = [
-  { key: 'vitA', pattern: /vitamin\s*a[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(iu|i\.u\.)/i, unit: 'IU' },
-  { key: 'vitD', pattern: /vitamin\s*d3?[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(iu|i\.u\.)/i, unit: 'IU' },
-  { key: 'Ca', pattern: /calcium[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|g)/i, unit: 'mg' },
-  { key: 'P', pattern: /phosphorus[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|g)/i, unit: 'mg' },
-  { key: 'I', pattern: /iodine[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
-  { key: 'Se', pattern: /selenium[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
-  { key: 'Zn', pattern: /zinc[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
-  { key: 'Fe', pattern: /iron[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
-  { key: 'Mn', pattern: /manganese[^0-9]{0,24}(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
+  { key: 'vitA', pattern: /(?:vitamin\s*a|retinyl\s+palmitate)[^0-9]{0,48}(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(iu|i\.u\.)/i, unit: 'IU' },
+  { key: 'vitD', pattern: /vitamin\s*d3?[^0-9]{0,48}(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(iu|i\.u\.)/i, unit: 'IU' },
+  { key: 'Ca', pattern: /calcium[^0-9]{0,48}(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(mg|g)/i, unit: 'mg' },
+  { key: 'P', pattern: /phosphorus[^0-9]{0,48}(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(mg|g)/i, unit: 'mg' },
+  { key: 'I', pattern: /iodine[^0-9]{0,48}(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
+  { key: 'Se', pattern: /selenium[^0-9]{0,48}(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
+  { key: 'Zn', pattern: /zinc[^0-9]{0,48}(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
+  { key: 'Fe', pattern: /iron[^0-9]{0,48}(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
+  { key: 'Mn', pattern: /manganese[^0-9]{0,48}(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(mg|mcg|µg)/i, unit: 'mg' },
 ];
 
 function toCanonicalAmount(key: string, value: number, unit: string): number {
@@ -253,7 +253,7 @@ export function parseDogDoseFromLabel(lines: string[], weightLbs: number | null 
   for (const row of NUTRIENT_PATTERNS) {
     const match = text.match(row.pattern);
     if (!match) continue;
-    amountsPerServing[row.key] = toCanonicalAmount(row.key, Number(match[1].replace(',', '.')), match[2]);
+    amountsPerServing[row.key] = toCanonicalAmount(row.key, Number(match[1].replace(/,/g, '')), match[2]);
   }
   if (Object.keys(amountsPerServing).length === 0) return null;
   const servings = servingsFromDirections(text, weightLbs);

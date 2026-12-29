@@ -54,6 +54,9 @@ export function scannedItemFromRemotePayload(payload: unknown, fallbackId?: stri
   if (typeof item.honestNote === 'string' && item.honestNote.trim()) next.honestNote = item.honestNote.trim();
   if (typeof item.doseNote === 'string' && item.doseNote.trim()) next.doseNote = item.doseNote.trim();
   if (typeof item.sizeOrCount === 'string' && item.sizeOrCount.trim()) next.sizeOrCount = item.sizeOrCount.trim();
+  if (Array.isArray(item.dogLines)) next.dogLines = item.dogLines.filter((line): line is string => typeof line === 'string');
+  if (Array.isArray(item.dogDoseLines)) next.dogDoseLines = item.dogDoseLines.filter((line): line is string => typeof line === 'string');
+  if (item.gradeFrozen === true) next.gradeFrozen = true;
   return next;
 }
 
