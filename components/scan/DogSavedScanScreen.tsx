@@ -5,6 +5,7 @@ import type { RatingRecord } from '@/lib/ratingRecord';
 import type { PreviouslyScannedItem } from '@/lib/scan-preview/previewStorage';
 import { dogCatalogReady, loadDogCatalog } from '@/lib/scan/dog/dogCatalog';
 import { dogCardsForFlags, dogScanPhotoNote, dogScanRecord } from '@/lib/scan/dog/dogRecord';
+import { presentDogScan } from '@/lib/scan/dog/dogScanGrade';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import PostScanProductScreen from './PostScanProductScreen';
 
@@ -18,8 +19,10 @@ export default function DogSavedScanScreen({
   onOpenProduct,
   onSearchCatalog,
   dogMultiNote,
+  dogWeightLbs = null,
 }: {
   scan: PreviouslyScannedItem;
+  dogWeightLbs?: number | null;
   catalog: RatingRecord[];
   findRecord: (id: string) => RatingRecord | undefined;
   saved: boolean;
@@ -46,7 +49,8 @@ export default function DogSavedScanScreen({
     };
   }, []);
   if (!ready) return <BrandLoadingScreen fill />;
-  const record = dogScanRecord(scan);
+  const shown = presentDogScan(scan, dogWeightLbs);
+  const record = dogScanRecord(shown);
   const notRated = record.honestNote === 'Not rated yet';
   return (
     <PostScanProductScreen

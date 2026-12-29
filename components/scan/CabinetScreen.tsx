@@ -22,6 +22,7 @@ import { InstantGradeResult } from './InstantGradeFlow';
 import PostScanProductScreen from './PostScanProductScreen';
 import DogSavedScanScreen from './DogSavedScanScreen';
 import { isDogRecordId } from '@/lib/scan/dog/dogRecord';
+import { presentDogScan, presentDogScans } from '@/lib/scan/dog/dogScanGrade';
 import CabinetContainer from './CabinetContainer';
 import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
@@ -566,13 +567,15 @@ export default function CabinetScreen({
   const [deleteOpen, setDeleteOpen] = useState(false);
   const cabinets = family.profiles;
   const activeDog = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'dog') ?? null;
+  const dogWeight = activeDog?.weight_lbs ?? null;
+  const shownScans = useMemo(() => (activeDog ? presentDogScans(savedScans, dogWeight) : savedScans), [activeDog, dogWeight, savedScans]);
   const multi = cabinets.length >= 2;
   const title = profileName?.trim() ? `${profileName.trim()}'s Cabinet` : 'My Cabinet';
   const deleteTarget = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship !== 'self') ?? null;
   const [doors, setDoors] = useState(true);
   const [activeShelf, setActiveShelf] = useState<string | null>(null);
   const [openScan, setOpenScan] = useState<PreviouslyScannedItem | null>(null);
-  const shelves = useMemo(() => buildCabinetShelves(saved, savedScans), [saved, savedScans]);
+  const shelves = useMemo(() => buildCabinetShelves(saved, shownScans), [saved, shownScans]);
   const showJump = shelves.length >= 2 || cabinetJumpBarVisible(cabinetShelfRowCount(shelves));
   const activeId = shelves.some((shelf) => shelf.id === activeShelf) ? activeShelf : null;
 
@@ -604,7 +607,8 @@ export default function CabinetScreen({
   if (openScan && isDogRecordId(openScan.id)) {
     return (
       <DogSavedScanScreen
-        scan={openScan}
+        scan={presentDogScan(openScan, dogWeight)}
+        dogWeightLbs={dogWeight}
         catalog={catalog}
         findRecord={(id) => catalog.find((row) => row.id === id)}
         saved

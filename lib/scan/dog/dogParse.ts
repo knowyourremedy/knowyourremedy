@@ -79,6 +79,41 @@ function junk(value: string): boolean {
     || key === 'preserved'
     || key === 'vitamins'
     || key === 'per'
+    || key === 'capsule'
+    || key === 'paste'
+    || key === 'none'
+    || key === 'inactive none'
+    || key === 'and'
+    || key === 'color'
+    || key === 'blue'
+    || key === 'p combo'
+    || key.startsWith('each ') && key.includes('contains')
+    || key.includes('not recognized as an essential nutrient')
+    || key.includes('contains beta')
+    || key.startsWith('to yield')
+    || /veterinarian recommended|quality checks|backed by science|brain health|high quality supplements|overall wellness|digestive health/.test(key)
+    || key === 'ala'
+    || key === 'eta'
+    || key === 'hda'
+    || key === 'inc'
+    || key === 'extract and'
+    || key.startsWith('dasuquin ')
+    || key.startsWith('cobalequin ')
+    || key.startsWith('dermaquin ')
+    || key.includes('supplement brand')
+    || key.includes('leader in pet health')
+    || key.includes('nutramax laboratories')
+    || key.includes('support joint health')
+    || key.startsWith('gut health supplement')
+    || key.startsWith('senior supplement')
+    || key.includes('no artificial colors')
+    || key.includes('specially formulated')
+    || key.includes('cognitive maintenance')
+    || key.includes('immune systems')
+    || key.includes('maturing pets')
+    || key.includes('nmxslq')
+    || key === 'nmx72595'
+    || key.startsWith('by epicor')
     || /^(lu|cmcu|pu)$/.test(key)
     || (/^\d/.test(key) && !lookupDogIngredientWhole(value) && !/^\d+-?mthf\b/i.test(value.trim()))
     || key.startsWith('reported on')

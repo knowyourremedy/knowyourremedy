@@ -58,6 +58,7 @@ import DogInvite from '@/components/dog/DogInvite';
 import { dogCatalogMatch, dogCatalogReady, dogProductByBarcode, dogProductById, dogProducts, loadDogCatalog } from '@/lib/scan/dog/dogCatalog';
 import { doseNoteForProduct } from '@/lib/scan/dog/dogGrade';
 import { dogCardsForFlags, dogProductRecord, dogRecordForBarcode, isDogRecordId, dogProductIdFromRecord } from '@/lib/scan/dog/dogRecord';
+import { presentDogScans } from '@/lib/scan/dog/dogScanGrade';
 import AddDogModal from '@/components/dog/AddDogModal';
 import DogBeforeYouStart from '@/components/dog/DogBeforeYouStart';
 import { acknowledgeDogNotice } from '@/lib/account/familyStore';
@@ -1276,7 +1277,7 @@ export default function ScanPreviewApp({
                 <DealsLiveScreen
                   visible
                   cabinetIds={activeDog ? visibleCabinetIds.filter((id) => isDogRecordId(id)) : cabinetIds}
-                  scanned={(activeDog ? scanned.filter((item) => isDogRecordId(item.id)) : scanned).map((item) => ({ id: item.id, verdict: item.verdict }))}
+                  scanned={(activeDog ? presentDogScans(scanned.filter((item) => isDogRecordId(item.id)), dogWeight) : scanned).map((item) => ({ id: item.id, verdict: item.verdict }))}
                   searchQuery={searchState.query}
                   highlightId={dealHighlight}
                   dog={Boolean(activeDog)}
@@ -1293,7 +1294,8 @@ export default function ScanPreviewApp({
               <HistoryScreen
                 viewed={viewedEntries.filter((entry) => activeDog ? isDogRecordId(entry.id) : !isDogRecordId(entry.id))}
                 findRecord={findRecord}
-                scanned={scanned.filter((item) => activeDog ? isDogRecordId(item.id) : !isDogRecordId(item.id))}
+                scanned={activeDog ? presentDogScans(scanned.filter((item) => isDogRecordId(item.id)), dogWeight) : scanned.filter((item) => !isDogRecordId(item.id))}
+                dogWeightLbs={dogWeight}
                 catalog={catalog.records}
                 savedScanIds={savedScanIds}
                 cabinetIds={cabinetIds}

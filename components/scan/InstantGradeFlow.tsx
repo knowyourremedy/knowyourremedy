@@ -10,7 +10,11 @@ import {
   type Verdict,
 } from '@/lib/clean-picks/verdictLabels';
 import type { RatingRecord } from '@/lib/ratingRecord';
-import { confidentCatalogMatch } from '@/lib/scan/catalogMatch';
+import { catalogMatchByBarcode, confidentCatalogMatch } from '@/lib/scan/catalogMatch';
+import { presentRatingRecord } from '@/lib/ratings/useRatingCatalog';
+import { dogProductRecord } from '@/lib/scan/dog/dogRecord';
+import { dogGradeToVerdict } from '@/lib/scan/dog/dogRecord';
+import { gradeDogProduct } from '@/lib/scan/dog/dogGrade';
 import {
   REAR_CAMERA_VIDEO,
   applyTorch,
@@ -29,7 +33,7 @@ import { compressFrontThumbnail } from '@/lib/scan/frontThumbnail';
 import { touchLastActive } from '@/lib/account/lastActive';
 import { gradeWithConfirmedCandidate, instantGradeFromLines, normalizeIngredient, type ConfirmCandidate } from '@/lib/scan/gradeRules';
 import { applyInstantDoseCheck, doseNoteForInstant, gradeDogLabelLines, parseDogDoseFromLabel } from '@/lib/scan/dog/dogGrade';
-import { loadDogCatalog, dogCatalogMatch } from '@/lib/scan/dog/dogCatalog';
+import { loadDogCatalog, dogCatalogMatch, dogProductByBarcode } from '@/lib/scan/dog/dogCatalog';
 import { dogCardsForFlags, dogFlagsFromLabelLines } from '@/lib/scan/dog/dogRecord';
 import { readFailureSentence, SAVED_PHOTOS_LINE, unknownSentence, unsettledSentence } from '@/lib/scan/instantGrade';
 import type { InstantGradeMasterCapture } from './InstantGradeMasterPublish';
@@ -290,9 +294,9 @@ export default function InstantGradeFlow({
   dogWeightLbs?: number | null;
   onDogProduct?: (productName: string, brandName?: string) => void;
 }) {
-  const frozenDog = useRef({ dogMode: dogModeProp, dogWeightLbs: dogWeightProp }).current;
+  const frozenDog = useRef({ dogMode: dogModeProp }).current;
   const dogMode = frozenDog.dogMode;
-  const dogWeightLbs = frozenDog.dogWeightLbs;
+  const dogWeightLbs = dogWeightProp;
   const [step, setStep] = useState<Step>(entry === 'screenshots' ? 'upload' : 'front');
   const [doseNote, setDoseNote] = useState('');
   const [photos, setPhotos] = useState<Photos | null>(null);
@@ -418,33 +422,59 @@ export default function InstantGradeFlow({
             setLabelTitle(DOG_HUMAN_PRODUCT_TITLE);
             return;
           }
-          const dogHit = dogMode ? dogCatalogMatch(read.productName ?? '') : null;
+          const dogHit = dogMode
+            ? (dogProductByBarcode(upc) ?? dogCatalogMatch({
+              barcode: upc,
+              brand: read.brand ?? '',
+              productName: read.productName ?? '',
+              form: read.form ?? '',
+              count: read.count ?? '',
+            }))
+            : null;
           if (dogHit) {
+            const record = dogProductRecord(dogHit, dogWeightLbs);
+            const grade = gradeDogProduct(dogHit, dogWeightLbs);
+            title = instantGradeTitle(read);
+            rememberPreviouslyScanned({
+              id: `dog:${dogHit.id}`,
+              upc,
+              at: new Date().toISOString(),
+              verdict: grade === 'Not rated yet' ? null : dogGradeToVerdict(grade),
+              front: thumb,
+              ingredients: photosForRead.ingredients,
+              facts: photosForRead.facts,
+              title: record.productName,
+              honestNote: grade === 'Not rated yet' ? 'Not rated yet' : record.honestNote,
+            });
             setBusy(false);
             onCatalogMatch(`dog:${dogHit.id}`);
             return;
           }
-          const match = dogMode ? null : confidentCatalogMatch(catalog, {
-            brand: read.brand ?? '',
-            productName: read.productName ?? '',
-            form: read.form ?? '',
-            actives: read.actives ?? [],
-          });
+          const match = dogMode ? null : (
+            catalogMatchByBarcode(catalog, upc) ?? confidentCatalogMatch(catalog, {
+              brand: read.brand ?? '',
+              productName: read.productName ?? '',
+              form: read.form ?? '',
+              actives: read.actives ?? [],
+              barcode: upc,
+            })
+          );
           if (match) {
+            const shown = presentRatingRecord(match);
             title = instantGradeTitle(read);
             await considerBarcodeLink(headers, outcome.linkRef, isMaster);
             rememberPreviouslyScanned({
               id: `${upc}-${Date.now()}`,
               upc,
               at: new Date().toISOString(),
-              verdict: match.verdict,
+              verdict: shown.verdict,
               front: thumb,
               ingredients: photosForRead.ingredients,
               facts: photosForRead.facts,
               ...(title ? { title } : {}),
             });
             setBusy(false);
-            onCatalogMatch(match.id);
+            onCatalogMatch(shown.id);
             return;
           }
           lines = read.inactiveLines;
@@ -467,8 +497,12 @@ export default function InstantGradeFlow({
           const result = dogMode
             ? (() => {
               const dog = gradeDogLabelLines([...read.actives, ...read.inactiveLines]);
-              const dose = parseDogDoseFromLabel([...read.actives, ...read.inactiveLines, read.count ?? '', read.form ?? '', read.directions ?? ''], dogWeightLbs);
-              const grade = applyInstantDoseCheck(dog.grade, dogWeightLbs, dose);
+              const doseLines = [...read.actives, ...read.inactiveLines, read.count ?? '', read.form ?? '', read.directions ?? ''];
+              const dose = parseDogDoseFromLabel(doseLines, dogWeightLbs);
+              let grade = applyInstantDoseCheck(dog.grade, dogWeightLbs, dose);
+              if (!photosForRead.facts && !dose && /\b(vitamin\s*[ad]|calcium|phosphorus|iodine|selenium|zinc|iron|manganese)\b/i.test(doseLines.join(' '))) {
+                grade = 'Not rated yet';
+              }
               return {
                 graded: !dog.blocked && grade !== 'Not rated yet',
                 verdict: grade === 'Clean' ? 'clean' as const : grade === 'Usable' ? 'caution' as const : grade === 'Not clean' ? 'avoid' as const : null,
@@ -543,6 +577,7 @@ export default function InstantGradeFlow({
       ...(graded ? {} : { blocked: blockedLines }),
       ...(dogMode && readFields?.count ? { sizeOrCount: readFields.count } : {}),
       ...(doseNoteText ? { doseNote: doseNoteText } : {}),
+      ...(dogMode ? { dogLines: [...(readFields?.actives ?? []), ...(readFields?.inactiveLines ?? [])], dogDoseLines: [...(readFields?.actives ?? []), ...(readFields?.inactiveLines ?? []), readFields?.count ?? '', readFields?.form ?? ''] } : {}),
     });
     if (headers && linkRef && !dogMode) await considerBarcodeLink(headers, linkRef, isMaster);
     if (headers) {

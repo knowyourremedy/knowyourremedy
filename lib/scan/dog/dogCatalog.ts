@@ -292,8 +292,38 @@ function wholeNameAlias(name: string, key: string): DogIngredient | null {
   if (key === 'green tea leaf extract' || key === 'green tea leaf') {
     return catalog().locks.get('green tea extract') ?? null;
   }
-  if (key === 'silybin phosphatidylcholine complex' || key === 'silybin-phosphatidylcholine complex') {
+  if (key === 'silybin phosphatidylcholine complex' || key === 'silybin-phosphatidylcholine complex' || key === 'phosphatidylcholine complex') {
     return catalog().byId.get('siliphos-silybin-phytosome') ?? null;
+  }
+  if (key === 'coq10' || key === 'ubiquinone' || key === 'coenzyme q10 ubiquinone') {
+    return catalog().byId.get('coenzyme-q10') ?? null;
+  }
+  if (key === 'cyanocobalamin') return catalog().byId.get('vitamin-b12') ?? null;
+  if (key === 'fructo oligosaccharides' || key === 'fructooligosaccharides' || key === 'fructo oligosaccharide') {
+    return catalog().byId.get('fructooligosaccharides-fos') ?? catalog().locks.get('fructooligosaccharides fos') ?? null;
+  }
+  if (key === 'dl alpha tocopheryl acetate' || key === 'dl alpha tocopheryl acetate vitamin e') {
+    return catalog().byId.get('vitamin-e') ?? null;
+  }
+  if (key === 'mixed tocopherol' || key === 'mixed tocopherol natural preservative' || key === 'mixed natural tocopherols') {
+    return catalog().byId.get('mixed-tocopherols') ?? null;
+  }
+  if (key === 'vaccinium macrocarpon') return catalog().byId.get('cranberry') ?? null;
+  if (key === 'epadha' || key === 'epa dha') return catalog().byId.get('omega-3-fatty-acids-epa-dha') ?? null;
+  if (key === 'suntheanine' || key === 'suntheanine brand') return catalog().byId.get('l-theanine') ?? null;
+  if (key === 'brewers dried') return catalog().byId.get('brewers-yeast') ?? null;
+  if (key === 'as manganese amino acid chelate' || key === 'manganese amino acid chelate') {
+    return catalog().byId.get('manganese') ?? null;
+  }
+  if (key.includes('acetyl 11 keto boswellic') || key.includes('akba')) {
+    return catalog().byId.get('boswellia-serrata-extract') ?? null;
+  }
+  if (key.includes('curcuminoids')) return catalog().byId.get('turmeric-curcumin') ?? null;
+  if (key === 'omega 3 s' || key === 'omega 3s' || key.startsWith('total omega 3')) {
+    return catalog().byId.get('omega-3-fatty-acids-epa-dha') ?? null;
+  }
+  if (key.includes('alpha casozepine') || key === 'milk protein hydrolysate containing alpha casozepine') {
+    return catalog().byId.get('hydrolyzed-casein') ?? null;
   }
   if (/^(?:nmx\d+\s+)?avocado\/soybean unsaponifiables(?:\s*\(asu\))?(?:\s+powder)?$/i.test(name.trim()) || /^(?:nmx\d+\s+)?avocado soybean unsaponifiables(?:\s+asu)?(?:\s+powder)?$/i.test(key)) {
     return catalog().locks.get(normalizeDogName('avocado/soybean unsaponifiables (ASU)')) ?? catalog().byId.get('avocado-soybean-unsaponifiables-asu') ?? null;
@@ -388,10 +418,90 @@ export function exactDogLock(name: string): boolean {
   return Boolean(key && catalog().locks.get(key));
 }
 
-export function dogCatalogMatch(productName: string): DogProduct | null {
-  const key = normalizeDogName(productName);
-  if (!key) return null;
-  return catalog().products.find((product) => normalizeDogName(product.name) === key || normalizeDogName(`${product.brand} ${product.name}`) === key) ?? null;
+export type DogMatchIdentity = {
+  barcode?: string;
+  brand?: string;
+  productName?: string;
+  form?: string;
+  count?: string;
+};
+
+const DOG_VARIANTS = ['senior', 'advanced', 'msm', 'esm', 'omega', 'puppy', 'small', 'large'] as const;
+
+function dogVariantSet(text: string): Set<string> {
+  const key = normalizeDogName(text);
+  const found = new Set<string>();
+  if (/\bsmall\b/.test(key) || /\bunder 60\b/.test(key) || /\bsmall medium\b/.test(key)) found.add('small');
+  if (/\blarge\b/.test(key) || /\b60 lbs and over\b/.test(key) || /\band over\b/.test(key)) found.add('large');
+  for (const word of ['senior', 'advanced', 'msm', 'esm', 'puppy', 'omega'] as const) {
+    if (new RegExp(`\\b${word}\\b`).test(key)) found.add(word);
+  }
+  return found;
+}
+
+function dogVariantsAgree(label: string, product: DogProduct): boolean {
+  const labeled = dogVariantSet(label);
+  const stored = dogVariantSet(`${product.brand} ${product.name} ${product.sizeOrCount ?? ''}`);
+  for (const word of DOG_VARIANTS) {
+    if (labeled.has(word) && !stored.has(word)) return false;
+    if (!labeled.has(word) && stored.has(word) && (word === 'senior' || word === 'advanced' || word === 'msm' || word === 'esm')) return false;
+  }
+  if (labeled.has('small') && stored.has('large') && !labeled.has('large')) return false;
+  if (labeled.has('large') && stored.has('small') && !labeled.has('small')) return false;
+  return true;
+}
+
+function dogCounts(text: string): number[] {
+  return [...text.matchAll(/\b(\d{1,4})\s*(?:ct|count|counts|chews?|tablets?|capsules?|softgels?|scoops?)\b/gi)].map((match) => Number(match[1]));
+}
+
+function dogCountAgrees(labelCount: string, product: DogProduct): boolean {
+  const labeled = dogCounts(labelCount);
+  if (labeled.length === 0) return true;
+  const stored = dogCounts(`${product.sizeOrCount ?? ''} ${product.name}`);
+  if (stored.length === 0) return true;
+  return labeled.every((count) => stored.includes(count));
+}
+
+function dogBrandAgrees(brand: string, product: DogProduct): boolean {
+  const labeled = normalizeDogName(brand);
+  if (!labeled) return true;
+  const stored = normalizeDogName(product.brand);
+  return stored.includes(labeled) || labeled.includes(stored) || labeled.split(' ').some((token) => token.length > 3 && stored.includes(token));
+}
+
+function dogNameScore(label: string, product: DogProduct): boolean {
+  const labelKey = normalizeDogName(label);
+  const nameKey = normalizeDogName(product.name);
+  if (!labelKey || !nameKey) return false;
+  if (labelKey === nameKey || labelKey === normalizeDogName(`${product.brand} ${product.name}`)) return true;
+  const stop = new Set(['dog', 'dogs', 'for', 'and', 'with', 'the', 'lbs', 'lb', 'over', 'under', 'see', 'url', 'multiple', 'sizes']);
+  const needed = nameKey.split(' ').filter((token) => token.length > 2 && !stop.has(token) && !/^\d+$/.test(token));
+  if (needed.length === 0) return false;
+  return needed.every((token) => labelKey.includes(token));
+}
+
+export function dogCatalogMatch(identity: string | DogMatchIdentity): DogProduct | null {
+  const input = typeof identity === 'string' ? { productName: identity } : identity;
+  if (input.barcode) {
+    const byBarcode = dogProductByBarcode(input.barcode);
+    if (byBarcode) return byBarcode;
+  }
+  const label = [input.brand, input.productName, input.form, input.count].filter(Boolean).join(' ');
+  const exact = normalizeDogName(input.productName ?? '');
+  if (exact) {
+    const hit = catalog().products.find((product) => normalizeDogName(product.name) === exact || normalizeDogName(`${product.brand} ${product.name}`) === exact);
+    if (hit) return hit;
+  }
+  if (!label.trim()) return null;
+  const candidates = catalog().products.filter((product) => (
+    dogBrandAgrees(input.brand ?? '', product)
+    && dogVariantsAgree(label, product)
+    && dogCountAgrees(`${input.count ?? ''} ${input.productName ?? ''}`, product)
+    && dogNameScore(label, product)
+  ));
+  if (candidates.length === 1) return candidates[0];
+  return null;
 }
 
 export function dogProductByBarcode(barcode: string): DogProduct | null {

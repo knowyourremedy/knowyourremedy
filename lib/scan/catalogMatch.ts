@@ -6,7 +6,38 @@ export type LabelMatchIdentity = {
   productName: string;
   form: string;
   actives?: string[];
+  barcode?: string;
 };
+
+function barcodeDigits(value: string | undefined): string {
+  return (value ?? '').replace(/\D/g, '');
+}
+
+function barcodeKeys(value: string | undefined): string[] {
+  const digits = barcodeDigits(value);
+  if (digits.length < 8) return [];
+  const keys = [digits];
+  if (digits.length === 13 && digits.startsWith('0')) keys.push(digits.slice(1));
+  if (digits.length === 12) keys.push(`0${digits}`);
+  return keys;
+}
+
+/** Barcode wins when exactly one catalog row carries that code. */
+export function catalogMatchByBarcode(records: RatingRecord[], barcode: string | undefined): RatingRecord | null {
+  const keys = new Set(barcodeKeys(barcode));
+  if (keys.size === 0) return null;
+  const hits = records.filter((record) => {
+    if (isParkedBrowseRecord(record)) return false;
+    const stored = `${record.barcode ?? ''}`.split(/[\s,;]+/);
+    return stored.some((part) => barcodeKeys(part).some((key) => keys.has(key)));
+  });
+  if (hits.length === 1) return hits[0];
+  const formulaIds = new Set(hits.map((record) => record.formulaId ?? ''));
+  if (hits.length > 1 && formulaIds.size === 1 && !formulaIds.has('')) {
+    return [...hits].sort((a, b) => a.id.localeCompare(b.id))[0];
+  }
+  return null;
+}
 
 const UNIT = new Set([
   'mg', 'mcg', 'ug', 'g', 'ml', 'oz', 'fl', 'iu', 'ct', 'count', 'counts',
@@ -192,6 +223,8 @@ export function confidentCatalogMatch(
   records: RatingRecord[],
   identity: LabelMatchIdentity,
 ): RatingRecord | null {
+  const barcodeHit = catalogMatchByBarcode(records, identity.barcode);
+  if (barcodeHit) return barcodeHit;
   const brand = norm(identity.brand);
   if (!brand) return null;
   const labelText = [identity.productName, ...(identity.actives ?? [])].join(' ');
