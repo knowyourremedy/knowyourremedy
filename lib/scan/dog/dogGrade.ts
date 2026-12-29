@@ -329,6 +329,29 @@ export function applyInstantDoseCheck(
   return instantDoseCheck(base, weightLbs, parsed).grade;
 }
 
+/** Store the label dose so gradeDogProduct can regrade at each dog's current weight. */
+export function dogDoseCheckFromLines(lines: string[]): DogProduct['doseCheck'] {
+  const sample = parseDogDoseFromLabel(lines, 10);
+  if (!sample) return null;
+  const servingsPerDayByWeightGroup: Record<string, { atLb: number; servingsPerDay: number; basis: string }[]> = {};
+  for (const group of DOG_WEIGHT_GROUPS) {
+    servingsPerDayByWeightGroup[group.id] = group.ends.map((atLb) => {
+      const parsed = parseDogDoseFromLabel(lines, atLb);
+      return {
+        atLb,
+        servingsPerDay: parsed?.servingsPerDay ?? 1,
+        basis: parsed?.onceADayAssumed ? 'Assuming one serving a day.' : 'Label directions',
+      };
+    });
+  }
+  return {
+    amountsPerServing: sample.amountsPerServing,
+    organicSelenium: sample.organicSelenium,
+    servingsPerDayByWeightGroup,
+    previouslyComputedByWeightGroup: {},
+  };
+}
+
 export function doseNoteForProduct(product: DogProduct, weightLbs: number | null): string | null {
   if (weightLbs == null || !product.doseCheck) return null;
   const checked = doseCheckForGroup(product, dogWeightGroup(weightLbs));

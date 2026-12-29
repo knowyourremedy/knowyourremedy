@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { AppShell } from '@/components/app/AppChrome';
 import { supabase } from '@/lib/supabase';
+import { masterGradeLabel } from '@/lib/master/gradeLabel';
 
 type Row = {
   id: string;
@@ -56,7 +57,7 @@ function gradeText(reader: Reader): string {
   const grade = reader.instantGrade;
   if (!grade) return reader.error || '—';
   const parts = [
-    grade.retake ? 'retake' : (grade.verdict || 'not graded'),
+    grade.retake ? 'retake' : masterGradeLabel(grade.verdict),
     grade.notInDb.length ? `not in db: ${grade.notInDb.join(', ')}` : '',
     grade.unsettled.length ? `unsettled: ${grade.unsettled.join(', ')}` : '',
     grade.matched.length ? `matched: ${grade.matched.join(', ')}` : '',

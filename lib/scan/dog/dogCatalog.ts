@@ -527,10 +527,14 @@ export function dogProductBarcodeCount(product: DogProduct, barcode: string): nu
   return null;
 }
 
+export function resetDogCatalogBind(): void {
+  bound = null;
+  loading = null;
+}
+
 export async function loadDogCatalog(): Promise<void> {
-  if (bound) return;
   if (!loading) {
-    loading = fetch('/api/dog/catalog')
+    loading = fetch('/api/dog/catalog', { cache: 'no-store' })
       .then(async (response) => {
         if (!response.ok) throw new Error('Dog catalog could not be loaded.');
         bindDogCatalog(await response.json() as DogCatalogPayload);

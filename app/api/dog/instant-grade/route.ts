@@ -88,6 +88,10 @@ export async function POST(request: Request) {
     photoBytes.push(bytes);
   }
 
+  const barcode = clip(form.get('upc'), 32).replace(/\D/g, '');
+  const packCount = clip(form.get('packCount'));
+  const formName = clip(form.get('form'));
+  const category = clip(form.get('category'));
   const dedupe = `${squash(brand)}|${squash(productName)}`;
   const tally = await admin.from('dog_instant_grade_tally').select('id, scan_count').eq('user_id', user.id).eq('dedupe_key', dedupe).maybeSingle();
   if (tally.error && !missingRelation(tally.error)) {
@@ -139,7 +143,28 @@ export async function POST(request: Request) {
     if (!saved.error) paths[name] = path;
   }
 
-  const inbox = await admin.from('dog_review_inbox').insert({
+  const capture = {
+    barcode: barcode || null,
+    pack_count: packCount || null,
+    form: formName || null,
+    category: category || null,
+    inactive_lines: inactiveLines,
+    front_photo_path: paths.front,
+    ingredients_photo_path: paths.ingredients,
+    facts_photo_path: paths.facts,
+  };
+  if (!tally.error) {
+    const saved = await admin.from('dog_instant_grade_tally').update({
+      ...capture,
+      latest_payload: capture,
+      last_verdict: verdict,
+    }).eq('user_id', user.id).eq('dedupe_key', dedupe);
+    if (saved.error && !/barcode|pack_count|latest_payload|column/i.test(saved.error.message)) {
+      console.error('dog tally capture was not saved', saved.error.message);
+    }
+  }
+
+  const inboxRow = {
     id,
     user_id: user.id,
     profile_id: profileId,
@@ -151,7 +176,16 @@ export async function POST(request: Request) {
     ingredients_photo_path: paths.ingredients,
     facts_photo_path: paths.facts,
     status: 'inbox',
-  });
+    barcode: barcode || null,
+    pack_count: packCount || null,
+    form: formName || null,
+    category: category || null,
+  };
+  let inbox = await admin.from('dog_review_inbox').insert(inboxRow);
+  if (inbox.error && /barcode|pack_count|column/i.test(inbox.error.message)) {
+    const { barcode: _barcode, pack_count: _pack, form: _form, category: _category, ...legacy } = inboxRow;
+    inbox = await admin.from('dog_review_inbox').insert(legacy);
+  }
   if (inbox.error) {
     return Response.json({ error: 'The photos could not be saved.' }, { status: missingRelation(inbox.error) ? 503 : 500 });
   }
