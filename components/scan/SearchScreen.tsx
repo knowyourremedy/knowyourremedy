@@ -176,6 +176,9 @@ export default function SearchScreen({
   const kidsOnly = state.kidsOnly === true;
   const childGuard = useChildAgeGuard();
   const listRef = useRef<HTMLDivElement>(null);
+  const listScrollTopRef = useRef(listScrollTop);
+  const onStateChangeRef = useRef(onStateChange);
+  onStateChangeRef.current = onStateChange;
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const focusedRef = useRef(false);
@@ -460,9 +463,14 @@ export default function SearchScreen({
           : null;
 
   useEffect(() => {
+    listScrollTopRef.current = listScrollTop;
     if (!listRef.current || showTiles) return;
-    listRef.current.scrollTop = listScrollTop;
+    if (listRef.current.scrollTop !== listScrollTop) listRef.current.scrollTop = listScrollTop;
   }, [listScrollTop, showTiles, selectedCategory]);
+
+  useEffect(() => () => {
+    onStateChangeRef.current({ listScrollTop: listScrollTopRef.current });
+  }, []);
 
   function toggleBrand(brand: string) {
     setOpenBrands((current) => {
@@ -505,7 +513,10 @@ export default function SearchScreen({
       >
         <button
           type="button"
-          onClick={() => onOpenProduct(record.id)}
+          onClick={() => {
+            onStateChange({ listScrollTop: listScrollTopRef.current });
+            onOpenProduct(record.id);
+          }}
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -1077,7 +1088,9 @@ export default function SearchScreen({
           {(listGroups.length > 0 || listProducts.length > 0) && (
             <div
               ref={listRef}
-              onScroll={(event) => onStateChange({ listScrollTop: event.currentTarget.scrollTop })}
+              onScroll={(event) => {
+                listScrollTopRef.current = event.currentTarget.scrollTop;
+              }}
               style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: '0.9rem', flex: 1, minHeight: 0, minWidth: 0, width: '100%', overflowY: 'auto', overflowX: 'hidden' }}
             >
               {listGroups.map((group) => {
