@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import {
   VERDICT_COLORS,
   VERDICT_LABELS,
@@ -45,7 +46,6 @@ const CARD_BORDER = '#dad2c3';
 const CARD_SHADOW = '0 2px 8px rgba(26,46,39,0.065)';
 const HAIRLINE = '#ece7de';
 const THUMB = 88;
-const PHOTO_REVIEW_TOAST = 'Photo review coming soon.';
 
 type Props = {
   record: RatingRecord;
@@ -145,15 +145,95 @@ function hasTileImage(image?: ProductImage): image is ProductImage {
   return Boolean(image?.url);
 }
 
+function productPhotoUrl(image?: ProductImage): string {
+  if (!image?.url) return '';
+  if (image.brandMark || /-mark\.(png|jpe?g|webp)$/i.test(image.url)) return '';
+  if (image.url.startsWith('data:image/svg')) return '';
+  return image.url;
+}
+
+function ProductPhotoViewer({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+  const [scale, setScale] = useState(1);
+  const pinch = useRef<{ distance: number; scale: number } | null>(null);
+
+  useEffect(() => {
+    window.history.pushState({ ...(window.history.state && typeof window.history.state === 'object' ? window.history.state : {}), kyrPhotoViewer: true }, '');
+    let fromPop = false;
+    const onPop = () => {
+      fromPop = true;
+      onClose();
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('keydown', onKey);
+      const state = window.history.state as { kyrPhotoViewer?: boolean } | null;
+      if (!fromPop && state?.kyrPhotoViewer) window.history.back();
+    };
+  }, [onClose]);
+
+  if (typeof document === 'undefined') return null;
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Product photo"
+      onClick={onClose}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 240,
+        background: 'rgba(10, 16, 14, 0.92)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 16,
+        boxSizing: 'border-box',
+        touchAction: 'none',
+      }}
+    >
+      <button type="button" aria-label="Close photo" onClick={onClose} style={{ position: 'absolute', top: 14, right: 14, width: 36, height: 36, borderRadius: '50%', border: 0, background: '#fff', color: '#1a2e27', fontSize: 22, lineHeight: 1, zIndex: 1 }}>×</button>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        onClick={(event) => event.stopPropagation()}
+        onDoubleClick={() => setScale((current) => (current === 1 ? 2 : 1))}
+        onTouchStart={(event) => {
+          if (event.touches.length === 2) {
+            const [a, b] = [event.touches[0], event.touches[1]];
+            pinch.current = { distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), scale };
+          }
+        }}
+        onTouchMove={(event) => {
+          if (event.touches.length !== 2 || !pinch.current) return;
+          const [a, b] = [event.touches[0], event.touches[1]];
+          const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+          const next = Math.min(4, Math.max(1, pinch.current.scale * (distance / pinch.current.distance)));
+          setScale(next);
+        }}
+        onTouchEnd={() => { pinch.current = null; }}
+        style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', transform: `scale(${scale})`, transformOrigin: 'center center' }}
+      />
+    </div>,
+    document.body,
+  );
+}
+
 function ProductThumb({
   productName,
   image,
-  onAddPhoto,
 }: {
   productName: string;
   image?: ProductImage;
-  onAddPhoto?: () => void;
 }) {
+  const [open, setOpen] = useState(false);
+  const closeViewer = useCallback(() => setOpen(false), []);
+  const photo = productPhotoUrl(image);
   const box = {
     background: '#fff',
     border: `1px solid ${HAIRLINE}`,
@@ -169,14 +249,19 @@ function ProductThumb({
   return (
     <div style={{ position: 'relative', width: THUMB, height: THUMB, flexShrink: 0 }}>
       {hasTileImage(image) ? (
-        <div style={box}>
+        <button
+          type="button"
+          onClick={() => { if (photo) setOpen(true); }}
+          aria-label={photo ? `View ${productName} photo` : undefined}
+          style={{ ...box, padding: 0, cursor: photo ? 'pointer' : 'default' }}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={image.url}
             alt={productName}
             style={{ width: '100%', height: '100%', objectFit: 'contain', background: '#fff', padding: image.brandMark ? 10 : 0, boxSizing: 'border-box' }}
           />
-        </div>
+        </button>
       ) : (
         <div role="img" aria-label={`${productName} — image coming`} style={box}>
           <div style={{
@@ -193,36 +278,7 @@ function ProductThumb({
           </div>
         </div>
       )}
-      {onAddPhoto && (
-        <button
-          type="button"
-          onClick={onAddPhoto}
-          aria-label="Add a photo"
-          style={{
-            position: 'absolute',
-            right: 6,
-            bottom: 6,
-            width: 26,
-            height: 26,
-            borderRadius: '50%',
-            background: '#fff',
-            border: `1px solid ${HAIRLINE}`,
-            boxShadow: '0 2px 6px rgba(26, 46, 39, 0.08)',
-            color: BRAND_GREEN,
-            fontSize: '1rem',
-            fontWeight: 600,
-            lineHeight: 1,
-            padding: 0,
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontFamily: 'inherit',
-          }}
-        >
-          ＋
-        </button>
-      )}
+      {open && photo ? <ProductPhotoViewer src={photo} alt={productName} onClose={closeViewer} /> : null}
     </div>
   );
 }
@@ -1348,7 +1404,6 @@ export default function PostScanProductScreen({
             <ProductThumb
               productName={record.productName}
               image={instantGradeResultImage(record)}
-              onAddPhoto={() => showToast(PHOTO_REVIEW_TOAST)}
             />
             <div style={{ flex: 1, minWidth: 0, paddingTop: 2 }}>
               {record.brand.trim() ? (
