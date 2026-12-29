@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { bindDogCatalog, lookupDogIngredient, type DogCatalogPayload, type DogProduct } from '@/lib/scan/dog/dogCatalog';
 import { gradeDogLabelLines } from '@/lib/scan/dog/dogGrade';
 import { dogPublishMatch } from '@/lib/scan/dog/dogCatalogStore';
+import ShopperPhotoViewer, { reviewPhotos } from '@/components/master/ShopperPhotoViewer';
 
 export type DogReviewSeed = {
   inboxId?: string;
@@ -19,6 +20,7 @@ export type DogReviewSeed = {
   lines: string;
   frontPhotoPath: string | null;
   frontUrl: string | null;
+  photos?: { front: string | null; ingredients: string | null; facts: string | null };
 };
 
 const GREEN = '#2d4a3e';
@@ -60,6 +62,8 @@ export default function DogReviewSheet({
   const [note, setNote] = useState('');
   const [catalogReady, setCatalogReady] = useState(false);
   const [differentProduct, setDifferentProduct] = useState(false);
+  const [viewerAt, setViewerAt] = useState<number | null>(null);
+  const photos = reviewPhotos(seed.photos ?? { front: seed.frontUrl, ingredients: null, facts: null });
 
   useEffect(() => {
     let cancelled = false;
@@ -178,10 +182,17 @@ export default function DogReviewSheet({
           <h2 style={{ margin: 0, minWidth: 0, fontSize: '1.05rem', color: '#1a2e27' }}>Review & add</h2>
           <button type="button" onClick={onClose} style={textButton}>Close</button>
         </div>
-        {seed.frontUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={seed.frontUrl} alt="" style={{ width: 96, height: 96, objectFit: 'contain', marginTop: 12, background: '#f7f4ee', borderRadius: 8 }} />
+        {photos.length > 0 ? (
+          <div style={{ display: 'flex', gap: 8, marginTop: 12, overflowX: 'auto' }}>
+            {photos.map((photo, index) => (
+              <button key={photo.label} type="button" onClick={() => setViewerAt(index)} style={{ border: 0, padding: 0, background: 'transparent' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo.url} alt="" style={{ width: 96, height: 96, objectFit: 'contain', background: '#f7f4ee', borderRadius: 8 }} />
+              </button>
+            ))}
+          </div>
         ) : null}
+        {viewerAt != null ? <ShopperPhotoViewer title={name || 'Dog scan'} code={barcode} photos={photos} startIndex={viewerAt} onClose={() => setViewerAt(null)} /> : null}
         <Field label="Brand" value={brand} onChange={setBrand} />
         <Field label="Product name" value={name} onChange={setName} />
         <Field label="Barcode" value={barcode} onChange={setBarcode} />

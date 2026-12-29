@@ -14,6 +14,7 @@ import {
   tallyToPublishRequest,
 } from '@/lib/scan/tallyPayload';
 import { VERDICT_LABELS } from '@/lib/clean-picks/verdictLabels';
+import ShopperPhotoViewer, { reviewPhotos } from '@/components/master/ShopperPhotoViewer';
 
 const GREEN = '#2d4a3e';
 
@@ -24,6 +25,7 @@ export type TallyReviewRow = {
   brand_name: string | null;
   status: 'new' | 'added' | 'ignored';
   latest_payload?: unknown;
+  photos?: { front: string | null; ingredients: string | null; facts: string | null };
 };
 
 function linesOf(value: string): string[] {
@@ -68,6 +70,8 @@ export default function TallyReviewSheet({
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [added, setAdded] = useState(row.status === 'added');
+  const [viewerAt, setViewerAt] = useState<number | null>(null);
+  const photos = reviewPhotos(row.photos ?? { front: payload?.front ?? null, ingredients: null, facts: null });
   const preview = useMemo(() => gradeInactiveLines(linesOf(lines)), [lines]);
   const missing = [
     !brand.trim() ? 'Brand' : '',
@@ -249,10 +253,17 @@ export default function TallyReviewSheet({
         {!payload ? (
           <p style={hint}>Captured before label-save was enabled — paste ingredients or re-scan to autofill.</p>
         ) : null}
-        {payload?.front ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={payload.front} alt="" style={{ width: 96, height: 96, objectFit: 'contain', marginTop: 12, background: '#f7f4ee', borderRadius: 8 }} />
+        {photos.length > 0 ? (
+          <div style={{ display: 'flex', gap: 8, marginTop: 12, overflowX: 'auto' }}>
+            {photos.map((photo, index) => (
+              <button key={photo.label} type="button" onClick={() => setViewerAt(index)} style={{ border: 0, padding: 0, background: 'transparent' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo.url} alt="" style={{ width: 96, height: 96, objectFit: 'contain', background: '#f7f4ee', borderRadius: 8 }} />
+              </button>
+            ))}
+          </div>
         ) : null}
+        {viewerAt != null ? <ShopperPhotoViewer title={productName || 'Instant Grade'} code={barcode} photos={photos} startIndex={viewerAt} onClose={() => setViewerAt(null)} /> : null}
         <Field label="Brand" value={brand} onChange={setBrand} />
         <Field label="Product name" value={productName} onChange={setProductName} />
         <Field label="Barcode" value={barcode} onChange={setBarcode} />
