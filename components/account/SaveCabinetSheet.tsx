@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { BottomSheetPortal, sheetBodyStyle, sheetFooterPad, sheetFooterStyle, sheetPanelStyle, useSheetFrame } from '@/components/app/BottomSheet';
+import { cabinetVerdictStyle } from '@/lib/scan/cabinetShelves';
+import type { Verdict } from '@/lib/clean-picks/verdictLabels';
 
 const GREEN = '#2d4a3e';
 const GOLD = '#F5B301';
@@ -9,6 +11,9 @@ const GOLD = '#F5B301';
 export type SaveCabinetChoice = {
   id: string;
   name: string;
+  weightLbs?: number | null;
+  verdict?: Verdict | null;
+  notRated?: boolean;
 };
 
 export default function SaveCabinetSheet({
@@ -45,9 +50,21 @@ export default function SaveCabinetSheet({
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {cabinets.map((cabinet) => {
               const on = picked.includes(cabinet.id);
+              const chip = dog ? cabinetVerdictStyle(cabinet.verdict ?? null, Boolean(cabinet.notRated)) : null;
+              const note = dog && chip && chip.label !== 'Clean' && (chip.label === 'Usable' || chip.label === 'Not clean') && cabinet.weightLbs != null
+                ? `${chip.label} for ${cabinet.name} at ${cabinet.weightLbs} lbs`
+                : null;
               return (
-                <button key={cabinet.id} type="button" onClick={() => toggle(cabinet.id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: `1.5px solid ${on ? accent : '#e4ddd2'}`, background: on ? (dog ? '#e6edf2' : '#f4f7f2') : '#fff', borderRadius: 12, padding: '0.75rem 0.8rem', color: '#1a2e27', fontWeight: 650 }}>
-                  <span>{cabinet.name === 'My' ? 'My Cabinet' : `${cabinet.name}'s Cabinet`}</span>
+                <button key={cabinet.id} type="button" onClick={() => toggle(cabinet.id)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, border: `1.5px solid ${on ? accent : '#e4ddd2'}`, background: on ? (dog ? '#e6edf2' : '#f4f7f2') : '#fff', borderRadius: 12, padding: '0.75rem 0.8rem', color: '#1a2e27', fontWeight: 650, textAlign: 'left' }}>
+                  {dog ? (
+                    <span style={{ flex: 1, minWidth: 0 }}>
+                      <span style={{ display: 'block', overflowWrap: 'anywhere' }}>{cabinet.name}&apos;s Cabinet 🐾{cabinet.weightLbs != null ? ` · ${cabinet.weightLbs} lbs` : ''}</span>
+                      {note ? <span style={{ display: 'block', marginTop: 2, color: chip?.label === 'Not clean' ? '#8f2a24' : '#4a3b1f', fontSize: '0.72rem', fontWeight: 650 }}>{note}</span> : null}
+                    </span>
+                  ) : (
+                    <span>{cabinet.name === 'My' ? 'My Cabinet' : `${cabinet.name}'s Cabinet`}</span>
+                  )}
+                  {chip ? <span style={{ flexShrink: 0, background: chip.background, color: chip.color, border: `1px solid ${chip.border}`, borderRadius: 999, padding: '3px 8px', fontSize: '0.68rem', fontWeight: 750 }}>{chip.label}</span> : null}
                   <span aria-hidden="true">{on ? '✓' : ''}</span>
                 </button>
               );

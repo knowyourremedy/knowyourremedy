@@ -56,9 +56,9 @@ import { AppHeader, AppTabBar, type AppTab } from '@/components/app/AppChrome';
 import DogStrip from '@/components/dog/DogStrip';
 import DogInvite from '@/components/dog/DogInvite';
 import { dogCatalogMatch, dogCatalogReady, dogProductByBarcode, dogProductById, dogProducts, loadDogCatalog } from '@/lib/scan/dog/dogCatalog';
-import { doseNoteForProduct } from '@/lib/scan/dog/dogGrade';
-import { dogCardsForFlags, dogProductRecord, dogRecordForBarcode, isDogRecordId, dogProductIdFromRecord } from '@/lib/scan/dog/dogRecord';
-import { presentDogScans } from '@/lib/scan/dog/dogScanGrade';
+import { doseNoteForProduct, gradeDogProduct } from '@/lib/scan/dog/dogGrade';
+import { dogCardsForFlags, dogGradeToVerdict, dogProductRecord, dogRecordForBarcode, isDogRecordId, dogProductIdFromRecord } from '@/lib/scan/dog/dogRecord';
+import { presentDogScan, presentDogScans } from '@/lib/scan/dog/dogScanGrade';
 import AddDogModal from '@/components/dog/AddDogModal';
 import DogBeforeYouStart from '@/components/dog/DogBeforeYouStart';
 import { acknowledgeDogNotice } from '@/lib/account/familyStore';
@@ -1459,7 +1459,21 @@ export default function ScanPreviewApp({
           ) : null}
           {savePickId ? (
             <SaveCabinetSheet
-              cabinets={family.profiles.filter((profile) => savePickId && isDogRecordId(savePickId) ? profile.relationship === 'dog' : profile.relationship !== 'dog').map((profile) => ({ id: profile.id, name: profile.relationship === 'self' ? (ownerCabinetName(profile.name) ?? 'My') : profile.name }))}
+              cabinets={family.profiles.filter((profile) => savePickId && isDogRecordId(savePickId) ? profile.relationship === 'dog' : profile.relationship !== 'dog').map((profile) => {
+                const name = profile.relationship === 'self' ? (ownerCabinetName(profile.name) ?? 'My') : profile.name;
+                if (!savePickId || !isDogRecordId(savePickId)) return { id: profile.id, name };
+                const scan = savedScans.find((item) => item.id === savePickId) ?? scanned.find((item) => item.id === savePickId) ?? null;
+                const product = dogCatalogReady() ? dogProductById(dogProductIdFromRecord(savePickId)) : undefined;
+                const shown = product
+                  ? null
+                  : scan
+                    ? presentDogScan(scan, profile.weight_lbs ?? null)
+                    : null;
+                const grade = product ? gradeDogProduct(product, profile.weight_lbs ?? null) : null;
+                const notRated = grade === 'Not rated yet' || shown?.honestNote === 'Not rated yet' || (shown != null && shown.verdict == null);
+                const verdict = grade && grade !== 'Not rated yet' ? dogGradeToVerdict(grade) : shown?.verdict ?? null;
+                return { id: profile.id, name, weightLbs: profile.weight_lbs ?? null, verdict, notRated };
+              })}
               initialIds={savePickInitial}
               dog={Boolean(savePickId && isDogRecordId(savePickId))}
               onCancel={() => setSavePickId(null)}
