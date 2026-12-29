@@ -5,16 +5,16 @@ const SPARK = 'M12 0c1.5 7.8 4.2 10.5 12 12-7.8 1.5-10.5 4.2-12 12-1.5-7.8-4.2-1
 export function GuideDogArt({ size = 54 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
-      <ellipse cx="28" cy="38" rx="12" ry="18" fill="#8a5a32" transform="rotate(-18 28 38)" />
-      <ellipse cx="72" cy="38" rx="12" ry="18" fill="#8a5a32" transform="rotate(18 72 38)" />
-      <circle cx="50" cy="52" r="28" fill="#c9844a" />
-      <ellipse cx="50" cy="62" rx="16" ry="12" fill="#f3d2b0" />
-      <circle cx="40" cy="48" r="3.2" fill="#2e2823" />
-      <circle cx="60" cy="48" r="3.2" fill="#2e2823" />
-      <ellipse cx="50" cy="58" rx="5" ry="3.4" fill="#3d2d26" />
-      <path d="M44 64q6 6 12 0" fill="none" stroke="#3d2d26" strokeWidth="1.6" strokeLinecap="round" />
-      <circle cx="34" cy="56" r="3.4" fill="#d9785e" opacity=".35" />
-      <circle cx="66" cy="56" r="3.4" fill="#d9785e" opacity=".35" />
+      <ellipse cx="50" cy="50" rx="25" ry="27" fill="#c9844a" />
+      <path d="M30 30 C16 30 12 48 14 66 C15 74 24 76 28 68 C32 58 34 44 34 34 Z" fill="#8a5a32" />
+      <path d="M70 30 C84 30 88 48 86 66 C85 74 76 76 72 68 C68 58 66 44 66 34 Z" fill="#8a5a32" />
+      <ellipse cx="62" cy="40" rx="8" ry="7" fill="#8a5a32" opacity=".55" />
+      <ellipse cx="50" cy="66" rx="15" ry="12" fill="#f3d2b0" />
+      <circle cx="40" cy="47" r="3.4" fill="#2e2823" /><circle cx="60" cy="47" r="3.4" fill="#2e2823" />
+      <circle cx="41" cy="46" r="1" fill="#fff" /><circle cx="61" cy="46" r="1" fill="#fff" />
+      <ellipse cx="50" cy="60" rx="6" ry="4.2" fill="#3d2d26" />
+      <path d="M50 64v4M43 68q7 5 14 0" fill="none" stroke="#3d2d26" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M46 70q4 10 8 0z" fill="#e2747a" />
     </svg>
   );
 }
