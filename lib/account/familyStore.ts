@@ -18,6 +18,14 @@ export type FamilyProfile = FamilyProfileRow & {
 };
 
 let growingColumnsReady = false;
+let proofFamilyHold = false;
+
+/** Local UI proof only. The app never calls this. */
+export function seedFamilyForProof(userId: string, profiles: FamilyProfile[], activeId: string) {
+  proofFamilyHold = true;
+  snapshot = { ready: true, userId, profiles, activeId, loadFailed: false, retriesExhausted: false };
+  emit();
+}
 
 export function dogGrowingColumnsReady(): boolean {
   return growingColumnsReady;
@@ -279,6 +287,7 @@ async function fetchFamilyProfiles(userId: string): Promise<{ profiles: FamilyPr
 }
 
 async function refreshFamilyNow(userId: string | null, generation: number, attempt = 0): Promise<void> {
+  if (proofFamilyHold) return;
   if (!userId) {
     if (generation === loadGeneration) clearFamilySession(snapshot.userId);
     return;

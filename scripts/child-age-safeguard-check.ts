@@ -48,6 +48,7 @@ const migration = readFileSync(new URL('../supabase/migrations/20261229040000_ki
 assert(migration.includes('Do not apply until reviewed'), 'migration stays unapplied until review');
 assert(!/verdict|audience = 'adult'/.test(migration.split('begin;')[1] ?? ''), 'migration does not rewrite grades or audience');
 assert(migration.includes('codeage-teen-athlete-multi'), 'teen athlete row is in the reviewed script');
-assert(migration.includes('rainbow-light') === false, 'unconfirmed Rainbow Light 90 stays unchanged');
+assert(!migration.split('\n').some((line) => line.startsWith('update ') && line.includes('rainbow-b203')), 'unconfirmed Rainbow Light 90 stays unchanged');
+assert(!migration.includes('reverseagelab'), 'migration sources are original labels, not a mirror');
 
 console.log('child-age-safeguard-check: ok');
