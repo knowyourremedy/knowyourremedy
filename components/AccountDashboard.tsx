@@ -8,6 +8,7 @@ import { stripInviteParam } from '@/lib/account/inviteUrl'
 import { clearFamilySession, refreshFamily, renameFamilyProfile, saveSelfProfileName, updateDogProfile } from '@/lib/account/familyStore'
 import { clearTips, queueGuide } from '@/lib/account/guideStore'
 import { openQuickGuide } from '@/components/app/QuickGuide'
+import { notifyDealsAccessChanged } from '@/lib/deals/dealsAccessEvent'
 import { normalizeProfileName } from '@/lib/account/profileName'
 import { deleteHouseholdCabinet } from '@/lib/account/deleteHouseholdCabinet'
 import { clearLocalAccountData } from '@/lib/scan-preview/previewClient'
@@ -111,6 +112,7 @@ export default function AccountDashboard({ userId, userEmail, emailVerified, not
             const refreshed = await supabase.from('profiles').select('*').eq('id', userId).single()
             if (refreshed.data) setProfile(refreshed.data as Profile)
             stripInviteParam()
+            notifyDealsAccessChanged()
           } else if (result.status === 'revoked') {
             setInviteNote('That invite was revoked.')
           } else if (result.status === 'missing') {

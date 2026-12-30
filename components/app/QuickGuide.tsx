@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { readSession } from '@/lib/account/readSession';
 import { supabase } from '@/lib/supabase';
 import { guideSeen, markGuideSeen, queuedGuide } from '@/lib/account/guideStore';
+import { DEALS_ACCESS_EVENT } from '@/lib/deals/dealsAccessEvent';
 import { isFoundingPlan, showLiveDeals } from '@/lib/deals/dealsGate';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
 import AddDogModal from '@/components/dog/AddDogModal';
@@ -36,10 +37,32 @@ export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: bo
   const dialogRef = useRef<HTMLDivElement>(null);
   const forced = useRef(false);
   const scopeRef = useRef('');
+  const accessSeq = useRef(0);
   const family = useFamilyProfiles();
 
   useEffect(() => {
     let cancelled = false;
+    const refreshAccess = async () => {
+      const seq = ++accessSeq.current;
+      const { data } = await readSession();
+      if (cancelled || seq !== accessSeq.current) return;
+      const userId = data.session?.user?.id;
+      const token = data.session?.access_token;
+      let isMaster = false;
+      let founding = false;
+      if (token && userId) {
+        const masterRes = await fetch('/api/master', { headers: { Authorization: `Bearer ${token}` } }).catch(() => null);
+        if (masterRes?.ok) {
+          const body = await masterRes.json() as { master?: unknown };
+          isMaster = body.master === true;
+        }
+        const plan = await supabase.from('profiles').select('plan_status').eq('id', userId).maybeSingle();
+        founding = !plan.error && isFoundingPlan(plan.data?.plan_status);
+      }
+      if (cancelled || seq !== accessSeq.current) return;
+      setMaster(isMaster);
+      setLiveDeals(showLiveDeals({ isMaster, isFounding: founding, signedIn: Boolean(userId), dealsPreview }));
+    };
     const consider = async () => {
       const { data } = await readSession();
       const userId = data.session?.user?.id;
@@ -50,22 +73,7 @@ export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: bo
         setPage(1);
         setOpen(true);
       }
-      const token = data.session?.access_token;
-      let isMaster = false;
-      let founding = false;
-      if (token) {
-        const masterRes = await fetch('/api/master', { headers: { Authorization: `Bearer ${token}` } }).catch(() => null);
-        if (masterRes?.ok) {
-          const body = await masterRes.json() as { master?: unknown };
-          isMaster = body.master === true;
-        }
-        const plan = await supabase.from('profiles').select('plan_status').eq('id', userId).maybeSingle();
-        founding = !plan.error && isFoundingPlan(plan.data?.plan_status);
-      }
-      if (!cancelled) {
-        setMaster(isMaster);
-        setLiveDeals(showLiveDeals({ isMaster, isFounding: founding, signedIn: Boolean(userId), dealsPreview }));
-      }
+      await refreshAccess();
     };
     void consider();
     const onOpen = () => {
@@ -77,12 +85,15 @@ export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: bo
         setOpen(true);
       });
     };
+    const onAccess = () => { void refreshAccess(); };
     const { data: auth } = supabase.auth.onAuthStateChange(() => { void consider(); });
     window.addEventListener(OPEN_EVENT, onOpen);
+    window.addEventListener(DEALS_ACCESS_EVENT, onAccess);
     return () => {
       cancelled = true;
       auth.subscription.unsubscribe();
       window.removeEventListener(OPEN_EVENT, onOpen);
+      window.removeEventListener(DEALS_ACCESS_EVENT, onAccess);
     };
   }, [dealsPreview]);
 
