@@ -255,7 +255,7 @@ export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: bo
           <>
             <GuideHouseholdHero />
             <h1 style={{ margin: 0, fontFamily: 'var(--font-playfair), serif', fontSize: 32, lineHeight: 1.08, fontWeight: 800, letterSpacing: '-0.03em', color: '#233f30' }}>
-              Add a family member or <span style={{ color: '#b85f35' }}>even your dog(s)</span> to give each their own Cabinet
+              Add a family member or <span style={{ color: '#b85f35' }}>even your dog(s)</span> to give each their own <span style={{ background: 'linear-gradient(180deg, transparent 58%, #f0c85a 58%, #f0c85a 92%, transparent 92%)', padding: '0 3px 1px', margin: '0 1px', borderRadius: 2, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>Cabinet</span>
             </h1>
             <div style={{ position: 'relative', marginTop: 15, display: 'flex', alignItems: 'center', gap: 14, overflow: 'hidden', border: '1.5px solid #e7c985', borderRadius: 22, padding: '17px 16px', background: 'linear-gradient(140deg,#fff3cf 0%,#fbe7bb 100%)', boxShadow: '0 4px 12px rgba(120,91,35,.08)' }}>
               <span style={{ position: 'absolute', right: -15, bottom: -20, color: 'rgba(154,112,35,.09)', transform: 'rotate(-18deg)' }}><GuidePawWatermark /></span>
