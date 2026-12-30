@@ -22,6 +22,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Your email address</li>
         <li>A 6-digit sign-in code sent to your email. Older accounts may still have a password stored by Supabase Auth in hashed form. We do not keep a readable copy of a password or a sign-in code</li>
+        <li>If you choose to sign in with Apple or Google, your name and email address. Apple may give us a private relay email instead of your personal address. We never see your Apple or Google password. The 6-digit email code sign-in always stays available. We do not share that name or email for ads</li>
         <li>Signed-in device labels and the last time each device was active, used to keep an account on at most 3 devices</li>
         <li>Your date of birth, which the signup form uses to apply the rule that an account holder must be 18 or older</li>
         <li>The time you accept the Terms of Service and this Privacy Policy (<em>terms_accepted_at</em>, and the related agreement timestamps on your profile)</li>
@@ -84,7 +85,7 @@ export default function PrivacyPage() {
         <li><strong>Apple App Store</strong> and <strong>Google Play</strong> &mdash; only if you later subscribe in a native app. They bill and manage that subscription under their own policies. This website does not charge a card during the soft launch</li>
       </ul>
       <p>
-        Account email, such as a sign-in code, is sent through Supabase Auth. We do not sell or share your personal information for cross-context behavioral advertising. We may disclose information if the law, a subpoena, or a court requires it, or if we reasonably believe disclosure is needed to protect the rights, safety, or security of Know Your Remedy, our users, or the public. If we sell or transfer the Services, account information may transfer with them, and we will post a notice on the site.
+        Account email, such as a sign-in code, is sent through Supabase Auth. If you choose to sign in with Apple or Google, we use the name and email those services send us only to run your account. We do not share that name or email for ads. We do not sell or share your personal information for cross-context behavioral advertising. We may disclose information if the law, a subpoena, or a court requires it, or if we reasonably believe disclosure is needed to protect the rights, safety, or security of Know Your Remedy, our users, or the public. If we sell or transfer the Services, account information may transfer with them, and we will post a notice on the site.
       </p>
 
       <h2>6. Children</h2>

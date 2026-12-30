@@ -9,7 +9,7 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <AppShell>
-    <LegalPageLayout title="Terms of Service" lastUpdated="December 25, 2026">
+    <LegalPageLayout title="Terms of Service" lastUpdated="December 29, 2026">
 
       <p>
         These Terms of Service (&ldquo;Terms&rdquo;) are a contract between you and Know Your Remedy (&ldquo;Know Your Remedy,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) for the website at KnowYourRemedy.com, including the barcode scanner, search, Medicine Cabinet, Scan History, Instant Grade, and account features (the &ldquo;Services&rdquo;). By using the Services, or by creating an account, you agree to these Terms and to our Privacy Policy. If you do not agree, do not use the Services.
@@ -121,8 +121,22 @@ export default function TermsPage() {
       <p>
         <strong>Household Cabinets and devices.</strong> Paid subscriptions and founding accounts may keep up to 2 adult Cabinets (18 and older, including the account holder) and unlimited child Cabinets for kids under 18. A child Cabinet is a parent- or guardian-managed household note on the adult account. It is not a separate login. An account may stay signed in on up to 3 devices at the same time. A fourth sign-in may ask you to sign out an earlier device. Sign-in uses a 6-digit code sent to the account email. Do not share the login outside your household.
       </p>
+      <p>
+        If you choose to sign in with Apple or Google, we receive only your name and email address. Apple may give us a private relay email instead of your personal address. We never see your Apple or Google password. Sign-in with the 6-digit email code always stays available.
+      </p>
 
-      <h2>10. Acceptable use</h2>
+      <h2>10. App store purchases</h2>
+      <p>
+        If you subscribe through the Apple App Store or Google Play, that store handles the payment. The paid plan starts with a <strong>7-day free trial</strong>, then <strong>$10 a YEAR</strong>. The subscription renews automatically each year unless you cancel at least 24 hours before the renewal date. You can cancel any time in your Apple ID or Google Play subscription settings. Deleting the app does not cancel the subscription.
+      </p>
+      <p>
+        Refunds for store purchases are handled by Apple or Google under their policies. Prices may vary by country, and taxes may apply. Any unused trial time ends when you buy.
+      </p>
+      <p>
+        These store rules sit beside the website terms in section 9. The website does not charge a card during the soft launch. A paid website subscription, when billing is on, still uses the early member rate of <strong>$10 a YEAR</strong>, a <strong>7-day free trial</strong>, and cancel anytime. If you subscribe in a store, the store&rsquo;s payment, renewal, cancellation, and refund rules control that charge.
+      </p>
+
+      <h2>11. Acceptable use</h2>
       <p>
         You may use the Services for your own consumer research. You may not:
       </p>
@@ -137,7 +151,7 @@ export default function TermsPage() {
         We may suspend or close an account that breaks these rules, including a founding account.
       </p>
 
-      <h2>11. Intellectual property</h2>
+      <h2>12. Intellectual property</h2>
       <p>
         Know Your Remedy owns the Services, the Know Your Remedy name and branding, the original grading methodology, the compilation of the catalog, and our original text. Product names, brand names, and package art belong to their owners. We use them only to identify the product you scanned or searched. That use is not sponsorship or endorsement by the brand.
       </p>
@@ -145,7 +159,7 @@ export default function TermsPage() {
         You may share a link to a result for personal, non-commercial use. You may not copy the catalog or the methodology to build a competing database.
       </p>
 
-      <h2>12. Disclaimers, limitation of liability, and indemnification</h2>
+      <h2>13. Disclaimers, limitation of liability, and indemnification</h2>
       <p>
         The Services are provided <strong>&ldquo;as is&rdquo;</strong> and <strong>&ldquo;as available.&rdquo;</strong> To the fullest extent the law allows, we disclaim warranties of merchantability, fitness for a particular purpose, title, and non-infringement, and any warranty that a grade, Instant Grade, search result, or catalog row is complete, current, or error-free. We do not warrant that the Services will be uninterrupted.
       </p>
@@ -159,7 +173,7 @@ export default function TermsPage() {
         You will indemnify and hold harmless Know Your Remedy and its owners and contractors from claims, damages, losses, and reasonable legal expenses arising out of your use of the Services, your content (including photos), or your violation of these Terms or of someone else&rsquo;s rights, except to the extent a court finds the claim was caused by our willful misconduct.
       </p>
 
-      <h2>13. Disputes, California law, and severability</h2>
+      <h2>14. Disputes, California law, and severability</h2>
       <p>
         These Terms are governed by the laws of the State of California, without regard to conflict-of-law rules. Please email <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a> with a short description of the dispute and give us 30 days to try to resolve it informally before you file a claim. If we cannot resolve it, you or we may bring the claim in the state or federal courts located in California, and you consent to that venue and to personal jurisdiction there. A court may enter judgment on a claim that proceeds.
       </p>
@@ -167,12 +181,12 @@ export default function TermsPage() {
         If a court holds one part of these Terms unenforceable, the rest stays in effect. Waiting to enforce a right is not a waiver. These Terms are the entire agreement between you and us about the Services. They do not create a partnership or an agency.
       </p>
 
-      <h2>14. Changes to these Terms</h2>
+      <h2>15. Changes to these Terms</h2>
       <p>
         We may update these Terms. The &ldquo;Last updated&rdquo; date shows the latest revision. If a change is material, we will post the new Terms and, when we have your email, send a notice. If you keep using the Services after the update, you agree to the revised Terms. If you do not agree, stop using the Services and ask us to close your account.
       </p>
 
-      <h2>15. Contact</h2>
+      <h2>16. Contact</h2>
       <p>
         Questions about these Terms, a grade, or a correction: <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a>.
       </p>
