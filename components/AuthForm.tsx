@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { resolveAuthMode, type AuthMode } from '@/lib/account/authMode'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
 import { queueGuide } from '@/lib/account/guideStore'
+import { notifyDealsAccessChanged } from '@/lib/deals/dealsAccessEvent'
 import { supabase } from '@/lib/supabase'
 import { DISPOSABLE_EMAIL_MESSAGE, isDisposableEmail } from '@/lib/account/disposableEmail'
 import { registerThisDevice } from '@/lib/account/registerDevice'
@@ -197,7 +198,10 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
               headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
               body: JSON.stringify({ token, termsAcceptedAt }),
             })
-            if (redeemed.ok) stripInviteParam()
+            if (redeemed.ok) {
+              stripInviteParam()
+              notifyDealsAccessChanged()
+            }
           }
         }
       }
