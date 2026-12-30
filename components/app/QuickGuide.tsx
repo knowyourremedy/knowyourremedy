@@ -16,9 +16,9 @@ const GREEN = '#2d4a3e';
 const OPEN_EVENT = 'kyr-open-guide';
 
 const FEATURES = [
-  { key: 'scan', title: 'Scan', accent: '#2E7D4F', text: '#21643d', tint: '#e2f0e3', border: '#c8dfca', shadow: 'rgba(46,125,79,.25)', body: 'Scan a barcode and get a grade in seconds. Tap any ingredient to see why it got its grade.' },
+  { key: 'scan', title: 'Scan', accent: '#2d4a3e', text: '#2d4a3e', tint: '#e4ece7', border: '#c5d4cb', shadow: 'rgba(45,74,62,.25)', body: 'Scan a barcode and get a grade in seconds. Tap any ingredient to see why it got its grade.' },
   { key: 'search', title: 'Search', accent: '#187C86', text: '#126772', tint: '#def0ef', border: '#c5dfdf', shadow: 'rgba(24,124,134,.24)', body: 'Look up 11,000+ medicines and supplements by name.' },
-  { key: 'deals', title: 'Deal$', accent: '#E9B93F', text: '#845806', tint: '#fff2ce', border: '#eedda9', shadow: 'rgba(183,136,30,.27)', body: 'Find live deal$ on Clean products, plus items saved in your Cabinet.' },
+  { key: 'deals', title: 'Deal$', accent: '#0C9B57', text: '#0B6B3C', tint: '#e5f6ec', border: '#b7e0c6', shadow: 'rgba(12,155,87,.25)', body: 'Find live deal$ on Clean products, plus items saved in your Cabinet.' },
   { key: 'history', title: 'History', accent: '#80517F', text: '#70436f', tint: '#efe5ef', border: '#dfcfe0', shadow: 'rgba(128,81,127,.23)', body: "Every scan and product you've viewed, in one place." },
   { key: 'cabinet', title: 'Cabinet', accent: '#C5623C', text: '#aa4f2d', tint: '#f9e6da', border: '#edd0bf', shadow: 'rgba(197,98,60,.23)', body: 'Save what your family uses, with a Cabinet for each person and dog.' },
 ] as const;
@@ -221,7 +221,7 @@ export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: bo
                     height: 48,
                     borderRadius: 14,
                     background: feature.accent,
-                    color: feature.key === 'deals' ? '#49330c' : '#fff',
+                    color: '#fff',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -229,7 +229,7 @@ export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: bo
                     boxShadow: `0 4px 8px ${feature.shadow}, inset 0 1px 0 rgba(255,255,255,.25)`,
                   }}>
                     <FeatureIcon kind={feature.key} />
-                    {feature.key === 'deals' ? <span style={{ position: 'absolute', right: -6, top: -6, width: 21, height: 21, borderRadius: '50%', background: '#fff8e5', color: '#79500b', border: '1.5px solid #e6b844', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 900 }}>$</span> : null}
+                    {feature.key === 'deals' ? <span style={{ position: 'absolute', right: -6, top: -6, width: 21, height: 21, borderRadius: '50%', background: '#e5f6ec', color: '#0B6B3C', border: '1.5px solid #0C9B57', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 900 }}>$</span> : null}
                   </span>
                   <div style={{ minWidth: 0 }}>
                     <p style={{ margin: '0 0 4px', fontWeight: 800, color: feature.text, fontSize: 17, lineHeight: 1.1 }}>{feature.title}</p>

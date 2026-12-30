@@ -203,19 +203,28 @@ const TAB_ITEMS: { key: ScannerTab; label: string }[] = [
   { key: 'cabinet', label: 'Cabinet' },
 ];
 
-function tabStyle(active: boolean): CSSProperties {
+const TAB_SELECTED: Record<ScannerTab, string> = {
+  home: '#2d4a3e',
+  search: '#187C86',
+  deals: '#0C9B57',
+  history: '#80517F',
+  cabinet: '#C5623C',
+};
+
+function tabStyle(active: boolean, tab: ScannerTab): CSSProperties {
+  const fill = TAB_SELECTED[tab];
   return {
     flex: '1 1 0',
     minWidth: 0,
-    background: active ? GREEN : 'transparent',
+    background: active ? fill : 'transparent',
     border: 'none',
     borderRadius: 16,
     margin: '6px 2px',
     padding: '6px 1px 7px',
     minHeight: 52,
     cursor: 'pointer',
-    color: active ? '#eef5ef' : MUTED,
-    boxShadow: active ? '0 4px 10px rgba(45, 74, 62, 0.18)' : 'none',
+    color: active ? '#ffffff' : MUTED,
+    boxShadow: active ? `0 4px 10px ${fill}33` : 'none',
     fontFamily: 'inherit',
     display: 'flex',
     flexDirection: 'column',
@@ -230,7 +239,6 @@ export function AppTabBar({
   active,
   onSelect,
   onWarm,
-  dog = false,
 }: {
   active: AppTab | null;
   onSelect?: (tab: ScannerTab) => void;
@@ -252,7 +260,7 @@ export function AppTabBar({
           <span style={{ fontSize: '0.64rem', fontWeight: selected ? 700 : 500, letterSpacing: '0.01em', lineHeight: 1.1 }}>{item.label}</span>
         );
         const icon = (
-          <span style={{ color: selected ? '#a9cfa9' : 'currentColor', display: 'flex' }}>
+          <span style={{ color: selected ? '#ffffff' : 'currentColor', display: 'flex' }}>
             <TabGlyph tab={item.key} />
           </span>
         );
@@ -267,7 +275,7 @@ export function AppTabBar({
               onFocus={warm}
               onMouseEnter={warm}
               aria-current={selected ? 'page' : undefined}
-              style={dog && selected ? { ...tabStyle(true), background: '#46627a', color: '#f1f6f9', boxShadow: '0 4px 10px rgba(70,98,122,0.22)' } : tabStyle(selected)}
+              style={tabStyle(selected, item.key)}
             >
               {icon}
               {label}
@@ -275,7 +283,7 @@ export function AppTabBar({
           );
         }
         return (
-          <a key={item.key} href={TAB_HREF[item.key]} aria-current={selected ? 'page' : undefined} style={tabStyle(selected)}>
+          <a key={item.key} href={TAB_HREF[item.key]} aria-current={selected ? 'page' : undefined} style={tabStyle(selected, item.key)}>
             {icon}
             {label}
           </a>
