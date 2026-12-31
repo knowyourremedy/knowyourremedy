@@ -15,7 +15,9 @@ import {
   type CabinetShelf,
   type CabinetShelfItem,
 } from '@/lib/scan/cabinetShelves';
-import { ensureStarredScansStored, toggleSavedScanId, type PreviouslyScannedItem } from '@/lib/scan-preview/previewClient';
+import { ensureStarredScansStored, rememberScanPackageShape, toggleSavedScanId, type PreviouslyScannedItem } from '@/lib/scan-preview/previewClient';
+import { packageShapeFromPhoto } from '@/lib/scan/packageFromPhoto';
+import type { ContainerShape } from '@/lib/scan/cabinetShelves';
 import { stripLeadingBrand } from '@/lib/scan/displayName';
 import { instantGradePhotoNote, instantGradeRecord } from '@/lib/scan/instantGradeRecord';
 import { InstantGradeResult } from './InstantGradeFlow';
@@ -410,6 +412,7 @@ function ShelfBay({
                 form: face.form,
                 productName: face.productName,
                 brand: face.brand,
+                photoShape: item.kind === 'scan' ? face.photoShape : null,
               });
               const pellet = shape === 'pellet-tube' ? pelletTubeLabel(face) : null;
               const detail = cabinetDetailLine({
@@ -593,7 +596,23 @@ export default function CabinetScreen({
   const activeChild = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'child') ?? null;
   const childGuard = childAgeGuard(activeChild);
   const dogWeight = activeDog?.weight_lbs ?? null;
-  const shownScans = useMemo(() => (activeDog ? presentDogScans(savedScans, dogWeight) : savedScans), [activeDog, dogWeight, savedScans]);
+  const [photoShapes, setPhotoShapes] = useState<Record<string, ContainerShape>>({});
+  useEffect(() => {
+    let cancelled = false;
+    for (const scan of savedScans) {
+      if (scan.packageShape || !scan.front || photoShapes[scan.id]) continue;
+      void packageShapeFromPhoto(scan.front).then((shape) => {
+        if (cancelled || !shape) return;
+        setPhotoShapes((current) => current[scan.id] ? current : { ...current, [scan.id]: shape });
+        rememberScanPackageShape(scan.id, shape);
+      });
+    }
+    return () => { cancelled = true; };
+  }, [savedScans, photoShapes]);
+  const shownScans = useMemo(() => {
+    const scans = activeDog ? presentDogScans(savedScans, dogWeight) : savedScans;
+    return scans.map((scan) => photoShapes[scan.id] && !scan.packageShape ? { ...scan, packageShape: photoShapes[scan.id] } : scan);
+  }, [activeDog, dogWeight, savedScans, photoShapes]);
   const multi = cabinets.length >= 2;
   const title = profileName?.trim() ? `${profileName.trim()}'s Cabinet` : 'My Cabinet';
   const deleteTarget = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship !== 'self') ?? null;
