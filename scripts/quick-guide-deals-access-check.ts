@@ -79,7 +79,7 @@ async function main() {
       harness.__queueGuide?.();
     });
     await page.getByRole('dialog', { name: 'Quick guide' }).waitFor();
-    assert.equal(await page.getByText('Quick Guide · 1 of 2').count(), 1, 'guide did not open on page 1 after code sign-in');
+    assert.equal(await page.getByText('Quick Guide · 1 of 3').count(), 1, 'guide did not open on page 1 after code sign-in');
     assert.equal(await dealsVisible(page), 0, 'trial plan showed Deal$ before redeem');
 
     await page.evaluate(() => {
@@ -88,19 +88,22 @@ async function main() {
       harness.__notifyRedeem?.();
     });
     await page.getByText('Deal$', { exact: true }).waitFor();
-    assert.equal(await page.getByText('Quick Guide · 1 of 2').count(), 1, 'redeem recheck reset the guide off page 1');
+    assert.equal(await page.getByText('Quick Guide · 1 of 3').count(), 1, 'redeem recheck reset the guide off page 1');
 
     await page.waitForTimeout(350);
     assert.equal(await dealsVisible(page), 1, 'a slower trial read hid Deal$ after founding_free');
 
     await page.getByRole('button', { name: 'Next →' }).click();
-    assert.equal(await page.getByText('Quick Guide · 2 of 2').count(), 1, 'guide did not reach page 2');
+    assert.equal(await page.getByText('Quick Guide · 2 of 3').count(), 1, 'guide did not reach the grades page');
+    assert.equal(await page.getByText('What the grades mean').count(), 1, 'grades page missing after Here\'s how it works');
+    await page.getByRole('button', { name: 'Next →' }).click();
+    assert.equal(await page.getByText('Quick Guide · 3 of 3').count(), 1, 'guide did not reach page 3');
     await page.evaluate(() => {
       const harness = window as Window & { __notifyRedeem?: () => void };
       harness.__notifyRedeem?.();
     });
     await page.waitForTimeout(100);
-    assert.equal(await page.getByText('Quick Guide · 2 of 2').count(), 1, 'redeem recheck reset the guide to page 1');
+    assert.equal(await page.getByText('Quick Guide · 3 of 3').count(), 1, 'redeem recheck reset the guide to page 1');
 
     await page.keyboard.press('Escape');
     await page.getByRole('dialog', { name: 'Quick guide' }).waitFor({ state: 'hidden' });

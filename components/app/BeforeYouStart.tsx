@@ -4,8 +4,6 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { readSession } from '@/lib/account/readSession';
 import { supabase } from '@/lib/supabase';
-import { openGradeMeanings } from '@/components/app/GradeMeanings';
-
 const HEADER = '#23483a';
 const INK = '#1e3329';
 
@@ -67,25 +65,6 @@ export function BeforeYouStartCard({
         <p style={{ margin: '14px 0 0' }}>
           They are <strong>not advice</strong> to {dogName ? 'give' : 'take'}, avoid, or combine any medicine or supplement{dogName ? ' for your dog' : ''}.
         </p>
-        <button
-          type="button"
-          onClick={() => openGradeMeanings({ dog: Boolean(dogName), dogName })}
-          style={{
-            marginTop: 12,
-            border: 0,
-            background: 'transparent',
-            padding: 0,
-            color: dogName ? '#46627a' : '#2d4a3e',
-            font: 'inherit',
-            fontSize: 15,
-            fontWeight: 700,
-            textDecoration: 'underline',
-            textUnderlineOffset: 3,
-            cursor: 'pointer',
-          }}
-        >
-          What the grades mean
-        </button>
         <div style={{ height: 1, background: '#e4ddd0', margin: '16px 0' }} />
         {dogName ? (
           <p style={{ margin: '0 0 14px' }}>

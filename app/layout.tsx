@@ -4,7 +4,6 @@ import UpdateAvailableBanner from '@/components/UpdateAvailableBanner'
 import BeforeYouStart from '@/components/app/BeforeYouStart'
 import LastActive from '@/components/app/LastActive'
 import QuickGuide from '@/components/app/QuickGuide'
-import GradeMeanings from '@/components/app/GradeMeanings'
 import './globals.css'
 
 const playfair = Playfair_Display({
@@ -56,7 +55,6 @@ export default function RootLayout({
         <LastActive />
         <QuickGuide dealsPreview={process.env.VERCEL_ENV === 'preview'} />
         <BeforeYouStart />
-        <GradeMeanings />
         {children}
       </body>
     </html>
