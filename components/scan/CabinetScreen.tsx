@@ -40,6 +40,7 @@ import { dismissDogReminder, dogReminderDismissed } from '@/lib/account/guideSto
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
 import DeleteCabinetSheet from './DeleteCabinetSheet';
 import EditChildBirthYear from '@/components/account/EditChildBirthYear';
+import EditOwnerCabinet from '@/components/account/EditOwnerCabinet';
 import { ChildAgePill } from '@/components/account/ChildAgeNotice';
 import { childAgeGuard, labelAgeMismatch } from '@/lib/account/childAge';
 
@@ -587,6 +588,7 @@ export default function CabinetScreen({
   const [dogOpen, setDogOpen] = useState(false);
   const [editDog, setEditDog] = useState(false);
   const [editChild, setEditChild] = useState(false);
+  const [editOwner, setEditOwner] = useState(false);
   const [weightToast, setWeightToast] = useState<string | null>(null);
   const [dismissedCheckInId, setDismissedCheckInId] = useState<string | null>(null);
   const [dogReminderOff, setDogReminderOff] = useState(false);
@@ -594,6 +596,7 @@ export default function CabinetScreen({
   const cabinets = family.profiles;
   const activeDog = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'dog') ?? null;
   const activeChild = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'child') ?? null;
+  const activeOwner = cabinets.find((cabinet) => cabinet.id === activeProfileId && cabinet.relationship === 'self') ?? null;
   const childGuard = childAgeGuard(activeChild);
   const dogWeight = activeDog?.weight_lbs ?? null;
   const [photoShapes, setPhotoShapes] = useState<Record<string, ContainerShape>>({});
@@ -642,9 +645,9 @@ export default function CabinetScreen({
   }, [weightToast]);
 
   useEffect(() => {
-    onBlockingSheetChange?.(dogOpen || addOpen || editDog || editChild || menuOpen || deleteOpen);
+    onBlockingSheetChange?.(dogOpen || addOpen || editDog || editChild || editOwner || menuOpen || deleteOpen);
     return () => onBlockingSheetChange?.(false);
-  }, [dogOpen, addOpen, editDog, editChild, menuOpen, deleteOpen, onBlockingSheetChange]);
+  }, [dogOpen, addOpen, editDog, editChild, editOwner, menuOpen, deleteOpen, onBlockingSheetChange]);
 
   useEffect(() => {
     if (reduced) {
@@ -798,6 +801,9 @@ export default function CabinetScreen({
         {activeChild && family.userId ? (
           <button type="button" onClick={() => setEditChild(true)} style={{ background: 'transparent', border: 0, color: BRAND_GREEN, fontWeight: 700, fontSize: '0.78rem' }}>Edit</button>
         ) : null}
+        {activeOwner && family.userId ? (
+          <button type="button" onClick={() => setEditOwner(true)} style={{ background: 'transparent', border: 0, color: BRAND_GREEN, fontWeight: 700, fontSize: '0.78rem' }}>Edit</button>
+        ) : null}
         </div>
         {family.userId ? (
           <button type="button" onClick={() => setMenuOpen(true)} style={{
@@ -942,6 +948,14 @@ export default function CabinetScreen({
           weightLbs={activeDog.weight_lbs ?? null}
           isGrowing={activeDog.is_growing === true}
           onClose={() => setEditDog(false)}
+        />
+      ) : null}
+      {editOwner && activeOwner && family.userId ? (
+        <EditOwnerCabinet
+          userId={family.userId}
+          profileId={activeOwner.id}
+          name={activeOwner.name}
+          onClose={() => setEditOwner(false)}
         />
       ) : null}
       {editChild && activeChild && family.userId ? (

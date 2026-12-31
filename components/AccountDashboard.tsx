@@ -5,7 +5,7 @@ import Link from 'next/link'
 import InstallAppBanner from '@/components/account/InstallAppBanner'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
 import { stripInviteParam } from '@/lib/account/inviteUrl'
-import { clearFamilySession, refreshFamily, renameFamilyProfile, saveSelfProfileName, updateDogProfile } from '@/lib/account/familyStore'
+import { clearFamilySession, refreshFamily, renameFamilyProfile, renameOwnerCabinet, saveSelfProfileName, updateDogProfile } from '@/lib/account/familyStore'
 import { clearTips, queueGuide } from '@/lib/account/guideStore'
 import { openQuickGuide } from '@/components/app/QuickGuide'
 import { notifyDealsAccessChanged } from '@/lib/deals/dealsAccessEvent'
@@ -610,12 +610,16 @@ function FamilyProfileCard({ userId, profile, onUpdate }: { userId: string; prof
             <form
               onSubmit={(event) => {
                 event.preventDefault()
-                if (!normalizeProfileName(draft)) {
+                const clearingOwner = profile.relationship === 'self' && draft.trim() === ''
+                if (!clearingOwner && !normalizeProfileName(draft)) {
                   setNameError('Use a name or initials, up to 40 characters.')
                   return
                 }
                 setSavingName(true)
-                void renameFamilyProfile(userId, profile.id, draft).then((saved) => {
+                const save = clearingOwner
+                  ? renameOwnerCabinet(userId, profile.id, '')
+                  : renameFamilyProfile(userId, profile.id, draft)
+                void save.then((saved) => {
                   setSavingName(false)
                   if (!saved) {
                     setNameError('Could not save that name.')

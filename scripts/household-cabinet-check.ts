@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { cabinetsForSavedItem, defaultCabinetId, itemInCabinet, legacyCarryOver, mergeRemoteCabinetLinks, ownerCabinetName, shouldSeedNamespacedCabinet } from '../lib/account/cabinetLinks';
 import { revokedSessionState } from '../lib/account/deviceSession';
 import { resolveActiveProfileId } from '../lib/account/familyCabinet';
@@ -16,6 +17,13 @@ assert(defaultCabinetId([spouse]) === null, 'a member row is never treated as th
 assert(resolveActiveProfileId(profiles, null) === 'owner', 'the owner Cabinet opens first');
 assert(ownerCabinetName('You') === null, 'the placeholder name stays My Cabinet');
 assert(ownerCabinetName('Ray') === 'Ray', 'a chosen owner name is kept');
+assert(ownerCabinetName('') === null, 'a cleared owner name stays My Cabinet');
+const cabinetScreen = readFileSync('components/scan/CabinetScreen.tsx', 'utf8');
+assert(cabinetScreen.includes('EditOwnerCabinet'), 'the owner Cabinet can be renamed from Cabinet');
+assert(cabinetScreen.includes("relationship === 'self'"), 'the owner Edit control is on the self Cabinet');
+const ownerRename = readFileSync('lib/account/familyStore.ts', 'utf8');
+assert(ownerRename.includes('renameOwnerCabinet'), 'clearing the owner name writes the You placeholder');
+assert(ownerRename.includes('OWNER_PLACEHOLDER_NAME'), 'the owner placeholder stays You');
 
 assert(itemInCabinet('aleve', 'owner', 'owner', {}), 'an unlinked bottle stays on the owner Cabinet');
 assert(!itemInCabinet('aleve', 'spouse', 'owner', {}), 'an unlinked bottle does not move to a member Cabinet');

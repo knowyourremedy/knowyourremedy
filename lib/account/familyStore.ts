@@ -375,6 +375,21 @@ export async function updateChildBirthYear(userId: string, profileId: string, bi
   return true;
 }
 
+export async function renameOwnerCabinet(userId: string, profileId: string, rawName: string): Promise<string | null> {
+  const trimmed = rawName.trim();
+  const name = trimmed ? normalizeProfileName(trimmed) : OWNER_PLACEHOLDER_NAME;
+  if (!name) return null;
+  const { error } = await supabase
+    .from('family_profiles')
+    .update({ name })
+    .eq('id', profileId)
+    .eq('user_id', userId)
+    .eq('relationship', 'self');
+  if (error) return null;
+  await refreshFamily(userId);
+  return name;
+}
+
 export async function renameFamilyProfile(userId: string, profileId: string, rawName: string): Promise<string | null> {
   const name = normalizeProfileName(rawName);
   if (!name) return null;
