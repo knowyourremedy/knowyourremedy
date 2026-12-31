@@ -32,7 +32,7 @@ export default function GradeMeanings() {
 
   const groups = dog ? DOG_GRADE_SOURCES : HUMAN_GRADE_SOURCES;
   const bad = dog
-    ? "At least one ingredient our sources flag as a real concern, or three so-so ingredients adding up, or an amount that's too high for your dog's weight. There's likely a cleaner option."
+    ? "At least one ingredient our sources flag as a real concern, or three or more so-so ingredients adding up, or an amount that's too high for your dog's weight. There's likely a cleaner option."
     : "At least one ingredient our sources flag as a real concern, or three or more so-so ingredients adding up. There's likely a cleaner option.";
 
   return createPortal(
