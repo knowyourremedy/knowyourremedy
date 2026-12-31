@@ -24,6 +24,9 @@ assert(flow.includes('navigator.vibrate?.(30)'), 'the miss vibration is missing'
 assert(flow.includes('prefers-reduced-motion'), 'reduced motion is not honored');
 assert(flow.includes('blur(7px) brightness(0.62)'), 'the camera box blur is missing');
 assert(flow.includes('Already in the Drug Facts photo? Skip'), 'the human Drug Facts skip is missing');
+assert(flow.includes('ingredientsSkipped && read.inactiveLines.length === 0'), 'a skip with no inactive list can still grade');
+assert(flow.includes('MISSING_INACTIVE_PROMPT'), 'the missing-ingredients retake prompt is missing');
+assert(flow.includes('Snap the ingredients panel'), 'the ingredients retake action is missing');
 assert(flow.includes('focusAt(track, point.x, point.y)'), 'tap-to-focus was removed');
 assert(flow.includes('sharpestFrame(video)'), 'sharpest-frame capture was removed');
 assert(flow.includes("key={`retake-${retake}`}"), 'retake no longer reopens the camera step');

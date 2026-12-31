@@ -75,6 +75,7 @@ const INK = '#1a2e27';
 const MUTED = '#5c665f';
 const MISS_NOTICE_MS = 1500;
 const DRUG_FACTS_SKIP = 'Already in the Drug Facts photo? Skip';
+const MISSING_INACTIVE_PROMPT = 'We couldn\'t find the inactive ingredients in that photo. Snap the ingredients panel.';
 
 const FRONT_DIRECTION = 'Take a clear photo of the front of the package so we can see the product name and brand.';
 const INGREDIENTS_DIRECTION = 'Take a clear photo of the Other / Inactive ingredients panel — the full ingredient list.';
@@ -339,6 +340,8 @@ export default function InstantGradeFlow({
   const [busy, setBusy] = useState(false);
   const [outOfScopeCard, setOutOfScopeCard] = useState<{ category: string; productName: string } | null>(null);
   const [readMiss, setReadMiss] = useState<null | 'upload' | 'network' | 'empty' | 'limit'>(null);
+  const [missingInactive, setMissingInactive] = useState(false);
+  const [ingredientsSkipped, setIngredientsSkipped] = useState(false);
   const [humanProduct, setHumanProduct] = useState(false);
   const [retake, setRetake] = useState<null | 'front' | 'ingredients' | 'facts'>(null);
   const [torchOn, setTorchOn] = useState(false);
@@ -348,6 +351,7 @@ export default function InstantGradeFlow({
   async function submit(next: Photos) {
     setBusy(true);
     setReadMiss(null);
+    setMissingInactive(false);
     setHumanProduct(false);
     const photosForRead = await preparedPhotos(next).catch(() => next);
     let graded: Verdict | null = null;
@@ -425,6 +429,13 @@ export default function InstantGradeFlow({
             return;
           }
           const readable = Boolean(read.productName || read.inactiveLines.length > 0 || read.actives.length > 0);
+          if (!dogMode && ingredientsSkipped && read.inactiveLines.length === 0) {
+            setMissingInactive(true);
+            setPhotos(next);
+            setBusy(false);
+            setStep('result');
+            return;
+          }
           if (scopeOverride && readable && digits.length >= 8) {
             void fetch('/api/out-of-scope', {
               method: 'DELETE',
@@ -743,6 +754,7 @@ export default function InstantGradeFlow({
           onShot={(shot) => {
             setPhotos((current) => {
               if (!current) return current;
+              if (retake === 'ingredients') setIngredientsSkipped(false);
               if (retake === 'facts' && current.ingredients === current.facts) {
                 return { ...current, facts: shot, ingredients: shot };
               }
@@ -781,8 +793,9 @@ export default function InstantGradeFlow({
               return;
             }
             if (step === 'ingredients') {
-              setPhotos((current) => ({ front: current?.front ?? '', ingredients: shot, facts: null }));
-              setStep('facts');
+              setIngredientsSkipped(false);
+              setPhotos((current) => ({ front: current?.front ?? '', ingredients: shot, facts: current?.facts ?? null }));
+              setStep(photos?.facts ? 'review' : 'facts');
               return;
             }
             setPhotos((current) => ({
@@ -799,8 +812,9 @@ export default function InstantGradeFlow({
               return;
             }
             if (!dogMode && step === 'ingredients') {
-              setPhotos((current) => ({ front: current?.front ?? '', ingredients: '', facts: null }));
-              setStep('facts');
+              setIngredientsSkipped(true);
+              setPhotos((current) => ({ front: current?.front ?? '', ingredients: '', facts: current?.facts ?? null }));
+              setStep(photos?.facts ? 'review' : 'facts');
             }
           }}
         />
@@ -834,6 +848,26 @@ export default function InstantGradeFlow({
           >
             Submit for instant grade
           </button>
+        </div>
+      ) : null}
+      {!busy && step === 'result' && missingInactive ? (
+        <div style={scroll}>
+          <button type="button" onClick={onClose} style={textButton}>Back</button>
+          <div style={resultCard}>
+            {userFrontSrc(photos?.front) ? <img src={userFrontSrc(photos?.front)} alt="" style={frontPhoto} /> : null}
+            <h2 style={productTitle}>Other / Inactive ingredients</h2>
+            <p style={cant}>{MISSING_INACTIVE_PROMPT}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setMissingInactive(false);
+                setStep('ingredients');
+              }}
+              style={primary}
+            >
+              Snap the ingredients panel
+            </button>
+          </div>
         </div>
       ) : null}
       {!busy && step === 'result' && readMiss ? (
