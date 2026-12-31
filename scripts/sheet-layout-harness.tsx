@@ -6,6 +6,7 @@ import AddFamilyMemberModal from '../components/account/AddFamilyMemberModal';
 import SaveCabinetSheet from '../components/account/SaveCabinetSheet';
 import IngredientDetailSheet from '../components/scan/IngredientDetailSheet';
 import CabinetScreen from '../components/scan/CabinetScreen';
+import CabinetSwitcherHost from '../components/account/CabinetSwitcherHost';
 import DogBeforeYouStart from '../components/dog/DogBeforeYouStart';
 import { AppTabBar } from '../components/app/AppChrome';
 import { chooseFamilyProfile, getFamilyServerSnapshot, getFamilySnapshot, refreshFamily, subscribeFamily } from '../lib/account/familyStore';
@@ -138,6 +139,7 @@ function Harness() {
 function CabinetHarness() {
   const family = useSyncExternalStore(subscribeFamily, getFamilySnapshot, getFamilyServerSnapshot);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [switcherOpen, setSwitcherOpen] = useState(false);
   const active = family.profiles.find((profile) => profile.id === family.activeId);
   const profileName = active?.relationship === 'self' ? ownerCabinetName(active.name) : active?.name ?? null;
   useEffect(() => {
@@ -159,6 +161,7 @@ function CabinetHarness() {
   }, []);
   return (
     <main style={{ height: '100dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
+      <CabinetSwitcherHost naming="cabinet" savedCounts={{}} onBlockingChange={setSwitcherOpen} />
       <div style={{ flex: 1, minHeight: 0, overflow: 'auto', position: 'relative', padding: '12px 12px 80px' }}>
         <CabinetScreen
           saved={[]}
@@ -173,7 +176,7 @@ function CabinetHarness() {
           onBlockingSheetChange={setSheetOpen}
         />
       </div>
-      {!sheetOpen ? (
+      {!sheetOpen && !switcherOpen ? (
         <button type="button" aria-label="Tap to scan" style={{ position: 'absolute', right: 16, bottom: 72, zIndex: 4, width: 56, height: 56 }}>Scan</button>
       ) : null}
       <AppTabBar active="cabinet" onSelect={() => undefined} />

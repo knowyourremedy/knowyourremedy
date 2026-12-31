@@ -209,9 +209,4 @@ export function saveAgeToast(name: string): string {
   return `Saved, but this isn't labeled for ${name}'s age.`;
 }
 
-export const PROFILE_SWITCHER_EVENT = 'kyr-open-profile-switcher';
-
-export function openProfileSwitcher() {
-  if (typeof window === 'undefined') return;
-  window.dispatchEvent(new Event(PROFILE_SWITCHER_EVENT));
-}
+export { PROFILE_SWITCHER_EVENT, openProfileSwitcher } from '@/lib/account/cabinetSwitcher';

@@ -25,6 +25,7 @@ async function main() {
         import PostScanProductScreen from './components/scan/PostScanProductScreen';
         import SearchScreen, { EMPTY_SEARCH_STATE } from './components/scan/SearchScreen';
         import CabinetScreen from './components/scan/CabinetScreen';
+        import CabinetSwitcherHost from './components/account/CabinetSwitcherHost';
         import { seedFamilyForProof } from './lib/account/familyStore';
         import { childAgeGuard } from './lib/account/childAge';
 
@@ -132,6 +133,7 @@ async function main() {
             <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#f1ece2' }}>
               <AppHeader active="cabinet" />
               <ChildStrip name={guard.name} age={guard.age} guard={guard} />
+              <CabinetSwitcherHost naming="cabinet" savedCounts={scene === 'g' || scene === 'h' ? { mia: 2 } : { amy: scene === 'f' ? 1 : 2 }} />
               <div style={{ flex: 1, minHeight: 0, overflow: 'auto', position: 'relative' }}>
                 <CabinetScreen
                   saved={scene === 'f' ? [kidsFit] : scene === 'g' || scene === 'h' ? [infant, toddler] : [ibuprofen, kidsFit]}
@@ -224,12 +226,13 @@ async function main() {
         assert(text.includes('Label says Ages 1-3'), 'month label pill missing');
       }
       if (scene === 'h') {
-        await page.getByRole('button', { name: 'Edit' }).click();
+        await page.getByRole('button', { name: /switch Cabinet/ }).click();
+        await page.getByRole('button', { name: 'Edit Mia' }).click();
         await page.waitForTimeout(300);
         const sheet = await page.locator('body').innerText();
         assert(sheet.includes('Edit Mia'), 'edit kid sheet missing');
         assert(sheet.includes('Birth month and year'), 'edit kid month and year missing');
-        const save = page.getByRole('button', { name: 'Save birth month and year' });
+        const save = page.getByRole('button', { name: 'Save' });
         assert(await save.isVisible(), 'save button missing');
         const box = await save.boundingBox();
         assert(box && box.y + box.height <= 844, 'save button stays on the phone screen');

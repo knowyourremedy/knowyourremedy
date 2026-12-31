@@ -739,9 +739,13 @@ export default function DealsLiveScreen({
   onOpenProduct,
   dog = false,
   dogWeight = null,
+  switchKey = null,
+  loadCabinetIds,
+  onSubtabChange,
 }: {
   visible: boolean;
   cabinetIds: string[];
+  loadCabinetIds?: string[];
   scanned: { id: string; verdict: string | null }[];
   searchQuery: string;
   seed?: Hold;
@@ -749,6 +753,8 @@ export default function DealsLiveScreen({
   onOpenProduct?: (id: string) => void;
   dog?: boolean;
   dogWeight?: number | null;
+  switchKey?: string | null;
+  onSubtabChange?: (subtab: Subtab) => void;
 }) {
   const accent = dog ? '#46627a' : GREEN;
   const [subtab, setSubtab] = useState<Subtab>('clean');
@@ -763,6 +769,17 @@ export default function DealsLiveScreen({
   const [ready, setReady] = useState(seed != null);
   const [hold, setHold] = useState<Hold | null>(seed ?? null);
   const [lit, setLit] = useState<string | null>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const loadedRef = useRef<{
+    rows: DealProduct[];
+    offers: DealOffer[];
+    promos: DealPromo[];
+    popularity: Map<string, number>;
+    dog: boolean;
+    dogWeight: number | null;
+  } | null>(null);
+  const cabinetKey = cabinetIds.join('|');
+  const scannedKey = scanned.map((item) => `${item.id}:${item.verdict ?? ''}`).join('|');
 
   useEffect(() => {
     if (!visible || !highlightId) return undefined;
@@ -826,12 +843,28 @@ export default function DealsLiveScreen({
   }, [menuOpen]);
 
   useEffect(() => {
+    onSubtabChange?.(subtab);
+  }, [subtab, onSubtabChange]);
+
+  useEffect(() => {
+    if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
+  }, [switchKey, subtab]);
+
+  useEffect(() => {
     if (!visible || seed) return undefined;
+    if (!dog && loadedRef.current && loadedRef.current.dog === false) return undefined;
     let cancel = false;
+    const dogSwitch = dog || loadedRef.current?.dog === true;
+    if (dogSwitch) {
+      setReady(false);
+      setLoading(true);
+      setHold(null);
+      loadedRef.current = null;
+    }
     const load = dog ? loadActiveDogDeals() : loadActiveDeals();
     void load.then(async (loaded) => {
       const ids = new Set(loaded.offers.map((offer) => offer.productId));
-      for (const id of cabinetIds) ids.add(parseCabinetKey(id).rawKey);
+      for (const id of loadCabinetIds ?? cabinetIds) ids.add(parseCabinetKey(id).rawKey);
       for (const item of scanned) ids.add(item.id);
       const [rows, popular] = await Promise.all([
         dog ? loadDogDealCatalog(dogWeight, [...ids]) : loadDealProducts([...ids]),
@@ -841,7 +874,9 @@ export default function DealsLiveScreen({
       const counts = popular && typeof popular === 'object' && popular.counts && typeof popular.counts === 'object'
         ? popular.counts as Record<string, number>
         : {};
-      setHold(rankSnapshot(rows, loaded.offers, loaded.promos, cabinetIds, scanned, searchQuery, new Map(Object.entries(counts))));
+      const popularity = new Map(Object.entries(counts));
+      loadedRef.current = { rows, offers: loaded.offers, promos: loaded.promos, popularity, dog, dogWeight };
+      setHold(rankSnapshot(rows, loaded.offers, loaded.promos, cabinetIds, scanned, searchQuery, popularity));
       setReady(true);
       setLoading(false);
     }).catch(() => {
@@ -853,9 +888,16 @@ export default function DealsLiveScreen({
     return () => {
       cancel = true;
     };
-    // Rank once when Deal$ opens. Leaving the tab unmounts this page, so the next open ranks again.
+    // Human Cabinet switches re-rank from the cached snapshot below. Dog switches reload Dog Deal$.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible, dog, dogWeight]);
+  }, [visible, dog, dogWeight, switchKey]);
+
+  useEffect(() => {
+    const cached = loadedRef.current;
+    if (!visible || seed || !cached || cached.dog || dog) return;
+    setHold(rankSnapshot(cached.rows, cached.offers, cached.promos, cabinetIds, scanned, searchQuery, cached.popularity));
+    if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
+  }, [visible, seed, dog, cabinetKey, scannedKey, searchQuery, cabinetIds, scanned]);
 
   const snapshot = hold;
   const pickedRows = snapshot?.picked ?? [];
@@ -884,7 +926,7 @@ export default function DealsLiveScreen({
   }
 
   return (
-    <div style={{ height: '100%', overflow: 'auto', background: CANVAS, WebkitOverflowScrolling: 'touch' }}>
+    <div ref={scrollerRef} style={{ height: '100%', overflow: 'auto', background: CANVAS, WebkitOverflowScrolling: 'touch' }}>
       <div style={{ padding: '16px 16px 28px', maxWidth: 560, margin: '0 auto' }}>
         {dog ? (
           <h1 style={{ margin: '0 0 12px', fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: '1.7rem', color: accent }}>Dog Deal$</h1>
@@ -910,10 +952,11 @@ export default function DealsLiveScreen({
               <button
                 key={key}
                 type="button"
-                onClick={() => {
-                  setSubtab(key);
-                  setMenuOpen(false);
-                }}
+                  onClick={() => {
+                    setSubtab(key);
+                    onSubtabChange?.(key);
+                    setMenuOpen(false);
+                  }}
                 style={{
                   height: '100%',
                   border: 'none',
@@ -933,7 +976,11 @@ export default function DealsLiveScreen({
         </div>
 
         {loading && !ready ? (
-          <p style={{ marginTop: 28, color: MUTED, textAlign: 'center' }}>Loading deal$…</p>
+          <div aria-busy="true" aria-label="Loading deal$" style={{ display: 'grid', gap: 12, marginTop: 16 }}>
+            {[0, 1, 2].map((slot) => (
+              <div key={slot} style={{ height: 148, borderRadius: 16, background: 'linear-gradient(90deg, #e7e0d4, #f4efe6, #e7e0d4)', backgroundSize: '200% 100%' }} />
+            ))}
+          </div>
         ) : null}
 
         {ready && subtab === 'clean' ? (

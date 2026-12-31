@@ -255,9 +255,9 @@ async function main() {
   const account = readFileSync('components/AccountDashboard.tsx', 'utf8');
   const helper = readFileSync('lib/account/deleteHouseholdCabinet.ts', 'utf8');
   const sheet = readFileSync('components/scan/DeleteCabinetSheet.tsx', 'utf8');
-  assert(app.includes('!cabinetSheetOpen && !inviteAddDog && !addFromSave && !savePickId'), 'scan button is not hidden while a cabinet sheet is open');
+  assert(app.includes('!cabinetSheetOpen && !switcherSheetOpen && !inviteAddDog && !addFromSave && !savePickId'), 'scan button is not hidden while a cabinet sheet is open');
   assert(app.includes('onBlockingSheetChange={setCabinetSheetOpen}'), 'Cabinet sheets do not report open state');
-  assert(cabinet.includes('setMenuOpen(true)'), 'Add button does not open the Cabinet dropdown');
+  assert(cabinet.includes("openProfileSwitcher('cabinet')"), 'Add button does not open the Cabinet dropdown');
   assert(!cabinet.includes("marginTop: 10, width: '100%'"), 'standalone Add a dog card is still present');
   assert(helper.includes('deleteProfileCabinet') && helper.includes("from('family_profiles').delete()") && helper.includes('noteFamilyProfileDeleted'), 'shared delete helper does not reuse the Account path');
   assert(account.includes('deleteHouseholdCabinet'), 'Account delete does not use the shared helper');
