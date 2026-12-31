@@ -618,7 +618,7 @@ export default function MasterInvitesPage() {
             ))}
           </QueuePanel>
         ) : null}
-        {tab === 'feedback' ? <MasterFeedbackGate species={species} /> : null}
+        {tab === 'feedback' ? <MasterFeedbackGate species={species} onChanged={() => { void refreshCounts(); }} /> : null}
         <p className="mt-6 text-sm"><Link href={species === 'dog' ? '/master/compare-readers?species=dog' : '/master/compare-readers'} className="text-[#2d4a3e] underline">Compare readers</Link></p>
         {inboxViewer ? <ShopperPhotoViewer title={inboxViewer.title} code={inboxViewer.code} photos={inboxViewer.photos} startIndex={inboxViewer.startIndex} onClose={() => setInboxViewer(null)} /> : null}
         {dogReview ? (
@@ -691,13 +691,13 @@ function GradePill({ label }: { label: string }) {
   return <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold" style={tone}>{label}</span>;
 }
 
-function MasterFeedbackGate({ species }: { species: Species }) {
+function MasterFeedbackGate({ species, onChanged }: { species: Species; onChanged?: () => void }) {
   const [access, setAccess] = useState('');
   useEffect(() => {
     void token().then((value) => setAccess(value ?? ''));
   }, []);
   if (!access) return <p className="text-sm text-[#5c665f]">Loading feedback…</p>;
-  return <MasterFeedbackInbox species={species} token={access} />;
+  return <MasterFeedbackInbox species={species} token={access} onChanged={onChanged} />;
 }
 
 function StatusButtons({ current, options, onPick }: { current: string; options: string[]; onPick: (status: string) => void }) {
