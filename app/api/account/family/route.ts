@@ -1,11 +1,13 @@
 import { adminClient, bearerUser } from '@/lib/supabase/serverAuth';
 import { isMaster } from '@/lib/auth/master';
 import { missingRelation } from '@/lib/account/devices';
+import { childBirthUnder18 } from '@/lib/account/childAge';
 
 type FamilyBody = {
   name?: string;
   relationship?: string;
   birthYear?: number | null;
+  birthMonth?: number | null;
   parentConsent?: boolean;
 };
 
@@ -19,10 +21,13 @@ export async function POST(request: Request) {
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const relationship = typeof body.relationship === 'string' ? body.relationship : '';
   if (!name || !relationship) return Response.json({ error: 'Name and relationship are required.' }, { status: 400 });
+  const birthMonth = typeof body.birthMonth === 'number' ? body.birthMonth : null;
+  if (birthMonth != null && (!Number.isInteger(birthMonth) || birthMonth < 1 || birthMonth > 12)) {
+    return Response.json({ error: 'A child Cabinet birth month must be from 1 to 12.' }, { status: 400 });
+  }
   if (relationship === 'child' && typeof body.birthYear === 'number') {
-    const year = new Date().getFullYear();
-    if (body.birthYear < year - 17 || body.birthYear > year) {
-      return Response.json({ error: 'A child Cabinet needs a birth year that is under 18.' }, { status: 400 });
+    if (!childBirthUnder18(body.birthYear, birthMonth)) {
+      return Response.json({ error: 'A child Cabinet needs a birth month and year that are under 18.' }, { status: 400 });
     }
   }
   const existing = await admin.from('family_profiles').select('id, relationship').eq('user_id', user.id);
@@ -35,10 +40,16 @@ export async function POST(request: Request) {
     relationship,
   };
   if (typeof body.birthYear === 'number') row.birth_year = body.birthYear;
+  if (relationship === 'child' && birthMonth != null && typeof body.birthYear === 'number') row.birth_month = birthMonth;
   if (relationship === 'child' && body.parentConsent) row.parent_consent_at = new Date().toISOString();
   const inserted = await admin.from('family_profiles').insert(row).select('id').single();
   if (inserted.error) {
-    if (missingRelation(inserted.error) && (row.birth_year != null || row.parent_consent_at)) {
+    if (/birth_month/.test(inserted.error.message) && row.birth_month != null) {
+      const { birth_month: _month, ...withoutMonth } = row;
+      const retryMonth = await admin.from('family_profiles').insert(withoutMonth).select('id').single();
+      if (!retryMonth.error) return Response.json({ id: retryMonth.data?.id ?? null });
+    }
+    if (missingRelation(inserted.error) && (row.birth_year != null || row.parent_consent_at || row.birth_month != null)) {
       const retry = await admin.from('family_profiles').insert({
         user_id: user.id,
         name,

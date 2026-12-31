@@ -43,6 +43,9 @@ function childYearOk(year: number, nowYear: number) {
 assert(childYearOk(2010, 2026), 'a child birth year under 18 is accepted');
 assert(!childYearOk(2008, 2026), 'a birth year that can already be 18 is rejected');
 assert(!childYearOk(1900, 2026), 'an adult birth year is rejected for a child Cabinet');
+const birthMonthSql = readFileSync('supabase/migrations/20261231060000_family_birth_month.sql', 'utf8');
+assert(birthMonthSql.includes('birth_month'), 'child Cabinets can store a birth month');
+assert(birthMonthSql.includes('child_months >= 216'), 'month plus year cannot make a child Cabinet 18 or older');
 
 assert(revokedSessionState({ revoked_at: '2026-12-27T10:00:00Z', session_id: 'old' }, 'old', Date.parse('2026-12-27T09:00:00Z')) === 'stale', 'the revoked session cannot register itself again');
 assert(revokedSessionState({ revoked_at: '2026-12-27T10:00:00Z', session_id: 'old' }, 'new', Date.parse('2026-12-27T11:00:00Z')) === 'fresh', 'a new login on the same browser can register again');

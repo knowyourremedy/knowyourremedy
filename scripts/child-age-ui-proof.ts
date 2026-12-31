@@ -34,6 +34,11 @@ async function main() {
         const leo = { id: 'leo', name: 'Leo', created_at: '2026-01-02', relationship: 'child', birth_year: year - 13 };
         const noYear = { id: 'amy', name: 'Amy', created_at: '2026-01-01', relationship: 'child', birth_year: null };
         const adult = { id: 'pat', name: 'Pat', created_at: '2025-01-01', relationship: 'self', birth_year: 1990 };
+        const now = new Date();
+        let miaMonth = now.getMonth() + 1 - 8;
+        let miaYear = now.getFullYear();
+        if (miaMonth <= 0) { miaMonth += 12; miaYear -= 1; }
+        const mia = { id: 'mia', name: 'Mia', created_at: '2026-01-03', relationship: 'child', birth_year: miaYear, birth_month: miaMonth };
 
         function record(partial) {
           return {
@@ -43,6 +48,8 @@ async function main() {
             category: partial.category || 'Pain & Fever',
             audience: partial.audience || 'adult',
             minAge: partial.minAge,
+            minAgeMonths: partial.minAgeMonths,
+            maxAgeMonths: partial.maxAgeMonths,
             form: partial.form || 'tablet',
             verdict: partial.verdict || 'caution',
             activeIngredients: [{ name: 'Ibuprofen', strength: '200mg' }],
@@ -55,9 +62,11 @@ async function main() {
         const ibuprofen = record({ id: 'adult-ibu', productName: 'Ibuprofen 200 mg', brand: 'Advil', minAge: 12, verdict: 'caution' });
         const unknown = record({ id: 'no-age', productName: 'Kids Daily Multi', brand: 'Sample', audience: 'kids', minAge: undefined, verdict: 'clean', category: 'Vitamins' });
         const kidsFit = record({ id: 'kids-fit', productName: 'Kids Complete Gummies', brand: 'Sundown', audience: 'kids', minAge: 2, verdict: 'clean', category: 'Vitamins' });
+        const infant = record({ id: 'infant-drops', productName: 'Infant Vitamin Drops', brand: 'MaryRuth', audience: 'kids', minAge: 0.5, minAgeMonths: 6, maxAgeMonths: 12, verdict: 'clean', category: 'Vitamins' });
+        const toddler = record({ id: 'toddler-c', productName: 'Toddler Vitamin C Drops', brand: 'MaryRuth', audience: 'kids', minAge: 1, minAgeMonths: 12, maxAgeMonths: 47, verdict: 'clean', category: 'Vitamins' });
 
-        const profiles = scene === 'f' ? [adult, noYear] : [adult, amy, leo];
-        const active = scene === 'f' ? noYear : amy;
+        const profiles = scene === 'f' ? [adult, noYear] : scene === 'g' || scene === 'h' ? [adult, mia] : [adult, amy, leo];
+        const active = scene === 'f' ? noYear : scene === 'g' || scene === 'h' ? mia : amy;
         seedFamilyForProof('proof-user', profiles, active.id);
         const guard = childAgeGuard(active);
 
@@ -65,7 +74,7 @@ async function main() {
           return (
             <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#f1ece2', fontFamily: 'Inter, sans-serif' }}>
               <AppHeader active={tab} />
-              <ChildStrip name={guard.name} age={guard.age} />
+              <ChildStrip name={guard.name} age={guard.age} guard={guard} />
               <div style={{ flex: 1, minHeight: 0, overflow: 'auto' }}>{children}</div>
               <AppTabBar active={tab} />
             </div>
@@ -122,18 +131,18 @@ async function main() {
           view = (
             <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#f1ece2' }}>
               <AppHeader active="cabinet" />
-              <ChildStrip name={guard.name} age={guard.age} />
+              <ChildStrip name={guard.name} age={guard.age} guard={guard} />
               <div style={{ flex: 1, minHeight: 0, overflow: 'auto', position: 'relative' }}>
                 <CabinetScreen
-                  saved={scene === 'f' ? [kidsFit] : [ibuprofen, kidsFit]}
+                  saved={scene === 'f' ? [kidsFit] : scene === 'g' || scene === 'h' ? [infant, toddler] : [ibuprofen, kidsFit]}
                   savedScans={[]}
-                  catalog={[ibuprofen, kidsFit]}
+                  catalog={scene === 'g' || scene === 'h' ? [infant, toddler] : [ibuprofen, kidsFit]}
                   onOpenProduct={() => undefined}
                   onUnsave={() => undefined}
-                  profileName="Amy"
-                  profileIds={['pat', 'amy', 'leo']}
-                  activeProfileId="amy"
-                  savedCounts={{ amy: scene === 'f' ? 1 : 2 }}
+                  profileName={scene === 'g' || scene === 'h' ? 'Mia' : 'Amy'}
+                  profileIds={scene === 'g' || scene === 'h' ? ['pat', 'mia'] : ['pat', 'amy', 'leo']}
+                  activeProfileId={scene === 'g' || scene === 'h' ? 'mia' : 'amy'}
+                  savedCounts={scene === 'g' || scene === 'h' ? { mia: 2 } : { amy: scene === 'f' ? 1 : 2 }}
                   onMoveToCabinet={() => undefined}
                 />
                 {scene === 'e' ? (
@@ -185,6 +194,8 @@ async function main() {
     d: 'child-age-d-search.png',
     e: 'child-age-e-cabinet-toast.png',
     f: 'child-age-f-no-birth-year.png',
+    g: 'child-age-g-eight-months.png',
+    h: 'child-age-h-edit-kid.png',
   };
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
@@ -192,7 +203,7 @@ async function main() {
       await page.goto(`http://127.0.0.1:${address.port}/?scene=${scene}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(scene === 'a' || scene === 'b' ? 1500 : 400);
       const text = await page.locator('body').innerText();
-      if (scene === 'a') assert(text.includes("Not labeled for Amy's age (5)"), 'scan mismatch alert missing');
+      if (scene === 'a') assert(text.includes('This label says 12 yrs+') && text.includes('Amy is 5 years'), 'scan mismatch alert missing');
       if (scene === 'b') assert(text.includes("We couldn't find an age on this label"), 'null minAge note missing');
       if (scene === 'c') {
         assert(text.includes("Not for Amy's age"), 'Amy save pill missing');
@@ -200,13 +211,31 @@ async function main() {
       }
       if (scene === 'd') {
         assert(text.includes("showing what's labeled for Amy's age first"), 'search helper missing');
-        assert(text.includes('Not for age 5'), 'search age pill missing');
+        assert(text.includes('12 yrs+'), 'search age pill missing');
       }
       if (scene === 'e') {
         assert(text.includes('Check these'), 'cabinet check section missing');
         assert(text.includes("Saved, but this isn't labeled for Amy's age."), 'save toast missing');
       }
-      if (scene === 'f') assert(text.includes("Add Amy's birth year"), 'birth year prompt missing');
+      if (scene === 'f') assert(text.includes("Add Amy's birth month and year"), 'birth month and year prompt missing');
+      if (scene === 'g') {
+        assert(text.includes('Mia · 8 months'), 'cabinet title missing month age');
+        assert(text.includes("Mia's profile · 8 months"), 'child strip missing month age');
+        assert(text.includes('Label says Ages 1-3'), 'month label pill missing');
+      }
+      if (scene === 'h') {
+        await page.getByRole('button', { name: 'Edit' }).click();
+        await page.waitForTimeout(300);
+        const sheet = await page.locator('body').innerText();
+        assert(sheet.includes('Edit Mia'), 'edit kid sheet missing');
+        assert(sheet.includes('Birth month and year'), 'edit kid month and year missing');
+        const save = page.getByRole('button', { name: 'Save birth month and year' });
+        assert(await save.isVisible(), 'save button missing');
+        const box = await save.boundingBox();
+        assert(box && box.y + box.height <= 844, 'save button stays on the phone screen');
+        await page.screenshot({ path: `${OUT}/${file}`, fullPage: false });
+        continue;
+      }
       await page.screenshot({ path: `${OUT}/${file}`, fullPage: false });
     }
   } finally {

@@ -1,7 +1,16 @@
 'use client';
 
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
-import { childAgeGuard, notForAgePill, notLabeledHeadline, openProfileSwitcher, type ChildAgeGuard } from '@/lib/account/childAge';
+import {
+  cabinetLabelLine,
+  childAgeGuard,
+  formatChildAge,
+  formatLabelAge,
+  labelSaysHeadline,
+  openProfileSwitcher,
+  type ChildAgeGuard,
+  type LabelAgeLimit,
+} from '@/lib/account/childAge';
 
 export function useChildAgeGuard(): ChildAgeGuard | null {
   const family = useFamilyProfiles();
@@ -21,7 +30,7 @@ function WarningIcon({ color = '#fff' }: { color?: string }) {
   );
 }
 
-export function ChildAgeAlert({ name, age }: { name: string; age: number }) {
+export function ChildAgeAlert({ guard, limit }: { guard: ChildAgeGuard; limit: LabelAgeLimit | number | null | undefined }) {
   return (
     <div
       role="alert"
@@ -39,7 +48,7 @@ export function ChildAgeAlert({ name, age }: { name: string; age: number }) {
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
         <WarningIcon />
         <div style={{ minWidth: 0 }}>
-          <p style={{ margin: 0, fontWeight: 750, fontSize: '0.95rem', lineHeight: 1.3 }}>{notLabeledHeadline(name, age)}</p>
+          <p style={{ margin: 0, fontWeight: 750, fontSize: '0.95rem', lineHeight: 1.3 }}>{labelSaysHeadline(guard, limit)}</p>
           <p style={{ margin: '4px 0 0', fontSize: '0.8rem', lineHeight: 1.35 }}>Scanning for an adult? Switch profiles before saving.</p>
         </div>
       </div>
@@ -86,8 +95,16 @@ export function ChildAgeUnknownNote({ name }: { name: string }) {
   );
 }
 
-export function ChildAgePill({ age, cabinet = false, name }: { age: number; cabinet?: boolean; name?: string }) {
-  const text = cabinet && name ? notLabeledHeadline(name, age) : notForAgePill(age);
+export function ChildAgePill({
+  limit,
+  cabinet = false,
+}: {
+  limit: LabelAgeLimit | number | null | undefined;
+  cabinet?: boolean;
+  age?: number;
+  name?: string;
+}) {
+  const text = cabinet ? cabinetLabelLine(limit) : (formatLabelAge(limit) || 'Age label');
   return (
     <span
       style={{
@@ -132,13 +149,19 @@ export function SaveAgePill({ name }: { name: string }) {
   );
 }
 
-export default function ChildStrip({ name, age }: { name: string; age: number | null }) {
+export default function ChildStrip({ name, age, guard }: { name: string; age: number | null; guard?: ChildAgeGuard | null }) {
+  const monthAge = guard?.monthSet ? formatChildAge(guard) : null;
+  const label = monthAge
+    ? `${name}'s profile · ${monthAge}`
+    : age == null
+      ? `${name}'s profile`
+      : `${name}'s profile · age ${age}`;
   return (
     <div style={{ height: 34, display: 'flex', alignItems: 'center', gap: 8, padding: '0 12px 0 14px', background: '#f8efe4', borderBottom: '1px solid #e4d3bf', color: '#5c4632' }}>
       <span style={{ flex: 1, fontSize: 13, fontWeight: 700 }}>
-        {age == null ? `${name}'s profile` : `${name}'s profile · age ${age}`}
+        {label}
       </span>
-      <span style={{ background: '#fff', border: '1px solid #e4d3bf', color: '#8a5a2b', borderRadius: 999, padding: '3px 9px', fontSize: 12, fontWeight: 700 }}>Child profile</span>
+      <span style={{ background: '#fff', border: '1px solid #e4d3bf', color: '#8a5a2b', borderRadius: 999, padding: '3px 9px', fontSize: 12, fontWeight: 700, flexShrink: 0 }}>Child profile</span>
     </div>
   );
 }

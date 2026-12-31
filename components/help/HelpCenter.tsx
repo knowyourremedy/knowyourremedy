@@ -25,6 +25,10 @@ const FAQS: { q: string; a: string }[] = [
     a: 'A miss means that exact barcode is not in the catalog yet. Instant Grade lets you photograph the inactive-ingredients label so we can grade that bottle for this scan only. Hold the panel flat, fill the frame, and avoid glare. The photo is read by automated vision and can miss small print, so compare the result with the bottle in your hand.',
   },
   {
+    q: 'How does a child Cabinet check age labels?',
+    a: 'A child Cabinet can store an optional birth month and year. We use that to warn when a label age does not fit. Grades stay the same. We do not collect an exact date of birth, and a child Cabinet is not a login.',
+  },
+  {
     q: 'How do Medicine Cabinet and Scan History sync?',
     a: 'Signed out, Cabinet and History stay in this browser. Signed in, they load from your account and each save or scan is written there, including items already on this device. Signing out does not erase the browser copy.',
   },

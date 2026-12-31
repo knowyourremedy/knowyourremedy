@@ -156,6 +156,8 @@ export function productFromRecord(record: RatingRecord): DealProduct {
     form: record.form ?? '',
     audience: record.audience === 'kids' || record.audience === 'adult' ? record.audience : '',
     minAge: typeof record.minAge === 'number' ? record.minAge : undefined,
+    minAgeMonths: typeof record.minAgeMonths === 'number' ? record.minAgeMonths : undefined,
+    maxAgeMonths: typeof record.maxAgeMonths === 'number' ? record.maxAgeMonths : undefined,
     imageUrl: record.productImage?.url ?? '',
     actives: record.activeIngredients.map((item) => item.name).filter(Boolean),
   };
@@ -163,12 +165,22 @@ export function productFromRecord(record: RatingRecord): DealProduct {
 
 export async function loadDealProducts(ids: string[]): Promise<DealProduct[]> {
   if (ids.length === 0) return [];
-  const { data, error } = await supabase
+  const withMonths = await supabase
     .from('rating_records')
-    .select('id, productName, brand, category, verdict, form, audience, "minAge", productImage, activeIngredients')
+    .select('id, productName, brand, category, verdict, form, audience, "minAge", "minAgeMonths", "maxAgeMonths", productImage, activeIngredients')
     .in('id', ids);
+  let data: Record<string, unknown>[] | null = (withMonths.data ?? null) as Record<string, unknown>[] | null;
+  let error = withMonths.error;
+  if (error && /minAgeMonths|maxAgeMonths/.test(error.message)) {
+    const fallback = await supabase
+      .from('rating_records')
+      .select('id, productName, brand, category, verdict, form, audience, "minAge", productImage, activeIngredients')
+      .in('id', ids);
+    data = (fallback.data ?? null) as Record<string, unknown>[] | null;
+    error = fallback.error;
+  }
   if (error || !data) return [];
-  return (data as Record<string, unknown>[]).flatMap((row) => {
+  return data.flatMap((row) => {
     const verdict = row.verdict;
     if (verdict !== 'clean' && verdict !== 'caution' && verdict !== 'avoid') return [];
     if (typeof row.id !== 'string' || typeof row.productName !== 'string') return [];
@@ -181,6 +193,8 @@ export async function loadDealProducts(ids: string[]): Promise<DealProduct[]> {
       form: typeof row.form === 'string' ? row.form : '',
       audience: row.audience === 'kids' || row.audience === 'adult' ? row.audience : '',
       minAge: typeof row.minAge === 'number' ? row.minAge : typeof row.minAge === 'string' && Number.isFinite(Number(row.minAge)) ? Number(row.minAge) : undefined,
+      minAgeMonths: typeof row.minAgeMonths === 'number' ? row.minAgeMonths : typeof row.minAgeMonths === 'string' && Number.isFinite(Number(row.minAgeMonths)) ? Number(row.minAgeMonths) : undefined,
+      maxAgeMonths: typeof row.maxAgeMonths === 'number' ? row.maxAgeMonths : typeof row.maxAgeMonths === 'string' && Number.isFinite(Number(row.maxAgeMonths)) ? Number(row.maxAgeMonths) : undefined,
       imageUrl: imageUrl(row.productImage),
       actives: actives(row.activeIngredients),
     }];

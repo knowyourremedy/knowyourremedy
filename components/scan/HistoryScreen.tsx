@@ -143,7 +143,7 @@ export default function HistoryScreen({
   }, [rows, shownScanned, viewed]);
   const childGuard = useChildAgeGuard();
   const filtered = filter ? rows.filter((row) => historyResult(row) === filter) : rows;
-  const visible = sortAgeMismatchesLast(filtered, (row) => row.kind === 'product' ? row.record.minAge : findRecord(row.item.id)?.minAge, childGuard);
+  const visible = sortAgeMismatchesLast(filtered, (row) => row.kind === 'product' ? row.record : findRecord(row.item.id), childGuard);
   const selecting = selectMode && rows.length > 0;
   const selectedVisible = visible.filter((row) => selectedIds.has(historyRowKey(row)));
   const allVisibleSelected = visible.length > 0 && selectedVisible.length === visible.length;

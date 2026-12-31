@@ -839,7 +839,7 @@ export default function ScanPreviewApp({
     if (family.userId && humanId) void assignCabinetLinks(family.userId, id, [humanId]);
     const savedProfile = family.profiles.find((profile) => profile.id === humanId);
     const guard = childAgeGuard(savedProfile);
-    if (labelAgeMismatch(guard, findRecord(id)?.minAge) && guard) {
+    if (labelAgeMismatch(guard, findRecord(id)) && guard) {
       setToastWarn(true);
       setToast(saveAgeToast(guard.name));
     }
@@ -1106,7 +1106,7 @@ export default function ScanPreviewApp({
           {!cameraOpen ? <AppHeader isMaster={isMasterUser} active={tab} dog={Boolean(activeDog)} /> : null}
           <FeedbackSheet />
           {!cameraOpen && activeDog ? <DogStrip dogName={activeDog.name} /> : null}
-          {!cameraOpen && !activeDog && childGuard ? <ChildStrip name={childGuard.name} age={childGuard.age} /> : null}
+          {!cameraOpen && !activeDog && childGuard ? <ChildStrip name={childGuard.name} age={childGuard.age} guard={childGuard} /> : null}
           <div style={{
             flex: 1,
             overflow: cameraOpen || productOpen || instantOpen || screenshotOpen || tab === 'search' ? 'hidden' : 'auto',
@@ -1503,8 +1503,8 @@ export default function ScanPreviewApp({
                 const name = profile.relationship === 'self' ? (ownerCabinetName(profile.name) ?? 'My') : profile.name;
                 if (!savePickId || !isDogRecordId(savePickId)) {
                   const guard = childAgeGuard(profile);
-                  const minAge = savePickId ? findRecord(savePickId)?.minAge : undefined;
-                  return { id: profile.id, name, ageWarn: labelAgeMismatch(guard, minAge) ? profile.name : null };
+                  const limit = savePickId ? findRecord(savePickId) : undefined;
+                  return { id: profile.id, name, ageWarn: labelAgeMismatch(guard, limit) ? profile.name : null };
                 }
                 const scan = savedScans.find((item) => item.id === savePickId) ?? scanned.find((item) => item.id === savePickId) ?? null;
                 const product = dogCatalogReady() ? dogProductById(dogProductIdFromRecord(savePickId)) : undefined;
@@ -1531,9 +1531,9 @@ export default function ScanPreviewApp({
                 const savedRecord = id ? findRecord(id) ?? catalog.records.find((record) => record.id === id) : undefined;
                 const mismatch = ids.some((cabinetId) => {
                   const profile = family.profiles.find((row) => row.id === cabinetId);
-                  return labelAgeMismatch(childAgeGuard(profile), savedRecord?.minAge);
+                  return labelAgeMismatch(childAgeGuard(profile), savedRecord);
                 });
-                const warned = family.profiles.find((profile) => ids.includes(profile.id) && labelAgeMismatch(childAgeGuard(profile), savedRecord?.minAge));
+                const warned = family.profiles.find((profile) => ids.includes(profile.id) && labelAgeMismatch(childAgeGuard(profile), savedRecord));
                 setToastWarn(mismatch);
                 setToast(ids.length === 0 ? 'Removed.' : mismatch && warned ? saveAgeToast(warned.name) : ids.length === 1 ? 'Saved to your cabinet.' : `Saved to ${ids.length} Cabinets.`);
               }}

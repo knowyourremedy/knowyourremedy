@@ -32,7 +32,7 @@ export default function PrivacyPage() {
         If you save products, we store your Medicine Cabinet (the products you star) and your Scan History (barcodes and products you scanned, the result we showed, and a thumbnail of a bottle photo when that scan has one).
       </p>
       <p>
-        If you add a family Cabinet, we store the household notes you type. A new child Cabinet asks only for a first name or nickname and an optional birth year. We do not collect an exact date of birth or a weight for a new child Cabinet. Those notes stay on your adult account. They are not sent to Instant Grade AI, they are not used for ads, and you can delete a Cabinet anytime with one tap. We do not use a family Cabinet to calculate a dose, we do not keep a dose log, and we do not share it with a caregiver. Older family profiles may still include a date of birth, notes, or weight you typed earlier.
+        If you add a family Cabinet, we store the household notes you type. A new child Cabinet asks only for a first name or nickname and an optional birth month and year. We do not collect an exact date of birth or a weight for a new child Cabinet. Those notes stay on your adult account. They are not sent to Instant Grade AI, they are not used for ads, and you can delete a Cabinet anytime with one tap. We do not use a family Cabinet to calculate a dose, we do not keep a dose log, and we do not share it with a caregiver. Older family profiles may still include a date of birth, notes, or weight you typed earlier.
       </p>
       <p>
         If you submit a bottle photo for Instant Grade or catalog review, we store that photo. Please do not include faces, prescriptions, insurance cards, or other personal documents in a product photo.
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
 
       <h2>6. Children</h2>
       <p>
-        The Services are for adults 18 and older. They are not directed to children under 13, and we do not knowingly let a child under 13 create an account. A parent or guardian may add a child Cabinet as a household note on their own adult account. That Cabinet is not a child login. New child Cabinets collect only a first name or nickname and an optional birth year, not an exact date of birth or a weight. Those notes are never sent to Instant Grade AI, never used for ads, and can be deleted anytime with one tap. If you believe a child has an account, email <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a> and we will delete it.
+        The Services are for adults 18 and older. They are not directed to children under 13, and we do not knowingly let a child under 13 create an account. A parent or guardian may add a child Cabinet as a household note on their own adult account. That Cabinet is not a child login. New child Cabinets collect only a first name or nickname and an optional birth month and year, not an exact date of birth or a weight. Those notes are never sent to Instant Grade AI, never used for ads, and can be deleted anytime with one tap. If you believe a child has an account, email <a href="mailto:hello@knowyourremedy.com">hello@knowyourremedy.com</a> and we will delete it.
       </p>
 
       <h2>7. Security and retention</h2>

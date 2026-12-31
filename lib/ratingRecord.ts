@@ -66,6 +66,8 @@ export type RatingRecord = {
   formulaId?: string;     // shared across pack sizes / store-brand siblings with the same inactives
   audience?: Audience;
   minAge?: number;        // minimum labeled age in years
+  minAgeMonths?: number;  // confirmed label minimum in months; absent means minAge * 12
+  maxAgeMonths?: number;  // confirmed label maximum in months; absent means no max
   form?: string;          // e.g. tablet / caplet / gelcap / liquid gel / ER caplet / film-coated tablet
   sizeOrCount?: string;   // dog catalog size line, e.g. "90 soft chews"
   recordStatus?: RecordStatus;

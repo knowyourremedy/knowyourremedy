@@ -1,3 +1,4 @@
+import { childBirthUnder18 } from '@/lib/account/childAge';
 import { normalizeProfileName } from '@/lib/account/profileName';
 import { OWNER_PLACEHOLDER_NAME } from '@/lib/account/cabinetLinks';
 import { supabase } from '@/lib/supabase';
@@ -261,6 +262,7 @@ export async function refreshFamily(userId: string | null): Promise<void> {
 
 async function fetchFamilyProfiles(userId: string): Promise<{ profiles: FamilyProfile[] | null; error: { message?: string } | null }> {
   const selects = [
+    'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, birth_month, parent_consent_at, weight_lbs, dog_notice_ack_at, is_growing, weight_updated_at',
     'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs, dog_notice_ack_at, is_growing, weight_updated_at',
     'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs, dog_notice_ack_at',
     'id, name, created_at, date_of_birth, relationship, is_pregnant, birth_year, parent_consent_at, weight_lbs',
@@ -361,18 +363,30 @@ export async function saveSelfProfileName(userId: string, rawName: string): Prom
   return data.id;
 }
 
-export async function updateChildBirthYear(userId: string, profileId: string, birthYear: number): Promise<boolean> {
-  const year = new Date().getFullYear();
-  if (!Number.isInteger(birthYear) || birthYear < year - 17 || birthYear > year) return false;
-  const { error } = await supabase
+export async function updateChildBirthYear(userId: string, profileId: string, birthYear: number, birthMonth: number | null = null): Promise<boolean> {
+  if (!childBirthUnder18(birthYear, birthMonth)) return false;
+  const patch: { birth_year: number; birth_month: number | null } = { birth_year: birthYear, birth_month: birthMonth };
+  let { error } = await supabase
     .from('family_profiles')
-    .update({ birth_year: birthYear })
+    .update(patch)
     .eq('id', profileId)
     .eq('user_id', userId)
     .eq('relationship', 'child');
+  if (error && /birth_month/.test(error.message)) {
+    ({ error } = await supabase
+      .from('family_profiles')
+      .update({ birth_year: birthYear })
+      .eq('id', profileId)
+      .eq('user_id', userId)
+      .eq('relationship', 'child'));
+  }
   if (error) return false;
   await refreshFamily(userId);
   return true;
+}
+
+export async function updateChildBirth(userId: string, profileId: string, birthYear: number, birthMonth: number | null): Promise<boolean> {
+  return updateChildBirthYear(userId, profileId, birthYear, birthMonth);
 }
 
 export async function renameOwnerCabinet(userId: string, profileId: string, rawName: string): Promise<string | null> {

@@ -1328,8 +1328,8 @@ export default function PostScanProductScreen({
         </div>
       ) : null}
       <div style={{ flex: 1, minHeight: 0, overflow: 'auto', WebkitOverflowScrolling: 'touch', paddingBottom: 'env(safe-area-inset-bottom)' }}>
-      {!dogMode && labelAgeMismatch(childGuard, record.minAge) && childGuard?.age != null ? <ChildAgeAlert name={childGuard.name} age={childGuard.age} /> : null}
-      {!dogMode && labelAgeUnknown(childGuard, record.minAge) && childGuard ? <ChildAgeUnknownNote name={childGuard.name} /> : null}
+      {!dogMode && labelAgeMismatch(childGuard, record) && childGuard ? <ChildAgeAlert guard={childGuard} limit={record} /> : null}
+      {!dogMode && labelAgeUnknown(childGuard, record) && childGuard ? <ChildAgeUnknownNote name={childGuard.name} /> : null}
       <div style={{
         display: 'grid',
         gridTemplateColumns: '44px 1fr 44px',

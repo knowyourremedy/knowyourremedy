@@ -41,6 +41,8 @@ export type DealProduct = {
   form: string;
   audience: 'adult' | 'kids' | '';
   minAge?: number;
+  minAgeMonths?: number;
+  maxAgeMonths?: number;
   imageUrl: string;
   imageIsBrandMark?: boolean;
   actives: string[];
