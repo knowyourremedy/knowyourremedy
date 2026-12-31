@@ -14,6 +14,7 @@ import InviteAckNote from '@/components/master/InviteAckNote';
 import BarcodeLinkQueue from '@/components/master/BarcodeLinkQueue';
 import ShopperPhotoViewer, { reviewPhotos } from '@/components/master/ShopperPhotoViewer';
 import AutoLinkedBarcodes from '@/components/master/AutoLinkedBarcodes';
+import MasterFeedbackInbox from '@/components/master/MasterFeedbackInbox';
 import { supabase } from '@/lib/supabase';
 
 type Invite = {
@@ -80,15 +81,6 @@ type DogInboxRow = {
   photos?: { front: string | null; ingredients: string | null; facts: string | null };
 };
 
-type FeedbackRow = {
-  id: string;
-  user_email: string | null;
-  category: string;
-  message: string;
-  status: 'new' | 'resolved';
-  created_at: string;
-};
-
 function signupWhen(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return 'Signed up';
@@ -121,13 +113,11 @@ export default function MasterInvitesPage() {
   const [tab, setTab] = useState<Tab>('invites');
   const [tallyFilter, setTallyFilter] = useState('new');
   const [tokenFilter, setTokenFilter] = useState('open');
-  const [feedbackFilter, setFeedbackFilter] = useState('new');
   const [tally, setTally] = useState<TallyRow[]>([]);
   const [reviewRow, setReviewRow] = useState<TallyRow | null>(null);
   const [dogReview, setDogReview] = useState<DogReviewSeed | null>(null);
   const [inboxViewer, setInboxViewer] = useState<{ title: string; code: string; photos: ReturnType<typeof reviewPhotos>; startIndex: number } | null>(null);
   const [tokens, setTokens] = useState<TokenRow[]>([]);
-  const [feedback, setFeedback] = useState<FeedbackRow[]>([]);
   const [counts, setCounts] = useState({ tally: 0, tokens: 0, feedback: 0, links: 0, autoLinks: 0, dogTally: 0, dogTokens: 0, dogInbox: 0 });
   const [species, setSpecies] = useState<Species>('human');
   const [inbox, setInbox] = useState<DogInboxRow[]>([]);
@@ -158,14 +148,12 @@ export default function MasterInvitesPage() {
       return;
     }
     setInvites(body.invites ?? []);
-    const [tallyRows, tokenRows, feedbackRows] = await Promise.all([
+    const [tallyRows, tokenRows] = await Promise.all([
       loadQueue('/api/master/tally', 'new'),
       loadQueue('/api/master/tokens', 'open'),
-      loadQueue('/api/master/feedback', 'new'),
     ]);
     if (tallyRows) setTally(tallyRows as TallyRow[]);
     if (tokenRows) setTokens(tokenRows as TokenRow[]);
-    if (feedbackRows) setFeedback(feedbackRows as FeedbackRow[]);
     if (countsRes.ok) {
       const open = await countsRes.json() as { tally?: number; tokens?: number; feedback?: number; links?: number; autoLinks?: number; dog?: { tally?: number; tokens?: number; inbox?: number } };
       setCounts({ tally: open.tally ?? 0, tokens: open.tokens ?? 0, feedback: open.feedback ?? 0, links: open.links ?? 0, autoLinks: open.autoLinks ?? 0, dogTally: open.dog?.tally ?? 0, dogTokens: open.dog?.tokens ?? 0, dogInbox: open.dog?.inbox ?? 0 });
@@ -333,7 +321,6 @@ export default function MasterInvitesPage() {
                   void loadQueue('/api/master/tally', 'new', 'dog').then((rows) => { if (rows) setTally(rows as TallyRow[]); });
                   void loadQueue('/api/master/tokens', 'open', 'dog').then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
                   void loadQueue('/api/master/dog-inbox', 'inbox', 'dog').then((rows) => { if (rows) setInbox(rows as DogInboxRow[]); });
-                  void loadQueue('/api/master/feedback', 'new', 'dog').then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
                 } else {
                   void loadQueue('/api/master/tally', tallyFilter, 'human').then((rows) => { if (rows) setTally(rows as TallyRow[]); });
                   void loadQueue('/api/master/tokens', tokenFilter, 'human').then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
@@ -368,7 +355,6 @@ export default function MasterInvitesPage() {
                 setError('');
                 if (key === 'tally') void loadQueue('/api/master/tally', tallyFilter).then((rows) => { if (rows) setTally(rows as TallyRow[]); });
                 if (key === 'tokens') void loadQueue('/api/master/tokens', tokenFilter).then((rows) => { if (rows) setTokens(rows as TokenRow[]); });
-                if (key === 'feedback') void loadQueue('/api/master/feedback', feedbackFilter).then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
                 if (key === 'inbox') void loadQueue('/api/master/dog-inbox', inboxFilter).then((rows) => { if (rows) setInbox(rows as DogInboxRow[]); });
               }}
               className={`w-full min-w-0 min-h-11 px-2 py-2.5 rounded-xl text-sm font-semibold leading-tight inline-flex flex-col items-center justify-center gap-1 ${tab === key ? 'bg-[#2d4a3e] text-white' : 'bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] text-[#3a3a3a]'}`}
@@ -632,29 +618,7 @@ export default function MasterInvitesPage() {
             ))}
           </QueuePanel>
         ) : null}
-        {tab === 'feedback' ? (
-          <QueuePanel
-            filter={feedbackFilter}
-            filters={['', 'new', 'resolved']}
-            onFilter={(value) => {
-              setFeedbackFilter(value);
-              void loadQueue('/api/master/feedback', value).then((rows) => { if (rows) setFeedback(rows as FeedbackRow[]); });
-            }}
-            onExport={() => downloadCsv('feedback.csv', ['when', 'category', 'email', 'status', 'message'], feedback.map((row) => [row.created_at, row.category, row.user_email ?? '', row.status, row.message]))}
-          >
-            {feedback.map((row) => (
-              <li key={row.id} className="bg-white border border-[#dad2c3] shadow-[0_2px_8px_rgba(26,46,39,0.065)] rounded-xl p-4 text-sm">
-                <p className="font-semibold capitalize">{row.category} · {row.user_email || 'No email'}</p>
-                <p className="text-[#5c665f] mt-1">{new Date(row.created_at).toLocaleString()}</p>
-                <p className="mt-2 whitespace-pre-wrap">{row.message}</p>
-                <StatusButtons current={row.status} options={['new', 'resolved']} onPick={(status) => void setStatus('/api/master/feedback', row.id, row.status, status, async () => {
-                  const rows = await loadQueue('/api/master/feedback', feedbackFilter);
-                  if (rows) setFeedback(rows as FeedbackRow[]);
-                })} />
-              </li>
-            ))}
-          </QueuePanel>
-        ) : null}
+        {tab === 'feedback' ? <MasterFeedbackGate species={species} /> : null}
         <p className="mt-6 text-sm"><Link href={species === 'dog' ? '/master/compare-readers?species=dog' : '/master/compare-readers'} className="text-[#2d4a3e] underline">Compare readers</Link></p>
         {inboxViewer ? <ShopperPhotoViewer title={inboxViewer.title} code={inboxViewer.code} photos={inboxViewer.photos} startIndex={inboxViewer.startIndex} onClose={() => setInboxViewer(null)} /> : null}
         {dogReview ? (
@@ -725,6 +689,15 @@ function GradePill({ label }: { label: string }) {
         ? { background: '#c0392b', color: '#ffffff' }
         : { background: '#e5dfd4', color: '#1a2e27' };
   return <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold" style={tone}>{label}</span>;
+}
+
+function MasterFeedbackGate({ species }: { species: Species }) {
+  const [access, setAccess] = useState('');
+  useEffect(() => {
+    void token().then((value) => setAccess(value ?? ''));
+  }, []);
+  if (!access) return <p className="text-sm text-[#5c665f]">Loading feedback…</p>;
+  return <MasterFeedbackInbox species={species} token={access} />;
 }
 
 function StatusButtons({ current, options, onPick }: { current: string; options: string[]; onPick: (status: string) => void }) {

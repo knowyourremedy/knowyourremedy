@@ -56,7 +56,7 @@ export default function ShopperPhotoViewer({
         <div className="min-w-0">
           <p className="text-[11px] tracking-wide text-white/70">SHOPPER PHOTOS · INSTANT GRADE</p>
           <h2 className="text-2xl font-serif leading-tight mt-1">{title}</h2>
-          <p className="text-sm text-white/80 mt-1">Scanned barcode {formatViewerCode(code)}</p>
+          {code ? <p className="text-sm text-white/80 mt-1">Scanned barcode {formatViewerCode(code)}</p> : null}
           {missingPhotoLines(missing).map((line) => <p key={line} className="text-sm text-[#f0c7c2] mt-1">{line}</p>)}
         </div>
         <button type="button" onClick={onClose} aria-label="Close" className="shrink-0 w-11 h-11 rounded-full text-2xl leading-none">×</button>
