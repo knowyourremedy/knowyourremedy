@@ -1719,52 +1719,53 @@ function CaptureStep({
         : null;
   return (
     <div style={capture}>
-      <p style={stepStyle}>{indicator}</p>
-      {captured ? <p style={capturedPill}>{captured}</p> : null}
-      <h2 style={stepHeading}>{heading}</h2>
-      <p style={directionStyle}>{direction}</p>
-      <div style={cameraBox}>
-        <video
-          ref={videoRef}
-          muted
-          playsInline
-          autoPlay
-          onLoadedData={() => setReady(true)}
-          onClick={focusVideo}
-          style={videoStyle}
-        />
-        {ready ? null : (
-          <div style={cameraLoading}>
-            <BrandLoadingScreen fill />
-          </div>
-        )}
-        {zoomRange ? (
-          <button type="button" onClick={toggleZoom} style={{ ...flashButton, left: 12, right: 'auto' }}>
-            {formatZoom(zoom ?? zoomStops(zoomRange).wide)}
-          </button>
-        ) : null}
-        {torchAvailable ? (
-          <button
-            type="button"
-            aria-pressed={torchOn}
-            onClick={toggleTorch}
-            style={{ ...flashButton, ...(torchOn ? flashButtonOn : null) }}
-          >
-            Flashlight
-          </button>
-        ) : null}
-        {focusRing ? <span style={{ ...focusRingStyle, left: focusRing.x, top: focusRing.y }} /> : null}
-        <button type="button" disabled={!ready || capturing} onClick={() => { void takePhoto(); }} style={shutter}>
-          {PHOTO_PROMPT}
-        </button>
+      <video
+        ref={videoRef}
+        muted
+        playsInline
+        autoPlay
+        onLoadedData={() => setReady(true)}
+        onClick={focusVideo}
+        style={videoStyle}
+      />
+      {ready ? null : (
+        <div style={cameraLoading}>
+          <BrandLoadingScreen fill />
+        </div>
+      )}
+      <div style={captureChrome}>
+        <p style={stepStyle}>{indicator}</p>
+        {captured ? <p style={capturedPill}>{captured}</p> : null}
+        <h2 style={stepHeading}>{heading}</h2>
+        <p style={directionStyle}>{direction}</p>
       </div>
+      {zoomRange ? (
+        <button type="button" onClick={toggleZoom} style={{ ...flashButton, left: 'calc(12px + env(safe-area-inset-left))', right: 'auto' }}>
+          {formatZoom(zoom ?? zoomStops(zoomRange).wide)}
+        </button>
+      ) : null}
+      {torchAvailable ? (
+        <button
+          type="button"
+          aria-pressed={torchOn}
+          onClick={toggleTorch}
+          style={{ ...flashButton, ...(torchOn ? flashButtonOn : null) }}
+        >
+          Flashlight
+        </button>
+      ) : null}
+      {focusRing ? <span style={{ ...focusRingStyle, left: focusRing.x, top: focusRing.y }} /> : null}
+      <span aria-hidden="true" style={photoFrame} />
+      <button type="button" disabled={!ready || capturing} onClick={() => { void takePhoto(); }} style={shutter}>
+        {PHOTO_PROMPT}
+      </button>
       {allowSkip ? (
         <button type="button" onClick={onSkip} style={skip}>
           Skip
         </button>
       ) : null}
       <button type="button" onClick={onBack} style={backButton}>Back</button>
-      {error ? <p style={cant}>{error}</p> : null}
+      {error ? <p style={captureError}>{error}</p> : null}
     </div>
   );
 }
@@ -1848,11 +1849,34 @@ const shell: CSSProperties = {
 };
 
 const capture: CSSProperties = {
-  flex: 1,
-  minHeight: 0,
+  position: 'fixed',
+  inset: 0,
+  zIndex: 60,
   display: 'flex',
   flexDirection: 'column',
-  padding: '0.85rem 0.9rem 0.7rem',
+  background: '#111',
+  overflow: 'hidden',
+};
+
+const captureChrome: CSSProperties = {
+  position: 'absolute',
+  top: 'calc(56px + env(safe-area-inset-top))',
+  left: 'calc(16px + env(safe-area-inset-left))',
+  right: 'calc(16px + env(safe-area-inset-right))',
+  zIndex: 3,
+  pointerEvents: 'none',
+};
+
+const photoFrame: CSSProperties = {
+  position: 'absolute',
+  left: 'calc(18px + env(safe-area-inset-left))',
+  right: 'calc(18px + env(safe-area-inset-right))',
+  top: 'calc(168px + env(safe-area-inset-top))',
+  bottom: 'calc(132px + env(safe-area-inset-bottom))',
+  border: '1.5px solid rgba(255,255,255,0.7)',
+  borderRadius: 18,
+  pointerEvents: 'none',
+  zIndex: 2,
 };
 
 const scroll: CSSProperties = {
@@ -1902,18 +1926,20 @@ const similarButton: CSSProperties = {
 
 const stepStyle: CSSProperties = {
   margin: '0.2rem 0 0',
-  color: GREEN,
+  color: '#fff',
   fontSize: '0.82rem',
   fontWeight: 700,
   letterSpacing: '0.04em',
+  textShadow: '0 1px 2px rgba(0,0,0,0.55)',
 };
 
 const stepHeading: CSSProperties = {
   margin: '0.35rem 0 0',
-  color: '#1a2e27',
+  color: '#fff',
   fontSize: '1.45rem',
   fontWeight: 700,
   lineHeight: 1.15,
+  textShadow: '0 1px 3px rgba(0,0,0,0.55)',
 };
 
 const capturedPill: CSSProperties = {
@@ -1975,11 +2001,12 @@ const clearPhoto: CSSProperties = {
 };
 
 const directionStyle: CSSProperties = {
-  margin: '0.55rem 0 0.65rem',
-  color: '#1a2e27',
+  margin: '0.55rem 0 0',
+  color: '#fff',
   fontSize: '0.95rem',
   lineHeight: 1.4,
   fontWeight: 600,
+  textShadow: '0 1px 2px rgba(0,0,0,0.55)',
 };
 
 const cameraBox: CSSProperties = {
@@ -1992,6 +2019,8 @@ const cameraBox: CSSProperties = {
 };
 
 const videoStyle: CSSProperties = {
+  position: 'absolute',
+  inset: 0,
   width: '100%',
   height: '100%',
   objectFit: 'cover',
@@ -2001,8 +2030,8 @@ const videoStyle: CSSProperties = {
 
 const flashButton: CSSProperties = {
   position: 'absolute',
-  top: 12,
-  right: 12,
+  top: 'calc(12px + env(safe-area-inset-top))',
+  right: 'calc(12px + env(safe-area-inset-right))',
   zIndex: 2,
   background: 'rgba(0,0,0,0.45)',
   color: '#fff',
@@ -2035,7 +2064,7 @@ const focusRingStyle: CSSProperties = {
 const shutter: CSSProperties = {
   position: 'absolute',
   left: '50%',
-  bottom: 12,
+  bottom: 'calc(64px + env(safe-area-inset-bottom))',
   transform: 'translateX(-50%)',
   background: '#fff',
   color: GREEN,
@@ -2048,15 +2077,18 @@ const shutter: CSSProperties = {
 };
 
 const skip: CSSProperties = {
-  marginTop: 10,
+  position: 'absolute',
+  left: '50%',
+  bottom: 'calc(36px + env(safe-area-inset-bottom))',
+  transform: 'translateX(-50%)',
   background: 'none',
   border: 'none',
-  color: GREEN,
+  color: '#fff',
   fontWeight: 700,
   fontFamily: 'inherit',
   fontSize: '0.95rem',
   cursor: 'pointer',
-  alignSelf: 'center',
+  zIndex: 3,
 };
 
 const starButton: CSSProperties = {
@@ -2070,10 +2102,14 @@ const starButton: CSSProperties = {
 };
 
 const backButton: CSSProperties = {
-  marginTop: 12,
+  position: 'absolute',
+  left: '50%',
+  bottom: 'calc(12px + env(safe-area-inset-bottom))',
+  transform: 'translateX(-50%)',
   background: 'none',
   border: 'none',
-  color: GREEN,
+  color: '#fff',
+  zIndex: 3,
   fontWeight: 700,
   padding: 0,
   fontFamily: 'inherit',
@@ -2174,6 +2210,19 @@ const cant: CSSProperties = {
   color: '#1a2e27',
   fontSize: '0.95rem',
   lineHeight: 1.45,
+};
+
+const captureError: CSSProperties = {
+  position: 'absolute',
+  left: 16,
+  right: 16,
+  bottom: 'calc(108px + env(safe-area-inset-bottom))',
+  margin: 0,
+  color: '#fff',
+  fontSize: '0.95rem',
+  lineHeight: 1.45,
+  textAlign: 'center',
+  zIndex: 3,
 };
 
 const blockedList: CSSProperties = {
