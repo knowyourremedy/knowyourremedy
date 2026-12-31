@@ -8,7 +8,7 @@
     "Not clean",
     "Not rated yet"
   ],
-  "count": 648,
+  "count": 649,
   "ingredients": [
     {
       "id": "mixed-tocopherols",
@@ -32292,6 +32292,74 @@
           "AAFCO"
         ],
         "tally": "1 covering source: 0 flag it, 1 says it is fine (AAFCO)",
+        "gradeBasis": "Source vote"
+      }
+    },
+    {
+      "id": "brown-rice",
+      "canonicalName": "brown rice",
+      "displayName": "Brown Rice",
+      "aliases": [
+        "brown rice",
+        "organic brown rice"
+      ],
+      "ambiguousAliases": [],
+      "grade": "Clean",
+      "marker": null,
+      "blocksGrading": false,
+      "mappedTo": null,
+      "stack3": {
+        "substanceKey": null,
+        "realReasonUsable": false,
+        "realReason": null
+      },
+      "productCount": 0,
+      "lockStatus": "Locked Dec 31, 2026",
+      "card": {
+        "role": "Whole-grain brown rice carbohydrate",
+        "whatItIs": "Brown rice is the rice kernel after only the outer hull is removed, so the bran stays on the grain. Dog treats use it as a whole-grain carbohydrate. Organic brown rice is the same grain.",
+        "risks": [
+          "No dog safety concerns were found in the veterinary and pet-food sources we checked."
+        ],
+        "why": "Brown rice is Clean. AAFCO Chapter 6 defines Ground Brown Rice as the rice kernel after the hulls have been removed, and lists Brown Rice, Ground among grain products. FEDIAF names rice as a usual cereal carbohydrate in pet food. The Merck Veterinary Manual uses rice in bland and elimination diets for dogs. FDA CVM's 2015-2017 heavy-metal survey found arsenic in pet food from 0 to 2.58 ppm, below the NRC maximum tolerable level of 30 ppm. Organic brown rice is the same grain.",
+        "doseNote": null,
+        "opacityNote": null,
+        "flagNote": null,
+        "sources": [
+          {
+            "label": "AAFCO Ch. 6",
+            "name": "AAFCO Official Publication (Chapter 6)",
+            "url": "https://www.aafco.org/wp-content/uploads/2026/01/2025_OP_Chapter_6_enc.pdf",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FEDIAF",
+            "name": "FEDIAF pet food ingredients",
+            "url": "https://europeanpetfood.org/pet-food-facts/ingredients/",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "Merck Vet Manual",
+            "name": "Merck Veterinary Manual",
+            "url": "https://www.merckvetmanual.com/dog-owners/digestive-disorders-of-dogs/disorders-of-the-stomach-and-intestines-in-dogs",
+            "urlStatus": "verified"
+          },
+          {
+            "label": "FDA CVM",
+            "name": "FDA Center for Veterinary Medicine heavy metals report",
+            "url": "https://www.fda.gov/media/132046/download",
+            "urlStatus": "verified"
+          }
+        ]
+      },
+      "evidence": {
+        "flags": [],
+        "fineSources": [
+          "AAFCO",
+          "FEDIAF",
+          "Merck Veterinary Manual"
+        ],
+        "tally": "3 covering sources: 0 flag it, 3 say it's fine [fine per: AAFCO, FEDIAF, Merck Veterinary Manual]",
         "gradeBasis": "Source vote"
       }
     }

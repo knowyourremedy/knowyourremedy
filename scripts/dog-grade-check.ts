@@ -24,9 +24,9 @@ function assert(condition: unknown, message: string) {
 
 const ingredients = dogIngredients();
 const products = dogProducts();
-assert(ingredients.length === 648, `expected 648 dog ingredients, got ${ingredients.length}`);
+assert(ingredients.length === 649, `expected 649 dog ingredients, got ${ingredients.length}`);
 assert(products.length === 497, `expected 497 dog products, got ${products.length}`);
-assert(ingredients.filter((row) => row.grade === 'Clean').length === 614, 'expected 614 Clean dog ingredients');
+assert(ingredients.filter((row) => row.grade === 'Clean').length === 615, 'expected 615 Clean dog ingredients');
 assert(ingredients.filter((row) => row.grade === 'Usable').length === 27, 'expected 27 Usable dog ingredients');
 assert(ingredients.filter((row) => row.grade === 'Not clean').length === 5, 'expected 5 Not clean dog ingredients');
 assert(ingredients.filter((row) => row.grade === 'Not rated yet').length === 2, 'expected 2 Not rated yet dog ingredients');
@@ -72,6 +72,15 @@ for (const row of ingredients) {
 assert(lookupDogIngredient('Manganous Oxide')?.id === 'manganese', 'Manganous Oxide should map to manganese');
 assert(lookupDogIngredient('Dried Skim Milk')?.id === 'non-fat-milk-solids', 'Dried Skim Milk should map to non-fat milk solids');
 assert(lookupDogIngredient('Corn Starch')?.id === 'cornstarch', 'Corn Starch should map to cornstarch');
+assert(lookupDogIngredient('organic brown rice')?.id === 'brown-rice', 'organic brown rice should map to brown rice');
+assert(lookupDogIngredient('ORGANIC BROWN RICE')?.grade === 'Clean', 'organic brown rice should be Clean');
+assert(lookupDogIngredient('brown rice')?.id === 'brown-rice', 'brown rice should resolve');
+assert(lookupDogIngredient('organic brown rice flour')?.id === 'brown-rice-flour-meal', 'organic brown rice flour should stay on brown rice flour');
+assert(lookupDogIngredient('ground brown rice')?.id === 'ground-brown-rice', 'ground brown rice should stay its own lock');
+const jerkyLines = ['ORGANIC CHICKEN', 'ORGANIC OAT FLOUR', 'ORGANIC BARLEY', 'ORGANIC MOLASSES', 'ORGANIC GLYCERIN', 'ORGANIC BROWN RICE', 'NATURAL FLAVOR', 'SALT', 'ORGANIC APPLE CIDER VINEGAR', 'MIXED TOCOPHEROLS (A PRESERVATIVE)'];
+const jerkyGrade = gradeDogLabelLines(jerkyLines);
+assert(jerkyGrade.unknown.length === 0, `jerky sticks left unknown: ${jerkyGrade.unknown.join(' | ')}`);
+assert(jerkyGrade.grade === 'Usable', `jerky sticks should grade Usable from unspecified natural flavor, got ${jerkyGrade.grade}`);
 let treatScans = 0;
 for (const product of products.slice(384)) {
   const parsed = gradeDogLabelLines([product.ingredientsVerbatim]);
