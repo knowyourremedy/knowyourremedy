@@ -24,6 +24,7 @@ export type ContainerShape =
   | 'box'
   | 'blister'
   | 'jar'
+  | 'pouch'
   | 'bottle';
 
 export type CabinetContainerKind = ContainerShape;
@@ -249,6 +250,7 @@ export type ContainerShapeInput = string | {
   form?: string;
   productName?: string;
   brand?: string;
+  photoShape?: ContainerShape | null;
 } | undefined;
 
 function containerNorm(value: string | undefined): string {
@@ -416,8 +418,18 @@ function isOralLiquid(text: string): boolean {
     || /\bmagnesium hydroxide\b/.test(text);
 }
 
+function isPacket(text: string): boolean {
+  return /\b(?:packets?|sachets?)\b/.test(text);
+}
+
+function isPouch(text: string): boolean {
+  if (isPacket(text)) return false;
+  return /\b(?:pouches|pouch|bags?|jerky|training treats?)\b/.test(text);
+}
+
 function shapeFromForm(form: string, name: string, brand: string): ContainerShape | null {
   const text = `${brand} ${name}`;
+  if (isPouch(`${form} ${text}`)) return 'pouch';
   if (/\b(?:sprays?|mists?|nasal|throat)\b/.test(form)) return 'spray';
   if (/\bvapo ?rub\b/.test(form) || /\bvapo ?rub\b/.test(text)) return 'tube';
   if (/\b(?:pellets?|globules?)\b/.test(form)) return 'pellet-tube';
@@ -448,6 +460,7 @@ function shapeFromForm(form: string, name: string, brand: string): ContainerShap
 }
 
 function shapeFromText(brand: string, name: string, text: string): ContainerShape {
+  if (isPouch(text)) return 'pouch';
   if (/\b(?:nasal sprays?|nasal mists?|saline mists?|saline sprays?|throat sprays?|sprays?|mists?)\b/.test(text)) return 'spray';
   if (/\bvapo ?rub\b/.test(text)) return 'tube';
   if (/\bboiron\b/.test(text) && !/\b(?:creams?|gels?|ointments?|syrups?|liquids?|meltaways?|sprays?)\b/.test(text)) {
@@ -490,14 +503,20 @@ export function containerShape(input: ContainerShapeInput): ContainerShape {
     if (override) return override;
   }
   const fields = readContainerFields(input);
-  if (!fields.text) return 'bottle';
+  const photoShape = input && typeof input !== 'string' ? input.photoShape : null;
+  if (!fields.text) return photoShape || 'bottle';
+  if (isPouch(fields.text) || isPouch(fields.form)) return 'pouch';
   const retail = retailRule(fields.brand, fields.name);
   if (retail) return retail;
   if (fields.form) {
     const fromForm = shapeFromForm(fields.form, fields.name, fields.brand);
     if (fromForm) return fromForm;
   }
-  return shapeFromText(fields.brand, fields.name, fields.text);
+  const named = shapeFromText(fields.brand, fields.name, fields.text);
+  if (photoShape && named === 'bottle' && !/\b(?:bottles?|capsules?|tablets?|softgels?)\b/.test(fields.text)) {
+    return photoShape;
+  }
+  return named;
 }
 
 const LABEL_FILLER = /\b(?:original|extra strength|maximum strength|daily|dye[-\s]?free|fast[-\s]?acting)\b/gi;
@@ -969,6 +988,10 @@ function cabinetLabelFooter(form: string | undefined, productName: string): stri
   if (/\bgels?\b/.test(text)) return 'Gel';
   if (/\bcreams?\b/.test(text)) return 'Cream';
   if (/\bsprays?\b/.test(text)) return 'Spray';
+  if (/\b(?:pouches|pouch)\b/.test(text)) return 'Pouches';
+  if (/\bjerky\b/.test(text)) return 'Jerky';
+  if (/\btraining treats?\b/.test(text)) return 'Training treats';
+  if (/\bbags?\b/.test(text)) return 'Bag';
   if (/\b(?:gummies|gummy)\b/.test(text)) return 'Gummies';
   if (/\bliquids?\b/.test(text) || /\bmilk of magnesia\b/.test(text)) return 'Liquid';
   const ounces = productName.match(/\b(\d+(?:\.\d+)?\s*(?:fl\.?\s*)?oz)\b/i);
@@ -1041,11 +1064,16 @@ export function cabinetProductTitle(input: Pick<RatingRecord, 'productName' | 'b
   return searchCardTitle(input);
 }
 
-export function cabinetScanFace(scan: PreviouslyScannedItem): { brand: string; productName: string; form?: string } {
+export function cabinetScanFace(scan: PreviouslyScannedItem): { brand: string; productName: string; form?: string; photoShape?: ContainerShape | null } {
   const title = canonicalGradeTitle((scan.title || scan.identity?.productName || scan.upc).replace(/\s+/g, ' ').trim());
   const parts = title.split(' ').filter(Boolean);
   const brand = parts.length > 1 ? parts[0] : '';
-  return { brand, productName: title || scan.upc };
+  return {
+    brand,
+    productName: title || scan.upc,
+    form: scan.identity?.form,
+    photoShape: scan.packageShape ?? null,
+  };
 }
 
 export function cabinetVerdictStyle(verdict: Verdict | null, notRated = false): { label: string; background: string; color: string; border: string } {

@@ -17,6 +17,7 @@ const SRC: Record<ContainerShape, string> = {
   'pellet-tube': '/cabinet/container-pellet-tube.webp',
   'liquid-green': '/cabinet/container-liquid-green.webp',
   blister: '/cabinet/container-blister.webp',
+  pouch: '/cabinet/container-pouch.webp',
 };
 
 const ZONE: Record<ContainerShape, CSSProperties> = {
@@ -33,6 +34,7 @@ const ZONE: Record<ContainerShape, CSSProperties> = {
   'pellet-tube': { top: '23%', left: '39.5%', width: '21%', height: '50%' },
   'liquid-green': { top: '28%', left: '17.4%', width: '57.3%', height: '48%' },
   blister: { top: '24%', left: '25.3%', width: '49.1%', height: '42%' },
+  pouch: { top: '41.8%', left: '26.2%', width: '46.9%', height: '28%' },
 };
 
 const NARROW = new Set<ContainerShape>(['dropper', 'spray', 'tube', 'pellet-tube']);

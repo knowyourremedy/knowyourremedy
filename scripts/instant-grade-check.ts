@@ -843,6 +843,27 @@ if (containerShape({ brand: 'Vicks', productName: 'Vicks DayQuil Cold & Flu Liqu
 }
 if (containerShape('Pepto-Bismol Chewables') !== 'blister') throw new Error('pepto chewables blister');
 if (containerShape('packet') !== 'box') throw new Error('packet stays a box');
+if (containerShape({ brand: 'Cymbiotika', productName: 'Golden Mind Vanilla Chai, 30 Pouches', form: 'liquid' }) !== 'pouch') {
+  throw new Error('golden mind pouches');
+}
+if (containerShape({ brand: 'Merrick', productName: 'Merrick Power Bites', form: 'Training treats' }) !== 'pouch') {
+  throw new Error('training treats pouch');
+}
+if (containerShape({ brand: 'Cadet', productName: 'Cadet Beef Sticks Jerky', form: 'jerky' }) !== 'pouch') {
+  throw new Error('jerky pouch');
+}
+if (containerShape({ brand: 'Unknown', productName: 'Front photo item', photoShape: 'pouch' }) !== 'pouch') {
+  throw new Error('front photo pouch');
+}
+if (containerShape({ brand: 'Culturelle', productName: 'Culturelle Kids Packets', form: 'packet' }) !== 'box') {
+  throw new Error('packets stay boxes');
+}
+if (containerShape({ brand: 'Cadet', productName: 'Beef Sticks for Dogs', form: 'Jerky' }) !== 'pouch') {
+  throw new Error('dog jerky pouch');
+}
+if (containerShape({ brand: 'Merrick', productName: 'Power Bites Real Chicken Recipe Dog Treats', form: 'Training treats' }) !== 'pouch') {
+  throw new Error('dog training treats pouch');
+}
 const boironPellets = containerShape({ brand: 'Boiron', productName: 'Boiron Arnica Montana 30C Pellets', form: 'pellets' });
 if (boironPellets !== 'pellet-tube') throw new Error(`boiron shape ${boironPellets}`);
 const boironFace = pelletTubeLabel({ brand: 'Boiron', productName: 'Boiron Arnica Montana 30C Pellets' });

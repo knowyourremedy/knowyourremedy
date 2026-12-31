@@ -243,6 +243,7 @@ export type PreviouslyScannedItem = {
   dogLines?: string[];
   dogDoseLines?: string[];
   gradeFrozen?: boolean;
+  packageShape?: import('@/lib/scan/cabinetShelves').ContainerShape;
 };
 
 type ScannedListener = () => void;
@@ -301,6 +302,9 @@ function readScannedItem(value: unknown): PreviouslyScannedItem | null {
   if (Array.isArray(item.dogLines)) next.dogLines = item.dogLines.filter((line): line is string => typeof line === 'string');
   if (Array.isArray(item.dogDoseLines)) next.dogDoseLines = item.dogDoseLines.filter((line): line is string => typeof line === 'string');
   if (item.gradeFrozen === true) next.gradeFrozen = true;
+  if (typeof item.packageShape === 'string' && /^(bottle|box|pouch|blister|jar|tube|spray|dropper)$/.test(item.packageShape)) {
+    next.packageShape = item.packageShape as PreviouslyScannedItem['packageShape'];
+  }
   return next;
 }
 
@@ -388,6 +392,13 @@ function writePreviouslyScanned(items: PreviouslyScannedItem[]) {
 }
 
 /** Replace a device-scan thumb with the catalog front once that photo is known. */
+export function rememberScanPackageShape(id: string, packageShape: NonNullable<PreviouslyScannedItem['packageShape']>): PreviouslyScannedItem[] {
+  const items = loadPreviouslyScanned().map((item) => item.id === id ? { ...item, packageShape } : item);
+  if (typeof window !== 'undefined') writeLocal(PREVIOUSLY_SCANNED_KEY, JSON.stringify(items));
+  emitScannedChange();
+  return items;
+}
+
 export function rememberScannedCatalogFront(id: string, front: string): PreviouslyScannedItem[] {
   if (!isCatalogFrontUrl(front)) return loadPreviouslyScanned();
   const current = loadPreviouslyScanned();

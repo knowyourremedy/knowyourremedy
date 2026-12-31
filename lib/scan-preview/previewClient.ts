@@ -29609,6 +29609,7 @@ export {
   subscribePreviouslyScanned,
   rememberPreviouslyScanned,
   rememberScannedCatalogFront,
+  rememberScanPackageShape,
   removePreviouslyScannedIds,
   clearPreviouslyScanned,
   SAVED_SCANS_KEY,
