@@ -15,6 +15,7 @@ import type { DealOffer, DealProduct, DealPromo, FeedItem, RankedDeal } from '@/
 import { ChildAgePill, useChildAgeGuard } from '@/components/account/ChildAgeNotice';
 import { labelAgeMismatch, sortAgeMismatchesLast } from '@/lib/account/childAge';
 const GREEN = '#2d4a3e';
+const DOG_BLUE = '#46627a';
 const BLUE = '#1D4ED8';
 const CANVAS = '#f1ece2';
 const INK = '#24312b';
@@ -587,10 +588,12 @@ function BrandDealCard({
   item,
   onOpen,
   highlightId = null,
+  dog = false,
 }: {
   item: Extract<FeedItem, { kind: 'brand' }>;
   onOpen?: (id: string) => void;
   highlightId?: string | null;
+  dog?: boolean;
 }) {
   const childGuard = useChildAgeGuard();
   const products = sortAgeMismatchesLast(item.products, (row) => row.product, childGuard);
@@ -653,7 +656,20 @@ function BrandDealCard({
         </div>
         {!open ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6, flexShrink: 0 }}>
-            <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#15803D' }}>{`${count} deal$`}</div>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'baseline',
+                justifyContent: 'flex-end',
+                gap: 4,
+                lineHeight: 1,
+                color: dog ? DOG_BLUE : '#15803D',
+              }}
+            >
+              <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{`${count} deal$`}</span>
+              <span aria-hidden="true" style={{ fontSize: '1.45rem', fontWeight: 800, lineHeight: 1, letterSpacing: '-0.02em' }}>{count}</span>
+              <span aria-hidden="true" style={{ fontSize: '0.95rem', fontWeight: 800, lineHeight: 1 }}>deal$</span>
+            </div>
             <button
               type="button"
               onClick={() => setOpen(true)}
@@ -756,7 +772,7 @@ export default function DealsLiveScreen({
   switchKey?: string | null;
   onSubtabChange?: (subtab: Subtab) => void;
 }) {
-  const accent = dog ? '#46627a' : GREEN;
+  const accent = dog ? DOG_BLUE : GREEN;
   const [subtab, setSubtab] = useState<Subtab>('clean');
   const [chip, setChip] = useState<Chip>('top');
   const [category, setCategory] = useState<string | null>(null);
@@ -1057,7 +1073,7 @@ export default function DealsLiveScreen({
                 {chip === 'picked'
                   ? shownPicked.map((row) => <DealCard key={row.product.id} row={row} showGrade onCopied={showCopied} onOpen={onOpenProduct} lit={lit === row.product.id} />)
                   : shownTop.map((item) => item.kind === 'brand'
-                    ? <BrandDealCard key={item.brand} item={item} onOpen={onOpenProduct} highlightId={lit ?? highlightId} />
+                    ? <BrandDealCard key={item.brand} item={item} onOpen={onOpenProduct} highlightId={lit ?? highlightId} dog={dog} />
                     : <DealCard key={item.deal.product.id} row={item.deal} showGrade onCopied={showCopied} onOpen={onOpenProduct} lit={lit === item.deal.product.id} />)}
               </div>
             )}
