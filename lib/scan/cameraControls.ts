@@ -32,6 +32,35 @@ export const BARCODE_CAMERA_VIDEO = {
   height: { ideal: 1080 },
 };
 
+/** Visible part of the barcode decode square after object-fit: cover. */
+export function visibleBarcodeTarget(
+  videoWidth: number,
+  videoHeight: number,
+  viewWidth: number,
+  viewHeight: number,
+): { left: number; top: number; width: number; height: number } | null {
+  if (!videoWidth || !videoHeight || !viewWidth || !viewHeight) return null;
+  const crop = barcodeCenterCrop(videoWidth, videoHeight);
+  const scale = Math.max(viewWidth / videoWidth, viewHeight / videoHeight);
+  const offsetX = (videoWidth * scale - viewWidth) / 2;
+  const offsetY = (videoHeight * scale - viewHeight) / 2;
+  const left = crop.sx * scale - offsetX;
+  const top = crop.sy * scale - offsetY;
+  const right = (crop.sx + crop.sw) * scale - offsetX;
+  const bottom = (crop.sy + crop.sh) * scale - offsetY;
+  const visLeft = Math.max(0, left);
+  const visTop = Math.max(0, top);
+  const visRight = Math.min(viewWidth, right);
+  const visBottom = Math.min(viewHeight, bottom);
+  if (visRight - visLeft < 1 || visBottom - visTop < 1) return null;
+  return {
+    left: visLeft,
+    top: visTop,
+    width: visRight - visLeft,
+    height: visBottom - visTop,
+  };
+}
+
 /** Square center of a frame, large enough for a barcode held sideways, scaled so the long edge stays readable. */
 export function barcodeCenterCrop(width: number, height: number): {
   sx: number;

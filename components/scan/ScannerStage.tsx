@@ -33,8 +33,8 @@ export default function ScannerStage({
       flexDirection: 'column',
       alignItems: 'center',
       justifyContent: mode === 'rest' ? 'center' : 'flex-start',
-      background: CANVAS,
-      padding: mode === 'rest' ? '0.35rem 0.4rem' : '0.85rem 0.4rem 0.55rem',
+      background: mode === 'camera' ? '#111' : CANVAS,
+      padding: mode === 'rest' ? '0.35rem 0.4rem' : 0,
       boxSizing: 'border-box',
     }}>
       <div style={{
@@ -49,12 +49,12 @@ export default function ScannerStage({
         <div
           data-scanner-frame
           style={{
-            width: mode === 'camera'
-              ? 'min(100cqw, calc((100cqh - 1.2rem) * 534 / 541))'
-              : 'min(100cqw, calc((100cqh - 13.5rem) * 534 / 541))',
-            aspectRatio: '534 / 541',
+            width: mode === 'camera' ? '100%' : 'min(100cqw, calc((100cqh - 13.5rem) * 534 / 541))',
+            height: mode === 'camera' ? '100%' : undefined,
+            aspectRatio: mode === 'camera' ? undefined : '534 / 541',
             position: 'relative',
             flexShrink: 0,
+            flex: mode === 'camera' ? '1 1 auto' : undefined,
           }}
         >
           {mode === 'camera' ? (
@@ -62,9 +62,9 @@ export default function ScannerStage({
               {camera}
               <div style={{
                 position: 'absolute',
-                top: 12,
-                left: 12,
-                right: 12,
+                top: 'calc(56px + env(safe-area-inset-top))',
+                left: 'calc(12px + env(safe-area-inset-left))',
+                right: 'calc(12px + env(safe-area-inset-right))',
                 zIndex: 3,
                 display: 'flex',
                 alignItems: 'flex-start',
@@ -106,20 +106,6 @@ export default function ScannerStage({
                   ×
                 </button>
               </div>
-              <img
-                src="/kyr-home-corners.png"
-                alt=""
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'fill',
-                  pointerEvents: 'none',
-                  zIndex: 1,
-                }}
-              />
             </>
           ) : (
             <button
@@ -145,13 +131,12 @@ export default function ScannerStage({
             </button>
           )}
         </div>
-      <div style={{
+      {mode === 'camera' ? null : <div style={{
         flexShrink: 0,
         marginTop: '0.45rem',
         textAlign: 'center',
         width: '100%',
       }}>
-        {mode === 'camera' ? null : (
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 18 }}>
             <button
               type="button"
@@ -186,8 +171,7 @@ export default function ScannerStage({
               </span>
             </button>
           </div>
-        )}
-        {cameraError && mode !== 'camera' ? (
+        {cameraError ? (
           <p style={{
             margin: '0.55rem auto 0',
             maxWidth: 280,
@@ -199,7 +183,7 @@ export default function ScannerStage({
             {cameraError}
           </p>
         ) : null}
-      </div>
+      </div>}
       </div>
     </div>
   );

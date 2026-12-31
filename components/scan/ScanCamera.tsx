@@ -7,6 +7,7 @@ import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import {
   BARCODE_CAMERA_VIDEO,
   barcodeCenterCrop,
+  visibleBarcodeTarget,
   applyTorch,
   applyZoom,
   focusAt,
@@ -89,6 +90,7 @@ export default function ScanCamera({
   const [zoomRange, setZoomRange] = useState<ZoomRange | null>(null);
   const [zoom, setZoom] = useState<number | null>(null);
   const [focusRing, setFocusRing] = useState<{ x: number; y: number } | null>(null);
+  const [target, setTarget] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
   onCodeRef.current = onCode;
   onErrorRef.current = onError;
   onStoreBarcodeRef.current = onStoreBarcode;
@@ -210,10 +212,19 @@ export default function ScanCamera({
       }
     }
 
-    const onMedia = () => bindTrack(true);
+    const syncTarget = () => {
+      const next = visibleBarcodeTarget(video.videoWidth, video.videoHeight, video.clientWidth, video.clientHeight);
+      setTarget(next);
+    };
+    const onMedia = () => {
+      bindTrack(true);
+      syncTarget();
+    };
     video.addEventListener('loadedmetadata', onMedia);
     video.addEventListener('loadeddata', onMedia);
     video.addEventListener('playing', onMedia);
+    const resize = new ResizeObserver(syncTarget);
+    resize.observe(video);
 
     const accept = (text: string) => {
       if (stopped) return false;
@@ -311,6 +322,7 @@ export default function ScanCamera({
       video.removeEventListener('loadedmetadata', onMedia);
       video.removeEventListener('loadeddata', onMedia);
       video.removeEventListener('playing', onMedia);
+      resize.disconnect();
       const track = trackRef.current;
       if (track) {
         track.onunmute = null;
@@ -365,7 +377,7 @@ export default function ScanCamera({
         </div>
       )}
       {zoomRange ? (
-        <button type="button" onClick={toggleZoom} style={{ ...flashButton, left: 12, right: 'auto' }}>
+        <button type="button" onClick={toggleZoom} style={{ ...flashButton, left: 'calc(12px + env(safe-area-inset-left))', right: 'auto' }}>
           {formatZoom(zoom ?? zoomStops(zoomRange).wide)}
         </button>
       ) : null}
@@ -380,14 +392,31 @@ export default function ScanCamera({
         </button>
       ) : null}
       {focusRing ? <span style={{ ...focusRingStyle, left: focusRing.x, top: focusRing.y }} /> : null}
+      {target ? (
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: target.left,
+            top: target.top,
+            width: target.width,
+            height: target.height,
+            border: '2px solid rgba(255,255,255,0.92)',
+            borderRadius: 16,
+            boxShadow: '0 0 0 999px rgba(0,0,0,0.28)',
+            pointerEvents: 'none',
+            zIndex: 1,
+          }}
+        />
+      ) : null}
     </>
   );
 }
 
 const flashButton: CSSProperties = {
   position: 'absolute',
-  top: 12,
-  right: 12,
+  top: 'calc(12px + env(safe-area-inset-top))',
+  right: 'calc(56px + env(safe-area-inset-right))',
   zIndex: 2,
   background: 'rgba(0,0,0,0.45)',
   color: '#fff',
