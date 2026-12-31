@@ -10,6 +10,7 @@ import DogBeforeYouStart from '../components/dog/DogBeforeYouStart';
 import { AppTabBar } from '../components/app/AppChrome';
 import { chooseFamilyProfile, getFamilyServerSnapshot, getFamilySnapshot, refreshFamily, subscribeFamily } from '../lib/account/familyStore';
 import { supabase } from '../lib/supabase';
+import { ownerCabinetName } from '../lib/account/cabinetLinks';
 
 type SheetName = 'dog' | 'member' | 'edit' | 'save' | 'ingredient' | 'two-dogs';
 
@@ -23,11 +24,11 @@ type ProfileRow = {
 };
 
 const oneCabinet: ProfileRow[] = [
-  { id: 'self-1', user_id: 'check', name: 'Owner', relationship: 'self', created_at: '2026-01-01' },
+  { id: 'self-1', user_id: 'check', name: 'You', relationship: 'self', created_at: '2026-01-01' },
 ];
 
 const multiCabinet: ProfileRow[] = [
-  { id: 'self-1', user_id: 'check', name: 'Owner', relationship: 'self', created_at: '2026-01-01' },
+  { id: 'self-1', user_id: 'check', name: 'You', relationship: 'self', created_at: '2026-01-01' },
   { id: 'dog-1', user_id: 'check', name: 'Cali', relationship: 'dog', created_at: '2026-01-02', weight_lbs: 22 },
 ];
 
@@ -83,6 +84,12 @@ function installMock() {
     if (url.includes('/family_profiles') && method === 'GET') {
       return new Response(JSON.stringify(profiles), { status: 200, headers: { 'content-type': 'application/json' } });
     }
+    if (url.includes('/family_profiles') && method === 'PATCH') {
+      const id = new URL(url, window.location.origin).searchParams.get('id')?.replace(/^eq\./, '') ?? '';
+      const body = JSON.parse(String(init?.body || '{}')) as { name?: string };
+      profiles = profiles.map((profile) => profile.id === id && typeof body.name === 'string' ? { ...profile, name: body.name } : profile);
+      return new Response(JSON.stringify([]), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
     return original(input, init);
   };
 }
@@ -132,7 +139,7 @@ function CabinetHarness() {
   const family = useSyncExternalStore(subscribeFamily, getFamilySnapshot, getFamilyServerSnapshot);
   const [sheetOpen, setSheetOpen] = useState(false);
   const active = family.profiles.find((profile) => profile.id === family.activeId);
-  const profileName = active?.relationship === 'self' ? null : active?.name ?? null;
+  const profileName = active?.relationship === 'self' ? ownerCabinetName(active.name) : active?.name ?? null;
   useEffect(() => {
     installSession();
     installMock();
