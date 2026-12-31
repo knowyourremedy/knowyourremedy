@@ -528,7 +528,7 @@ export default function ScanPreviewApp({
     setScopeOverride(false);
     setProductOpen(false);
     setCameraOpen(false);
-    setInstantOpen(false);
+    setInstantOpen(!blockScanUntilFamilyLoads());
     setLookupBusy(false);
     setTab('home');
     const digits = normalizeBarcode(code);
@@ -549,6 +549,7 @@ export default function ScanPreviewApp({
           brandName?: string;
         };
         if (!body.outOfScope || missSerial.current !== serial) return;
+        setInstantOpen(false);
         setKnownOutOfScope({
           category: body.category ?? '',
           productName: body.productName ?? '',
@@ -1117,7 +1118,7 @@ export default function ScanPreviewApp({
           flexDirection: 'column',
           position: 'relative',
         }}>
-          {!cameraOpen && pillShows && activeProfile ? (
+          {!cameraOpen && !instantOpen && pillShows && activeProfile ? (
             <div style={{
               height: CABINET_PILL_ROW_PX,
               display: 'flex',
@@ -1142,8 +1143,8 @@ export default function ScanPreviewApp({
             masterExempt={isMasterUser}
             onBlockingChange={setSwitcherSheetOpen}
           />
-          {!cameraOpen && activeDog && !pillShows ? <DogStrip dogName={activeDog.name} /> : null}
-          {!cameraOpen && !activeDog && childGuard && !pillShows ? <ChildStrip name={childGuard.name} age={childGuard.age} guard={childGuard} /> : null}
+          {!cameraOpen && !instantOpen && activeDog && !pillShows ? <DogStrip dogName={activeDog.name} /> : null}
+          {!cameraOpen && !instantOpen && !activeDog && childGuard && !pillShows ? <ChildStrip name={childGuard.name} age={childGuard.age} guard={childGuard} /> : null}
           <div style={{
             flex: 1,
             overflow: cameraOpen || productOpen || instantOpen || screenshotOpen || tab === 'search' ? 'hidden' : 'auto',
@@ -1294,6 +1295,12 @@ export default function ScanPreviewApp({
                   catalog={catalog.records}
                   isMaster={isMasterUser}
                   scopeOverride={scopeOverride}
+                  missNotice={Boolean(missCode) && !storeBarcode && !scopeOverride}
+                  onSearchByName={() => {
+                    setInstantOpen(false);
+                    setSearchState((current) => ({ ...current, query: '', listScrollTop: 0 }));
+                    setTab('search');
+                  }}
                   onClose={() => setInstantOpen(false)}
                   onScanAnother={() => {
                     setInstantOpen(false);
@@ -1317,7 +1324,7 @@ export default function ScanPreviewApp({
                     setDogInvite({ name, brand: brand ?? '', imageUrl: null });
                   }}
                 />
-              ) : (storeBarcode || missCode) && !(knownOutOfScope?.category === 'pet' && !activeDog) ? (
+              ) : (storeBarcode || knownOutOfScope) && !(knownOutOfScope?.category === 'pet' && !activeDog) ? (
                 <ScanMissScreen
                   isMaster={isMasterUser}
                   storeBarcode={storeBarcode}
@@ -1326,6 +1333,7 @@ export default function ScanPreviewApp({
                     setStoreBarcode(null);
                     setPhotoOpen(false);
                     setInstantOpen(false);
+                    setSearchState((current) => ({ ...current, query: '', listScrollTop: 0 }));
                     setTab('search');
                   }}
                   onInstantGrade={() => openInstantGrade(false)}
@@ -1514,7 +1522,7 @@ export default function ScanPreviewApp({
             </div>
           )}
 
-          {!cameraOpen && !needsProfilePick ? (
+          {!cameraOpen && !instantOpen && !needsProfilePick ? (
             <AppTabBar active={tab} onSelect={goTab} onWarm={warmTab} dog={Boolean(activeDog)} />
           ) : null}
           {inviteAddDog && family.userId ? (
