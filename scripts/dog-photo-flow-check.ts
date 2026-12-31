@@ -52,7 +52,8 @@ const readLabel = readFileSync('app/api/read-label/route.ts', 'utf8');
 const dogInbox = readFileSync('app/api/dog/instant-grade/route.ts', 'utf8');
 
 assert(flow.includes("const DOG_FACTS_DIRECTION = 'Amounts & feeding directions (if shown).';"), 'dog facts direction changed');
-assert(flow.includes('allowSkip={dogMode && step === \'facts\'}'), 'dog step 3 Skip was removed');
+assert(flow.includes("allowSkip={(dogMode && step === 'facts') || (!dogMode && step === 'ingredients')}"), 'dog step 3 Skip was removed');
+assert(flow.includes('Already in the Drug Facts photo? Skip'), 'human Drug Facts skip copy is missing');
 assert(flow.includes('factsCaptureHeading(dogMode, false)'), 'camera headings are not using the dog/human helper');
 assert(flow.includes('factsPanelLabel(dogMode)'), 'review or result facts labels are not using the helper');
 assert(flow.includes('HUMAN_SCREENSHOT_SUBTITLE'), 'human screenshot subtitle is missing from the flow');

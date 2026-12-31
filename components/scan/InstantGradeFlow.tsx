@@ -69,7 +69,13 @@ import {
 } from '@/lib/scan/instantGradePhotoCopy';
 
 const GREEN = '#2d4a3e';
+const DOG_BLUE = '#46627a';
 const CANVAS = '#f1ece2';
+const INK = '#1a2e27';
+const MUTED = '#5c665f';
+const MISS_NOTICE_MS = 1500;
+const DRUG_FACTS_SKIP = 'Already in the Drug Facts photo? Skip';
+const MISSING_INACTIVE_PROMPT = 'We couldn\'t find the inactive ingredients in that photo. Snap the ingredients panel.';
 
 const FRONT_DIRECTION = 'Take a clear photo of the front of the package so we can see the product name and brand.';
 const INGREDIENTS_DIRECTION = 'Take a clear photo of the Other / Inactive ingredients panel — the full ingredient list.';
@@ -116,11 +122,18 @@ type ReadOutcome =
   } }
   | { status: 'upload' | 'network' | 'empty' | 'limit' };
 
+function photosForRead(photos: Photos): Photos {
+  if (photos.ingredients) return photos;
+  if (photos.facts) return { ...photos, ingredients: photos.facts };
+  return photos;
+}
+
 async function preparedPhotos(photos: Photos): Promise<Photos> {
+  const ready = photosForRead(photos);
   const [front, ingredients, facts] = await Promise.all([
-    compressLabelPhoto(photos.front),
-    compressLabelPhoto(photos.ingredients),
-    photos.facts ? compressLabelPhoto(photos.facts) : Promise.resolve(null),
+    compressLabelPhoto(ready.front),
+    compressLabelPhoto(ready.ingredients),
+    ready.facts ? compressLabelPhoto(ready.facts) : Promise.resolve(null),
   ]);
   return { front, ingredients, facts };
 }
@@ -275,6 +288,8 @@ export default function InstantGradeFlow({
   showDeals = false,
   onSeeDeal,
   entry = 'camera',
+  missNotice = false,
+  onSearchByName,
   onToggleSaved,
   dogMode: dogModeProp = false,
   dogWeightLbs: dogWeightProp = null,
@@ -292,6 +307,8 @@ export default function InstantGradeFlow({
   showDeals?: boolean;
   onSeeDeal?: (productId: string) => void;
   entry?: 'camera' | 'screenshots';
+  missNotice?: boolean;
+  onSearchByName?: () => void;
   onToggleSaved?: (id: string) => boolean | 'picker';
   dogMode?: boolean;
   dogWeightLbs?: number | null;
@@ -323,6 +340,8 @@ export default function InstantGradeFlow({
   const [busy, setBusy] = useState(false);
   const [outOfScopeCard, setOutOfScopeCard] = useState<{ category: string; productName: string } | null>(null);
   const [readMiss, setReadMiss] = useState<null | 'upload' | 'network' | 'empty' | 'limit'>(null);
+  const [missingInactive, setMissingInactive] = useState(false);
+  const [ingredientsSkipped, setIngredientsSkipped] = useState(false);
   const [humanProduct, setHumanProduct] = useState(false);
   const [retake, setRetake] = useState<null | 'front' | 'ingredients' | 'facts'>(null);
   const [torchOn, setTorchOn] = useState(false);
@@ -332,6 +351,7 @@ export default function InstantGradeFlow({
   async function submit(next: Photos) {
     setBusy(true);
     setReadMiss(null);
+    setMissingInactive(false);
     setHumanProduct(false);
     const photosForRead = await preparedPhotos(next).catch(() => next);
     let graded: Verdict | null = null;
@@ -409,6 +429,13 @@ export default function InstantGradeFlow({
             return;
           }
           const readable = Boolean(read.productName || read.inactiveLines.length > 0 || read.actives.length > 0);
+          if (!dogMode && ingredientsSkipped && read.inactiveLines.length === 0) {
+            setMissingInactive(true);
+            setPhotos(next);
+            setBusy(false);
+            setStep('result');
+            return;
+          }
           if (scopeOverride && readable && digits.length >= 8) {
             void fetch('/api/out-of-scope', {
               method: 'DELETE',
@@ -719,11 +746,20 @@ export default function InstantGradeFlow({
           retake
           direction={retake === 'front' ? FRONT_DIRECTION : retake === 'ingredients' ? (dogMode ? DOG_INGREDIENTS_DIRECTION : INGREDIENTS_DIRECTION) : (dogMode ? DOG_FACTS_DIRECTION : FACTS_DIRECTION)}
           allowSkip={false}
+          skipLabel="Skip"
+          ingredientsCaptured={false}
           torchOn={torchOn}
           onTorchChange={setTorchOn}
           onBack={() => setRetake(null)}
           onShot={(shot) => {
-            setPhotos((current) => current ? { ...current, [retake]: shot } : current);
+            setPhotos((current) => {
+              if (!current) return current;
+              if (retake === 'ingredients') setIngredientsSkipped(false);
+              if (retake === 'facts' && current.ingredients === current.facts) {
+                return { ...current, facts: shot, ingredients: shot };
+              }
+              return { ...current, [retake]: shot };
+            });
             setRetake(null);
           }}
           onSkip={() => setRetake(null)}
@@ -741,8 +777,12 @@ export default function InstantGradeFlow({
           key={step}
           photoStep={step}
           dogMode={dogMode}
+          missNotice={missNotice && step === 'front'}
+          onSearchByName={onSearchByName}
           direction={step === 'front' ? FRONT_DIRECTION : step === 'ingredients' ? (dogMode ? DOG_INGREDIENTS_DIRECTION : INGREDIENTS_DIRECTION) : (dogMode ? DOG_FACTS_DIRECTION : FACTS_DIRECTION)}
-          allowSkip={dogMode && step === 'facts'}
+          allowSkip={(dogMode && step === 'facts') || (!dogMode && step === 'ingredients')}
+          skipLabel={!dogMode && step === 'ingredients' ? DRUG_FACTS_SKIP : 'Skip'}
+          ingredientsCaptured={Boolean(photos?.ingredients)}
           torchOn={torchOn}
           onTorchChange={setTorchOn}
           onBack={onClose}
@@ -753,21 +793,29 @@ export default function InstantGradeFlow({
               return;
             }
             if (step === 'ingredients') {
-              setPhotos((current) => ({ front: current?.front ?? '', ingredients: shot, facts: null }));
-              setStep('facts');
+              setIngredientsSkipped(false);
+              setPhotos((current) => ({ front: current?.front ?? '', ingredients: shot, facts: current?.facts ?? null }));
+              setStep(photos?.facts ? 'review' : 'facts');
               return;
             }
             setPhotos((current) => ({
               front: current?.front ?? '',
-              ingredients: current?.ingredients ?? '',
+              ingredients: current?.ingredients || shot,
               facts: shot,
             }));
             setStep('review');
           }}
           onSkip={() => {
-            if (!dogMode || step !== 'facts') return;
-            setPhotos((current) => ({ front: current?.front ?? '', ingredients: current?.ingredients ?? '', facts: null }));
-            setStep('review');
+            if (dogMode && step === 'facts') {
+              setPhotos((current) => ({ front: current?.front ?? '', ingredients: current?.ingredients ?? '', facts: null }));
+              setStep('review');
+              return;
+            }
+            if (!dogMode && step === 'ingredients') {
+              setIngredientsSkipped(true);
+              setPhotos((current) => ({ front: current?.front ?? '', ingredients: '', facts: current?.facts ?? null }));
+              setStep(photos?.facts ? 'review' : 'facts');
+            }
           }}
         />
       ) : null}
@@ -775,7 +823,15 @@ export default function InstantGradeFlow({
         <div style={scroll}>
           <button type="button" onClick={onClose} style={textButton}>Back</button>
           <ReviewPhoto src={photos.front} label="Front of package" onRetake={() => setRetake('front')} />
-          <ReviewPhoto src={photos.ingredients} label={dogMode ? 'Ingredients list' : 'Other / Inactive ingredients'} onRetake={() => setRetake('ingredients')} />
+          {photos.ingredients && photos.ingredients !== photos.facts ? (
+            <ReviewPhoto src={photos.ingredients} label={dogMode ? 'Ingredients list' : 'Other / Inactive ingredients'} onRetake={() => setRetake('ingredients')} />
+          ) : !dogMode ? (
+            <button type="button" onClick={() => setRetake('ingredients')} style={{ ...textButton, color: GREEN, marginTop: '0.85rem', minHeight: 44 }}>
+              Add the Other / Inactive ingredients photo
+            </button>
+          ) : photos.ingredients ? (
+            <ReviewPhoto src={photos.ingredients} label="Ingredients list" onRetake={() => setRetake('ingredients')} />
+          ) : null}
           {photos.facts ? (
             <ReviewPhoto
               src={photos.facts}
@@ -792,6 +848,26 @@ export default function InstantGradeFlow({
           >
             Submit for instant grade
           </button>
+        </div>
+      ) : null}
+      {!busy && step === 'result' && missingInactive ? (
+        <div style={scroll}>
+          <button type="button" onClick={onClose} style={textButton}>Back</button>
+          <div style={resultCard}>
+            {userFrontSrc(photos?.front) ? <img src={userFrontSrc(photos?.front)} alt="" style={frontPhoto} /> : null}
+            <h2 style={productTitle}>Other / Inactive ingredients</h2>
+            <p style={cant}>{MISSING_INACTIVE_PROMPT}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setMissingInactive(false);
+                setStep('ingredients');
+              }}
+              style={primary}
+            >
+              Snap the ingredients panel
+            </button>
+          </div>
         </div>
       ) : null}
       {!busy && step === 'result' && readMiss ? (
@@ -1554,12 +1630,66 @@ function ScreenshotX() {
   );
 }
 
+function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function MissNoticeCard({ dogMode, slide }: { dogMode: boolean; slide: boolean }) {
+  const ink = dogMode ? DOG_BLUE : GREEN;
+  const sage = dogMode ? '#e6edf2' : '#e7efe9';
+  return (
+    <div style={{ ...missCard, animation: slide ? 'kyr-miss-slide 420ms cubic-bezier(0.2, 0.9, 0.3, 1.15)' : 'none' }}>
+      <div style={missRow}>
+        <span aria-hidden="true" style={missAmberCircle}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7V5h2.4M16.2 5H19v2" stroke="#c4842a" strokeWidth="1.7" strokeLinecap="round" />
+            <path d="M6.2 8.2v7.2M8.1 8.2v7.2M10.2 8.2v7.2M12.2 8.2v4.2" stroke="#c4842a" strokeWidth="1.5" strokeLinecap="round" />
+            <circle cx="17.2" cy="16.4" r="4.1" fill="#fbecd0" stroke="#c4842a" strokeWidth="1.4" />
+            <path d="M17.2 14.7v2.1" stroke="#c4842a" strokeWidth="1.5" strokeLinecap="round" />
+            <circle cx="17.2" cy="18.3" r="0.7" fill="#c4842a" />
+          </svg>
+        </span>
+        <p style={missTitle}>New barcode to us.</p>
+      </div>
+      <div style={missDivider} />
+      <div style={missRow}>
+        <span aria-hidden="true" style={{ ...missSageCircle, background: sage, color: ink }}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4.5 8.2h3.1l1.3-2h6.2l1.3 2H19.5A1.5 1.5 0 0 1 21 9.7v8.1a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.8V9.7a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+            <circle cx="12" cy="13.6" r="3.1" stroke="currentColor" strokeWidth="1.7" />
+          </svg>
+        </span>
+        <p style={{ ...missFix, color: ink }}>Snap 3 photos for an instant grade</p>
+      </div>
+    </div>
+  );
+}
+
+function MissSearchLine({ onSearchByName }: { onSearchByName?: () => void }) {
+  return (
+    <button type="button" onClick={onSearchByName} style={missSearch}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.2" stroke="#5c665f" strokeWidth="2.2" />
+        <path d="M16 16.5L20 20.5" stroke="#5c665f" strokeWidth="2.2" strokeLinecap="round" />
+      </svg>
+      <span>
+        Might already be graded?{' '}
+        <span style={missSearchName}>Search by name</span>
+      </span>
+    </button>
+  );
+}
+
 function CaptureStep({
   photoStep,
   dogMode = false,
   retake = false,
+  missNotice = false,
+  onSearchByName,
   direction,
   allowSkip,
+  skipLabel,
+  ingredientsCaptured = false,
   torchOn,
   onTorchChange,
   onBack,
@@ -1569,8 +1699,12 @@ function CaptureStep({
   photoStep: 'front' | 'ingredients' | 'facts';
   dogMode?: boolean;
   retake?: boolean;
+  missNotice?: boolean;
+  onSearchByName?: () => void;
   direction: string;
   allowSkip: boolean;
+  skipLabel: string;
+  ingredientsCaptured?: boolean;
   torchOn: boolean;
   onTorchChange: (on: boolean) => void;
   onBack: () => void;
@@ -1586,6 +1720,21 @@ function CaptureStep({
   const [capturing, setCapturing] = useState(false);
   const [focusRing, setFocusRing] = useState<{ x: number; y: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [noticing, setNoticing] = useState(() => missNotice && !prefersReducedMotion());
+  const ink = dogMode ? DOG_BLUE : GREEN;
+
+  useEffect(() => {
+    if (!missNotice) return;
+    if (!prefersReducedMotion()) {
+      try {
+        navigator.vibrate?.(30);
+      } catch {
+        // Vibration is optional.
+      }
+    }
+    const timer = window.setTimeout(() => setNoticing(false), MISS_NOTICE_MS);
+    return () => window.clearTimeout(timer);
+  }, [missNotice]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -1715,56 +1864,67 @@ function CaptureStep({
     : photoStep === 'ingredients'
       ? '✓ Front photo captured'
       : photoStep === 'facts'
-        ? '✓ Ingredients photo captured'
+        ? (ingredientsCaptured ? '✓ Ingredients photo captured' : '✓ Front photo captured')
         : null;
+  const reduceMotion = prefersReducedMotion();
   return (
     <div style={capture}>
-      <video
-        ref={videoRef}
-        muted
-        playsInline
-        autoPlay
-        onLoadedData={() => setReady(true)}
-        onClick={focusVideo}
-        style={videoStyle}
-      />
-      {ready ? null : (
-        <div style={cameraLoading}>
-          <BrandLoadingScreen fill />
-        </div>
-      )}
-      <div style={captureChrome}>
-        <p style={stepStyle}>{indicator}</p>
-        {captured ? <p style={capturedPill}>{captured}</p> : null}
-        <h2 style={stepHeading}>{heading}</h2>
-        <p style={directionStyle}>{direction}</p>
+      <style>{MISS_NOTICE_CSS}</style>
+      {missNotice ? (
+        <>
+          <MissNoticeCard dogMode={dogMode} slide={!reduceMotion} />
+          <MissSearchLine onSearchByName={onSearchByName} />
+        </>
+      ) : null}
+      <p style={stepStyle}>{indicator}</p>
+      {captured ? <p style={capturedPill}>{captured}</p> : null}
+      <h2 style={stepHeading}>{heading}</h2>
+      <p style={directionStyle}>{direction}</p>
+      <div style={cameraBox}>
+        <video
+          ref={videoRef}
+          muted
+          playsInline
+          autoPlay
+          onLoadedData={() => setReady(true)}
+          onClick={focusVideo}
+          style={{
+            ...videoStyle,
+            filter: noticing ? 'blur(7px) brightness(0.62)' : 'none',
+            clipPath: 'inset(0 round 18px)',
+          }}
+        />
+        {ready ? null : (
+          <div style={cameraLoading}>
+            <BrandLoadingScreen fill />
+          </div>
+        )}
+        {zoomRange ? (
+          <button type="button" onClick={toggleZoom} style={{ ...flashButton, left: 12, right: 'auto' }}>
+            {formatZoom(zoom ?? zoomStops(zoomRange).wide)}
+          </button>
+        ) : null}
+        {torchAvailable ? (
+          <button
+            type="button"
+            aria-pressed={torchOn}
+            onClick={toggleTorch}
+            style={{ ...flashButton, ...(torchOn ? { ...flashButtonOn, color: ink } : null) }}
+          >
+            Flashlight
+          </button>
+        ) : null}
+        {focusRing ? <span style={{ ...focusRingStyle, left: focusRing.x, top: focusRing.y }} /> : null}
       </div>
-      {zoomRange ? (
-        <button type="button" onClick={toggleZoom} style={{ ...flashButton, left: 'calc(12px + env(safe-area-inset-left))', right: 'auto' }}>
-          {formatZoom(zoom ?? zoomStops(zoomRange).wide)}
-        </button>
-      ) : null}
-      {torchAvailable ? (
-        <button
-          type="button"
-          aria-pressed={torchOn}
-          onClick={toggleTorch}
-          style={{ ...flashButton, ...(torchOn ? flashButtonOn : null) }}
-        >
-          Flashlight
-        </button>
-      ) : null}
-      {focusRing ? <span style={{ ...focusRingStyle, left: focusRing.x, top: focusRing.y }} /> : null}
-      <span aria-hidden="true" style={photoFrame} />
-      <button type="button" disabled={!ready || capturing} onClick={() => { void takePhoto(); }} style={shutter}>
+      <button type="button" disabled={!ready || capturing} onClick={() => { void takePhoto(); }} style={{ ...shutter, background: ink }}>
         {PHOTO_PROMPT}
       </button>
       {allowSkip ? (
-        <button type="button" onClick={onSkip} style={skip}>
-          Skip
+        <button type="button" onClick={onSkip} style={{ ...skip, color: ink }}>
+          {skipLabel}
         </button>
       ) : null}
-      <button type="button" onClick={onBack} style={backButton}>Back</button>
+      <button type="button" onClick={onBack} style={{ ...backButton, color: ink }}>Back</button>
       {error ? <p style={captureError}>{error}</p> : null}
     </div>
   );
@@ -1848,35 +2008,111 @@ const shell: CSSProperties = {
   fontFamily: 'var(--font-inter), sans-serif',
 };
 
+const MISS_NOTICE_CSS = `
+@keyframes kyr-miss-slide {
+  from { transform: translateY(-18px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes kyr-miss-slide {
+    from { transform: none; opacity: 1; }
+    to { transform: none; opacity: 1; }
+  }
+}
+`;
+
 const capture: CSSProperties = {
-  position: 'fixed',
-  inset: 0,
-  zIndex: 60,
+  flex: 1,
+  minHeight: 0,
   display: 'flex',
   flexDirection: 'column',
-  background: '#111',
+  background: CANVAS,
   overflow: 'hidden',
+  padding: '0.45rem 0.9rem calc(0.35rem + env(safe-area-inset-bottom))',
+  boxSizing: 'border-box',
 };
 
-const captureChrome: CSSProperties = {
-  position: 'absolute',
-  top: 'calc(56px + env(safe-area-inset-top))',
-  left: 'calc(16px + env(safe-area-inset-left))',
-  right: 'calc(16px + env(safe-area-inset-right))',
-  zIndex: 3,
-  pointerEvents: 'none',
+const missCard: CSSProperties = {
+  background: '#fff',
+  border: '1px solid #e4ddd2',
+  borderRadius: 16,
+  boxShadow: '0 8px 20px rgba(26,46,39,0.10)',
+  overflow: 'hidden',
+  flexShrink: 0,
 };
 
-const photoFrame: CSSProperties = {
-  position: 'absolute',
-  left: 'calc(18px + env(safe-area-inset-left))',
-  right: 'calc(18px + env(safe-area-inset-right))',
-  top: 'calc(168px + env(safe-area-inset-top))',
-  bottom: 'calc(132px + env(safe-area-inset-bottom))',
-  border: '1.5px solid rgba(255,255,255,0.7)',
-  borderRadius: 18,
-  pointerEvents: 'none',
-  zIndex: 2,
+const missRow: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 10,
+  padding: '10px 12px',
+};
+
+const missAmberCircle: CSSProperties = {
+  flex: '0 0 34px',
+  width: 34,
+  height: 34,
+  borderRadius: '50%',
+  background: '#fbecd0',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+
+const missSageCircle: CSSProperties = {
+  flex: '0 0 34px',
+  width: 34,
+  height: 34,
+  borderRadius: '50%',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+
+const missTitle: CSSProperties = {
+  margin: 0,
+  color: INK,
+  fontSize: 17,
+  fontWeight: 700,
+  lineHeight: 1.25,
+};
+
+const missFix: CSSProperties = {
+  margin: 0,
+  flex: 1,
+  fontSize: 16,
+  fontWeight: 700,
+  lineHeight: 1.25,
+};
+
+const missDivider: CSSProperties = {
+  height: 1,
+  background: '#e4ddd2',
+  margin: '0 12px',
+};
+
+const missSearch: CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 7,
+  minHeight: 44,
+  margin: 0,
+  padding: 0,
+  background: 'transparent',
+  border: 'none',
+  color: MUTED,
+  fontSize: 14,
+  fontWeight: 600,
+  fontFamily: 'inherit',
+  textAlign: 'left',
+  cursor: 'pointer',
+  flexShrink: 0,
+};
+
+const missSearchName: CSSProperties = {
+  textDecoration: 'underline',
+  textDecorationThickness: 1,
+  textUnderlineOffset: 3,
 };
 
 const scroll: CSSProperties = {
@@ -1925,21 +2161,19 @@ const similarButton: CSSProperties = {
 };
 
 const stepStyle: CSSProperties = {
-  margin: '0.2rem 0 0',
-  color: '#fff',
+  margin: '0.15rem 0 0',
+  color: INK,
   fontSize: '0.82rem',
   fontWeight: 700,
   letterSpacing: '0.04em',
-  textShadow: '0 1px 2px rgba(0,0,0,0.55)',
 };
 
 const stepHeading: CSSProperties = {
-  margin: '0.35rem 0 0',
-  color: '#fff',
-  fontSize: '1.45rem',
+  margin: '0.2rem 0 0',
+  color: INK,
+  fontSize: '1.28rem',
   fontWeight: 700,
   lineHeight: 1.15,
-  textShadow: '0 1px 3px rgba(0,0,0,0.55)',
 };
 
 const capturedPill: CSSProperties = {
@@ -2001,38 +2235,37 @@ const clearPhoto: CSSProperties = {
 };
 
 const directionStyle: CSSProperties = {
-  margin: '0.55rem 0 0',
-  color: '#fff',
-  fontSize: '0.95rem',
-  lineHeight: 1.4,
+  margin: '0.3rem 0 0.5rem',
+  color: MUTED,
+  fontSize: '0.92rem',
+  lineHeight: 1.35,
   fontWeight: 600,
-  textShadow: '0 1px 2px rgba(0,0,0,0.55)',
 };
 
 const cameraBox: CSSProperties = {
   position: 'relative',
   flex: 1,
-  minHeight: 220,
-  borderRadius: 12,
+  minHeight: 160,
+  borderRadius: 18,
   overflow: 'hidden',
-  background: '#111',
+  background: '#d9d6d0',
+  border: '1.5px solid #d5cdc0',
 };
 
 const videoStyle: CSSProperties = {
-  position: 'absolute',
-  inset: 0,
   width: '100%',
   height: '100%',
   objectFit: 'cover',
   display: 'block',
-  background: '#111',
+  background: '#d9d6d0',
 };
 
 const flashButton: CSSProperties = {
   position: 'absolute',
-  top: 'calc(12px + env(safe-area-inset-top))',
-  right: 'calc(12px + env(safe-area-inset-right))',
+  top: 12,
+  right: 12,
   zIndex: 2,
+  minHeight: 44,
   background: 'rgba(0,0,0,0.45)',
   color: '#fff',
   border: '1px solid #fff',
@@ -2062,33 +2295,32 @@ const focusRingStyle: CSSProperties = {
 };
 
 const shutter: CSSProperties = {
-  position: 'absolute',
-  left: '50%',
-  bottom: 'calc(64px + env(safe-area-inset-bottom))',
-  transform: 'translateX(-50%)',
-  background: '#fff',
-  color: GREEN,
+  alignSelf: 'center',
+  marginTop: 10,
+  minHeight: 48,
+  background: GREEN,
+  color: '#fff',
   border: 'none',
   borderRadius: 999,
-  padding: '0.55rem 1rem',
+  padding: '0.7rem 1.15rem',
   fontWeight: 700,
   fontFamily: 'inherit',
   cursor: 'pointer',
+  flexShrink: 0,
 };
 
 const skip: CSSProperties = {
-  position: 'absolute',
-  left: '50%',
-  bottom: 'calc(36px + env(safe-area-inset-bottom))',
-  transform: 'translateX(-50%)',
+  alignSelf: 'center',
+  marginTop: 4,
+  minHeight: 44,
   background: 'none',
   border: 'none',
-  color: '#fff',
+  color: GREEN,
   fontWeight: 700,
   fontFamily: 'inherit',
   fontSize: '0.95rem',
   cursor: 'pointer',
-  zIndex: 3,
+  flexShrink: 0,
 };
 
 const starButton: CSSProperties = {
@@ -2102,19 +2334,17 @@ const starButton: CSSProperties = {
 };
 
 const backButton: CSSProperties = {
-  position: 'absolute',
-  left: '50%',
-  bottom: 'calc(12px + env(safe-area-inset-bottom))',
-  transform: 'translateX(-50%)',
+  alignSelf: 'center',
+  marginTop: 0,
+  minHeight: 44,
   background: 'none',
   border: 'none',
-  color: '#fff',
-  zIndex: 3,
+  color: GREEN,
   fontWeight: 700,
-  padding: 0,
+  padding: '0 12px',
   fontFamily: 'inherit',
   cursor: 'pointer',
-  alignSelf: 'flex-start',
+  flexShrink: 0,
 };
 
 const textButton: CSSProperties = {
@@ -2213,16 +2443,11 @@ const cant: CSSProperties = {
 };
 
 const captureError: CSSProperties = {
-  position: 'absolute',
-  left: 16,
-  right: 16,
-  bottom: 'calc(108px + env(safe-area-inset-bottom))',
-  margin: 0,
-  color: '#fff',
-  fontSize: '0.95rem',
-  lineHeight: 1.45,
+  margin: '0.35rem 0 0',
+  color: INK,
+  fontSize: '0.92rem',
+  lineHeight: 1.4,
   textAlign: 'center',
-  zIndex: 3,
 };
 
 const blockedList: CSSProperties = {
