@@ -428,11 +428,11 @@ export default function SearchScreen({
     : [];
   const listGroups = (brandBrowse ? brandGroups : shownTypedGroups).map((group) => ({
     ...group,
-    tiles: sortAgeMismatchesLast(group.tiles, (tile) => tile.record.minAge, dogMode ? null : childGuard),
+    tiles: sortAgeMismatchesLast(group.tiles, (tile) => tile.record, dogMode ? null : childGuard),
   }));
   const listProducts = sortAgeMismatchesLast(
     brandBrowse ? [] : typedBrandFirst ? (typedLayout?.products ?? []) : (visibleResults ?? []),
-    (tile) => tile.record.minAge,
+    (tile) => tile.record,
     dogMode ? null : childGuard,
   );
   const showNarrowCue = Boolean(
@@ -614,7 +614,7 @@ export default function SearchScreen({
           }}>
             {notRated ? 'Not rated yet' : VERDICT_LABELS[record.verdict]}
           </span>
-          {!dogMode && childGuard?.age != null && labelAgeMismatch(childGuard, record.minAge) ? <ChildAgePill age={childGuard.age} /> : null}
+          {!dogMode && labelAgeMismatch(childGuard, record) ? <ChildAgePill limit={record} /> : null}
         </div>
       </div>
     );
@@ -1019,7 +1019,7 @@ export default function SearchScreen({
               </button>}
             </div>
           )}
-          {!dogMode && childGuard?.age != null && childGuard.age < 12 ? (
+          {!dogMode && childGuard?.ageMonths != null && childGuard.ageMonths < 216 ? (
             <p style={{ margin: '8px 0 0', color: '#5c675f', fontSize: '0.75rem' }}>{childAgeHelperLine(childGuard.name)}</p>
           ) : null}
           {formOpen && formChoices.length > 0 && (

@@ -180,7 +180,7 @@ export default function MemoryProductRow({
         }}>
           {notRated ? 'Not rated yet' : VERDICT_LABELS[record.verdict]}
         </span>
-        {childGuard?.age != null && labelAgeMismatch(childGuard, record.minAge) ? <ChildAgePill age={childGuard.age} /> : null}
+        {labelAgeMismatch(childGuard, record) ? <ChildAgePill limit={record} /> : null}
       </button>
       {selecting && onSelect ? <HistoryCheckbox checked={selected} onToggle={onSelect} /> : null}
       {onToggleSaved && !selecting && (

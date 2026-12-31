@@ -179,10 +179,10 @@ function DealChevron() {
   );
 }
 
-function DealAgePill({ minAge }: { minAge?: number }) {
+function DealAgePill({ product }: { product: { minAge?: number; minAgeMonths?: number; maxAgeMonths?: number } }) {
   const guard = useChildAgeGuard();
-  if (guard?.age == null || !labelAgeMismatch(guard, minAge)) return null;
-  return <ChildAgePill age={guard.age} />;
+  if (!labelAgeMismatch(guard, product)) return null;
+  return <ChildAgePill limit={product} />;
 }
 
 function DealCard({
@@ -259,7 +259,7 @@ function DealCard({
               {usable ? 'Usable' : 'Clean'}
             </span>
           ) : null}
-          <DealAgePill minAge={row.product.minAge} />
+          <DealAgePill product={row.product} />
         </div>
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
@@ -511,7 +511,7 @@ function BrandDealRow({
             </div>
             {onOpen ? <DealChevron /> : null}
           </div>
-          <DealAgePill minAge={row.product.minAge} />
+          <DealAgePill product={row.product} />
           {usedFor ? (
             <div style={usePillStyle}>{usedFor}</div>
           ) : null}
@@ -593,7 +593,7 @@ function BrandDealCard({
   highlightId?: string | null;
 }) {
   const childGuard = useChildAgeGuard();
-  const products = sortAgeMismatchesLast(item.products, (row) => row.product.minAge, childGuard);
+  const products = sortAgeMismatchesLast(item.products, (row) => row.product, childGuard);
   const count = products.length;
   const targetIndex = highlightId ? products.findIndex((row) => row.product.id === highlightId) : -1;
   const [open, setOpen] = useState(targetIndex >= 0);
@@ -862,13 +862,13 @@ export default function DealsLiveScreen({
   const topItems = snapshot?.top ?? [];
   const categories = categoryCounts(chip === 'picked' ? pickedRows : feedProducts(topItems));
   const childGuard = useChildAgeGuard();
-  const shownPicked = sortAgeMismatchesLast(category ? pickedRows.filter((row) => row.product.category === category) : pickedRows, (row) => row.product.minAge, dog ? null : childGuard);
+  const shownPicked = sortAgeMismatchesLast(category ? pickedRows.filter((row) => row.product.category === category) : pickedRows, (row) => row.product, dog ? null : childGuard);
   const topFeed = category ? topItems.flatMap((item) => filterFeed(item, category)) : topItems;
   const shownTop = [
     ...topFeed.filter((item) => item.kind === 'brand'),
     ...sortAgeMismatchesLast(
       topFeed.filter((item): item is Extract<FeedItem, { kind: 'product' }> => item.kind === 'product'),
-      (item) => item.deal.product.minAge,
+      (item) => item.deal.product,
       dog ? null : childGuard,
     ),
   ];

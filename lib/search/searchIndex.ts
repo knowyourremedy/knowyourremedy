@@ -13,6 +13,8 @@ export type SearchIndexEntry = {
   barcode?: string;
   audience?: Audience;
   minAge?: number;
+  minAgeMonths?: number;
+  maxAgeMonths?: number;
   activeStrengths?: string[];
 };
 
@@ -32,6 +34,8 @@ export function searchIndexEntryToRecord(entry: SearchIndexEntry): RatingRecord 
     barcode: entry.barcode,
     audience: entry.audience,
     minAge: entry.minAge,
+    minAgeMonths: entry.minAgeMonths,
+    maxAgeMonths: entry.maxAgeMonths,
     activeIngredients,
     inactiveIngredients: [],
     retailers: [],
@@ -73,6 +77,8 @@ export async function fetchSearchIndex(): Promise<
         barcode: typeof entry.barcode === 'string' ? entry.barcode : undefined,
         audience: entry.audience === 'adult' || entry.audience === 'kids' ? entry.audience : undefined,
         minAge: typeof entry.minAge === 'number' ? entry.minAge : undefined,
+        minAgeMonths: typeof entry.minAgeMonths === 'number' ? entry.minAgeMonths : undefined,
+        maxAgeMonths: typeof entry.maxAgeMonths === 'number' ? entry.maxAgeMonths : undefined,
         activeStrengths: Array.isArray(entry.activeStrengths)
           ? entry.activeStrengths.filter((value): value is string => typeof value === 'string')
           : undefined,

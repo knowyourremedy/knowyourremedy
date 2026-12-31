@@ -140,6 +140,10 @@ export function mapRatingRow(row: Record<string, unknown>): RatingRecord | null 
   if (audience) record.audience = audience;
   const minAge = readMinAge(row.minAge);
   if (minAge != null) record.minAge = minAge;
+  const minAgeMonths = readMinAge(row.minAgeMonths);
+  if (minAgeMonths != null) record.minAgeMonths = minAgeMonths;
+  const maxAgeMonths = readMinAge(row.maxAgeMonths);
+  if (maxAgeMonths != null) record.maxAgeMonths = maxAgeMonths;
   const form = readString(row.form);
   if (form) record.form = form;
   const recordStatus = readRecordStatus(row.recordStatus);
@@ -177,7 +181,7 @@ export function mapRatingRow(row: Record<string, unknown>): RatingRecord | null 
   return record;
 }
 
-const LIST_COLUMNS = [
+const LIST_COLUMNS_BASE = [
   'id',
   '"productName"',
   'brand',
@@ -186,6 +190,8 @@ const LIST_COLUMNS = [
   '"formulaId"',
   'audience',
   '"minAge"',
+  '"minAgeMonths"',
+  '"maxAgeMonths"',
   'form',
   '"recordStatus"',
   '"productType"',
@@ -206,7 +212,14 @@ const LIST_COLUMNS = [
   'is_sponsored',
   'sponsor_id',
   'click_tracker_count',
-].join(',');
+];
+
+const LIST_COLUMNS = LIST_COLUMNS_BASE.join(',');
+const LIST_COLUMNS_WITHOUT_MONTHS = LIST_COLUMNS_BASE.filter((column) => column !== '"minAgeMonths"' && column !== '"maxAgeMonths"').join(',');
+
+function missingAgeMonthColumns(message: string | undefined): boolean {
+  return Boolean(message && /minAgeMonths|maxAgeMonths/.test(message));
+}
 
 function mapRows(rows: unknown[] | null): RatingRecord[] {
   const records: RatingRecord[] = [];
@@ -233,11 +246,18 @@ export async function fetchAllRatingRecords(): Promise<RatingListResult> {
   const records: RatingRecord[] = [];
   let from = 0;
   for (;;) {
-    const { data, error } = await opened.client
+    let { data, error } = await opened.client
       .from(TABLE)
       .select(LIST_COLUMNS)
       .order('id', { ascending: true })
       .range(from, from + PAGE_SIZE - 1);
+    if (error && missingAgeMonthColumns(error.message)) {
+      ({ data, error } = await opened.client
+        .from(TABLE)
+        .select(LIST_COLUMNS_WITHOUT_MONTHS)
+        .order('id', { ascending: true })
+        .range(from, from + PAGE_SIZE - 1));
+    }
     if (error) return fail(`rating_records read failed: ${error.message}`);
     const page = mapRows(data as unknown[] | null);
     records.push(...page);
@@ -254,11 +274,18 @@ export async function fetchRatingById(id: string): Promise<RatingOneResult> {
   const opened = ratingsClient();
   if ('error' in opened) return fail(opened.error);
 
-  const { data, error } = await opened.client
+  let { data, error } = await opened.client
     .from(TABLE)
     .select(LIST_COLUMNS)
     .eq('id', trimmed)
     .maybeSingle();
+  if (error && missingAgeMonthColumns(error.message)) {
+    ({ data, error } = await opened.client
+      .from(TABLE)
+      .select(LIST_COLUMNS_WITHOUT_MONTHS)
+      .eq('id', trimmed)
+      .maybeSingle());
+  }
   if (error) return fail(`rating_records id lookup failed: ${error.message}`);
   if (!data) return { ok: true, record: null };
   const mapped = mapRatingRow(data as unknown as Record<string, unknown>);
@@ -274,11 +301,18 @@ export async function fetchRatingByBarcode(code: string): Promise<RatingOneResul
   const opened = ratingsClient();
   if ('error' in opened) return fail(opened.error);
 
-  const { data, error } = await opened.client
+  let { data, error } = await opened.client
     .from(TABLE)
     .select(LIST_COLUMNS)
     .or(keys.map((key) => `barcode.ilike.%${key}%`).join(','))
     .limit(20);
+  if (error && missingAgeMonthColumns(error.message)) {
+    ({ data, error } = await opened.client
+      .from(TABLE)
+      .select(LIST_COLUMNS_WITHOUT_MONTHS)
+      .or(keys.map((key) => `barcode.ilike.%${key}%`).join(','))
+      .limit(20));
+  }
   if (error) return fail(`rating_records barcode lookup failed: ${error.message}`);
   const matches = mapRows(data as unknown[] | null).filter((record) => storedBarcodeMatches(record.barcode, keys[0]));
   return { ok: true, record: matches[0] ?? null };
@@ -287,12 +321,20 @@ export async function fetchRatingByBarcode(code: string): Promise<RatingOneResul
 export async function fetchProvisionalRecords(): Promise<RatingListResult> {
   const opened = ratingsClient();
   if ('error' in opened) return fail(opened.error);
-  const { data, error } = await opened.client
+  let { data, error } = await opened.client
     .from(TABLE)
     .select(LIST_COLUMNS)
     .eq('recordStatus', 'provisional-pending-review')
     .order('id', { ascending: true })
     .limit(200);
+  if (error && missingAgeMonthColumns(error.message)) {
+    ({ data, error } = await opened.client
+      .from(TABLE)
+      .select(LIST_COLUMNS_WITHOUT_MONTHS)
+      .eq('recordStatus', 'provisional-pending-review')
+      .order('id', { ascending: true })
+      .limit(200));
+  }
   if (error) return fail(`provisional rating_records read failed: ${error.message}`);
   return { ok: true, records: mapRows(data as unknown[] | null) };
 }

@@ -2,39 +2,45 @@
 
 import { useState } from 'react';
 import { BottomSheetPortal, sheetBodyStyle, sheetFooterPad, sheetFooterStyle, sheetPanelStyle, useSheetFrame } from '@/components/app/BottomSheet';
-import { updateChildBirthYear } from '@/lib/account/familyStore';
+import { updateChildBirth } from '@/lib/account/familyStore';
+import { childBirthUnder18 } from '@/lib/account/childAge';
 
 const GREEN = '#2d4a3e';
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export default function EditChildBirthYear({
   userId,
   profileId,
   name,
   birthYear,
+  birthMonth,
   onClose,
 }: {
   userId: string;
   profileId: string;
   name: string;
   birthYear: number | null;
+  birthMonth?: number | null;
   onClose: () => void;
 }) {
   const frame = useSheetFrame();
   const thisYear = new Date().getFullYear();
   const [year, setYear] = useState(birthYear == null ? '' : String(birthYear));
+  const [month, setMonth] = useState(birthMonth == null ? '' : String(birthMonth));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const yearNumber = Number(year);
-  const yearOk = /^\d{4}$/.test(year) && yearNumber >= thisYear - 17 && yearNumber <= thisYear;
+  const monthNumber = month === '' ? null : Number(month);
+  const yearOk = /^\d{4}$/.test(year) && childBirthUnder18(yearNumber, monthNumber);
 
   async function save() {
     if (!yearOk || saving) return;
     setSaving(true);
     setError(null);
-    const ok = await updateChildBirthYear(userId, profileId, yearNumber);
+    const ok = await updateChildBirth(userId, profileId, yearNumber, monthNumber);
     setSaving(false);
     if (!ok) {
-      setError('Birth year could not be saved.');
+      setError('Birth month and year could not be saved.');
       return;
     }
     onClose();
@@ -45,21 +51,25 @@ export default function EditChildBirthYear({
       <div className="kyr-bottom-sheet" style={{ ...sheetPanelStyle, background: '#fff', borderRadius: '18px 18px 0 0' }}>
         <div style={{ ...sheetBodyStyle, padding: '1.1rem 1rem 0' }}>
           <h2 style={{ margin: 0, fontSize: '1.2rem', color: '#1a2e27' }}>Edit {name}</h2>
-          <p style={{ margin: '8px 0 12px', color: '#5c675f', fontSize: '0.88rem' }}>Add a birth year so age labels can be checked. Grades stay the same.</p>
+          <p style={{ margin: '8px 0 12px', color: '#5c675f', fontSize: '0.88rem' }}>Add a birth month and year so age labels can be checked. Grades stay the same.</p>
           <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#3a433e' }}>
-            Birth year
-            <input
-              value={year}
-              onChange={(event) => setYear(event.target.value.replace(/\D/g, '').slice(0, 4))}
-              inputMode="numeric"
-              style={{ display: 'block', width: '100%', marginTop: 6, boxSizing: 'border-box', border: '1px solid #d7cebe', borderRadius: 10, padding: '0.7rem 0.75rem', fontSize: '1rem', fontFamily: 'inherit' }}
-            />
+            Birth month and year
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 6 }}>
+              <select aria-label="Birth month" value={month} onChange={(event) => setMonth(event.target.value)} style={{ width: '100%', boxSizing: 'border-box', border: '1px solid #d7cebe', borderRadius: 10, padding: '0.7rem 0.75rem', fontSize: '1rem', background: '#fff', fontFamily: 'inherit' }}>
+                <option value="">Month</option>
+                {MONTHS.map((label, index) => <option key={label} value={String(index + 1)}>{label}</option>)}
+              </select>
+              <select aria-label="Birth year" value={year} onChange={(event) => setYear(event.target.value)} style={{ width: '100%', boxSizing: 'border-box', border: '1px solid #d7cebe', borderRadius: 10, padding: '0.7rem 0.75rem', fontSize: '1rem', background: '#fff', fontFamily: 'inherit' }}>
+                <option value="">Year</option>
+                {Array.from({ length: 19 }, (_, index) => thisYear - index).map((value) => <option key={value} value={String(value)}>{value}</option>)}
+              </select>
+            </div>
           </label>
           {error ? <p style={{ margin: '8px 0 0', color: '#C62828', fontSize: '0.8rem' }}>{error}</p> : null}
         </div>
         <div style={{ ...sheetFooterStyle, padding: `0.4rem 1rem ${sheetFooterPad(frame.tabClearance, frame.keyboardInset)}` }}>
           <button data-sheet-submit="" type="button" disabled={!yearOk || saving} onClick={() => { void save(); }} style={{ width: '100%', marginTop: 12, background: yearOk && !saving ? GREEN : '#9aaf9c', color: '#fff', border: 0, borderRadius: 12, padding: '0.85rem', fontWeight: 750 }}>
-            Save birth year
+            Save birth month and year
           </button>
           <button type="button" onClick={onClose} style={{ width: '100%', marginTop: 8, background: 'transparent', border: 0, color: GREEN, fontWeight: 650 }}>Cancel</button>
         </div>

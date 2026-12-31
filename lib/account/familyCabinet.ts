@@ -6,6 +6,7 @@ export type FamilyProfileRow = {
   relationship?: string | null;
   is_pregnant?: boolean | null;
   birth_year?: number | null;
+  birth_month?: number | null;
   parent_consent_at?: string | null;
   weight_lbs?: number | null;
   dog_notice_ack_at?: string | null;

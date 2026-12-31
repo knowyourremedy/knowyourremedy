@@ -23,6 +23,8 @@ function slim(record: ReturnType<typeof presentRatingRecord>): SearchIndexEntry 
   if (record.barcode) entry.barcode = record.barcode;
   if (record.audience) entry.audience = record.audience;
   if (typeof record.minAge === 'number') entry.minAge = record.minAge;
+  if (typeof record.minAgeMonths === 'number') entry.minAgeMonths = record.minAgeMonths;
+  if (typeof record.maxAgeMonths === 'number') entry.maxAgeMonths = record.maxAgeMonths;
   const strengths = record.activeIngredients
     .map((active) => (active.strength ?? '').trim())
     .filter(Boolean);

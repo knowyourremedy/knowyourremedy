@@ -5,6 +5,7 @@ import { ensureOwnerCabinet, refreshFamily } from '@/lib/account/familyStore';
 import { supabase } from '@/lib/supabase';
 import { missingRelation } from '@/lib/account/devices';
 import { BottomSheetPortal, sheetBodyStyle, sheetFooterPad, sheetFooterStyle, sheetPanelStyle, useSheetFrame } from '@/components/app/BottomSheet';
+import { childBirthUnder18 } from '@/lib/account/childAge';
 
 const GREEN = '#2d4a3e';
 
@@ -42,6 +43,7 @@ export default function AddFamilyMemberModal({
   const [name, setName] = useState('');
   const [relationship, setRelationship] = useState('spouse');
   const [birthYear, setBirthYear] = useState('');
+  const [birthMonth, setBirthMonth] = useState('');
   const [consent, setConsent] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,10 +51,11 @@ export default function AddFamilyMemberModal({
   const year = birthYear.trim();
   const yearNumber = Number(year);
   const thisYear = new Date().getFullYear();
-  const yearOk = year === '' || (
+  const monthNumber = birthMonth === '' ? null : Number(birthMonth);
+  const yearOk = year === '' ? monthNumber == null : (
     /^\d{4}$/.test(year)
     && (kind === 'child'
-      ? yearNumber >= thisYear - 17 && yearNumber <= thisYear
+      ? childBirthUnder18(yearNumber, monthNumber)
       : yearNumber >= 1900 && yearNumber <= thisYear)
   );
   const canSave = name.trim().length > 0 && yearOk && (kind === 'adult' ? !adultFull : consent) && !saving;
@@ -77,6 +80,7 @@ export default function AddFamilyMemberModal({
       name: name.trim(),
       relationship: kind === 'child' ? 'child' : relationship,
       birth_year: birth,
+      birth_month: kind === 'child' && birth != null && monthNumber != null ? monthNumber : null,
       parent_consent_at: kind === 'child' ? new Date().toISOString() : null,
     };
     try {
@@ -91,6 +95,7 @@ export default function AddFamilyMemberModal({
             name: row.name,
             relationship: row.relationship,
             birthYear: birth,
+            birthMonth: row.birth_month,
             parentConsent: kind === 'child',
           }),
         });
@@ -101,6 +106,10 @@ export default function AddFamilyMemberModal({
         return;
       }
       let inserted = await supabase.from('family_profiles').insert(row).select('id').single();
+      if (inserted.error && /birth_month/.test(inserted.error.message)) {
+        const { birth_month: _month, ...withoutMonth } = row;
+        inserted = await supabase.from('family_profiles').insert(withoutMonth).select('id').single();
+      }
       if (inserted.error && missingRelation(inserted.error)) {
         inserted = await supabase.from('family_profiles').insert({
           user_id: userId,
@@ -152,8 +161,30 @@ export default function AddFamilyMemberModal({
             </select>
           </>
         ) : null}
-        <label style={labelStyle}>Birth year (optional)</label>
-        <input value={birthYear} onChange={(event) => setBirthYear(event.target.value)} inputMode="numeric" placeholder="YYYY" style={inputStyle} />
+        {kind === 'child' ? (
+          <>
+            <label style={labelStyle}>Birth month and year (optional)</label>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <select aria-label="Birth month" value={birthMonth} onChange={(event) => setBirthMonth(event.target.value)} style={inputStyle}>
+                <option value="">Month</option>
+                {['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((label, index) => (
+                  <option key={label} value={String(index + 1)}>{label}</option>
+                ))}
+              </select>
+              <select aria-label="Birth year" value={birthYear} onChange={(event) => setBirthYear(event.target.value)} style={inputStyle}>
+                <option value="">Year</option>
+                {Array.from({ length: 19 }, (_, index) => thisYear - index).map((value) => (
+                  <option key={value} value={String(value)}>{value}</option>
+                ))}
+              </select>
+            </div>
+          </>
+        ) : (
+          <>
+            <label style={labelStyle}>Birth year (optional)</label>
+            <input value={birthYear} onChange={(event) => setBirthYear(event.target.value)} inputMode="numeric" placeholder="YYYY" style={inputStyle} />
+          </>
+        )}
         {kind === 'child' ? (
           <>
             <p style={{ margin: '10px 0 0', background: '#f7f4ee', borderRadius: 10, padding: '0.7rem', fontSize: '0.8rem', color: '#3d4a45', lineHeight: 1.45 }}>
