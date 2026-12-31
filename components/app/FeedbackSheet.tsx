@@ -16,6 +16,7 @@ const TYPES = [
 ] as const;
 
 type ProductHit = { id: string; name: string; brand: string };
+type ComposeField = 'message' | 'product' | null;
 
 export function openFeedback() {
   window.dispatchEvent(new Event(OPEN_EVENT));
@@ -36,13 +37,20 @@ export default function FeedbackSheet() {
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
   const [keyboard, setKeyboard] = useState(0);
+  const [composeField, setComposeField] = useState<ComposeField>(null);
+  const [pickingPhoto, setPickingPhoto] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const productRef = useRef<HTMLInputElement>(null);
+  const composing = composeField !== null || pickingPhoto;
 
   useEffect(() => {
     const onOpen = () => {
       setOpen(true);
       setSent(false);
       setError('');
+      setComposeField(null);
+      setPickingPhoto(false);
     };
     window.addEventListener(OPEN_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_EVENT, onOpen);
@@ -86,11 +94,30 @@ export default function FeedbackSheet() {
     return () => URL.revokeObjectURL(photoUrl);
   }, [photoUrl]);
 
+  useEffect(() => {
+    if (!pickingPhoto) return;
+    const finishPick = () => setPickingPhoto(false);
+    window.addEventListener('focus', finishPick);
+    return () => window.removeEventListener('focus', finishPick);
+  }, [pickingPhoto]);
+
   if (!open || typeof document === 'undefined') return null;
 
   const typeLabel = TYPES.find(([id]) => id === category)?.[1] ?? 'Feedback';
+  const hideLowerFields = composeField === 'message';
+  const hidePhoto = composeField === 'product';
+
+  function finishCompose() {
+    messageRef.current?.blur();
+    productRef.current?.blur();
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) active.blur();
+    setComposeField(null);
+    setPickingPhoto(false);
+  }
 
   async function send() {
+    if (composing) return;
     setError('');
     const { data } = await readSession();
     const token = data.session?.access_token;
@@ -126,6 +153,8 @@ export default function FeedbackSheet() {
     setCategory('feedback');
     setSent(false);
     setError('');
+    setComposeField(null);
+    setPickingPhoto(false);
   }
 
   return createPortal(
@@ -166,13 +195,24 @@ export default function FeedbackSheet() {
                 ))}
               </div>
               <label style={labelStyle}>Message</label>
-              <textarea value={message} onChange={(event) => setMessage(event.target.value)} rows={3} style={{ ...fieldStyle, minHeight: 84, resize: 'none' }} />
-              {keyboard > 80 ? null : (
+              <textarea
+                ref={messageRef}
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                onFocus={() => setComposeField('message')}
+                enterKeyHint="done"
+                rows={3}
+                style={{ ...fieldStyle, minHeight: 84, resize: 'none' }}
+              />
+              {hideLowerFields ? null : (
                 <>
                   <label style={labelStyle}>Product (optional)</label>
                   <input
+                    ref={productRef}
                     value={productQuery}
                     onChange={(event) => { setProductQuery(event.target.value); setProductId(''); setHits([]); }}
+                    onFocus={() => setComposeField('product')}
+                    enterKeyHint="done"
                     placeholder="Type a product name"
                     style={fieldStyle}
                   />
@@ -188,31 +228,36 @@ export default function FeedbackSheet() {
                   ) : (
                     <p style={hintStyle}>Suggestions come from our catalog. You can type a name that isn’t listed.</p>
                   )}
-                  <label style={{ ...labelStyle, marginTop: 10 }}>Photo (optional)</label>
-                  <input ref={fileRef} type="file" accept="image/*" hidden onChange={(event) => {
-                    const file = event.target.files?.[0] ?? null;
-                    setPhoto(file);
-                    setPhotoUrl(file ? URL.createObjectURL(file) : '');
-                  }} />
-                  {photoUrl ? (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      <div style={{ position: 'relative', width: 92, height: 92 }}>
-                        <img src={photoUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 14 }} />
-                        <button type="button" aria-label="Remove photo" onClick={() => { setPhoto(null); setPhotoUrl(''); }} style={{ position: 'absolute', top: 6, right: 6, width: 28, height: 28, borderRadius: '50%', border: 0, background: '#fff' }}>×</button>
-                      </div>
-                      <span style={{ fontWeight: 700, fontSize: 13 }}>Photo added</span>
-                    </div>
-                  ) : (
-                    <button type="button" onClick={() => fileRef.current?.click()} style={{ width: '100%', minHeight: 92, border: '1.5px dashed #b7c7bb', borderRadius: 14, background: '#f4faf6', color: '#2d4a3e', fontFamily: 'inherit' }}>
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ display: 'block', margin: '0 auto 4px' }}>
-                        <path d="M4.5 8.5h3l1.4-2h6.2l1.4 2h3v10h-15v-10z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
-                        <circle cx="12" cy="13.2" r="3.1" stroke="currentColor" strokeWidth="1.7" />
-                      </svg>
-                      <strong style={{ display: 'block' }}>Add a photo</strong>
-                      <span style={{ color: '#5c665f', fontSize: 12, fontWeight: 600 }}>Camera or gallery</span>
-                    </button>
+                  {hidePhoto ? null : (
+                    <>
+                      <label style={{ ...labelStyle, marginTop: 10 }}>Photo (optional)</label>
+                      <input ref={fileRef} type="file" accept="image/*" hidden onChange={(event) => {
+                        const file = event.target.files?.[0] ?? null;
+                        setPhoto(file);
+                        setPhotoUrl(file ? URL.createObjectURL(file) : '');
+                        setPickingPhoto(false);
+                      }} />
+                      {photoUrl ? (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                          <div style={{ position: 'relative', width: 92, height: 92 }}>
+                            <img src={photoUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 14 }} />
+                            <button type="button" aria-label="Remove photo" onClick={() => { setPhoto(null); setPhotoUrl(''); }} style={{ position: 'absolute', top: 6, right: 6, width: 28, height: 28, borderRadius: '50%', border: 0, background: '#fff' }}>×</button>
+                          </div>
+                          <span style={{ fontWeight: 700, fontSize: 13 }}>Photo added</span>
+                        </div>
+                      ) : (
+                        <button type="button" onClick={() => { setPickingPhoto(true); fileRef.current?.click(); }} style={{ width: '100%', minHeight: 92, border: '1.5px dashed #b7c7bb', borderRadius: 14, background: '#f4faf6', color: '#2d4a3e', fontFamily: 'inherit' }}>
+                          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ display: 'block', margin: '0 auto 4px' }}>
+                            <path d="M4.5 8.5h3l1.4-2h6.2l1.4 2h3v10h-15v-10z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                            <circle cx="12" cy="13.2" r="3.1" stroke="currentColor" strokeWidth="1.7" />
+                          </svg>
+                          <strong style={{ display: 'block' }}>Add a photo</strong>
+                          <span style={{ color: '#5c665f', fontSize: 12, fontWeight: 600 }}>Camera or gallery</span>
+                        </button>
+                      )}
+                      <p style={hintStyle}>Photos stay private. Only Master can see them.</p>
+                    </>
                   )}
-                  <p style={hintStyle}>Photos stay private. Only Master can see them.</p>
                 </>
               )}
               {error ? <p style={{ color: '#8f2a24', fontSize: 13 }}>{error}</p> : null}
@@ -221,7 +266,15 @@ export default function FeedbackSheet() {
         </div>
         {sent ? null : (
           <div style={{ padding: '8px 16px 12px' }}>
-            <button type="button" disabled={sending} onClick={() => { void send(); }} style={sendStyle}>{sending ? 'Sending…' : 'Send'}</button>
+            <button
+              type="button"
+              disabled={!composing && sending}
+              onPointerDown={(event) => { if (composing) event.preventDefault(); }}
+              onClick={() => { if (composing) finishCompose(); else void send(); }}
+              style={sendStyle}
+            >
+              {composing ? 'Done' : sending ? 'Sending…' : 'Send'}
+            </button>
           </div>
         )}
       </div>
