@@ -4,7 +4,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import AuthForm from '@/components/AuthForm';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import { readSession } from '@/lib/account/readSession';
-import { signupStillFinishing, subscribeSignupProgress } from '@/lib/account/signupProgress';
+import { readSignupUnfinished } from '@/lib/account/readSignupUnfinished';
+import { subscribeSignupProgress } from '@/lib/account/signupProgress';
 import { supabase } from '@/lib/supabase';
 
 const SESSION_HINT_KEY = 'kyr_has_session_hint';
@@ -59,12 +60,36 @@ export default function ScannerAuthGate({
   const [recovering, setRecovering] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [signupOpen, setSignupOpen] = useState(false);
+  const [signupChecked, setSignupChecked] = useState(false);
 
   useEffect(() => {
-    const sync = () => setSignupOpen(signupStillFinishing());
+    let cancelled = false;
+    const sync = () => {
+      void readSession().then(async (result) => {
+        const userId = result.data.session?.user.id;
+        if (!userId) {
+          if (!cancelled) {
+            setSignupOpen(false);
+            setSignupChecked(true);
+          }
+          return;
+        }
+        const unfinished = await readSignupUnfinished(userId);
+        if (!cancelled) {
+          setSignupOpen(unfinished);
+          setSignupChecked(true);
+        }
+      });
+    };
     sync();
-    return subscribeSignupProgress(sync);
-  }, []);
+    const stop = subscribeSignupProgress(sync);
+    const { data } = supabase.auth.onAuthStateChange(() => { sync(); });
+    return () => {
+      cancelled = true;
+      stop();
+      data.subscription.unsubscribe();
+    };
+  }, [attempt]);
 
   useEffect(() => {
     let cancelled = false;
@@ -117,7 +142,7 @@ export default function ScannerAuthGate({
     };
   }, [attempt]);
 
-  if (!ready) {
+  if (!ready || (signedIn && !signupChecked)) {
     return (
       <main style={{ minHeight: '100dvh', background: '#faf7f2', paddingTop: 'env(safe-area-inset-top)' }}>
         <BrandLoadingScreen />

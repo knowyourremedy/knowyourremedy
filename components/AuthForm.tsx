@@ -11,6 +11,7 @@ import { DISPOSABLE_EMAIL_MESSAGE, isDisposableEmail } from '@/lib/account/dispo
 import { registerThisDevice } from '@/lib/account/registerDevice'
 import { ensureOwnerCabinet, refreshFamily, saveSelfProfileName } from '@/lib/account/familyStore'
 import { normalizeProfileName } from '@/lib/account/profileName'
+import { readSignupUnfinished } from '@/lib/account/readSignupUnfinished'
 import { clearSignupDraft, readSignupDraft, writeSignupDraft } from '@/lib/account/signupProgress'
 import DeviceLimitModal from '@/components/account/DeviceLimitModal'
 import SignupFeatureCards from '@/components/account/SignupFeatureCards'
@@ -110,11 +111,21 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
   const cabinetPreview = namedCabinet ? `${namedCabinet}'s Cabinet` : 'My Cabinet'
 
   useEffect(() => {
-    if (readSignupDraft()) {
-      void supabase.auth.getSession().then(({ data }) => {
-        if (data.session?.user.id) setSignedUpUserId(data.session.user.id)
-      })
-    }
+    void supabase.auth.getSession().then(async ({ data }) => {
+      const user = data.session?.user
+      if (!user?.id) return
+      const unfinished = await readSignupUnfinished(user.id)
+      if (!unfinished) return
+      setMode('signup')
+      setSignedUpUserId(user.id)
+      setOtpSent(true)
+      if (user.email) setEmail(user.email)
+      const metaInvite = typeof user.user_metadata?.invite_token === 'string' ? user.user_metadata.invite_token.trim() : ''
+      if (metaInvite) setInviteToken((current) => current || metaInvite)
+      const draft = readSignupDraft()
+      setSignupStep(draft?.step === 'birthday' ? 'birthday' : 'cabinet')
+      if (draft?.cabinetName) setCabinetName(draft.cabinetName)
+    })
     void fetch('/api/invites/launch')
       .then((res) => res.json())
       .then((body: { inviteRequired?: boolean }) => {
@@ -206,32 +217,37 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
       console.error('Profile update error:', profileError)
     }
     await supabase.auth.updateUser({ data: { terms_accepted_at: termsAcceptedAt, invite_token: inviteToken.trim() || null } })
-    if (access) {
-      await fetch('/api/account/accept-terms', {
+    if (!access) throw new Error('Sign in first.')
+    const accepted = await fetch('/api/account/accept-terms', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        termsAcceptedAt,
+        dateOfBirth,
+        isGuardian: false,
+        termsAgreedAt: now,
+        termsVersion: 1,
+        privacyAgreedAt: now,
+        privacyVersion: 1,
+      }),
+    })
+    if (!accepted.ok) {
+      const body = await accepted.json().catch(() => ({})) as { error?: string }
+      throw new Error(body.error || 'Terms could not be recorded yet.')
+    }
+    const token = inviteToken.trim()
+    if (token) {
+      const redeemed = await fetch('/api/invites/redeem', {
         method: 'POST',
         headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          termsAcceptedAt,
-          dateOfBirth,
-          isGuardian: false,
-          termsAgreedAt: now,
-          termsVersion: 1,
-          privacyAgreedAt: now,
-          privacyVersion: 1,
-        }),
+        body: JSON.stringify({ token, termsAcceptedAt }),
       })
-      const token = inviteToken.trim()
-      if (token) {
-        const redeemed = await fetch('/api/invites/redeem', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token, termsAcceptedAt }),
-        })
-        if (redeemed.ok) {
-          stripInviteParam()
-          notifyDealsAccessChanged()
-        }
+      if (!redeemed.ok) {
+        const body = await redeemed.json().catch(() => ({})) as { error?: string }
+        throw new Error(body.error || 'Could not redeem that invite.')
       }
+      stripInviteParam()
+      notifyDealsAccessChanged()
     }
   }
 

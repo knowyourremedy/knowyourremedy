@@ -1,3 +1,4 @@
+import { isAdultBirthDate } from '@/lib/account/signupComplete';
 import { adminClient, bearerUser } from '@/lib/supabase/serverAuth';
 
 type TermsBody = {
@@ -27,6 +28,9 @@ export async function POST(request: Request) {
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'Terms could not be recorded yet.' }, { status: 503 });
   const body = await request.json().catch(() => ({})) as TermsBody;
+  if (typeof body.dateOfBirth === 'string' && body.dateOfBirth && !isAdultBirthDate(body.dateOfBirth)) {
+    return Response.json({ error: 'You must be 18 or older to create an account. Parents can add a child\'s Cabinet inside their own account.' }, { status: 403 });
+  }
   const at = typeof body.termsAcceptedAt === 'string' ? body.termsAcceptedAt : new Date().toISOString();
   const fields = signupFields(body);
   const existing = await admin.from('profiles').select('terms_accepted_at').eq('id', user.id).maybeSingle();
