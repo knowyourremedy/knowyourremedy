@@ -6,6 +6,7 @@ import { openQuickGuide } from '@/components/app/QuickGuide';
 import { HEADER_CONTENT_ROW_PX } from '@/lib/account/profileName';
 import { readSession } from '@/lib/account/readSession';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
+import FeedbackSheet, { openFeedback } from '@/components/app/FeedbackSheet';
 
 const GREEN = '#2d4a3e';
 const SAGE = '#7a9e7e';
@@ -105,6 +106,30 @@ export function AppHeader({
           </span>
         </Link>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4, minWidth: 0, overflow: 'hidden' }}>
+          <button
+            type="button"
+            aria-label="Send feedback"
+            onClick={openFeedback}
+            style={{
+              width: 44,
+              height: 44,
+              flex: '0 0 44px',
+              borderRadius: '50%',
+              border: `1.5px solid ${GREEN}`,
+              color: GREEN,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: CANVAS,
+              cursor: 'pointer',
+              padding: 0,
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M4.2 7.2 12 13l7.8-5.8" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+            </svg>
+          </button>
           <button
             type="button"
             aria-label="Help"
@@ -366,6 +391,7 @@ export function AppShell({
           flexDirection: 'column',
         }}>
           <AppHeader isMaster={isMaster} active={active} dog={dog} />
+          <FeedbackSheet />
           <div style={{ flex: 1, minHeight: 0, overflow: 'auto', WebkitOverflowScrolling: 'touch' }}>{children}</div>
           <AppTabBar active={active} />
         </div>

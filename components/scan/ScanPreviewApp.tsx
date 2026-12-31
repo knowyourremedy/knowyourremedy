@@ -53,6 +53,7 @@ import type { SearchViewState } from './SearchScreen';
 import { parseViewSearch, pushViewUrl, replaceViewUrl, sanitizeCategory, type ViewTab, type ViewUrlState } from '@/lib/scan/viewUrl';
 import { isSearchIndexStub } from '@/lib/search/searchIndex';
 import { AppHeader, AppTabBar, type AppTab } from '@/components/app/AppChrome';
+import FeedbackSheet from '@/components/app/FeedbackSheet';
 import DogStrip from '@/components/dog/DogStrip';
 import ChildStrip from '@/components/account/ChildAgeNotice';
 import { childAgeGuard, labelAgeMismatch, saveAgeToast } from '@/lib/account/childAge';
@@ -1103,6 +1104,7 @@ export default function ScanPreviewApp({
           position: 'relative',
         }}>
           {!cameraOpen ? <AppHeader isMaster={isMasterUser} active={tab} dog={Boolean(activeDog)} /> : null}
+          <FeedbackSheet />
           {!cameraOpen && activeDog ? <DogStrip dogName={activeDog.name} /> : null}
           {!cameraOpen && !activeDog && childGuard ? <ChildStrip name={childGuard.name} age={childGuard.age} /> : null}
           <div style={{
