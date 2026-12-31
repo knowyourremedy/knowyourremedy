@@ -5,6 +5,7 @@ import { AppShell } from '@/components/app/AppChrome'
 import AuthForm from '@/components/AuthForm'
 import AccountDashboard from '@/components/AccountDashboard'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
+import { signupStillFinishing, subscribeSignupProgress } from '@/lib/account/signupProgress'
 import { supabase } from '@/lib/supabase'
 
 type AccountUser = {
@@ -44,7 +45,14 @@ export default function AccountPage() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [saving, setSaving] = useState(false)
   const [formError, setFormError] = useState('')
+  const [signupOpen, setSignupOpen] = useState(false)
   const recoveryLock = useRef(false)
+
+  useEffect(() => {
+    const sync = () => setSignupOpen(signupStillFinishing())
+    sync()
+    return subscribeSignupProgress(sync)
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -212,7 +220,7 @@ export default function AccountPage() {
     )
   }
 
-  if (user) {
+  if (user && !signupOpen) {
     return (
       <AppShell>
       <AccountDashboard

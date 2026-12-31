@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import AuthForm from '@/components/AuthForm';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import { readSession } from '@/lib/account/readSession';
+import { signupStillFinishing, subscribeSignupProgress } from '@/lib/account/signupProgress';
 import { supabase } from '@/lib/supabase';
 
 const SESSION_HINT_KEY = 'kyr_has_session_hint';
@@ -57,6 +58,13 @@ export default function ScannerAuthGate({
   const [signedIn, setSignedIn] = useState(false);
   const [recovering, setRecovering] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [signupOpen, setSignupOpen] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setSignupOpen(signupStillFinishing());
+    sync();
+    return subscribeSignupProgress(sync);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -183,5 +191,6 @@ export default function ScannerAuthGate({
   }
 
   if (!signedIn) return signedOut ?? <AuthForm showBackLink={false} />;
+  if (signupOpen) return <AuthForm showBackLink={false} initialMode="signup" />;
   return children;
 }
