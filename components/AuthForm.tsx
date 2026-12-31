@@ -11,8 +11,6 @@ import { DISPOSABLE_EMAIL_MESSAGE, isDisposableEmail } from '@/lib/account/dispo
 import { registerThisDevice } from '@/lib/account/registerDevice'
 import { ensureOwnerCabinet, refreshFamily, saveSelfProfileName } from '@/lib/account/familyStore'
 import { normalizeProfileName } from '@/lib/account/profileName'
-import { readSignupUnfinished } from '@/lib/account/readSignupUnfinished'
-import { clearSignupDraft, readSignupDraft, writeSignupDraft } from '@/lib/account/signupProgress'
 import DeviceLimitModal from '@/components/account/DeviceLimitModal'
 import SignupFeatureCards from '@/components/account/SignupFeatureCards'
 import SignupHero from '@/components/account/SignupHero'
@@ -45,7 +43,6 @@ const ctaStyle = {
 
 export default function AuthForm({ showBackLink = true, initialMode }: { showBackLink?: boolean; initialMode?: Mode } = {}) {
   const [mode, setMode] = useState<Mode>(() => {
-    if (readSignupDraft()) return 'signup'
     if (initialMode === 'signup' || initialMode === 'login') return initialMode
     if (typeof window === 'undefined') return 'login'
     const params = new URLSearchParams(window.location.search)
@@ -56,24 +53,24 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
       signup: params.get('signup') === '1',
     })
   })
-  const [email, setEmail] = useState(() => readSignupDraft()?.email ?? '')
+  const [email, setEmail] = useState('')
   const [dateOfBirth, setDateOfBirth] = useState('')
-  const [otpSent, setOtpSent] = useState(() => Boolean(readSignupDraft()))
+  const [otpSent, setOtpSent] = useState(false)
   const [otp, setOtp] = useState('')
   const [deviceBlock, setDeviceBlock] = useState<string | null>(null)
   const [pendingToken, setPendingToken] = useState('')
   const [agreedToTerms, setAgreedToTerms] = useState(false)
   const [inviteToken, setInviteToken] = useState(() => {
     if (typeof window === 'undefined') return ''
-    return readSignupDraft()?.inviteToken || new URLSearchParams(window.location.search).get('invite')?.trim() || ''
+    return new URLSearchParams(window.location.search).get('invite')?.trim() || ''
   })
   const [checkedInvite, setCheckedInvite] = useState('')
   const [inviteResult, setInviteResult] = useState<'valid' | 'used' | 'revoked' | 'missing'>('missing')
   const [inviteRequired, setInviteRequired] = useState(true)
-  const [signupStep, setSignupStep] = useState<SignupStep>(() => readSignupDraft()?.step ?? 'gate')
+  const [signupStep, setSignupStep] = useState<SignupStep>('gate')
   const [loginStep, setLoginStep] = useState<LoginStep>('email')
-  const [cabinetName, setCabinetName] = useState(() => readSignupDraft()?.cabinetName ?? '')
-  const [signedUpUserId, setSignedUpUserId] = useState('')
+  const [cabinetName, setCabinetName] = useState('')
+  const [termsAcceptedAt, setTermsAcceptedAt] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
@@ -99,33 +96,23 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
   const inviteTokenTrimmed = inviteToken.trim()
   const inviteState: 'idle' | 'valid' | 'used' | 'revoked' | 'missing' | 'checking' =
     !inviteTokenTrimmed ? 'idle' : checkedInvite === inviteTokenTrimmed ? inviteResult : 'checking'
-  const canSubmitSignup =
+  const canContinueBirthday =
+    dateOfBirth !== '' &&
+    !isMinor &&
+    agreedToTerms &&
+    (!inviteRequired || inviteState === 'valid') &&
+    !loading
+  const canSendSignupCode =
     isValidEmail &&
     dateOfBirth !== '' &&
     !isMinor &&
     agreedToTerms &&
     (!inviteRequired || inviteState === 'valid') &&
-    !loading &&
-    Boolean(signedUpUserId)
+    !loading
   const namedCabinet = normalizeProfileName(cabinetName)
   const cabinetPreview = namedCabinet ? `${namedCabinet}'s Cabinet` : 'My Cabinet'
 
   useEffect(() => {
-    void supabase.auth.getSession().then(async ({ data }) => {
-      const user = data.session?.user
-      if (!user?.id) return
-      const unfinished = await readSignupUnfinished(user.id)
-      if (!unfinished) return
-      setMode('signup')
-      setSignedUpUserId(user.id)
-      setOtpSent(true)
-      if (user.email) setEmail(user.email)
-      const metaInvite = typeof user.user_metadata?.invite_token === 'string' ? user.user_metadata.invite_token.trim() : ''
-      if (metaInvite) setInviteToken((current) => current || metaInvite)
-      const draft = readSignupDraft()
-      setSignupStep(draft?.step === 'birthday' ? 'birthday' : 'cabinet')
-      if (draft?.cabinetName) setCabinetName(draft.cabinetName)
-    })
     void fetch('/api/invites/launch')
       .then((res) => res.json())
       .then((body: { inviteRequired?: boolean }) => {
@@ -198,7 +185,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
   const finishAccount = async (userId: string, access: string | undefined) => {
     queueGuide(`user:${userId}`)
     const now = new Date().toISOString()
-    const termsAcceptedAt = now
+    const acceptedAt = termsAcceptedAt || now
     const profileFields = {
       date_of_birth: dateOfBirth,
       is_guardian: false,
@@ -216,13 +203,13 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
     if (profileError) {
       console.error('Profile update error:', profileError)
     }
-    await supabase.auth.updateUser({ data: { terms_accepted_at: termsAcceptedAt, invite_token: inviteToken.trim() || null } })
+    await supabase.auth.updateUser({ data: { terms_accepted_at: acceptedAt, invite_token: inviteToken.trim() || null } })
     if (!access) throw new Error('Sign in first.')
     const accepted = await fetch('/api/account/accept-terms', {
       method: 'POST',
       headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        termsAcceptedAt,
+        termsAcceptedAt: acceptedAt,
         dateOfBirth,
         isGuardian: false,
         termsAgreedAt: now,
@@ -240,7 +227,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
       const redeemed = await fetch('/api/invites/redeem', {
         method: 'POST',
         headers: { Authorization: `Bearer ${access}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, termsAcceptedAt }),
+        body: JSON.stringify({ token, termsAcceptedAt: acceptedAt }),
       })
       if (!redeemed.ok) {
         const body = await redeemed.json().catch(() => ({})) as { error?: string }
@@ -256,6 +243,14 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
     setSuccessMessage(null)
     setLoading(true)
     try {
+      if (!dateOfBirth || isMinor) {
+        setError('You must be 18 or older to create an account. Parents can add a child\'s Cabinet inside their own account.')
+        return
+      }
+      if (!agreedToTerms || !termsAcceptedAt) {
+        setError('Check the box to agree to the Terms & Conditions and Privacy Policy before creating an account.')
+        return
+      }
       if (!(await recheckInvite())) return
       if (isDisposableEmail(email)) {
         setError(DISPOSABLE_EMAIL_MESSAGE)
@@ -275,7 +270,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
         email,
         options: {
           shouldCreateUser: true,
-          data: { invite_token: inviteToken.trim() || null },
+          data: { terms_accepted_at: termsAcceptedAt, invite_token: inviteToken.trim() || null },
         },
       })
       if (otpError) throw otpError
@@ -295,6 +290,14 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
     setSuccessMessage(null)
     setLoading(true)
     try {
+      if (!dateOfBirth || isMinor) {
+        setError('You must be 18 or older to create an account. Parents can add a child\'s Cabinet inside their own account.')
+        return
+      }
+      if (!agreedToTerms || !termsAcceptedAt) {
+        setError('Check the box to agree to the Terms & Conditions and Privacy Policy before creating an account.')
+        return
+      }
       if (!(await recheckInvite())) return
       const { data, error: signUpError } = await supabase.auth.verifyOtp({
         email,
@@ -306,110 +309,39 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
         setError('Sign-in did not start a session. Try again.')
         return
       }
-      writeSignupDraft({
-        inviteToken: inviteToken.trim(),
-        email,
-        cabinetName,
-        step: 'cabinet',
-      })
-      setSignedUpUserId(data.user.id)
       const access = data.session?.access_token
+      await finishAccount(data.user.id, access)
+      await ensureOwnerCabinet(data.user.id)
+      if (cabinetName.trim()) {
+        const saved = await saveSelfProfileName(data.user.id, cabinetName)
+        if (!saved) {
+          setError('Could not save that name.')
+          return
+        }
+      } else {
+        await refreshFamily(data.user.id)
+      }
       if (access) {
         const devices = await registerThisDevice(access)
         if (devices.signedOut) {
           await supabase.auth.signOut({ scope: 'local' })
-          clearSignupDraft()
           setError('That sign-in was already signed out. Request a new code.')
           return
         }
         if (devices.blocked) {
           setPendingToken(access)
           setDeviceBlock(devices.oldestLabel)
-          setSignupStep('cabinet')
           return
         }
       }
-      setSignupStep('cabinet')
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.'
-      setError(message)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const saveCabinetStep = async (skip: boolean) => {
-    setError(null)
-    setLoading(true)
-    try {
-      const session = await supabase.auth.getSession()
-      const userId = signedUpUserId || session.data.session?.user.id || ''
-      if (!userId) {
-        setError('Sign in first.')
-        return
-      }
-      await ensureOwnerCabinet(userId)
-      const name = skip ? '' : cabinetName
-      if (!skip && name.trim()) {
-        if (!normalizeProfileName(name)) {
-          setError('Use a name or initials, up to 40 characters.')
-          return
-        }
-        const saved = await saveSelfProfileName(userId, name)
-        if (!saved) {
-          setError('Could not save that name.')
-          return
-        }
-      } else {
-        await refreshFamily(userId)
-      }
-      writeSignupDraft({
-        inviteToken: inviteToken.trim(),
-        email,
-        cabinetName: skip ? '' : cabinetName,
-        step: 'birthday',
-      })
-      if (skip) setCabinetName('')
-      setSignupStep('birthday')
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleSignUp = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError(null)
-    setSuccessMessage(null)
-    setLoading(true)
-
-    try {
-      if (!(await recheckInvite())) return
-      if (isMinor) {
-        await supabase.auth.signOut({ scope: 'local' })
-        clearSignupDraft()
-        setSignedUpUserId('')
-        setError('You must be 18 or older to create an account. Parents can add a child\'s Cabinet inside their own account.')
-        return
-      }
-      if (!agreedToTerms) {
-        setError('Check the box to agree to the Terms & Conditions and Privacy Policy before creating an account.')
-        return
-      }
-      const session = await supabase.auth.getSession()
-      const userId = signedUpUserId || session.data.session?.user.id || ''
-      const access = session.data.session?.access_token
-      if (!userId) {
-        setError('Sign in first.')
-        return
-      }
-      await finishAccount(userId, access)
-      clearSignupDraft()
       setSuccessMessage('Account created.')
       setEmail('')
       setDateOfBirth('')
       setOtp('')
       setOtpSent(false)
       setAgreedToTerms(false)
+      setCabinetName('')
+      setTermsAcceptedAt('')
       if (window.location.pathname === '/signup' || window.location.pathname === '/account') window.location.assign('/')
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.'
@@ -417,6 +349,31 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
     } finally {
       setLoading(false)
     }
+  }
+
+  const saveCabinetStep = (skip: boolean) => {
+    setError(null)
+    if (!skip && cabinetName.trim() && !normalizeProfileName(cabinetName)) {
+      setError('Use a name or initials, up to 40 characters.')
+      return
+    }
+    if (skip) setCabinetName('')
+    setSignupStep('birthday')
+  }
+
+  const continueBirthday = (e: React.FormEvent) => {
+    e.preventDefault()
+    setError(null)
+    if (isMinor || !dateOfBirth) {
+      setError('You must be 18 or older to create an account. Parents can add a child\'s Cabinet inside their own account.')
+      return
+    }
+    if (!agreedToTerms) {
+      setError('Check the box to agree to the Terms & Conditions and Privacy Policy before creating an account.')
+      return
+    }
+    setTermsAcceptedAt(new Date().toISOString())
+    setSignupStep('email')
   }
 
   const handleLogIn = async (e: React.FormEvent) => {
@@ -467,7 +424,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
     }
   }
 
-  const stepNumber = signupStep === 'email' ? 1 : signupStep === 'code' ? 2 : signupStep === 'cabinet' ? 3 : signupStep === 'birthday' ? 4 : 0
+  const stepNumber = signupStep === 'cabinet' ? 1 : signupStep === 'birthday' ? 2 : signupStep === 'email' ? 3 : signupStep === 'code' ? 4 : 0
   const showHero = signupStep === 'code' || !keyboardOpen || (mode === 'signup' && signupStep === 'gate')
   const compact = keyboardOpen || (mode === 'signup' && signupStep === 'gate')
 
@@ -498,22 +455,21 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
       ) : null}
 
       {mode === 'signup' && stepNumber > 0 ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 16px', flexShrink: 0 }}>
           <button
             type="button"
             aria-label="Back"
             onClick={() => {
               setError(null)
-              if (signupStep === 'email') setSignupStep('gate')
-              else if (signupStep === 'code') { setSignupStep('email'); setOtpSent(false); setOtp('') }
-              else if (signupStep === 'cabinet') setSignupStep('code')
+              if (signupStep === 'cabinet') setSignupStep('gate')
               else if (signupStep === 'birthday') setSignupStep('cabinet')
+              else if (signupStep === 'email') setSignupStep('birthday')
+              else if (signupStep === 'code') { setSignupStep('email'); setOtpSent(false); setOtp('') }
             }}
             style={{ width: 32, height: 32, borderRadius: '50%', border: '1px solid #e4ddd2', background: '#fffdf9', color: '#2d4a3e', fontSize: 18 }}
           >
             ‹
           </button>
-          <div style={{ color: '#5c665f', fontSize: 13, fontWeight: 750 }}>Step {stepNumber} of 4</div>
           <div style={{ marginLeft: 'auto', display: 'flex', gap: 5 }}>
             {[1, 2, 3, 4].map((dot) => (
               <span key={dot} style={{ width: 18, height: 6, borderRadius: 999, background: dot <= stepNumber ? '#2d4a3e' : '#e4ddd2' }} />
@@ -572,7 +528,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
             onSubmit={(event) => {
               event.preventDefault()
               setError(null)
-              void recheckInvite().then((ok) => { if (ok) setSignupStep('email') })
+              void recheckInvite().then((ok) => { if (ok) setSignupStep('cabinet') })
             }}
             style={{ display: 'flex', flexDirection: 'column', flex: 1 }}
           >
@@ -603,7 +559,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
             </div>
             <SignupFeatureCards deals={false} />
             <div style={{ marginTop: 'auto', paddingTop: 16 }}>
-              <button type="button" onClick={() => setSignupStep('email')} style={ctaStyle}>Start free trial</button>
+              <button type="button" onClick={() => setSignupStep('cabinet')} style={ctaStyle}>Start free trial</button>
               <button type="button" onClick={goLogin} style={{ display: 'block', width: '100%', marginTop: 12, border: 0, background: 'transparent', color: '#2d4a3e', fontSize: 13, fontWeight: 750, textDecoration: 'underline' }}>
                 Already have an account? Log in
               </button>
@@ -624,7 +580,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
             <label htmlFor="email" style={{ display: 'block', margin: '12px 0 5px', fontSize: 12, fontWeight: 750, color: '#2d4a3e' }}>Email</label>
             <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} style={fieldStyle} placeholder="you@example.com" autoComplete="email" required />
             <div style={{ marginTop: 'auto', paddingTop: 16 }}>
-              <button type="submit" disabled={!isValidEmail || loading} style={{ ...ctaStyle, background: isValidEmail && !loading ? '#2d4a3e' : '#c0bdb1' }}>
+              <button type="submit" disabled={!canSendSignupCode} style={{ ...ctaStyle, background: canSendSignupCode ? '#2d4a3e' : '#c0bdb1' }}>
                 {loading ? 'Sending code...' : 'Email me a code'}
               </button>
             </div>
@@ -673,7 +629,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
           <form
             onSubmit={(event) => {
               event.preventDefault()
-              void saveCabinetStep(false)
+              saveCabinetStep(false)
             }}
             style={{ display: 'flex', flexDirection: 'column', flex: 1 }}
           >
@@ -685,7 +641,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
               This becomes <b style={{ color: '#2d4a3e' }}>{cabinetPreview}</b>. Skip to keep <b style={{ color: '#2d4a3e' }}>My Cabinet</b>.
             </p>
             <div style={{ marginTop: 'auto', paddingTop: 16 }}>
-              <button type="button" onClick={() => { void saveCabinetStep(true) }} style={{ display: 'block', width: '100%', marginBottom: 10, border: 0, background: 'transparent', color: '#2d4a3e', fontSize: 14, fontWeight: 750 }}>
+              <button type="button" onClick={() => { saveCabinetStep(true) }} style={{ display: 'block', width: '100%', marginBottom: 10, border: 0, background: 'transparent', color: '#2d4a3e', fontSize: 14, fontWeight: 750 }}>
                 Skip
               </button>
               <button type="submit" disabled={loading || (cabinetName.trim() !== '' && !namedCabinet)} style={{ ...ctaStyle, background: !loading && (cabinetName.trim() === '' || namedCabinet) ? '#2d4a3e' : '#c0bdb1' }}>
@@ -696,7 +652,7 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
         ) : null}
 
         {mode === 'signup' && signupStep === 'birthday' ? (
-          <form onSubmit={handleSignUp} style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+          <form onSubmit={continueBirthday} style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
             <h1 style={{ margin: 0, fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: 28, lineHeight: 1.08 }}>Your birthday</h1>
             <p style={{ margin: '6px 0 0', color: '#4d5852', fontSize: 14 }}>You need to be 18 or older.</p>
             <label htmlFor="dob" style={{ display: 'block', margin: '12px 0 5px', fontSize: 12, fontWeight: 750, color: '#2d4a3e' }}>Date of birth</label>
@@ -718,8 +674,8 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
               <p style={{ margin: '8px 0 0', fontSize: 12, color: '#a04545' }}>Check the box to agree to the Terms &amp; Conditions and Privacy Policy before creating an account.</p>
             ) : null}
             <div style={{ marginTop: 'auto', paddingTop: 16 }}>
-              <button type="submit" disabled={!canSubmitSignup} style={{ ...ctaStyle, background: canSubmitSignup ? '#2d4a3e' : '#c0bdb1' }}>
-                {loading ? 'Checking code...' : 'Continue'}
+              <button type="submit" disabled={!canContinueBirthday} style={{ ...ctaStyle, background: canContinueBirthday ? '#2d4a3e' : '#c0bdb1' }}>
+                Continue
               </button>
             </div>
           </form>
@@ -736,9 +692,9 @@ export default function AuthForm({ showBackLink = true, initialMode }: { showBac
           onContinue={() => {
             if (!pendingToken) return
             void registerThisDevice(pendingToken, true).then((result) => {
-              if (!result.blocked) {
+                if (!result.blocked) {
                 setDeviceBlock(null)
-                if (mode === 'login' && (window.location.pathname === '/signup' || window.location.pathname === '/account')) window.location.assign('/')
+                if (window.location.pathname === '/signup' || window.location.pathname === '/account') window.location.assign('/')
               }
             })
           }}

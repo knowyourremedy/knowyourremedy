@@ -5,8 +5,6 @@ import { AppShell } from '@/components/app/AppChrome'
 import AuthForm from '@/components/AuthForm'
 import AccountDashboard from '@/components/AccountDashboard'
 import BrandLoadingScreen from '@/components/BrandLoadingScreen'
-import { readSignupUnfinished } from '@/lib/account/readSignupUnfinished'
-import { subscribeSignupProgress } from '@/lib/account/signupProgress'
 import { supabase } from '@/lib/supabase'
 
 type AccountUser = {
@@ -46,38 +44,7 @@ export default function AccountPage() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [saving, setSaving] = useState(false)
   const [formError, setFormError] = useState('')
-  const [signupOpen, setSignupOpen] = useState(false)
-  const [signupChecked, setSignupChecked] = useState(false)
   const recoveryLock = useRef(false)
-
-  useEffect(() => {
-    let cancelled = false
-    const sync = () => {
-      void supabase.auth.getSession().then(async ({ data }) => {
-        const userId = data.session?.user.id
-        if (!userId) {
-          if (!cancelled) {
-            setSignupOpen(false)
-            setSignupChecked(true)
-          }
-          return
-        }
-        const unfinished = await readSignupUnfinished(userId)
-        if (!cancelled) {
-          setSignupOpen(unfinished)
-          setSignupChecked(true)
-        }
-      })
-    }
-    sync()
-    const stop = subscribeSignupProgress(sync)
-    const { data: authListener } = supabase.auth.onAuthStateChange(() => { sync() })
-    return () => {
-      cancelled = true
-      stop()
-      authListener.subscription.unsubscribe()
-    }
-  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -167,7 +134,7 @@ export default function AccountPage() {
     setScreen('ready')
   }
 
-  if (screen === 'loading' || (user && !signupChecked)) {
+  if (screen === 'loading') {
     return (
       <AppShell>
         <BrandLoadingScreen />
@@ -245,7 +212,7 @@ export default function AccountPage() {
     )
   }
 
-  if (user && !signupOpen) {
+  if (user) {
     return (
       <AppShell>
       <AccountDashboard

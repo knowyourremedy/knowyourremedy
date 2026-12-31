@@ -4,8 +4,6 @@ import { useEffect, useState, type ReactNode } from 'react';
 import AuthForm from '@/components/AuthForm';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
 import { readSession } from '@/lib/account/readSession';
-import { readSignupUnfinished } from '@/lib/account/readSignupUnfinished';
-import { subscribeSignupProgress } from '@/lib/account/signupProgress';
 import { supabase } from '@/lib/supabase';
 
 const SESSION_HINT_KEY = 'kyr_has_session_hint';
@@ -59,38 +57,6 @@ export default function ScannerAuthGate({
   const [signedIn, setSignedIn] = useState(false);
   const [recovering, setRecovering] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [signupOpen, setSignupOpen] = useState(false);
-  const [signupChecked, setSignupChecked] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    const sync = () => {
-      void readSession().then(async (result) => {
-        const userId = result.data.session?.user.id;
-        if (!userId) {
-          if (!cancelled) {
-            setSignupOpen(false);
-            setSignupChecked(true);
-          }
-          return;
-        }
-        const unfinished = await readSignupUnfinished(userId);
-        if (!cancelled) {
-          setSignupOpen(unfinished);
-          setSignupChecked(true);
-        }
-      });
-    };
-    sync();
-    const stop = subscribeSignupProgress(sync);
-    const { data } = supabase.auth.onAuthStateChange(() => { sync(); });
-    return () => {
-      cancelled = true;
-      stop();
-      data.subscription.unsubscribe();
-    };
-  }, [attempt]);
-
   useEffect(() => {
     let cancelled = false;
     const settle = (sessionPresent: boolean, transient: boolean) => {
@@ -142,7 +108,7 @@ export default function ScannerAuthGate({
     };
   }, [attempt]);
 
-  if (!ready || (signedIn && !signupChecked)) {
+  if (!ready) {
     return (
       <main style={{ minHeight: '100dvh', background: '#faf7f2', paddingTop: 'env(safe-area-inset-top)' }}>
         <BrandLoadingScreen />
@@ -216,6 +182,5 @@ export default function ScannerAuthGate({
   }
 
   if (!signedIn) return signedOut ?? <AuthForm showBackLink={false} />;
-  if (signupOpen) return <AuthForm showBackLink={false} initialMode="signup" />;
   return children;
 }
