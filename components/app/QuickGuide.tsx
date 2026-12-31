@@ -11,6 +11,7 @@ import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
 import AddDogModal from '@/components/dog/AddDogModal';
 import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
 import { GuideDogArt, GuideHouseholdHero, GuidePawWatermark } from '@/components/app/GuideHouseholdArt';
+import { openGradeMeanings } from '@/components/app/GradeMeanings';
 
 const GREEN = '#2d4a3e';
 const OPEN_EVENT = 'kyr-open-guide';
@@ -249,6 +250,16 @@ export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: bo
                 </p>
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                const dog = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'dog');
+                openGradeMeanings({ dog: Boolean(dog), dogName: dog?.name });
+              }}
+              style={{ ...secondary, marginTop: 10 }}
+            >
+              What the grades mean
+            </button>
             <button type="button" onClick={() => setPage(2)} style={primary}>Next →</button>
           </>
         ) : (
