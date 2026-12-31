@@ -11,7 +11,7 @@ import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
 import AddDogModal from '@/components/dog/AddDogModal';
 import AddFamilyMemberModal from '@/components/account/AddFamilyMemberModal';
 import { GuideDogArt, GuideHouseholdHero, GuidePawWatermark } from '@/components/app/GuideHouseholdArt';
-import { openGradeMeanings } from '@/components/app/GradeMeanings';
+import { GradeMeaningsPanel } from '@/components/app/GradeMeanings';
 
 const GREEN = '#2d4a3e';
 const OPEN_EVENT = 'kyr-open-guide';
@@ -30,7 +30,7 @@ export function openQuickGuide() {
 
 export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: boolean }) {
   const [open, setOpen] = useState(false);
-  const [page, setPage] = useState<1 | 2>(1);
+  const [page, setPage] = useState<1 | 2 | 3>(1);
   const [liveDeals, setLiveDeals] = useState(dealsPreview);
   const [master, setMaster] = useState(false);
   const [dogOpen, setDogOpen] = useState(false);
@@ -149,6 +149,7 @@ export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: bo
 
   if (!open || typeof document === 'undefined') return null;
   const cards = FEATURES.filter((feature) => feature.key !== 'deals' || liveDeals);
+  const activeDog = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'dog') ?? null;
 
   return createPortal(
     <div
@@ -185,16 +186,17 @@ export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: bo
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-          {page === 2 ? (
-            <button type="button" aria-label="Back" onClick={() => setPage(1)} style={{ border: 0, background: 'transparent', color: '#2F4A3A', fontSize: 22, fontWeight: 700, padding: 0, lineHeight: 1 }}>←</button>
+          {page > 1 ? (
+            <button type="button" aria-label="Back" onClick={() => setPage(page === 3 ? 2 : 1)} style={{ border: 0, background: 'transparent', color: '#2F4A3A', fontSize: 22, fontWeight: 700, padding: 0, lineHeight: 1 }}>←</button>
           ) : null}
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, background: '#fff', border: '1px solid #dfd6c7', borderRadius: 999, padding: '6px 11px', fontSize: 12, fontWeight: 750, color: '#2F4A3A' }}>
             <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#d49b32' }} />
-            Quick Guide · {page} of 2
+            Quick Guide · {page} of 3
           </span>
           <span aria-hidden="true" style={{ display: 'flex', gap: 5, marginLeft: 'auto' }}>
-            <span style={{ width: 30, height: 6, borderRadius: 9, background: '#2F4A3A' }} />
-            <span style={{ width: 30, height: 6, borderRadius: 9, background: page === 2 ? '#2F4A3A' : '#d9d0c1' }} />
+            <span style={{ width: 22, height: 6, borderRadius: 9, background: '#2F4A3A' }} />
+            <span style={{ width: 22, height: 6, borderRadius: 9, background: page >= 2 ? '#2F4A3A' : '#d9d0c1' }} />
+            <span style={{ width: 22, height: 6, borderRadius: 9, background: page === 3 ? '#2F4A3A' : '#d9d0c1' }} />
           </span>
         </div>
 
@@ -250,17 +252,12 @@ export default function QuickGuide({ dealsPreview = false }: { dealsPreview?: bo
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                const dog = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'dog');
-                openGradeMeanings({ dog: Boolean(dog), dogName: dog?.name });
-              }}
-              style={{ ...secondary, marginTop: 10 }}
-            >
-              What the grades mean
-            </button>
             <button type="button" onClick={() => setPage(2)} style={primary}>Next →</button>
+          </>
+        ) : page === 2 ? (
+          <>
+            <GradeMeaningsPanel dog={Boolean(activeDog)} dogName={activeDog?.name} />
+            <button type="button" onClick={() => setPage(3)} style={primary}>Next →</button>
           </>
         ) : (
           <>
