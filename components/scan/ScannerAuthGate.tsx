@@ -57,7 +57,6 @@ export default function ScannerAuthGate({
   const [signedIn, setSignedIn] = useState(false);
   const [recovering, setRecovering] = useState(false);
   const [attempt, setAttempt] = useState(0);
-
   useEffect(() => {
     let cancelled = false;
     const settle = (sessionPresent: boolean, transient: boolean) => {

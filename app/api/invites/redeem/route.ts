@@ -1,3 +1,4 @@
+import { unfinishedSignupReason } from '@/lib/account/signupServer';
 import { adminClient, bearerUser } from '@/lib/supabase/serverAuth';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
@@ -59,6 +60,13 @@ export async function POST(request: Request) {
   if (!user) return Response.json({ error: 'Sign in first.' }, { status: 401 });
   const admin = adminClient();
   if (!admin) return Response.json({ error: 'Invites are unavailable until the server key is set.' }, { status: 503 });
+  const unfinished = await unfinishedSignupReason(admin, user.id);
+  if (unfinished === 'underage') {
+    return Response.json({ error: 'You must be 18 or older to create an account. Parents can add a child\'s Cabinet inside their own account.' }, { status: 403 });
+  }
+  if (unfinished) {
+    return Response.json({ error: 'Finish your birthday and agree to the Terms & Conditions and Privacy Policy before this invite can be used.' }, { status: 403 });
+  }
   const body = await request.json().catch(() => ({})) as RedeemBody;
   const token = typeof body.token === 'string' ? body.token.trim() : '';
   if (!token) return Response.json({ error: 'Missing invite.' }, { status: 400 });
