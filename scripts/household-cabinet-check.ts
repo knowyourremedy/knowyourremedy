@@ -19,8 +19,11 @@ assert(ownerCabinetName('You') === null, 'the placeholder name stays My Cabinet'
 assert(ownerCabinetName('Ray') === 'Ray', 'a chosen owner name is kept');
 assert(ownerCabinetName('') === null, 'a cleared owner name stays My Cabinet');
 const cabinetScreen = readFileSync('components/scan/CabinetScreen.tsx', 'utf8');
-assert(cabinetScreen.includes('EditOwnerCabinet'), 'the owner Cabinet can be renamed from Cabinet');
-assert(cabinetScreen.includes("relationship === 'self'"), 'the owner Edit control is on the self Cabinet');
+const switcherHost = readFileSync('components/account/CabinetSwitcherHost.tsx', 'utf8');
+assert(switcherHost.includes('EditOwnerCabinet'), 'the owner Cabinet can be renamed from the shared switcher');
+assert(switcherHost.includes("relationship === 'self'"), 'the owner Edit control is on the self Cabinet');
+assert(cabinetScreen.includes("openProfileSwitcher('cabinet')"), 'the Cabinet title opens the shared switcher');
+assert(!cabinetScreen.includes('>Edit</button>') || cabinetScreen.includes('setEditDog(true)'), 'the Cabinet title no longer carries the owner Edit button');
 const ownerRename = readFileSync('lib/account/familyStore.ts', 'utf8');
 assert(ownerRename.includes('renameOwnerCabinet'), 'clearing the owner name writes the You placeholder');
 assert(ownerRename.includes('OWNER_PLACEHOLDER_NAME'), 'the owner placeholder stays You');

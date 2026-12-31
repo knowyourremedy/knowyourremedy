@@ -54,7 +54,7 @@ export function ChildAgeAlert({ guard, limit }: { guard: ChildAgeGuard; limit: L
       </div>
       <button
         type="button"
-        onClick={openProfileSwitcher}
+        onClick={() => openProfileSwitcher('name')}
         style={{
           alignSelf: 'flex-start',
           background: '#fff',

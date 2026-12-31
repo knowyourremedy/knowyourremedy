@@ -33,6 +33,8 @@ import {
 } from '@/lib/scan-preview/previewStorage';
 import { useSearchIndex } from '@/lib/search/useSearchIndex';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
+import CabinetSwitcherHost, { CabinetNamePill } from '@/components/account/CabinetSwitcherHost';
+import { CABINET_PILL_ROW_PX, openProfileSwitcher } from '@/lib/account/cabinetSwitcher';
 import { familyScanBlocked, refreshFamily } from '@/lib/account/familyStore';
 import { nextProfileId } from '@/lib/account/familyCabinet';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
@@ -171,11 +173,13 @@ export default function ScanPreviewApp({
   const start = initialView;
   const [selectedId, setSelectedId] = useState(start?.item ?? '');
   const [tab, setTab] = useState<ChromeTab>(start?.tab ?? 'home');
+  const [dealsSubtab, setDealsSubtab] = useState<'clean' | 'cabinet'>('clean');
   const [dealHighlight, setDealHighlight] = useState<string | null>(start?.deal ?? null);
   const family = useFamilyProfiles();
   const activeDog = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'dog') ?? null;
   const activeChild = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'child') ?? null;
   const childGuard = childAgeGuard(activeChild);
+  const activeProfile = family.profiles.find((profile) => profile.id === family.activeId) ?? null;
   useEffect(() => {
     if (!family.ready || family.loadFailed) return;
     try {
@@ -212,6 +216,7 @@ export default function ScanPreviewApp({
   const pendingDogNotice = activeDog && !activeDog.dog_notice_ack_at && sessionDogAck !== activeDog.id ? activeDog : null;
   const [inviteAddDog, setInviteAddDog] = useState(false);
   const [cabinetSheetOpen, setCabinetSheetOpen] = useState(false);
+  const [switcherSheetOpen, setSwitcherSheetOpen] = useState(false);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
   const [masterCheckedToken, setMasterCheckedToken] = useState<string | null>(null);
@@ -243,6 +248,12 @@ export default function ScanPreviewApp({
   const [scopeOverride, setScopeOverride] = useState(false);
   const missSerial = useRef(0);
   const [cameraOpen, setCameraOpen] = useState(false);
+  const pillShows = Boolean(
+    !cameraOpen
+    && family.profiles.length >= 2
+    && activeProfile
+    && (tab === 'home' || (tab === 'deals' && dealsSubtab === 'cabinet')),
+  );
   const [lookupBusy, setLookupBusy] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [productMissing, setProductMissing] = useState(false);
@@ -762,7 +773,10 @@ export default function ScanPreviewApp({
   }
 
   function goTab(next: ChromeTab) {
-    if (next !== 'deals') setDealHighlight(null);
+    if (next !== 'deals') {
+      setDealHighlight(null);
+      setDealsSubtab('clean');
+    }
     stripPreviewId();
     setTab(next);
     setProductOpen(false);
@@ -1103,10 +1117,33 @@ export default function ScanPreviewApp({
           flexDirection: 'column',
           position: 'relative',
         }}>
+          {!cameraOpen && pillShows && activeProfile ? (
+            <div style={{
+              height: CABINET_PILL_ROW_PX,
+              display: 'flex',
+              alignItems: 'center',
+              padding: '0 10px',
+              background: CANVAS,
+              boxSizing: 'border-box',
+              flexShrink: 0,
+            }}>
+              <CabinetNamePill
+                profile={activeProfile}
+                naming={tab === 'home' ? 'name' : 'cabinet'}
+                onOpen={() => openProfileSwitcher(tab === 'home' ? 'name' : 'cabinet')}
+              />
+            </div>
+          ) : null}
           {!cameraOpen ? <AppHeader isMaster={isMasterUser} active={tab} dog={Boolean(activeDog)} /> : null}
           <FeedbackSheet />
-          {!cameraOpen && activeDog ? <DogStrip dogName={activeDog.name} /> : null}
-          {!cameraOpen && !activeDog && childGuard ? <ChildStrip name={childGuard.name} age={childGuard.age} guard={childGuard} /> : null}
+          <CabinetSwitcherHost
+            naming={tab === 'home' ? 'name' : 'cabinet'}
+            savedCounts={cabinetSavedCounts}
+            masterExempt={isMasterUser}
+            onBlockingChange={setSwitcherSheetOpen}
+          />
+          {!cameraOpen && activeDog && !pillShows ? <DogStrip dogName={activeDog.name} /> : null}
+          {!cameraOpen && !activeDog && childGuard && !pillShows ? <ChildStrip name={childGuard.name} age={childGuard.age} guard={childGuard} /> : null}
           <div style={{
             flex: 1,
             overflow: cameraOpen || productOpen || instantOpen || screenshotOpen || tab === 'search' ? 'hidden' : 'auto',
@@ -1312,12 +1349,15 @@ export default function ScanPreviewApp({
               ) : liveDeals ? (
                 <DealsLiveScreen
                   visible
-                  cabinetIds={activeDog ? visibleCabinetIds.filter((id) => isDogRecordId(id)) : cabinetIds}
+                  cabinetIds={visibleCabinetIds.filter((id) => activeDog ? isDogRecordId(id) : !isDogRecordId(id))}
+                  loadCabinetIds={cabinetIds.filter((id) => activeDog ? isDogRecordId(id) : !isDogRecordId(id))}
                   scanned={(activeDog ? presentDogScans(scanned.filter((item) => isDogRecordId(item.id)), dogWeight) : scanned).map((item) => ({ id: item.id, verdict: item.verdict }))}
                   searchQuery={searchState.query}
                   highlightId={dealHighlight}
                   dog={Boolean(activeDog)}
                   dogWeight={dogWeight}
+                  switchKey={family.activeId}
+                  onSubtabChange={setDealsSubtab}
                   onOpenProduct={(id) => {
                     setDealHighlight(null);
                     selectProduct(id);
@@ -1418,7 +1458,7 @@ export default function ScanPreviewApp({
             </div>
           </div>
 
-          {(tab === 'history' || tab === 'cabinet') && !needsProfilePick && !productOpen && !cameraOpen && !photoOpen && !instantOpen && !screenshotOpen && !cabinetSheetOpen && !inviteAddDog && !addFromSave && !savePickId && (
+          {(tab === 'history' || tab === 'cabinet') && !needsProfilePick && !productOpen && !cameraOpen && !photoOpen && !instantOpen && !screenshotOpen && !cabinetSheetOpen && !switcherSheetOpen && !inviteAddDog && !addFromSave && !savePickId && (
             <button
               type="button"
               aria-label="Tap to scan"
