@@ -2118,7 +2118,7 @@
         "risks": [
           "Pet Poison Helpline and the Merck Veterinary Manual warn that excess zinc can cause stomach upset and red blood cell damage (hemolytic anemia) in dogs."
         ],
-        "why": "Pet Poison Helpline notes a dose warning (zinc poisoning (coins, metal, ointments); excess zinc toxic). AAFCO Dog Food Nutrient Profiles list this as an essential nutrient for dogs with a minimum requirement. The EU Feed Register lists this ingredient (EU Reg 2024/265: zinc(II)-betaine complex authorised for all animal species except aquatic animals in marine aquaculture). The National Research Council (NRC) publishes a daily recommended allowance for dogs. FEDIAF's 2025 Nutritional Guidelines recognize this as an essential nutrient for dogs. EFSA's FEEDAP panel (in OpenFoodTox 3.0) evaluated this for dogs (zinc chelate of methionine sulphate is safe up to the authorised zinc maximum of 200 mg Zn/kg complete feed for dogs and cats).",
+        "why": "Zinc is an essential mineral for dogs, and AAFCO, FEDIAF, and the NRC list it as a required nutrient. Pet Poison Helpline's zinc poisoning cases are from swallowed coins, metal, or ointments, not from ordinary supplement doses, and excess zinc is a dose warning rather than a reason to lower the Clean grade.",
         "doseNote": "Pet Poison Helpline and the Merck Veterinary Manual warn that excess zinc is toxic to dogs, and FEDIAF lists an EU legal maximum of 22.7 mg per 100 grams of dry dog food.",
         "opacityNote": null,
         "flagNote": null,
@@ -2653,7 +2653,7 @@
         "risks": [
           "ASPCA notes that while small amounts of coconut oil are unlikely to cause serious harm, the high fat content can cause stomach upset and diarrhea in dogs."
         ],
-        "why": "ASPCA notes a dose warning (small amounts of coconut and coconut oil are not likely to cause serious harm; fat can cause stomach upset and diarrhea. AAFCO Chapter 6 defines it as an accepted animal feed ingredient (Vegetable Fat, or Oil: oil extracted from seeds or fruits commonly processed for edible purposes; the specific oil must be named correctly (this oil is not named individually).))",
+        "why": "Coconut oil is fine for dogs in the small amounts used in supplements, and ASPCA says small amounts of coconut and coconut oil are not likely to cause serious harm. Only larger amounts of fat are what upset the stomach and cause loose stools, and AAFCO Chapter 6 accepts named vegetable oils as feed ingredients.",
         "doseNote": "ASPCA notes that small amounts of coconut and coconut oil are unlikely to cause serious harm, but the high fat content can trigger stomach upset and diarrhea in dogs.",
         "opacityNote": null,
         "flagNote": null,
@@ -9536,7 +9536,7 @@
           "EFSA FEEDAP (2021) concluded ginkgo leaf dry extract cannot be considered safe for dogs due to insufficient characterization and carcinogenicity signals in NTP studies of a comparable extract.",
           "Large ingestions can cause stomach upset, agitation, and seizures in dogs."
         ],
-        "why": "In 2021, the European Food Safety Authority (EFSA FEEDAP, via OpenFoodTox) concluded that ginkgo leaf dry extract cannot be considered safe for cats and dogs because of insufficient characterization and potential carcinogenicity signals in National Toxicology Program studies of a comparable extract. The Merck Veterinary Manual also notes that large ingestions can cause gastrointestinal signs, agitation, and seizures. Although the Great Britain Register of Feed Additives lists ginkgo biloba as a feed flavoring, EFSA's dog-specific safety flag and Merck's toxicity warning warrant a dose note.",
+        "why": "EFSA's animal-feed panel said in 2021 that ginkgo leaf dry extract cannot be considered safe for dogs, because the extract was not fully characterized and a similar extract showed cancer signals in National Toxicology Program studies. That one counted regulator flag is why ginkgo is Usable rather than Clean.",
         "doseNote": "The Merck Veterinary Manual notes that large ingestions can cause stomach upset, agitation, and seizures in dogs.",
         "opacityNote": null,
         "flagNote": null,
@@ -22874,7 +22874,7 @@
         "role": "Aromatic culinary grass",
         "whatItIs": "Lemongrass (Cymbopogon citratus) is an aromatic grass used in small amounts in dog flea-and-tick and flavor blends.",
         "risks": [],
-        "why": "ASPCA lists lemon grass as toxic to dogs (stomach upset). AAFCO lists lemongrass among spices and natural seasonings accepted for animal food. Lemongrass is a plant ingredient, and for plant ingredients one flag does not lower the grade, so lemongrass is Clean and the ASPCA flag is shown as a note.",
+        "why": "AAFCO lists lemongrass among spices and seasonings accepted for animal food, so the dog plant rule keeps it Clean. ASPCA lists lemon grass as toxic to dogs, with stomach upset, and that lone poison-control flag stays a note on this tab rather than a lower grade.",
         "doseNote": null,
         "opacityNote": null,
         "flagNote": {
@@ -28112,7 +28112,7 @@
         "risks": [
           "EFSA's FAF Panel (2022) reported consistent adverse effects of oral sulfites on the central nervous system in mammal (rat) studies, and sulfites destroy vitamin B1 (thiamine), which is why FDA prohibits their use in meats or foods recognized as a source of vitamin B1."
         ],
-        "why": "Sodium metabisulfite is Usable. FDA (21 CFR 582.3766) and AAFCO Chapter 6 list it as GRAS in animal feed with a restriction against use in meats or vitamin B1 sources, while EFSA FAF (2022) reported adverse central nervous system effects of oral sulfites in mammal studies. With no counted dog source explicitly clearing it as dog-safe, that EFSA finding carries over as a lone additive flag, setting the grade to Usable.",
+        "why": "FDA and AAFCO allow sodium metabisulfite in animal feed, except in meat or foods that supply vitamin B1. EFSA's 2022 review found oral sulfites caused nervous-system harm in rat studies, and that carried-over mammal finding is the one flag that makes this preservative Usable.",
         "doseNote": null,
         "opacityNote": null,
         "flagNote": null,
@@ -28284,7 +28284,7 @@
         "risks": [
           "Propylene glycol is banned in cat food because cats are uniquely sensitive to Heinz body blood changes, and Merck Veterinary Manual notes very large overdoses (~9 mL/kg) can be toxic, but counted sources find typical dog-food levels safe for dogs."
         ],
-        "why": "Propylene glycol is Clean for dogs because counted dog safety authorities clear it for canine use: JECFA (Series 5) cites a 2-year beagle feeding study at 2 g/kg/day with no adverse effect, and AAFCO Chapter 6 / FDA (21 CFR 582.1666; 21 CFR 589.1001) lists it as GRAS in animal feed except cat food.",
+        "why": "Propylene glycol is Clean for dogs: JECFA cites a two-year beagle study at 2 g/kg a day with no adverse effect, and FDA and AAFCO list it as allowed in animal feed except cat food. Merck notes dogs tolerate it far better than cats, and harm shows up only after a large accidental swallow.",
         "doseNote": "Merck Veterinary Manual notes dogs tolerate propylene glycol far better than cats, with toxicity occurring only at large accidental ingestions (~9 mL/kg).",
         "opacityNote": null,
         "flagNote": null,
