@@ -871,11 +871,9 @@ export default function DealsLiveScreen({
     if (!dog && loadedRef.current && loadedRef.current.dog === false) return undefined;
     let cancel = false;
     const dogSwitch = dog || loadedRef.current?.dog === true;
-    if (dogSwitch) {
+    if (dogSwitch && !hold) {
       setReady(false);
       setLoading(true);
-      setHold(null);
-      loadedRef.current = null;
     }
     const load = dog ? loadActiveDogDeals() : loadActiveDeals();
     void load.then(async (loaded) => {

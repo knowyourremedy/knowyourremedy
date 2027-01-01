@@ -35,7 +35,7 @@ import { useSearchIndex } from '@/lib/search/useSearchIndex';
 import { useFamilyProfiles } from '@/components/account/FamilyProfileControls';
 import CabinetSwitcherHost, { CabinetNamePill } from '@/components/account/CabinetSwitcherHost';
 import { CABINET_PILL_ROW_PX, openProfileSwitcher } from '@/lib/account/cabinetSwitcher';
-import { familyScanBlocked, refreshFamily } from '@/lib/account/familyStore';
+import { clearFamilySession, familyScanBlocked, refreshFamily, storedDogProfileId } from '@/lib/account/familyStore';
 import { nextProfileId } from '@/lib/account/familyCabinet';
 import { chooseFamilyProfile } from '@/lib/account/familyStore';
 import { startAccountSync } from '@/lib/account/syncCabinetHistory';
@@ -90,7 +90,18 @@ function warmQuietly(load: () => Promise<unknown>) {
 
 const loadSearchScreen = memoizeScreenLoader(() => import('./SearchScreen'));
 const loadHistoryScreen = memoizeScreenLoader(() => import('./HistoryScreen'));
-const loadCabinetScreen = memoizeScreenLoader(() => import('./CabinetScreen'));
+const loadCabinetScreen = memoizeScreenLoader(async () => {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      return await import('./CabinetScreen');
+    } catch (error) {
+      lastError = error;
+      await new Promise((resolve) => window.setTimeout(resolve, 250 * (attempt + 1)));
+    }
+  }
+  throw lastError;
+});
 const loadPostScanProductScreen = memoizeScreenLoader(() => import('./PostScanProductScreen'));
 const loadDealsLiveScreen = memoizeScreenLoader(() => import('./DealsLiveScreen'));
 const loadDealsBannerScreen = memoizeScreenLoader(() => import('./DealsBannerScreen'));
@@ -182,14 +193,23 @@ export default function ScanPreviewApp({
   useEffect(() => {
     if (!family.ready || family.loadFailed) return;
     try {
-      if (activeDog) window.sessionStorage.setItem('kyr_dog_profile_id', activeDog.id);
-      else window.sessionStorage.removeItem('kyr_dog_profile_id');
+      if (activeDog) {
+        window.localStorage.setItem('kyr_dog_profile_id', activeDog.id);
+        window.sessionStorage.setItem('kyr_dog_profile_id', activeDog.id);
+      } else {
+        window.localStorage.removeItem('kyr_dog_profile_id');
+        window.sessionStorage.removeItem('kyr_dog_profile_id');
+      }
     } catch {
       // The dog grade route still checks the profile on the server.
     }
   }, [activeDog, family.ready, family.loadFailed]);
   const dogWeight = activeDog?.weight_lbs ?? null;
   const [dogCatalogLoaded, setDogCatalogLoaded] = useState(false);
+  const [cabinetChunkReady, setCabinetChunkReady] = useState(false);
+  const [screenProfileId, setScreenProfileId] = useState<string | null>(null);
+  const [shownTab, setShownTab] = useState<ChromeTab>(start?.tab ?? 'home');
+  const [switchOverlay, setSwitchOverlay] = useState(false);
   const dogSearchRecords = useMemo(
     () => (dogCatalogLoaded ? dogProducts().map((product) => dogProductRecord(product, dogWeight)) : []),
     [dogCatalogLoaded, dogWeight],
@@ -201,15 +221,70 @@ export default function ScanPreviewApp({
   const [dogInvite, setDogInvite] = useState<{ name: string; brand: string; imageUrl: string | null } | null>(null);
   useEffect(() => {
     if (!activeDog && !dogInvite) return;
-    void loadDogCatalog().then(() => {
-      setDogCatalogLoaded(true);
-      setExtra((current) => {
-        const next = new Map(current);
-        for (const product of dogProducts()) next.set(`dog:${product.id}`, dogProductRecord(product, dogWeight));
-        return next;
-      });
-    }).catch(() => setDogCatalogLoaded(false));
+    let cancelled = false;
+    const load = async () => {
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+          await loadDogCatalog();
+          if (cancelled) return;
+          setDogCatalogLoaded(true);
+          setExtra((current) => {
+            const next = new Map(current);
+            for (const product of dogProducts()) next.set(`dog:${product.id}`, dogProductRecord(product, dogWeight));
+            return next;
+          });
+          return;
+        } catch {
+          await new Promise((resolve) => window.setTimeout(resolve, 250 * (attempt + 1)));
+        }
+      }
+      if (!cancelled) setDogCatalogLoaded(false);
+    };
+    void load();
+    return () => {
+      cancelled = true;
+    };
   }, [activeDog, dogInvite, dogWeight]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadCabinetScreen().then(() => {
+      if (!cancelled) setCabinetChunkReady(true);
+    }).catch(() => {
+      if (!cancelled) setCabinetChunkReady(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!family.ready || !family.activeId) return;
+    if (activeDog && !dogCatalogLoaded && screenProfileId) return;
+    setScreenProfileId(family.activeId);
+  }, [family.ready, family.activeId, activeDog, dogCatalogLoaded, screenProfileId]);
+
+  useEffect(() => {
+    if (tab === 'cabinet' && !cabinetChunkReady) return;
+    setShownTab(tab);
+  }, [tab, cabinetChunkReady]);
+
+  const screenProfile = family.profiles.find((profile) => profile.id === screenProfileId) ?? null;
+  const heldDog = screenProfileId ? (screenProfile?.relationship === 'dog' ? screenProfile : null) : activeDog;
+  const heldDogWeight = heldDog?.weight_lbs ?? null;
+  const switchPending = Boolean(
+    (family.activeId && screenProfileId && family.activeId !== screenProfileId)
+    || (tab === 'cabinet' && shownTab !== 'cabinet'),
+  );
+
+  useEffect(() => {
+    if (!switchPending) {
+      setSwitchOverlay(false);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => setSwitchOverlay(true), 200);
+    return () => window.clearTimeout(timer);
+  }, [switchPending]);
   const hasDogProfile = family.profiles.some((profile) => profile.relationship === 'dog');
   const [sessionDogAck, setSessionDogAck] = useState<string | null>(null);
   const pendingDogNotice = activeDog && !activeDog.dog_notice_ack_at && sessionDogAck !== activeDog.id ? activeDog : null;
@@ -669,7 +744,7 @@ export default function ScanPreviewApp({
   function dogProfileStillLoading(): boolean {
     if (!family.ready || familyScanBlocked(family)) return true;
     try {
-      const storedDog = window.sessionStorage.getItem('kyr_dog_profile_id');
+      const storedDog = storedDogProfileId();
       if (storedDog && !family.profiles.some((profile) => profile.id === storedDog)) return true;
     } catch {
       // A blocked session store should not start a human scan over a dog profile.
@@ -943,13 +1018,22 @@ export default function ScanPreviewApp({
   const defaultId = defaultCabinetId(family.profiles);
   const dogCabinetIds = family.profiles.filter((profile) => profile.relationship === 'dog').map((profile) => profile.id);
   const activeCabinetId = family.activeId ?? defaultId;
+  const screenCabinetId = screenProfileId ?? activeCabinetId;
   const visibleCabinetIds = useMemo(
     () => cabinetIds.filter((id) => itemInCabinet(id, activeCabinetId, defaultId, cabinetLinks, dogCabinetIds)),
     [cabinetIds, activeCabinetId, defaultId, cabinetLinks, dogCabinetIds],
   );
+  const screenVisibleCabinetIds = useMemo(
+    () => cabinetIds.filter((id) => itemInCabinet(id, screenCabinetId, defaultId, cabinetLinks, dogCabinetIds)),
+    [cabinetIds, screenCabinetId, defaultId, cabinetLinks, dogCabinetIds],
+  );
   const visibleSavedScans = useMemo(
     () => savedScans.filter((scan) => itemInCabinet(scan.id, activeCabinetId, defaultId, cabinetLinks, dogCabinetIds) && (activeDog ? isDogRecordId(scan.id) : !isDogRecordId(scan.id))),
     [savedScans, activeCabinetId, defaultId, cabinetLinks, activeDog, dogCabinetIds],
+  );
+  const screenVisibleSavedScans = useMemo(
+    () => savedScans.filter((scan) => itemInCabinet(scan.id, screenCabinetId, defaultId, cabinetLinks, dogCabinetIds) && (heldDog ? isDogRecordId(scan.id) : !isDogRecordId(scan.id))),
+    [savedScans, screenCabinetId, defaultId, cabinetLinks, heldDog, dogCabinetIds],
   );
   const cabinetSavedCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -990,6 +1074,7 @@ export default function ScanPreviewApp({
       void registerThisDevice(accessToken).then((result) => {
         if (cancelled) return;
         if (result.signedOut) {
+          clearFamilySession();
           void supabase.auth.signOut({ scope: 'local' });
           return;
         }
@@ -1141,8 +1226,23 @@ export default function ScanPreviewApp({
             masterExempt={isMasterUser}
             onBlockingChange={setSwitcherSheetOpen}
           />
-          {!cameraOpen && !instantOpen && activeDog && !pillShows ? <DogStrip dogName={activeDog.name} /> : null}
-          {!cameraOpen && !instantOpen && !activeDog && childGuard && !pillShows ? <ChildStrip name={childGuard.name} age={childGuard.age} guard={childGuard} /> : null}
+          {!cameraOpen && !instantOpen && heldDog && !pillShows ? <DogStrip dogName={heldDog.name} /> : null}
+          {!cameraOpen && !instantOpen && !heldDog && childGuard && !pillShows ? <ChildStrip name={childGuard.name} age={childGuard.age} guard={childGuard} /> : null}
+          {switchOverlay ? (
+            <div
+              aria-busy="true"
+              aria-label="Loading"
+              style={{
+                position: 'absolute',
+                inset: 0,
+                zIndex: 45,
+                background: 'rgba(250,247,242,0.72)',
+                display: 'flex',
+              }}
+            >
+              <BrandLoadingScreen fill />
+            </div>
+          ) : null}
           <div style={{
             flex: 1,
             overflow: cameraOpen || productOpen || instantOpen || screenshotOpen || tab === 'search' ? 'hidden' : 'auto',
@@ -1280,7 +1380,7 @@ export default function ScanPreviewApp({
                   setDogInvite({ name, brand: brand ?? '', imageUrl: null });
                 }}
               />
-            ) : tab === 'home' ? (
+            ) : shownTab === 'home' ? (
               photoOpen && (storeBarcode || missCode) ? (
                 <PhotoSubmitScreen
                   upc={storeBarcode ? '' : missCode ?? ''}
@@ -1349,20 +1449,20 @@ export default function ScanPreviewApp({
                   dog={Boolean(activeDog)}
                 />
               )
-            ) : tab === 'deals' ? (
+            ) : shownTab === 'deals' ? (
               !dealsAccessReady ? (
                 <BrandLoadingScreen fill />
               ) : liveDeals ? (
                 <DealsLiveScreen
                   visible
-                  cabinetIds={visibleCabinetIds.filter((id) => activeDog ? isDogRecordId(id) : !isDogRecordId(id))}
-                  loadCabinetIds={cabinetIds.filter((id) => activeDog ? isDogRecordId(id) : !isDogRecordId(id))}
-                  scanned={(activeDog ? presentDogScans(scanned.filter((item) => isDogRecordId(item.id)), dogWeight) : scanned).map((item) => ({ id: item.id, verdict: item.verdict }))}
+                  cabinetIds={screenVisibleCabinetIds.filter((id) => heldDog ? isDogRecordId(id) : !isDogRecordId(id))}
+                  loadCabinetIds={cabinetIds.filter((id) => heldDog ? isDogRecordId(id) : !isDogRecordId(id))}
+                  scanned={(heldDog ? presentDogScans(scanned.filter((item) => isDogRecordId(item.id)), heldDogWeight) : scanned).map((item) => ({ id: item.id, verdict: item.verdict }))}
                   searchQuery={searchState.query}
                   highlightId={dealHighlight}
-                  dog={Boolean(activeDog)}
-                  dogWeight={dogWeight}
-                  switchKey={family.activeId}
+                  dog={Boolean(heldDog)}
+                  dogWeight={heldDogWeight}
+                  switchKey={screenProfileId}
                   onOpenProduct={(id) => {
                     setDealHighlight(null);
                     selectProduct(id);
@@ -1371,12 +1471,12 @@ export default function ScanPreviewApp({
               ) : (
                 <DealsBannerScreen onOpenSearch={() => goTab('search')} />
               )
-            ) : tab === 'history' ? (
+            ) : shownTab === 'history' ? (
               <HistoryScreen
-                viewed={viewedEntries.filter((entry) => activeDog ? isDogRecordId(entry.id) : !isDogRecordId(entry.id))}
+                viewed={viewedEntries.filter((entry) => heldDog ? isDogRecordId(entry.id) : !isDogRecordId(entry.id))}
                 findRecord={findRecord}
-                scanned={activeDog ? presentDogScans(scanned.filter((item) => isDogRecordId(item.id)), dogWeight) : scanned.filter((item) => !isDogRecordId(item.id))}
-                dogWeightLbs={dogWeight}
+                scanned={heldDog ? presentDogScans(scanned.filter((item) => isDogRecordId(item.id)), heldDogWeight) : scanned.filter((item) => !isDogRecordId(item.id))}
+                dogWeightLbs={heldDogWeight}
                 catalog={catalog.records}
                 savedScanIds={savedScanIds}
                 cabinetIds={cabinetIds}
@@ -1387,9 +1487,9 @@ export default function ScanPreviewApp({
                 showDeals={liveDeals}
                 onSeeDeal={seeOnDeal}
               />
-            ) : tab === 'search' ? (
+            ) : shownTab === 'search' ? (
               <div style={{ flex: 1, minHeight: 0, height: '100%', width: '100%', maxWidth: '100%', minWidth: 0, overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
-                {activeDog ? <SearchScreen
+                {heldDog && dogCatalogLoaded ? <SearchScreen
                   records={dogSearchRecords}
                   categories={dogSearchCategories}
                   status={dogCatalogLoaded ? 'ready' : 'loading'}
@@ -1404,7 +1504,7 @@ export default function ScanPreviewApp({
                   cabinetIds={cabinetIds}
                   onToggleCabinet={handleToggleSaved}
                   dogMode
-                  dogWeightLbs={dogWeight}
+                  dogWeightLbs={heldDogWeight}
                 /> : <SearchScreen
                   records={catalog.records}
                   categories={catalog.categories}
@@ -1424,11 +1524,11 @@ export default function ScanPreviewApp({
             ) : (
               <CabinetScreen
                 key={cabinetLandKey}
-                saved={cabinetRecords.filter((record) => visibleCabinetIds.includes(record.id) && (activeDog ? isDogRecordId(record.id) : !isDogRecordId(record.id)))}
-                savedScans={visibleSavedScans}
+                saved={cabinetRecords.filter((record) => screenVisibleCabinetIds.includes(record.id) && (heldDog ? isDogRecordId(record.id) : !isDogRecordId(record.id)))}
+                savedScans={screenVisibleSavedScans}
                 savedCounts={cabinetSavedCounts}
                 catalog={catalog.records}
-                profileName={ownerCabinetName(family.profiles.find((profile) => profile.id === family.activeId)?.name) ?? (family.profiles.find((profile) => profile.id === family.activeId)?.relationship === 'self' ? null : family.profiles.find((profile) => profile.id === family.activeId)?.name ?? null)}
+                profileName={ownerCabinetName((screenProfile ?? activeProfile)?.name) ?? ((screenProfile ?? activeProfile)?.relationship === 'self' ? null : (screenProfile ?? activeProfile)?.name ?? null)}
                 masterExempt={isMasterUser}
                 onToggleSaved={handleToggleSaved}
                 onMoveToCabinet={(id) => {
@@ -1436,7 +1536,7 @@ export default function ScanPreviewApp({
                   setSavePickId(id);
                 }}
                 profileIds={family.profiles.map((profile) => profile.id)}
-                activeProfileId={family.activeId}
+                activeProfileId={screenProfileId}
                 onSwitchProfile={(direction) => {
                   if (!family.activeId) return;
                   chooseFamilyProfile(nextProfileId(family.profiles.map((profile) => profile.id), family.activeId, direction));
@@ -1598,6 +1698,7 @@ export default function ScanPreviewApp({
               oldestLabel={deviceBlock}
               onCancel={() => {
                 setDeviceBlock(null);
+                clearFamilySession(family.userId);
                 void signOutThisDevice();
               }}
               onContinue={() => {

@@ -51,7 +51,15 @@ function emit() {
 
 function readStored(userId: string): string | null {
   try {
-    return window.sessionStorage.getItem(activeProfileStorageKey(userId));
+    const key = activeProfileStorageKey(userId);
+    const local = window.localStorage.getItem(key);
+    if (local) return local;
+    const session = window.sessionStorage.getItem(key);
+    if (session) {
+      window.localStorage.setItem(key, session);
+      return session;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -64,25 +72,46 @@ function dogFlagStorageKey(userId: string): string {
 function writeStored(userId: string, profileId: string | null, relationship?: string | null) {
   try {
     const key = activeProfileStorageKey(userId);
-    if (profileId) window.sessionStorage.setItem(key, profileId);
-    else window.sessionStorage.removeItem(key);
+    if (profileId) {
+      window.localStorage.setItem(key, profileId);
+      window.sessionStorage.setItem(key, profileId);
+    } else {
+      window.localStorage.removeItem(key);
+      window.sessionStorage.removeItem(key);
+    }
     if (profileId && relationship === 'dog') {
+      window.localStorage.setItem(dogFlagStorageKey(userId), '1');
+      window.localStorage.setItem('kyr_dog_profile_id', profileId);
       window.sessionStorage.setItem(dogFlagStorageKey(userId), '1');
       window.sessionStorage.setItem('kyr_dog_profile_id', profileId);
     } else {
+      window.localStorage.removeItem(dogFlagStorageKey(userId));
       window.sessionStorage.removeItem(dogFlagStorageKey(userId));
-      if (!profileId || relationship !== 'dog') window.sessionStorage.removeItem('kyr_dog_profile_id');
+      if (!profileId || relationship !== 'dog') {
+        window.localStorage.removeItem('kyr_dog_profile_id');
+        window.sessionStorage.removeItem('kyr_dog_profile_id');
+      }
     }
   } catch {
-    // Private mode can block session storage. The picker can ask again.
+    // Private mode can block storage. The owner Cabinet opens until a choice can be saved.
+  }
+}
+
+export function storedDogProfileId(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return window.localStorage.getItem('kyr_dog_profile_id') || window.sessionStorage.getItem('kyr_dog_profile_id');
+  } catch {
+    return null;
   }
 }
 
 export function storedActiveProfileIsDog(userId: string | null): boolean {
   if (!userId) return false;
   try {
+    if (window.localStorage.getItem(dogFlagStorageKey(userId)) === '1') return true;
     if (window.sessionStorage.getItem(dogFlagStorageKey(userId)) === '1') return true;
-    const storedDog = window.sessionStorage.getItem('kyr_dog_profile_id');
+    const storedDog = storedDogProfileId();
     const stored = readStored(userId);
     return Boolean(storedDog && stored && storedDog === stored);
   } catch {
@@ -118,17 +147,22 @@ export function writeCabinetScope(userId: string | null, scope: CabinetScope) {
 
 export function clearFamilySession(userId?: string | null) {
   try {
-    const dropKey = (key: string) => window.sessionStorage.removeItem(key);
+    const dropKey = (key: string) => {
+      window.sessionStorage.removeItem(key);
+      window.localStorage.removeItem(key);
+    };
     if (userId) {
       dropKey(activeProfileStorageKey(userId));
       dropKey(cabinetScopeStorageKey(userId));
       dropKey(dogFlagStorageKey(userId));
       dropKey('kyr_dog_profile_id');
     } else {
-      const drop: string[] = [];
-      for (let index = 0; index < window.sessionStorage.length; index += 1) {
-        const key = window.sessionStorage.key(index);
-        if (key?.startsWith('kyr_active_family_profile:') || key?.startsWith('kyr_cabinet_scope:') || key?.startsWith('kyr_active_family_is_dog:') || key === 'kyr_dog_profile_id') drop.push(key);
+      const drop = new Set<string>();
+      for (const store of [window.sessionStorage, window.localStorage]) {
+        for (let index = 0; index < store.length; index += 1) {
+          const key = store.key(index);
+          if (key?.startsWith('kyr_active_family_profile:') || key?.startsWith('kyr_cabinet_scope:') || key?.startsWith('kyr_active_family_is_dog:') || key === 'kyr_dog_profile_id') drop.add(key);
+        }
       }
       drop.forEach(dropKey);
     }
@@ -291,7 +325,7 @@ async function fetchFamilyProfiles(userId: string): Promise<{ profiles: FamilyPr
 async function refreshFamilyNow(userId: string | null, generation: number, attempt = 0): Promise<void> {
   if (proofFamilyHold) return;
   if (!userId) {
-    if (generation === loadGeneration) clearFamilySession(snapshot.userId);
+    // A brief empty auth read must not forget the Cabinet. Real sign-out calls clearFamilySession.
     return;
   }
   const pending = fetchFamilyProfiles(userId);

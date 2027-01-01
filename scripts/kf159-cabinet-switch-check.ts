@@ -41,7 +41,7 @@ assert(host.includes("relationship !== 'self'"), 'Delete stays off the owner Cab
 assert(host.includes('EditOwnerCabinet'), 'owner Edit still opens the owner rename flow');
 assert(deals.includes('loadedRef'), 'human Deal$ keep the loaded snapshot for a Cabinet switch');
 assert(deals.includes('scrollTop = 0'), 'a Cabinet switch scrolls Deal$ to the top');
-assert(deals.includes('aria-label="Loading deal$"'), 'a dog switch shows a skeleton');
-assert(deals.includes('setHold(null)'), 'a dog switch clears the previous list before the new one loads');
+assert(deals.includes('aria-label="Loading deal$"'), 'Deal$ still has a loading label for a first load');
+assert(deals.includes('dogSwitch && !hold'), 'a dog switch keeps the current Deal$ list while the next list loads');
 
 console.log('kf159 cabinet switch check ok');

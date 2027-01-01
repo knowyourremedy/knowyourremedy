@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import AuthForm from '@/components/AuthForm';
 import BrandLoadingScreen from '@/components/BrandLoadingScreen';
+import { clearFamilySession } from '@/lib/account/familyStore';
 import { readSession } from '@/lib/account/readSession';
 import { supabase } from '@/lib/supabase';
 
@@ -89,6 +90,7 @@ export default function ScannerAuthGate({
 
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_OUT') {
+        clearFamilySession();
         writeHint(false);
         setSignedIn(false);
         setRecovering(false);

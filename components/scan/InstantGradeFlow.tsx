@@ -255,7 +255,7 @@ async function savePrivateInbox(
   body.set('ingredients', dataUrlToFile(photos.ingredients, 'ingredients.jpg'));
   if (photos.facts) body.set('facts', dataUrlToFile(photos.facts, 'facts.jpg'));
   if (dogMode) {
-    body.set('profileId', window.sessionStorage.getItem('kyr_dog_profile_id') ?? '');
+    body.set('profileId', window.localStorage.getItem('kyr_dog_profile_id') || window.sessionStorage.getItem('kyr_dog_profile_id') || '');
     await fetch('/api/dog/instant-grade', { method: 'POST', headers, body });
     return;
   }
