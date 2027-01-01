@@ -173,7 +173,6 @@ export default function ScanPreviewApp({
   const start = initialView;
   const [selectedId, setSelectedId] = useState(start?.item ?? '');
   const [tab, setTab] = useState<ChromeTab>(start?.tab ?? 'home');
-  const [dealsSubtab, setDealsSubtab] = useState<'clean' | 'cabinet'>('clean');
   const [dealHighlight, setDealHighlight] = useState<string | null>(start?.deal ?? null);
   const family = useFamilyProfiles();
   const activeDog = family.profiles.find((profile) => profile.id === family.activeId && profile.relationship === 'dog') ?? null;
@@ -252,7 +251,7 @@ export default function ScanPreviewApp({
     !cameraOpen
     && family.profiles.length >= 2
     && activeProfile
-    && (tab === 'home' || (tab === 'deals' && dealsSubtab === 'cabinet')),
+    && (tab === 'home' || tab === 'deals'),
   );
   const [lookupBusy, setLookupBusy] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
@@ -776,7 +775,6 @@ export default function ScanPreviewApp({
   function goTab(next: ChromeTab) {
     if (next !== 'deals') {
       setDealHighlight(null);
-      setDealsSubtab('clean');
     }
     stripPreviewId();
     setTab(next);
@@ -1365,7 +1363,6 @@ export default function ScanPreviewApp({
                   dog={Boolean(activeDog)}
                   dogWeight={dogWeight}
                   switchKey={family.activeId}
-                  onSubtabChange={setDealsSubtab}
                   onOpenProduct={(id) => {
                     setDealHighlight(null);
                     selectProduct(id);

@@ -24,8 +24,10 @@ const deals = readFileSync('components/scan/DealsLiveScreen.tsx', 'utf8');
 const cabinet = readFileSync('components/scan/CabinetScreen.tsx', 'utf8');
 const host = readFileSync('components/account/CabinetSwitcherHost.tsx', 'utf8');
 
-assert(app.includes('CabinetNamePill'), 'Scanner and Cabinet Deal$ render the name pill');
-assert(app.includes("tab === 'home' || (tab === 'deals' && dealsSubtab === 'cabinet')"), 'the pill stays off Clean Deal$, Search, History, and Cabinet');
+assert(app.includes('CabinetNamePill'), 'Scanner and Deal$ render the name pill');
+assert(app.includes("tab === 'home' || tab === 'deals'"), 'the pill shows on Scanner and the whole Deal$ tab');
+assert(!app.includes("tab === 'deals' && dealsSubtab === 'cabinet'"), 'the pill is no longer limited to Cabinet Deal$');
+assert(!/pillShows[\s\S]{0,180}tab === 'search'/.test(app), 'the pill stays off Search, History, and Cabinet');
 assert(app.includes('family.profiles.length >= 2'), 'the pill shows only with 2 or more Cabinets');
 assert(app.includes('!pillShows ? <DogStrip') || app.includes('activeDog && !pillShows'), 'the dog strip hides while the pill shows');
 assert(app.includes('dog={Boolean(activeDog)}'), 'the dog icon stays beside the logo');
