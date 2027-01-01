@@ -95,7 +95,7 @@ export default function HelpCenter() {
           'Content-Type': 'application/json',
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
-        body: JSON.stringify({ category, message, email, species: window.sessionStorage.getItem('kyr_dog_profile_id') ? 'dog' : 'human' }),
+        body: JSON.stringify({ category, message, email, species: (window.localStorage.getItem('kyr_dog_profile_id') || window.sessionStorage.getItem('kyr_dog_profile_id')) ? 'dog' : 'human' }),
       });
       const body = await response.json().catch(() => ({})) as { error?: string };
       if (!response.ok) {
