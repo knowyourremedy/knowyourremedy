@@ -10,32 +10,44 @@ import {
   unratedDogIngredientDetail,
   type ShopperGrade,
 } from '@/lib/scan-preview/ingredientDetail';
-import { summarizeIngredientSheet } from '@/lib/scan-preview/ingredientSheetSummary';
+import { presentIngredientSheet } from '@/lib/scan-preview/ingredientSheetSummary';
 
 const GOLD = '#c4a035';
 const GOLD_TEXT = '#6d5614';
 const INK = '#111111';
 const CHARCOAL = '#1F2937';
 
-function sheetTheme(grade: ShopperGrade): {
+function sheetTheme(grade: ShopperGrade, dogMode = false): {
   background: string;
+  hero: string;
   chipBackground: string;
   chipBorder: string;
   closeBorder: string;
+  button: string;
 } {
+  if (dogMode) {
+    return {
+      background: '#f4f7fa',
+      hero: '#e6edf2',
+      chipBackground: '#FFFFFF',
+      chipBorder: '#c9d6e0',
+      closeBorder: '#c9d6e0',
+      button: '#46627a',
+    };
+  }
   if (grade === 'Not clean') {
-    return { background: '#FCECEA', chipBackground: '#FFFFFF', chipBorder: '#EBCBC5', closeBorder: '#EBCBC5' };
+    return { background: '#FDF2F1', hero: '#FBDFDC', chipBackground: '#FFFFFF', chipBorder: '#EBCBC5', closeBorder: '#EBCBC5', button: '#2d4a3e' };
   }
   if (grade === 'Limited') {
-    return { background: '#F2E5D2', chipBackground: '#FFFCF7', chipBorder: '#D8C2A2', closeBorder: '#D8C2A2' };
+    return { background: '#F6EDE0', hero: '#F2E4CE', chipBackground: '#FFFCF7', chipBorder: '#D8C2A2', closeBorder: '#D8C2A2', button: '#2d4a3e' };
   }
   if (grade === 'Usable') {
-    return { background: '#FCF6DA', chipBackground: '#FFFDF5', chipBorder: '#E6D7A0', closeBorder: '#E6D7A0' };
+    return { background: '#FDF9E6', hero: '#FDF5CF', chipBackground: '#FFFDF5', chipBorder: '#E6D7A0', closeBorder: '#E6D7A0', button: '#2d4a3e' };
   }
   if (grade === 'Not rated yet') {
-    return { background: '#EEF1F0', chipBackground: '#FFFFFF', chipBorder: '#D5DCDA', closeBorder: '#D5DCDA' };
+    return { background: '#F3F5F5', hero: '#E7ECEA', chipBackground: '#FFFFFF', chipBorder: '#D5DCDA', closeBorder: '#D5DCDA', button: '#2d4a3e' };
   }
-  return { background: '#EDF7F1', chipBackground: '#FFFFFF', chipBorder: '#C6E2D1', closeBorder: '#C6E2D1' };
+  return { background: '#F3FAF5', hero: '#E3F3E9', chipBackground: '#FFFFFF', chipBorder: '#C6E2D1', closeBorder: '#C6E2D1', button: '#2d4a3e' };
 }
 
 export function gradePillStyle(grade: ShopperGrade): {
@@ -149,22 +161,16 @@ export default function IngredientDetailSheet({
       sources: dogCard.sources.map((source) => ({ chip: source.label, name: source.label, href: source.url })),
       labelDatabaseNote: null,
     } : humanDetail;
-  const theme = sheetTheme(detail.grade);
-  const summary = summarizeIngredientSheet({
+  const theme = sheetTheme(detail.grade, dogMode);
+  const sheet = presentIngredientSheet({
+    name: detail.name,
+    grade: detail.grade,
     whatItIs: detail.whatItIs,
     whyBody: detail.whyBody,
     risks: detail.risks,
-    extraNotes: [dogCard?.doseNote, dogCard?.opacityNote, dogCard?.flagNote?.text].filter((note): note is string => Boolean(note)),
+    dogMode,
   });
-  const heroTint = detail.grade === 'Not clean'
-    ? '#f8e4e1'
-    : detail.grade === 'Limited'
-      ? '#f6ead3'
-      : detail.grade === 'Usable'
-        ? '#fbf3d4'
-        : detail.grade === 'Not rated yet'
-          ? '#eef1f0'
-          : '#e5f3ea';
+  const sources = sheet.sources ?? detail.sources;
 
   const sheetKey = `${detail.name}:${detail.grade}`;
   const fullOpen = fullOpenKey === sheetKey;
@@ -269,7 +275,7 @@ export default function IngredientDetailSheet({
 
         <section style={{
           marginTop: 4,
-          background: heroTint,
+          background: theme.hero,
           borderRadius: 16,
           padding: '0.9rem 0.95rem 0.85rem',
         }}>
@@ -290,25 +296,17 @@ export default function IngredientDetailSheet({
           <div style={{ marginTop: 10 }}>
             <GradePill grade={detail.grade} />
           </div>
-          {summary.takeaway ? (
-            <p style={{ margin: '0.7rem 0 0', color: INK, fontSize: '0.95rem', lineHeight: 1.4, fontWeight: 650 }}>
-              <LinkedText text={summary.takeaway} />
+          {sheet.reason ? (
+            <p style={{ margin: '0.7rem 0 0', color: INK, fontSize: '0.95rem', lineHeight: 1.45, fontWeight: 400 }}>
+              <LinkedText text={sheet.reason} />
             </p>
           ) : null}
         </section>
 
-        {summary.whyBullets.length > 0 || summary.whyFallback ? (
+        {sheet.whatItIs ? (
           <section style={{ marginTop: '1.05rem' }}>
-            <h3 style={sectionLabel}>WHY THIS GRADE</h3>
-            {summary.whyBullets.length > 0 ? (
-              <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', color: INK, fontSize: '0.86rem', lineHeight: 1.45 }}>
-                {summary.whyBullets.map((bullet) => (
-                  <li key={bullet} style={{ marginBottom: 6 }}><LinkedText text={bullet} /></li>
-                ))}
-              </ul>
-            ) : summary.whyFallback ? (
-              <p style={bodyText}><LinkedText text={summary.whyFallback} /></p>
-            ) : null}
+            <h3 style={sectionLabel}>WHAT IT IS & WHY IT&apos;S HERE</h3>
+            <p style={bodyText}>{sheet.whatItIs}</p>
           </section>
         ) : null}
 
@@ -330,166 +328,137 @@ export default function IngredientDetailSheet({
           </div>
         ) : null}
 
-        {summary.concernBullets.length > 0 || summary.concernFallback.length > 0 ? (
+        {sheet.concerns.length > 0 ? (
           <section style={{ marginTop: '0.95rem' }}>
             <h3 style={sectionLabel}>POSSIBLE CONCERNS</h3>
             <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', color: INK, fontSize: '0.86rem', lineHeight: 1.45 }}>
-              {(summary.concernBullets.length > 0 ? summary.concernBullets : summary.concernFallback).map((bullet) => (
+              {sheet.concerns.map((bullet) => (
                 <li key={bullet} style={{ marginBottom: 6 }}>{bullet}</li>
               ))}
             </ul>
           </section>
         ) : null}
 
-        <button
-          type="button"
-          aria-expanded={fullOpen}
-          onClick={() => setFullOpenKey((value) => value === sheetKey ? null : sheetKey)}
-          style={{
-            marginTop: '1rem',
-            width: '100%',
-            minHeight: 44,
-            borderRadius: 12,
-            border: `1px solid ${theme.chipBorder}`,
-            background: '#FFFFFF',
-            color: '#2d4a3e',
-            font: 'inherit',
-            fontWeight: 750,
-            cursor: 'pointer',
-          }}
-        >
-          {fullOpen ? 'Hide the full details' : 'Read the full details'}
-        </button>
-
-        {fullOpen ? (
-          <div style={{
-            marginTop: '0.75rem',
-            background: '#FFFFFF',
-            border: `1px solid ${theme.chipBorder}`,
-            borderRadius: 14,
-            padding: '0.85rem 0.9rem',
-          }}>
-            <section>
-              <h3 style={sectionLabel}>WHAT IT IS & WHY IT&apos;S HERE</h3>
-              <p style={bodyText}>{detail.whatItIs}</p>
-            </section>
-            <section style={{ marginTop: '0.95rem' }}>
-              <h3 style={sectionLabel}>{detail.whyHeading}</h3>
-              <p style={bodyText}><LinkedText text={detail.whyBody} /></p>
-              {detail.risks.length > 0 ? (
-                <ul style={{ margin: '0.45rem 0 0', paddingLeft: '1.1rem', color: INK, fontSize: '0.84rem', lineHeight: 1.45, listStyleType: dogMode ? 'disc' : undefined }}>
-                  {detail.risks.map((risk) => <li key={risk}>{risk}</li>)}
-                </ul>
-              ) : null}
-            </section>
-            {dogCard?.doseNote ? (
-              <section style={{ marginTop: '0.95rem' }}>
-                <h3 style={sectionLabel}>DOSE NOTE</h3>
-                <p style={bodyText}>{dogCard.doseNote}</p>
-              </section>
-            ) : null}
-            {dogCard?.opacityNote ? (
-              <section style={{ marginTop: '0.95rem' }}>
-                <h3 style={sectionLabel}>LABEL NOTE</h3>
-                <p style={bodyText}>{dogCard.opacityNote}</p>
-              </section>
-            ) : null}
-            {dogCard?.flagNote?.text ? (
-              <p style={{ ...bodyText, marginTop: '0.95rem' }}>
-                {dogCard.flagNote.text}
-                {dogCard.flagNote.sources.map((source) => (
-                  <span key={source.url}>
-                    {' '}
-                    <a href={source.url} target="_blank" rel="noopener noreferrer" style={{ color: INK, fontWeight: 650 }}>
-                      {source.label}
-                    </a>
-                  </span>
-                ))}
-              </p>
-            ) : null}
-            {detail.opacity && !dogCard ? (
-              <section style={{
-                marginTop: '0.9rem',
-                background: theme.chipBackground,
-                borderLeft: `4px solid ${GOLD}`,
-                borderRadius: 10,
-                padding: '0.75rem 0.85rem',
-              }}>
-                <h3 style={{ ...sectionLabel, color: CHARCOAL }}>Exact ingredients not disclosed</h3>
-                <p style={bodyText}>
-                  The panel does not name the exact formula. Under{' '}
-                  <a href={FDA_HREF} target="_blank" rel="noopener noreferrer" style={{ color: INK, fontWeight: 650 }}>
-                    FDA 21 CFR § 101.22
-                  </a>
-                  , a brand does not have to list the exact flavor formula or the incidental solvents and carriers, so a shopper cannot verify every component.
-                </p>
-              </section>
-            ) : null}
-            {detail.comparison ? (
-              <section style={{
-                marginTop: '0.95rem',
-                border: `1px solid ${theme.chipBorder}`,
-                borderRadius: 12,
-                padding: '0.75rem 0.85rem',
-                background: theme.chipBackground,
-              }}>
-                <h3 style={sectionLabel}>{detail.comparison.title}</h3>
-                <ul style={{ margin: '0.45rem 0 0', padding: 0, listStyle: 'none' }}>
-                  {detail.comparison.rows.map((row) => (
-                    <li
-                      key={row.print}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        gap: 8,
-                        padding: '0.35rem 0',
-                        borderTop: `1px solid ${theme.chipBorder}`,
-                        fontSize: '0.82rem',
-                        color: INK,
-                        fontWeight: row.current ? 700 : 500,
-                      }}
-                    >
-                      <span>{row.print}{row.current ? ' (this label)' : ''}</span>
-                      <span>{row.grade}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-            {detail.labelDatabaseNote ? (
-              <p style={{ margin: '0.9rem 0 0', color: CHARCOAL, fontSize: '0.72rem', lineHeight: 1.4 }}>
-                {detail.labelDatabaseNote}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
-
-        {detail.sources.length > 0 ? (
+        {dogCard?.doseNote ? (
           <section style={{ marginTop: '0.95rem' }}>
-            <h3 style={sectionLabel}>INDEPENDENT SOURCES</h3>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
-              {detail.sources.map((source) => (
-                <a
-                  key={source.href}
-                  href={source.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+            <h3 style={sectionLabel}>DOSE NOTE</h3>
+            <p style={bodyText}>{dogCard.doseNote}</p>
+          </section>
+        ) : null}
+        {dogCard?.opacityNote ? (
+          <section style={{ marginTop: '0.95rem' }}>
+            <h3 style={sectionLabel}>LABEL NOTE</h3>
+            <p style={bodyText}>{dogCard.opacityNote}</p>
+          </section>
+        ) : null}
+        {dogCard?.flagNote?.text ? (
+          <p style={{ ...bodyText, marginTop: '0.95rem' }}>
+            {dogCard.flagNote.text}
+            {dogCard.flagNote.sources.map((source) => (
+              <span key={source.url}>
+                {' '}
+                <a href={source.url} target="_blank" rel="noopener noreferrer" style={{ color: INK, fontWeight: 650 }}>
+                  {source.label}
+                </a>
+              </span>
+            ))}
+          </p>
+        ) : null}
+        {detail.opacity && !dogCard ? (
+          <section style={{
+            marginTop: '0.9rem',
+            background: theme.chipBackground,
+            borderLeft: `4px solid ${GOLD}`,
+            borderRadius: 10,
+            padding: '0.75rem 0.85rem',
+          }}>
+            <h3 style={{ ...sectionLabel, color: CHARCOAL }}>Exact ingredients not disclosed</h3>
+            <p style={bodyText}>
+              The panel does not name the exact formula. Under{' '}
+              <a href={FDA_HREF} target="_blank" rel="noopener noreferrer" style={{ color: INK, fontWeight: 650 }}>
+                FDA 21 CFR § 101.22
+              </a>
+              , a brand does not have to list the exact flavor formula or the incidental solvents and carriers, so a shopper cannot verify every component.
+            </p>
+          </section>
+        ) : null}
+        {detail.comparison ? (
+          <section style={{
+            marginTop: '0.95rem',
+            border: `1px solid ${theme.chipBorder}`,
+            borderRadius: 12,
+            padding: '0.75rem 0.85rem',
+            background: theme.chipBackground,
+          }}>
+            <h3 style={sectionLabel}>{detail.comparison.title}</h3>
+            <ul style={{ margin: '0.45rem 0 0', padding: 0, listStyle: 'none' }}>
+              {detail.comparison.rows.map((row) => (
+                <li
+                  key={row.print}
                   style={{
-                    border: `1px solid ${theme.chipBorder}`,
-                    borderRadius: 999,
-                    padding: '0.32rem 0.65rem',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    gap: 8,
+                    padding: '0.35rem 0',
+                    borderTop: `1px solid ${theme.chipBorder}`,
+                    fontSize: '0.82rem',
                     color: INK,
-                    fontSize: '0.74rem',
-                    fontWeight: 650,
-                    textDecoration: 'none',
-                    background: theme.chipBackground,
+                    fontWeight: row.current ? 700 : 500,
                   }}
                 >
-                  {source.chip} ↗
-                </a>
+                  <span>{row.print}{row.current ? ' (this label)' : ''}</span>
+                  <span>{row.grade}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
+        ) : null}
+
+        {sources.length > 0 ? (
+          <>
+            <button
+              type="button"
+              aria-expanded={fullOpen}
+              onClick={() => setFullOpenKey((value) => value === sheetKey ? null : sheetKey)}
+              style={{
+                marginTop: '1rem',
+                width: '100%',
+                minHeight: 44,
+                borderRadius: 12,
+                border: `1px solid ${theme.chipBorder}`,
+                background: '#FFFFFF',
+                color: theme.button,
+                font: 'inherit',
+                fontWeight: 750,
+                cursor: 'pointer',
+              }}
+            >
+              {fullOpen ? 'Hide independent sources' : 'Independent sources'}
+            </button>
+            {fullOpen ? (
+              <div style={{
+                marginTop: '0.75rem',
+                background: '#FFFFFF',
+                border: `1px solid ${theme.chipBorder}`,
+                borderRadius: 14,
+                padding: '0.85rem 0.9rem',
+              }}>
+                <h3 style={sectionLabel}>INDEPENDENT SOURCES</h3>
+                {sources.map((source) => (
+                  <p key={source.href} style={{ margin: '0.45rem 0 0' }}>
+                    <a
+                      href={source.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: INK, fontWeight: 650, textDecoration: 'underline', fontSize: '0.88rem' }}
+                    >
+                      {source.chip}
+                    </a>
+                  </p>
+                ))}
+              </div>
+            ) : null}
+          </>
         ) : null}
 
       </div>
